@@ -68,7 +68,7 @@ Every word these pages use that you may not know, in one plain sentence each.
 | GameObject | One object in Unity: a model, a light, an empty point, or a group of them. |
 | Component | A part of a GameObject with settings of its own, such as a collider or a TubeKit Item. |
 | Prefab | A GameObject saved as a file, with everything on it. Each item of your mod is one. |
-| Copy of a prefab | A prefab placed in a scene, which Unity calls a prefab instance. Its name is blue in the Hierarchy. Changes to it stay on the copy. |
+| Copy of a prefab | A prefab placed in a scene, which Unity calls a prefab instance. Its name is blue in the Hierarchy. Changes to it stay on the copy until **Apply to Prefab**. |
 | Collider | The shape the game feels for an object: what hands find and bullets hit. |
 | Material | How a surface looks: its color, texture, and shine. |
 

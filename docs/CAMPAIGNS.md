@@ -33,7 +33,7 @@ mod.Campaigns.LoadFile("items/campaigns.json");
 {
   "format": "tubekit.campaigns",
   "version": 1,
-  "gameBuild": "v200596",
+  "gameBuild": "v200599",
   "campaigns": [
     {
       "id": "HabsGauntlet",
@@ -73,7 +73,7 @@ mod.Campaigns.LoadFile("items/campaigns.json");
 | `version` | 1. Required |
 | `minReader` | The oldest campaign reader that may read the file. Default 1 |
 | `producer`, `source` | Text for people. Optional |
-| `gameBuild` | The game build the fixed floors were set on, such as `"v200596"`. Optional. TubeKit says in one log line when the running build differs |
+| `gameBuild` | The game build the fixed floors were set on, such as `"v200599"`. Optional. TubeKit says in one log line when the running build differs |
 | `campaigns` | The campaigns, at most 64, in the panel's order |
 
 ## A campaign
@@ -184,7 +184,7 @@ campaign HabsGauntlet, stage 1: Stilts has no key card door, so keycardDoor is l
 campaign HabsGauntlet: stage 4 can never be reached.
 campaign HabsGauntlet, loadout Breacher: price is Money only, like the game's own loadouts, so Meat, Mustard, and Metal cannot be part of it. Write the Money alone, such as "price": 1500. The loadout is left out.
 campaign HabsGauntlet, loadout Breacher: own:Hot9Mag is not an item of this mod, so it is left out.
-campaign HabsGauntlet: its fixed floors were set on game build v200596. This is build v200700, so they may look different.
+campaign HabsGauntlet: its fixed floors were set on game build v200599. This is build v200700, so they may look different.
 ```
 
 The schema is [schemas/tubekit.campaigns.v1.json](schemas/tubekit.campaigns.v1.json).

@@ -248,8 +248,9 @@ It makes a Unity project for TubeKit for Unity in a new or empty folder:
 
 The package is `unity\com.retubed.tubekit` beside these tools: in TubeKit's repository, and in TubeKit as installed in
 RETUBED, whose zip carries it. `--package <folder>` names another copy. `--embed` copies the package into the project's
-`Packages` folder instead, so the project does not depend on where TubeKit is. Open the project with Unity 6000.3.3f1,
-then choose TubeKit > Set Up Project.
+`Packages` folder instead, so the project does not depend on where TubeKit is. Open the project with Unity 6000.3.3f1.
+On first open a TubeKit box offers Set Up Project: press **Set Up Project**. After **Not Now**, choose
+**TubeKit > Set Up Project** instead.
 
 ### A profile's steps from the command line
 

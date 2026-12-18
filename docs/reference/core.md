@@ -459,7 +459,7 @@ A mod states the TubeKit it needs with `[BepInDependency(TubeKitInfo.Guid, "0.1.
 | --- | --- |
 | [`BuiltForGameBuild`](#tubekitinfobuiltforgamebuild) | The game build this TubeKit was made and tested for, as RETUBED names it. |
 | [`Guid`](#tubekitinfoguid) | TubeKit's BepInEx plugin ID. Use it in `[BepInDependency]`. |
-| [`MinRetubed`](#tubekitinfominretubed) | The oldest RETUBED release this TubeKit runs on. |
+| [`MinRetubed`](#tubekitinfominretubed) | The oldest RETUBED release this TubeKit runs on: the first for its game build. |
 | [`Name`](#tubekitinfoname) | TubeKit's display name on the Mods page and in the log. |
 | [`Version`](#tubekitinfoversion) | This TubeKit's version, in semantic version form. |
 
@@ -468,7 +468,7 @@ A mod states the TubeKit it needs with `[BepInDependency(TubeKitInfo.Guid, "0.1.
 Field.
 
 ```csharp
-public const string BuiltForGameBuild = "v200596";
+public const string BuiltForGameBuild = "v200599";
 ```
 
 The game build this TubeKit was made and tested for, as RETUBED names it.
@@ -488,10 +488,10 @@ TubeKit's BepInEx plugin ID. Use it in `[BepInDependency]`.
 Field.
 
 ```csharp
-public const string MinRetubed = "0.2.14";
+public const string MinRetubed = "0.2.15";
 ```
 
-The oldest RETUBED release this TubeKit runs on.
+The oldest RETUBED release this TubeKit runs on: the first for its game build.
 
 ### TubeKitInfo.Name
 
@@ -1382,13 +1382,13 @@ On RETUBED the values come from `app\release.json` beside the game. Under anothe
 | Member | What it does |
 | --- | --- |
 | [`BepInExFolder`](#gameinfobepinexfolder) | BepInEx's folder (the one with `core`, `plugins`, and `config` in it). |
-| [`GameBuild`](#gameinfogamebuild) | The game build as RETUBED names it, such as "v200596". Null when unknown. |
+| [`GameBuild`](#gameinfogamebuild) | The game build as RETUBED names it, such as "v200599". Null when unknown. |
 | [`GameFolder`](#gameinfogamefolder) | The game's own folder (`recompdata\game` under RETUBED). |
 | [`IsKnownGameBuild`](#gameinfoisknowngamebuild) | True when [`GameInfo.GameBuild`](#gameinfogamebuild) is the build this TubeKit was made for. |
 | [`IsRetubed`](#gameinfoisretubed) | True when the game runs under RETUBED (its `app\release.json` was found). |
 | [`PythonPath`](#gameinfopythonpath) | RETUBED's own Python (`app\python\python.exe`). Null when it is not there. |
 | [`RetubedFolder`](#gameinforetubedfolder) | The RETUBED folder, the one with `RETUBED.exe` in it. Null when not under RETUBED. |
-| [`RetubedVersion`](#gameinforetubedversion) | RETUBED's version, such as "0.2.14". Null when not under RETUBED. |
+| [`RetubedVersion`](#gameinforetubedversion) | RETUBED's version, such as "0.2.17". Null when not under RETUBED. |
 | [`Summary`](#gameinfosummary) | One line for the log: RETUBED, the game build, and Unity. |
 | [`UnityVersion`](#gameinfounityversion) | The Unity version the game runs on, such as "6000.3.3f1". |
 | [`RetubedAtLeast`](#gameinforetubedatleast) | True when RETUBED's version is the given one or newer. False when not under RETUBED. |
@@ -1412,7 +1412,7 @@ Property.
 public string GameBuild { get; }
 ```
 
-The game build as RETUBED names it, such as "v200596". Null when unknown.
+The game build as RETUBED names it, such as "v200599". Null when unknown.
 
 ### GameInfo.GameFolder
 
@@ -1472,7 +1472,7 @@ Property.
 public string RetubedVersion { get; }
 ```
 
-RETUBED's version, such as "0.2.14". Null when not under RETUBED.
+RETUBED's version, such as "0.2.17". Null when not under RETUBED.
 
 ### GameInfo.Summary
 

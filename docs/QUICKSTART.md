@@ -16,7 +16,7 @@ page is for mods written in C#.
 
 ## What you need
 
-- RETUBED 0.2.14 or newer, set up once, with **Mods on** checked on the Mods page. The examples use `C:\RETUBED`.
+- RETUBED 0.2.15 or newer, set up once, with **Mods on** checked on the Mods page. The examples use `C:\RETUBED`.
 - A text editor. Visual Studio or VS Code is nice but not needed.
 
 ## 1. Install TubeKit
@@ -28,7 +28,7 @@ page is for mods written in C#.
 You should see TubeKit in the Mods page's list. `C:\RETUBED\recompdata\mods\BepInEx\LogOutput.log` has a line like this.
 
 ```text
-[Info   :   TubeKit] TubeKit 0.4.0 for game build v200596: RETUBED 0.2.14, game build v200596, Unity 6000.3.3f1
+[Info   :   TubeKit] TubeKit 0.4.0 for game build v200599: RETUBED 0.2.17, game build v200599, Unity 6000.3.3f1
 ```
 
 Not there? Check that **Mods on** is checked and that TubeKit's row has no problem written in it.

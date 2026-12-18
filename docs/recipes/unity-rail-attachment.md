@@ -19,17 +19,20 @@ You need a project made and set up as [UNITY.md](../UNITY.md#make-a-project) say
 
    On TubeKit Item: Kind Attachment, **Mounts** the Picatinny rail (`extref://footlong.base/1913Rail`), **Rail Sounds
    From** `Laser_Nstar`, **Default Surface** `MildSteel_10mm`, and the VendO folders `item:Laser_Nstar` and
-   `game:ToolsAndToys`. Around your model, the root goes to its bottom, where it meets the rail.
-2. **Place the attach point.** Select the item. The Scene view draws the attach point: a green arrow for y, out of the
+   `game:ToolsAndToys`. Around your model, the root goes to its bottom, where it meets the rail. The prefab is
+   selected in the Project window, and a copy of it stands in the scene to look at. The build reads the prefab.
+2. **Place the attach point.** Double-click the prefab in the Project window to open it. The Scene view draws the attach point: a green arrow for y, out of the
    rail and up into the item, a blue line for z, along the rail, and the outline of a rail at both ends. Move and turn
    `RailPoint` until the drawn rail sits where the real one would under your model.
 3. **Size the sensor.** Select `Sensor`. Its box is drawn in orange. Make it cover the part of the model that touches
    the rail, a few millimeters high, around the attach point.
-4. **Set the footprint.** Leave **Auto Rail Footprint** on to use the drawn length. Or turn it off and set **Rail From**
-   and **Rail To** in meters along z. The Scene view draws them as a red line.
+4. **Set the footprint.** **Auto Rail Footprint** on uses the drawn length. Off, **Rail From** and **Rail To** set it in
+   meters along z, and the Scene view draws them as a red line. Made from the cube it is off, with -0.03 and 0.03, the
+   block's length. Made around your model it is on.
 5. **Set the sounds.** **Rail Sounds From** gives the rail clicks of a game attachment. **Attach Sound** and
    **Detach Sound** in the Sounds group are your own.
-6. **Check it.** Press **Check** on the item, and fix every error.
+6. **Check it.** Press **Check** on the item, and fix every error. Leave the prefab with the arrow at the top left of
+   the Hierarchy when you are done.
 7. **Test it.** Press **Test in Game** in the TubeKit window. The test puts the item on a rail of a game M4A1, takes a
    picture of it there, and takes it off again.
 

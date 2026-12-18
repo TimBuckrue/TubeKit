@@ -350,7 +350,7 @@ level is left or reloaded, as a loose one is, and it cannot be spawn locked on i
 | `railSoundsFrom` | A game item's ID whose rail clicks it uses, or null for none. |
 
 A mount that is not in the game's content is left out with one warning, and the item fits the mounts that exist. An
-`own:<id>` mount matches nothing until the mod registers that mount type, which TubeKit 0.1 cannot do. One warning says
+`own:<id>` mount matches nothing until the mod registers that mount type, which no TubeKit can do yet. One warning says
 so.
 
 ### The VendO part

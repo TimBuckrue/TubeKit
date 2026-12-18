@@ -121,7 +121,7 @@ A campaign run is the game's campaign with the creator's route: the player bring
 | [`BannerFile`](#campaigndefinitionbannerfile) | The row's banner, a PNG or JPG file in the mod's folder (a path relative to it, or beside campaigns.json for a file's campaign). 1024 x 228 shows whole. Null: TubeKit's plain banner. |
 | [`Description`](#campaigndefinitiondescription) | The line under the name. Two short lines fit. |
 | [`Difficulty`](#campaigndefinitiondifficulty) | The damage settings of the run, as the game's three presets. |
-| [`GameBuild`](#campaigndefinitiongamebuild) | The game build the fixed floors were set on, such as "v200596". When the running build differs, one log line says the floors may look different. Null: not recorded. |
+| [`GameBuild`](#campaigndefinitiongamebuild) | The game build the fixed floors were set on, such as "v200599". When the running build differs, one log line says the floors may look different. Null: not recorded. |
 | [`Id`](#campaigndefinitionid) | The campaign's ID: letters, digits, and underscores, unique in the mod. Keep it once released. |
 | [`Loadouts`](#campaigndefinitionloadouts) | The loadouts, 1 to 12. The first is selected by default. |
 | [`MinPlayerLevel`](#campaigndefinitionminplayerlevel) | The player level, 1 to 30, from which the campaign can be played. Below it the row says so. |
@@ -181,7 +181,7 @@ Property.
 public string GameBuild { get; set; }
 ```
 
-The game build the fixed floors were set on, such as "v200596". When the running build differs, one log line says the floors may look different. Null: not recorded.
+The game build the fixed floors were set on, such as "v200599". When the running build differs, one log line says the floors may look different. Null: not recorded.
 
 ### CampaignDefinition.Id
 

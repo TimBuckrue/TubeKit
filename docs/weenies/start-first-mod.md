@@ -35,8 +35,8 @@ goes the same way.
 3. Choose **GameObject > TubeKit > Prop** in Unity's menu.
 
    A brown box appears in the Scene view. The Hierarchy has a new line, **Prop**, in blue. In the Project window, the
-   folder `Assets > Rail Kit > Items` opens with a new prefab, **Prop**, highlighted. The TubeKit window lists a new
-   row under **Items**: `Prop   Prop`. A prop is an item to pick up, carry, and throw.
+   folder `Assets > Rail Kit > Items` opens with a new prefab, **Prop**, selected, and the Inspector shows it. The
+   TubeKit window lists a new row under **Items**: `Prop   Prop`. A prop is an item to pick up, carry, and throw.
 
    The blue **Prop** in the Hierarchy is a copy of the prefab placed in the scene, for you to look at. TubeKit builds
    your mod from the prefab in the Project window, never from the copy.
@@ -52,7 +52,8 @@ goes the same way.
    **VendO**, and **Hub and Facility**.
 
    Change the prefab here, with the prefab selected in the Project window. A change made with the blue copy in the
-   Hierarchy selected stays on the copy, and is not in your mod.
+   Hierarchy selected stays on the copy. The TubeKit window then says "The scene copy of Crate has changes its prefab
+   does not have." Press **Apply to Prefab** on that line to put the change into your mod.
 
    ![The TubeKit Item inspector of the crate, with the ID field marked 1, the Display Name field marked 2, and the VendO group marked 3](img/start-first-mod-crate-inspector.png)
 
@@ -70,8 +71,8 @@ goes the same way.
 
 8. Scroll the Inspector down to the **VendO** group (3 in the picture).
 
-   The line under **Folders** says "Listed in Tools and Toys." The VendO will list the crate in its folder **Tools and
-   Toys**. Leave the group as it is.
+   The line under **Folders** says "Listed in Tools and Toys in sandbox levels." The VendO of a sandbox level will
+   list the crate in its folder **Tools and Toys**. Leave the group as it is.
 
 ### Build and install the mod
 
@@ -89,7 +90,7 @@ goes the same way.
 11. Press **Build and Install**.
 
     The Output (3 in the picture) fills with lines. While the build runs, a line under the buttons says how long it
-    has run, such as `Install, 6 s`.
+    has run, such as `Build and Install, 6 s`.
 
 12. Wait until the line under the buttons says `Last build`, the date and time, the seconds it took, and
     `installed.`
@@ -143,7 +144,7 @@ goes the same way.
   samples.
 
   ```text
-  [Info   :  Rail Kit] Rail Kit 1.0.0: 4 of 4 items in the VendO.
+  [Info   :  Rail Kit] Rail Kit 1.0.0: 4 of 4 items in the VendO in sandbox levels.
   ```
 
 **No headset?** Close the game and press **Test in Game** in the TubeKit window. The game starts in a window on the
@@ -157,9 +158,9 @@ and pictures of your items as the game draws them show under the line. Click the
 | You see | Do this |
 | --- | --- |
 | The Output says `The game from C:\RETUBED is running (process N). Close it, then install again.` | Close the game, then press **Build and Install** again. |
-| The Output says `Install stopped: 1 error. Fix them and try again.` | The **Problems** list in the TubeKit window says what is wrong. Click the line to select what it is about, or press the button on the line that fixes it. Then press **Build and Install** again. |
+| The Output says `Build and Install stopped: 1 error. Fix them and try again.` | The **Problems** list in the TubeKit window says what is wrong. Click the line to select what it is about, or press the button on the line that fixes it. Then press **Build and Install** again. |
 | The VendO in the Hub has no crate | The Hub's VendO lists no mod items. Go to the Indoor Range, as step 14 says. |
-| The VendO lists **Prop**, not **Crate** | Steps 6 and 7 were made with the blue copy in the Hierarchy selected. Click the **Crate** prefab in the Project window, set **ID** and **Display Name** again, and build again. |
+| The VendO lists **Prop**, not **Crate** | Steps 6 and 7 were made with the blue copy in the Hierarchy selected. Press **Apply to Prefab** on the TubeKit window's line about the scene copy, and build again. |
 
 ## Next
 

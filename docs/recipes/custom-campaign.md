@@ -13,7 +13,7 @@ carry. Two loadouts: one of the mod's own with a price in Money, and the game's 
 {
   "format": "tubekit.campaigns",
   "version": 1,
-  "gameBuild": "v200596",
+  "gameBuild": "v200599",
   "campaigns": [
     {
       "id": "HabsGauntlet",
@@ -96,7 +96,7 @@ public class HabsGauntletCode : BaseUnityPlugin
             Name = "Habs Gauntlet",
             Description = "Three trips down. Only the last one sends you home with everything.",
             BannerFile = "items/habs_gauntlet.png",
-            GameBuild = "v200596",
+            GameBuild = "v200599",
             OnRunFinished = run => mod.Log.Info($"Habs Gauntlet ended at stage {run.Stage}, died {run.Died}"),
         };
         var breacher = new CampaignLoadout

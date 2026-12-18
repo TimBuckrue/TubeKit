@@ -64,7 +64,7 @@ Different:
 | The entry's icon sprite, the Icon Camera | **Icon** in the VendO group, taken with **TubeKit > VendO Picture**. Empty, TubeKit draws one in the game. |
 | The enum picker | The search button beside each ID field |
 | The attachment's mount type enum, Picatinny | **Mounts**: mount type content IDs. Empty means the Picatinny rail. |
-| An enum editor for new mount types | No counterpart. A mount type of your own fits nothing in TubeKit 0.1. |
+| An enum editor for new mount types | No counterpart. A mount type of your own fits nothing yet. |
 | An enum editor for new calibers and magazine types | The profile's **Definitions**: a caliber or a magazine fit of the mod's own, copied from one of the game's. Items name it as `own:<ID>`. |
 | `FVRFireArm` and its subclass, `ClosedBoltWeapon` or `Handgun` | A **TubeKit Firearm** on the root, with a game gun as its **Template**. The game gun's action, fire control, and feed run as they are. |
 | The gun's moving parts, its slide and bolt transforms, and their points | A **TubeKit Part** on each part of yours that moves, with the **Role** of the template's part it moves with |
@@ -140,7 +140,8 @@ template does, because the game's own code runs it. You bring the look and the n
 | Build and fire it in the game to see whether it cycles. | **Test in Game** fires it without hands: three shots out of the muzzle, three cases out, a held pull in automatic, and a picture after the shots. |
 
 What this version does not do: only self-loading guns have templates (no bolt, break, pump, or lever actions, and no
-revolvers), a gun's sounds are the template's or another game gun's, and these items are not written into saves. The
+revolvers), a gun's sounds are the template's or another game gun's, and the game's own saves never hold these items. With
+`[Saves] ModItemsInVault` on, off by default, TubeKit keeps them in files of its own beside the saves. The
 [first gun recipe](recipes/unity-first-gun.md) has the details, and [unity-magazine.md](recipes/unity-magazine.md) and
 [unity-round.md](recipes/unity-round.md) do the same for a magazine and a round.
 
@@ -190,7 +191,6 @@ ports and when.
 
 - Guns that do not load themselves: bolt actions, break actions, revolvers, and pump and lever guns.
 - Sounds of your own on a gun's events.
-- Rounds, magazines, and guns of a mod in saves.
 - Lasers, sights, and other attachment behavior beyond a light with a switch.
 - Mount types of your own.
 - Maps and Take and Hold content.

@@ -38,6 +38,7 @@ C:\RETUBED\recompdata\mods\BepInEx\plugins\H3VR2-TubeKit\
   template\                      the starting point of a code mod
   unity\com.retubed.tubekit\     TubeKit for Unity, which your Unity project uses from here
   docs\                          TubeKit's manuals: UNITY.md, LLM.md, the recipes, and the API reference
+  docs\weenies\                  these pages, which TubeKit > Documentation in Unity opens
   python\                        TubeKit's converter for mods of the first game
 ```
 

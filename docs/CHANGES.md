@@ -1,7 +1,7 @@
 # Changes
 
-What each version of TubeKit added, changed, and fixed. The newest comes first. Every version is for game build
-v200596 on RETUBED 0.2.14 or newer.
+What each version of TubeKit added, changed, and fixed. The newest comes first. Each version names its game build and the oldest RETUBED
+it runs on.
 
 ## Next
 
@@ -26,7 +26,24 @@ New:
 - When a game update breaks a method campaigns need, they turn off with one warning and the rest of TubeKit works.
 - `loot` and `enemies` blocks of a stage are read and kept for a later TubeKit.
 
+Changed:
+
+- Made for game build v200599 (Update 2 - Patch 3) on RETUBED 0.2.15 or newer.
+- The starters of TubeKit for Unity select the new prefab, so the Inspector edits what the build reads.
+- A scene copy of an item with changes its prefab does not have is a warning, with **Apply to Prefab** and **Revert**.
+- The game content list's line has **Refresh**, and says when the list is from another game build.
+- Messages name a step as its button does, such as `Build and Install`.
+- **TubeKit > Documentation** opens TubeKit 4 Weenies, which is in TubeKit's zip. **TubeKit > Unity Manual** opens the
+  manual.
+- The VendO line of an item and the mod's log line say the VendO is the sandbox levels'.
+
+Fixed:
+
+- A gun's VendO picture shows the gun again when nothing else holds its template. It was a plain gray card.
+
 ## 0.4.0 (2026-12-17)
+
+For game build v200596 on RETUBED 0.2.14 or newer.
 
 New:
 
@@ -65,6 +82,8 @@ Fixed:
   chip or in the uploads.
 
 ## 0.3.0
+
+For game build v200596 on RETUBED 0.2.14 or newer.
 
 New:
 
@@ -108,6 +127,8 @@ Fixed, after headset checks of a converted pistol:
 
 ## 0.2.0
 
+For game build v200596 on RETUBED 0.2.14 or newer.
+
 - Rounds, magazines, and guns made from a game item, the template, in item package format 2, with calibers and
   magazine fits of the mod's own.
 - Hand shapes on an item's grab points, in format 3, with `tubekit.py hands` and a hand tool in Unity.
@@ -119,6 +140,8 @@ Fixed, after headset checks of a converted pistol:
 - No save holds a mod's content ID.
 
 ## 0.1.0
+
+For game build v200596 on RETUBED 0.2.14 or newer.
 
 - The first release: Core, Settings, Vendo, Levels, Items with item package format 1, Bundles, Tasks, Import, and
   Testing.

@@ -16,7 +16,7 @@ try.
 ## What you need
 
 - Unity 6000.3.3f1. URP 17.3 comes with the project's package list.
-- RETUBED 0.2.14 or newer, set up once, with **Mods on** checked on the Mods page.
+- RETUBED 0.2.15 or newer, set up once, with **Mods on** checked on the Mods page.
 - TubeKit installed on RETUBED's Mods page. Its tools, this package, and this guide come with it, in
   `<RETUBED>\recompdata\mods\BepInEx\plugins\H3VR2-TubeKit`.
 
@@ -55,12 +55,12 @@ whole path, then change the items or add your own.
 | Part | What it is |
 | --- | --- |
 | The profile row | The profile shown. The small list beside it holds every profile of the project. **New** makes one. |
-| The checklist | The RETUBED folder, with **Change...** to choose another, and the game content list with its number of items. A line about TubeKit's tools shows only when they are missing. A line with a problem has its button, such as **Choose...** or **Refresh**. |
+| The checklist | The RETUBED folder, with **Change...** to choose another, and the game content list with its number of items and **Refresh**. The content list's line is marked and names both game builds when the list was made on another game build than the RETUBED folder runs. A line about TubeKit's tools shows only when they are missing. A line with a problem has its button, such as **Choose...** or **Refresh**. |
 | Mod | The profile's fields, each with its messages under it. |
 | Items | The profile's item prefabs, each with a mark for its state. Click one to select it and see only its problems. The minus button takes it out of the mod. Drop item prefabs on the box to add them. |
 | Problems | Errors first, then warnings, then notes. The heading is **Notes** when there are only notes. Click a line to select the object it is about. A button on the line repairs it when the check has a fix. **Show All** goes back from one item to all of them. |
 | The Build button | Does what the arrow beside it is set to: **Build**, **Build and Install**, or **Make Zip**. |
-| **Check**, **Test in Game** | See below. **Cancel** stops a running step. |
+| **Check**, **Test in Game**, **Make Sheets** | See below. **Cancel** stops a running step. |
 | Last build | The time, the length, and the outcome of the last Build, Build and Install, or Make Zip. A second line gives the last test's count, and the test's pictures follow it. |
 | Output | Everything the steps and TubeKit's tools print. **Copy**, **Clear**, and **Open Build Folder**. |
 
@@ -73,6 +73,7 @@ What the buttons do:
 | **Make Zip** | Builds the players' build, checks it as the Mods page reads it, and writes `dist\<namespace>-<Name>-<Version>.zip` in the build folder, ready for the Mods page. A space in the name becomes an underscore. |
 | **Check** | The profile's checks, every item's checks, and the game's own reader on the exported package. Writes nothing. |
 | **Test in Game** | Builds the developer build and runs the mod's self-test in the game on the desktop. Installs nothing. See [Testing in the game](#testing-in-the-game). |
+| **Make Sheets** | Shows when an item of the mod is a round, a magazine, or a gun. Starts the game on the desktop for a minute or two and reads a sheet of each template the items name, into the project's `UserSettings` folder. See [Template sheets](#the-template-and-its-sheet). |
 
 Errors stop a step, and the output says how many. Warnings ask once, in a box titled with the step's name that says
 how many there are: **Continue** or **Cancel**. Steps run beside the editor, so Unity stays usable. A step stops when
@@ -124,8 +125,10 @@ TubeKit > Mod Profile**. Its inspector shows the same fields and **Open in TubeK
 
 ### The game content list
 
-**TubeKit > Refresh Game Content List**, or **Refresh** in the checklist, starts the game on the desktop for about 20
-seconds and lists its content IDs into `<project>\UserSettings\TubeKit\content.json`. The game must be closed. Every ID
+**TubeKit > Refresh Game Content List**, or **Refresh** in the checklist, starts the game on the desktop, lists its
+content IDs into `<project>\UserSettings\TubeKit\content.json`, reads the prefabs of its rounds, magazines, and guns to
+tell which can be templates, and closes the game. It takes about half a minute, at most 15 minutes. The game must be
+closed. Every ID
 field then has a search button beside it: game items, surfaces, mount types, and VendO folders, each with the name the
 game shows. Every ID field also takes typed text. Refresh the list after a game update.
 
@@ -179,7 +182,8 @@ model goes under a new root with a TubeKit Item, gets a Box Collider when it has
 from its size. For an attachment the root goes to the bottom of the model, where it meets the rail. With nothing
 selected, the item is made of Unity's shapes, with URP Lit materials saved beside the prefab. The prefab is saved in
 the `Items` folder beside the profile open in the TubeKit window, and added to that profile. With no profile open, you
-choose a folder.
+choose a folder. The prefab is then selected, so the Inspector edits what the build reads, and a copy of it stands in
+the scene to look at. Edits made on that copy are not in the mod until they are applied: the checks say so.
 
 **GameObject > TubeKit > Pistol**, **Rifle**, **Magazine**, and **Round** (also under **TubeKit > Create**) start the
 kinds made from a template, always of Unity's shapes, whatever is selected. See
@@ -262,9 +266,10 @@ Textures:
   imported with sRGB off. The checks say so when they are not.
 
 **TubeKit/Item Preview** shows a package material in the editor: an approximation of the game's look, built on URP.
-Its fields are the description one to one: Base Map, Color, Normal Map (game layout), Normal Scale, Packed Map
-(occlusion, roughness, metal), Roughness, Metal, Emission Map, Emission, Cutout, Two Sided, and Blend (Opaque,
-Transparent, or Additive). Its textures are taken as they are, so they must already be in the game's layout: a normal
+Its fields are the description one to one: **Base Map** with the color beside it, **Normal Map (game layout)** with
+its scale beside it once a map is set, **Packed Map (occlusion, roughness, metal)**, **Roughness**, **Metal**,
+**Emission** with its map and color, **Cutout**, **Two Sided**, **Blend** (Opaque, Transparent, or Additive), and the
+base map's Tiling and Offset. Its textures are taken as they are, so they must already be in the game's layout: a normal
 map with y in the color channels and x in alpha, and a packed map with occlusion in red, roughness in green, and metal
 in blue. Use URP Lit for ordinary textures. The pictures of [Test in Game](#testing-in-the-game) show the item as the
 game draws it.
@@ -315,7 +320,7 @@ Without a mount sensor, the game puts a trigger box at the bottom of the collide
 | Allow Direct Grab | Its grab points stay usable while it is mounted. |
 | Rail Sounds From | A game item whose rail clicks it uses, such as `Laser_Nstar`. Empty: no clicks. |
 
-A mount of the form `own:<id>` fits nothing in TubeKit 0.1, and the check warns. **Add Attach Point** and **Add Mount
+A mount of the form `own:<id>` fits nothing yet, as no mod can add a mount type, and the check warns. **Add Attach Point** and **Add Mount
 Sensor** on the item's inspector add both parts. The [rail attachment recipe](recipes/unity-rail-attachment.md) goes
 through it.
 
@@ -554,8 +559,10 @@ through it.
 
 - Only self-loading guns have templates. Bolt actions, break actions, revolvers, and pump and lever guns do not.
 - A gun's sounds are the template's, or the shot sound of another game gun. No sounds of your own on a gun's events.
-- These items are not written into saves. A round of yours in a game magazine or chamber is saved as the game round it
-  was made from, so a save loads the same without the mod.
+- The game's own save files never hold these items. With `[Saves] ModItemsInVault` on in the player's
+  `BepInEx\config\retubed.tubekit.cfg`, TubeKit keeps them in files of its own beside the saves: in the vault, in the
+  hands, the pockets, and the quick belt, and in the InVentO. The setting is off by default. Off, a round of yours in a
+  game magazine or chamber is saved as the game round it was made from, so a save loads the same without the mod.
 
 ## Hand shapes
 
@@ -697,8 +704,11 @@ The VendO group of TubeKit Item:
 | Mod folder | `own:<mod folder ID>` | A folder the mod's own code makes. |
 | Path | `path:<names>` | Folder names from the top, such as `path:Tools and Toys/My Mod`. Missing folders are made. |
 
-Game folders and items have search buttons. The line under the list says where the item will be listed, and names a
-folder the game does not have. An empty list means Tools and Toys. The forms are the ones
+Game folders and items have search buttons. The line under the list says where the item will be listed, such as
+"Listed in Tools and Toys in sandbox levels.", and names a folder the game does not have. An empty list means Tools and
+Toys. The VendOs of sandbox levels list every listed item. The Hub's VendO and the Facility's list only a round, a
+magazine, or a gun the Hub and Facility group sells, and the line then adds where, such as ", and in the Hub and the
+Facility from level 2". The forms are the ones
 [vendo-folders.md](recipes/vendo-folders.md) explains.
 
 **The picture camera**, **TubeKit > VendO Picture** or **Take Picture** on the item, shows the selected item as the
@@ -764,7 +774,13 @@ Checks run while you work. Their messages appear:
 A message says what is wrong and what to do, and names fields as the inspector shows them. Errors stop a build.
 Warnings ask once. Notes are for your information. Click a line in the Problems list to select its object. A button on
 the line repairs it when the check has a fix: **Make an ID from the name**, **Fix the ID**, **Use the GameObject's
-name**, **Move the scale into the children**, **Make names unique**, and **Set the scale to 1**.
+name**, **Move the scale into the children**, **Make names unique**, **Set the scale to 1**, and **Clear Grab Point**.
+
+**A scene copy with changes.** The build reads the item's prefab, never a copy of it in a scene. When a copy in an open
+scene has changes its prefab does not have, a warning says "The scene copy of `<prefab>` has changes its prefab does not
+have. Only the prefab goes into the mod." **Apply to Prefab** puts the changes into the prefab, and **Revert** takes them
+off the copy. The copy's own place and turn in the scene do not count. The starters of **GameObject > TubeKit** leave a
+copy in the scene and select the prefab, so the Inspector edits what the build reads.
 
 The fast checks run as you edit. **Check**, in the TubeKit window or on an item, also exports the package in memory and
 runs TubeKit's own reader on it, the same reader the game uses. Its messages start with one of these:
@@ -930,7 +946,7 @@ replaces the assets in place, so references to them hold. Exporting what was imp
 | --- | --- |
 | The mod | A zip, a folder, or a bundle, chosen with **File...** or **Folder...** |
 | This mod is my own work | On only for a mod you made, or one whose author gave you permission to share it |
-| Grab Points Copy | Optional. A game item, such as `Laser_Nstar`. Each converted item gets a grab point named Grip on its top part that copies that item's first hold. |
+| Grab Points Copy | Optional. A game item, such as `Laser_Nstar`. Each converted prop and attachment gets a grab point named Grip on its root that copies that item's first hold, at the first game's hold point when it had one. Rounds, magazines, and guns keep their template's grab points. |
 | Rail Sounds From | Optional. A game item whose rail clicks every converted attachment uses. |
 
 Both game item fields apply to every item of the mod. Press **Import**. TubeKit's converter turns the mod into an item
@@ -961,8 +977,8 @@ permission.
 
 What to add or check by hand afterwards:
 
-- **Grab points.** Without Grab Points Copy, none are made: add a Grab Point to each item. With it, check that one
-  game item's hold suits each item, and move or change the Grip where it does not.
+- **Grab points** of props and attachments. Without Grab Points Copy, none are made: add a Grab Point to each. With
+  it, check that one game item's hold suits each, and move or change the Grip where it does not.
 - **Rail Sounds From** on each attachment, when it was left empty at the import, or it clicks silently.
 - **The attach point.** Check its axes with the gizmo: y out of the rail, z along it.
 - **The surfaces.** Where the converter knows no game surface for a first-game material, it uses `MildSteel_10mm`.
@@ -1002,10 +1018,10 @@ set up with `-tubekitSetup`, and tested this way passes with its three sample it
 
 ## What is not supported yet
 
-- Guns that do not load themselves, sounds of your own on a gun, and these items in saves. See
+- Guns that do not load themselves, and sounds of your own on a gun. See
   [What this version does not do](#what-this-version-does-not-do).
 - Lasers, sights, and other working parts of an attachment beyond a light and its switch.
-- Mount types of your own. `own:<id>` mounts fit nothing in TubeKit 0.1.
+- Mount types of your own. `own:<id>` mounts fit nothing yet.
 - Levels made in the editor. Levels are built in code, see [sandbox-level.md](recipes/sandbox-level.md).
 - Mod code compiled inside Unity. Own Source is compiled by TubeKit's tools.
 - Trying an item in Unity's play mode. Use **Test in Game**.
@@ -1024,7 +1040,8 @@ set up with `-tubekitSetup`, and tested this way passes with its three sample it
 | `URP's Lit shader is not in this project. Run TubeKit > Set Up Project first.` | Run **TubeKit > Set Up Project**. |
 | `The project has no render pipeline. Run TubeKit > Set Up Project.` | The same. |
 | `<name> is inside a prefab. Unpack the prefab first, or select nothing to make the item from shapes.` | Unpack the prefab instance, or select its root. |
-| `Build stopped: N errors. Fix them and try again.` | Fix the errors in the Problems list. A click selects the object. |
+| `Build stopped: N errors. Fix them and try again.`, or the same with `Build and Install`, `Make Zip`, or `Test in Game` | Fix the errors in the Problems list. A click selects the object. |
+| `The scene copy of <prefab> has changes its prefab does not have. Only the prefab goes into the mod.` | Press **Apply to Prefab** to keep the changes, or **Revert** to drop them. |
 | `The game from <RETUBED> is running (process N). Close it, then ... again.` | Close the game. |
 | `Another copy of this mod is installed (...). BepInEx would load both.` | Remove the other copy on the Mods page. See the two install folders under [The TubeKit window](#the-tubekit-window). |
 | `BepInEx is not in <RETUBED> ...` | Check **Mods on** on the Mods page. |
@@ -1039,7 +1056,7 @@ set up with `-tubekitSetup`, and tested this way passes with its three sample it
 | `The sound ... cannot be exported: its samples cannot be read ...` | Set the clip's Load Type to Decompress On Load and press Apply. |
 | `The VendO picture ... is W x H.` | Take a new picture, or import yours at 1024 x 512. |
 | The converter stops: `The converter could not find the mod or a file it names.` | Choose the mod's zip or folder, or a bundle with its `late_` partner beside it. |
-| `The documentation is not found.` | Choose the RETUBED folder in the TubeKit window so TubeKit is found. |
+| `The page is not found.` after **TubeKit > Documentation** or **TubeKit > Unity Manual** | Choose the RETUBED folder in the TubeKit window so TubeKit is found. |
 | `No hand sheet in this project.`, `No hand sheet of <ID> in this project.` | Press **Read Hands** in the inspector of TubeKit Hand Shapes, with the game closed. |
 | `Choose the template's grab point.` | Choose one in **Grab Point** of TubeKit Hand Shapes. |
 | `The item is not made from a template. Leave Grab Point empty and put this on a TubeKit Grab Point.` | On a prop or an attachment, use **Shape Hands** in the grab point's inspector. |
@@ -1050,4 +1067,4 @@ set up with `-tubekitSetup`, and tested this way passes with its three sample it
 | A box named **Packages with Errors** when a project opens | Unity 6000.3 shows it on some PCs, also for projects without TubeKit's package. **Dismiss** closes it. |
 
 The game's own log is `<RETUBED>\recompdata\mods\BepInEx\LogOutput.log`. The generated plugin writes one line there
-with its count of items in the VendO, and one line per item the package left out.
+with its count of items in the VendO in sandbox levels, and one line per item the package left out.

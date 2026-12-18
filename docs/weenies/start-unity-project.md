@@ -39,10 +39,10 @@ several mods.
    ```text
    New Unity project in C:\RailKit.
    Open it with Unity 6000.3.3f1.
-   Then choose TubeKit > Set Up Project.
+   When it first opens, a TubeKit box offers Set Up Project. Press Set Up Project.
    ```
 
-   You do not choose Set Up Project by hand: Unity offers it in step 6.
+   The box is step 6.
 
 ### Open it in Unity
 
@@ -98,12 +98,13 @@ several mods.
 
 10. The next line says "No game content list. ID fields have no search lists." Press **Refresh** at the end of it.
 
-    A box titled **Refresh Game Content List** says "The game starts on the desktop for about 20 seconds to list its
-    content."
+    A box titled **Refresh Game Content List** says "The game starts on the desktop, lists its content, reads the
+    prefabs of its rounds, magazines, and guns, and closes. It takes about half a minute, at most 15 minutes."
 
 11. Press **Refresh**.
 
-    The game starts in a window, without sound, and closes by itself. The Output at the bottom of the TubeKit window
+    The game starts in a window, without sound, and closes by itself. While it runs, a line under the buttons says
+    `Refreshing the content list` and the seconds so far. The Output at the bottom of the TubeKit window
     shows what the tool prints, and ends with `The content list has N items.`, where N is a number. The checklist
     line says **Game content list:** and that number (3 in the picture).
 

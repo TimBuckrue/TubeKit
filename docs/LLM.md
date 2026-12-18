@@ -315,7 +315,8 @@ thread.
 | TubeKit > Set Up Project | URP asset, linear color, the first mod in `Assets\<name>` (`Sample Mod` without `--name`) |
 | TubeKit > Import > Item Package..., H3VR Mod... | A package, or a first-game mod through the converter, as prefabs. H3VR Mod takes Grab Points Copy and Rail Sounds From for every item |
 | TubeKit > VendO Picture | The picture camera: Side, Three Quarter, Free, Take Picture |
-| TubeKit > Refresh Game Content List, Check Selected Item, Documentation | As named |
+| TubeKit > Refresh Game Content List, Check Selected Item | As named |
+| TubeKit > Documentation, Unity Manual | Open `docs\weenies\README.md` (TubeKit 4 Weenies) and `docs\UNITY.md` |
 | GameObject > TubeKit > Prop, Rail Attachment, Rail Light | A working item around the selected model, or of Unity's shapes |
 | GameObject > TubeKit > Pistol, Rifle, Magazine, Round (also TubeKit > Create) | A gun on `G17Gen3` or `M4A1`, a magazine on `GPistol_9mm_17rd_Magazine`, or a round on `Round_9x19mm_FMJ_115gr`, of Unity's shapes in the template's frame |
 | Make Sheets, in the TubeKit window and the kind's inspector | `tubekit.py templates` for the templates the mod's items name. The Scene view then draws each template behind the model |
