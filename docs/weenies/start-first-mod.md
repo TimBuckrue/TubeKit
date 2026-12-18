@@ -3,7 +3,7 @@
 
 A crate made in Unity, built, installed, and spawned from the VendO in the game.
 
-![The crate on the floor of the Indoor Range in front of the VendO, as it lands after Spawn](img/start-first-mod-crate-spawned.jpg)
+![The crate on the VendO's tray in the Indoor Range, as it appears after Spawn](img/start-first-mod-crate-spawned.jpg)
 
 ## What you will make
 
@@ -15,7 +15,7 @@ goes the same way.
 
 - [Make a Unity project for your mod](start-unity-project.md), done once. The project is open in Unity, and the
   TubeKit window shows **Rail Kit**.
-- For steps 13 to 20: your headset and its VR app running, as for playing. Without a headset, see
+- For steps 13 to 21: your headset and its VR app running, as for playing. Without a headset, see
   [Check it worked](#check-it-worked) for a test on the desktop.
 
 ## Steps
@@ -136,28 +136,33 @@ goes the same way.
 
 17. Press **Tools and Toys** (1 in the picture).
 
-    The folder opens. Each item is a tile with its picture and its name. One tile is **Crate**, with a picture of
-    your crate that TubeKit drew in the game.
+    The folder opens. Its own folders come first, then its items, each a tile with its picture and its name. The
+    game's items come before a mod's.
 
-    ![The folder Tools and Toys open, with the Crate's tile marked 1](img/start-first-mod-crate-tile.jpg)
+18. Scroll the list down to its end.
 
-18. Press the **Crate** tile (1 in the picture).
+    The last tiles are your mod's: **Box**, one of the sample items, and **Crate**, with a picture of your crate that
+    TubeKit drew in the game.
+
+    ![The end of the folder Tools and Toys, with the Crate's tile marked 1](img/start-first-mod-crate-tile.jpg)
+
+19. Press the **Crate** tile (1 in the picture).
 
     The crate's page opens, with its picture and its name, and the path `Tools and Toys/Crate` under the picture.
 
     ![The crate's page in SPAWNR, with the page marked 1 and the Spawn button marked 2](img/start-first-mod-crate-in-vendo.jpg)
 
-19. Press **Spawn** (2 in the picture), at the right end of the green bar under the crate's picture.
+20. Press **Spawn** (2 in the picture), at the right end of the green bar under the crate's picture.
 
-    The crate lands on the floor in front of the VendO, as in the picture at the top of this page.
+    The crate appears on the VendO's tray, below its screen, as in the picture at the top of this page.
 
-20. Pick it up, carry it, and throw it.
+21. Pick it up, carry it, and throw it.
 
     It falls, rolls, and comes to rest like the game's own items.
 
 ## Check it worked
 
-- The crate lands in front of the VendO when you press **Spawn**.
+- The crate appears on the VendO's tray when you press **Spawn**.
 - `C:\RETUBED\recompdata\mods\BepInEx\LogOutput.log` has your mod's line, with four items: the crate and the three
   samples.
 
