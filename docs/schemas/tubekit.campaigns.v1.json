@@ -1,0 +1,115 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://tubekit.local/schemas/tubekit.campaigns.v1.json",
+  "title": "TubeKit campaign file, format 1",
+  "description": "The shape of campaigns.json (docs/CAMPAIGNS.md): custom Facility campaigns on the Hub's Facility panel, after the game's own. Rules a schema cannot say (unique IDs, later stages, the way home from every stage, the Bridge last, key card doors only on levels that have one, levels and items of the game, pictures beside the file) are checked by tubekit_py.campaignpkg and by TubeKit itself. Unknown fields are left out with a warning. The loot and enemies blocks of a stage are kept for a later TubeKit: read, and left out for now.",
+  "type": "object",
+  "required": ["format", "version", "campaigns"],
+  "properties": {
+    "format": { "const": "tubekit.campaigns" },
+    "version": { "type": "integer", "minimum": 1 },
+    "minReader": { "type": "integer", "minimum": 1 },
+    "producer": { "type": "string" },
+    "source": { "type": "string" },
+    "gameBuild": {
+      "type": ["string", "null"],
+      "minLength": 1,
+      "description": "The game build the fixed floors were set on, such as v200596. TubeKit says in one line when the running build differs."
+    },
+    "campaigns": { "type": "array", "maxItems": 64, "items": { "$ref": "#/$defs/campaign" } }
+  },
+  "$defs": {
+    "id": { "type": "string", "pattern": "^[A-Za-z0-9_]+$" },
+    "picture": { "type": "string", "pattern": "(?i)\\.(png|jpe?g)$" },
+    "seed": { "type": "integer", "minimum": 0, "maximum": 2147483646 },
+    "campaign": {
+      "type": "object",
+      "required": ["id", "name", "loadouts", "stages"],
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "name": { "type": "string", "minLength": 1 },
+        "description": { "type": ["string", "null"] },
+        "banner": { "anyOf": [{ "$ref": "#/$defs/picture" }, { "type": "null" }], "description": "Beside campaigns.json. 1024 x 228 shows whole. None: TubeKit's plain banner." },
+        "minPlayerLevel": { "type": "integer", "minimum": 1, "maximum": 30, "default": 1 },
+        "difficulty": { "enum": ["easy", "normal", "hard"], "default": "normal" },
+        "seed": { "$ref": "#/$defs/seed", "description": "The campaign seed the stages' seeds were baked from. A record for the creator: the game never reads it." },
+        "loadouts": { "type": "array", "minItems": 1, "maxItems": 12, "items": { "$ref": "#/$defs/loadout" } },
+        "stages": { "type": "array", "minItems": 1, "maxItems": 99, "items": { "$ref": "#/$defs/stage" } }
+      }
+    },
+    "price": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 2147483647,
+      "description": "The loadout's price in Money, such as 1500, like the game's own loadouts. 0 is free. The game shows it on the tile and charges it when the run starts. Free play never charges."
+    },
+    "loadout": {
+      "oneOf": [
+        {
+          "type": "object",
+          "required": ["game"],
+          "properties": {
+            "game": { "$ref": "#/$defs/id", "description": "A game loadout by asset name, such as FLoadout_0_Scavenger." },
+            "price": { "$ref": "#/$defs/price", "description": "A price in Money of the campaign's own. None: the game loadout's own price." }
+          }
+        },
+        {
+          "type": "object",
+          "required": ["id", "name"],
+          "not": { "required": ["game"] },
+          "properties": {
+            "id": { "$ref": "#/$defs/id" },
+            "name": { "type": "string", "minLength": 1 },
+            "description": { "type": ["string", "null"] },
+            "picture": { "anyOf": [{ "$ref": "#/$defs/picture" }, { "type": "null" }] },
+            "price": { "$ref": "#/$defs/price", "description": "None: free." },
+            "randomized": { "type": "boolean", "default": false },
+            "items": {
+              "type": "array",
+              "maxItems": 64,
+              "items": {
+                "type": "object",
+                "required": ["item"],
+                "properties": {
+                  "item": {
+                    "type": "string",
+                    "description": "A game item, loot table, or loot group by its content path (G17Gen3, LootTable/FLoadout_1_ShotgunTable) or content ID, or own:<id> for the mod's own item.",
+                    "pattern": "^(own:[A-Za-z0-9_]+|extref://[a-z0-9._-]+/[A-Za-z0-9_./-]+|[A-Za-z0-9_.-][A-Za-z0-9_./-]*[A-Za-z0-9_.-]|[A-Za-z0-9_.-])$"
+                  },
+                  "count": { "type": "integer", "minimum": 1, "maximum": 99, "default": 1 }
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "stage": {
+      "type": "object",
+      "required": ["level"],
+      "properties": {
+        "level": {
+          "anyOf": [
+            { "type": "string" },
+            { "type": "array", "minItems": 1, "maxItems": 8, "uniqueItems": true, "items": { "type": "string" } }
+          ],
+          "description": "A Facility level by asset name, or a list for a random pick each run with equal chances."
+        },
+        "label": { "type": ["string", "null"], "minLength": 1, "maxLength": 40 },
+        "seed": { "anyOf": [{ "const": "random" }, { "$ref": "#/$defs/seed" }], "default": "random" },
+        "extract": { "enum": ["container", "everything", "none"], "default": "container" },
+        "next": { "anyOf": [{ "const": "end" }, { "type": "integer", "minimum": 1, "maximum": 99 }] },
+        "keycardDoor": {
+          "type": ["object", "null"],
+          "required": ["to", "card"],
+          "properties": {
+            "to": { "type": "integer", "minimum": 1, "maximum": 99 },
+            "card": { "enum": ["L0", "L1", "L2", "L3", "L4", "L5", "L6", "L7", "WRH"] }
+          }
+        },
+        "loot": { "type": "object", "description": "Kept for a later TubeKit." },
+        "enemies": { "type": "object", "description": "Kept for a later TubeKit." }
+      }
+    }
+  }
+}

@@ -1,0 +1,218 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://tubekit.local/schemas/tubekit.items.v1.json",
+  "title": "TubeKit item package, format 1",
+  "description": "The shape of items.json (docs/DESIGN.md, section 12). Rules a schema cannot say (unique IDs, references, loops, sizes against files) are checked by tubekit_py.itempkg and by TubeKit itself. Unknown fields are allowed: a reader ignores them.",
+  "type": "object",
+  "required": ["format", "version", "items"],
+  "properties": {
+    "format": { "const": "tubekit.items" },
+    "version": { "type": "integer", "minimum": 1 },
+    "minReader": { "type": ["integer", "null"], "minimum": 1 },
+    "producer": { "type": ["string", "null"] },
+    "source": { "type": ["string", "null"] },
+    "materials": { "type": ["array", "null"], "items": { "$ref": "#/$defs/material" } },
+    "meshes": { "type": ["array", "null"], "items": { "$ref": "#/$defs/mesh" } },
+    "sounds": { "type": ["array", "null"], "items": { "$ref": "#/$defs/sound" } },
+    "items": { "type": "array", "items": { "$ref": "#/$defs/item" } }
+  },
+  "$defs": {
+    "path": { "type": "string", "pattern": "^(?![/])(?!.*\\\\)(?!.*:)(?!.*(^|/)\\.{1,2}(/|$))(?!.*//)[^\\u0000-\\u001f]+$" },
+    "texturePath": { "allOf": [{ "$ref": "#/$defs/path" }, { "pattern": "(?i)\\.f45t$" }] },
+    "vec2": { "type": "array", "items": { "type": "number" }, "minItems": 2, "maxItems": 2 },
+    "vec3": { "type": "array", "items": { "type": "number" }, "minItems": 3, "maxItems": 3 },
+    "quat": { "type": "array", "items": { "type": "number" }, "minItems": 4, "maxItems": 4 },
+    "color01": { "type": "array", "items": { "type": "number", "minimum": 0, "maximum": 1 }, "minItems": 3, "maxItems": 4 },
+    "contentId": { "type": "string", "pattern": "^extref://[^ ]+$" },
+    "id": { "type": "string", "pattern": "^[A-Za-z0-9_]+$" },
+    "material": {
+      "type": "object",
+      "required": ["id"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "base": { "anyOf": [{ "$ref": "#/$defs/texturePath" }, { "type": "null" }] },
+        "normal": { "anyOf": [{ "$ref": "#/$defs/texturePath" }, { "type": "null" }] },
+        "packed": { "anyOf": [{ "$ref": "#/$defs/texturePath" }, { "type": "null" }] },
+        "emissionMap": { "anyOf": [{ "$ref": "#/$defs/texturePath" }, { "type": "null" }] },
+        "color": { "anyOf": [{ "$ref": "#/$defs/color01" }, { "type": "null" }] },
+        "normalScale": { "type": ["number", "null"] },
+        "roughness": { "type": ["number", "null"], "minimum": 0, "maximum": 1 },
+        "metal": { "type": ["number", "null"], "minimum": 0, "maximum": 1 },
+        "emission": { "anyOf": [{ "type": "array", "items": { "type": "number", "minimum": 0 }, "minItems": 3, "maxItems": 4 }, { "type": "null" }] },
+        "cutout": { "type": ["number", "null"], "minimum": 0, "maximum": 1 },
+        "twoSided": { "type": ["boolean", "null"] },
+        "blend": { "enum": ["opaque", "transparent", "additive", null] },
+        "tiling": { "anyOf": [{ "$ref": "#/$defs/vec2" }, { "type": "null" }] },
+        "offset": { "anyOf": [{ "$ref": "#/$defs/vec2" }, { "type": "null" }] }
+      }
+    },
+    "mesh": {
+      "type": "object",
+      "required": ["id", "off", "len", "v", "i", "flags", "sub", "bounds"],
+      "properties": {
+        "id": { "type": "integer", "minimum": 0 },
+        "name": { "type": ["string", "null"] },
+        "off": { "type": "integer", "minimum": 0, "multipleOf": 16 },
+        "len": { "type": "integer", "minimum": 1 },
+        "v": { "type": "integer", "minimum": 1 },
+        "i": { "type": "integer", "minimum": 1 },
+        "flags": { "type": "integer", "minimum": 0, "maximum": 127 },
+        "sub": { "type": "array", "minItems": 1, "items": { "type": "array", "minItems": 2, "maxItems": 2, "items": { "type": "integer", "minimum": 0 } } },
+        "bounds": { "type": "array", "items": { "type": "number" }, "minItems": 6, "maxItems": 6 }
+      }
+    },
+    "sound": {
+      "type": "object",
+      "required": ["id", "file"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "file": { "allOf": [{ "$ref": "#/$defs/path" }, { "pattern": "(?i)\\.wav$" }] }
+      }
+    },
+    "item": {
+      "type": "object",
+      "required": ["id", "kind", "name"],
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "kind": { "type": "string", "description": "prop or attachment. Reserved: round, magazine, firearm_from_template. Any other kind is skipped by a format 1 reader." },
+        "contentId": { "anyOf": [{ "$ref": "#/$defs/contentId" }, { "type": "null" }] },
+        "name": { "type": "string", "minLength": 1 }
+      },
+      "if": { "properties": { "kind": { "enum": ["prop", "attachment"] } } },
+      "then": {
+        "required": ["nodes"],
+        "properties": {
+          "mass": { "type": ["number", "null"], "exclusiveMinimum": 0 },
+          "recoilMass": { "type": ["number", "null"], "exclusiveMinimum": 0 },
+          "drag": { "type": ["number", "null"], "minimum": 0 },
+          "angularDrag": { "type": ["number", "null"], "minimum": 0 },
+          "gravity": { "type": ["boolean", "null"] },
+          "kinematic": { "type": ["boolean", "null"] },
+          "nodes": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/node" } },
+          "toggles": { "type": ["array", "null"], "items": { "$ref": "#/$defs/toggle" } },
+          "grab": { "anyOf": [{ "$ref": "#/$defs/grab" }, { "type": "null" }] },
+          "attachment": { "anyOf": [{ "$ref": "#/$defs/attachment" }, { "type": "null" }] },
+          "sounds": { "type": ["object", "null"], "additionalProperties": { "type": ["string", "null"] } },
+          "vendo": { "anyOf": [{ "$ref": "#/$defs/vendo" }, { "type": "null" }] }
+        }
+      }
+    },
+    "node": {
+      "type": "object",
+      "required": ["name"],
+      "properties": {
+        "name": { "type": "string", "minLength": 1 },
+        "parent": { "type": ["string", "null"] },
+        "pos": { "anyOf": [{ "$ref": "#/$defs/vec3" }, { "type": "null" }] },
+        "rot": { "anyOf": [{ "$ref": "#/$defs/quat" }, { "type": "null" }] },
+        "scale": { "anyOf": [{ "$ref": "#/$defs/vec3" }, { "type": "null" }] },
+        "mesh": { "type": ["integer", "null"], "minimum": 0 },
+        "materials": { "type": ["array", "null"], "items": { "type": "string" } },
+        "castShadows": { "type": ["boolean", "null"] },
+        "colliders": { "type": ["array", "null"], "items": { "$ref": "#/$defs/collider" } },
+        "role": { "type": ["string", "null"], "description": "attachPoint, mountTrigger, muzzle, magazine, or ejection. Unknown roles are ignored with a warning." },
+        "primitive": { "enum": ["sphere", "cube", "cylinder", "quad", "capsule", null], "description": "One of Unity's built-in meshes, instead of mesh. Needs one material." },
+        "showWhen": { "type": ["string", "null"], "description": "The name of a toggle of the item: the node is shown only while it is on." },
+        "light": { "anyOf": [{ "$ref": "#/$defs/light" }, { "type": "null" }] }
+      }
+    },
+    "light": {
+      "type": "object",
+      "required": ["type"],
+      "properties": {
+        "type": { "enum": ["spot", "point"] },
+        "color": { "anyOf": [{ "type": "array", "items": { "type": "number", "minimum": 0 }, "minItems": 3, "maxItems": 4 }, { "type": "null" }] },
+        "intensity": { "type": ["number", "null"], "minimum": 0 },
+        "range": { "type": ["number", "null"], "exclusiveMinimum": 0 },
+        "spotAngle": { "type": ["number", "null"], "exclusiveMinimum": 0, "maximum": 179 },
+        "innerAngle": { "type": ["number", "null"], "minimum": 0, "maximum": 179 },
+        "shadows": { "type": ["boolean", "null"] }
+      }
+    },
+    "toggle": {
+      "type": "object",
+      "required": ["name"],
+      "properties": {
+        "name": { "type": "string", "minLength": 1 },
+        "button": { "enum": ["secondary", "primary", "trigger", null] },
+        "on": { "type": ["boolean", "null"] },
+        "whileAttached": { "type": ["boolean", "null"] },
+        "maxPress": { "type": ["number", "null"], "exclusiveMinimum": 0 },
+        "soundOn": { "type": ["string", "null"] },
+        "soundOff": { "type": ["string", "null"] }
+      }
+    },
+    "collider": {
+      "type": "object",
+      "required": ["shape"],
+      "properties": {
+        "shape": { "enum": ["box", "sphere", "capsule", "convexMesh"] },
+        "center": { "anyOf": [{ "$ref": "#/$defs/vec3" }, { "type": "null" }] },
+        "size": { "type": "array", "items": { "type": "number", "exclusiveMinimum": 0 }, "minItems": 3, "maxItems": 3 },
+        "radius": { "type": "number", "exclusiveMinimum": 0 },
+        "height": { "type": "number", "minimum": 0 },
+        "axis": { "type": ["integer", "null"], "minimum": 0, "maximum": 2 },
+        "mesh": { "type": "integer", "minimum": 0 },
+        "surface": { "type": ["string", "null"], "minLength": 1 }
+      },
+      "allOf": [
+        { "if": { "properties": { "shape": { "const": "box" } } }, "then": { "required": ["size"] } },
+        { "if": { "properties": { "shape": { "const": "sphere" } } }, "then": { "required": ["radius"] } },
+        { "if": { "properties": { "shape": { "const": "capsule" } } }, "then": { "required": ["radius", "height"] } },
+        { "if": { "properties": { "shape": { "const": "convexMesh" } } }, "then": { "required": ["mesh"] } }
+      ]
+    },
+    "grab": {
+      "type": "object",
+      "properties": {
+        "distance": { "type": ["boolean", "null"] },
+        "distanceWhileKinematic": { "type": ["boolean", "null"] },
+        "twoHanded": { "type": ["boolean", "null"] },
+        "volume": { "type": ["boolean", "null"] },
+        "pullToPalm": { "type": ["boolean", "null"] },
+        "points": { "type": ["array", "null"], "items": { "$ref": "#/$defs/grabPoint" } }
+      }
+    },
+    "grabPoint": {
+      "type": "object",
+      "required": ["copyFrom"],
+      "properties": {
+        "name": { "type": ["string", "null"], "minLength": 1 },
+        "node": { "type": ["string", "null"] },
+        "copyFrom": { "type": "string", "minLength": 1 },
+        "copyPoint": { "type": ["string", "null"] },
+        "pos": { "anyOf": [{ "$ref": "#/$defs/vec3" }, { "type": "null" }] },
+        "rot": { "anyOf": [{ "$ref": "#/$defs/quat" }, { "type": "null" }] },
+        "shape": { "enum": ["point", "edge", null] },
+        "edgeLength": { "type": ["number", "null"], "minimum": 0 },
+        "slide": { "type": ["boolean", "null"] },
+        "nearOnly": { "type": ["boolean", "null"] },
+        "hands": { "enum": ["both", "left", "right", null] },
+        "distanceMultiplier": { "type": ["number", "null"], "exclusiveMinimum": 0 },
+        "copiesAround": { "type": ["integer", "null"], "minimum": 0, "maximum": 64 },
+        "copiesAxis": { "anyOf": [{ "$ref": "#/$defs/vec3" }, { "type": "null" }] }
+      }
+    },
+    "attachment": {
+      "type": "object",
+      "properties": {
+        "kind": { "enum": ["laserlight", "optic", "grip", "muzzle", "other", null] },
+        "mounts": { "type": ["array", "null"], "minItems": 1, "items": { "type": "string", "pattern": "^(extref://[^ ]+|own:[A-Za-z0-9_]+)$" } },
+        "railFootprint": { "anyOf": [{ "$ref": "#/$defs/vec2" }, { "type": "null" }] },
+        "allowDirectGrab": { "type": ["boolean", "null"] },
+        "railSoundsFrom": { "type": ["string", "null"], "minLength": 1 }
+      }
+    },
+    "vendo": {
+      "type": "object",
+      "properties": {
+        "name": { "type": ["string", "null"], "minLength": 1 },
+        "type": { "enum": ["firearm", "magazine", "round", "attachment", "explosive", "melee", "tool", "misc", null] },
+        "folders": { "type": ["array", "null"], "items": { "type": "string", "pattern": "^(game|item|own|path):[^|]+$" } },
+        "related": { "type": ["array", "null"], "items": { "type": "string", "pattern": "^[^ ]+$" } },
+        "description": { "type": ["string", "null"] },
+        "icon": { "anyOf": [{ "allOf": [{ "$ref": "#/$defs/path" }, { "pattern": "(?i)\\.png$" }] }, { "type": "null" }] }
+      }
+    }
+  }
+}

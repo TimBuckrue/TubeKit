@@ -1,0 +1,166 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://tubekit.local/schemas/tubekit.template.v1.json",
+  "title": "TubeKit template sheet, format 1",
+  "description": "The shape of <ID>.template.json (docs/TEMPLATE_SHEET.md): where a template's parts and points are, read from the author's own game. Rules a schema cannot say (unique paths, a parent listed before its child, roles and points naming an object's path, the kind's own object required) are checked by tubekit_py.sheet and by TubeKit for Unity. Unknown fields are allowed: a reader ignores them.",
+  "type": "object",
+  "required": ["format", "version", "id", "contentId", "kind", "objects"],
+  "properties": {
+    "format": { "const": "tubekit.template" },
+    "version": { "type": "integer", "minimum": 1 },
+    "minReader": { "type": ["integer", "null"], "minimum": 1 },
+    "id": { "type": "string", "minLength": 1 },
+    "contentId": { "type": "string", "minLength": 1 },
+    "kind": { "enum": ["firearm", "magazine", "round"] },
+    "name": { "type": ["string", "null"] },
+    "tubekit": { "type": ["string", "null"] },
+    "retubed": { "type": ["string", "null"] },
+    "game": { "type": ["string", "null"] },
+    "unity": { "type": ["string", "null"] },
+    "written": { "type": ["string", "null"] },
+    "objects": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/object" } },
+    "roles": {
+      "type": ["object", "null"],
+      "propertyNames": {
+        "examples": ["frame", "slide", "bolt", "barrel", "trigger", "hammer", "safety", "selector", "slideStop", "magazineCatch",
+                     "chargingHandle", "dustCover", "stock", "recoilSpring", "extractor"]
+      },
+      "additionalProperties": { "type": "string" }
+    },
+    "points": {
+      "type": ["object", "null"],
+      "propertyNames": { "examples": ["muzzle", "action", "mainGrip", "foreGrip", "stock", "rail:<name>", "well"] },
+      "additionalProperties": { "$ref": "#/$defs/point" }
+    },
+    "values": {
+      "type": ["object", "null"],
+      "propertyNames": {
+        "examples": ["mass", "firearm.slideTravel", "firearm.recoilFactor", "firearm.inaccuracyMOA", "magazine.capacity",
+                     "magazine.visibleRounds", "magazine.stack.spacing", "magazine.stack.straight", "magazine.stack.curveRadius",
+                     "round.projectiles", "round.velocity", "round.spread", "round.inaccuracy", "round.projectile.mass",
+                     "round.projectile.diameter", "round.projectile.length"]
+      },
+      "additionalProperties": { "type": ["number", "null"] }
+    },
+    "firearm": { "$ref": "#/$defs/firearm" },
+    "magazine": { "$ref": "#/$defs/magazine" },
+    "round": { "$ref": "#/$defs/round" },
+    "problems": { "type": ["array", "null"], "items": { "type": "string" } }
+  },
+  "allOf": [
+    { "if": { "properties": { "kind": { "const": "firearm" } } }, "then": { "required": ["firearm"] } },
+    { "if": { "properties": { "kind": { "const": "magazine" } } }, "then": { "required": ["magazine"] } },
+    { "if": { "properties": { "kind": { "const": "round" } } }, "then": { "required": ["round"] } }
+  ],
+  "$defs": {
+    "vec3": { "type": "array", "items": { "type": "number" }, "minItems": 3, "maxItems": 3 },
+    "size3": { "type": "array", "items": { "type": "number", "minimum": 0 }, "minItems": 3, "maxItems": 3 },
+    "quat": { "type": "array", "items": { "type": "number" }, "minItems": 4, "maxItems": 4 },
+    "box": {
+      "type": ["object", "null"],
+      "required": ["center", "size"],
+      "properties": { "center": { "$ref": "#/$defs/vec3" }, "size": { "$ref": "#/$defs/size3" } }
+    },
+    "place": {
+      "type": ["object", "null"],
+      "required": ["pos"],
+      "properties": { "pos": { "$ref": "#/$defs/vec3" }, "rot": { "$ref": "#/$defs/quat" } }
+    },
+    "point": {
+      "type": "object",
+      "required": ["pos"],
+      "properties": {
+        "path": { "type": ["string", "null"] },
+        "pos": { "$ref": "#/$defs/vec3" },
+        "rot": { "$ref": "#/$defs/quat" },
+        "bindable": { "type": ["boolean", "null"] }
+      }
+    },
+    "object": {
+      "type": "object",
+      "required": ["name", "path"],
+      "properties": {
+        "name": { "type": "string" },
+        "path": { "type": "string" },
+        "parent": { "type": ["string", "null"] },
+        "pos": { "$ref": "#/$defs/vec3" },
+        "rot": { "$ref": "#/$defs/quat" },
+        "scale": { "$ref": "#/$defs/vec3" },
+        "active": { "type": ["boolean", "null"] },
+        "drawn": { "type": ["boolean", "null"] },
+        "byName": { "type": ["boolean", "null"] },
+        "box": { "$ref": "#/$defs/box" },
+        "colliders": { "type": ["array", "null"], "items": { "$ref": "#/$defs/collider" } }
+      }
+    },
+    "collider": {
+      "type": "object",
+      "required": ["shape"],
+      "properties": {
+        "shape": { "enum": ["box", "sphere", "capsule", "mesh"] },
+        "center": { "$ref": "#/$defs/vec3" },
+        "size": { "$ref": "#/$defs/size3" },
+        "radius": { "type": "number", "minimum": 0 },
+        "height": { "type": "number", "minimum": 0 },
+        "axis": { "enum": [0, 1, 2, null] },
+        "box": { "$ref": "#/$defs/box" },
+        "convex": { "type": ["boolean", "null"] },
+        "trigger": { "type": ["boolean", "null"] },
+        "enabled": { "type": ["boolean", "null"] }
+      },
+      "allOf": [
+        { "if": { "properties": { "shape": { "const": "box" } } }, "then": { "required": ["size"] } },
+        { "if": { "properties": { "shape": { "const": "sphere" } } }, "then": { "required": ["radius"] } },
+        { "if": { "properties": { "shape": { "const": "capsule" } } }, "then": { "required": ["radius", "height"] } }
+      ]
+    },
+    "texts": { "type": ["array", "null"], "items": { "type": "string" } },
+    "firearm": {
+      "type": "object",
+      "properties": {
+        "class": { "type": ["string", "null"] },
+        "action": { "type": ["string", "null"] },
+        "fireModes": { "$ref": "#/$defs/texts" },
+        "calibers": { "$ref": "#/$defs/texts" },
+        "fits": { "$ref": "#/$defs/texts" },
+        "actionMoves": { "$ref": "#/$defs/texts" },
+        "muzzleMoves": { "$ref": "#/$defs/texts" }
+      }
+    },
+    "magazine": {
+      "type": "object",
+      "properties": {
+        "fit": { "type": ["string", "null"] },
+        "calibers": { "$ref": "#/$defs/texts" },
+        "container": { "type": ["string", "null"] },
+        "arrangement": { "type": ["string", "null"] },
+        "containers": { "type": ["integer", "null"], "minimum": 0 },
+        "topRound": { "$ref": "#/$defs/place" },
+        "perRound": { "$ref": "#/$defs/place" },
+        "follower": { "type": ["string", "null"] },
+        "spring": { "type": ["string", "null"] },
+        "shownRounds": { "$ref": "#/$defs/texts" },
+        "stacks": {
+          "type": ["array", "null"],
+          "items": { "type": "array", "items": { "type": "object", "required": ["pos"],
+                                                 "properties": { "pos": { "$ref": "#/$defs/vec3" }, "rot": { "$ref": "#/$defs/quat" } } } }
+        }
+      }
+    },
+    "round": {
+      "type": "object",
+      "properties": {
+        "caliber": { "type": ["string", "null"] },
+        "projectile": { "type": ["string", "null"] },
+        "live": { "$ref": "#/$defs/texts" },
+        "spent": { "$ref": "#/$defs/texts" },
+        "liveBox": { "$ref": "#/$defs/box" },
+        "spentBox": { "$ref": "#/$defs/box" },
+        "pressurePSI": { "type": ["number", "null"] },
+        "recoilMultiplier": { "type": ["number", "null"] },
+        "damageMultiplier": { "type": ["number", "null"] },
+        "dragMultiplier": { "type": ["number", "null"] }
+      }
+    }
+  }
+}

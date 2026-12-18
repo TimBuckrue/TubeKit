@@ -1,0 +1,221 @@
+# The template sheet format, version 1
+
+A round, a magazine, or a gun of an item package is made from a game item, its template (see
+[Items made from a template](ITEM_PACKAGE.md#items-made-from-a-template)). You build the model in your own tool and bind
+its nodes to the template's parts and points, but you cannot see the template: a package and a mod hold nothing of the
+game. A **template sheet** tells you where the template's parts and points are, in numbers, read from your own game.
+
+A sheet holds boxes and numbers only: no mesh, no texture, and no sound. It describes your own game, so it stays on your
+PC. Never commit it, and never ship it: the packagers refuse a mod with a sheet in it.
+
+## Making sheets
+
+```text
+tubekit.py templates --ids G17Gen3,GPistol_9mm_17rd_Magazine
+tubekit.py templates --for items
+```
+
+The command starts the game on the desktop for a minute or two, writes the sheets, and closes the game. `--ids` takes
+game item IDs, separated by commas. `--for` takes a package folder and makes a sheet for every template its
+`items.json` names. Both may be given.
+
+Each template gets two files:
+
+| File | What it is |
+| --- | --- |
+| `<ID>.template.json` | The sheet, in the format below. TubeKit for Unity draws it behind your model. |
+| `<ID>.md` | The same as tables, for authors who do not use Unity: the parts with their roles and boxes, the points, and the values. |
+
+They go to `--out`, or by default to `UserSettings\TubeKit\templates` in a Unity project (Unity keeps that folder out
+of a repository), and anywhere else to `TubeKit\templates\<RETUBED version>_<game build>` in your user folder, beside the
+content listing. An ID that is not in the game, or is not a gun, a magazine, or a round, gets no sheet and one line
+that says why. The others are written. The exit status is 0 only when every ID got its sheet.
+
+The roles and points of a sheet are found by the same code that binds a package's nodes in the game, so a sheet cannot
+disagree with what a binding finds. Make the sheets again after a game update.
+
+## Units and frames
+
+- Meters, kilograms, and degrees. MOA for accuracy.
+- Vectors are `[x, y, z]`. Rotations are quaternions `[x, y, z, w]` in Unity's space.
+- Every place is in the template's root frame: the item's own frame, where a package's nodes are built. x is right,
+  y is up, and z is forward (the muzzle of a gun, the bullet of a round).
+- An object's `box` is its drawn mesh's bounds in the object's own frame. Place it with the object's `pos`, `rot`, and
+  `scale` to draw it as a turned box.
+
+## An example
+
+A made-up pistol, cut down to a few objects:
+
+```json
+{
+  "format": "tubekit.template",
+  "version": 1,
+  "id": "SamplePistol",
+  "contentId": "extref://footlong.base/SamplePistol",
+  "kind": "firearm",
+  "name": "Sample Pistol",
+  "tubekit": "0.4.0",
+  "retubed": "0.2.15",
+  "game": "v000000",
+  "unity": "6000.3.3f1",
+  "written": "2026-12-16T00:00:00Z",
+  "objects": [
+    { "name": "SamplePistol", "path": "", "parent": null },
+    { "name": "Slide", "path": "Slide", "parent": "", "pos": [0, 0.03, 0.02], "drawn": true,
+      "box": { "center": [0, 0, 0], "size": [0.026, 0.03, 0.19] } },
+    { "name": "_Muzzle", "path": "_Muzzle", "parent": "", "pos": [0, 0.028, 0.096] },
+    { "name": "_Phys", "path": "_Phys", "parent": "",
+      "colliders": [ { "shape": "box", "center": [0, 0.01, 0.01], "size": [0.03, 0.04, 0.2] } ] }
+  ],
+  "roles": { "frame": "", "slide": "Slide" },
+  "points": {
+    "muzzle": { "path": "_Muzzle", "pos": [0, 0.028, 0.096], "rot": [0, 0, 0, 1], "bindable": true }
+  },
+  "values": { "mass": 0.7, "firearm.slideTravel": 0.03, "firearm.recoilFactor": 1, "firearm.inaccuracyMOA": 1.5 },
+  "firearm": {
+    "class": "SelfLoadingFirearm",
+    "action": "ShortRecoil",
+    "fireModes": ["SemiAuto", "Safe"],
+    "calibers": ["extref://footlong.base/RoundType_Sample9"],
+    "fits": ["extref://footlong.base/RC_Magazine_Sample"]
+  },
+  "problems": []
+}
+```
+
+The package binds a node to the slide with `{ "role": "slide", "node": "MySlide" }` or `{ "part": "Slide", ... }`,
+and moves the muzzle with `"points": { "muzzle": "MyMuzzle" }`.
+
+## Every field
+
+A field not marked required has the default shown. `null` is the same as a missing field.
+
+### The top level
+
+| Field | Rule |
+| --- | --- |
+| `format` | Required. Exactly `"tubekit.template"`. |
+| `version` | Required. A whole number, 1 or more. |
+| `minReader` | A whole number, 1 or more. Default 1. A reader refuses a sheet whose `minReader` is above its own version. |
+| `id` | Required. The template's item ID, as a package's `template` field names it. |
+| `contentId` | Required. Its full content ID. |
+| `kind` | Required. `firearm`, `magazine`, or `round`. |
+| `name` | The name the game shows. Default empty. |
+| `tubekit`, `retubed`, `game`, `unity`, `written` | Text or null: the TubeKit, RETUBED, game build, and Unity the sheet was read with, and when (UTC). |
+| `objects` | Required. Every object of the template, the root first. |
+| `roles` | An object from a role to an object's `path`. Default empty. |
+| `points` | An object from a point's name to a point. Default empty. |
+| `values` | An object from a package field to its present value in the template, or null when the template has none. Default empty. |
+| `firearm`, `magazine`, `round` | The kind's own object, required for that kind. |
+| `problems` | A list of text: what TubeKit could not read on this template. Default empty. |
+
+Fields a reader does not know are ignored, and so are the objects of the other kinds.
+
+### An object
+
+| Field | Rule |
+| --- | --- |
+| `name` | Required. The object's name. A package's `firearm.parts[].part` names an object by it. |
+| `path` | Required. Unique. `""` for the root, then the names from the root down, such as `"Slide/Extractor"`. A second sibling of one name gets `#2` after its name in the path, a third `#3`. |
+| `parent` | The parent's `path`. Null for the root, required for every other object, and listed before it. |
+| `pos`, `rot`, `scale` | The place in the root's frame. Defaults `[0, 0, 0]`, `[0, 0, 0, 1]`, and `[1, 1, 1]`. `rot` has length 1, within 0.01. |
+| `active` | True or false: the object is switched on in the template. Default true. |
+| `drawn` | True or false: the object draws, switched on with its parents. Default false. |
+| `byName` | True or false: a binding by this object's name finds this object. False when another object of the same name comes first, so bind that part by its role. Default true. |
+| `box` | The drawn mesh's bounds in the object's own frame, or null: `center` and `size`, 3 numbers each, the size 0 or more. |
+| `colliders` | A list, in the object's own frame. Default empty. |
+
+### A collider
+
+| Field | Rule |
+| --- | --- |
+| `shape` | Required. `box`, `sphere`, `capsule`, or `mesh`. |
+| `center` | 3 numbers. Default `[0, 0, 0]`. |
+| `size` | A box's. Required, 3 numbers, 0 or more. |
+| `radius` | A sphere's or capsule's. Required, 0 or more. |
+| `height` | A capsule's. Required, 0 or more. |
+| `axis` | A capsule's: 0, 1, or 2 for x, y, or z. Default 1. |
+| `box` | A mesh's: its bounds, as an object's `box`, or null. |
+| `convex` | A mesh's: true or false. Default false. |
+| `trigger` | True for a trigger, false for a solid collider. Default false. |
+| `enabled` | True or false. Default true. |
+
+### Roles and points
+
+`roles` names the object each role of `firearm.parts[].role` finds: `frame`, `slide`, `bolt`, `barrel`, `trigger`,
+`hammer`, `safety`, `selector`, `slideStop`, `magazineCatch`, `chargingHandle`, `dustCover`, `stock`, `recoilSpring`,
+and `extractor`. A role the template does not have is left out. One object may have two roles.
+
+A point:
+
+| Field | Rule |
+| --- | --- |
+| `path` | The object at the point, or null. |
+| `pos`, `rot` | Required `pos`, and `rot` with the default `[0, 0, 0, 1]`, in the root's frame. |
+| `bindable` | True when a package's `firearm.points` can move it. Default false. |
+
+A gun's points are `muzzle`, `action` (the chamber), `mainGrip`, `foreGrip`, `stock`, and `rail:<name>` for each
+attachment mount, all bindable, and `well`, the magazine well, which moves with `action` and cannot be bound itself. A
+magazine's and a round's sheets have no points: a magazine's top round is in `magazine.topRound`.
+
+### Values
+
+Each key is the package field it is for, and each value the template's number now: what a package that leaves the field
+out keeps.
+
+| Kind | Fields |
+| --- | --- |
+| Every kind | `mass` |
+| A gun | `firearm.slideTravel`, `firearm.recoilFactor`, `firearm.inaccuracyMOA` |
+| A magazine | `magazine.capacity`, `magazine.visibleRounds`, `magazine.stack.spacing`, `magazine.stack.straight`, `magazine.stack.curveRadius` (null for a straight stack) |
+| A round | `round.projectiles`, `round.velocity`, `round.spread`, `round.inaccuracy`, `round.projectile.mass`, `round.projectile.diameter`, `round.projectile.length` |
+
+A field that is a factor, such as `round.pressureScale`, multiplies a number of the kind's own object below.
+
+### `firearm`
+
+| Field | Rule |
+| --- | --- |
+| `class` | The gun's class. A template must be a `SelfLoadingFirearm`. |
+| `action` | The gun's action, or null. |
+| `fireModes` | The gun's firing modes, then its selector's other positions, such as `SemiAuto`, `FullAuto`, and `Safe`. |
+| `calibers`, `fits` | The calibers its chamber takes and the magazine fits its well takes, as full content IDs. |
+| `actionMoves` | The paths the `action` point moves by its offset, each with all below it: the chamber, the slide or bolt, the moving barrels, every magazine well with its triggers and releases, and the muzzle with its mount. Only the topmost of them are listed. When the package also has a `muzzle` point, the muzzle and its mount go to that point instead. Default empty. |
+| `muzzleMoves` | The paths the `muzzle` point moves: the muzzle, then its mount. A mount below the muzzle goes with it, and one elsewhere keeps its place against the muzzle. Default empty. |
+
+### `magazine`
+
+| Field | Rule |
+| --- | --- |
+| `fit`, `calibers` | Its magazine fit and the calibers it takes, as full content IDs. |
+| `container`, `arrangement` | What kind of container it is, and how its rounds stack. |
+| `containers` | How many round lists it has. The values are the first one's. Default 1. |
+| `topRound` | The top round's place, `pos` and `rot`, or null. A template fit keeps it: the gun's bolt is set for it. |
+| `perRound` | The place added once per round below the top, as `magazine.stack.perRound` sets it, or null. |
+| `follower`, `spring` | The paths of the follower and the spring, or null. |
+| `shownRounds` | The paths of the rounds the template draws in the magazine itself (not loaded rounds, and not part of its body). Default empty. |
+| `stacks` | One list per round list: the places of its first rounds, top first, as the game places them in a magazine that holds 6 rounds (or its capacity, when that is less). Each place is `pos` and `rot`. Default empty. |
+
+### `round`
+
+| Field | Rule |
+| --- | --- |
+| `caliber`, `projectile` | Its caliber and its projectile, as full content IDs, or null. |
+| `live`, `spent` | The paths of the objects drawn on a live round and on a spent case. |
+| `liveBox`, `spentBox` | The box around all that the live round, or the spent case, draws, in the root's frame, or null. |
+| `pressurePSI` | The peak pressure that `round.pressureScale` multiplies, or null. |
+| `recoilMultiplier` | The number that `round.recoilScale` multiplies, or null. |
+| `damageMultiplier`, `dragMultiplier` | The projectile's numbers that `round.projectile.damageScale` and `.dragScale` multiply, or null. |
+
+## Mistakes
+
+A reader refuses a sheet with its first mistake, in one sentence that says where and what, such as
+`objects[3].parent: must name an object listed before it.` or `values.mass: must be a number or null.` Text that is
+not valid JSON, or has a key twice in one object, is a mistake of the whole file.
+
+## Readers
+
+- `python -m tubekit_py.sheet <file>` checks a sheet with `python\tubekit_py\sheet.py`, which TubeKit's tools use too.
+- TubeKit for Unity reads it with the same rules and messages.
+- The JSON schema is [schemas/tubekit.template.v1.json](schemas/tubekit.template.v1.json).

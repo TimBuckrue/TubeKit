@@ -1,0 +1,143 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://tubekit.local/schemas/tubekit.hand.v1.json",
+  "title": "TubeKit hand sheet, format 1",
+  "description": "The shape of hand.json (docs/HAND_SHEET.md): TubeKit's hand joints with their rest places and the mirror rule, the hand models, and the items, read from the author's own game. Rules a schema cannot say (each joint's name, parent, and finger in TubeKit's order, unique model and item IDs, each joint once in a hand's bones, a model's entry matching its .handmesh file) are checked by tubekit_py.handsheet and by TubeKit for Unity. Unknown fields are allowed: a reader ignores them.",
+  "type": "object",
+  "required": ["format", "version", "skeleton", "complete"],
+  "properties": {
+    "format": { "const": "tubekit.hand" },
+    "version": { "type": "integer", "minimum": 1 },
+    "minReader": { "type": ["integer", "null"], "minimum": 1 },
+    "tubekit": { "type": ["string", "null"] },
+    "retubed": { "type": ["string", "null"] },
+    "game": { "type": ["string", "null"] },
+    "unity": { "type": ["string", "null"] },
+    "written": { "type": ["string", "null"] },
+    "asked": { "description": "What the command asked for. Readers ignore it." },
+    "skeleton": { "$ref": "#/$defs/skeleton" },
+    "models": { "type": ["array", "null"], "items": { "$ref": "#/$defs/model" } },
+    "items": { "type": ["array", "null"], "items": { "$ref": "#/$defs/item" } },
+    "problems": { "type": ["array", "null"], "items": { "type": "string" } },
+    "complete": { "const": true }
+  },
+  "$defs": {
+    "vec3": { "type": "array", "items": { "type": "number" }, "minItems": 3, "maxItems": 3 },
+    "quat": { "type": "array", "items": { "type": "number" }, "minItems": 4, "maxItems": 4 },
+    "side": {
+      "type": "object",
+      "description": "One hand's 26 joints in TubeKit's joint order, each relative to its parent joint (the wrist's to the grab point).",
+      "required": ["pos", "rot"],
+      "properties": {
+        "pos": { "type": "array", "items": { "$ref": "#/$defs/vec3" }, "minItems": 26, "maxItems": 26 },
+        "rot": { "type": "array", "items": { "$ref": "#/$defs/quat" }, "minItems": 26, "maxItems": 26 }
+      }
+    },
+    "joint": {
+      "type": "object",
+      "required": ["name", "finger"],
+      "properties": {
+        "name": {
+          "enum": ["palm", "wrist", "thumb1", "thumb2", "thumb3", "thumb4", "index1", "index2", "index3", "index4", "index5",
+                   "middle1", "middle2", "middle3", "middle4", "middle5", "ring1", "ring2", "ring3", "ring4", "ring5",
+                   "little1", "little2", "little3", "little4", "little5"]
+        },
+        "game": { "type": ["string", "null"] },
+        "parent": { "type": ["string", "null"] },
+        "finger": { "enum": ["palm", "thumb", "index", "middle", "ring", "little"] }
+      }
+    },
+    "skeleton": {
+      "type": "object",
+      "required": ["joints", "rest", "mirror"],
+      "properties": {
+        "joints": { "type": "array", "items": { "$ref": "#/$defs/joint" }, "minItems": 26, "maxItems": 26 },
+        "rest": {
+          "type": "object",
+          "required": ["left", "right"],
+          "properties": { "left": { "$ref": "#/$defs/side" }, "right": { "$ref": "#/$defs/side" } }
+        },
+        "mirror": {
+          "type": "object",
+          "required": ["pos", "rot"],
+          "properties": {
+            "pos": { "type": "array", "items": { "enum": [1, -1] }, "minItems": 3, "maxItems": 3 },
+            "rot": { "type": "array", "items": { "enum": [1, -1] }, "minItems": 4, "maxItems": 4 }
+          }
+        }
+      }
+    },
+    "material": {
+      "type": "object",
+      "properties": {
+        "name": { "type": ["string", "null"] },
+        "shader": { "type": ["string", "null"] },
+        "color": { "oneOf": [{ "type": "array", "items": { "type": "number" }, "minItems": 4, "maxItems": 4 }, { "type": "null" }] },
+        "metallic": { "type": ["number", "null"] },
+        "smoothness": { "type": ["number", "null"] },
+        "texture": { "type": ["string", "null"] },
+        "baseMap": { "$ref": "#/$defs/map" },
+        "normalMap": { "$ref": "#/$defs/map" },
+        "normalScale": { "type": ["number", "null"] },
+        "normalFrom": { "type": ["string", "null"] },
+        "packedMap": { "$ref": "#/$defs/map" },
+        "packedChannels": {
+          "oneOf": [
+            { "type": "array", "minItems": 4, "maxItems": 4, "items": { "enum": ["occlusion", "roughness", "smoothness", "metal", null] } },
+            { "type": "null" }
+          ]
+        },
+        "packedScale": { "oneOf": [{ "type": "array", "items": { "type": "number" }, "minItems": 4, "maxItems": 4 }, { "type": "null" }] },
+        "properties": { "type": ["object", "null"], "additionalProperties": { "type": "string" } }
+      }
+    },
+    "map": {
+      "description": "A PNG file in the sheet's folder, or null.",
+      "oneOf": [
+        { "type": "string", "pattern": "^[^./\\\\:][^/\\\\:]*\\.[hH][aA][nN][dD]\\.[pP][nN][gG]$" },
+        { "type": "null" }
+      ]
+    },
+    "hand": {
+      "type": ["object", "null"],
+      "required": ["vertices", "triangles", "submeshes", "bones"],
+      "properties": {
+        "mesh": { "type": ["string", "null"] },
+        "vertices": { "type": "integer", "minimum": 1 },
+        "triangles": { "type": "integer", "minimum": 0 },
+        "submeshes": { "type": "integer", "minimum": 1 },
+        "bones": { "type": "array", "minItems": 1, "items": { "type": ["string", "null"] } },
+        "rootScale": { "oneOf": [{ "$ref": "#/$defs/vec3" }, { "type": "null" }] },
+        "jointScales": { "oneOf": [{ "type": "array", "items": { "$ref": "#/$defs/vec3" }, "minItems": 26, "maxItems": 26 }, { "type": "null" }] },
+        "materials": { "type": ["array", "null"], "items": { "$ref": "#/$defs/material" } },
+        "read": { "type": ["string", "null"] }
+      }
+    },
+    "model": {
+      "type": "object",
+      "required": ["id", "file"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "name": { "type": ["string", "null"] },
+        "item": { "type": ["string", "null"] },
+        "bare": { "type": ["boolean", "null"] },
+        "worn": { "enum": ["left", "right", "both", null] },
+        "file": { "type": "string", "pattern": "^[^./\\\\:][^/\\\\:]*\\.[hH][aA][nN][dD][mM][eE][sS][hH]$" },
+        "left": { "$ref": "#/$defs/hand" },
+        "right": { "$ref": "#/$defs/hand" }
+      }
+    },
+    "item": {
+      "type": "object",
+      "required": ["id", "file"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "contentId": { "type": ["string", "null"] },
+        "name": { "type": ["string", "null"] },
+        "file": { "type": "string", "pattern": "^[^./\\\\:][^/\\\\:]*\\.[hH][aA][nN][dD][iI][tT][eE][mM]\\.[jJ][sS][oO][nN]$" },
+        "grabPoints": { "type": ["integer", "null"], "minimum": 0 },
+        "alternates": { "type": ["integer", "null"], "minimum": 0 }
+      }
+    }
+  }
+}

@@ -1,0 +1,101 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://tubekit.local/schemas/tubekit.handitem.v1.json",
+  "title": "TubeKit hand sheet item, format 1",
+  "description": "The shape of <item>.handitem.json (docs/HAND_SHEET.md): a game item's grab points, each with its place, its settings, and its hand shapes for both hands, read from the author's own game. Rules a schema cannot say (unique paths, subposes naming other alternates of the same grab point, each finger once in a mask, rotations of length 1) are checked by tubekit_py.handsheet and by TubeKit for Unity. Unknown fields are allowed: a reader ignores them.",
+  "type": "object",
+  "required": ["format", "version", "id", "contentId"],
+  "properties": {
+    "format": { "const": "tubekit.handitem" },
+    "version": { "type": "integer", "minimum": 1 },
+    "minReader": { "type": ["integer", "null"], "minimum": 1 },
+    "id": { "type": "string", "minLength": 1 },
+    "contentId": { "type": "string", "minLength": 1 },
+    "name": { "type": ["string", "null"] },
+    "tubekit": { "type": ["string", "null"] },
+    "retubed": { "type": ["string", "null"] },
+    "game": { "type": ["string", "null"] },
+    "unity": { "type": ["string", "null"] },
+    "written": { "type": ["string", "null"] },
+    "grabPoints": { "type": ["array", "null"], "items": { "$ref": "#/$defs/grabPoint" } },
+    "problems": { "type": ["array", "null"], "items": { "type": "string" } }
+  },
+  "$defs": {
+    "vec3": { "type": "array", "items": { "type": "number" }, "minItems": 3, "maxItems": 3 },
+    "quat": { "type": "array", "items": { "type": "number" }, "minItems": 4, "maxItems": 4 },
+    "side": {
+      "type": ["object", "null"],
+      "description": "One hand's 26 joints in TubeKit's joint order, each relative to its parent joint (the wrist's to the grab point).",
+      "required": ["pos", "rot"],
+      "properties": {
+        "pos": { "type": "array", "items": { "$ref": "#/$defs/vec3" }, "minItems": 26, "maxItems": 26 },
+        "rot": { "type": "array", "items": { "$ref": "#/$defs/quat" }, "minItems": 26, "maxItems": 26 }
+      }
+    },
+    "shape": {
+      "type": ["object", "null"],
+      "properties": {
+        "asset": { "type": ["string", "null"] },
+        "left": { "$ref": "#/$defs/side" },
+        "right": { "$ref": "#/$defs/side" }
+      }
+    },
+    "blend": {
+      "type": ["object", "null"],
+      "required": ["id"],
+      "properties": {
+        "id": { "type": "string" },
+        "enabled": { "type": ["boolean", "null"] },
+        "hands": { "enum": ["both", "left", "right", "none"] },
+        "type": { "type": ["string", "null"] },
+        "inputKey": { "type": ["string", "null"] },
+        "value": { "type": ["number", "null"] },
+        "influence": { "type": ["number", "null"] },
+        "smoothing": { "type": ["number", "null"] },
+        "holdPoseInfluence": { "type": ["number", "null"] },
+        "holdPoseSmoothing": { "type": ["number", "null"] },
+        "mask": {
+          "oneOf": [
+            { "type": "array", "items": { "enum": ["palm", "thumb", "index", "middle", "ring", "little"] } },
+            { "type": "null" }
+          ]
+        }
+      }
+    },
+    "alternate": {
+      "type": "object",
+      "properties": {
+        "blend": { "$ref": "#/$defs/blend" },
+        "subpose": { "type": ["boolean", "null"] },
+        "subposes": { "type": ["array", "null"], "items": { "type": "integer", "minimum": 0 } },
+        "shape": { "$ref": "#/$defs/shape" }
+      }
+    },
+    "grabPoint": {
+      "type": "object",
+      "required": ["name", "path"],
+      "properties": {
+        "name": { "type": "string" },
+        "path": { "type": "string" },
+        "pos": { "$ref": "#/$defs/vec3" },
+        "rot": { "$ref": "#/$defs/quat" },
+        "scale": { "$ref": "#/$defs/vec3" },
+        "active": { "type": ["boolean", "null"] },
+        "enabled": { "type": ["boolean", "null"] },
+        "mainGrip": { "type": ["boolean", "null"] },
+        "settings": {
+          "type": ["object", "null"],
+          "description": "The grab point's own settings as the game holds them. Readers keep them as they are.",
+          "propertyNames": {
+            "examples": ["shape", "length", "allowFlip", "flipAxis", "allowSliding", "rotationRounding", "boxSize", "boxMargin",
+                         "hands", "poseMatching", "holdPoseInfluence", "controllerReference", "controllerOffsetLeft",
+                         "controllerOffsetRight", "twoHanded", "advancedEaseIn", "rotationWeighting", "grabDistanceMul",
+                         "useGrabVolume", "grabVolumeFilter", "isolateInteraction"]
+          }
+        },
+        "main": { "$ref": "#/$defs/shape" },
+        "alternates": { "type": ["array", "null"], "items": { "$ref": "#/$defs/alternate" } }
+      }
+    }
+  }
+}

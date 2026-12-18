@@ -1,0 +1,142 @@
+<!-- kind: tutorial -->
+# Make a Unity project for your mod
+
+A new project with TubeKit for Unity, set up and pointed at RETUBED.
+
+## What you will make
+
+A Unity project in `C:\RailKit` with TubeKit for Unity in it, and a first mod, **Rail Kit**, with three sample items:
+a box, a rail cover, and a rail light. The TubeKit window knows where RETUBED is and has read the IDs of the game's
+items. A project is a folder Unity works in: your models, materials, and items live there. One project can hold
+several mods.
+
+## What you need
+
+- [Turn mods on and install TubeKit](start-install-tubekit.md), done once.
+- [Install Unity](start-install-unity.md), done once.
+- The game closed.
+
+## Steps
+
+### Make the project
+
+1. Press the Windows key, type `PowerShell`, and press Enter.
+
+   A PowerShell window opens. PowerShell is Windows' own window for typing commands. Its line starts with `PS`.
+
+2. Copy the two lines below. Change `C:\RETUBED` in the first line if your RETUBED folder is somewhere else. Right-click
+   in the PowerShell window to paste them, and press Enter.
+
+   ```powershell
+   $R = 'C:\RETUBED'
+   & "$R\app\python\python.exe" "$R\recompdata\mods\BepInEx\plugins\H3VR2-TubeKit\tools\tubekit.py" unity-new C:\RailKit --name "Rail Kit"
+   ```
+
+   The first line remembers your RETUBED folder as `$R`. The second runs TubeKit's tool `unity-new` with RETUBED's own
+   Python. `C:\RailKit` is the project's folder: a new folder, or an empty one. `Rail Kit` is your mod's name.
+   PowerShell shows:
+
+   ```text
+   New Unity project in C:\RailKit.
+   Open it with Unity 6000.3.3f1.
+   Then choose TubeKit > Set Up Project.
+   ```
+
+   You do not choose Set Up Project by hand: Unity offers it in step 6.
+
+### Open it in Unity
+
+3. Start Unity Hub and press **Projects** on the left.
+
+   The list of your projects shows. It may be empty.
+
+4. Press the arrow beside **Add** and choose **Add project from disk**. Choose the folder `C:\RailKit` and press
+   **Open**.
+
+   **RailKit** is in the list, with 6000.3.3f1 as its editor version.
+
+5. Click **RailKit** in the list.
+
+   Unity starts and opens the project. The first time, it takes a few minutes: Unity imports its packages and
+   TubeKit for Unity.
+
+6. A box titled **TubeKit** says "This project has no render pipeline. Set Up Project makes a URP asset, sets linear
+   color, and adds a sample mod." Press **Set Up Project**.
+
+   Unity sets the project up the way the game draws, and makes the sample mod. The TubeKit window opens on
+   **Rail Kit**.
+
+   ![The top of the TubeKit window: the profile row marked 1, the line with the RETUBED folder and its Change button marked 2, and the line of the game content list marked 3](img/start-unity-project-checklist.png)
+
+   The picture shows the window at the end of this page. The profile row (1 in the picture) shows **Rail Kit**. A
+   profile is the file that holds one mod: its name, author, version, and its items.
+
+7. Find the four parts of Unity's window around the TubeKit window.
+
+   - The **Hierarchy**, on the left: what is in the open scene. A scene is the space you place objects in to look at
+     them. A new project's scene holds a camera and a light.
+   - The **Scene view**, in the middle: the scene drawn in 3D.
+   - The **Inspector**, on the right: the settings of what you selected.
+   - The **Project** window, at the bottom: the files of your project. Its `Assets` folder holds everything you make.
+
+   Unity's own menus are at the top of its window: **File**, **Edit**, **Assets**, **GameObject**, and the rest, with
+   **TubeKit** among them.
+
+### Point it at RETUBED
+
+8. In the TubeKit window, the first line of the checklist under the profile row says "Choose the RETUBED folder, the
+   one with RETUBED.exe." Press **Choose...** at the end of that line.
+
+   A folder picker titled **RETUBED Folder** opens.
+
+9. Choose `C:\RETUBED`, the folder with `RETUBED.exe` in it, and press **Select Folder**.
+
+   The line says **RETUBED at C:\RETUBED**, with a check mark before it and **Change...** after it (2 in the
+   picture). TubeKit keeps the folder for your user on this PC, for every project.
+
+### Read the game's IDs
+
+10. The next line says "No game content list. ID fields have no search lists." Press **Refresh** at the end of it.
+
+    A box titled **Refresh Game Content List** says "The game starts on the desktop for about 20 seconds to list its
+    content."
+
+11. Press **Refresh**.
+
+    The game starts in a window, without sound, and closes by itself. The Output at the bottom of the TubeKit window
+    shows what the tool prints, and ends with `The content list has N items.`, where N is a number. The checklist
+    line says **Game content list:** and that number (3 in the picture).
+
+    The content list holds the IDs of the game's items, VendO folders, surfaces, and mount types. Fields that take an
+    ID now have a search button beside them. The list describes your own game, stays in this project's
+    `UserSettings` folder, and never goes into your mod.
+
+### See the sample mod
+
+12. In the Project window, open `Assets`, then `Rail Kit`, then `Items`.
+
+    The folder holds three prefabs, **Box**, **Rail Cover**, and **Rail Light**, and their materials. A prefab is an
+    object saved as a file, with everything on it. Each of these is one item of your mod. `Rail Kit` beside `Items`
+    is the profile.
+
+## Check it worked
+
+The TubeKit window shows **Rail Kit** in its profile row, **RETUBED at C:\RETUBED** and **Game content list:** with
+check marks in the checklist, and three rows under **Items**, one per sample item. Each row starts with a green check
+mark, then the item's ID and its name: `Box`, `RailCover`, and `RailLight`.
+
+## If it did not work
+
+| You see | Do this |
+| --- | --- |
+| `C:\RailKit is not empty. Give a new folder.` | The folder exists and holds files. Use another folder in step 2, such as `C:\RailKit2`. |
+| PowerShell says it cannot find `python.exe` or `tubekit.py` | The first line names the wrong folder, or TubeKit is not installed. Check the folder, and do [Turn mods on and install TubeKit](start-install-tubekit.md). |
+| No **TubeKit** box in step 6 | Choose **TubeKit > Set Up Project** in Unity's menu. It does the same. |
+| The checklist says `TubeKit is not installed in RETUBED. Install it on the Mods page.` | The chosen RETUBED has no TubeKit. Install it, or press **Change...** and choose the RETUBED you installed it in. |
+| A box named **Packages with Errors** when the project opens | Unity 6000.3 shows it on some PCs, also in projects without TubeKit. Press **Dismiss**. |
+
+## Next
+
+- [Your first mod, start to finish](start-first-mod.md): an item of your own, from this project to the game.
+- [A tour of the TubeKit window](start-tubekit-window.md): every part of the window.
+- [Make a project](../UNITY.md#make-a-project) in TubeKit for Unity's manual: every detail of the project.
