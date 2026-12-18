@@ -15,7 +15,7 @@ goes the same way.
 
 - [Make a Unity project for your mod](start-unity-project.md), done once. The project is open in Unity, and the
   TubeKit window shows **Rail Kit**.
-- For steps 13 to 18: your headset and its VR app running, as for playing. Without a headset, see
+- For steps 13 to 20: your headset and its VR app running, as for playing. Without a headset, see
   [Check it worked](#check-it-worked) for a test on the desktop.
 
 ## Steps
@@ -119,21 +119,39 @@ goes the same way.
     The Indoor Range loads. It is a sandbox level, a level for trying items out, and its VendO lists mod items. The
     Hub's own VendO does not.
 
-15. Go to the VendO, open its item spawner, and open the folder **Tools and Toys**.
+15. Go to the VendO, the vending machine with a screen, and look at its screen.
 
-    The folder lists **Crate**, with a picture of it that TubeKit drew in the game.
+    The screen says **VENDOS** at the top and shows five app buttons, each drawn as its name: **SPAWNR**,
+    **HIFIVR**, **CONFIGUR**, **WIENRPEDIA**, and **RECYCLR**.
 
-    ![The VendO's item spawner open on the crate in Tools and Toys, with the crate's page marked 1 and the Spawn button marked 2](img/start-first-mod-crate-in-vendo.jpg)
+    ![The VendO's first page, VENDOS, with its five app buttons and SPAWNR marked 1](img/start-first-mod-vendo-first-page.jpg)
 
-16. Press **Crate**.
+16. Press **SPAWNR** (1 in the picture).
 
-    The crate's page opens (1 in the picture), with its picture and its name.
+    SPAWNR, the VendO's item spawner, opens on its folders: tiles named **Attachments**, **Explosives**,
+    **Firearms**, **Melee Weapons**, **Props**, **Round Containers**, **Rounds**, **Sosig**, **Tools and Toys**, and
+    **Wearables**. The game's items follow under them.
 
-17. Press **Spawn** (2 in the picture).
+    ![SPAWNR open on its folder tiles, with the Tools and Toys tile marked 1](img/start-first-mod-spawnr-folders.jpg)
+
+17. Press **Tools and Toys** (1 in the picture).
+
+    The folder opens. Each item is a tile with its picture and its name. One tile is **Crate**, with a picture of
+    your crate that TubeKit drew in the game.
+
+    ![The folder Tools and Toys open, with the Crate's tile marked 1](img/start-first-mod-crate-tile.jpg)
+
+18. Press the **Crate** tile (1 in the picture).
+
+    The crate's page opens, with its picture and its name, and the path `Tools and Toys/Crate` under the picture.
+
+    ![The crate's page in SPAWNR, with the page marked 1 and the Spawn button marked 2](img/start-first-mod-crate-in-vendo.jpg)
+
+19. Press **Spawn** (2 in the picture), at the right end of the green bar under the crate's picture.
 
     The crate lands on the floor in front of the VendO, as in the picture at the top of this page.
 
-18. Pick it up, carry it, and throw it.
+20. Pick it up, carry it, and throw it.
 
     It falls, rolls, and comes to rest like the game's own items.
 

@@ -15,11 +15,11 @@ Every word these pages use that you may not know, in one plain sentence each.
 | Sandbox level | A level for trying items out, such as the Indoor Range. Its VendO lists mod items. |
 | Indoor Range | One of the game's sandbox levels, with a VendO and targets. TubeKit's tests run there. |
 | The Facility | The game's campaign of levels you fight through, started from a panel in the Hub. |
-| VendO | The game's vending machine. Its apps hand out items and hold the settings. |
-| Item spawner | The VendO's app that lists items in folders and spawns them. |
-| Tools and Toys | A folder of the VendO's item spawner. Your items go there unless you choose another folder. |
+| VendO | The game's vending machine. Its screen starts on VENDOS, a page of app buttons: SPAWNR, HIFIVR, CONFIGUR, WIENRPEDIA, and RECYCLR. |
+| SPAWNR | The VendO's item spawner app, the first button on its screen. It lists items in folders and spawns them. |
+| Tools and Toys | A folder of SPAWNR. Your items go there unless you choose another folder. |
 | Spawn | To make an item appear in the level, such as with the VendO's **Spawn** button. |
-| ConfiguR | The VendO's settings app. Mods can add pages to it. |
+| ConfiguR | The VendO's settings app, drawn CONFIGUR on its button. TubeKit's code and reference call it ConfiguR. Mods can add pages to it. |
 | Wrist menu | The menu on the player's wrist. Its MODS tab shows the mods' settings pages. |
 | InVentO | The game's inventory of the items a player keeps. |
 | RecyclR | The game's machine that takes an item back and pays out part of its price. |
