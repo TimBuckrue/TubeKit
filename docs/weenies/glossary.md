@@ -46,6 +46,10 @@ Every word these pages use that you may not know, in one plain sentence each.
 | `LogOutput.log` | BepInEx's log of the last start of the game, in `C:\RETUBED\recompdata\mods\BepInEx`. Every mod writes its lines there. |
 | Console window | The window BepInEx opens beside the game. It shows the log as the game runs. |
 | Item package | Your items written as data, `items\items.json` and its files, which TubeKit reads in the game to build them. |
+| Sound name | The game's name for one of its sounds, starting with `event:/`. The game's sound system calls a sound an event. |
+| `sounds.json` | The file in your mod that says which of the game's sounds to replace, and with which files. TubeKit reads it by itself. |
+| Sound names switch | `LogSoundNames` in TubeKit's settings file, `retubed.tubekit.cfg`. On, the game writes each sound's name into `LogOutput.log` as it plays. |
+| WAV, OGG | Two kinds of sound file a mod can ship. WAV is plain and large, OGG is smaller. |
 | Self-test | A test of your mod that runs in the game on the desktop, without a headset. **Test in Game** runs one. |
 | Suite | One named set of a self-test's checks. A mod made in Unity has the suite `items`. |
 | Game content list | The IDs of the game's items, folders, surfaces, and mount types, read from your own game into your Unity project. |

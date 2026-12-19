@@ -9,7 +9,8 @@ commands, and where everything else is. Read it whole before writing code. Then 
 - It is a **BepInEx 5** plugin, GUID `retubed.tubekit`. A mod that uses it is an ordinary BepInEx 5 plugin too.
 - Players install TubeKit once, on RETUBED's Mods page. BepInEx loads it before the mods that need it.
 - A mod registers with `TubeMod.Register(this)` and then adds settings pages, VendO items and main page buttons, wrist
-  menu buttons, sandbox levels, items built at run time, bundles, background tasks, and self-tests through `mod.<Module>`.
+  menu buttons, sandbox levels, items built at run time, bundles, background tasks, replaced game sounds, and self-tests
+  through `mod.<Module>`.
 - Everything that knows the game's internals is inside TubeKit. A mod that calls only TubeKit survives game updates
   better, and can move to another host, such as an official PC release, with little change.
 
@@ -72,6 +73,7 @@ commands, and where everything else is. Read it whole before writing code. Then 
 | [FROM_MEATKIT.md](FROM_MEATKIT.md) | Where is what I knew from MeatKit and OtherLoader? |
 | [ITEM_PACKAGE.md](ITEM_PACKAGE.md) | What is in an item package's `items.json`? Rounds, magazines, and guns on a template too. |
 | [CAMPAIGNS.md](CAMPAIGNS.md) | What is in a `campaigns.json`? Custom Facility campaigns: loadouts, prices, stages, exits, and seeds. |
+| [SOUNDS.md](SOUNDS.md) | What is in a `sounds.json`? The game's sounds replaced, everywhere or on one item, and how to find a sound's name. |
 | [TEMPLATE_SHEET.md](TEMPLATE_SHEET.md) | Where are a template's parts and points, to build a model around them? |
 | [PORTING_H3VR.md](PORTING_H3VR.md) | How do I bring a mod from the first game, H3VR? |
 | [GAMEAPI.md](GAMEAPI.md) | Which game class or method do I patch when TubeKit has no call? |
@@ -115,6 +117,7 @@ public class MyMod : BaseUnityPlugin
 | A button on the VendO's main page | `mod.Vendo.AddButton(new VendoButtonDefinition { Id, Name, Press = VendoButtonAction.Run(...) })`, or `OpenSettings(page)`, `OpenFolder(folder)`, `OpenItem(item)`. `SandboxOnly` is true by default: sandbox levels only. False: every VendO. Test it with `run.PressVendoButton(button)` | [vendo-button.md](recipes/vendo-button.md) |
 | A round, magazine, or gun sold in the Hub and the Facility | The package item's `hub` part (format 5), or `pack.Item(id).Vendo.Hub = new HubOptions { Price = new ResourcePrice { Meat, Mustard, Metal }, UnlockLevel, Chip = new ChipOptions { Levels = { FacilityLevels.Offices }, Chance } }` before `mod.Vendo.AddPackage(pack)`. Needs the player's `[Saves] ModItemsInVault` on. No recycle value: the game's rule on the price | [hub-item.md](recipes/hub-item.md) |
 | A custom Facility campaign on the Hub's panel | `mod.Campaigns.LoadFile("items/campaigns.json")` ([CAMPAIGNS.md](CAMPAIGNS.md)), or `mod.Campaigns.Add(new CampaignDefinition { ... })` with `CampaignLoadout`, `CampaignStage { Level, Seed, Extract, Next, KeycardDoor }`. Check a file with `python tubekit.py campaigns <file>`. The game's own campaign never changes | [custom-campaign.md](recipes/custom-campaign.md) |
+| A game sound replaced, everywhere or on one item | In Unity, the profile's **Sound Replacements**. Else `sounds.json` beside the DLL or in `items` ([SOUNDS.md](SOUNDS.md)), read by TubeKit with no code (`tubekit.py new <folder> --sounds` makes a project for it), or `mod.Sounds.Replace(new SoundReplacementDefinition { Sound = "event:/...", Files, Items = { "own:MyPistol" } })`. Find the name with `[Sounds] LogSoundNames = true` in TubeKit's config, `TubeSounds.Heard`, or `tubekit.py content --sounds`. Check a file with `tubekit.py sounds <file>`. Music and ambience cannot be replaced | [sound-replacement.md](recipes/sound-replacement.md) |
 | A sandbox level | `mod.Levels.Add(new LevelDefinition { ..., Build = ... })` | [sandbox-level.md](recipes/sandbox-level.md) |
 | A placeholder tile while levels prepare | `mod.Levels.ShowPreparingTile(text)`, or `TaskDefinition.HubTileText` | [level-placeholder.md](recipes/level-placeholder.md) |
 | A physical item built at run time | `mod.Items.Build(new ItemSpec { ... }, position, rotation)` | [runtime-item.md](recipes/runtime-item.md) |
@@ -170,9 +173,10 @@ the physics. The mod brings the look and the numbers.
    package)` (the package's own items first, then the game's), and read `HasMode`, `Capacity`, and `BaseVelocity`. The
    package's own numbers are `PackageItem.Round`, `Magazine`, and `Firearm`. See [firearm-test.md](recipes/firearm-test.md)
    and [reference/testing.md](reference/testing.md).
-7. Not in this version: guns that do not load themselves (bolt, break, pump, and lever actions, revolvers), sounds of a
-   mod's own on a gun's events (`shotSoundFrom` takes another game gun's shot), and these items in saves. A mod round in
-   a game magazine or chamber is saved as the game round it was made from.
+7. Not in this version: guns that do not load themselves (bolt, break, pump, and lever actions, revolvers), and these
+   items in saves. A mod round in a game magazine or chamber is saved as the game round it was made from. A gun's own
+   sounds: `shotSoundFrom` takes another game gun's shot, and `sounds.json` with `"items": ["own:<id>"]` replaces any of
+   its template's sounds on the mod's gun only ([SOUNDS.md](SOUNDS.md)).
 
 ## Commands
 
@@ -230,8 +234,9 @@ tools with the RETUBED folder from `tubekit.json`.
 - `content` starts the game on the desktop and lists the IDs a mod names, one page per kind, and `content.json`:
   items (with each round's caliber, each magazine's fit, calibers, and capacity, and each gun's calibers and fits),
   calibers with their loads, magazine fits with their magazines and guns, VendO folders, levels, mount types,
-  surfaces, sound classes, attachment types and features, and game modes. The pages describe the author's own game:
-  never publish them.
+  surfaces, sound classes, attachment types and features, and game modes. With `--sounds` it starts the game with sound
+  and lists every game sound too. The pages describe the author's own game: never publish them.
+- `sounds <sounds.json>` checks a sound replacement file offline, with TubeKit's own messages.
 - `kit-install` and `kit-package` are for TubeKit's own repository: they install TubeKit into RETUBED, or make its
   players' zip.
 
@@ -349,6 +354,7 @@ Display Name, Content ID, Default Surface, and the VendO group. The profile's Tu
 | Extra Files | Files shipped beside the DLL |
 | Definitions | Calibers and magazine fits of the mod's own: Kind, ID, Display Name, Template, Content ID. Items name one as `own:<ID>` |
 | VendO Buttons | Buttons on the VendO's main page, Generated code only: Id, Name, Color, Picture (PNG or JPG, 1024 x 256), Opens (Item or Folder), Item (one of the profile's listed items), Folder (as an item's VendO folders), Sandbox Only (checked by default: sandbox levels only. Unchecked: every VendO) |
+| Sound Replacements | The game's sounds replaced: Sound (`event:/...` or an ID in braces, with a search list from the content list), Clips (one at random), Items (comma list: `own:<ID>`, a game item, a content ID), Mode (Replace, Layer, Mute), Loop (Auto, Loop, Once), Volume and Pitch (lowest, highest), Levels, Surfaces, Line, Priority. Written to `items\sounds.json`. A mod of sound replacements alone needs no item. TubeKit Version 0.5.0 or newer |
 | Converted Items Are Mine | On only when converted items are the author's own work |
 
 Rules the checks hold:

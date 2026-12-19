@@ -14,6 +14,7 @@ until it is.
 | Buttons on the VendO's main page, made in Unity with the profile's **VendO Buttons** | Built. Buttons made in code work in the game. A button made from a Unity profile has not been seen in the game yet. | Leave **VendO Buttons** empty. |
 | Your own code in a mod made in Unity, with the profile's **Code** set to **Own Source** | Built. Not yet seen working in the game. | Keep **Code** on **Generated**. |
 | Finding the game's classes and methods in your own game files, with `tools\gameapi` | Built, with no test on record. | [GAMEAPI.md](../GAMEAPI.md) describes it. |
+| Replacing the game's sounds: `sounds.json`, the profile's **Sound Replacements** in Unity, and the sound names switch | Built, in TubeKit 0.5.0, which is not released yet. Its pages are written: [Replace a game sound](sound-replace.md). | Wait for the TubeKit release that has it. |
 | Patching the game yourself with HarmonyX, where TubeKit has no call | Possible with any BepInEx plugin. It is outside TubeKit, so TubeKit cannot keep it working after a game update. | [game-patch.md](../recipes/game-patch.md) shows the pattern. |
 
 ## Planned
@@ -31,8 +32,8 @@ until it is.
 
 These are not planned.
 
-- Sounds of your own on a gun's events, such as its shot. A gun has its template's sounds, or the shot of another game
-  gun.
+- Replacing the game's music and the background sound of its areas. Sound effects, voices, and the game's other
+  sounds can be replaced: see [Replace a game sound](sound-replace.md).
 - New hand states and finger tracking.
 - Skinned meshes, animations, and particle systems on an item.
 - Trying an item in Unity's play mode. Use **Test in Game** in the TubeKit window.

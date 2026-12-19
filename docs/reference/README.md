@@ -17,6 +17,7 @@ Every public type and member of TubeKit, with its signature and doc comment. One
 | [Tasks](tasks.md) | Background work with progress, cache folders, and RETUBED's Python. |
 | [Import](import.md) | Readers for converted textures, cubemaps, meshes, sounds, and pictures. |
 | [Testing](testing.md) | The desktop self-test: suites, checks, stages, and pictures. |
+| [Sounds](sounds.md) | The game's sounds replaced by the mod's own sound files, and the sound names switch. |
 
 ## Every type
 
@@ -52,6 +53,7 @@ Every public type and member of TubeKit, with its signature and doc comment. One
 | [`GrabSpec`](items.md#grabspec) | Items | Makes the item grabbable. |
 | [`HandReading`](testing.md#handreading) | Testing | A hand as it was drawn on a grab point, from [`SelfTestHands.Read`](testing.md#selftesthandsread). |
 | [`HandSide`](items.md#handside) | Items | Which hand may use a grab point. |
+| [`HeardSound`](sounds.md#heardsound) | Sounds | A game sound heard while [`TubeSounds.Recording`](sounds.md#tubesoundsrecording) was on, with what it played on. |
 | [`HubOptions`](vendo.md#huboptions) | Vendo | A VendO item in the Hub and the Facility: its price, the player level that unlocks it, and the Facility levels whose VendOs can carry it on a chip. Set it as [`VendoItemDefinition.Hub`](vendo.md#vendoitemdefinitionhub). Rounds, magazines, and guns made from a game item are sold. Props and attachments are not sold yet. It works only while TubeKit keeps mod items in saves (`[Saves] ModItemsInVault` in TubeKit's config): with that off, the item stays sandbox only and one log line says why. An item without it is not in the Hub or the Facility. |
 | [`IconModelRequest`](vendo.md#iconmodelrequest) | Vendo | TubeKit asks for a model to draw. Given to the routine of [`VendoIcon.Drawn`](vendo.md#vendoicondrawn). |
 | [`IconView`](vendo.md#iconview) | Vendo | The camera of a drawn picture. |
@@ -91,6 +93,7 @@ Every public type and member of TubeKit, with its signature and doc comment. One
 | [`ModPaths`](core.md#modpaths) | Core | A mod's folders. None is created until the mod asks with [`ModPaths.EnsureCacheFolder`](core.md#modpathsensurecachefolder) or [`ModPaths.EnsureDataFolder`](core.md#modpathsensuredatafolder). |
 | [`ModSelfTest`](testing.md#modselftest) | Testing | A mod's desktop self-test: suites of checks that run in the game without a headset, started from the command line or by TubeKit's test runner. Reach it as `mod.SelfTest`. |
 | [`ModSettings`](settings.md#modsettings) | Settings | A mod's pages in the game's ConfiguR app (the Configure app of the VendO). Reach it as `mod.Settings`. |
+| [`ModSounds`](sounds.md#modsounds) | Sounds | The game's sounds replaced by sound files of the mod's own. Reach it as `mod.Sounds`. |
 | [`ModTasks`](tasks.md#modtasks) | Tasks | Long work in the background with progress the player can follow: first-start conversions, anything slow. Reach it as `mod.Tasks`. |
 | [`ModVendo`](vendo.md#modvendo) | Vendo | A mod's items and folders in the VendO, the game's item spawner, and its buttons on the VendO's main page. Reach it as `mod.Vendo`. |
 | [`ModWristMenu`](wristmenu.md#modwristmenu) | Wrist menu | A mod's buttons on the wrist menu's MODS tab. Reach it as `mod.WristMenu`. |
@@ -116,7 +119,11 @@ Every public type and member of TubeKit, with its signature and doc comment. One
 | [`SettingsRowKind`](settings.md#settingsrowkind-1) | Settings | What kind of row it is. |
 | [`ShotReport`](testing.md#shotreport) | Testing | What a gun did in [`SelfTestArms.Fire`](testing.md#selftestarmsfire) or [`SelfTestArms.FireAutomatic`](testing.md#selftestarmsfireautomatic): the shots, their speed, the cases, the magazine, and the bolt. Plain values, read on any thread. |
 | [`SliderOptions`](settings.md#slideroptions) | Settings | Options for a slider row. All are optional. |
+| [`SoundLoop`](sounds.md#soundloop) | Sounds | Whether a replacement plays once or loops until the game stops it. |
 | [`SoundOptions`](items.md#soundoptions) | Items | How a sound plays. All are optional. |
+| [`SoundReplacement`](sounds.md#soundreplacement) | Sounds | A registered replacement. Its [`SoundReplacement.Status`](sounds.md#soundreplacementstatus) is [`FeatureState.Waiting`](core.md#featurestate-1) until the game's sound system is up and the sound's name is found, then [`FeatureState.Available`](core.md#featurestate-1), or [`FeatureState.Unavailable`](core.md#featurestate-1) with the reason (no such sound in this game build, a file that cannot be played), or [`FeatureState.Off`](core.md#featurestate-1) while it or its mod is switched off. |
+| [`SoundReplacementDefinition`](sounds.md#soundreplacementdefinition) | Sounds | One of the game's sounds replaced by sound files of the mod's own, everywhere or only on some items, in some levels, on some surfaces, or for one voice line. Give it to [`ModSounds.Replace`](sounds.md#modsoundsreplace), or write it in `sounds.json` (docs\SOUNDS.md). |
+| [`SoundReplaceMode`](sounds.md#soundreplacemode) | Sounds | What a replacement does with the game's sound. |
 | [`TaskDefinition`](tasks.md#taskdefinition) | Tasks | A background task. Fill it in and pass it to [`ModTasks.Start`](tasks.md#modtasksstart). |
 | [`TaskProgress`](tasks.md#taskprogress) | Tasks | What a task's work reports through. Safe to use from any thread. |
 | [`TaskState`](tasks.md#taskstate) | Tasks | Where a task stands. |
@@ -126,6 +133,7 @@ Every public type and member of TubeKit, with its signature and doc comment. One
 | [`TubeKitInfo`](core.md#tubekitinfo) | Core | The identity of this TubeKit build: its plugin ID, its version, and the game and RETUBED builds it was made for. |
 | [`TubeKitPlugin`](core.md#tubekitplugin) | Core | TubeKit's own BepInEx plugin. Mods do not use this class. They use [`TubeMod.Register`](core.md#tubemodregister). |
 | [`TubeMod`](core.md#tubemod) | Core | A mod as TubeKit knows it: its identity, log, folders, and config, and every TubeKit module, ready to use. Every mod starts with [`TubeMod.Register`](core.md#tubemodregister) in its plugin's `Awake`. |
+| [`TubeSounds`](sounds.md#tubesounds) | Sounds | The game's sounds as they play: the sound names switch, for finding the name of a sound to replace. Safe on the main thread. |
 | [`TubeTask`](tasks.md#tubetask) | Tasks | A task the mod started. |
 | [`VendoButton`](vendo.md#vendobutton) | Vendo | A button the mod added to the VendO's main page. |
 | [`VendoButtonAction`](vendo.md#vendobuttonaction) | Vendo | What a VendO main page button does when it is pressed. Make one with the methods below. |

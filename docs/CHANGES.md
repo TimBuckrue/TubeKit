@@ -3,7 +3,7 @@
 What each version of TubeKit added, changed, and fixed. The newest comes first. Each version names its game build and the oldest RETUBED
 it runs on.
 
-## Next
+## 0.5.0 (not released yet)
 
 New:
 
@@ -25,6 +25,27 @@ New:
   own file per profile.
 - When a game update breaks a method campaigns need, they turn off with one warning and the rest of TubeKit works.
 - `loot` and `enemies` blocks of a stage are read and kept for a later TubeKit.
+- The game's sounds replaced by a mod's own sound files: `mod.Sounds`, and `sounds.json` (format 1,
+  `docs\SOUNDS.md`), which TubeKit reads by itself beside the mod's DLL or in its `items` folder. No code is needed.
+- A replacement is everywhere, or only on some items (a gun of the mod's own gets a shot of its own), in some levels,
+  for impacts on some surfaces, or for one voice line. It replaces, plays along (`layer`), or mutes. Several files are
+  picked at random, with a volume and a pitch fixed or random in a range, and it loops when the game's sound does.
+- A replacement plays through the game's sound system: at the game's sound effects volume (voice lines at the dialog
+  volume), where the game's sound is, with its distance, delay, and walls, and paused with the game.
+- Two mods that replace the same sound: the one with more scope wins, then `priority`, then the one registered last,
+  with one warning that names both. A replacement switched off, removed, or of a mod turned off gives the game's sound
+  back.
+- The sound names switch, `[Sounds] LogSoundNames` in TubeKit's config, writes each sound's name to the log the first
+  time it plays, with its item. `TubeSounds` does the same in code. `tubekit.py content --sounds` lists every sound,
+  and `tubekit.py sounds <file>` checks a sound file offline.
+- Nothing of it runs until a mod registers a replacement or the switch is on.
+- TubeKit for Unity: the profile's **Sound Replacements**, each with a search list of the game's sounds, clips picked at
+  random, and **Items** with a search list of the mod's own items and the game's. The build writes `items\sounds.json`
+  and reads it back with TubeKit's own reader. A mod of sound replacements alone needs no item. **Refresh** of the game
+  content list starts the game with its sound on and lists its sounds too.
+- `tubekit.py new <folder> --sounds` makes a code project ready for `sounds.json`.
+- `tubekit.py content --tubekit <DLL>` runs that TubeKit even when the player's installed mods hold another, and
+  `content --sounds` says so when the TubeKit that ran listed no sounds.
 
 Changed:
 

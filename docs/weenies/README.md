@@ -31,7 +31,7 @@ in [docs](../../README.md#documentation).
 | Materials and textures (not written yet) <!-- page: item-materials.md --> | Colors, textures, metal, roughness, glow, and see-through parts that look right in the game. |
 | Colliders and surfaces (not written yet) <!-- page: item-colliders-surfaces.md --> | The shape the game feels, and what bullets and hands hit. |
 | Grab points (not written yet) <!-- page: item-grab-points.md --> | Where hands hold the item, copied from a game item's hold. |
-| Sounds (not written yet) <!-- page: item-sounds.md --> | The sound an item makes when it hits something. |
+| [Sounds](item-sounds.md) <!-- page: item-sounds.md --> | The sounds your item makes when it hits something, clicks onto a rail, or flips its switch. |
 | The VendO entry (not written yet) <!-- page: item-vendo-entry.md --> | The item's name, type, folder, related items, and description in the VendO. |
 | The VendO picture (not written yet) <!-- page: item-vendo-picture.md --> | A picture of the item for the VendO, taken in Unity. |
 | A rail attachment (not written yet) <!-- page: item-rail-attachment.md --> | An item that clicks onto a gun's rail. |
@@ -50,6 +50,14 @@ in [docs](../../README.md#documentation).
 | A cartridge of your own (not written yet) <!-- page: gun-own-cartridge.md --> | A caliber and a magazine fit that only your round, magazine, and gun use. |
 | Parts and points (not written yet) <!-- page: gun-parts-and-points.md --> | Which of your parts moves as the slide, where the muzzle is, and a rail of the gun's own. |
 | Sell it in the Hub and the Facility (not written yet) <!-- page: gun-hub-facility.md --> | A price, an unlock level, and a chance to find it on a chip in Facility runs. |
+
+## Change the game's sounds
+
+| Page | What it does |
+| --- | --- |
+| [Find a sound's name](sound-find-names.md) <!-- page: sound-find-names.md --> | The name of the game sound you want to replace, written into the log as it plays. |
+| [Replace a game sound](sound-replace.md) <!-- page: sound-replace.md --> | One of the game's sounds replaced everywhere by a file of your own, with no code. |
+| [A sound for one gun only](sound-one-gun.md) <!-- page: sound-one-gun.md --> | Your pistol fires with a shot of its own, and every other gun keeps the game's. |
 
 ## Shape the hands
 
@@ -148,6 +156,8 @@ in [docs](../../README.md#documentation).
 | put a thing I can pick up in the game | A prop from your own model (not written yet) <!-- find: item-prop-from-model.md --> |
 | put a flashlight or a scope mount on a rail | A rail attachment (not written yet) <!-- find: item-rail-attachment.md --> |
 | change how the hand holds my item | Shape the hand on a prop (not written yet) <!-- find: hand-shape-prop.md --> |
+| change a sound of the game | [Replace a game sound](sound-replace.md) <!-- find: sound-replace.md --> |
+| give my gun a shot of its own | [A sound for one gun only](sound-one-gun.md) <!-- find: sound-one-gun.md --> |
 | bring my H3VR mod over | Open an H3VR mod in Unity (not written yet) <!-- find: convert-h3vr-mod.md --> |
 | sell my gun in the Hub | Sell it in the Hub and the Facility (not written yet) <!-- find: gun-hub-facility.md --> |
 | add a settings page to my mod | A settings page (not written yet) <!-- find: code-settings-page.md --> |

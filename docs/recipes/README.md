@@ -48,6 +48,12 @@ New to TubeKit? Start with [QUICKSTART.md](../QUICKSTART.md). Working with an LL
 | [hand-shapes-by-hand.md](hand-shapes-by-hand.md) | Hand shapes on a prop's grip and a gun's grip and trigger press, in a package written by hand |
 | [material.md](material.md) | Materials on the game's own shader |
 
+## Sounds
+
+| Recipe | Task |
+| --- | --- |
+| [sound-replacement.md](sound-replacement.md) | The game's sounds replaced: a shot for one gun only, impacts on one surface, a sound muted in one level |
+
 ## In the Unity editor
 
 No code: items set up on prefabs with TubeKit for Unity. See [UNITY.md](../UNITY.md).

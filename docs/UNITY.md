@@ -113,9 +113,10 @@ TubeKit > Mod Profile**. Its inspector shows the same fields and **Open in TubeK
 | RETUBED Version | Optional. The oldest RETUBED the mod runs on, such as `0.2.17`. RETUBED installs no update of the mod that needs a newer one. |
 | README | A text asset shipped as `README.md`. Empty: a short one with the name, the description, and the items. |
 | License | A text asset shipped as `LICENSE`. Empty: none is shipped. |
-| Items | The item prefabs. The TubeKit window shows them as its Items list. |
+| Items | The item prefabs. The TubeKit window shows them as its Items list. A mod with sound replacements may have none. |
 | Definitions | Calibers and magazine fits of the mod's own. See [A cartridge of your own](#a-cartridge-of-your-own). |
 | VendO Buttons | Buttons on the VendO's main page, with **Sandbox Only** on each. See [Buttons on the main page](#buttons-on-the-main-page). |
+| Sound Replacements | The game's sounds replaced by yours, everywhere or on some items. See [Sounds of the game replaced](#sounds-of-the-game-replaced). |
 | Source | Where the items come from, for the log, such as `Field Kit 2.0 by yourname`. |
 | Code | **Generated**: TubeKit writes the plugin. **Own Source**: your own `.cs` files. See [Your own code](#your-own-code). |
 | Source Folder | For Own Source: the folder of your `.cs` files, from the project's folder, outside `Assets`. |
@@ -125,9 +126,9 @@ TubeKit > Mod Profile**. Its inspector shows the same fields and **Open in TubeK
 
 ### The game content list
 
-**TubeKit > Refresh Game Content List**, or **Refresh** in the checklist, starts the game on the desktop, lists its
-content IDs into `<project>\UserSettings\TubeKit\content.json`, reads the prefabs of its rounds, magazines, and guns to
-tell which can be templates, and closes the game. It takes about half a minute, at most 15 minutes. The game must be
+**TubeKit > Refresh Game Content List**, or **Refresh** in the checklist, starts the game on the desktop with its sound
+on, lists its content IDs and its sounds into `<project>\UserSettings\TubeKit\content.json`, reads the prefabs of its
+rounds, magazines, and guns to tell which can be templates, and closes the game. It takes about half a minute, at most 15 minutes. The game must be
 closed. Every ID
 field then has a search button beside it: game items, surfaces, mount types, and VendO folders, each with the name the
 game shows. Every ID field also takes typed text. Refresh the list after a game update.
@@ -380,6 +381,31 @@ A `.wav` file in the project is shipped as it is. Any other audio clip is conver
 its **Load Type** set to Decompress On Load. The message says so. Rail clicks come from a game item: see Rail Sounds
 From in [Attachments](#attachments).
 
+### Sounds of the game replaced
+
+The profile's **Sound Replacements** list replaces the game's own sounds with yours, everywhere or only on your items,
+such as your gun's shot. Each build writes it into the build folder as `items\sounds.json`, with the clips in
+`items\sounds`, and TubeKit reads it by itself when the mod starts: generated code and Own Source alike. A mod of sound
+replacements alone needs no item. The beginner's page is [A sound for one gun only](weenies/sound-one-gun.md). The file
+format, and what can and cannot be replaced, are in [SOUNDS.md](SOUNDS.md).
+
+| Field | What it is |
+| --- | --- |
+| Sound | The game's sound, `event:/` and the rest, or its ID in braces. The search button lists the game content list's sounds, each with its length and the game's sound sets that use it. The list has sounds after a **Refresh**, which starts the game with its sound on. |
+| Clips | Your sounds. One is picked at random each time. A `.wav` or `.ogg` file is shipped as it is. Any other clip is turned into a WAV file, which needs its **Load Type** set to Decompress On Load. |
+| Items | Only on these items, separated by commas. The search button adds one: `own:<ID>` for the profile's items first, then the game's items. Empty: everywhere. |
+| Mode | **Replace**, **Layer** (both play), or **Mute** (nothing plays). |
+| Loop | **Auto** loops when the game's sound loops. **Loop** and **Once** say it outright. |
+| Volume, Pitch | The lowest and the highest. Each play picks one between them. The same twice: fixed. |
+| Levels | Only in these levels, separated by commas, such as `Sandbox_IndoorRange`. |
+| Surfaces | Only for impacts on these surfaces, separated by commas, such as `Metal`. The search button adds one. |
+| Line | Only for one voice line, by its key as the sound names switch writes it. |
+| Priority | Which of two replacements of the same sound wins when both fit the same way: the higher number. |
+
+The checks name each replacement as `Sound replacement 1 (event:/...)`, under the list. A build reads the written
+`sounds.json` back with TubeKit's own reader. Sound replacements need **TubeKit Version** 0.5.0 or newer, and the check
+warns until it is.
+
 ## Rounds, magazines, and guns
 
 A round, a magazine, or a gun is made from a game item of the same kind, its **template**. In the game, TubeKit copies
@@ -558,7 +584,9 @@ through it.
 ### What this version does not do
 
 - Only self-loading guns have templates. Bolt actions, break actions, revolvers, and pump and lever guns do not.
-- A gun's sounds are the template's, or the shot sound of another game gun. No sounds of your own on a gun's events.
+- A gun's sounds are the template's, or the shot sound of another game gun. Sounds of your own on the gun come from
+  the profile's **Sound Replacements**, kept to the gun with `own:<ID>`, not from a field of the gun. See
+  [Sounds of the game replaced](#sounds-of-the-game-replaced).
 - The game's own save files never hold these items. With `[Saves] ModItemsInVault` on in the player's
   `BepInEx\config\retubed.tubekit.cfg`, TubeKit keeps them in files of its own beside the saves: in the vault, in the
   hands, the pockets, and the quick belt, and in the InVentO. The setting is off by default. Off, a round of yours in a
@@ -1018,8 +1046,7 @@ set up with `-tubekitSetup`, and tested this way passes with its three sample it
 
 ## What is not supported yet
 
-- Guns that do not load themselves, and sounds of your own on a gun. See
-  [What this version does not do](#what-this-version-does-not-do).
+- Guns that do not load themselves. See [What this version does not do](#what-this-version-does-not-do).
 - Lasers, sights, and other working parts of an attachment beyond a light and its switch.
 - Mount types of your own. `own:<id>` mounts fit nothing yet.
 - Levels made in the editor. Levels are built in code, see [sandbox-level.md](recipes/sandbox-level.md).

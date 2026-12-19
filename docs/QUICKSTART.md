@@ -28,7 +28,7 @@ page is for mods written in C#.
 You should see TubeKit in the Mods page's list. `C:\RETUBED\recompdata\mods\BepInEx\LogOutput.log` has a line like this.
 
 ```text
-[Info   :   TubeKit] TubeKit 0.4.0 for game build v200599: RETUBED 0.2.17, game build v200599, Unity 6000.3.3f1
+[Info   :   TubeKit] TubeKit 0.5.0 for game build v200599: RETUBED 0.2.17, game build v200599, Unity 6000.3.3f1
 ```
 
 Not there? Check that **Mods on** is checked and that TubeKit's row has no problem written in it.

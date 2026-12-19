@@ -552,7 +552,7 @@ chamber line up with the template's. `mass` is the gun's mass. `vendo.type` defa
 | `firearm.slideTravel` | Meters, 0 or more: the drawn travel of the slide or carrier. The simulated travel stays the template's. |
 | `firearm.recoilFactor` | A number above 0. |
 | `firearm.inaccuracyMOA` | A number, 0 or more. |
-| `firearm.shotSoundFrom` | A game gun's ID whose shot sound is used. |
+| `firearm.shotSoundFrom` | A game gun's ID whose shot sound is used. For sound files of your own on any of the gun's sounds, its shot included, write a `sounds.json` with `"items": ["own:<id>"]` beside `items.json`: see [SOUNDS.md](SOUNDS.md). |
 | `firearm.keepTags` | True copies the template's classification tags, so goals that ask for its action count this gun. Default false. |
 | `firearm.calibers` | The calibers its chamber takes, a list of at least one: `template`, `own:<id>` for a caliber of the package's [definitions](#definitions), or a game caliber's ID or full content ID. Null for the template's. |
 | `firearm.fits` | The magazine fits its well takes, a list of at least one: `template`, `own:<id>` for a fit of the package's definitions, or a game fit's ID or full content ID. Null for the template's. |
