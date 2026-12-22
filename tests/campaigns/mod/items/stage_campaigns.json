@@ -1,0 +1,44 @@
+{
+  "format": "tubekit.campaigns",
+  "version": 1,
+  "producer": "written by hand",
+  "source": "TubeKit's test mod for custom campaigns: loot and enemies. Loaded by the suites campaigns-stage and campaigns-game only",
+  "gameBuild": "v200599",
+  "campaigns": [
+    {
+      "id": "Stocked",
+      "name": "Stocked",
+      "description": "Upper Reach twice on Gauntlet's first floor, each with loot of its own. For TubeKit's tests.",
+      "loadouts": [ { "id": "Bare", "name": "Bare", "description": "Only a pistol.", "items": [ { "item": "G17Gen3" } ] } ],
+      "stages": [
+        {
+          "level": "FLevel_Bunker1_UpperReach",
+          "seed": 1804289383,
+          "loot": {
+            "base": "none",
+            "weather": false,
+            "add": [
+              { "place": "vendo", "item": "G17Gen3" },
+              { "place": "any", "items": [ { "id": "own:CampMag", "weight": 2 }, { "id": "GPistol_9mm_17rd_Magazine" } ] }
+            ]
+          },
+          "enemies": {
+            "rooms": { "chance": 0 },
+            "halls": { "density": 0, "min": 0, "max": 0 },
+            "civilians": false,
+            "repopulate": false
+          }
+        },
+        {
+          "level": "FLevel_Bunker1_UpperReach",
+          "seed": 1804289383,
+          "loot": {
+            "base": "none",
+            "weather": false,
+            "add": [ { "place": "any", "item": "GPistol_9mm_17rd_Magazine" } ]
+          }
+        }
+      ]
+    }
+  ]
+}

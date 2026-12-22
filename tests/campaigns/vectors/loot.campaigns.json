@@ -1,0 +1,666 @@
+{
+  "format": "tubekit.campaigns",
+  "version": 1,
+  "minReader": 1,
+  "producer": "written by hand",
+  "campaigns": [
+    {
+      "id": "Loot",
+      "name": "Loot name",
+      "loadouts": [
+        {
+          "id": "Kit",
+          "name": "Kit"
+        }
+      ],
+      "stages": [
+        {
+          "level": "FLevel_Bunker2_Offices",
+          "loot": {
+            "base": "game",
+            "budget": {
+              "totalTimes": 1.2,
+              "perRoll": 3000
+            },
+            "presets": [
+              "moreAmmo",
+              "rich",
+              "moreAmmo"
+            ],
+            "remove": [
+              {
+                "place": "firearm",
+                "loot": "LP_FIrearmBase_2-6_Sparse",
+                "items": "LF_Revolvers"
+              },
+              {
+                "loot": "own:Hot9"
+              },
+              {
+                "place": "kitchen",
+                "loot": "LT_Squlb"
+              },
+              5,
+              {
+                "items": "LF_Revolvers"
+              },
+              {
+                "loot": 7
+              },
+              {
+                "loot": "LT_Squlb",
+                "items": [
+                  "LF_Revolvers"
+                ]
+              },
+              {
+                "loot": "LT_Squlb",
+                "weight": 2
+              }
+            ],
+            "weights": [
+              {
+                "place": [
+                  "vendo"
+                ],
+                "loot": "LP_SoloItem",
+                "items": "LF_GrenadeOffensiveStandard",
+                "weight": 0.5
+              },
+              {
+                "loot": "LT_Squlb"
+              },
+              {
+                "loot": "LT_Squlb",
+                "weight": 0
+              },
+              {
+                "loot": "LT_Squlb",
+                "weight": 1001
+              },
+              {
+                "place": [
+                  "vendo",
+                  "any",
+                  "vendo"
+                ],
+                "loot": "Item/PowerupCapsule_Health",
+                "weight": 2
+              }
+            ],
+            "add": [
+              {
+                "place": "vendo",
+                "weight": 1.5,
+                "loot": "LP_FIrearmBase_2-6_Sparse",
+                "items": [
+                  {
+                    "id": "own:Hot9",
+                    "weight": 2
+                  },
+                  {
+                    "id": "G17Gen3"
+                  }
+                ]
+              },
+              {
+                "place": [
+                  "ammunition",
+                  "vendo"
+                ],
+                "budgetTimes": 2,
+                "item": "own:Hot9Mag"
+              },
+              {
+                "place": "resource",
+                "loot": "LT_Squlb"
+              },
+              {
+                "place": "any",
+                "items": [
+                  {
+                    "id": "PowerupCapsule_Health",
+                    "weight": 3
+                  },
+                  {
+                    "id": "extref://other.mod/Item/Thing"
+                  }
+                ]
+              },
+              {
+                "place": "vendo",
+                "item": "G17Gen3",
+                "loot": "LP_SoloItem"
+              },
+              {
+                "place": "vendo",
+                "item": "G17Gen3",
+                "items": [
+                  {
+                    "id": "G17Gen3"
+                  }
+                ]
+              },
+              {
+                "place": "vendo"
+              },
+              {
+                "item": "G17Gen3"
+              },
+              {
+                "place": "vendo",
+                "items": "LF_Revolvers"
+              },
+              {
+                "place": "vendo",
+                "items": []
+              },
+              {
+                "place": "vendo",
+                "items": [
+                  {
+                    "id": "G17Gen3"
+                  },
+                  {
+                    "id": "G17Gen3",
+                    "weight": 2
+                  }
+                ]
+              },
+              {
+                "place": "vendo",
+                "item": "G17Gen3",
+                "weight": 1001
+              },
+              {
+                "place": "vendo",
+                "item": "G17Gen3",
+                "budgetTimes": 0
+              },
+              {
+                "place": "vendo",
+                "item": "own:Hot 9"
+              },
+              {
+                "place": "vendo",
+                "item": "G17Gen3",
+                "count": 2
+              },
+              {
+                "place": "vendo",
+                "items": [
+                  {
+                    "id": "G17Gen3",
+                    "slot": 1
+                  },
+                  {
+                    "id": "own:Hot9"
+                  }
+                ]
+              },
+              {
+                "place": "vendo",
+                "items": [
+                  {
+                    "name": "G17Gen3"
+                  }
+                ]
+              },
+              {
+                "place": "vendo",
+                "items": [
+                  {
+                    "id": "G17Gen3",
+                    "weight": "heavy"
+                  }
+                ]
+              },
+              {
+                "place": "vendo",
+                "loot": "LP_SoloItem",
+                "items": {
+                  "list": []
+                }
+              },
+              {
+                "place": [],
+                "item": "G17Gen3"
+              },
+              "item"
+            ],
+            "color": "red"
+          }
+        },
+        {
+          "level": "FLevel_Bunker1_UpperReach",
+          "loot": {
+            "base": "none",
+            "presets": [
+              "noPowerups",
+              "lean"
+            ],
+            "remove": [
+              {
+                "loot": "LT_Squlb"
+              }
+            ],
+            "add": [
+              {
+                "place": "vendo",
+                "item": "G17Gen3"
+              }
+            ]
+          }
+        },
+        {
+          "level": "FLevel_Bunker1_UpperReach",
+          "loot": {
+            "base": "none",
+            "weather": false
+          }
+        },
+        {
+          "level": "FLevel_Bunker1_UpperReach",
+          "loot": {
+            "base": "none",
+            "budget": {
+              "total": 0,
+              "perRoll": 1
+            },
+            "add": [
+              {
+                "place": "any",
+                "item": "G17Gen3"
+              }
+            ]
+          }
+        },
+        {
+          "level": "FLevel_Bunker1_UpperReach",
+          "loot": {
+            "base": "all"
+          }
+        },
+        {
+          "level": "FLevel_Bunker1_UpperReach",
+          "loot": {
+            "budget": {
+              "total": 5,
+              "totalTimes": 2
+            }
+          }
+        },
+        {
+          "level": "FLevel_Bunker1_UpperReach",
+          "loot": {
+            "budget": {
+              "perRoll": 5,
+              "perRollTimes": 2
+            }
+          }
+        },
+        {
+          "level": "FLevel_Bunker1_UpperReach",
+          "loot": {
+            "budget": 5
+          }
+        },
+        {
+          "level": "FLevel_Bunker1_UpperReach",
+          "loot": {
+            "budget": {
+              "total": -1
+            }
+          }
+        },
+        {
+          "level": "FLevel_Bunker1_UpperReach",
+          "loot": {
+            "budget": {
+              "total": 1000001
+            }
+          }
+        },
+        {
+          "level": "FLevel_Bunker1_UpperReach",
+          "loot": {
+            "budget": {
+              "perRoll": 0
+            }
+          }
+        },
+        {
+          "level": "FLevel_Bunker1_UpperReach",
+          "loot": {
+            "budget": {
+              "totalTimes": 0
+            }
+          }
+        },
+        {
+          "level": "FLevel_Bunker1_UpperReach",
+          "loot": {
+            "budget": {
+              "perRollTimes": 101
+            }
+          }
+        },
+        {
+          "level": "FLevel_Bunker1_UpperReach",
+          "loot": {
+            "budget": {
+              "total": 100,
+              "perRoll": 10,
+              "extra": 1
+            }
+          }
+        },
+        {
+          "level": "FLevel_Bunker1_UpperReach",
+          "loot": {
+            "weather": "yes"
+          }
+        },
+        {
+          "level": "FLevel_Bunker1_UpperReach",
+          "loot": {
+            "presets": [
+              "moreAmmo",
+              "allGuns"
+            ]
+          }
+        },
+        {
+          "level": "FLevel_Bunker1_UpperReach",
+          "loot": {
+            "presets": "rich"
+          }
+        },
+        {
+          "level": "FLevel_Bunker1_UpperReach",
+          "loot": {
+            "remove": {}
+          }
+        },
+        {
+          "level": "FLevel_Bunker1_UpperReach",
+          "loot": {
+            "add": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19,
+              20,
+              21,
+              22,
+              23,
+              24,
+              25,
+              26,
+              27,
+              28,
+              29,
+              30,
+              31,
+              32,
+              33,
+              34,
+              35,
+              36,
+              37,
+              38,
+              39,
+              40,
+              41,
+              42,
+              43,
+              44,
+              45,
+              46,
+              47,
+              48,
+              49,
+              50,
+              51,
+              52,
+              53,
+              54,
+              55,
+              56,
+              57,
+              58,
+              59,
+              60,
+              61,
+              62,
+              63,
+              64,
+              65,
+              66,
+              67,
+              68,
+              69,
+              70,
+              71,
+              72,
+              73,
+              74,
+              75,
+              76,
+              77,
+              78,
+              79,
+              80,
+              81,
+              82,
+              83,
+              84,
+              85,
+              86,
+              87,
+              88,
+              89,
+              90,
+              91,
+              92,
+              93,
+              94,
+              95,
+              96,
+              97,
+              98,
+              99,
+              100,
+              101,
+              102,
+              103,
+              104,
+              105,
+              106,
+              107,
+              108,
+              109,
+              110,
+              111,
+              112,
+              113,
+              114,
+              115,
+              116,
+              117,
+              118,
+              119,
+              120,
+              121,
+              122,
+              123,
+              124,
+              125,
+              126,
+              127,
+              128,
+              129,
+              130,
+              131,
+              132,
+              133,
+              134,
+              135,
+              136,
+              137,
+              138,
+              139,
+              140,
+              141,
+              142,
+              143,
+              144,
+              145,
+              146,
+              147,
+              148,
+              149,
+              150,
+              151,
+              152,
+              153,
+              154,
+              155,
+              156,
+              157,
+              158,
+              159,
+              160,
+              161,
+              162,
+              163,
+              164,
+              165,
+              166,
+              167,
+              168,
+              169,
+              170,
+              171,
+              172,
+              173,
+              174,
+              175,
+              176,
+              177,
+              178,
+              179,
+              180,
+              181,
+              182,
+              183,
+              184,
+              185,
+              186,
+              187,
+              188,
+              189,
+              190,
+              191,
+              192,
+              193,
+              194,
+              195,
+              196,
+              197,
+              198,
+              199,
+              200,
+              201,
+              202,
+              203,
+              204,
+              205,
+              206,
+              207,
+              208,
+              209,
+              210,
+              211,
+              212,
+              213,
+              214,
+              215,
+              216,
+              217,
+              218,
+              219,
+              220,
+              221,
+              222,
+              223,
+              224,
+              225,
+              226,
+              227,
+              228,
+              229,
+              230,
+              231,
+              232,
+              233,
+              234,
+              235,
+              236,
+              237,
+              238,
+              239,
+              240,
+              241,
+              242,
+              243,
+              244,
+              245,
+              246,
+              247,
+              248,
+              249,
+              250,
+              251,
+              252,
+              253,
+              254,
+              255,
+              256
+            ]
+          }
+        },
+        {
+          "level": "FLevel_Bunker1_UpperReach",
+          "loot": {
+            "presets": [
+              "lean",
+              "lean"
+            ],
+            "base": "plenty"
+          }
+        },
+        {
+          "level": "FLevel_Bunker6_Bridge",
+          "loot": {}
+        }
+      ]
+    }
+  ]
+}

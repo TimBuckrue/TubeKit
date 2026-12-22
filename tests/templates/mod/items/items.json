@@ -1,0 +1,88 @@
+{
+  "format": "tubekit.items",
+  "version": 2,
+  "minReader": 1,
+  "producer": "written by hand",
+  "source": "TubeKit's test mod for rounds, magazines, and guns by template: Unity's built-in shapes and plain materials only",
+  "materials": [
+    { "id": "Brass", "color": [0.85, 0.65, 0.25], "roughness": 0.35, "metal": 1 },
+    { "id": "Orange", "color": [0.95, 0.45, 0.1], "roughness": 0.6 },
+    { "id": "Slate", "color": [0.2, 0.22, 0.26], "roughness": 0.5, "metal": 0.6 },
+    { "id": "Teal", "color": [0.1, 0.55, 0.55], "roughness": 0.5 }
+  ],
+  "items": [
+    {
+      "id": "TestRound9Hot",
+      "kind": "round",
+      "name": "Test 9x19 hot load",
+      "nodes": [
+        { "name": "Cartridge", "primitive": "capsule", "materials": ["Brass"],
+          "pos": [0, 0, 0.01485], "rot": [0.7071068, 0, 0, 0.7071068], "scale": [0.0099, 0.01485, 0.0099] }
+      ],
+      "round": {
+        "template": "Round_9x19mm_FMJ_115gr",
+        "velocityScale": 1.1,
+        "projectile": { "mass": 0.008942 }
+      },
+      "vendo": { "description": "A 9x19 load 10 % faster with a bullet 20 % heavier. For TubeKit's tests." }
+    },
+    {
+      "id": "TestMag33",
+      "kind": "magazine",
+      "name": "Test 33-round pistol magazine",
+      "mass": 0.12,
+      "nodes": [
+        { "name": "Body", "primitive": "cube", "materials": ["Teal"],
+          "pos": [0, -0.077, 0.001], "scale": [0.024, 0.215, 0.034] }
+      ],
+      "magazine": {
+        "template": "GPistol_9mm_17rd_Magazine",
+        "capacity": 33,
+        "colliders": "template"
+      },
+      "vendo": { "description": "A 33-round magazine of the G-pistol fit. For TubeKit's tests." }
+    },
+    {
+      "id": "TestPistol",
+      "kind": "firearm_from_template",
+      "name": "Test pistol",
+      "mass": 0.9,
+      "nodes": [
+        { "name": "Frame", "primitive": "cube", "materials": ["Slate"],
+          "pos": [0, -0.035, 0.085], "scale": [0.028, 0.03, 0.19],
+          "colliders": [ { "shape": "box", "size": [1, 1, 1] } ] },
+        { "name": "Grip", "primitive": "cube", "materials": ["Slate"],
+          "pos": [0, -0.085, 0.035], "rot": [0.1564345, 0, 0, 0.9876884], "scale": [0.028, 0.1, 0.045],
+          "colliders": [ { "shape": "box", "size": [1, 1, 1] } ] },
+        { "name": "Slide", "primitive": "cube", "materials": ["Orange"],
+          "pos": [0, 0.0082, 0.092], "scale": [0.0255, 0.035, 0.184],
+          "colliders": [ { "shape": "box", "size": [1, 1, 1] } ] },
+        { "name": "Muzzle", "pos": [0, 0.0115, 0.18] }
+      ],
+      "firearm": {
+        "template": "G17Gen3",
+        "parts": [
+          { "role": "frame", "node": "Frame" },
+          { "role": "slide", "node": "Slide" }
+        ],
+        "hideTemplate": "all",
+        "colliders": "nodes",
+        "points": { "muzzle": "Muzzle" }
+      },
+      "vendo": { "description": "A pistol on the G17 drawn by boxes, heavier. For TubeKit's tests." }
+    },
+    {
+      "id": "TestRifle",
+      "kind": "firearm_from_template",
+      "name": "Test rifle",
+      "nodes": [
+        { "name": "Marker" }
+      ],
+      "firearm": {
+        "template": "M4A1",
+        "hideTemplate": "bound"
+      },
+      "vendo": { "description": "The M4A1 as it is, as a plain copy. For TubeKit's tests." }
+    }
+  ]
+}

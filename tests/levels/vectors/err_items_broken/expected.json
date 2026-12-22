@@ -1,0 +1,4 @@
+{
+ "error": "levels.json: items: the levels need items.json beside them, read without an error.",
+ "errorPath": "items"
+}

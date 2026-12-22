@@ -1,0 +1,24 @@
+{
+  "package": "ok",
+  "items": [
+    "FineHub",
+    "HubNotObject",
+    "HubPriceNotObject",
+    "HubMeatNegative",
+    "HubMustardFraction",
+    "HubMetalText",
+    "HubMetalTooMuch",
+    "HubUnlockZero",
+    "HubUnlockPastThirty",
+    "HubUnlockFraction",
+    "HubChipNotObject",
+    "HubLevelsNotList",
+    "HubLevelSpace",
+    "HubLevelNumber",
+    "HubChanceZero",
+    "HubChanceAboveOne",
+    "HubChanceText"
+  ],
+  "skipped": {},
+  "warnings": 16
+}

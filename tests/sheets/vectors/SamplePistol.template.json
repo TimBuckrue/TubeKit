@@ -1,0 +1,68 @@
+{
+  "format": "tubekit.template",
+  "version": 1,
+  "id": "SamplePistol",
+  "contentId": "extref://footlong.base/SamplePistol",
+  "kind": "firearm",
+  "name": "Sample Pistol",
+  "tubekit": "0.2.0",
+  "retubed": "0.2.15",
+  "game": "v000000",
+  "unity": "6000.3.3f1",
+  "written": "2026-12-16T00:00:00Z",
+  "objects": [
+    {"name": "SamplePistol", "path": "", "parent": null, "pos": [0, 0, 0], "rot": [0, 0, 0, 1], "scale": [1, 1, 1], "active": true, "drawn": false, "byName": true, "box": null, "colliders": []},
+    {"name": "Frame", "path": "Frame", "parent": "", "pos": [0, -0.02, 0.01], "rot": [0, 0, 0, 1], "scale": [1, 1, 1], "active": true, "drawn": true, "byName": true, "box": {"center": [0, -0.03, 0], "size": [0.03, 0.12, 0.18]}, "colliders": []},
+    {"name": "Slide", "path": "Slide", "parent": "", "pos": [0, 0.03, 0.02], "rot": [0, 0, 0, 1], "scale": [1, 1, 1], "active": true, "drawn": true, "byName": true, "box": {"center": [0, 0, 0], "size": [0.026, 0.03, 0.19]}, "colliders": []},
+    {"name": "Extractor", "path": "Slide/Extractor", "parent": "Slide", "pos": [0.012, 0.035, -0.04], "rot": [0, 0, 0.0871557, 0.9961947], "scale": [1, 1, 1], "active": true, "drawn": true, "byName": true, "box": {"center": [0, 0, 0], "size": [0.002, 0.004, 0.02]}, "colliders": []},
+    {"name": "Barrel", "path": "Barrel", "parent": "", "pos": [0, 0.028, 0.03], "rot": [0, 0, 0, 1], "scale": [1, 1, 1], "active": true, "drawn": true, "byName": true, "box": {"center": [0, 0, 0], "size": [0.012, 0.012, 0.11]}, "colliders": []},
+    {"name": "Trigger", "path": "Trigger", "parent": "", "pos": [0, -0.01, -0.005], "rot": [0.258819, 0, 0, 0.9659258], "scale": [1, 1, 1], "active": true, "drawn": true, "byName": true, "box": {"center": [0, -0.008, 0], "size": [0.006, 0.02, 0.008]}, "colliders": []},
+    {"name": "Safety", "path": "Trigger/Safety", "parent": "Trigger", "pos": [0, -0.012, -0.004], "rot": [0.258819, 0, 0, 0.9659258], "scale": [1, 1, 1], "active": true, "drawn": true, "byName": true, "box": {"center": [0, 0, 0], "size": [0.002, 0.01, 0.003]}, "colliders": []},
+    {"name": "_Muzzle", "path": "_Muzzle", "parent": "", "pos": [0, 0.028, 0.096], "rot": [0, 0, 0, 1], "scale": [1, 1, 1], "active": true, "drawn": false, "byName": true, "box": null, "colliders": []},
+    {"name": "_Chamber", "path": "_Chamber", "parent": "", "pos": [0, 0.028, -0.025], "rot": [0, 0, 0, 1], "scale": [1, 1, 1], "active": true, "drawn": false, "byName": true, "box": null, "colliders": []},
+    {"name": "_Magwell", "path": "_Magwell", "parent": "", "pos": [0, -0.03, -0.035], "rot": [-0.1305262, 0, 0, 0.9914449], "scale": [1, 1, 1], "active": true, "drawn": false, "byName": true, "box": null,
+     "colliders": [{"shape": "box", "center": [0, -0.02, 0], "size": [0.03, 0.05, 0.04], "trigger": true, "enabled": true}]},
+    {"name": "_MainGrip", "path": "_MainGrip", "parent": "", "pos": [0, -0.04, -0.05], "rot": [-0.1305262, 0, 0, 0.9914449], "scale": [1, 1, 1], "active": true, "drawn": false, "byName": true, "box": null, "colliders": []},
+    {"name": "_TopRail", "path": "_TopRail", "parent": "", "pos": [0, -0.008, 0.06], "rot": [0, 0, 0, 1], "scale": [1, 1, 1], "active": true, "drawn": false, "byName": true, "box": null, "colliders": []},
+    {"name": "_Phys", "path": "_Phys", "parent": "", "pos": [0, 0, 0], "rot": [0, 0, 0, 1], "scale": [1, 1, 1], "active": true, "drawn": false, "byName": true, "box": null,
+     "colliders": [
+       {"shape": "box", "center": [0, 0.01, 0.01], "size": [0.03, 0.04, 0.2], "trigger": false, "enabled": true},
+       {"shape": "capsule", "center": [0, -0.05, -0.04], "radius": 0.014, "height": 0.1, "axis": 1, "trigger": false, "enabled": true},
+       {"shape": "sphere", "center": [0, 0.03, 0.1], "radius": 0.007, "trigger": false, "enabled": false},
+       {"shape": "mesh", "center": [0, 0, 0], "box": {"center": [0, 0, 0], "size": [0.02, 0.02, 0.02]}, "convex": true, "trigger": false, "enabled": true}
+     ]},
+    {"name": "Slide", "path": "_Phys/Slide", "parent": "_Phys", "pos": [0, 0, 0], "rot": [0, 0, 0, 1], "scale": [2, 1, 0.5], "active": false, "drawn": false, "byName": false, "box": null, "colliders": []},
+    {"name": "Slide", "path": "_Phys/Slide#2", "parent": "_Phys", "pos": [0, 0, 0], "rot": [0, 0, 0, 1], "scale": [1, 1, 1], "active": true, "drawn": false, "byName": false, "box": null, "colliders": []}
+  ],
+  "roles": {
+    "frame": "",
+    "slide": "Slide",
+    "barrel": "Barrel",
+    "trigger": "Trigger",
+    "safety": "Trigger/Safety",
+    "extractor": "Slide/Extractor"
+  },
+  "points": {
+    "muzzle": {"path": "_Muzzle", "pos": [0, 0.028, 0.096], "rot": [0, 0, 0, 1], "bindable": true},
+    "action": {"path": "_Chamber", "pos": [0, 0.028, -0.025], "rot": [0, 0, 0, 1], "bindable": true},
+    "mainGrip": {"path": "_MainGrip", "pos": [0, -0.04, -0.05], "rot": [-0.1305262, 0, 0, 0.9914449], "bindable": true},
+    "rail:_TopRail": {"path": "_TopRail", "pos": [0, -0.008, 0.06], "rot": [0, 0, 0, 1], "bindable": true},
+    "well": {"path": "_Magwell", "pos": [0, -0.03, -0.035], "rot": [-0.1305262, 0, 0, 0.9914449], "bindable": false}
+  },
+  "values": {
+    "mass": 0.7,
+    "firearm.inaccuracyMOA": 1.5,
+    "firearm.slideTravel": 0.03,
+    "firearm.recoilFactor": 1
+  },
+  "firearm": {
+    "class": "SelfLoadingFirearm",
+    "action": "ShortRecoil",
+    "fireModes": ["SemiAuto", "Safe"],
+    "calibers": ["extref://footlong.base/RoundType_Sample9"],
+    "fits": ["extref://footlong.base/RC_Magazine_Sample"],
+    "actionMoves": ["Slide", "Barrel", "_Muzzle", "_Chamber", "_Magwell"],
+    "muzzleMoves": ["_Muzzle"]
+  },
+  "problems": []
+}

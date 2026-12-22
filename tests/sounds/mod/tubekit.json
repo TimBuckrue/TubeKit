@@ -1,0 +1,19 @@
+{
+  "guid": "tubekit.test.sounds",
+  "name": "TubeKit Sounds Test",
+  "version": "0.1.0",
+  "author": "TubeKit_Tests",
+  "namespace": "TubeKit_Tests",
+  "description": "TubeKit's own test mod for replacing the game's sounds. Developer use only.",
+  "retubed": "C:\\RETUBED",
+  "tubekit": "1.0.0",
+  "assembly": "TubeKitSoundsTest",
+  "package": {"name": "TubeKit_Sounds_Test", "files": []},
+  "bundles": [],
+  "items": "items",
+  "suites": ["sounds"],
+  "companions": ["..\\other"],
+  "suiteConfig": {"sounds": ["config"]},
+  "suiteSound": ["sounds"],
+  "website": ""
+}

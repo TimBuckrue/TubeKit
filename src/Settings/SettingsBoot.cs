@@ -1,0 +1,27 @@
+// The Settings module's start, called once from Kit.Start: it checks ConfiguR's page hook and the widgets, sets
+// TubeFeatures.Settings, and subscribes to the hook. Owner: the Settings module.
+using System;
+
+namespace TubeKit.Backend
+{
+    internal static class SettingsBoot
+    {
+        internal static void Boot()
+        {
+            SettingsHub.Book = null;
+            string why;
+            try { why = ConfiguRMenus.Probe(); }
+            catch (Exception e) { why = "the game's ConfiguR app is not as TubeKit knows it (" + e.GetType().Name + ": " + e.Message + ")"; }
+            if (why != null)
+            {
+                TubeFeatures.Settings.SetUnavailable(why);
+                KitLog.Warning($"TubeKit cannot add settings pages: {why}. Mod settings stay on the Mods page.");
+                return;
+            }
+            ConfiguRMenus.Hook();
+            SettingsHub.Book = new SettingsBook<UnityEngine.MonoBehaviour, SettingsPage, SettingsRow>(ConfiguRMenus.Instance, SettingsHub.Compare);
+            TubeGame.Quitting += SettingsHub.FlushDrags;
+            TubeFeatures.Settings.SetAvailable();
+        }
+    }
+}

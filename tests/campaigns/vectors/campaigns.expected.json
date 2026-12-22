@@ -1,0 +1,82 @@
+{
+ "error": null,
+ "messages": [
+  [
+   "error",
+   "campaigns[0] must be an object, so it is left out."
+  ],
+  [
+   "error",
+   "campaigns[1]: id must be letters, digits, and underscores, so it is left out."
+  ],
+  [
+   "error",
+   "campaign NoName: name is missing."
+  ],
+  [
+   "error",
+   "campaign Level0: minPlayerLevel must be a whole number from 1 to 30."
+  ],
+  [
+   "error",
+   "campaign Level31: minPlayerLevel must be a whole number from 1 to 30."
+  ],
+  [
+   "error",
+   "campaign Diff: difficulty must be easy, normal, or hard."
+  ],
+  [
+   "error",
+   "campaign Seed: seed must be a whole number from 0 to 2147483646."
+  ],
+  [
+   "error",
+   "campaign Empty: stages is empty."
+  ],
+  [
+   "error",
+   "campaign NoLoadouts: loadouts must be a list of 1 to 12."
+  ],
+  [
+   "warning",
+   "campaign Fine: color is not a field TubeKit reads, so it is left out."
+  ],
+  [
+   "error",
+   "campaign Fine: the id is used twice in this file, so this one is left out."
+  ],
+  [
+   "error",
+   "campaign Thirteen: loadouts must be a list of 1 to 12."
+  ]
+ ],
+ "valid": [
+  "Fine"
+ ],
+ "invalid": [
+  "NoName",
+  "Level0",
+  "Level31",
+  "Diff",
+  "Seed",
+  "Empty",
+  "NoLoadouts",
+  "Thirteen"
+ ],
+ "stages": [
+  [
+   {
+    "levels": [
+     "FLevel_Bunker1_UpperReach"
+    ],
+    "seed": null,
+    "extract": "container",
+    "next": 0,
+    "doorTo": null,
+    "doorCard": null,
+    "loot": null,
+    "enemies": null
+   }
+  ]
+ ]
+}

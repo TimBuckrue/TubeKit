@@ -1,0 +1,160 @@
+//# TubeKit for Unity fills this template into src\SelfTestHands.cs of a mod's build folder (ModSource.cs, and
+//# tests\tools\test_unity_templates.py the same way). Lines that start with //# are left out.
+//# Placeholders, each in double braces: NAMESPACE the mod's namespace, CLASS the plugin's class, and SHAPED_GRIPS, a
+//# line replaced by one line per entry of ShapedGrips (ModSource.ShapedGrips). Nothing else.
+// The mod's desktop self-test for hand shapes: the third part of the suite "items" (SelfTestItems.cs), written by TubeKit
+// for Unity at every build. Files named SelfTest*.cs are left out of the players' build, so nothing here ships.
+//
+// For every grab point the package shapes, in the Hub before the Indoor Range loads, with SelfTestRun.Hands (run.Hands):
+//   - first, the feature Items.Hands. When it is off, each planned check fails with its reason
+//   - the item spawns 1.2 m above the floor in front of the player and is held still there (Arms.Steady). On the
+//     desktop the player's head is at floor height, so the floor is found by a ray down
+//   - each hand with changes goes on the grab point (Hands.Show), which must hold it at the grab point's shape
+//   - a picture from each side (Hands.Picture), each checked to show the wrist and the index fingertip and not to be
+//     black: items_<id>_<grab point>_<hand>_from_right.png and _from_left.png
+//   - each state that hand has changes of its own in: its blend held at 1 (Hands.Blend), one more picture from the
+//     hand's side, items_<id>_<grab point>_<hand>_<state>.png, and the blend set back to 0
+//   - the hand taken away (Hands.Clear), then the item
+// A gun is fired afterwards as every gun is (SelfTestGuns.cs). ShapedGrips, the list below, is written from the
+// package's handShapes at every build: TubeKit has no call that lists them.
+using System.Collections;
+using System.Collections.Generic;
+using System.Linq;
+using Footlong;
+using TubeKit;
+using UnityEngine;
+
+namespace {{NAMESPACE}}
+{
+    public partial class {{CLASS}}
+    {
+        sealed partial class ItemsSuite
+        {
+            /// <summary>One hand on one grab point the package shapes, with the states that hand has changes of its own in.</summary>
+            internal sealed class ShapedGrip
+            {
+                public readonly string Item, GrabPoint;
+                public readonly HandSide Hand;
+                public readonly string[] States;
+
+                public ShapedGrip(string item, string grabPoint, HandSide hand, params string[] states)
+                {
+                    Item = item;
+                    GrabPoint = grabPoint;
+                    Hand = hand;
+                    States = states ?? new string[0];
+                }
+            }
+
+            /// <summary>Each grab point of the package with hand shapes: its item's ID, its name as the package names it, a hand, and that hand's states.</summary>
+            internal static readonly ShapedGrip[] ShapedGrips =
+            {
+                {{SHAPED_GRIPS}}
+            };
+
+            /// <summary>The time the hands may take: a minute per hand, half a minute more per state.</summary>
+            internal static float HandsSeconds => ShapedGrips.Sum(g => 60f + 30f * g.States.Length);
+
+            IEnumerator HandsEverything(List<PackageItem> items)
+            {
+                if (ShapedGrips.Length == 0) yield break;
+                run.Stage("hand shapes", 30f);
+                bool on = run.Check("the feature Items.Hands is available for the package's hand shapes", ItemFeatures.Hands.IsAvailable, ItemFeatures.Hands.ToString());
+                if (on) yield return run.WaitGame(1f);
+                foreach (var id in ShapedGrips.Select(g => g.Item).Distinct())
+                {
+                    var item = items.FirstOrDefault(i => i.Id == id);
+                    var grips = ShapedGrips.Where(g => g.Item == id).ToList();
+                    if (item == null)
+                    {
+                        run.Log(id + ": not in the VendO, so its hand shapes are not tested.");
+                        continue;
+                    }
+                    if (!on)
+                    {
+                        foreach (var g in grips) run.Check(Label(g) + ": hand shapes", false, ItemFeatures.Hands.ToString());
+                        continue;
+                    }
+                    run.Stage(id + ": hand shapes", 60f + grips.Sum(g => 60f + 30f * g.States.Length));
+                    yield return run.Guard(id + ": its hand shapes", OneShapedItem(item, grips));
+                }
+            }
+
+            IEnumerator OneShapedItem(PackageItem item, List<ShapedGrip> grips)
+            {
+                // 1.2 m above the floor and 0.45 m in front of the player, facing where the player looks, with nothing beside it
+                var head = Singleton<Player>.I != null ? Singleton<Player>.I.Head : null;
+                var eye = head != null ? head.position : Vector3.zero;
+                var ahead = head != null ? Vector3.ProjectOnPlane(head.forward, Vector3.up).normalized : Vector3.forward;
+                if (ahead.sqrMagnitude < 0.5f) ahead = Vector3.forward;
+                var at = new Vector3(eye.x, Floor(eye) + 1.2f, eye.z) + ahead * 0.45f;
+                GameObject go = null;
+                yield return run.Spawn(item.ContentId, at, g => go = g, 60f);
+                if (!run.Check(item.Id + ": spawns for its hand shapes", go != null, go == null ? "nothing was made (see the log)" : go.name)) yield break;
+                Put(go, at, Quaternion.LookRotation(ahead, Vector3.up));
+                run.Arms.Steady(go);
+                yield return run.WaitGame(0.3f);
+
+                foreach (var grip in grips) yield return OneShapedHand(go, grip);
+                UnityEngine.Object.Destroy(go);
+                yield return run.WaitGame(0.3f);
+            }
+
+            IEnumerator OneShapedHand(GameObject go, ShapedGrip grip)
+            {
+                string label = Label(grip);
+                string file = FilePart(grip.Item + "_" + grip.GrabPoint + "_" + Side(grip.Hand));
+                bool shown = false;
+                yield return run.Hands.Show(go, grip.GrabPoint, grip.Hand, ok => shown = ok);
+                if (!run.Check(label + ": the hand is on the grab point at its shape", shown, shown ? "" : "the log says why"))
+                {
+                    run.Hands.Clear();
+                    yield break;
+                }
+                yield return HandPicture(label, file + "_from_right", HandSide.Right);
+                yield return HandPicture(label, file + "_from_left", HandSide.Left);
+                foreach (var state in grip.States)
+                {
+                    bool held = false;
+                    yield return run.Hands.Blend(state, 1f, ok => held = ok);
+                    if (run.Check(label + ": " + state + " is held at 1", held, held ? "" : "the log names the grab point's blend IDs"))
+                        yield return HandPicture(label + " in " + state, file + "_" + FilePart(state), grip.Hand);
+                    yield return run.Hands.Blend(state, 0f);
+                }
+                run.Hands.Clear();
+            }
+
+            /// <summary>A picture of the shown hand from one side, checked to show the hand and not to be black.</summary>
+            IEnumerator HandPicture(string label, string name, HandSide side)
+            {
+                bool seen = false;
+                yield return run.Hands.Picture(name, side, ok => seen = ok);
+                run.Check(label + ": the picture " + name + " shows the wrist and the index fingertip, with nothing of the level in front of them", seen,
+                          seen ? "" : "the log says why");
+                if (run.LastPictureBrightness >= 0f)
+                    run.Check(label + ": the picture " + name + " is not black", run.LastPictureBrightness > 5f, $"brightness {run.LastPictureBrightness:F1} of 255");
+            }
+
+            /// <summary>The floor under a point: the highest hit of a ray down from 2 m above it, not the player's own colliders.</summary>
+            static float Floor(Vector3 above)
+            {
+                var player = Singleton<Player>.I;
+                float best = float.MaxValue, y = above.y;
+                foreach (var h in Physics.RaycastAll(above + Vector3.up * 2f, Vector3.down, 12f, ~0, QueryTriggerInteraction.Ignore))
+                    if (h.collider != null && (player == null || !h.collider.transform.IsChildOf(player.transform)) && h.distance < best)
+                    {
+                        best = h.distance;
+                        y = h.point.y;
+                    }
+                return y;
+            }
+
+            static string Label(ShapedGrip g) => g.Item + " " + g.GrabPoint + ", " + Side(g.Hand) + " hand";
+
+            static string Side(HandSide hand) => hand == HandSide.Left ? "left" : "right";
+
+            /// <summary>Letters, digits, _, and -, the rest as _, for a picture's name.</summary>
+            static string FilePart(string s) => new string((s ?? "").Select(c => char.IsLetterOrDigit(c) || c == '-' ? c : '_').ToArray());
+        }
+    }
+}

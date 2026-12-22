@@ -1,0 +1,12 @@
+{
+  "package": "ok",
+  "items": [
+    "HubDear",
+    "HubNever",
+    "HubCube",
+    "HubRailBlock",
+    "HubNoVendo"
+  ],
+  "skipped": {},
+  "warnings": 6
+}

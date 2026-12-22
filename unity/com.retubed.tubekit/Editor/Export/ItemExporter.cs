@@ -1,0 +1,430 @@
+// SEAM. Owner: the Export helper. Keep each signature, replace each body.
+//
+// Item prefabs to an item package. ItemPass walks each prefab and fills the package (section 3 of the design),
+// OriginMarker carries a converted mod's origin into it, and the game's own reader checks the result.
+using System;
+using System.Collections.Generic;
+using System.Globalization;
+using System.Text.RegularExpressions;
+using TubeKit.Backend;
+using UnityEngine;
+
+namespace TubeKit.Unity.Editor
+{
+    internal sealed class ExportOptions
+    {
+        /// <summary>items.json "source": where the items come from, for the log.</summary>
+        internal string Source = "";
+        /// <summary>The profile's "converted items are my own work".</summary>
+        internal bool ConvertedItemsAreMine;
+        /// <summary>
+        /// The profile the package is built for: its calibers and magazine fits of the mod's own become the package's
+        /// definitions, and its TubeKit Version is checked against what the items need. Null: the first profile of the
+        /// project that lists one of the items, if any.
+        /// </summary>
+        internal TubeKitModProfile Profile;
+        /// <summary>The definitions, when they come from somewhere else than a profile (the import's round trip). Wins over Profile.</summary>
+        internal List<TubeKitDefinition> Definitions;
+        /// <summary>The level scenes of the mod (TubeKitModProfile.levels): written into levels.json beside items.json.</summary>
+        internal IList<UnityEngine.Object> Levels;
+        /// <summary>format 6: the mount types, when they come from somewhere else than a profile (the import's round trip). Wins over Profile.</summary>
+        internal List<TubeKitMountType> MountTypes;
+    }
+
+    internal sealed class ExportResult
+    {
+        internal PackageBuild Build;
+        internal IssueList Issues = new IssueList();
+        /// <summary>The IDs of the items that were written, in order.</summary>
+        internal readonly List<string> ItemIds = new List<string>();
+        /// <summary>What TubeKit's reader made of the package: null when the build stopped before the check.</summary>
+        internal PkgDoc Checked;
+        /// <summary>What TubeKit's LevelReader made of levels.json: null when the mod has no levels or the build stopped before.</summary>
+        internal LvlDoc CheckedLevels;
+        /// <summary>The IDs of the levels that were written, in order.</summary>
+        internal readonly List<string> LevelIds = new List<string>();
+        /// <summary>The folder it was written to, or null when nothing was written.</summary>
+        internal string Folder;
+        internal bool Ok { get { return Issues != null && !Issues.HasErrors; } }
+    }
+
+    internal static class ItemExporter
+    {
+        /// <summary>items.json "producer".</summary>
+        internal const string Producer = "TubeKit for Unity 1.0.0";
+        /// <summary>The oldest TubeKit that reads rounds, magazines, guns, and definitions.</summary>
+        internal const string TemplateKindsVersion = "0.2.0";
+        /// <summary>The oldest TubeKit that reads hand shapes: package format 3.</summary>
+        internal const string HandShapesVersion = "0.2.0";
+        /// <summary>The oldest TubeKit that reads package format 4: top steps, a gun's own rails, and the well's entry.</summary>
+        internal const string FormatFourVersion = "0.3.0";
+        /// <summary>The oldest TubeKit that reads package format 5: items in the Hub and the Facility.</summary>
+        internal const string FormatFiveVersion = "0.4.0";
+        /// <summary>The oldest TubeKit that reads package format 6: lasers, sights, scopes, mounts, and mount types of a mod's own.</summary>
+        internal const string FormatSixVersion = "1.0.0";
+        /// <summary>The TubeKit that builds guns on bolt actions, break actions, rolling blocks, and revolvers.</summary>
+        internal const string ActionsVersion = "1.0.0";
+        /// <summary>The oldest TubeKit that sells props and attachments in the Hub and the Facility (format 5's hub part on them).</summary>
+        internal const string HubPartsVersion = "1.0.0";
+        /// <summary>The part roles of those kinds, which older TubeKits do not know.</summary>
+        static readonly string[] ActionRoleNames = { "boltHandle", "latch", "ejector", "breechBlock", "cylinder", "crane" };
+        /// <summary>The oldest TubeKit that has VendO main page buttons with Sandbox Only.</summary>
+        internal const string VendoButtonsVersion = "0.3.0";
+
+        /// <summary>
+        /// The warning for a package of format 2 or 3 when the profile's TubeKit Version is older than both need: what the
+        /// package has (rounds, magazines, guns, or definitions, and hand shapes) and what an older TubeKit does with it.
+        /// </summary>
+        internal static string OlderFormatTwoOrThree(PkgDoc doc)
+        {
+            bool kinds = doc.Definitions.Count > 0, hands = false;
+            foreach (var it in doc.Items)
+            {
+                if (TemplateModel.IsTemplateKind(it.Kind)) kinds = true;
+                if (it.HandShapes.Count > 0) hands = true;
+            }
+            if (hands && !kinds)
+                return "The mod has hand shapes, which need TubeKit " + HandShapesVersion + " or newer. Set TubeKit Version to "
+                       + HandShapesVersion + ", or an older TubeKit leaves the game's hands on its items.";
+            return "The mod has rounds, magazines, guns, or definitions" + (hands ? ", and hand shapes," : "") + " which need TubeKit "
+                   + TemplateKindsVersion + " or newer. Set TubeKit Version to " + TemplateKindsVersion + ", or an older TubeKit skips them.";
+        }
+
+        /// <summary>
+        /// The editor's own checks of one item, fast enough for an inspector: names, roles, colliders, materials,
+        /// grab points, toggles, and the fields of the root. Writes nothing.
+        /// </summary>
+        internal static IssueList Validate(GameObject itemRoot)
+        {
+            if (itemRoot == null)
+            {
+                var none = new IssueList();
+                none.Error("No item is selected. Select the root of an item prefab.");
+                return none;
+            }
+            return ExportCache.Get(itemRoot, () =>
+            {
+                var issues = new IssueList();
+                // the mod's own calibers and fits, from the profile that lists the item: unknown when none does
+                var shared = new ExportShared();
+                var profile = ProfileLookup.For(itemRoot);
+                if (profile != null)
+                {
+                    shared.Definitions = new DefinitionSet(profile.definitions ?? new List<TubeKitDefinition>(), profile);
+                    shared.Definitions.MountTypes = profile.mountTypes ?? new List<TubeKitMountType>();
+                }
+                try { new ItemPass(itemRoot, issues, null, shared, 0).Run(); }
+                catch (Exception e)
+                {
+                    issues.Error("The check stopped on an unexpected problem: " + Trim(e.Message) + ". See the Console for details.", itemRoot);
+                    Debug.LogException(e);
+                }
+                return issues;
+            });
+        }
+
+        /// <summary>
+        /// Builds the package in memory and runs the game's own checks on it (PackageBuild.Check). Every problem is in
+        /// the result's Issues, with the object to select.
+        /// </summary>
+        internal static ExportResult Build(IEnumerable<GameObject> itemRoots, ExportOptions options)
+        {
+            options = options ?? new ExportOptions();
+            var r = new ExportResult();
+            try
+            {
+                var build = new PackageBuild(r.Issues);
+                r.Build = build;
+                var doc = build.Doc;
+                doc.Version = 1;
+                doc.MinReader = 1;
+                doc.Producer = Producer;
+                doc.Source = options.Source ?? "";
+
+                var roots = itemRoots != null ? new List<GameObject>(itemRoots) : new List<GameObject>();
+                bool levels = options.Levels != null && options.Levels.Count > 0;
+                if (roots.Count == 0 && !levels)
+                {
+                    r.Issues.Error("There are no items to export. Add item prefabs to the profile.");
+                    return r;
+                }
+                var shared = new ExportShared();
+                var profile = options.Profile != null ? options.Profile : options.Definitions == null ? ProfileLookup.For(roots) : null;
+                var defs = options.Definitions ?? (profile != null ? profile.definitions : null) ?? new List<TubeKitDefinition>();
+                UnityEngine.Object defsContext = options.Definitions == null ? profile : null;
+                shared.Definitions = new DefinitionSet(defs, defsContext);
+                DefinitionPass.Add(doc, defs, defsContext, r.Issues);
+                // format 6: without a profile or a list the mount types are not known, and own:<id> mount types are not checked here
+                var mountTypes = options.MountTypes ?? (options.Definitions == null && profile != null ? profile.mountTypes ?? new List<TubeKitMountType>() : null);
+                shared.Definitions.MountTypes = mountTypes;
+                MountTypePass.Add(doc, mountTypes, defs, defsContext, r.Issues);
+                var passes = new List<ItemPass>();
+                var origins = new List<OriginMarker.Entry>();
+                var ids = new HashSet<string>(StringComparer.Ordinal);
+                var done = new HashSet<GameObject>();
+                foreach (var root in roots)
+                {
+                    if (root == null)
+                    {
+                        r.Issues.Error("An item in the list is missing. Set the prefab, or remove the empty entry.");
+                        continue;
+                    }
+                    if (!done.Add(root))
+                    {
+                        r.Issues.Warning(root.name + " is in the list more than once, so it is exported once. Remove the other entries.", root);
+                        continue;
+                    }
+                    var pass = new ItemPass(root, r.Issues, build, shared, doc.Items.Count);
+                    try { pass.Run(); }
+                    catch (Exception e)
+                    {
+                        pass.Error("The export of this item stopped on an unexpected problem: " + Trim(e.Message) + ". See the Console for details.", root);
+                        Debug.LogException(e);
+                    }
+                    if (pass.Pkg == null) continue;
+                    string id = pass.Item.id ?? "";
+                    if (id.Length > 0 && !ids.Add(id))
+                        pass.Error("Another item already has the ID " + id + ". Give each item a unique ID.", pass.Item);
+                    pass.Pkg.Index = doc.Items.Count;
+                    doc.Items.Add(pass.Pkg);
+                    passes.Add(pass);
+                    r.ItemIds.Add(pass.Pkg.Id);
+                    if (pass.Item.importedFrom != null)
+                        origins.Add(new OriginMarker.Entry { ItemId = pass.Id, Root = root, Record = pass.Item.importedFrom });
+                }
+                if (passes.Count == 0 && !levels) return r;
+
+                // format 2 only for what needs it: a package of props and attachments is written as before
+                TemplateModel.SetVersion(doc);
+                DefinitionPass.Unused(doc, defsContext, r.Issues);
+                // the newest need first: one warning, its fix sets the version that covers everything older too
+                string manual = ManualGun(doc);
+                bool soldPart = SellsPropOrAttachment(doc);
+                if (profile != null)
+                {
+                    if (manual != null && OlderThan(profile.tubeKitVersion, ActionsVersion))
+                        VersionWarning(r.Issues, profile, ActionsVersion, "The gun " + manual + " is built on a gun that does not load itself, which needs TubeKit " + ActionsVersion
+                                       + " or newer. Set TubeKit Version to " + ActionsVersion + ", or an older TubeKit leaves the gun out.");
+                    else if (doc.Version >= PackageReader.PartsVersion && OlderThan(profile.tubeKitVersion, FormatSixVersion))
+                        VersionWarning(r.Issues, profile, FormatSixVersion, "The mod has lasers, sights, scopes, mounts, or mount types of its own, which need TubeKit " + FormatSixVersion
+                                       + " or newer. Set TubeKit Version to " + FormatSixVersion + ", or an older TubeKit ignores them or skips the package.");
+                    else if (soldPart && OlderThan(profile.tubeKitVersion, HubPartsVersion))
+                        VersionWarning(r.Issues, profile, HubPartsVersion, "The mod has props or attachments in the Hub and the Facility, which need TubeKit " + HubPartsVersion
+                                       + " or newer. Set TubeKit Version to " + HubPartsVersion + ", or an older TubeKit keeps them sandbox only.");
+                    else if (doc.Version >= PackageReader.HubVersion && OlderThan(profile.tubeKitVersion, FormatFiveVersion))
+                        VersionWarning(r.Issues, profile, FormatFiveVersion, "The mod has items in the Hub and the Facility, which need TubeKit " + FormatFiveVersion
+                                       + " or newer. Set TubeKit Version to " + FormatFiveVersion + ", or an older TubeKit keeps them sandbox only.");
+                    else if (doc.Version >= PackageReader.StepsAndRailsVersion && OlderThan(profile.tubeKitVersion, FormatFourVersion))
+                        VersionWarning(r.Issues, profile, FormatFourVersion, "The mod has Top Steps, rails of a gun's own, or a well entry, which need TubeKit " + FormatFourVersion
+                                       + " or newer. Set TubeKit Version to " + FormatFourVersion + ", or an older TubeKit ignores them.");
+                    else if (doc.Version >= 2 && OlderThan(profile.tubeKitVersion, TemplateKindsVersion))
+                        VersionWarning(r.Issues, profile, OlderThan(TemplateKindsVersion, HandShapesVersion) ? HandShapesVersion : TemplateKindsVersion, OlderFormatTwoOrThree(doc));
+                }
+
+                OriginMarker.Add(build, origins, options.ConvertedItemsAreMine, r.Issues);
+
+                // the level scenes: their meshes and materials go into items.json with the items' (Editor\Levels)
+                var levelPasses = levels ? LevelExporter.Add(build, shared, options.Levels, r.Issues) : null;
+                if (levelPasses != null && levelPasses.Count > 0 && profile != null && OlderThan(profile.tubeKitVersion, LevelExporter.LevelsVersion))
+                    VersionWarning(r.Issues, profile, LevelExporter.LevelsVersion, "The mod has levels, which need TubeKit " + LevelExporter.LevelsVersion + " or newer. Set TubeKit Version to " + LevelExporter.LevelsVersion + ", or an older TubeKit leaves them out.");
+
+                // the game's own checks
+                var seen = build.Check(out _);
+                r.Checked = seen;
+                GameChecks(seen, doc, passes, shared, r.Issues);
+                r.CheckedLevels = LevelExporter.Finish(build, seen, levelPasses, r.Issues);
+                if (levelPasses != null) foreach (var lp in levelPasses) r.LevelIds.Add(lp.Lvl.Id);
+            }
+            catch (Exception e)
+            {
+                r.Issues.Error("The export stopped on an unexpected problem: " + Trim(e.Message) + ". See the Console for details.");
+                Debug.LogException(e);
+            }
+            return r;
+        }
+
+        /// <summary>A warning on the profile's TubeKit Version, with the button that sets it to version.</summary>
+        static void VersionWarning(IssueList issues, TubeKitModProfile profile, string version, string message)
+        {
+            var tk = issues.Warning(message, profile);
+            tk.Path = "tubeKitVersion";
+            VersionFix(tk, profile, version);
+        }
+
+        /// <summary>The button Set TubeKit Version to version on an issue about the profile's TubeKit Version.</summary>
+        internal static void VersionFix(Issue issue, TubeKitModProfile profile, string version)
+        {
+            if (issue == null || profile == null || string.IsNullOrEmpty(version)) return;
+            issue.FixLabel = "Set TubeKit Version to " + version;
+            issue.Fix = () => ExportFix.Change("Set TubeKit Version", profile, () => profile.tubeKitVersion = version);
+        }
+
+        static readonly System.Text.RegularExpressions.Regex SetVersionRx = new System.Text.RegularExpressions.Regex(@"Set TubeKit Version to (\d+\.\d+\.\d+)");
+
+        /// <summary>
+        /// The button on every warning about the profile's TubeKit Version that names the version to set and has no
+        /// button yet, such as those of VendO buttons and sound replacements
+        /// </summary>
+        internal static void VersionFixes(IssueList issues, TubeKitModProfile profile)
+        {
+            if (issues == null || profile == null) return;
+            foreach (var i in issues)
+            {
+                if (i == null || i.Fix != null || i.Level != IssueLevel.Warning || i.Path != "tubeKitVersion") continue;
+                var m = SetVersionRx.Match(i.Message ?? "");
+                if (m.Success) VersionFix(i, profile, m.Groups[1].Value);
+            }
+        }
+
+        /// <summary>True when the package sells a prop or an attachment in the Hub and the Facility.</summary>
+        static bool SellsPropOrAttachment(PkgDoc doc) => doc.Items.Exists(it => it.Hub != null && !TemplateModel.IsTemplateKind(it.Kind));
+
+        /// <summary>
+        /// The ID of the first gun built on a bolt action, a break action, a rolling block, or a revolver: by its sheet's
+        /// kind, else by a part role of those kinds. Null when there is none.
+        /// </summary>
+        static string ManualGun(PkgDoc doc)
+        {
+            foreach (var it in doc.Items)
+            {
+                if (it.Firearm == null) continue;
+                var sheet = TemplateSheets.Get(it.Firearm.Template, "firearm");
+                var sf = sheet != null ? sheet.Firearm : null;
+                if (sf != null && TemplateSheets.Manual(TemplateSheets.GunKind(sf.Class, sf.Action, sf.Kind))) return it.Id;
+                foreach (var part in it.Firearm.Parts)
+                    if (part.Role != null && Array.IndexOf(ActionRoleNames, part.Role) >= 0) return it.Id;
+            }
+            return null;
+        }
+
+        /// <summary>Build, then write the package into folder when there are no errors.</summary>
+        internal static ExportResult Export(IEnumerable<GameObject> itemRoots, string folder, ExportOptions options)
+        {
+            var r = Build(itemRoots, options);
+            if (!r.Ok || r.Build == null) return r;
+            if (string.IsNullOrEmpty(folder))
+            {
+                r.Issues.Error("No folder was given to write the package to.");
+                return r;
+            }
+            try
+            {
+                r.Build.WriteTo(folder);
+                r.Folder = folder;
+            }
+            catch (Exception e)
+            {
+                r.Issues.Error("The package could not be written to " + folder + ": " + Trim(e.Message) + ". Close anything that uses the folder and try again.");
+                Debug.LogException(e);
+            }
+            return r;
+        }
+
+        /// <summary>True when version (three numbers) is older than than. False when either is not three numbers: the profile's own check names a bad version.</summary>
+        internal static bool OlderThan(string version, string than)
+        {
+            int[] Parse(string v)
+            {
+                var parts = (v ?? "").Trim().Split('.');
+                if (parts.Length != 3) return null;
+                var n = new int[3];
+                for (int k = 0; k < 3; k++)
+                    if (!int.TryParse(parts[k], NumberStyles.None, CultureInfo.InvariantCulture, out n[k])) return null;
+                return n;
+            }
+            var a = Parse(version);
+            var b = Parse(than);
+            if (a == null || b == null) return false;
+            for (int k = 0; k < 3; k++)
+                if (a[k] != b[k]) return a[k] < b[k];
+            return false;
+        }
+
+        static string Trim(string message)
+        {
+            return (message ?? "").Trim().TrimEnd('.');
+        }
+
+        // ------------------------------------------------------------------------------------------ the game's checks
+        static readonly Regex TopPath = new Regex(@"^(materials|meshes|sounds)\[(\d+)\]");
+
+        /// <summary>
+        /// The reader's Error, Skipped, and Warnings as issues, each with the object to select. An item that already has
+        /// errors from the editor's checks gets no second message from the reader: it says the same thing.
+        /// </summary>
+        static void GameChecks(PkgDoc seen, PkgDoc doc, List<ItemPass> passes, ExportShared shared, IssueList issues)
+        {
+            if (seen == null) return;
+            if (seen.Error != null)
+            {
+                var i = issues.Error("The game cannot read the package. " + seen.Error, TopContext(seen.ErrorPath, doc, shared));
+                i.Path = seen.ErrorPath;
+            }
+            foreach (var kv in seen.Skipped)
+            {
+                int idx = -1;
+                if (kv.Key.StartsWith("items[", StringComparison.Ordinal))
+                {
+                    int end = kv.Key.IndexOf(']');
+                    if (end > 6) int.TryParse(kv.Key.Substring(6, end - 6), NumberStyles.Integer, CultureInfo.InvariantCulture, out idx);
+                }
+                else idx = passes.FindIndex(p => p.Pkg.Id == kv.Key);
+                var pass = idx >= 0 && idx < passes.Count ? passes[idx] : null;
+                if (pass != null && pass.Errors > 0) continue;
+                string path = PathOf(kv.Value);
+                var i = issues.Error("The game skips this item. " + kv.Value, pass != null ? pass.Resolve(path) : null, pass != null ? pass.Id : kv.Key);
+                if (idx >= 0) i.Path = "items[" + idx + "]" + (path != null ? "." + path : "");
+            }
+            foreach (var w in seen.Warnings)
+            {
+                // the definitions nothing uses: said once already, with the profile (DefinitionPass.Unused)
+                if (w.StartsWith("definitions[", StringComparison.Ordinal)) continue;
+                // a part's pivot the action point overrides: said once already, with the part (ItemPass.DoFirearm)
+                if (w.IndexOf(".pivot: ", StringComparison.Ordinal) > 0 && w.IndexOf("firearm.parts[", StringComparison.Ordinal) >= 0) continue;
+                // a top round on a template's fit: said once already, with the magazine (ItemPass.DoMagazine)
+                if (w.IndexOf(": magazine.stack.top: ", StringComparison.Ordinal) > 0) continue;
+                ItemPass pass = null;
+                int idx = -1;
+                for (int k = 0; k < passes.Count; k++)
+                {
+                    string pre = passes[k].Pkg.Id + ": ";
+                    if (w.StartsWith(pre, StringComparison.Ordinal) && (pass == null || pre.Length > pass.Pkg.Id.Length + 2)) { pass = passes[k]; idx = k; }
+                }
+                string rest = pass != null ? w.Substring(pass.Pkg.Id.Length + 2) : w;
+                string path = PathOf(rest);
+                var i = issues.Warning("The game's check: " + rest, pass != null ? pass.Resolve(path) : null, pass?.Id);
+                if (idx >= 0) i.Path = "items[" + idx + "]" + (path != null ? "." + path : "");
+            }
+        }
+
+        /// <summary>the JSON path at the start of a reader message, such as nodes[1].mesh in "nodes[1].mesh: ..."</summary>
+        static string PathOf(string message)
+        {
+            if (string.IsNullOrEmpty(message)) return null;
+            int c = message.IndexOf(": ", StringComparison.Ordinal);
+            if (c <= 0) return null;
+            string p = message.Substring(0, c);
+            return p.IndexOf(' ') >= 0 ? null : p;
+        }
+
+        static UnityEngine.Object TopContext(string path, PkgDoc doc, ExportShared shared)
+        {
+            if (string.IsNullOrEmpty(path)) return null;
+            var m = TopPath.Match(path);
+            if (!m.Success) return null;
+            int k = int.Parse(m.Groups[2].Value, CultureInfo.InvariantCulture);
+            switch (m.Groups[1].Value)
+            {
+                case "materials":
+                    if (k < doc.Materials.Count && doc.Materials[k].Id != null && shared.MaterialById.TryGetValue(doc.Materials[k].Id, out var mat)) return mat;
+                    return null;
+                case "meshes":
+                    if (k < doc.Meshes.Count && shared.MeshContext.TryGetValue(doc.Meshes[k].Id, out var mesh)) return mesh;
+                    return null;
+                default:
+                    if (k < doc.Sounds.Count && doc.Sounds[k].Id != null && shared.SoundContext.TryGetValue(doc.Sounds[k].Id, out var clip)) return clip;
+                    return null;
+            }
+        }
+    }
+}

@@ -1,0 +1,7 @@
+{
+ "error": "campaigns.json: gameBuild must be text, such as \"v200599\".",
+ "messages": [],
+ "valid": [],
+ "invalid": [],
+ "stages": []
+}

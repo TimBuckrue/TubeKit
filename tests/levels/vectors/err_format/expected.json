@@ -1,0 +1,4 @@
+{
+ "error": "levels.json: format: must be \"tubekit.levels\".",
+ "errorPath": "format"
+}

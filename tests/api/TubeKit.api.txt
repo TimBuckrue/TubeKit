@@ -1,0 +1,1255 @@
+TubeKit.ActionReport | method virtual string ToString()
+TubeKit.ActionReport | property bool Chambered { get }
+TubeKit.ActionReport | property bool Open { get }
+TubeKit.ActionReport | property int CasesOut { get }
+TubeKit.ActionReport | property int LiveRoundsLeft { get }
+TubeKit.ActionReport | property int LiveRoundsOut { get }
+TubeKit.ActionReport | property string Problem { get }
+TubeKit.ActionReport | sealed class
+TubeKit.AttachmentKind | enum
+TubeKit.AttachmentKind | value Grip = 2
+TubeKit.AttachmentKind | value LaserLight = 0
+TubeKit.AttachmentKind | value Muzzle = 3
+TubeKit.AttachmentKind | value Optic = 1
+TubeKit.AttachmentKind | value Other = 4
+TubeKit.AttachmentSpec | ctor AttachmentSpec()
+TubeKit.AttachmentSpec | property System.Collections.Generic.IList<string> Mounts { get; set }
+TubeKit.AttachmentSpec | property TubeKit.AttachmentKind Kind { get; set }
+TubeKit.AttachmentSpec | property UnityEngine.Bounds? MountTrigger { get; set }
+TubeKit.AttachmentSpec | property UnityEngine.Quaternion PointRotation { get; set }
+TubeKit.AttachmentSpec | property UnityEngine.Vector2? RailFootprint { get; set }
+TubeKit.AttachmentSpec | property UnityEngine.Vector3 Point { get; set }
+TubeKit.AttachmentSpec | property bool AllowDirectGrab { get; set }
+TubeKit.AttachmentSpec | property string RailSoundsFrom { get; set }
+TubeKit.AttachmentSpec | sealed class
+TubeKit.BaseScene | enum
+TubeKit.BaseScene | value IndoorRange = 0
+TubeKit.BuiltItem | event System.Action<TubeKit.BuiltItem, UnityEngine.GameObject> Attached
+TubeKit.BuiltItem | event System.Action<TubeKit.BuiltItem, string, bool> Toggled
+TubeKit.BuiltItem | event System.Action<TubeKit.BuiltItem> Detached
+TubeKit.BuiltItem | method UnityEngine.Transform Node(string name)
+TubeKit.BuiltItem | method UnityEngine.Transform Point(string role)
+TubeKit.BuiltItem | method bool IsOn(string toggle)
+TubeKit.BuiltItem | method bool IsPressed(TubeKit.ItemButton button)
+TubeKit.BuiltItem | method bool SetLaser(bool on)
+TubeKit.BuiltItem | method bool SetToggle(string toggle, bool on)
+TubeKit.BuiltItem | method bool SetZoom(float zoom)
+TubeKit.BuiltItem | method bool WasReleased(TubeKit.ItemButton button)
+TubeKit.BuiltItem | method void Destroy()
+TubeKit.BuiltItem | property TubeKit.HandSide? HeldBy { get }
+TubeKit.BuiltItem | property TubeKit.ItemMode Mode { get }
+TubeKit.BuiltItem | property TubeKit.ItemSpec Spec { get }
+TubeKit.BuiltItem | property UnityEngine.GameObject Root { get }
+TubeKit.BuiltItem | property UnityEngine.Rigidbody Body { get }
+TubeKit.BuiltItem | property bool IsAttached { get }
+TubeKit.BuiltItem | property bool IsHeld { get }
+TubeKit.BuiltItem | property bool IsLaserOn { get }
+TubeKit.BuiltItem | property float? Zoom { get }
+TubeKit.BuiltItem | sealed class
+TubeKit.CacheFolder | method System.IDisposable TryLock()
+TubeKit.CacheFolder | method bool MoveFrom(string oldPath)
+TubeKit.CacheFolder | method string Check()
+TubeKit.CacheFolder | property TubeKit.CacheOptions Options { get }
+TubeKit.CacheFolder | property bool IsGood { get }
+TubeKit.CacheFolder | property bool IsOurs { get }
+TubeKit.CacheFolder | property string Path { get }
+TubeKit.CacheFolder | sealed class
+TubeKit.CacheOptions | ctor CacheOptions()
+TubeKit.CacheOptions | property System.Collections.Generic.IList<string> RunTimeFiles { get; set }
+TubeKit.CacheOptions | property int Format { get; set }
+TubeKit.CacheOptions | property string FolderOverride { get; set }
+TubeKit.CacheOptions | property string MinProducer { get; set }
+TubeKit.CacheOptions | sealed class
+TubeKit.CampaignDefinition | ctor CampaignDefinition()
+TubeKit.CampaignDefinition | method void BakeSeeds(int campaignSeed, bool onlyRandom = false)
+TubeKit.CampaignDefinition | property System.Action<TubeKit.CampaignRun> OnRunFinished { get; set }
+TubeKit.CampaignDefinition | property System.Action<TubeKit.CampaignRun> OnRunStart { get; set }
+TubeKit.CampaignDefinition | property System.Action<TubeKit.CampaignRun> OnStageFinished { get; set }
+TubeKit.CampaignDefinition | property System.Collections.Generic.IList<TubeKit.CampaignLoadout> Loadouts { get }
+TubeKit.CampaignDefinition | property System.Collections.Generic.IList<TubeKit.CampaignStage> Stages { get }
+TubeKit.CampaignDefinition | property TubeKit.CampaignDifficulty Difficulty { get; set }
+TubeKit.CampaignDefinition | property int MinPlayerLevel { get; set }
+TubeKit.CampaignDefinition | property int? Seed { get; set }
+TubeKit.CampaignDefinition | property string BannerFile { get; set }
+TubeKit.CampaignDefinition | property string Description { get; set }
+TubeKit.CampaignDefinition | property string GameBuild { get; set }
+TubeKit.CampaignDefinition | property string Id { get; set }
+TubeKit.CampaignDefinition | property string Name { get; set }
+TubeKit.CampaignDefinition | sealed class
+TubeKit.CampaignDifficulty | enum
+TubeKit.CampaignDifficulty | value Easy = 0
+TubeKit.CampaignDifficulty | value Hard = 2
+TubeKit.CampaignDifficulty | value Normal = 1
+TubeKit.CampaignHandle | method virtual string ToString()
+TubeKit.CampaignHandle | property System.Collections.Generic.IReadOnlyList<string> Messages { get }
+TubeKit.CampaignHandle | property TubeKit.CampaignDefinition Definition { get }
+TubeKit.CampaignHandle | property TubeKit.Feature Status { get }
+TubeKit.CampaignHandle | property TubeKit.TubeMod Mod { get }
+TubeKit.CampaignHandle | property string ContentId { get }
+TubeKit.CampaignHandle | sealed class
+TubeKit.CampaignLoadout | ctor CampaignLoadout()
+TubeKit.CampaignLoadout | method static TubeKit.CampaignLoadout Game(string assetName, int? price = null)
+TubeKit.CampaignLoadout | property System.Collections.Generic.IList<TubeKit.LoadoutItem> Items { get }
+TubeKit.CampaignLoadout | property bool Randomized { get; set }
+TubeKit.CampaignLoadout | property int? Price { get; set }
+TubeKit.CampaignLoadout | property string Description { get; set }
+TubeKit.CampaignLoadout | property string GameLoadout { get; set }
+TubeKit.CampaignLoadout | property string Id { get; set }
+TubeKit.CampaignLoadout | property string Name { get; set }
+TubeKit.CampaignLoadout | property string PictureFile { get; set }
+TubeKit.CampaignLoadout | sealed class
+TubeKit.CampaignRun | property TubeKit.CampaignHandle Campaign { get }
+TubeKit.CampaignRun | property bool Died { get }
+TubeKit.CampaignRun | property bool FreePlay { get }
+TubeKit.CampaignRun | property bool ReturningToHub { get }
+TubeKit.CampaignRun | property int LevelSeed { get }
+TubeKit.CampaignRun | property int Score { get }
+TubeKit.CampaignRun | property int Stage { get }
+TubeKit.CampaignRun | property string Level { get }
+TubeKit.CampaignRun | sealed class
+TubeKit.CampaignStage | ctor CampaignStage()
+TubeKit.CampaignStage | field public const int End = 0
+TubeKit.CampaignStage | property System.Collections.Generic.IList<string> Levels { get }
+TubeKit.CampaignStage | property TubeKit.ExtractRule Extract { get; set }
+TubeKit.CampaignStage | property TubeKit.KeycardDoor KeycardDoor { get; set }
+TubeKit.CampaignStage | property TubeKit.StageEnemies Enemies { get; set }
+TubeKit.CampaignStage | property TubeKit.StageLoot Loot { get; set }
+TubeKit.CampaignStage | property int? Next { get; set }
+TubeKit.CampaignStage | property int? Seed { get; set }
+TubeKit.CampaignStage | property string Label { get; set }
+TubeKit.CampaignStage | property string Level { get; set }
+TubeKit.CampaignStage | sealed class
+TubeKit.ChipOptions | ctor ChipOptions()
+TubeKit.ChipOptions | property System.Collections.Generic.IList<string> Levels { get; set }
+TubeKit.ChipOptions | property float Chance { get; set }
+TubeKit.ChipOptions | sealed class
+TubeKit.ChoiceStyle | enum
+TubeKit.ChoiceStyle | value Auto = 0
+TubeKit.ChoiceStyle | value Labels = 1
+TubeKit.ChoiceStyle | value Steps = 2
+TubeKit.ChoiceStyle | value Toggle = 3
+TubeKit.ClearRule | enum
+TubeKit.ClearRule | value Keep = 1
+TubeKit.ClearRule | value RemoveUnlessHeld = 0
+TubeKit.ColliderShape | enum
+TubeKit.ColliderShape | value Box = 0
+TubeKit.ColliderShape | value Capsule = 2
+TubeKit.ColliderShape | value ConvexMesh = 3
+TubeKit.ColliderShape | value Sphere = 1
+TubeKit.DrawnIconOptions | ctor DrawnIconOptions()
+TubeKit.DrawnIconOptions | property TubeKit.IconView View { get; set }
+TubeKit.DrawnIconOptions | property UnityEngine.Vector3 KeyLight { get; set }
+TubeKit.DrawnIconOptions | property bool StudioReflection { get; set }
+TubeKit.DrawnIconOptions | property float Fill { get; set }
+TubeKit.DrawnIconOptions | property float FillWidth { get; set }
+TubeKit.DrawnIconOptions | property float Pitch { get; set }
+TubeKit.DrawnIconOptions | property float Yaw { get; set }
+TubeKit.DrawnIconOptions | property string CacheFile { get; set }
+TubeKit.DrawnIconOptions | sealed class
+TubeKit.ExtractRule | enum
+TubeKit.ExtractRule | value Container = 0
+TubeKit.ExtractRule | value Everything = 1
+TubeKit.ExtractRule | value None = 2
+TubeKit.FacilityLevels | field public const string All = "all"
+TubeKit.FacilityLevels | field public const string Bridge = "FLevel_Bunker6_Bridge"
+TubeKit.FacilityLevels | field public const string Habs = "FLevel_Bunker4_Habs"
+TubeKit.FacilityLevels | field public const string InfectedReach = "FLevel_Bunker1_InfectedReach"
+TubeKit.FacilityLevels | field public const string Offices = "FLevel_Bunker2_Offices"
+TubeKit.FacilityLevels | field public const string Stilts = "FLevel_Bunker5_Stilts"
+TubeKit.FacilityLevels | field public const string UpperReach = "FLevel_Bunker1_UpperReach"
+TubeKit.FacilityLevels | field public const string Warehouses = "FLevel_Bunker3_Warehouses"
+TubeKit.FacilityLevels | static class
+TubeKit.Feature | ctor Feature(string name, TubeKit.FeatureState state = 1, string reason = null)
+TubeKit.Feature | event System.Action<TubeKit.Feature> Changed
+TubeKit.Feature | method virtual string ToString()
+TubeKit.Feature | method void Set(TubeKit.FeatureState newState, string newReason = null)
+TubeKit.Feature | method void SetAvailable()
+TubeKit.Feature | method void SetUnavailable(string why)
+TubeKit.Feature | property TubeKit.FeatureState State { get }
+TubeKit.Feature | property bool IsAvailable { get }
+TubeKit.Feature | property string Name { get }
+TubeKit.Feature | property string Reason { get }
+TubeKit.Feature | sealed class
+TubeKit.FeatureState | enum
+TubeKit.FeatureState | value Available = 2
+TubeKit.FeatureState | value NotImplemented = 0
+TubeKit.FeatureState | value Off = 4
+TubeKit.FeatureState | value Unavailable = 3
+TubeKit.FeatureState | value Waiting = 1
+TubeKit.FeedReport | method virtual string ToString()
+TubeKit.FeedReport | property bool FeedsInView { get }
+TubeKit.FeedReport | property bool LoadedBefore { get }
+TubeKit.FeedReport | property bool Seated { get }
+TubeKit.FeedReport | property bool TakenAtRest { get }
+TubeKit.FeedReport | property float Clear { get }
+TubeKit.FeedReport | property float PickUp { get }
+TubeKit.FeedReport | property int RoundsAfter { get }
+TubeKit.FeedReport | property int RoundsBefore { get }
+TubeKit.FeedReport | property string Problem { get }
+TubeKit.FeedReport | sealed class
+TubeKit.GameInfo | method bool RetubedAtLeast(string version)
+TubeKit.GameInfo | method virtual string ToString()
+TubeKit.GameInfo | property bool IsKnownGameBuild { get }
+TubeKit.GameInfo | property bool IsRetubed { get }
+TubeKit.GameInfo | property string BepInExFolder { get }
+TubeKit.GameInfo | property string GameBuild { get }
+TubeKit.GameInfo | property string GameFolder { get }
+TubeKit.GameInfo | property string PythonPath { get }
+TubeKit.GameInfo | property string RetubedFolder { get }
+TubeKit.GameInfo | property string RetubedVersion { get }
+TubeKit.GameInfo | property string Summary { get }
+TubeKit.GameInfo | property string UnityVersion { get }
+TubeKit.GameInfo | sealed class
+TubeKit.GameItemTemplate | method System.Collections.IEnumerator Wait(float seconds = 30)
+TubeKit.GameItemTemplate | property TubeKit.Feature Status { get }
+TubeKit.GameItemTemplate | property UnityEngine.GameObject Prefab { get }
+TubeKit.GameItemTemplate | property string ItemId { get }
+TubeKit.GameItemTemplate | sealed class
+TubeKit.GameShaderHold | method void Release()
+TubeKit.GameShaderHold | property UnityEngine.Shader Shader { get }
+TubeKit.GameShaderHold | property string Name { get }
+TubeKit.GameShaderHold | property string Source { get }
+TubeKit.GameShaderHold | sealed class
+TubeKit.GrabPointSpec | ctor GrabPointSpec()
+TubeKit.GrabPointSpec | property TubeKit.GrabShape Shape { get; set }
+TubeKit.GrabPointSpec | property TubeKit.HandSide Hands { get; set }
+TubeKit.GrabPointSpec | property UnityEngine.Quaternion Rotation { get; set }
+TubeKit.GrabPointSpec | property UnityEngine.Vector3 CopiesAxis { get; set }
+TubeKit.GrabPointSpec | property UnityEngine.Vector3 Position { get; set }
+TubeKit.GrabPointSpec | property bool NearOnly { get; set }
+TubeKit.GrabPointSpec | property bool Slide { get; set }
+TubeKit.GrabPointSpec | property float DistanceMultiplier { get; set }
+TubeKit.GrabPointSpec | property float EdgeLength { get; set }
+TubeKit.GrabPointSpec | property int CopiesAround { get; set }
+TubeKit.GrabPointSpec | property string CopyFrom { get; set }
+TubeKit.GrabPointSpec | property string CopyGrabPoint { get; set }
+TubeKit.GrabPointSpec | property string Name { get; set }
+TubeKit.GrabPointSpec | property string Node { get; set }
+TubeKit.GrabPointSpec | sealed class
+TubeKit.GrabShape | enum
+TubeKit.GrabShape | value Edge = 1
+TubeKit.GrabShape | value Point = 0
+TubeKit.GrabSpec | ctor GrabSpec()
+TubeKit.GrabSpec | property System.Collections.Generic.IList<TubeKit.GrabPointSpec> GrabPoints { get; set }
+TubeKit.GrabSpec | property bool DistanceGrab { get; set }
+TubeKit.GrabSpec | property bool DistanceGrabWhileKinematic { get; set }
+TubeKit.GrabSpec | property bool GrabVolume { get; set }
+TubeKit.GrabSpec | property bool PullToPalm { get; set }
+TubeKit.GrabSpec | property bool TwoHanded { get; set }
+TubeKit.GrabSpec | sealed class
+TubeKit.HandReading | property System.Collections.Generic.IReadOnlyDictionary<string, UnityEngine.Quaternion> Joints { get }
+TubeKit.HandReading | property TubeKit.HandSide Hand { get }
+TubeKit.HandReading | property UnityEngine.Vector3 WristPosition { get }
+TubeKit.HandReading | property float WristToShapeMillimeters { get }
+TubeKit.HandReading | property string GrabPoint { get }
+TubeKit.HandReading | sealed class
+TubeKit.HandSide | enum
+TubeKit.HandSide | value Both = 0
+TubeKit.HandSide | value Left = 1
+TubeKit.HandSide | value Right = 2
+TubeKit.HeardSound | method virtual string ToString()
+TubeKit.HeardSound | property int Count { get }
+TubeKit.HeardSound | property string Id { get }
+TubeKit.HeardSound | property string Item { get }
+TubeKit.HeardSound | property string Level { get }
+TubeKit.HeardSound | property string Line { get }
+TubeKit.HeardSound | property string ReplacedBy { get }
+TubeKit.HeardSound | property string Sound { get }
+TubeKit.HeardSound | property string Surface { get }
+TubeKit.HeardSound | sealed class
+TubeKit.HubOptions | ctor HubOptions()
+TubeKit.HubOptions | property TubeKit.ChipOptions Chip { get; set }
+TubeKit.HubOptions | property TubeKit.ResourcePrice Price { get; set }
+TubeKit.HubOptions | property int? UnlockLevel { get; set }
+TubeKit.HubOptions | sealed class
+TubeKit.IconModelRequest | method void Done(UnityEngine.GameObject model)
+TubeKit.IconModelRequest | method void Fail(string reason)
+TubeKit.IconModelRequest | property TubeKit.VendoItem Item { get }
+TubeKit.IconModelRequest | property UnityEngine.GameObject Model { get }
+TubeKit.IconModelRequest | property bool Finished { get }
+TubeKit.IconModelRequest | property string FailReason { get }
+TubeKit.IconModelRequest | sealed class
+TubeKit.IconView | enum
+TubeKit.IconView | value Custom = 2
+TubeKit.IconView | value Side = 1
+TubeKit.IconView | value ThreeQuarter = 0
+TubeKit.ImportFormats | method static TubeKit.ImportFormats.TextureHeader ReadTextureHeader(byte[] file, out string why)
+TubeKit.ImportFormats | static class
+TubeKit.ImportFormats.TextureHeader | ctor TextureHeader()
+TubeKit.ImportFormats.TextureHeader | property bool Linear { get; set }
+TubeKit.ImportFormats.TextureHeader | property int DataLength { get; set }
+TubeKit.ImportFormats.TextureHeader | property int Format { get; set }
+TubeKit.ImportFormats.TextureHeader | property int Height { get; set }
+TubeKit.ImportFormats.TextureHeader | property int Mips { get; set }
+TubeKit.ImportFormats.TextureHeader | property int Width { get; set }
+TubeKit.ImportFormats.TextureHeader | sealed class
+TubeKit.ItemButton | enum
+TubeKit.ItemButton | value Primary = 1
+TubeKit.ItemButton | value Secondary = 0
+TubeKit.ItemButton | value Trigger = 2
+TubeKit.ItemCollider | ctor ItemCollider()
+TubeKit.ItemCollider | property TubeKit.ColliderShape Shape { get; set }
+TubeKit.ItemCollider | property UnityEngine.Mesh Mesh { get; set }
+TubeKit.ItemCollider | property UnityEngine.Vector3 Center { get; set }
+TubeKit.ItemCollider | property UnityEngine.Vector3 Size { get; set }
+TubeKit.ItemCollider | property float Height { get; set }
+TubeKit.ItemCollider | property float Radius { get; set }
+TubeKit.ItemCollider | property int Axis { get; set }
+TubeKit.ItemCollider | property string Surface { get; set }
+TubeKit.ItemCollider | sealed class
+TubeKit.ItemFeatures | field public static readonly TubeKit.Feature Firearms
+TubeKit.ItemFeatures | field public static readonly TubeKit.Feature Foregrips
+TubeKit.ItemFeatures | field public static readonly TubeKit.Feature Hands
+TubeKit.ItemFeatures | field public static readonly TubeKit.Feature Lasers
+TubeKit.ItemFeatures | field public static readonly TubeKit.Feature Magazines
+TubeKit.ItemFeatures | field public static readonly TubeKit.Feature MountTypes
+TubeKit.ItemFeatures | field public static readonly TubeKit.Feature Rounds
+TubeKit.ItemFeatures | field public static readonly TubeKit.Feature Scopes
+TubeKit.ItemFeatures | field public static readonly TubeKit.Feature Sights
+TubeKit.ItemFeatures | static class
+TubeKit.ItemKind | enum
+TubeKit.ItemKind | value Attachment = 1
+TubeKit.ItemKind | value FirearmFromTemplate = 2
+TubeKit.ItemKind | value Magazine = 4
+TubeKit.ItemKind | value Prop = 0
+TubeKit.ItemKind | value Round = 3
+TubeKit.ItemLaser | ctor ItemLaser()
+TubeKit.ItemLaser | property UnityEngine.Color? Color { get; set }
+TubeKit.ItemLaser | property bool On { get; set }
+TubeKit.ItemLaser | property float? Range { get; set }
+TubeKit.ItemLaser | property string CopyFrom { get; set }
+TubeKit.ItemLaser | sealed class
+TubeKit.ItemLight | ctor ItemLight()
+TubeKit.ItemLight | property UnityEngine.Color Color { get; set }
+TubeKit.ItemLight | property UnityEngine.LightType Type { get; set }
+TubeKit.ItemLight | property bool Shadows { get; set }
+TubeKit.ItemLight | property float Intensity { get; set }
+TubeKit.ItemLight | property float Range { get; set }
+TubeKit.ItemLight | property float SpotAngle { get; set }
+TubeKit.ItemLight | property float? InnerSpotAngle { get; set }
+TubeKit.ItemLight | sealed class
+TubeKit.ItemMode | enum
+TubeKit.ItemMode | value Inert = 1
+TubeKit.ItemMode | value Live = 0
+TubeKit.ItemMount | ctor ItemMount()
+TubeKit.ItemMount | property float Length { get; set }
+TubeKit.ItemMount | property string Type { get; set }
+TubeKit.ItemMount | sealed class
+TubeKit.ItemNode | ctor ItemNode()
+TubeKit.ItemNode | property System.Collections.Generic.IList<TubeKit.ItemCollider> Colliders { get; set }
+TubeKit.ItemNode | property TubeKit.ItemLaser Laser { get; set }
+TubeKit.ItemNode | property TubeKit.ItemLight Light { get; set }
+TubeKit.ItemNode | property TubeKit.ItemMount Mount { get; set }
+TubeKit.ItemNode | property TubeKit.ItemReflexSight ReflexSight { get; set }
+TubeKit.ItemNode | property TubeKit.ItemScope Scope { get; set }
+TubeKit.ItemNode | property UnityEngine.Material[] Materials { get; set }
+TubeKit.ItemNode | property UnityEngine.Mesh Mesh { get; set }
+TubeKit.ItemNode | property UnityEngine.Quaternion Rotation { get; set }
+TubeKit.ItemNode | property UnityEngine.Vector3 Position { get; set }
+TubeKit.ItemNode | property UnityEngine.Vector3 Scale { get; set }
+TubeKit.ItemNode | property bool CastShadows { get; set }
+TubeKit.ItemNode | property string Name { get; set }
+TubeKit.ItemNode | property string Parent { get; set }
+TubeKit.ItemNode | property string Role { get; set }
+TubeKit.ItemNode | property string ShowWhen { get; set }
+TubeKit.ItemNode | sealed class
+TubeKit.ItemPackage | method TubeKit.PackageItem Item(string id)
+TubeKit.ItemPackage | property System.Collections.Generic.IReadOnlyDictionary<string, string> Skipped { get }
+TubeKit.ItemPackage | property System.Collections.Generic.IReadOnlyList<TubeKit.PackageItem> Items { get }
+TubeKit.ItemPackage | property TubeKit.Feature Status { get }
+TubeKit.ItemPackage | property int FormatVersion { get }
+TubeKit.ItemPackage | property string Folder { get }
+TubeKit.ItemPackage | sealed class
+TubeKit.ItemReflexSight | ctor ItemReflexSight()
+TubeKit.ItemReflexSight | property System.Collections.Generic.IList<UnityEngine.Color> Colors { get; set }
+TubeKit.ItemReflexSight | property System.Collections.Generic.IList<float> Brightness { get; set }
+TubeKit.ItemReflexSight | property UnityEngine.Texture2D Reticle { get; set }
+TubeKit.ItemReflexSight | property bool? Holographic { get; set }
+TubeKit.ItemReflexSight | property float ReticleSize { get; set }
+TubeKit.ItemReflexSight | property float? Distance { get; set }
+TubeKit.ItemReflexSight | property string CopyFrom { get; set }
+TubeKit.ItemReflexSight | sealed class
+TubeKit.ItemRoles | field public const string AttachPoint = "attachPoint"
+TubeKit.ItemRoles | field public const string EjectionPoint = "ejection"
+TubeKit.ItemRoles | field public const string MagazinePoint = "magazine"
+TubeKit.ItemRoles | field public const string MountTrigger = "mountTrigger"
+TubeKit.ItemRoles | field public const string Muzzle = "muzzle"
+TubeKit.ItemRoles | static class
+TubeKit.ItemScope | ctor ItemScope()
+TubeKit.ItemScope | property UnityEngine.Texture2D Reticle { get; set }
+TubeKit.ItemScope | property float ReticleSize { get; set }
+TubeKit.ItemScope | property float? FieldOfView { get; set }
+TubeKit.ItemScope | property float? MaxZoom { get; set }
+TubeKit.ItemScope | property float? MinZoom { get; set }
+TubeKit.ItemScope | property float? RingTurn { get; set }
+TubeKit.ItemScope | property string CopyFrom { get; set }
+TubeKit.ItemScope | property string Objective { get; set }
+TubeKit.ItemScope | property string Ring { get; set }
+TubeKit.ItemScope | sealed class
+TubeKit.ItemSounds | field public const string Attach = "attach"
+TubeKit.ItemSounds | field public const string Detach = "detach"
+TubeKit.ItemSounds | field public const string Impact = "impact"
+TubeKit.ItemSounds | static class
+TubeKit.ItemSpec | ctor ItemSpec()
+TubeKit.ItemSpec | property System.Action<TubeKit.BuiltItem> OnBuilt { get; set }
+TubeKit.ItemSpec | property System.Collections.Generic.IDictionary<string, UnityEngine.AudioClip> Sounds { get; set }
+TubeKit.ItemSpec | property System.Collections.Generic.IList<TubeKit.ItemCollider> Colliders { get; set }
+TubeKit.ItemSpec | property System.Collections.Generic.IList<TubeKit.ItemNode> Nodes { get; set }
+TubeKit.ItemSpec | property System.Collections.Generic.IList<TubeKit.ItemToggle> Toggles { get; set }
+TubeKit.ItemSpec | property System.Collections.Generic.IList<TubeKit.ItemVisual> Visuals { get; set }
+TubeKit.ItemSpec | property TubeKit.AttachmentSpec Attachment { get; set }
+TubeKit.ItemSpec | property TubeKit.GrabSpec Grab { get; set }
+TubeKit.ItemSpec | property TubeKit.SoundOptions SoundOptions { get; set }
+TubeKit.ItemSpec | property UnityEngine.GameObject Model { get; set }
+TubeKit.ItemSpec | property bool Kinematic { get; set }
+TubeKit.ItemSpec | property bool UseGravity { get; set }
+TubeKit.ItemSpec | property float AngularDrag { get; set }
+TubeKit.ItemSpec | property float Drag { get; set }
+TubeKit.ItemSpec | property float MassKg { get; set }
+TubeKit.ItemSpec | property float? RecoilMassKg { get; set }
+TubeKit.ItemSpec | property string Name { get; set }
+TubeKit.ItemSpec | sealed class
+TubeKit.ItemToggle | ctor ItemToggle()
+TubeKit.ItemToggle | property TubeKit.ItemButton Button { get; set }
+TubeKit.ItemToggle | property UnityEngine.AudioClip SoundOff { get; set }
+TubeKit.ItemToggle | property UnityEngine.AudioClip SoundOn { get; set }
+TubeKit.ItemToggle | property bool On { get; set }
+TubeKit.ItemToggle | property bool WhileAttached { get; set }
+TubeKit.ItemToggle | property float MaxPressSeconds { get; set }
+TubeKit.ItemToggle | property string Name { get; set }
+TubeKit.ItemToggle | sealed class
+TubeKit.ItemVisual | ctor ItemVisual()
+TubeKit.ItemVisual | property UnityEngine.Material[] Materials { get; set }
+TubeKit.ItemVisual | property UnityEngine.Mesh Mesh { get; set }
+TubeKit.ItemVisual | property UnityEngine.Quaternion Rotation { get; set }
+TubeKit.ItemVisual | property UnityEngine.Vector3 Position { get; set }
+TubeKit.ItemVisual | property UnityEngine.Vector3 Scale { get; set }
+TubeKit.ItemVisual | property bool CastShadows { get; set }
+TubeKit.ItemVisual | property string Name { get; set }
+TubeKit.ItemVisual | sealed class
+TubeKit.Keycard | enum
+TubeKit.Keycard | value L0 = 0
+TubeKit.Keycard | value L1 = 1
+TubeKit.Keycard | value L2 = 2
+TubeKit.Keycard | value L3 = 3
+TubeKit.Keycard | value L4 = 4
+TubeKit.Keycard | value L5 = 5
+TubeKit.Keycard | value L6 = 6
+TubeKit.Keycard | value L7 = 7
+TubeKit.Keycard | value WRH = 8
+TubeKit.KeycardDoor | ctor KeycardDoor()
+TubeKit.KeycardDoor | property TubeKit.Keycard Card { get; set }
+TubeKit.KeycardDoor | property int To { get; set }
+TubeKit.KeycardDoor | sealed class
+TubeKit.LevelBuildContext | method T Track<T>(T asset)
+TubeKit.LevelBuildContext | method void Fail(string step, string reason)
+TubeKit.LevelBuildContext | method void SetSpawn(UnityEngine.Vector3 position, UnityEngine.Quaternion rotation)
+TubeKit.LevelBuildContext | property System.Collections.Generic.IReadOnlyList<string> Stripped { get }
+TubeKit.LevelBuildContext | property System.Collections.Generic.IReadOnlyList<string> UnknownRoots { get }
+TubeKit.LevelBuildContext | property TubeKit.LevelHandle Level { get }
+TubeKit.LevelBuildContext | property UnityEngine.Camera HeadCamera { get }
+TubeKit.LevelBuildContext | property UnityEngine.SceneManagement.Scene Scene { get }
+TubeKit.LevelBuildContext | property UnityEngine.Transform Root { get }
+TubeKit.LevelBuildContext | property bool TimeUp { get }
+TubeKit.LevelBuildContext | property int SliceMilliseconds { get; set }
+TubeKit.LevelBuildContext | sealed class
+TubeKit.LevelDefinition | ctor LevelDefinition()
+TubeKit.LevelDefinition | property System.Action<TubeKit.LevelHandle> OnLeaving { get; set }
+TubeKit.LevelDefinition | property System.Action<TubeKit.LevelHandle> OnPicked { get; set }
+TubeKit.LevelDefinition | property System.Collections.Generic.IList<string> StripPaths { get; set }
+TubeKit.LevelDefinition | property System.Collections.Generic.IList<string> StripRoots { get; set }
+TubeKit.LevelDefinition | property System.Func<TubeKit.LevelBuildContext, System.Collections.IEnumerator> Build { get; set }
+TubeKit.LevelDefinition | property TubeKit.BaseScene BaseScene { get; set }
+TubeKit.LevelDefinition | property TubeKit.LevelSound Sound { get; set }
+TubeKit.LevelDefinition | property UnityEngine.Sprite Thumbnail { get; set }
+TubeKit.LevelDefinition | property bool OwnVaultScenes { get; set }
+TubeKit.LevelDefinition | property bool ReturnToHubButton { get; set }
+TubeKit.LevelDefinition | property float DrawDistance { get; set }
+TubeKit.LevelDefinition | property string ContentId { get; set }
+TubeKit.LevelDefinition | property string Description { get; set }
+TubeKit.LevelDefinition | property string GridDescription { get; set }
+TubeKit.LevelDefinition | property string Id { get; set }
+TubeKit.LevelDefinition | property string Name { get; set }
+TubeKit.LevelDefinition | property string SceneGuid { get; set }
+TubeKit.LevelDefinition | property string ThumbnailFile { get; set }
+TubeKit.LevelDefinition | sealed class
+TubeKit.LevelHandle | event System.Action<TubeKit.LevelHandle> Built
+TubeKit.LevelHandle | event System.Action<TubeKit.LevelHandle> Unloaded
+TubeKit.LevelHandle | property TubeKit.Feature Status { get }
+TubeKit.LevelHandle | property TubeKit.LevelDefinition Definition { get }
+TubeKit.LevelHandle | property bool IsBuilt { get }
+TubeKit.LevelHandle | property bool IsCurrent { get }
+TubeKit.LevelHandle | property string ContentId { get }
+TubeKit.LevelHandle | property string FailReason { get }
+TubeKit.LevelHandle | property string SceneGuid { get }
+TubeKit.LevelHandle | sealed class
+TubeKit.LevelPackage | method TubeKit.LevelHandle Level(string id)
+TubeKit.LevelPackage | property System.Collections.Generic.IReadOnlyDictionary<string, string> Skipped { get }
+TubeKit.LevelPackage | property System.Collections.Generic.IReadOnlyList<TubeKit.LevelHandle> Levels { get }
+TubeKit.LevelPackage | property TubeKit.Feature Status { get }
+TubeKit.LevelPackage | property int FormatVersion { get }
+TubeKit.LevelPackage | property string Folder { get }
+TubeKit.LevelPackage | sealed class
+TubeKit.LevelSound | ctor LevelSound()
+TubeKit.LevelSound | property string Ambience { get; set }
+TubeKit.LevelSound | property string Reverb { get; set }
+TubeKit.LevelSound | property string Tail { get; set }
+TubeKit.LevelSound | sealed class
+TubeKit.LoadoutItem | ctor LoadoutItem()
+TubeKit.LoadoutItem | method static TubeKit.LoadoutItem Game(string contentPath, int count = 1)
+TubeKit.LoadoutItem | method static TubeKit.LoadoutItem Own(string id, int count = 1)
+TubeKit.LoadoutItem | property int Count { get; set }
+TubeKit.LoadoutItem | property string Item { get; set }
+TubeKit.LoadoutItem | sealed class
+TubeKit.LootEntry | ctor LootEntry()
+TubeKit.LootEntry | property System.Collections.Generic.IList<TubeKit.WeightedId> Items { get }
+TubeKit.LootEntry | property System.Collections.Generic.IList<string> Places { get }
+TubeKit.LootEntry | property double BudgetTimes { get; set }
+TubeKit.LootEntry | property double Weight { get; set }
+TubeKit.LootEntry | property string Item { get; set }
+TubeKit.LootEntry | property string ItemSource { get; set }
+TubeKit.LootEntry | property string Loot { get; set }
+TubeKit.LootEntry | sealed class
+TubeKit.LootPlaces | field public const string Ammunition = "ammunition"
+TubeKit.LootPlaces | field public const string Any = "any"
+TubeKit.LootPlaces | field public const string Attachment = "attachment"
+TubeKit.LootPlaces | field public const string Backpack = "backpack"
+TubeKit.LootPlaces | field public const string Belt = "belt"
+TubeKit.LootPlaces | field public const string ChestRig = "chestRig"
+TubeKit.LootPlaces | field public const string Cosmetic = "cosmetic"
+TubeKit.LootPlaces | field public const string Explosive = "explosive"
+TubeKit.LootPlaces | field public const string Firearm = "firearm"
+TubeKit.LootPlaces | field public const string Helmet = "helmet"
+TubeKit.LootPlaces | field public const string Melee = "melee"
+TubeKit.LootPlaces | field public const string Powerup = "powerup"
+TubeKit.LootPlaces | field public const string Resource = "resource"
+TubeKit.LootPlaces | field public const string Security = "security"
+TubeKit.LootPlaces | field public const string Tool = "tool"
+TubeKit.LootPlaces | field public const string VendO = "vendo"
+TubeKit.LootPlaces | field public const string Wearable = "wearable"
+TubeKit.LootPlaces | static class
+TubeKit.LootPreset | enum
+TubeKit.LootPreset | value FewerGuns = 1
+TubeKit.LootPreset | value Lean = 6
+TubeKit.LootPreset | value MeleeOnly = 4
+TubeKit.LootPreset | value MoreAmmo = 0
+TubeKit.LootPreset | value NoExplosives = 2
+TubeKit.LootPreset | value NoPowerups = 3
+TubeKit.LootPreset | value Rich = 5
+TubeKit.LootRule | ctor LootRule()
+TubeKit.LootRule | property System.Collections.Generic.IList<string> Places { get }
+TubeKit.LootRule | property double? Weight { get; set }
+TubeKit.LootRule | property string ItemSource { get; set }
+TubeKit.LootRule | property string Loot { get; set }
+TubeKit.LootRule | sealed class
+TubeKit.MaterialBlend | enum
+TubeKit.MaterialBlend | value Additive = 2
+TubeKit.MaterialBlend | value Opaque = 0
+TubeKit.MaterialBlend | value Transparent = 1
+TubeKit.MaterialDescription | ctor MaterialDescription()
+TubeKit.MaterialDescription | property TubeKit.MaterialBlend Blend { get; set }
+TubeKit.MaterialDescription | property UnityEngine.Color Color { get; set }
+TubeKit.MaterialDescription | property UnityEngine.Color Emission { get; set }
+TubeKit.MaterialDescription | property UnityEngine.Texture2D BaseMap { get; set }
+TubeKit.MaterialDescription | property UnityEngine.Texture2D EmissionMap { get; set }
+TubeKit.MaterialDescription | property UnityEngine.Texture2D NormalMap { get; set }
+TubeKit.MaterialDescription | property UnityEngine.Texture2D PackedMap { get; set }
+TubeKit.MaterialDescription | property UnityEngine.Vector2 Offset { get; set }
+TubeKit.MaterialDescription | property UnityEngine.Vector2 Tiling { get; set }
+TubeKit.MaterialDescription | property bool TwoSided { get; set }
+TubeKit.MaterialDescription | property float Cutout { get; set }
+TubeKit.MaterialDescription | property float Metal { get; set }
+TubeKit.MaterialDescription | property float NormalScale { get; set }
+TubeKit.MaterialDescription | property float Roughness { get; set }
+TubeKit.MaterialDescription | property string Name { get; set }
+TubeKit.MaterialDescription | sealed class
+TubeKit.MeshLayout | ctor MeshLayout()
+TubeKit.MeshLayout | property System.Collections.Generic.IList<int[]> Submeshes { get; set }
+TubeKit.MeshLayout | property float[] Bounds { get; set }
+TubeKit.MeshLayout | property int Flags { get; set }
+TubeKit.MeshLayout | property int Indices { get; set }
+TubeKit.MeshLayout | property int Vertices { get; set }
+TubeKit.MeshLayout | property string Name { get; set }
+TubeKit.MeshLayout | sealed class
+TubeKit.ModBundle | method T Asset<T>(string name)
+TubeKit.ModBundle | method UnityEngine.Shader Shader(string name)
+TubeKit.ModBundle | method virtual string ToString()
+TubeKit.ModBundle | property System.Collections.Generic.IReadOnlyList<string> UnsupportedShaders { get }
+TubeKit.ModBundle | property TubeKit.Feature Status { get }
+TubeKit.ModBundle | property UnityEngine.AssetBundle Bundle { get }
+TubeKit.ModBundle | property string Path { get }
+TubeKit.ModBundle | sealed class
+TubeKit.ModBundles | method TubeKit.GameShaderHold HoldGameShader(string name)
+TubeKit.ModBundles | method TubeKit.ModBundle Load(string file, params string[] requiredShaders)
+TubeKit.ModBundles | method UnityEngine.Shader GameShader(string name)
+TubeKit.ModBundles | method UnityEngine.Shader ShaderOf(UnityEngine.GameObject source)
+TubeKit.ModBundles | property TubeKit.TubeMod Mod { get }
+TubeKit.ModBundles | sealed class
+TubeKit.ModCampaigns | method System.Collections.Generic.IReadOnlyList<TubeKit.CampaignHandle> LoadFile(string path = "campaigns.json")
+TubeKit.ModCampaigns | method TubeKit.CampaignHandle Add(TubeKit.CampaignDefinition definition)
+TubeKit.ModCampaigns | property System.Collections.Generic.IReadOnlyList<TubeKit.CampaignHandle> All { get }
+TubeKit.ModCampaigns | property TubeKit.TubeMod Mod { get }
+TubeKit.ModCampaigns | sealed class
+TubeKit.ModImport | method UnityEngine.AudioClip Sound(byte[] file, string name)
+TubeKit.ModImport | method UnityEngine.Cubemap Cubemap(byte[] file, string name)
+TubeKit.ModImport | method UnityEngine.Mesh Mesh(byte[] blob, TubeKit.MeshLayout layout, bool readable = false)
+TubeKit.ModImport | method UnityEngine.Sprite Picture(byte[] file, string name)
+TubeKit.ModImport | method UnityEngine.Texture2D Texture(byte[] file, string name, TubeKit.TextureImportOptions options = null)
+TubeKit.ModImport | property TubeKit.TubeMod Mod { get }
+TubeKit.ModImport | sealed class
+TubeKit.ModItems | method T Track<T>(T asset)
+TubeKit.ModItems | method TubeKit.BuiltItem Build(TubeKit.ItemSpec spec, UnityEngine.Vector3 position, UnityEngine.Quaternion rotation, TubeKit.ItemMode mode = 0)
+TubeKit.ModItems | method TubeKit.BuiltItem Build(TubeKit.PackageItem item, UnityEngine.Vector3 position, UnityEngine.Quaternion rotation)
+TubeKit.ModItems | method TubeKit.GameItemTemplate Template(string itemId)
+TubeKit.ModItems | method TubeKit.ItemPackage LoadPackage(string folder)
+TubeKit.ModItems | method UnityEngine.AudioClip LoadWav(byte[] wav, string name)
+TubeKit.ModItems | method UnityEngine.GameObject MakeInert(UnityEngine.GameObject source)
+TubeKit.ModItems | method UnityEngine.Material GameMaterial(TubeKit.MaterialDescription description)
+TubeKit.ModItems | method UnityEngine.Material GameMaterial(string name, UnityEngine.Texture2D baseMap = null, UnityEngine.Texture2D normalMap = null, UnityEngine.Texture2D packedMap = null, UnityEngine.Color? color = null)
+TubeKit.ModItems | method UnityEngine.Mesh PrimitiveMesh(UnityEngine.PrimitiveType type)
+TubeKit.ModItems | method string AddMountType(string id, string name = null, string template = "1913Rail")
+TubeKit.ModItems | method void PlayAt(UnityEngine.AudioClip clip, UnityEngine.Vector3 position, TubeKit.SoundOptions options = null)
+TubeKit.ModItems | property System.Collections.Generic.IReadOnlyList<TubeKit.BuiltItem> Live { get }
+TubeKit.ModItems | property TubeKit.TubeMod Mod { get }
+TubeKit.ModItems | sealed class
+TubeKit.ModLevels | method TubeKit.LevelHandle Add(TubeKit.LevelDefinition definition)
+TubeKit.ModLevels | method TubeKit.LevelPackage AddPackage(TubeKit.ItemPackage package)
+TubeKit.ModLevels | method TubeKit.PreparingTile ShowPreparingTile(string text)
+TubeKit.ModLevels | property System.Collections.Generic.IReadOnlyList<TubeKit.LevelHandle> All { get }
+TubeKit.ModLevels | property TubeKit.LevelHandle Current { get }
+TubeKit.ModLevels | property TubeKit.TubeMod Mod { get }
+TubeKit.ModLevels | sealed class
+TubeKit.ModLog | method void Debug(string text)
+TubeKit.ModLog | method void Error(string text)
+TubeKit.ModLog | method void Exception(string what, System.Exception e)
+TubeKit.ModLog | method void Info(string text)
+TubeKit.ModLog | method void InfoOnce(string key, string text)
+TubeKit.ModLog | method void Message(string text)
+TubeKit.ModLog | method void Verbose(string text)
+TubeKit.ModLog | method void Warning(string text)
+TubeKit.ModLog | method void WarningOnce(string key, string text)
+TubeKit.ModLog | property BepInEx.Logging.ManualLogSource Source { get }
+TubeKit.ModLog | property bool VerboseEnabled { get; set }
+TubeKit.ModLog | sealed class
+TubeKit.ModOptions | ctor ModOptions()
+TubeKit.ModOptions | property bool Verbose { get; set }
+TubeKit.ModOptions | property string ContentModule { get; set }
+TubeKit.ModOptions | property string FolderName { get; set }
+TubeKit.ModOptions | sealed class
+TubeKit.ModPaths | method string EnsureCacheFolder()
+TubeKit.ModPaths | method string EnsureDataFolder()
+TubeKit.ModPaths | method string InPlugin(string relative)
+TubeKit.ModPaths | property string CacheFolder { get }
+TubeKit.ModPaths | property string ConfigFile { get }
+TubeKit.ModPaths | property string DataFolder { get }
+TubeKit.ModPaths | property string FolderName { get }
+TubeKit.ModPaths | property string PluginFolder { get }
+TubeKit.ModPaths | sealed class
+TubeKit.ModSelfTest | method void Suite(string name, System.Func<TubeKit.SelfTestRun, System.Collections.IEnumerator> routine, TubeKit.SelfTestOptions options = null)
+TubeKit.ModSelfTest | property System.Collections.Generic.IReadOnlyList<string> Suites { get }
+TubeKit.ModSelfTest | property TubeKit.TubeMod Mod { get }
+TubeKit.ModSelfTest | property bool Requested { get }
+TubeKit.ModSelfTest | sealed class
+TubeKit.ModSettings | method TubeKit.SettingsPage AddPage(string title, TubeKit.SettingsPageOptions options = null)
+TubeKit.ModSettings | method bool AdoptConfigFile(string oldGuid)
+TubeKit.ModSettings | method int MoveSection(string from, string to)
+TubeKit.ModSettings | method int RemoveOrphanedEntries()
+TubeKit.ModSettings | method string RawValue(string section, string key)
+TubeKit.ModSettings | property System.Collections.Generic.IReadOnlyList<TubeKit.SettingsPage> Pages { get }
+TubeKit.ModSettings | property TubeKit.TubeMod Mod { get }
+TubeKit.ModSettings | sealed class
+TubeKit.ModSounds | method System.Collections.Generic.IReadOnlyList<TubeKit.SoundReplacement> LoadFile(string path = "items/sounds.json")
+TubeKit.ModSounds | method TubeKit.SoundReplacement Replace(TubeKit.SoundReplacementDefinition definition)
+TubeKit.ModSounds | method TubeKit.SoundReplacement Replace(string sound, params string[] files)
+TubeKit.ModSounds | property System.Collections.Generic.IReadOnlyList<TubeKit.SoundReplacement> All { get }
+TubeKit.ModSounds | property TubeKit.TubeMod Mod { get }
+TubeKit.ModSounds | sealed class
+TubeKit.ModTasks | method TubeKit.CacheFolder Cache(string name = null, TubeKit.CacheOptions options = null)
+TubeKit.ModTasks | method TubeKit.TubeTask Start(TubeKit.TaskDefinition definition)
+TubeKit.ModTasks | property System.Collections.Generic.IReadOnlyList<TubeKit.TubeTask> All { get }
+TubeKit.ModTasks | property TubeKit.TubeMod Mod { get }
+TubeKit.ModTasks | sealed class
+TubeKit.ModVendo | method System.Collections.Generic.IReadOnlyList<TubeKit.VendoItem> AddPackage(TubeKit.ItemPackage package)
+TubeKit.ModVendo | method TubeKit.Feature RenameFolder(TubeKit.VendoFolderRef folder, string shownName, System.Func<bool> whileTrue = null)
+TubeKit.ModVendo | method TubeKit.VendoButton AddButton(TubeKit.VendoButtonDefinition definition)
+TubeKit.ModVendo | method TubeKit.VendoFolder AddFolder(TubeKit.VendoFolderDefinition definition)
+TubeKit.ModVendo | method TubeKit.VendoItem Add(TubeKit.VendoItemDefinition definition)
+TubeKit.ModVendo | method void Refresh()
+TubeKit.ModVendo | property System.Collections.Generic.IReadOnlyList<TubeKit.VendoButton> Buttons { get }
+TubeKit.ModVendo | property System.Collections.Generic.IReadOnlyList<TubeKit.VendoFolder> Folders { get }
+TubeKit.ModVendo | property System.Collections.Generic.IReadOnlyList<TubeKit.VendoItem> Items { get }
+TubeKit.ModVendo | property TubeKit.TubeMod Mod { get }
+TubeKit.ModVendo | sealed class
+TubeKit.ModWristMenu | method TubeKit.WristButton AddButton(TubeKit.WristButtonDefinition definition)
+TubeKit.ModWristMenu | method void Refresh()
+TubeKit.ModWristMenu | property System.Collections.Generic.IReadOnlyList<TubeKit.WristButton> Buttons { get }
+TubeKit.ModWristMenu | property TubeKit.TubeMod Mod { get }
+TubeKit.ModWristMenu | sealed class
+TubeKit.MountTypes | field public const string Picatinny = "extref://footlong.base/1913Rail"
+TubeKit.MountTypes | static class
+TubeKit.PackageFirearm | property System.Collections.Generic.IReadOnlyList<string> Calibers { get }
+TubeKit.PackageFirearm | property System.Collections.Generic.IReadOnlyList<string> Fits { get }
+TubeKit.PackageFirearm | sealed class
+TubeKit.PackageHand | property System.Collections.Generic.IReadOnlyDictionary<string, UnityEngine.Quaternion> Joints { get }
+TubeKit.PackageHand | property UnityEngine.Quaternion? WristTurn { get }
+TubeKit.PackageHand | property UnityEngine.Vector3? WristMove { get }
+TubeKit.PackageHand | property string Base { get }
+TubeKit.PackageHand | sealed class
+TubeKit.PackageHandShape | property TubeKit.PackageHand Left { get }
+TubeKit.PackageHandShape | property TubeKit.PackageHand Right { get }
+TubeKit.PackageHandShape | property bool IsMain { get }
+TubeKit.PackageHandShape | property string GrabPoint { get }
+TubeKit.PackageHandShape | property string Shape { get }
+TubeKit.PackageHandShape | sealed class
+TubeKit.PackageItem | method TubeKit.ItemSpec Spec()
+TubeKit.PackageItem | property System.Collections.Generic.IReadOnlyList<TubeKit.PackageHandShape> HandShapes { get }
+TubeKit.PackageItem | property TubeKit.ItemKind Kind { get }
+TubeKit.PackageItem | property TubeKit.PackageFirearm Firearm { get }
+TubeKit.PackageItem | property TubeKit.PackageMagazine Magazine { get }
+TubeKit.PackageItem | property TubeKit.PackageRound Round { get }
+TubeKit.PackageItem | property TubeKit.VendoItemDefinition Vendo { get }
+TubeKit.PackageItem | property string ContentId { get }
+TubeKit.PackageItem | property string Id { get }
+TubeKit.PackageItem | property string Name { get }
+TubeKit.PackageItem | property string TemplateId { get }
+TubeKit.PackageItem | sealed class
+TubeKit.PackageMagazine | property System.Collections.Generic.IReadOnlyList<string> Calibers { get }
+TubeKit.PackageMagazine | property int? Capacity { get }
+TubeKit.PackageMagazine | property string Fit { get }
+TubeKit.PackageMagazine | sealed class
+TubeKit.PackageRound | property float? Velocity { get }
+TubeKit.PackageRound | property float? VelocityScale { get }
+TubeKit.PackageRound | property int? Projectiles { get }
+TubeKit.PackageRound | property string Caliber { get }
+TubeKit.PackageRound | sealed class
+TubeKit.PreparingTile | method void Remove()
+TubeKit.PreparingTile | property bool IsShown { get }
+TubeKit.PreparingTile | property string Text { get }
+TubeKit.PreparingTile | sealed class
+TubeKit.PythonRun | ctor PythonRun()
+TubeKit.PythonRun | property System.Collections.Generic.IDictionary<int, string> ExitMessages { get; set }
+TubeKit.PythonRun | property System.Collections.Generic.IList<string> Arguments { get; set }
+TubeKit.PythonRun | property bool PassParentPid { get; set }
+TubeKit.PythonRun | property string KeepLog { get; set }
+TubeKit.PythonRun | property string Module { get; set }
+TubeKit.PythonRun | property string Script { get; set }
+TubeKit.PythonRun | property string Tag { get; set }
+TubeKit.PythonRun | sealed class
+TubeKit.ResourcePrice | ctor ResourcePrice()
+TubeKit.ResourcePrice | property int? Meat { get; set }
+TubeKit.ResourcePrice | property int? Metal { get; set }
+TubeKit.ResourcePrice | property int? Mustard { get; set }
+TubeKit.ResourcePrice | sealed class
+TubeKit.SceneInfo | method virtual string ToString()
+TubeKit.SceneInfo | property UnityEngine.SceneManagement.Scene Scene { get }
+TubeKit.SceneInfo | property bool IsHub { get }
+TubeKit.SceneInfo | property bool IsSandbox { get }
+TubeKit.SceneInfo | property string ContentId { get }
+TubeKit.SceneInfo | property string Name { get }
+TubeKit.SceneInfo | sealed class
+TubeKit.SelfTestArms | method System.Collections.Generic.IList<UnityEngine.Bounds> DrawnRounds(UnityEngine.GameObject holder)
+TubeKit.SelfTestArms | method System.Collections.Generic.IList<string> MuzzleDevicesFor(string gunId)
+TubeKit.SelfTestArms | method System.Collections.IEnumerator AttachToMuzzle(UnityEngine.GameObject gun, UnityEngine.GameObject device, System.Action<bool> done = null, float seconds = 5)
+TubeKit.SelfTestArms | method System.Collections.IEnumerator Chamber(UnityEngine.GameObject gun, System.Action<bool> done = null, float seconds = 5)
+TubeKit.SelfTestArms | method System.Collections.IEnumerator CloseAction(UnityEngine.GameObject gun, System.Action<bool> done = null, float seconds = 10)
+TubeKit.SelfTestArms | method System.Collections.IEnumerator Cock(UnityEngine.GameObject gun, System.Action<bool> done = null, float seconds = 5)
+TubeKit.SelfTestArms | method System.Collections.IEnumerator Cycle(UnityEngine.GameObject gun, System.Action<TubeKit.ActionReport> done, float seconds = 10)
+TubeKit.SelfTestArms | method System.Collections.IEnumerator Feed(UnityEngine.GameObject gun, System.Action<TubeKit.FeedReport> done, float seconds = 5)
+TubeKit.SelfTestArms | method System.Collections.IEnumerator Fire(UnityEngine.GameObject gun, int shots, System.Action<TubeKit.ShotReport> done, float seconds = 120)
+TubeKit.SelfTestArms | method System.Collections.IEnumerator FireAutomatic(UnityEngine.GameObject gun, float holdSeconds, System.Action<TubeKit.ShotReport> done, float seconds = 60)
+TubeKit.SelfTestArms | method System.Collections.IEnumerator Insert(UnityEngine.GameObject gun, UnityEngine.GameObject magazine, System.Action<bool> done = null, float seconds = 5)
+TubeKit.SelfTestArms | method System.Collections.IEnumerator LoadRounds(UnityEngine.GameObject gun, string roundId, int count, System.Action<int> done = null, float seconds = 30)
+TubeKit.SelfTestArms | method System.Collections.IEnumerator OpenAction(UnityEngine.GameObject gun, System.Action<bool> done = null, float seconds = 10)
+TubeKit.SelfTestArms | method System.Collections.IEnumerator Release(UnityEngine.GameObject gun, System.Action<UnityEngine.GameObject> done = null, float seconds = 5)
+TubeKit.SelfTestArms | method System.Collections.IEnumerator Selector(UnityEngine.GameObject gun, TubeKit.SelfTestFireMode mode, System.Action<bool> done = null, float seconds = 5)
+TubeKit.SelfTestArms | method System.Collections.IEnumerator Unload(UnityEngine.GameObject gun, System.Action<TubeKit.ActionReport> done)
+TubeKit.SelfTestArms | method bool HasMode(string gunId, TubeKit.SelfTestFireMode mode)
+TubeKit.SelfTestArms | method bool IsChambered(UnityEngine.GameObject gun)
+TubeKit.SelfTestArms | method bool IsCocked(UnityEngine.GameObject gun)
+TubeKit.SelfTestArms | method bool Steady(UnityEngine.GameObject item)
+TubeKit.SelfTestArms | method float ActionPosition(UnityEngine.GameObject gun)
+TubeKit.SelfTestArms | method float BaseVelocity(string roundId)
+TubeKit.SelfTestArms | method int Capacity(string magazineId)
+TubeKit.SelfTestArms | method int Fill(UnityEngine.GameObject magazine, string roundId, int count = -1)
+TubeKit.SelfTestArms | method int LiveRounds(UnityEngine.GameObject gun)
+TubeKit.SelfTestArms | method string ActionKind(UnityEngine.GameObject gun)
+TubeKit.SelfTestArms | method string GunFor(string itemId, TubeKit.ItemPackage preferred = null)
+TubeKit.SelfTestArms | method string MagazineFor(string gunId, TubeKit.ItemPackage preferred = null, string roundId = null)
+TubeKit.SelfTestArms | method string RoundFor(string itemId, TubeKit.ItemPackage preferred = null)
+TubeKit.SelfTestArms | property System.Collections.Generic.IReadOnlyList<TubeKit.Feature> Hooks { get }
+TubeKit.SelfTestArms | sealed class
+TubeKit.SelfTestExit | field public const int Failed = 1
+TubeKit.SelfTestExit | field public const int Frozen = 4
+TubeKit.SelfTestExit | field public const int NothingRan = 5
+TubeKit.SelfTestExit | field public const int Passed = 0
+TubeKit.SelfTestExit | field public const int StageTimeout = 3
+TubeKit.SelfTestExit | static class
+TubeKit.SelfTestFireMode | enum
+TubeKit.SelfTestFireMode | value Auto = 3
+TubeKit.SelfTestFireMode | value Burst = 2
+TubeKit.SelfTestFireMode | value Safe = 0
+TubeKit.SelfTestFireMode | value Semi = 1
+TubeKit.SelfTestHands | method System.Collections.IEnumerator Blend(string id, float value, System.Action<bool> done = null, float seconds = 5)
+TubeKit.SelfTestHands | method System.Collections.IEnumerator Picture(string name, TubeKit.HandSide side = 2, System.Action<bool> done = null)
+TubeKit.SelfTestHands | method System.Collections.IEnumerator Show(UnityEngine.GameObject item, string grabPoint, TubeKit.HandSide hand, System.Action<bool> done = null, float seconds = 5)
+TubeKit.SelfTestHands | method TubeKit.HandReading Read()
+TubeKit.SelfTestHands | method void Clear()
+TubeKit.SelfTestHands | sealed class
+TubeKit.SelfTestOptions | ctor SelfTestOptions()
+TubeKit.SelfTestOptions | property bool StartInHub { get; set }
+TubeKit.SelfTestOptions | property float TimeLimitSeconds { get; set }
+TubeKit.SelfTestOptions | property int FrameRate { get; set }
+TubeKit.SelfTestOptions | sealed class
+TubeKit.SelfTestRun | method System.Collections.Generic.IReadOnlyList<string> WristListShown()
+TubeKit.SelfTestRun | method System.Collections.IEnumerator Guard(string name, System.Collections.IEnumerator part)
+TubeKit.SelfTestRun | method System.Collections.IEnumerator LoadLevel(string contentId, float seconds = 300)
+TubeKit.SelfTestRun | method System.Collections.IEnumerator OpenSettings(TubeKit.SettingsPage page, float seconds = 60)
+TubeKit.SelfTestRun | method System.Collections.IEnumerator OpenWristMenu(float seconds = 30)
+TubeKit.SelfTestRun | method System.Collections.IEnumerator OpenWristSettings(TubeKit.SettingsPage page, float seconds = 30)
+TubeKit.SelfTestRun | method System.Collections.IEnumerator Picture(string name, UnityEngine.Vector3 from, UnityEngine.Vector3 lookAt, float fieldOfView = 60)
+TubeKit.SelfTestRun | method System.Collections.IEnumerator PressVendoButton(TubeKit.VendoButton button, float seconds = 60)
+TubeKit.SelfTestRun | method System.Collections.IEnumerator PressWristButton(TubeKit.WristButton button, float seconds = 30)
+TubeKit.SelfTestRun | method System.Collections.IEnumerator ReturnToHub(float seconds = 120)
+TubeKit.SelfTestRun | method System.Collections.IEnumerator Spawn(string contentId, UnityEngine.Vector3 position, System.Action<UnityEngine.GameObject> done, float seconds = 60)
+TubeKit.SelfTestRun | method System.Collections.IEnumerator WaitForHub(float seconds = 600)
+TubeKit.SelfTestRun | method System.Collections.IEnumerator WaitGame(float seconds, float realLimit = 30)
+TubeKit.SelfTestRun | method System.Collections.IEnumerator WaitSettled(float seconds = 120)
+TubeKit.SelfTestRun | method System.Collections.IEnumerator WristMenuPicture(string name)
+TubeKit.SelfTestRun | method bool Check(string what, bool ok, string detail = "")
+TubeKit.SelfTestRun | method bool PressSetting(TubeKit.SettingsRow row)
+TubeKit.SelfTestRun | method bool PressWristControl(string text)
+TubeKit.SelfTestRun | method bool PressWristSetting(TubeKit.SettingsRow row)
+TubeKit.SelfTestRun | method bool PressWristTab(string name)
+TubeKit.SelfTestRun | method bool SetSetting(TubeKit.SettingsRow row, string shown)
+TubeKit.SelfTestRun | method bool SetWristSetting(TubeKit.SettingsRow row, string shown)
+TubeKit.SelfTestRun | method bool SettingDimmed(TubeKit.SettingsRow row)
+TubeKit.SelfTestRun | method bool VendoButtonShown(TubeKit.VendoButton button)
+TubeKit.SelfTestRun | method bool WristSettingDimmed(TubeKit.SettingsRow row)
+TubeKit.SelfTestRun | method int PixelsIn(UnityEngine.Component area, System.Func<UnityEngine.Color32, bool> colorRule = null)
+TubeKit.SelfTestRun | method int SettingsRowCount(TubeKit.SettingsPage page)
+TubeKit.SelfTestRun | method string SettingShown(TubeKit.SettingsRow row)
+TubeKit.SelfTestRun | method string SettingsTabText(TubeKit.SettingsPage page)
+TubeKit.SelfTestRun | method string VendoCurrentApp()
+TubeKit.SelfTestRun | method string WristMenuReport()
+TubeKit.SelfTestRun | method string WristSettingShown(TubeKit.SettingsRow row)
+TubeKit.SelfTestRun | method string WristTab()
+TubeKit.SelfTestRun | method void ClearEverything()
+TubeKit.SelfTestRun | method void CloseWristMenu()
+TubeKit.SelfTestRun | method void Log(string text)
+TubeKit.SelfTestRun | method void SetPlaceForTest(TubeKit.SettingsPlaces? place)
+TubeKit.SelfTestRun | method void Stage(string name, float limitSeconds = 60)
+TubeKit.SelfTestRun | property TubeKit.SelfTestArms Arms { get }
+TubeKit.SelfTestRun | property TubeKit.SelfTestHands Hands { get }
+TubeKit.SelfTestRun | property TubeKit.TubeMod Mod { get }
+TubeKit.SelfTestRun | property float LastPictureBrightness { get }
+TubeKit.SelfTestRun | property int Failed { get }
+TubeKit.SelfTestRun | property int Passed { get }
+TubeKit.SelfTestRun | property string CurrentStage { get }
+TubeKit.SelfTestRun | property string OutputFolder { get }
+TubeKit.SelfTestRun | property string Suite { get }
+TubeKit.SelfTestRun | sealed class
+TubeKit.SettingsPage | method TubeKit.SettingsRow Button(string label, System.Action onPress)
+TubeKit.SettingsPage | method TubeKit.SettingsRow Choice(BepInEx.Configuration.ConfigEntry<int> entry, System.Collections.Generic.IList<string> shownAs, string label = null, TubeKit.ChoiceStyle style = 0)
+TubeKit.SettingsPage | method TubeKit.SettingsRow Choice(BepInEx.Configuration.ConfigEntry<string> entry, string label = null, System.Collections.Generic.IList<string> options = null, System.Collections.Generic.IList<string> shownAs = null, TubeKit.ChoiceStyle style = 0)
+TubeKit.SettingsPage | method TubeKit.SettingsRow Choice<T>(BepInEx.Configuration.ConfigEntry<T> entry, string label = null, System.Collections.Generic.IList<string> shownAs = null, TubeKit.ChoiceStyle style = 0)
+TubeKit.SettingsPage | method TubeKit.SettingsRow Label(string text)
+TubeKit.SettingsPage | method TubeKit.SettingsRow Slider(BepInEx.Configuration.ConfigEntry<float> entry, string label = null, TubeKit.SliderOptions options = null)
+TubeKit.SettingsPage | method TubeKit.SettingsRow Slider(BepInEx.Configuration.ConfigEntry<int> entry, string label = null, TubeKit.SliderOptions options = null)
+TubeKit.SettingsPage | method TubeKit.SettingsRow Toggle(BepInEx.Configuration.ConfigEntry<bool> entry, string label = null, string offText = "Off", string onText = "On")
+TubeKit.SettingsPage | method void Refresh()
+TubeKit.SettingsPage | property System.Collections.Generic.IReadOnlyList<TubeKit.SettingsRow> Rows { get }
+TubeKit.SettingsPage | property TubeKit.Feature Status { get }
+TubeKit.SettingsPage | property TubeKit.TubeMod Mod { get }
+TubeKit.SettingsPage | property bool OnWristMenu { get }
+TubeKit.SettingsPage | property int Order { get }
+TubeKit.SettingsPage | property int ShownIn { get }
+TubeKit.SettingsPage | property int ShownOnWrist { get }
+TubeKit.SettingsPage | property string Key { get }
+TubeKit.SettingsPage | property string Title { get }
+TubeKit.SettingsPage | sealed class
+TubeKit.SettingsPageOptions | ctor SettingsPageOptions()
+TubeKit.SettingsPageOptions | property bool OnWristMenu { get; set }
+TubeKit.SettingsPageOptions | property int Order { get; set }
+TubeKit.SettingsPageOptions | property string Key { get; set }
+TubeKit.SettingsPageOptions | sealed class
+TubeKit.SettingsPlaces | enum
+TubeKit.SettingsPlaces | value Everywhere = 7
+TubeKit.SettingsPlaces | value Facility = 4
+TubeKit.SettingsPlaces | value Hub = 1
+TubeKit.SettingsPlaces | value Sandbox = 2
+TubeKit.SettingsRow | event System.Action<TubeKit.SettingsRow> Changed
+TubeKit.SettingsRow | property BepInEx.Configuration.ConfigEntryBase Entry { get }
+TubeKit.SettingsRow | property System.Func<bool> EnabledWhen { get; set }
+TubeKit.SettingsRow | property TubeKit.SettingsPage Page { get }
+TubeKit.SettingsRow | property TubeKit.SettingsPlaces AllowedIn { get; set }
+TubeKit.SettingsRow | property TubeKit.SettingsRowKind Kind { get }
+TubeKit.SettingsRow | property bool Enabled { get; set }
+TubeKit.SettingsRow | property string Label { get }
+TubeKit.SettingsRow | sealed class
+TubeKit.SettingsRowKind | enum
+TubeKit.SettingsRowKind | value Button = 3
+TubeKit.SettingsRowKind | value Choice = 1
+TubeKit.SettingsRowKind | value Label = 4
+TubeKit.SettingsRowKind | value Slider = 2
+TubeKit.SettingsRowKind | value Toggle = 0
+TubeKit.ShotReport | method virtual string ToString()
+TubeKit.ShotReport | property System.Collections.Generic.IReadOnlyList<float> BoltPeaks { get }
+TubeKit.ShotReport | property System.Collections.Generic.IReadOnlyList<float> MuzzleVelocities { get }
+TubeKit.ShotReport | property bool BoltHeldOpen { get }
+TubeKit.ShotReport | property float BoltPeakTravel { get }
+TubeKit.ShotReport | property float MaxDriftMeters { get }
+TubeKit.ShotReport | property float MeanVelocity { get }
+TubeKit.ShotReport | property float MovedMeters { get }
+TubeKit.ShotReport | property float RoundsPerMinute { get }
+TubeKit.ShotReport | property int CasesEjected { get }
+TubeKit.ShotReport | property int DryPulls { get }
+TubeKit.ShotReport | property int RoundsLeft { get }
+TubeKit.ShotReport | property int ShotsAsked { get }
+TubeKit.ShotReport | property int ShotsFired { get }
+TubeKit.ShotReport | property string Problem { get }
+TubeKit.ShotReport | sealed class
+TubeKit.SliderOptions | ctor SliderOptions()
+TubeKit.SliderOptions | property System.Func<float, string> Format { get; set }
+TubeKit.SliderOptions | property float Step { get; set }
+TubeKit.SliderOptions | property float? Max { get; set }
+TubeKit.SliderOptions | property float? Min { get; set }
+TubeKit.SliderOptions | sealed class
+TubeKit.SosigSwap | ctor SosigSwap()
+TubeKit.SosigSwap | property System.Collections.Generic.IList<TubeKit.WeightedId> To { get }
+TubeKit.SosigSwap | property string From { get; set }
+TubeKit.SosigSwap | sealed class
+TubeKit.SoundLoop | enum
+TubeKit.SoundLoop | value Auto = 0
+TubeKit.SoundLoop | value Loop = 1
+TubeKit.SoundLoop | value Once = 2
+TubeKit.SoundOptions | ctor SoundOptions()
+TubeKit.SoundOptions | property bool SpeedOfSoundDelay { get; set }
+TubeKit.SoundOptions | property float MaxDistance { get; set }
+TubeKit.SoundOptions | property float MinDistance { get; set }
+TubeKit.SoundOptions | property float Pitch { get; set }
+TubeKit.SoundOptions | property float Volume { get; set }
+TubeKit.SoundOptions | sealed class
+TubeKit.SoundReplaceMode | enum
+TubeKit.SoundReplaceMode | value Layer = 1
+TubeKit.SoundReplaceMode | value Mute = 2
+TubeKit.SoundReplaceMode | value Replace = 0
+TubeKit.SoundReplacement | method virtual string ToString()
+TubeKit.SoundReplacement | method void Remove()
+TubeKit.SoundReplacement | property TubeKit.Feature Status { get }
+TubeKit.SoundReplacement | property TubeKit.SoundReplacementDefinition Definition { get }
+TubeKit.SoundReplacement | property TubeKit.TubeMod Mod { get }
+TubeKit.SoundReplacement | property bool Enabled { get; set }
+TubeKit.SoundReplacement | property int TimesPlayed { get }
+TubeKit.SoundReplacement | property string Source { get }
+TubeKit.SoundReplacement | sealed class
+TubeKit.SoundReplacementDefinition | ctor SoundReplacementDefinition()
+TubeKit.SoundReplacementDefinition | method TubeKit.SoundReplacementDefinition Copy()
+TubeKit.SoundReplacementDefinition | method virtual string ToString()
+TubeKit.SoundReplacementDefinition | property System.Collections.Generic.List<UnityEngine.AudioClip> Clips { get }
+TubeKit.SoundReplacementDefinition | property System.Collections.Generic.List<string> Files { get }
+TubeKit.SoundReplacementDefinition | property System.Collections.Generic.List<string> Items { get }
+TubeKit.SoundReplacementDefinition | property System.Collections.Generic.List<string> Levels { get }
+TubeKit.SoundReplacementDefinition | property System.Collections.Generic.List<string> Surfaces { get }
+TubeKit.SoundReplacementDefinition | property TubeKit.SoundLoop Loop { get; set }
+TubeKit.SoundReplacementDefinition | property TubeKit.SoundReplaceMode Mode { get; set }
+TubeKit.SoundReplacementDefinition | property float Pitch { get; set }
+TubeKit.SoundReplacementDefinition | property float Volume { get; set }
+TubeKit.SoundReplacementDefinition | property float? MaxDistance { get; set }
+TubeKit.SoundReplacementDefinition | property float? MinDistance { get; set }
+TubeKit.SoundReplacementDefinition | property float? PitchTo { get; set }
+TubeKit.SoundReplacementDefinition | property float? VolumeTo { get; set }
+TubeKit.SoundReplacementDefinition | property int Priority { get; set }
+TubeKit.SoundReplacementDefinition | property string Line { get; set }
+TubeKit.SoundReplacementDefinition | property string Sound { get; set }
+TubeKit.SoundReplacementDefinition | sealed class
+TubeKit.StageEnemies | ctor StageEnemies()
+TubeKit.StageEnemies | property System.Collections.Generic.IList<TubeKit.SosigSwap> Replace { get }
+TubeKit.StageEnemies | property System.Collections.Generic.IList<TubeKit.WeightedId> HallEncounters { get }
+TubeKit.StageEnemies | property System.Collections.Generic.IList<TubeKit.WeightedId> RoomEncounters { get }
+TubeKit.StageEnemies | property bool? Boss { get; set }
+TubeKit.StageEnemies | property bool? Civilians { get; set }
+TubeKit.StageEnemies | property bool? Repopulate { get; set }
+TubeKit.StageEnemies | property double? CountTimes { get; set }
+TubeKit.StageEnemies | property double? HallDensity { get; set }
+TubeKit.StageEnemies | property double? RoomChance { get; set }
+TubeKit.StageEnemies | property int? AlertFirst { get; set }
+TubeKit.StageEnemies | property int? HallMax { get; set }
+TubeKit.StageEnemies | property int? HallMin { get; set }
+TubeKit.StageEnemies | property string AlertPool { get; set }
+TubeKit.StageEnemies | sealed class
+TubeKit.StageLoot | ctor StageLoot()
+TubeKit.StageLoot | property System.Collections.Generic.IList<TubeKit.LootEntry> Add { get }
+TubeKit.StageLoot | property System.Collections.Generic.IList<TubeKit.LootPreset> Presets { get }
+TubeKit.StageLoot | property System.Collections.Generic.IList<TubeKit.LootRule> Remove { get }
+TubeKit.StageLoot | property System.Collections.Generic.IList<TubeKit.LootRule> Weights { get }
+TubeKit.StageLoot | property bool FromGame { get; set }
+TubeKit.StageLoot | property bool WeatherLoot { get; set }
+TubeKit.StageLoot | property double? PerRollBudgetTimes { get; set }
+TubeKit.StageLoot | property double? TotalBudgetTimes { get; set }
+TubeKit.StageLoot | property int? PerRollBudget { get; set }
+TubeKit.StageLoot | property int? TotalBudget { get; set }
+TubeKit.StageLoot | sealed class
+TubeKit.TaskDefinition | ctor TaskDefinition()
+TubeKit.TaskDefinition | property System.Action<TubeKit.TaskProgress> Work { get; set }
+TubeKit.TaskDefinition | property System.Action<TubeKit.TubeTask> AfterCommit { get; set }
+TubeKit.TaskDefinition | property System.Action<TubeKit.TubeTask> OnFailed { get; set }
+TubeKit.TaskDefinition | property System.Action<TubeKit.TubeTask> OnSucceeded { get; set }
+TubeKit.TaskDefinition | property TubeKit.CacheFolder Cache { get; set }
+TubeKit.TaskDefinition | property TubeKit.PythonRun Python { get; set }
+TubeKit.TaskDefinition | property double ProgressEvery { get; set }
+TubeKit.TaskDefinition | property string HubTileText { get; set }
+TubeKit.TaskDefinition | property string Name { get; set }
+TubeKit.TaskDefinition | sealed class
+TubeKit.TaskProgress | method void Detail(string text)
+TubeKit.TaskProgress | method void Say(string text)
+TubeKit.TaskProgress | method void Stage(string name, double fromPercent, double toPercent, double usualSeconds)
+TubeKit.TaskProgress | method void Warn(string text)
+TubeKit.TaskProgress | property System.Threading.CancellationToken Stop { get }
+TubeKit.TaskProgress | property string Folder { get }
+TubeKit.TaskProgress | sealed class
+TubeKit.TaskState | enum
+TubeKit.TaskState | value Failed = 3
+TubeKit.TaskState | value Running = 1
+TubeKit.TaskState | value Stopped = 4
+TubeKit.TaskState | value Succeeded = 2
+TubeKit.TaskState | value Waiting = 0
+TubeKit.TextureImportOptions | ctor TextureImportOptions()
+TubeKit.TextureImportOptions | property bool FollowTextureQuality { get; set }
+TubeKit.TextureImportOptions | property bool Readable { get; set }
+TubeKit.TextureImportOptions | sealed class
+TubeKit.TubeFeatures | field public const string NotYet = "not implemented yet in TubeKit 1.0.0"
+TubeKit.TubeFeatures | field public static readonly TubeKit.Feature Bundles
+TubeKit.TubeFeatures | field public static readonly TubeKit.Feature Campaigns
+TubeKit.TubeFeatures | field public static readonly TubeKit.Feature Content
+TubeKit.TubeFeatures | field public static readonly TubeKit.Feature Import
+TubeKit.TubeFeatures | field public static readonly TubeKit.Feature Items
+TubeKit.TubeFeatures | field public static readonly TubeKit.Feature Levels
+TubeKit.TubeFeatures | field public static readonly TubeKit.Feature Scenes
+TubeKit.TubeFeatures | field public static readonly TubeKit.Feature SelfTest
+TubeKit.TubeFeatures | field public static readonly TubeKit.Feature Settings
+TubeKit.TubeFeatures | field public static readonly TubeKit.Feature Sounds
+TubeKit.TubeFeatures | field public static readonly TubeKit.Feature Tasks
+TubeKit.TubeFeatures | field public static readonly TubeKit.Feature Vendo
+TubeKit.TubeFeatures | field public static readonly TubeKit.Feature WristMenu
+TubeKit.TubeFeatures | method static TubeKit.Feature Get(string name)
+TubeKit.TubeFeatures | property static System.Collections.Generic.IReadOnlyList<TubeKit.Feature> All { get }
+TubeKit.TubeFeatures | static class
+TubeKit.TubeGame | event static System.Action ContentInitialized
+TubeKit.TubeGame | event static System.Action Quitting
+TubeKit.TubeGame | event static System.Action<TubeKit.SceneInfo> SceneLeaving
+TubeKit.TubeGame | event static System.Action<TubeKit.SceneInfo> SceneLoaded
+TubeKit.TubeGame | method static bool HasArg(string name)
+TubeKit.TubeGame | method static string ArgValue(string name)
+TubeKit.TubeGame | method static void Post(System.Action action)
+TubeKit.TubeGame | property static TubeKit.GameInfo Info { get }
+TubeKit.TubeGame | property static TubeKit.SceneInfo CurrentScene { get }
+TubeKit.TubeGame | property static bool DesktopMode { get }
+TubeKit.TubeGame | property static bool IsContentReady { get }
+TubeKit.TubeGame | property static bool IsMainThread { get }
+TubeKit.TubeGame | property static bool IsQuitting { get }
+TubeKit.TubeGame | property static int ContentInitCount { get }
+TubeKit.TubeGame | static class
+TubeKit.TubeKitInfo | field public const string BuiltForGameBuild = "v200599"
+TubeKit.TubeKitInfo | field public const string Guid = "retubed.tubekit"
+TubeKit.TubeKitInfo | field public const string MinRetubed = "0.2.15"
+TubeKit.TubeKitInfo | field public const string Name = "TubeKit"
+TubeKit.TubeKitInfo | field public const string Version = "1.0.0"
+TubeKit.TubeKitInfo | static class
+TubeKit.TubeKitPlugin | ctor TubeKitPlugin()
+TubeKit.TubeKitPlugin | sealed class : BepInEx.BaseUnityPlugin
+TubeKit.TubeMod | method TubeKit.Feature TryPatch(string feature, System.Action<HarmonyLib.Harmony> apply)
+TubeKit.TubeMod | method TubeKit.Feature TryPatchAll(string feature, System.Type patchClass)
+TubeKit.TubeMod | method UnityEngine.Coroutine Run(System.Collections.IEnumerator routine, string what = "a coroutine")
+TubeKit.TubeMod | method bool Guard(string what, System.Action action)
+TubeKit.TubeMod | method static TubeKit.TubeMod For(BepInEx.BaseUnityPlugin plugin)
+TubeKit.TubeMod | method static TubeKit.TubeMod Register(BepInEx.BaseUnityPlugin plugin, TubeKit.ModOptions options = null)
+TubeKit.TubeMod | method string ContentId(string kind, string id)
+TubeKit.TubeMod | method virtual string ToString()
+TubeKit.TubeMod | method void Disable(string reason)
+TubeKit.TubeMod | method void WhenContentReady(System.Action action)
+TubeKit.TubeMod | property BepInEx.BaseUnityPlugin Plugin { get }
+TubeKit.TubeMod | property BepInEx.Configuration.ConfigFile Config { get }
+TubeKit.TubeMod | property HarmonyLib.Harmony Harmony { get }
+TubeKit.TubeMod | property System.Version Version { get }
+TubeKit.TubeMod | property TubeKit.Feature Status { get }
+TubeKit.TubeMod | property TubeKit.ModBundles Bundles { get }
+TubeKit.TubeMod | property TubeKit.ModCampaigns Campaigns { get }
+TubeKit.TubeMod | property TubeKit.ModImport Import { get }
+TubeKit.TubeMod | property TubeKit.ModItems Items { get }
+TubeKit.TubeMod | property TubeKit.ModLevels Levels { get }
+TubeKit.TubeMod | property TubeKit.ModLog Log { get }
+TubeKit.TubeMod | property TubeKit.ModPaths Paths { get }
+TubeKit.TubeMod | property TubeKit.ModSelfTest SelfTest { get }
+TubeKit.TubeMod | property TubeKit.ModSettings Settings { get }
+TubeKit.TubeMod | property TubeKit.ModSounds Sounds { get }
+TubeKit.TubeMod | property TubeKit.ModTasks Tasks { get }
+TubeKit.TubeMod | property TubeKit.ModVendo Vendo { get }
+TubeKit.TubeMod | property TubeKit.ModWristMenu WristMenu { get }
+TubeKit.TubeMod | property static System.Collections.Generic.IReadOnlyList<TubeKit.TubeMod> All { get }
+TubeKit.TubeMod | property string ContentModule { get }
+TubeKit.TubeMod | property string Guid { get }
+TubeKit.TubeMod | property string Name { get }
+TubeKit.TubeMod | sealed class
+TubeKit.TubeSounds | method static System.Collections.Generic.IReadOnlyList<string> AllNames()
+TubeKit.TubeSounds | method static void ClearHeard()
+TubeKit.TubeSounds | property static System.Collections.Generic.IReadOnlyList<TubeKit.HeardSound> Heard { get }
+TubeKit.TubeSounds | property static bool Recording { get; set }
+TubeKit.TubeSounds | static class
+TubeKit.TubeTask | event System.Action<TubeKit.TubeTask> Finished
+TubeKit.TubeTask | method System.Collections.IEnumerator Wait()
+TubeKit.TubeTask | property System.Collections.Generic.IReadOnlyList<string> Tail { get }
+TubeKit.TubeTask | property TubeKit.TaskDefinition Definition { get }
+TubeKit.TubeTask | property TubeKit.TaskState State { get }
+TubeKit.TubeTask | property double Seconds { get }
+TubeKit.TubeTask | property int Percent { get }
+TubeKit.TubeTask | property string FailReason { get }
+TubeKit.TubeTask | sealed class
+TubeKit.VendoButton | event System.Action<TubeKit.VendoButtonPress> Pressed
+TubeKit.VendoButton | method virtual string ToString()
+TubeKit.VendoButton | property TubeKit.Feature Status { get }
+TubeKit.VendoButton | property TubeKit.TubeMod Mod { get }
+TubeKit.VendoButton | property TubeKit.VendoButtonDefinition Definition { get }
+TubeKit.VendoButton | property int Presses { get }
+TubeKit.VendoButton | property int ShownIn { get }
+TubeKit.VendoButton | sealed class
+TubeKit.VendoButtonAction | abstract class
+TubeKit.VendoButtonAction | method static TubeKit.VendoButtonAction OpenFolder(TubeKit.VendoFolderRef folder)
+TubeKit.VendoButtonAction | method static TubeKit.VendoButtonAction OpenItem(TubeKit.VendoItem item)
+TubeKit.VendoButtonAction | method static TubeKit.VendoButtonAction OpenSettings(TubeKit.SettingsPage page)
+TubeKit.VendoButtonAction | method static TubeKit.VendoButtonAction Run(System.Action<TubeKit.VendoButtonPress> code)
+TubeKit.VendoButtonDefinition | ctor VendoButtonDefinition()
+TubeKit.VendoButtonDefinition | property System.Func<bool> AvailableWhen { get; set }
+TubeKit.VendoButtonDefinition | property TubeKit.VendoButtonAction Press { get; set }
+TubeKit.VendoButtonDefinition | property TubeKit.VendoButtonPlaces ShowIn { get; set }
+TubeKit.VendoButtonDefinition | property UnityEngine.Color Color { get; set }
+TubeKit.VendoButtonDefinition | property UnityEngine.Sprite Picture { get; set }
+TubeKit.VendoButtonDefinition | property bool SandboxOnly { get; set }
+TubeKit.VendoButtonDefinition | property int Order { get; set }
+TubeKit.VendoButtonDefinition | property string Id { get; set }
+TubeKit.VendoButtonDefinition | property string Name { get; set }
+TubeKit.VendoButtonDefinition | property string PictureFile { get; set }
+TubeKit.VendoButtonDefinition | sealed class
+TubeKit.VendoButtonPlaces | enum
+TubeKit.VendoButtonPlaces | value Everywhere = 7
+TubeKit.VendoButtonPlaces | value Facility = 4
+TubeKit.VendoButtonPlaces | value Hub = 1
+TubeKit.VendoButtonPlaces | value Sandbox = 2
+TubeKit.VendoButtonPress | method void GoHome()
+TubeKit.VendoButtonPress | method void OpenFolder(TubeKit.VendoFolderRef folder)
+TubeKit.VendoButtonPress | method void OpenItem(TubeKit.VendoItem item)
+TubeKit.VendoButtonPress | method void OpenSettings(TubeKit.SettingsPage page)
+TubeKit.VendoButtonPress | property TubeKit.VendoButton Button { get }
+TubeKit.VendoButtonPress | property TubeKit.VendoButtonPlaces Place { get }
+TubeKit.VendoButtonPress | property UnityEngine.Quaternion SpawnRotation { get }
+TubeKit.VendoButtonPress | property UnityEngine.Transform Vendo { get }
+TubeKit.VendoButtonPress | property UnityEngine.Vector3 SpawnPosition { get }
+TubeKit.VendoButtonPress | property bool FromSelfTest { get }
+TubeKit.VendoButtonPress | sealed class
+TubeKit.VendoFolder | property TubeKit.Feature Status { get }
+TubeKit.VendoFolder | property TubeKit.VendoFolderDefinition Definition { get }
+TubeKit.VendoFolder | property string ContentId { get }
+TubeKit.VendoFolder | sealed class
+TubeKit.VendoFolderDefinition | ctor VendoFolderDefinition()
+TubeKit.VendoFolderDefinition | property TubeKit.VendoFolderRef Parent { get; set }
+TubeKit.VendoFolderDefinition | property string ContentId { get; set }
+TubeKit.VendoFolderDefinition | property string Id { get; set }
+TubeKit.VendoFolderDefinition | property string Name { get; set }
+TubeKit.VendoFolderDefinition | sealed class
+TubeKit.VendoFolderRef | method static TubeKit.VendoFolderRef FirstOf(params TubeKit.VendoFolderRef[] choices)
+TubeKit.VendoFolderRef | method static TubeKit.VendoFolderRef Game(string id)
+TubeKit.VendoFolderRef | method static TubeKit.VendoFolderRef OfGameItem(string itemId)
+TubeKit.VendoFolderRef | method static TubeKit.VendoFolderRef Own(string id)
+TubeKit.VendoFolderRef | method static TubeKit.VendoFolderRef Parse(string text)
+TubeKit.VendoFolderRef | method static TubeKit.VendoFolderRef Path(string path)
+TubeKit.VendoFolderRef | method virtual string ToString()
+TubeKit.VendoFolderRef | sealed class
+TubeKit.VendoIcon | abstract class
+TubeKit.VendoIcon | method static TubeKit.VendoIcon Drawn(System.Func<TubeKit.IconModelRequest, System.Collections.IEnumerator> buildModel, TubeKit.DrawnIconOptions options = null)
+TubeKit.VendoIcon | method static TubeKit.VendoIcon Drawn(System.Func<UnityEngine.GameObject> buildModel, TubeKit.DrawnIconOptions options = null)
+TubeKit.VendoIcon | method static TubeKit.VendoIcon FromFile(string path, bool trueAspect = false)
+TubeKit.VendoIcon | method static TubeKit.VendoIcon FromSprite(UnityEngine.Sprite sprite)
+TubeKit.VendoItem | event System.Action<UnityEngine.GameObject> Spawned
+TubeKit.VendoItem | method void Track(UnityEngine.GameObject made)
+TubeKit.VendoItem | property System.Collections.Generic.IReadOnlyList<UnityEngine.GameObject> Live { get }
+TubeKit.VendoItem | property TubeKit.Feature Status { get }
+TubeKit.VendoItem | property TubeKit.VendoItemDefinition Definition { get }
+TubeKit.VendoItem | property UnityEngine.Sprite Icon { get }
+TubeKit.VendoItem | property int Spawns { get }
+TubeKit.VendoItem | property string ContentId { get }
+TubeKit.VendoItem | property string IconState { get }
+TubeKit.VendoItem | sealed class
+TubeKit.VendoItemDefinition | ctor VendoItemDefinition()
+TubeKit.VendoItemDefinition | property System.Collections.Generic.IList<TubeKit.VendoFolderRef> Folders { get; set }
+TubeKit.VendoItemDefinition | property System.Collections.Generic.IList<string> RelatedItems { get; set }
+TubeKit.VendoItemDefinition | property System.Func<TubeKit.VendoSpawnRequest, System.Collections.IEnumerator> Spawn { get; set }
+TubeKit.VendoItemDefinition | property System.Func<bool> AvailableWhen { get; set }
+TubeKit.VendoItemDefinition | property TubeKit.ClearRule ClearEverything { get; set }
+TubeKit.VendoItemDefinition | property TubeKit.HubOptions Hub { get; set }
+TubeKit.VendoItemDefinition | property TubeKit.VendoIcon Icon { get; set }
+TubeKit.VendoItemDefinition | property TubeKit.VendoItemType Type { get; set }
+TubeKit.VendoItemDefinition | property TubeKit.VendoPlacement Placement { get; set }
+TubeKit.VendoItemDefinition | property UnityEngine.Bounds? Bounds { get; set }
+TubeKit.VendoItemDefinition | property float MassKg { get; set }
+TubeKit.VendoItemDefinition | property string ContentId { get; set }
+TubeKit.VendoItemDefinition | property string Description { get; set }
+TubeKit.VendoItemDefinition | property string Id { get; set }
+TubeKit.VendoItemDefinition | property string Name { get; set }
+TubeKit.VendoItemDefinition | sealed class
+TubeKit.VendoItemType | enum
+TubeKit.VendoItemType | value Attachment = 3
+TubeKit.VendoItemType | value Explosive = 4
+TubeKit.VendoItemType | value Firearm = 0
+TubeKit.VendoItemType | value Magazine = 1
+TubeKit.VendoItemType | value Melee = 5
+TubeKit.VendoItemType | value Misc = 7
+TubeKit.VendoItemType | value Round = 2
+TubeKit.VendoItemType | value Tool = 6
+TubeKit.VendoPlacement | enum
+TubeKit.VendoPlacement | value AsAsked = 0
+TubeKit.VendoPlacement | value InFrontOfVendo = 1
+TubeKit.VendoSpawnRequest | method void Done(UnityEngine.GameObject made)
+TubeKit.VendoSpawnRequest | method void Fail(string reason)
+TubeKit.VendoSpawnRequest | property TubeKit.VendoItem Item { get }
+TubeKit.VendoSpawnRequest | property UnityEngine.GameObject Result { get }
+TubeKit.VendoSpawnRequest | property UnityEngine.Quaternion Rotation { get }
+TubeKit.VendoSpawnRequest | property UnityEngine.Vector3 Position { get }
+TubeKit.VendoSpawnRequest | property bool Finished { get }
+TubeKit.VendoSpawnRequest | property bool MustFinishNow { get }
+TubeKit.VendoSpawnRequest | property string FailReason { get }
+TubeKit.VendoSpawnRequest | sealed class
+TubeKit.Versions | method static int Compare(string a, string b)
+TubeKit.Versions | static class
+TubeKit.WeightedId | ctor WeightedId()
+TubeKit.WeightedId | method static TubeKit.WeightedId Of(string id, double weight = 1)
+TubeKit.WeightedId | property double Weight { get; set }
+TubeKit.WeightedId | property string Id { get; set }
+TubeKit.WeightedId | sealed class
+TubeKit.WristButton | event System.Action<TubeKit.WristButtonPress> Pressed
+TubeKit.WristButton | method virtual string ToString()
+TubeKit.WristButton | property TubeKit.Feature Status { get }
+TubeKit.WristButton | property TubeKit.TubeMod Mod { get }
+TubeKit.WristButton | property TubeKit.WristButtonDefinition Definition { get }
+TubeKit.WristButton | property int Presses { get }
+TubeKit.WristButton | property int ShownIn { get }
+TubeKit.WristButton | sealed class
+TubeKit.WristButtonAction | abstract class
+TubeKit.WristButtonAction | method static TubeKit.WristButtonAction OpenSettings(TubeKit.SettingsPage page)
+TubeKit.WristButtonAction | method static TubeKit.WristButtonAction Run(System.Action<TubeKit.WristButtonPress> code)
+TubeKit.WristButtonDefinition | ctor WristButtonDefinition()
+TubeKit.WristButtonDefinition | property System.Func<bool> AvailableWhen { get; set }
+TubeKit.WristButtonDefinition | property TubeKit.WristButtonAction Press { get; set }
+TubeKit.WristButtonDefinition | property TubeKit.WristButtonPlaces ShowIn { get; set }
+TubeKit.WristButtonDefinition | property bool SandboxOnly { get; set }
+TubeKit.WristButtonDefinition | property int Order { get; set }
+TubeKit.WristButtonDefinition | property string Id { get; set }
+TubeKit.WristButtonDefinition | property string Name { get; set }
+TubeKit.WristButtonDefinition | sealed class
+TubeKit.WristButtonPlaces | enum
+TubeKit.WristButtonPlaces | value Everywhere = 7
+TubeKit.WristButtonPlaces | value Facility = 4
+TubeKit.WristButtonPlaces | value Hub = 1
+TubeKit.WristButtonPlaces | value Sandbox = 2
+TubeKit.WristButtonPress | property TubeKit.WristButton Button { get }
+TubeKit.WristButtonPress | property TubeKit.WristButtonPlaces Place { get }
+TubeKit.WristButtonPress | property bool FromSelfTest { get }
+TubeKit.WristButtonPress | sealed class

@@ -1,0 +1,42 @@
+{
+  "format": "tubekit.items",
+  "version": 2,
+  "minReader": 1,
+  "producer": "written by hand",
+  "source": "TubeKit's sounds test mod: a pistol on the G17Gen3 drawn by Unity's built-in shapes, so it plays the G17's own sounds",
+  "materials": [
+    { "id": "Slate", "color": [0.2, 0.22, 0.26], "roughness": 0.5, "metal": 0.6 },
+    { "id": "Lime", "color": [0.5, 0.85, 0.15], "roughness": 0.6 }
+  ],
+  "items": [
+    {
+      "id": "SoundPistol",
+      "kind": "firearm_from_template",
+      "name": "Sound test pistol",
+      "mass": 0.9,
+      "nodes": [
+        { "name": "Frame", "primitive": "cube", "materials": ["Slate"],
+          "pos": [0, -0.035, 0.085], "scale": [0.028, 0.03, 0.19],
+          "colliders": [ { "shape": "box", "size": [1, 1, 1] } ] },
+        { "name": "Grip", "primitive": "cube", "materials": ["Slate"],
+          "pos": [0, -0.085, 0.035], "rot": [0.1564345, 0, 0, 0.9876884], "scale": [0.028, 0.1, 0.045],
+          "colliders": [ { "shape": "box", "size": [1, 1, 1] } ] },
+        { "name": "Slide", "primitive": "cube", "materials": ["Lime"],
+          "pos": [0, 0.0082, 0.092], "scale": [0.0255, 0.035, 0.184],
+          "colliders": [ { "shape": "box", "size": [1, 1, 1] } ] },
+        { "name": "Muzzle", "pos": [0, 0.0115, 0.18] }
+      ],
+      "firearm": {
+        "template": "G17Gen3",
+        "parts": [
+          { "role": "frame", "node": "Frame" },
+          { "role": "slide", "node": "Slide" }
+        ],
+        "hideTemplate": "all",
+        "colliders": "nodes",
+        "points": { "muzzle": "Muzzle" }
+      },
+      "vendo": { "description": "A pistol on the G17 with sounds of its own. For TubeKit's tests." }
+    }
+  ]
+}

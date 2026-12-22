@@ -1,0 +1,166 @@
+{
+  "format": "tubekit.items",
+  "version": 6,
+  "minReader": 6,
+  "producer": "written by hand",
+  "source": "Rail Kit by yourname, the example mod of TubeKit 4 Weenies: the attachments of the item pages (Rail Laser, Reflex Sight, Scope, Foregrip, Riser, Dovetail Riser, and Dovetail Block) and the mount type Dovetail, with the shapes, sizes, and colors TubeKit for Unity's starters give them and the changes their pages make (Unity's built-in shapes and plain materials only). Kept apart from items\\items.json so the other pictures need no TubeKit that reads format 6",
+  "definitions": [
+    { "kind": "mountType", "id": "Dovetail", "name": "Dovetail", "template": "1913Rail" }
+  ],
+  "materials": [
+    { "id": "PartBody", "color": [0.12, 0.12, 0.13], "metal": 1, "roughness": 0.45 },
+    { "id": "LaserEmitter", "color": [1.0, 0.1, 0.1], "metal": 0, "roughness": 0.1, "emission": [2.0, 0.2, 0.2] },
+    { "id": "ReflexLens", "color": [0.55, 0.75, 0.8], "metal": 0, "roughness": 0.05 },
+    { "id": "ScopeBody", "color": [0.1, 0.1, 0.11], "metal": 0.8, "roughness": 0.4 },
+    { "id": "ScopeLens", "color": [0.4, 0.55, 0.65], "metal": 0, "roughness": 0.05 }
+  ],
+  "items": [
+    {
+      "id": "RailLaser",
+      "kind": "attachment",
+      "name": "Rail Laser",
+      "mass": 0.07,
+      "nodes": [
+        { "name": "Hull", "colliders": [ { "shape": "box", "center": [0, 0.011, 0], "size": [0.025, 0.022, 0.05], "surface": "MildSteel_10mm" } ] },
+        { "name": "Body", "primitive": "cube", "materials": ["PartBody"], "castShadows": true,
+          "pos": [0, 0.011, 0], "scale": [0.025, 0.022, 0.05] },
+        { "name": "Emitter", "primitive": "cylinder", "materials": ["LaserEmitter"],
+          "pos": [0, 0.011, 0.0255], "rot": [0.7071068, 0, 0, 0.7071068], "scale": [0.008, 0.001, 0.008] },
+        { "name": "Laser", "pos": [0, 0.011, 0.027], "laser": { "copyFrom": "Laser_Nstar" } },
+        { "name": "RailPoint", "role": "attachPoint" },
+        { "name": "Sensor", "role": "mountTrigger", "pos": [0, 0.002, 0],
+          "colliders": [ { "shape": "box", "size": [0.02, 0.008, 0.04] } ] }
+      ],
+      "grab": { "points": [ { "name": "Grip", "pos": [0, 0.011, 0], "copyFrom": "Laser_Nstar", "copyPoint": "_MainGrip" } ] },
+      "attachment": { "kind": "laserlight", "mounts": ["extref://footlong.base/1913Rail"], "railFootprint": [-0.025, 0.025],
+                      "allowDirectGrab": false, "railSoundsFrom": "Laser_Nstar" },
+      "vendo": { "name": "Rail Laser", "folders": ["item:Laser_Nstar", "game:ToolsAndToys"], "description": "" }
+    },
+    {
+      "id": "ReflexSight",
+      "kind": "attachment",
+      "name": "Reflex Sight",
+      "mass": 0.1,
+      "nodes": [
+        { "name": "Hull", "colliders": [ { "shape": "box", "center": [0, 0.004, 0], "size": [0.022, 0.008, 0.035], "surface": "MildSteel_10mm" } ] },
+        { "name": "Base", "primitive": "cube", "materials": ["PartBody"], "castShadows": true,
+          "pos": [0, 0.004, 0], "scale": [0.022, 0.008, 0.035] },
+        { "name": "Hood", "pos": [0, 0, 0.008] },
+        { "name": "Left", "parent": "Hood", "primitive": "cube", "materials": ["PartBody"], "pos": [-0.0115, 0.0185, 0], "scale": [0.003, 0.021, 0.01] },
+        { "name": "Right", "parent": "Hood", "primitive": "cube", "materials": ["PartBody"], "pos": [0.0115, 0.0185, 0], "scale": [0.003, 0.021, 0.01] },
+        { "name": "Top", "parent": "Hood", "primitive": "cube", "materials": ["PartBody"], "pos": [0, 0.0295, 0], "scale": [0.026, 0.003, 0.01] },
+        { "name": "Lens", "primitive": "quad", "materials": ["ReflexLens"], "pos": [0, 0.018, 0.008], "scale": [0.02, 0.02, 1],
+          "reflex": { "copyFrom": "Reflex_MicroT2" } },
+        { "name": "RailPoint", "role": "attachPoint" },
+        { "name": "Sensor", "role": "mountTrigger", "pos": [0, 0.002, 0],
+          "colliders": [ { "shape": "box", "size": [0.02, 0.008, 0.03] } ] }
+      ],
+      "grab": { "points": [ { "name": "Grip", "pos": [0, 0.008, 0], "copyFrom": "Laser_Nstar", "copyPoint": "_MainGrip" } ] },
+      "attachment": { "kind": "optic", "mounts": ["extref://footlong.base/1913Rail"], "railFootprint": [-0.02, 0.02],
+                      "allowDirectGrab": true, "railSoundsFrom": "Laser_Nstar" },
+      "vendo": { "name": "Reflex Sight", "folders": ["item:Laser_Nstar", "game:ToolsAndToys"], "description": "" }
+    },
+    {
+      "id": "Scope",
+      "kind": "attachment",
+      "name": "Scope",
+      "mass": 0.4,
+      "nodes": [
+        { "name": "Hull", "colliders": [
+          { "shape": "box", "center": [0, 0.03, 0], "size": [0.022, 0.06, 0.05], "surface": "MildSteel_10mm" },
+          { "shape": "capsule", "center": [0, 0.075, 0], "radius": 0.015, "height": 0.15, "axis": 2, "surface": "MildSteel_10mm" } ] },
+        { "name": "Base", "primitive": "cube", "materials": ["ScopeBody"], "castShadows": true,
+          "pos": [0, 0.03, 0], "scale": [0.022, 0.06, 0.05] },
+        { "name": "Tube", "primitive": "cylinder", "materials": ["ScopeBody"], "castShadows": true,
+          "pos": [0, 0.075, 0], "rot": [0.7071068, 0, 0, 0.7071068], "scale": [0.03, 0.075, 0.03] },
+        { "name": "Eyepiece", "primitive": "quad", "materials": ["ScopeLens"], "pos": [0, 0.075, -0.0755], "scale": [0.026, 0.026, 1],
+          "scope": { "copyFrom": "Scope_VRZ_1_6x24mm", "objective": "Objective", "ring": "Ring", "zoom": [1, 6] } },
+        { "name": "Objective", "primitive": "quad", "materials": ["ScopeLens"], "pos": [0, 0.075, 0.0755], "scale": [0.026, 0.026, 1] },
+        { "name": "Ring", "pos": [0, 0.075, -0.05] },
+        { "name": "Band", "parent": "Ring", "primitive": "cylinder", "materials": ["ScopeBody"],
+          "rot": [0.7071068, 0, 0, 0.7071068], "scale": [0.034, 0.008, 0.034] },
+        { "name": "RailPoint", "role": "attachPoint" },
+        { "name": "Sensor", "role": "mountTrigger", "pos": [0, 0.002, 0],
+          "colliders": [ { "shape": "box", "size": [0.02, 0.008, 0.05] } ] }
+      ],
+      "grab": { "points": [ { "name": "Grip", "pos": [0, 0.075, 0], "copyFrom": "Laser_Nstar", "copyPoint": "_MainGrip" } ] },
+      "attachment": { "kind": "optic", "mounts": ["extref://footlong.base/1913Rail"], "railFootprint": [-0.025, 0.025],
+                      "allowDirectGrab": true, "railSoundsFrom": "Laser_Nstar" },
+      "vendo": { "name": "Scope", "folders": ["item:Laser_Nstar", "game:ToolsAndToys"], "description": "" }
+    },
+    {
+      "id": "Foregrip",
+      "kind": "attachment",
+      "name": "Foregrip",
+      "mass": 0.15,
+      "nodes": [
+        { "name": "Hull", "colliders": [ { "shape": "box", "center": [0, 0.05, 0], "size": [0.028, 0.1, 0.028], "surface": "MildSteel_10mm" } ] },
+        { "name": "Body", "primitive": "cube", "materials": ["PartBody"], "castShadows": true,
+          "pos": [0, 0.05, 0], "scale": [0.028, 0.1, 0.028] },
+        { "name": "RailPoint", "role": "attachPoint" },
+        { "name": "Sensor", "role": "mountTrigger", "pos": [0, 0.002, 0],
+          "colliders": [ { "shape": "box", "size": [0.02, 0.01, 0.05] } ] }
+      ],
+      "grab": { "points": [ { "name": "Grip", "pos": [0, 0.05, 0], "copyFrom": "Foregrip_KVertForegrip" } ] },
+      "attachment": { "kind": "grip", "mounts": ["extref://footlong.base/1913Rail"], "railFootprint": [-0.015, 0.015],
+                      "allowDirectGrab": true, "railSoundsFrom": "Laser_Nstar" },
+      "vendo": { "name": "Foregrip", "folders": ["item:Laser_Nstar", "game:ToolsAndToys"], "description": "" }
+    },
+    {
+      "id": "Riser",
+      "kind": "attachment",
+      "name": "Riser",
+      "mass": 0.08,
+      "nodes": [
+        { "name": "Hull", "colliders": [ { "shape": "box", "center": [0, 0.012, 0], "size": [0.025, 0.024, 0.06], "surface": "MildSteel_10mm" } ] },
+        { "name": "Body", "primitive": "cube", "materials": ["PartBody"], "castShadows": true,
+          "pos": [0, 0.012, 0], "scale": [0.025, 0.024, 0.06] },
+        { "name": "RailPoint", "role": "attachPoint" },
+        { "name": "Sensor", "role": "mountTrigger", "pos": [0, 0.002, 0],
+          "colliders": [ { "shape": "box", "size": [0.02, 0.01, 0.05] } ] },
+        { "name": "Mount", "pos": [0, 0.024, 0], "mount": { "length": 0.04 } }
+      ],
+      "grab": { "points": [ { "name": "Grip", "pos": [0, 0.012, 0], "copyFrom": "Laser_Nstar", "copyPoint": "_MainGrip" } ] },
+      "attachment": { "kind": "other", "mounts": ["extref://footlong.base/1913Rail"], "railFootprint": [-0.03, 0.03],
+                      "allowDirectGrab": true, "railSoundsFrom": "Laser_Nstar" },
+      "vendo": { "name": "Riser", "folders": ["item:Laser_Nstar", "game:ToolsAndToys"], "description": "" }
+    },
+    {
+      "id": "DovetailRiser",
+      "kind": "attachment",
+      "name": "Dovetail Riser",
+      "mass": 0.08,
+      "nodes": [
+        { "name": "Hull", "colliders": [ { "shape": "box", "center": [0, 0.012, 0], "size": [0.025, 0.024, 0.06], "surface": "MildSteel_10mm" } ] },
+        { "name": "Body", "primitive": "cube", "materials": ["PartBody"], "castShadows": true,
+          "pos": [0, 0.012, 0], "scale": [0.025, 0.024, 0.06] },
+        { "name": "RailPoint", "role": "attachPoint" },
+        { "name": "Sensor", "role": "mountTrigger", "pos": [0, 0.002, 0],
+          "colliders": [ { "shape": "box", "size": [0.02, 0.01, 0.05] } ] },
+        { "name": "Mount", "pos": [0, 0.024, 0], "mount": { "type": "own:Dovetail", "length": 0.04 } }
+      ],
+      "grab": { "points": [ { "name": "Grip", "pos": [0, 0.012, 0], "copyFrom": "Laser_Nstar", "copyPoint": "_MainGrip" } ] },
+      "attachment": { "kind": "other", "mounts": ["extref://footlong.base/1913Rail"], "railFootprint": [-0.03, 0.03],
+                      "allowDirectGrab": true, "railSoundsFrom": "Laser_Nstar" },
+      "vendo": { "name": "Dovetail Riser", "folders": ["item:Laser_Nstar", "game:ToolsAndToys"], "description": "" }
+    },
+    {
+      "id": "DovetailBlock",
+      "kind": "attachment",
+      "name": "Dovetail Block",
+      "mass": 0.08,
+      "nodes": [
+        { "name": "Hull", "colliders": [ { "shape": "box", "center": [0, 0.012, 0], "size": [0.025, 0.024, 0.06], "surface": "MildSteel_10mm" } ] },
+        { "name": "Body", "primitive": "cube", "materials": ["PartBody"], "castShadows": true,
+          "pos": [0, 0.012, 0], "scale": [0.025, 0.024, 0.06] },
+        { "name": "RailPoint", "role": "attachPoint" },
+        { "name": "Sensor", "role": "mountTrigger", "pos": [0, 0.002, 0],
+          "colliders": [ { "shape": "box", "size": [0.02, 0.01, 0.05] } ] }
+      ],
+      "grab": { "points": [ { "name": "Grip", "pos": [0, 0.012, 0], "copyFrom": "Laser_Nstar", "copyPoint": "_MainGrip" } ] },
+      "attachment": { "kind": "other", "mounts": ["own:Dovetail"], "railFootprint": [-0.03, 0.03],
+                      "allowDirectGrab": true, "railSoundsFrom": "Laser_Nstar" },
+      "vendo": { "name": "Dovetail Block", "folders": ["item:Laser_Nstar", "game:ToolsAndToys"], "description": "" }
+    }
+  ]
+}

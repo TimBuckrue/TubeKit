@@ -1,0 +1,12 @@
+{
+  "package": "ok",
+  "items": [
+    "LaserNoGrab",
+    "LaserNoPoints",
+    "RingNoGrab",
+    "LaserRound",
+    "ScopePistol"
+  ],
+  "skipped": {},
+  "warnings": 7
+}

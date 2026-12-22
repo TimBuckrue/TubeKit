@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://tubekit.local/schemas/tubekit.items.v1.json",
   "title": "TubeKit item package, format 1",
-  "description": "The shape of items.json (docs/DESIGN.md, section 12). Rules a schema cannot say (unique IDs, references, loops, sizes against files) are checked by tubekit_py.itempkg and by TubeKit itself. Unknown fields are allowed: a reader ignores them.",
+  "description": "The shape of items.json (docs/ITEM_PACKAGE.md). Rules a schema cannot say (unique IDs, references, loops, sizes against files) are checked by tubekit_py.itempkg and by TubeKit itself. Unknown fields are allowed: a reader ignores them.",
   "type": "object",
   "required": ["format", "version", "items"],
   "properties": {

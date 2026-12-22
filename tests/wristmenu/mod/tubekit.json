@@ -1,0 +1,24 @@
+{
+  "guid": "tubekit.test.wristmenu",
+  "name": "TubeKit Wrist Menu Test",
+  "version": "0.1.0",
+  "author": "TubeKit_Tests",
+  "namespace": "TubeKit_Tests",
+  "description": "TubeKit's own test mod for the wrist menu's MODS tab, its settings pages, and its buttons. Developer use only.",
+  "retubed": "C:\\RETUBED",
+  "tubekit": "0.4.0",
+  "assembly": "TubeKitWristTest",
+  "package": {"name": "TubeKit_Wrist_Test", "files": []},
+  "bundles": [],
+  "items": null,
+  "suites": ["wristmenu", "wrist-neighbors-first", "wrist-neighbors-last", "wrist-neighbors-late", "wrist-neighbors-long", "wrist-neighbors-absent"],
+  "companions": ["..\\neighbor"],
+  "suiteArgs": {
+    "wrist-neighbors-first": ["-tubekit-wrist-neighbor", "first"],
+    "wrist-neighbors-last": ["-tubekit-wrist-neighbor", "last"],
+    "wrist-neighbors-late": ["-tubekit-wrist-neighbor", "late"],
+    "wrist-neighbors-long": ["-tubekit-wrist-neighbor", "long"],
+    "wrist-neighbors-absent": ["-tubekit-wrist-neighbor", "absent"]
+  },
+  "website": ""
+}

@@ -1,0 +1,10 @@
+{
+  "package": "ok",
+  "items": [
+    "NoMesh"
+  ],
+  "skipped": {
+    "TestCube": "nodes[0].mesh"
+  },
+  "warnings": 0
+}

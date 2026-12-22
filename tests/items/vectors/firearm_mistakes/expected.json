@@ -1,0 +1,41 @@
+{
+  "package": "ok",
+  "items": [
+    "FinePistol"
+  ],
+  "skipped": {
+    "GunMissing": "firearm",
+    "GunNotObject": "firearm",
+    "GunNoTemplate": "firearm.template",
+    "GunEmptyTemplate": "firearm.template",
+    "PartsNotList": "firearm.parts",
+    "PartNotObject": "firearm.parts[0]",
+    "PartAndRole": "firearm.parts[0]",
+    "PartNorRole": "firearm.parts[0]",
+    "PartEmpty": "firearm.parts[2].part",
+    "PartNoNode": "firearm.parts[0].node",
+    "PartUnknownNode": "firearm.parts[1].node",
+    "PartNodeTwice": "firearm.parts[1].node",
+    "PivotText": "firearm.parts[0].pivot",
+    "GunHideUnknownWord": "firearm.hideTemplate",
+    "GunHideEmptyName": "firearm.hideTemplate[0]",
+    "GunColliders": "firearm.colliders",
+    "PointsNotObject": "firearm.points",
+    "PointUnknownNode": "firearm.points.muzzle",
+    "PointNotText": "firearm.points.action",
+    "SlideTravelNegative": "firearm.slideTravel",
+    "RecoilFactorZero": "firearm.recoilFactor",
+    "InaccuracyNegative": "firearm.inaccuracyMOA",
+    "ShotSoundEmpty": "firearm.shotSoundFrom",
+    "KeepTagsText": "firearm.keepTags",
+    "GunCalibersNotList": "firearm.calibers",
+    "GunCalibersEmpty": "firearm.calibers",
+    "GunCaliberOwnIsFit": "firearm.calibers[0]",
+    "GunCaliberBadExtref": "firearm.calibers[0]",
+    "GunFitsEmpty": "firearm.fits",
+    "GunFitNotText": "firearm.fits[0]",
+    "GunFitOwnUnknown": "firearm.fits[0]",
+    "GunFitOwnIsCaliber": "firearm.fits[1]"
+  },
+  "warnings": 3
+}

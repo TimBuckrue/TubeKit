@@ -1,0 +1,205 @@
+{
+  "cases": [
+    {
+      "name": "opaque, no maps",
+      "input": {},
+      "expect": {
+        "shader": "standard",
+        "keywords": [
+          "_BASEALPHAMODE_PBRMAP",
+          "_NORMALMAP"
+        ],
+        "queue": 2000,
+        "renderType": "Opaque",
+        "flatNormal": true,
+        "madePacked": true,
+        "droppedEmission": false,
+        "floats": {
+          "_Cull": 2,
+          "_BASEALPHAMODE": 2,
+          "_AlphaClip": 0,
+          "_EMISSION": 0,
+          "_ZWrite": 1
+        }
+      }
+    },
+    {
+      "name": "opaque, every map",
+      "input": {
+        "hasBase": true,
+        "hasNormal": true,
+        "hasPacked": true
+      },
+      "expect": {
+        "shader": "standard",
+        "keywords": [
+          "_BASEALPHAMODE_PBRMAP",
+          "_NORMALMAP"
+        ],
+        "queue": 2000,
+        "renderType": "Opaque",
+        "flatNormal": false,
+        "madePacked": false,
+        "droppedEmission": false,
+        "floats": {}
+      }
+    },
+    {
+      "name": "emissive",
+      "input": {
+        "emission": [
+          1,
+          0.5,
+          0
+        ]
+      },
+      "expect": {
+        "shader": "standard",
+        "keywords": [
+          "_BASEALPHAMODE_PBRMAP",
+          "_EMISSION",
+          "_NORMALMAP"
+        ],
+        "queue": 2000,
+        "renderType": "Opaque",
+        "flatNormal": true,
+        "madePacked": true,
+        "droppedEmission": false,
+        "floats": {
+          "_EMISSION": 1,
+          "_EmissionIntensity": 1
+        }
+      }
+    },
+    {
+      "name": "black emission is none",
+      "input": {
+        "emission": [
+          0,
+          0,
+          0
+        ],
+        "hasEmissionMap": true
+      },
+      "expect": {
+        "shader": "standard",
+        "keywords": [
+          "_BASEALPHAMODE_PBRMAP",
+          "_NORMALMAP"
+        ],
+        "queue": 2000,
+        "renderType": "Opaque",
+        "flatNormal": true,
+        "madePacked": true,
+        "droppedEmission": false,
+        "floats": {
+          "_EMISSION": 0
+        }
+      }
+    },
+    {
+      "name": "cut-out, two-sided",
+      "input": {
+        "cutout": 0.5,
+        "twoSided": true
+      },
+      "expect": {
+        "shader": "standard",
+        "keywords": [
+          "_ALPHATEST_ON",
+          "_BASEALPHAMODE_PBRMAP",
+          "_NORMALMAP"
+        ],
+        "queue": 2450,
+        "renderType": "TransparentCutout",
+        "flatNormal": true,
+        "madePacked": true,
+        "droppedEmission": false,
+        "floats": {
+          "_Cull": 0,
+          "_Cutoff": 0.5,
+          "_AlphaClip": 1,
+          "_AlphaToMask": 1,
+          "_QueueControl": 1
+        }
+      }
+    },
+    {
+      "name": "cut-out and emissive: no emission",
+      "input": {
+        "cutout": 0.3,
+        "emission": [
+          1,
+          1,
+          1
+        ]
+      },
+      "expect": {
+        "shader": "standard",
+        "keywords": [
+          "_ALPHATEST_ON",
+          "_BASEALPHAMODE_PBRMAP",
+          "_NORMALMAP"
+        ],
+        "queue": 2450,
+        "renderType": "TransparentCutout",
+        "flatNormal": true,
+        "madePacked": true,
+        "droppedEmission": true,
+        "floats": {
+          "_EMISSION": 0,
+          "_Cutoff": 0.3
+        }
+      }
+    },
+    {
+      "name": "additive glow",
+      "input": {
+        "blend": "additive"
+      },
+      "expect": {
+        "shader": "glow",
+        "keywords": [
+          "_SURFACE_TYPE_TRANSPARENT"
+        ],
+        "queue": 3000,
+        "renderType": "Transparent",
+        "flatNormal": false,
+        "madePacked": false,
+        "droppedEmission": false,
+        "floats": {
+          "_Surface": 1,
+          "_Blend": 2,
+          "_SrcBlend": 5,
+          "_DstBlend": 1,
+          "_ZWrite": 0,
+          "_Cull": 2
+        }
+      }
+    },
+    {
+      "name": "transparent glow, two-sided",
+      "input": {
+        "blend": "transparent",
+        "twoSided": true,
+        "cutout": 0.5
+      },
+      "expect": {
+        "shader": "glow",
+        "keywords": [
+          "_SURFACE_TYPE_TRANSPARENT"
+        ],
+        "queue": 3000,
+        "renderType": "Transparent",
+        "flatNormal": false,
+        "madePacked": false,
+        "droppedEmission": false,
+        "floats": {
+          "_Blend": 0,
+          "_DstBlend": 10,
+          "_Cull": 0
+        }
+      }
+    }
+  ]
+}

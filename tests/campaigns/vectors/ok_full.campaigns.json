@@ -1,0 +1,87 @@
+{
+  "format": "tubekit.campaigns",
+  "version": 1,
+  "minReader": 1,
+  "producer": "written by hand",
+  "gameBuild": "v200599",
+  "campaigns": [
+    {
+      "id": "HabsGauntlet",
+      "name": "HabsGauntlet name",
+      "description": "Three trips through the Habs.",
+      "banner": "habs_gauntlet.png",
+      "difficulty": "hard",
+      "minPlayerLevel": 5,
+      "seed": 42,
+      "loadouts": [
+        {
+          "id": "Breacher",
+          "name": "Breacher",
+          "description": "A shotgun and a pocket full of slugs.",
+          "picture": "breacher.png",
+          "price": 1500,
+          "items": [
+            {
+              "item": "Item/Belt_Civ_Machinist"
+            },
+            {
+              "item": "LootTable/FLoadout_1_ShotgunTable"
+            },
+            {
+              "item": "Round_12GA_2_75_LeadRoundSlug",
+              "count": 16
+            },
+            {
+              "item": "own:Hot9Mag",
+              "count": 2
+            },
+            {
+              "item": "extref://footlong.base/G17Gen3"
+            }
+          ]
+        },
+        {
+          "game": "FLoadout_0_Scavenger"
+        },
+        {
+          "game": "FLoadout_1_Maintenance",
+          "price": 0
+        },
+        {
+          "id": "Rolled",
+          "name": "Rolled",
+          "randomized": true
+        }
+      ],
+      "stages": [
+        {
+          "level": "FLevel_Bunker1_UpperReach",
+          "seed": 1804289383,
+          "extract": "container",
+          "keycardDoor": {
+            "to": 3,
+            "card": "L2"
+          },
+          "label": "The Chasm"
+        },
+        {
+          "level": [
+            "FLevel_Bunker1_UpperReach",
+            "FLevel_Bunker1_InfectedReach"
+          ],
+          "seed": "random",
+          "extract": "none",
+          "next": 4
+        },
+        {
+          "level": "FLevel_Bunker4_Habs",
+          "extract": "everything"
+        },
+        {
+          "level": "FLevel_Bunker4_Habs",
+          "seed": 1804289383
+        }
+      ]
+    }
+  ]
+}

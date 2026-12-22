@@ -1,0 +1,15 @@
+{
+  "testing-failures": {
+    "exit": 3, "end": "stage-timeout", "passed": 1, "failed": 3,
+    "failed_checks": ["a failing check on purpose", "a part that throws on purpose ran to the end", "watchdog"]
+  },
+  "testing-throws": {
+    "exit": 1, "end": "finished", "passed": 1, "failed": 1, "failed_checks": ["the suite ran to the end"]
+  },
+  "testing-frozen": {
+    "exit": 4, "end": "frozen", "passed": 1, "failed": 1, "failed_checks": ["watchdog"]
+  },
+  "testing-missing": {
+    "exit": 5, "end": "nothing-ran", "passed": 0, "failed": 0
+  }
+}

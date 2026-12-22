@@ -1,0 +1,7 @@
+{
+ "error": "campaigns.json: it needs TubeKit's campaign reader 2, and this TubeKit has 1. Update TubeKit.",
+ "messages": [],
+ "valid": [],
+ "invalid": [],
+ "stages": []
+}

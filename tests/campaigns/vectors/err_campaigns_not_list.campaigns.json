@@ -1,0 +1,9 @@
+{
+  "format": "tubekit.campaigns",
+  "version": 1,
+  "minReader": 1,
+  "producer": "written by hand",
+  "campaigns": {
+    "id": "A"
+  }
+}

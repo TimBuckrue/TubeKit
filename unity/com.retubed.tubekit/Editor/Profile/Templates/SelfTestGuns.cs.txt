@@ -1,0 +1,595 @@
+//# TubeKit for Unity fills this template into src\SelfTestGuns.cs of a mod's build folder (ModSource.cs, and
+//# tests\tools\test_unity_templates.py the same way). Lines that start with //# are left out.
+//# Placeholders, each in double braces: NAMESPACE the mod's namespace, CLASS the plugin's class. Nothing else.
+// The mod's desktop self-test for rounds, magazines, and guns made from a game item (the template): the second part of
+// the suite "items" (SelfTestItems.cs), written by TubeKit for Unity at every build. Files named SelfTest*.cs are left
+// out of the players' build, so nothing here ships.
+//
+// Each is fired without hands with SelfTestRun.Arms (run.Arms), from a gun and a magazine spawned in front of the player
+// and held still there (Arms.Steady):
+//   - every gun is first asked its kind of action (Arms.ActionKind). A gun that does not load itself (a pump gun, a bolt
+//     action, a break action, a rolling block, a revolver) is worked as a hand works it: a round it chambers
+//     (Arms.RoundFor), and a magazine when it takes one (Arms.MagazineFor), loose rounds put in with its action open
+//     (Arms.OpenAction, LoadRounds, CloseAction), a break action's or a rolling block's hammer cocked (Arms.Cock), one
+//     pull that must fire one shot, then
+//     the action worked (Arms.Cycle), and the spent case must leave (thrown out, or taken out as a hand does with
+//     Arms.Unload) and a bolt or a pump must feed the next round. Picture: <id>_fired after the shot. It is worked at a
+//     headset's pace, 90 frames a second at most (HeadsetPace): such a hammer fires only when one frame carries it the
+//     last of its fall, which a desktop's thousand frames a second can miss. A slower PC is left as it is, as its longer
+//     frames fire as a headset's do, so this is not SelfTestOptions.FrameRate, whose check fails on a slow PC
+//   - every self-loading gun: a magazine it takes and a round that magazine holds (Arms.MagazineFor and RoundFor, the package's own
+//     first, else the game's). The magazine is filled, seated, and a round chambered (Arms.Fill, Insert, Chamber,
+//     Selector). Three pulls (Arms.Fire) must fire three shots, eject three cases, and leave the gun where it was. A gun
+//     with an automatic mode (Arms.HasMode) then fires one short held pull (Arms.FireAutomatic), which must fire more
+//     than one shot. Picture: <id>_fired after the shots. Before that, on a gun of its own with the magazine seated on a
+//     closed slide (Arms.Feed): no round may leave the magazine while a hand moves the gun, and the slide must pick the
+//     top round up inside its travel, so a slow rack shows it riding into the chamber. Then each muzzle device the VendO
+//     lists with it (Arms.MuzzleDevicesFor, at most 6) must go on its muzzle (Arms.AttachToMuzzle), each on a gun of its own
+//   - every magazine: a gun that takes it (Arms.GunFor). Filled, it must hold its capacity (the package's, else
+//     Arms.Capacity), seat in the gun, feed two shots, and come out again (Arms.Release)
+//   - every round: drawn in that gun's magazine (Arms.DrawnRounds), its box in its own frame within 1.5 mm of its
+//     template round's drawn in a magazine of the same gun, so it sits inside the magazine and the gun as the game's
+//     does, and the same as an item of its own (on the floor, in a hand, in the VendO's picture). Fired from a gun of its caliber (Arms.GunFor), a projectile must leave faster than 0 m/s. A round
+//     with its own velocity or velocity scale (PackageItem.Round) is checked within 5 % against its template round,
+//     fired from the same gun, or from that gun's own template when the gun does not take the template round
+// A gun with a magazine fit of the mod's own is fired with the package's magazine, and one with a caliber of the mod's
+// own with the package's round.
+// A check that is planned and cannot be made is a failed check that says why, never left out. The guns and magazines
+// spawned for a check are removed after it. Nothing here saves the game.
+using System.Collections;
+using System.Collections.Generic;
+using System.Linq;
+using TubeKit;
+using UnityEngine;
+
+namespace {{NAMESPACE}}
+{
+    public partial class {{CLASS}}
+    {
+        sealed partial class ItemsSuite
+        {
+            const float VelocityTolerance = 0.05f;
+            /// <summary>The most frames a second while a gun that does not load itself is worked, as a headset paces it.</summary>
+            const int HeadsetPace = 90;
+            int vSyncWas = -1, frameRateWas;
+
+            List<PackageItem> arms = new List<PackageItem>();
+            Vector3 range;
+
+            /// <summary>
+            /// True when TubeKit makes every kind of the package on this game build: Items.Rounds, Items.Magazines, and
+            /// Items.Firearms, as the package needs them. Else a failed check says why.
+            /// </summary>
+            bool KindsWork(List<PackageItem> items)
+            {
+                bool ok = true;
+                foreach (var kind in items.Select(i => i.Kind).Distinct())
+                {
+                    Feature f = kind == ItemKind.Round ? ItemFeatures.Rounds
+                              : kind == ItemKind.Magazine ? ItemFeatures.Magazines
+                              : kind == ItemKind.FirearmFromTemplate ? ItemFeatures.Firearms : null;
+                    if (f != null)
+                        ok &= run.Check("the feature " + f.Name + " is available for the package's " + kind, f.IsAvailable, f.ToString());
+                }
+                return ok;
+            }
+
+            IEnumerator FireEverything(List<PackageItem> items)
+            {
+                arms = items.Where(i => i.TemplateId != null).ToList();
+                if (arms.Count == 0) yield break;
+                // 0.9 m in front of the player's head and 0.25 m below it, as TubeKit's own test fires: the row of items
+                // has come to rest lower, and the shots go down range
+                range = front + fwd * 0.1f + Vector3.down * 0.25f;
+                foreach (var it in arms.Where(i => i.Kind == ItemKind.FirearmFromTemplate))
+                {
+                    run.Stage(it.Id + ": fired", 600f);
+                    yield return run.Guard(it.Id + ": firing", Gun(it));
+                }
+                // Gun's finally puts the pace back, and TubeKit runs it when a part fails or the run times out: this
+                // only makes sure of it
+                Unpace();
+                foreach (var it in arms.Where(i => i.Kind == ItemKind.Magazine))
+                {
+                    run.Stage(it.Id + ": fed", 600f);
+                    yield return run.Guard(it.Id + ": feeding", Magazine(it));
+                }
+                foreach (var it in arms.Where(i => i.Kind == ItemKind.Round))
+                {
+                    run.Stage(it.Id + ": fired", 900f);
+                    yield return run.Guard(it.Id + ": firing", Round(it));
+                }
+            }
+
+            // ---------------------------------------------------------------------------------------- the three kinds
+
+            IEnumerator Gun(PackageItem item)
+            {
+                string id = item.Id, gun = item.ContentId;
+                string kind = null;
+                yield return KindOf(gun, k => kind = k);
+                if (!run.Check(id + ": its kind of action can be read", kind != null, "the log says why")) yield break;
+                if (kind != "selfLoading")
+                {
+                    Pace();
+                    try { yield return Manual(item, kind); }
+                    finally { Unpace(); }
+                    yield break;
+                }
+                // MagazineFor and RoundFor say why in the log when they find nothing
+                string mag = run.Arms.MagazineFor(gun, owner.Package);
+                string round = mag != null ? run.Arms.RoundFor(gun, owner.Package) : null;
+                if (!run.Check(id + ": a magazine it takes and a round that magazine holds", mag != null && round != null,
+                               $"magazine {Name(mag)}, round {Name(round)} (the log says why when one is none)")) yield break;
+                // a fit of the mod's own needs the package's magazine, a caliber of the mod's own the package's round
+                if (OwnFit(item))
+                    run.Check(id + ": takes a magazine of the package's own, for its own magazine fit", Own(mag), $"magazine {Name(mag)}");
+                if (OwnCaliber(item))
+                    run.Check(id + ": fires a round of the package's own, for its own caliber", Own(round), $"round {Name(round)}");
+
+                yield return Feed(id, gun, mag, round);
+                yield return Muzzle(id, gun);
+
+                var rig = new Rig();
+                yield return Load(rig, $"{id} with {Name(mag)} and {Name(round)}", gun, mag, round, -1);
+                if (!rig.Ready) { yield return Unload(rig); yield break; }
+                ShotReport r = null;
+                yield return run.Arms.Fire(rig.Gun, 3, x => r = x);
+                run.Log($"{id}: three pulls: {r}");
+                run.Check(id + ": three pulls fire three shots out of the muzzle", r.ShotsFired == 3 && r.MuzzleVelocities.Count >= 3 && r.Problem == null, r.ToString());
+                run.Check(id + ": three cases come out", r.CasesEjected == 3, r.ToString());
+                run.Check(id + ": it stays where it was while firing (5 mm at most)", r.MaxDriftMeters <= 0.005f,
+                          $"drift at most {r.MaxDriftMeters * 1000f:F1} mm");
+
+                if (run.Arms.HasMode(gun, SelfTestFireMode.Auto))
+                {
+                    bool auto = false;
+                    yield return run.Arms.Selector(rig.Gun, SelfTestFireMode.Auto, ok => auto = ok);
+                    if (run.Check(id + ": the selector takes automatic", auto))
+                    {
+                        ShotReport a = null;
+                        yield return run.Arms.FireAutomatic(rig.Gun, 0.4f, x => a = x);
+                        run.Log($"{id}: a held pull: {a}");
+                        run.Check(id + ": a short held pull fires more than one shot", a.ShotsFired > 1 && a.Problem == null, a.ToString());
+                    }
+                }
+                // after the shots, from its right side, where the cases come out
+                yield return Picture(id + "_fired", rig.Gun, right - fwd * 0.3f + Vector3.up * 0.3f);
+                yield return Unload(rig);
+            }
+
+            /// <summary>
+            /// At most HeadsetPace frames a second: VSync off and the target frame rate set. A PC that cannot reach it
+            /// keeps its own pace, which fires as a headset does. Unpace puts both back.
+            /// </summary>
+            void Pace()
+            {
+                if (vSyncWas < 0)
+                {
+                    vSyncWas = QualitySettings.vSyncCount;
+                    frameRateWas = Application.targetFrameRate;
+                }
+                QualitySettings.vSyncCount = 0;
+                Application.targetFrameRate = HeadsetPace;
+            }
+
+            void Unpace()
+            {
+                if (vSyncWas < 0) return;
+                QualitySettings.vSyncCount = vSyncWas;
+                Application.targetFrameRate = frameRateWas;
+                vSyncWas = -1;
+            }
+
+            /// <summary>The kind of the gun's action, from a gun spawned for it and removed again.</summary>
+            IEnumerator KindOf(string gun, System.Action<string> done)
+            {
+                GameObject g = null;
+                yield return run.Spawn(gun, range, x => g = x, 60f);
+                string kind = g != null ? run.Arms.ActionKind(g) : null;
+                if (g != null) Object.Destroy(g);
+                yield return run.WaitGame(0.3f);
+                done(kind);
+            }
+
+            /// <summary>
+            /// A gun that does not load itself, worked as a hand works it: loaded, closed, cocked, one shot, the action
+            /// worked, and the spent case out. A bolt or a pump feeds the next round.
+            /// </summary>
+            IEnumerator Manual(PackageItem item, string kind)
+            {
+                string id = item.Id, gun = item.ContentId;
+                bool repeater = kind == "boltAction" || kind == "pump";
+                string mag = kind == "boltAction" && item.Firearm != null ? run.Arms.MagazineFor(gun, owner.Package) : null;
+                string round = run.Arms.RoundFor(gun, owner.Package);
+                if (!run.Check(id + ": a round it chambers", round != null, $"round {Name(round)} (the log says why when it is none)")) yield break;
+                if (OwnCaliber(item))
+                    run.Check(id + ": fires a round of the package's own, for its own caliber", Own(round), $"round {Name(round)}");
+
+                var facing = Quaternion.LookRotation(fwd, Vector3.up);
+                GameObject g = null, m = null;
+                yield return run.Spawn(gun, range, x => g = x, 60f);
+                if (mag != null) yield return run.Spawn(mag, range + right * 0.3f + Vector3.down * 0.1f, x => m = x, 60f);
+                if (!run.Check(id + ": the gun spawned", g != null && (mag == null || m != null)))
+                {
+                    if (g != null) Object.Destroy(g);
+                    if (m != null) Object.Destroy(m);
+                    yield break;
+                }
+                Put(g, range, facing);
+                run.Arms.Steady(g);
+                yield return run.WaitGame(0.3f);
+
+                bool opened = true, closed = false, semi = false;
+                int held = 0;
+                if (m != null)
+                {
+                    bool seated = false;
+                    held = run.Arms.Fill(m, round, -1);
+                    yield return run.Arms.Insert(g, m, ok => seated = ok);
+                    run.Check(id + ": its magazine " + Name(mag) + " is filled and seated", held > 0 && seated, $"the magazine holds {held}, seated {seated}");
+                    yield return run.Arms.OpenAction(g, ok => opened = ok);
+                }
+                else
+                {
+                    if (kind != "pump") yield return run.Arms.OpenAction(g, ok => opened = ok);
+                    yield return run.Arms.LoadRounds(g, round, 8, n => held = n);
+                    run.Check(id + ": loose rounds go in" + (kind == "pump" ? "to its magazine" : " with its action open"), opened && held > 0, $"opened {opened}, {held} went in");
+                }
+                if (kind == "pump")
+                {
+                    // a cocked hammer holds a pump's fore-end locked: a pull on the empty chamber lets it go
+                    yield return run.Arms.Selector(g, SelfTestFireMode.Semi);
+                    yield return run.Arms.Fire(g, 1, x => { });
+                    ActionReport first = null;
+                    yield return run.Arms.Cycle(g, x => first = x);
+                    closed = first != null && first.Problem == null;
+                }
+                else yield return run.Arms.CloseAction(g, ok => closed = ok);
+                // a thumb cocks a break action's or a rolling block's hammer. A bolt or a pump cocks its own as it closes,
+                // which the shot then proves, and a revolver fires double action
+                if (kind == "breakAction" || kind == "rollingBlock") yield return run.Arms.Cock(g);
+                yield return run.Arms.Selector(g, SelfTestFireMode.Semi, ok => semi = ok);
+                int live = run.Arms.LiveRounds(g);
+                if (!run.Check(id + ": loaded, closed, and the safety off", closed && semi && live > 0, $"closed {closed}, safety off {semi}, {live} live rounds in it"))
+                {
+                    Object.Destroy(g);
+                    if (m != null) Object.Destroy(m);
+                    yield break;
+                }
+
+                ShotReport r = null;
+                int f0 = Time.frameCount;
+                float t0 = Time.realtimeSinceStartup;
+                yield return run.Arms.Fire(g, 1, x => r = x);
+                // the pace the pull ran at: a failure at far more than HeadsetPace is the desktop's, not the gun's
+                float fps = (Time.frameCount - f0) / Mathf.Max(1e-3f, Time.realtimeSinceStartup - t0);
+                run.Log($"{id}: one pull at {fps:F0} frames a second: {r}");
+                run.Check(id + ": one pull fires one shot out of the muzzle", r.ShotsFired == 1 && r.MeanVelocity > 0f && r.Problem == null,
+                          $"{r}, at {fps:F0} frames a second");
+                run.Check(id + ": it stays where it was while firing (5 mm at most)", r.MaxDriftMeters <= 0.005f, $"drift at most {r.MaxDriftMeters * 1000f:F1} mm");
+
+                ActionReport c = null, u = null;
+                yield return run.Arms.Cycle(g, x => c = x);
+                run.Log($"{id}: the action worked: {c}");
+                int cases = c != null ? c.CasesOut : 0;
+                if (!repeater && cases == 0)
+                {
+                    // the case stays in the chamber: a hand takes it out
+                    yield return run.Arms.OpenAction(g);
+                    yield return run.Arms.Unload(g, x => u = x);
+                    cases += u != null ? u.CasesOut : 0;
+                    yield return run.Arms.CloseAction(g);
+                }
+                run.Check(id + ": the spent case leaves the gun", cases >= 1, $"{c}" + (u != null ? $", then by hand {u}" : ""));
+                if (repeater && live > 1)
+                    run.Check(id + ": working the action feeds the next round", c != null && c.Chambered, c?.ToString() ?? "no report");
+                yield return Picture(id + "_fired", g, right - fwd * 0.3f + Vector3.up * 0.3f);
+                Object.Destroy(g);
+                if (m != null) Object.Destroy(m);
+                yield return run.WaitGame(0.3f);
+            }
+
+            /// <summary>
+            /// The feed, on a gun of its own with the magazine seated on a closed slide and nothing chambered: no round
+            /// leaves the magazine while a hand moves the gun, and the slide picks the top round up inside its travel.
+            /// </summary>
+            IEnumerator Feed(string id, string gun, string mag, string round)
+            {
+                var rig = new Rig();
+                yield return Load(rig, $"{id} with {Name(mag)} on a closed slide", gun, mag, round, -1, false);
+                if (!rig.Ready) { yield return Unload(rig); yield break; }
+                FeedReport f = null;
+                yield return run.Arms.Feed(rig.Gun, x => f = x);
+                run.Log($"{id}: the feed: {f}");
+                if (run.Check(id + ": the feed from its magazine can be measured", f.Problem == null, f.ToString()))
+                {
+                    run.Check(id + ": no round leaves a magazine seated on a closed slide while a hand moves the gun", !f.TakenAtRest, f.ToString());
+                    run.Check(id + ": the slide picks the top round up inside its travel, so a slow rack shows it riding into the chamber", f.FeedsInView, f.ToString());
+                }
+                yield return Unload(rig);
+            }
+
+            const int MostDevices = 6;
+
+            /// <summary>Each muzzle device the VendO lists with the gun goes on its muzzle, each on a gun of its own.</summary>
+            IEnumerator Muzzle(string id, string gun)
+            {
+                var devices = run.Arms.MuzzleDevicesFor(gun);
+                if (!run.Check(id + ": the muzzle devices the VendO lists with it can be read", devices != null, "the log says why")) yield break;
+                run.Log($"{id}: the VendO lists {devices.Count} muzzle device(s) with it" + (devices.Count > 0 ? ": " + string.Join(", ", devices.Select(Name)) : ""));
+                if (devices.Count > MostDevices) run.Log($"{id}: the first {MostDevices} are tried");
+                var facing = Quaternion.LookRotation(fwd, Vector3.up);
+                foreach (var dev in devices.Take(MostDevices))
+                {
+                    GameObject g = null, d = null;
+                    yield return run.Spawn(gun, range, x => g = x, 60f);
+                    yield return run.Spawn(dev, range + right * 0.3f + Vector3.down * 0.1f, x => d = x, 60f);
+                    string check = $"{id}: {Name(dev)}, which the VendO lists with it, goes on its muzzle";
+                    if (g == null || d == null) run.Check(check, false, $"gun {(g != null ? g.name : "none")}, device {(d != null ? d.name : "none")}");
+                    else
+                    {
+                        Put(g, range, facing);
+                        run.Arms.Steady(g);
+                        yield return run.WaitGame(0.3f);
+                        bool on = false;
+                        yield return run.Arms.AttachToMuzzle(g, d, ok => on = ok);
+                        run.Check(check, on, on ? "on and screwed home" : "the log says why");
+                    }
+                    if (g != null) Object.Destroy(g);
+                    if (d != null) Object.Destroy(d);
+                    yield return run.WaitGame(0.3f);
+                }
+            }
+
+            IEnumerator Magazine(PackageItem item)
+            {
+                string id = item.Id, mag = item.ContentId;
+                string gun = run.Arms.GunFor(mag, owner.Package);
+                string round = gun != null ? run.Arms.RoundFor(mag, owner.Package) : null;
+                if (!run.Check(id + ": a gun that takes it and a round it holds", gun != null && round != null,
+                               $"gun {Name(gun)}, round {Name(round)} (the log says why when one is none)")) yield break;
+
+                // the package's capacity, else the one its item definition has: the template's
+                int capacity = item.Magazine != null && item.Magazine.Capacity.HasValue ? item.Magazine.Capacity.Value : run.Arms.Capacity(mag);
+                var rig = new Rig();
+                yield return Load(rig, $"{id} in {Name(gun)} with {Name(round)}", gun, mag, round, -1);
+                run.Check($"{id}: filled, it holds its capacity of {capacity}", capacity > 0 && rig.Held == capacity,
+                          capacity > 0 ? $"it holds {rig.Held}" : "its capacity is not known (the log says why)");
+                run.Check($"{id}: it seats and locks in {Name(gun)}", rig.Seated);
+                if (!rig.Ready) { yield return Unload(rig); yield break; }
+                ShotReport r = null;
+                yield return run.Arms.Fire(rig.Gun, 2, x => r = x);
+                run.Check(id + ": it feeds two shots", r.ShotsFired == 2 && r.Problem == null, r.ToString());
+                GameObject back = null;
+                yield return run.Arms.Release(rig.Gun, m => back = m);
+                run.Check(id + ": it comes out of the gun", back != null && back == rig.Magazine, back != null ? back.name : "nothing came out");
+                yield return Unload(rig);
+            }
+
+            IEnumerator Round(PackageItem item)
+            {
+                string id = item.Id, round = item.ContentId;
+                string gun = run.Arms.GunFor(round, owner.Package);
+                string mag = gun != null ? run.Arms.MagazineFor(gun, owner.Package, round) : null;
+                if (!run.Check(id + ": a gun of its caliber and a magazine for it", gun != null && mag != null,
+                               $"gun {Name(gun)}, magazine {Name(mag)} (the log says why when one is none)")) yield break;
+
+                ShotReport r = null;
+                var rig = new Rig();
+                yield return Load(rig, $"{id} from {Name(gun)}", gun, mag, round, 3);
+                // as the magazine draws it, against the template round drawn in the same magazine
+                Bounds? drawn = null;
+                if (rig.Magazine != null) { var d = run.Arms.DrawnRounds(rig.Magazine); if (d.Count > 0) drawn = d[0]; }
+                if (rig.Ready)
+                {
+                    yield return run.Arms.Fire(rig.Gun, 3, x => r = x);
+                    run.Log($"{id} from {Name(gun)}: {r}");
+                    run.Check($"{id}: fired from {Name(gun)}, a projectile leaves faster than 0 m/s", r.ShotsFired >= 1 && r.MeanVelocity > 0f, r.ToString());
+                }
+                yield return Unload(rig);
+                yield return DrawnLikeTemplate(item, gun, mag, drawn);
+                yield return DrawnItemLikeTemplate(item);
+
+                // a velocity of its own: against the template round, fired from the same gun
+                var own = item.Round;
+                if (own == null || (!own.Velocity.HasValue && !own.VelocityScale.HasValue)) yield break;
+                string what = own.Velocity.HasValue ? $"its velocity of {own.Velocity.Value:F0} m/s" : $"{own.VelocityScale.Value:0.###} times its template's";
+                string check = $"{id}: the muzzle velocity is {what} within 5 %";
+                if (r == null || r.MeanVelocity <= 0f) { run.Check(check, false, "the round itself was not measured"); yield break; }
+                string template = item.TemplateId;
+                string baseGun = gun, baseMag = run.Arms.MagazineFor(gun, null, template);
+                if (baseMag == null)
+                {
+                    // the gun does not take the template round (a caliber of the mod's own): its own template does
+                    var gunItem = arms.FirstOrDefault(i => i.ContentId == gun);
+                    baseGun = gunItem != null ? gunItem.TemplateId : null;
+                    baseMag = baseGun != null ? run.Arms.MagazineFor(baseGun, null, template) : null;
+                }
+                if (baseMag == null) { run.Check(check, false, $"no gun and magazine for its template round {template} (the log says why)"); yield break; }
+                ShotReport b = null;
+                var baseRig = new Rig();
+                yield return Load(baseRig, $"{template} from {Name(baseGun)}", baseGun, baseMag, template, 3);
+                if (baseRig.Ready) yield return run.Arms.Fire(baseRig.Gun, 3, x => b = x);
+                yield return Unload(baseRig);
+                if (b == null || b.MeanVelocity <= 0f) { run.Check(check, false, $"its template round {template} was not measured" + (b != null ? ": " + b : "")); yield break; }
+                // a velocity in m/s is a factor on the template's base velocity, which the gun's barrel then changes alike
+                float factor = own.VelocityScale ?? 0f;
+                if (own.Velocity.HasValue)
+                {
+                    float templateBase = run.Arms.BaseVelocity(template);
+                    if (templateBase <= 0f) { run.Check(check, false, $"the base velocity of {template} is not known (the log says why)"); yield break; }
+                    factor = own.Velocity.Value / templateBase;
+                }
+                float expect = b.MeanVelocity * factor;
+                run.Check(check, Mathf.Abs(r.MeanVelocity - expect) <= VelocityTolerance * expect,
+                          $"{r.MeanVelocity:F1} m/s, expected {expect:F1} from {template} at {b.MeanVelocity:F1} m/s");
+            }
+
+            /// <summary>The most a round's drawn box may be off its template round's, each side, in meters.</summary>
+            const float DrawnTolerance = 0.0015f;
+
+            /// <summary>
+            /// The round as a magazine draws it (Arms.DrawnRounds: the round's box in its own frame) against its template
+            /// round drawn in the same magazine, or in a magazine of the same gun that holds the template round: each side
+            /// of the box within 1.5 mm. A model built off the case head, too long, or too thick draws outside the magazine
+            /// and the gun.
+            /// </summary>
+            IEnumerator DrawnLikeTemplate(PackageItem item, string gun, string mag, Bounds? drawn)
+            {
+                string id = item.Id, template = item.TemplateId;
+                string check = $"{id}: drawn in {Name(mag)}, it fits the box of its template round {Name(template)} (1.5 mm)";
+                if (drawn == null) { run.Check(check, false, $"{Name(mag)} drew no round of {id}"); yield break; }
+                // the same gun, and the package's magazine first when it holds the template round too
+                string baseGun = gun, baseMag = run.Arms.MagazineFor(gun, owner.Package, template);
+                if (baseMag == null)
+                {
+                    // the gun does not take the template round (a caliber of the mod's own): its own template does
+                    var gunItem = arms.FirstOrDefault(i => i.ContentId == gun);
+                    baseGun = gunItem != null ? gunItem.TemplateId : null;
+                    baseMag = baseGun != null ? run.Arms.MagazineFor(baseGun, null, template) : null;
+                }
+                if (baseMag == null) { run.Check(check, false, $"no magazine for its template round {template} (the log says why)"); yield break; }
+                var rig = new Rig();
+                yield return Load(rig, $"{template} in {Name(baseMag)}", baseGun, baseMag, template, 3, false);
+                Bounds? want = null;
+                if (rig.Magazine != null) { var d = run.Arms.DrawnRounds(rig.Magazine); if (d.Count > 0) want = d[0]; }
+                yield return Unload(rig);
+                if (want == null) { run.Check(check, false, $"{Name(baseMag)} drew no round of {Name(template)}"); yield break; }
+                var a = drawn.Value;
+                var b = want.Value;
+                run.Check(check, Mathf.Abs(a.min.x - b.min.x) <= DrawnTolerance && Mathf.Abs(a.min.y - b.min.y) <= DrawnTolerance && Mathf.Abs(a.min.z - b.min.z) <= DrawnTolerance
+                                 && Mathf.Abs(a.max.x - b.max.x) <= DrawnTolerance && Mathf.Abs(a.max.y - b.max.y) <= DrawnTolerance && Mathf.Abs(a.max.z - b.max.z) <= DrawnTolerance,
+                          $"drawn {Box(a)}, the template's {Box(b)}");
+            }
+
+            /// <summary>
+            /// The round as the game draws it as an item of its own (on the floor, in a hand, and in the VendO's picture,
+            /// all copies of it): the box of its drawn meshes in its own frame against its template round's, 1.5 mm.
+            /// </summary>
+            IEnumerator DrawnItemLikeTemplate(PackageItem item)
+            {
+                string id = item.Id, template = item.TemplateId;
+                Bounds? have = null, want = null;
+                yield return ItemBox(item.ContentId, x => have = x);
+                yield return ItemBox(template, x => want = x);
+                string check = $"{id}: drawn as an item, it fits the box of its template round {Name(template)} (1.5 mm)";
+                if (have == null || want == null) { run.Check(check, false, $"drawn: {(have != null ? "yes" : "none")}, the template's: {(want != null ? "yes" : "none")}"); yield break; }
+                var a = have.Value;
+                var b = want.Value;
+                run.Check(check, Mathf.Abs(a.min.x - b.min.x) <= DrawnTolerance && Mathf.Abs(a.min.y - b.min.y) <= DrawnTolerance && Mathf.Abs(a.min.z - b.min.z) <= DrawnTolerance
+                                 && Mathf.Abs(a.max.x - b.max.x) <= DrawnTolerance && Mathf.Abs(a.max.y - b.max.y) <= DrawnTolerance && Mathf.Abs(a.max.z - b.max.z) <= DrawnTolerance,
+                          $"drawn {Box(a)}, the template's {Box(b)}");
+            }
+
+            /// <summary>An item spawned and held still, the box of what it draws in its own frame, and the item removed.</summary>
+            IEnumerator ItemBox(string id, System.Action<Bounds?> done)
+            {
+                GameObject g = null;
+                yield return run.Spawn(id, range, x => g = x, 60f);
+                Bounds? box = null;
+                if (g != null)
+                {
+                    run.Arms.Steady(g);
+                    yield return run.WaitGame(0.3f);
+                    foreach (var mf in g.GetComponentsInChildren<MeshFilter>(false))
+                    {
+                        var r = mf.GetComponent<MeshRenderer>();
+                        if (mf.sharedMesh == null || r == null || !r.enabled) continue;
+                        var mb = mf.sharedMesh.bounds;
+                        for (int i = 0; i < 8; i++)
+                        {
+                            var corner = mb.center + Vector3.Scale(mb.extents, new Vector3((i & 1) == 0 ? -1f : 1f, (i & 2) == 0 ? -1f : 1f, (i & 4) == 0 ? -1f : 1f));
+                            var p = g.transform.InverseTransformPoint(mf.transform.TransformPoint(corner));
+                            if (box == null) box = new Bounds(p, Vector3.zero);
+                            else { var bb = box.Value; bb.Encapsulate(p); box = bb; }
+                        }
+                    }
+                    Object.Destroy(g);
+                }
+                yield return run.WaitGame(0.3f);
+                done(box);
+            }
+
+            /// <summary>A box in millimeters, from its low corner to its high corner.</summary>
+            static string Box(Bounds b) =>
+                $"({b.min.x * 1000f:F1}, {b.min.y * 1000f:F1}, {b.min.z * 1000f:F1}) to ({b.max.x * 1000f:F1}, {b.max.y * 1000f:F1}, {b.max.z * 1000f:F1}) mm";
+
+            // ---------------------------------------------------------------------------------------- a gun made ready
+
+            sealed class Rig
+            {
+                public GameObject Gun, Magazine;
+                public int Held;
+                public bool Seated, Chambered, Ready;
+            }
+
+            /// <summary>
+            /// A gun and a magazine spawned in front of the player, the gun held still, the magazine filled with count
+            /// rounds (-1: full), seated, a round chambered, and the selector on semi-automatic. The rig says how far it
+            /// got. Every ID is a content ID or a game item's name, as the Arms calls give them. With chamber false it
+            /// stops once the magazine is seated, the slide closed and nothing chambered.
+            /// </summary>
+            IEnumerator Load(Rig rig, string label, string gun, string mag, string round, int count, bool chamber = true)
+            {
+                var facing = Quaternion.LookRotation(fwd, Vector3.up);
+                var magAt = range + right * 0.3f + Vector3.down * 0.1f;
+                yield return run.Spawn(gun, range, g => rig.Gun = g, 60f);
+                yield return run.Spawn(mag, magAt, m => rig.Magazine = m, 60f);
+                if (!run.Check(label + ": the gun and the magazine spawned", rig.Gun != null && rig.Magazine != null,
+                               $"gun {(rig.Gun != null ? rig.Gun.name : "none")}, magazine {(rig.Magazine != null ? rig.Magazine.name : "none")}"))
+                    yield break;
+                Put(rig.Gun, range, facing);
+                Put(rig.Magazine, magAt, facing);
+                run.Arms.Steady(rig.Gun);
+                yield return run.WaitGame(0.3f);
+
+                bool semi = false;
+                rig.Held = run.Arms.Fill(rig.Magazine, round, count);
+                yield return run.Arms.Insert(rig.Gun, rig.Magazine, ok => rig.Seated = ok);
+                if (!chamber)
+                {
+                    rig.Ready = rig.Held > 0 && rig.Seated;
+                    run.Check(label + ": the magazine is filled and seated", rig.Ready, $"the magazine holds {rig.Held}, seated {rig.Seated}");
+                    yield break;
+                }
+                yield return run.Arms.Chamber(rig.Gun, ok => rig.Chambered = ok);
+                yield return run.Arms.Selector(rig.Gun, SelfTestFireMode.Semi, ok => semi = ok);
+                rig.Ready = rig.Held > 0 && rig.Seated && rig.Chambered && semi;
+                run.Check(label + ": ready to fire", rig.Ready,
+                          $"the magazine holds {rig.Held}, seated {rig.Seated}, chambered {rig.Chambered}, semi-automatic {semi}");
+            }
+
+            IEnumerator Unload(Rig rig)
+            {
+                if (rig.Gun != null) Object.Destroy(rig.Gun);
+                if (rig.Magazine != null) Object.Destroy(rig.Magazine);
+                yield return run.WaitGame(0.3f);
+            }
+
+            static void Put(GameObject g, Vector3 position, Quaternion rotation)
+            {
+                var rb = g.GetComponent<Rigidbody>();
+                if (rb != null) { rb.position = position; rb.rotation = rotation; }
+                g.transform.SetPositionAndRotation(position, rotation);
+                Physics.SyncTransforms();
+            }
+
+            // ---------------------------------------------------------------------------------------- the package
+
+            /// <summary>An item of the package, by its content ID.</summary>
+            bool Own(string contentId) => contentId != null && arms.Any(i => i.ContentId == contentId);
+
+            /// <summary>A gun that names a magazine fit of the mod's own.</summary>
+            static bool OwnFit(PackageItem gun) =>
+                gun.Firearm != null && gun.Firearm.Fits.Any(x => x != null && x.StartsWith("own:"));
+
+            /// <summary>A gun that names a caliber of the mod's own.</summary>
+            static bool OwnCaliber(PackageItem gun) =>
+                gun.Firearm != null && gun.Firearm.Calibers.Any(x => x != null && x.StartsWith("own:"));
+
+            /// <summary>The last part of an item's ID, for the checks' names.</summary>
+            static string Name(string id) => string.IsNullOrEmpty(id) ? "none" : id.Substring(id.LastIndexOf('/') + 1);
+        }
+    }
+}

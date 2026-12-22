@@ -1,0 +1,236 @@
+{
+  "format": "tubekit.items",
+  "version": 5,
+  "minReader": 1,
+  "producer": "written by hand",
+  "source": "Rail Kit by yourname, the example mod of TubeKit 4 Weenies, as a reader's project has it: Set Up Project's Box, Rail Cover, and Rail Light, the Crate of the first mod, the Pistol, Magazine, Round, and Rifle of the gun pages, with the shapes, sizes, and colors TubeKit for Unity's starters give them, and the gun pages' Shotgun, BoltRifle, BreakShotgun, BlockRifle, and Revolver, the starter's children replaced by the plain shapes those pages add (Unity's built-in shapes and plain materials only)",
+  "materials": [
+    { "id": "BoxBody", "color": [0.55, 0.42, 0.3], "metal": 0, "roughness": 0.7 },
+    { "id": "CrateBody", "color": [0.55, 0.42, 0.3], "metal": 0, "roughness": 0.7 },
+    { "id": "CoverSteel", "color": [0.12, 0.12, 0.13], "metal": 1, "roughness": 0.45 },
+    { "id": "LightBody", "color": [0.1, 0.1, 0.11], "metal": 1, "roughness": 0.45 },
+    { "id": "LightLens", "color": [1.0, 0.95, 0.85], "metal": 0, "roughness": 0.1, "emission": [2.0, 1.9, 1.7] },
+    { "id": "PistolFrame", "color": [0.2, 0.22, 0.26], "metal": 0, "roughness": 0.6 },
+    { "id": "PistolSlide", "color": [0.12, 0.12, 0.13], "metal": 1, "roughness": 0.4 },
+    { "id": "MagazineBody", "color": [0.1, 0.1, 0.1], "metal": 0, "roughness": 0.65 },
+    { "id": "RoundCase", "color": [0.78, 0.6, 0.3], "metal": 1, "roughness": 0.35 },
+    { "id": "RoundBullet", "color": [0.8, 0.45, 0.28], "metal": 1, "roughness": 0.4 },
+    { "id": "RifleReceiver", "color": [0.16, 0.16, 0.15], "metal": 0.6, "roughness": 0.5 },
+    { "id": "RifleFurniture", "color": [0.32, 0.29, 0.22], "metal": 0, "roughness": 0.7 },
+    { "id": "RifleSteel", "color": [0.1, 0.1, 0.11], "metal": 1, "roughness": 0.35 },
+    { "id": "PlainShape", "color": [0.8, 0.8, 0.8], "metal": 0, "roughness": 0.5 }
+  ],
+  "items": [
+    {
+      "id": "Box",
+      "kind": "prop",
+      "name": "Box",
+      "mass": 0.6,
+      "nodes": [
+        { "name": "Hull", "colliders": [ { "shape": "box", "center": [0, 0.04, 0], "size": [0.12, 0.08, 0.18] } ] },
+        { "name": "Body", "primitive": "cube", "materials": ["BoxBody"], "castShadows": true,
+          "pos": [0, 0.04, 0], "scale": [0.12, 0.08, 0.18] }
+      ],
+      "vendo": { "name": "Box", "description": "" }
+    },
+    {
+      "id": "Crate",
+      "kind": "prop",
+      "name": "Crate",
+      "mass": 0.6,
+      "nodes": [
+        { "name": "Hull", "colliders": [ { "shape": "box", "center": [0, 0.04, 0], "size": [0.12, 0.08, 0.18] } ] },
+        { "name": "Body", "primitive": "cube", "materials": ["CrateBody"], "castShadows": true,
+          "pos": [0, 0.04, 0], "scale": [0.12, 0.08, 0.18] }
+      ],
+      "vendo": { "name": "Crate", "description": "" }
+    },
+    {
+      "id": "RailCover",
+      "kind": "attachment",
+      "name": "Rail Cover",
+      "mass": 0.08,
+      "nodes": [
+        { "name": "Hull", "colliders": [ { "shape": "box", "center": [0, 0.012, 0], "size": [0.025, 0.024, 0.06], "surface": "MildSteel_10mm" } ] },
+        { "name": "Body", "primitive": "cube", "materials": ["CoverSteel"], "castShadows": true,
+          "pos": [0, 0.012, 0], "scale": [0.025, 0.024, 0.06] },
+        { "name": "RailPoint", "role": "attachPoint" },
+        { "name": "Sensor", "role": "mountTrigger", "pos": [0, 0.002, 0],
+          "colliders": [ { "shape": "box", "size": [0.02, 0.01, 0.05] } ] }
+      ],
+      "grab": { "points": [ { "name": "Grip", "pos": [0, 0.012, 0], "copyFrom": "Laser_Nstar", "copyPoint": "_MainGrip" } ] },
+      "attachment": { "kind": "other", "mounts": ["extref://footlong.base/1913Rail"], "railFootprint": [-0.03, 0.03],
+                      "allowDirectGrab": true, "railSoundsFrom": "Laser_Nstar" },
+      "vendo": { "name": "Rail Cover", "folders": ["item:Laser_Nstar", "game:ToolsAndToys"], "description": "" }
+    },
+    {
+      "id": "RailLight",
+      "kind": "attachment",
+      "name": "Rail Light",
+      "mass": 0.12,
+      "nodes": [
+        { "name": "Hull", "colliders": [ { "shape": "box", "center": [0, 0.016, 0], "size": [0.032, 0.032, 0.11], "surface": "MildSteel_10mm" } ] },
+        { "name": "Body", "primitive": "cylinder", "materials": ["LightBody"], "castShadows": true,
+          "pos": [0, 0.016, 0], "rot": [0.7071068, 0, 0, 0.7071068], "scale": [0.03, 0.05, 0.03] },
+        { "name": "Lens", "primitive": "cylinder", "materials": ["LightLens"], "showWhen": "Light",
+          "pos": [0, 0.016, 0.0505], "rot": [0.7071068, 0, 0, 0.7071068], "scale": [0.026, 0.001, 0.026] },
+        { "name": "Beam", "showWhen": "Light", "pos": [0, 0.016, 0.052],
+          "light": { "type": "spot", "color": [1.0, 0.95, 0.85], "intensity": 3, "range": 40, "spotAngle": 35 } },
+        { "name": "RailPoint", "role": "attachPoint" },
+        { "name": "Sensor", "role": "mountTrigger", "pos": [0, 0.002, 0],
+          "colliders": [ { "shape": "box", "size": [0.02, 0.008, 0.08] } ] }
+      ],
+      "toggles": [ { "name": "Light", "button": "secondary", "on": false } ],
+      "grab": { "points": [ { "name": "Grip", "pos": [0, 0.016, 0], "copyFrom": "Laser_Nstar" } ] },
+      "attachment": { "kind": "laserlight", "mounts": ["extref://footlong.base/1913Rail"], "railFootprint": [-0.04, 0.04],
+                      "allowDirectGrab": true, "railSoundsFrom": "Laser_Nstar" },
+      "vendo": { "name": "Rail Light", "folders": ["item:Laser_Nstar", "game:ToolsAndToys"], "description": "" }
+    },
+    {
+      "id": "Pistol",
+      "kind": "firearm_from_template",
+      "name": "Pistol",
+      "nodes": [
+        { "name": "Frame", "primitive": "cube", "materials": ["PistolFrame"], "pos": [0, -0.035, 0.085], "scale": [0.028, 0.03, 0.19] },
+        { "name": "Grip", "primitive": "cube", "materials": ["PistolFrame"], "pos": [0, -0.085, 0.035],
+          "rot": [0.1564345, 0, 0, 0.9876883], "scale": [0.028, 0.1, 0.045] },
+        { "name": "Slide", "primitive": "cube", "materials": ["PistolSlide"], "pos": [0, 0.0082, 0.092], "scale": [0.0255, 0.035, 0.184] },
+        { "name": "Muzzle", "pos": [0, 0.0115, 0.18] }
+      ],
+      "firearm": {
+        "template": "G17Gen3",
+        "parts": [ { "role": "frame", "node": "Frame" }, { "role": "slide", "node": "Slide" } ],
+        "points": { "muzzle": "Muzzle" },
+        "hideTemplate": "all"
+      },
+      "vendo": { "name": "Pistol", "folders": ["item:G17Gen3"], "related": ["Magazine", "Round"], "description": "" }
+    },
+    {
+      "id": "Magazine",
+      "kind": "magazine",
+      "name": "Magazine",
+      "nodes": [
+        { "name": "Body", "primitive": "cube", "materials": ["MagazineBody"], "pos": [0, -0.031, 0.001], "scale": [0.024, 0.124, 0.034] },
+        { "name": "Base", "primitive": "cube", "materials": ["MagazineBody"], "pos": [0, -0.096, 0.001], "scale": [0.028, 0.008, 0.038] }
+      ],
+      "magazine": { "template": "GPistol_9mm_17rd_Magazine", "colliders": "template" },
+      "vendo": { "name": "Magazine", "folders": ["item:GPistol_9mm_17rd_Magazine"],
+                 "description": "Seventeen rounds of 9 mm for the Rail Kit pistol." },
+      "hub": { "price": { "meat": 40, "mustard": 10, "metal": 25 }, "unlockLevel": 1 }
+    },
+    {
+      "id": "Round",
+      "kind": "round",
+      "name": "Round",
+      "nodes": [
+        { "name": "Case", "primitive": "cylinder", "materials": ["RoundCase"],
+          "pos": [0, 0, 0.0095], "rot": [0.7071068, 0, 0, 0.7071068], "scale": [0.0099, 0.0095, 0.0099] },
+        { "name": "Bullet", "primitive": "capsule", "materials": ["RoundBullet"],
+          "pos": [0, 0, 0.0233], "rot": [0.7071068, 0, 0, 0.7071068], "scale": [0.009, 0.0063, 0.009] }
+      ],
+      "round": { "template": "Round_9x19mm_FMJ_115gr" },
+      "vendo": { "name": "Round", "folders": ["item:Round_9x19mm_FMJ_115gr"], "description": "" }
+    },
+    {
+      "id": "Rifle",
+      "kind": "firearm_from_template",
+      "name": "Rifle",
+      "nodes": [
+        { "name": "Receiver", "primitive": "cube", "materials": ["RifleReceiver"], "pos": [0, 0.005, -0.06], "scale": [0.03, 0.07, 0.26] },
+        { "name": "Handguard", "primitive": "cube", "materials": ["RifleFurniture"], "pos": [0, 0, 0.14], "scale": [0.045, 0.05, 0.18] },
+        { "name": "Barrel", "primitive": "cylinder", "materials": ["RifleSteel"], "pos": [0, 0, 0.3],
+          "rot": [0.7071068, 0, 0, 0.7071068], "scale": [0.016, 0.09, 0.016] },
+        { "name": "Stock", "primitive": "cube", "materials": ["RifleFurniture"], "pos": [0, -0.02, -0.3], "scale": [0.04, 0.07, 0.16] },
+        { "name": "Grip", "primitive": "cube", "materials": ["RifleFurniture"], "pos": [0, -0.07, -0.15],
+          "rot": [0.1736482, 0, 0, 0.9848078], "scale": [0.03, 0.08, 0.035] }
+      ],
+      "firearm": {
+        "template": "M4A1",
+        "parts": [ { "role": "frame", "node": "Receiver" } ],
+        "hideTemplate": "all",
+        "colliders": "template"
+      },
+      "vendo": { "name": "Rifle", "folders": ["item:M4A1"], "description": "" }
+    },
+    {
+      "id": "Shotgun",
+      "kind": "firearm_from_template",
+      "name": "Shotgun",
+      "nodes": [
+        { "name": "ForeEnd", "primitive": "cube", "materials": ["PlainShape"], "pos": [0, -0.032, 0.2], "scale": [0.05, 0.047, 0.33] }
+      ],
+      "firearm": {
+        "template": "Model37",
+        "parts": [ { "role": "slide", "node": "ForeEnd" } ],
+        "hideTemplate": "bound",
+        "colliders": "template"
+      },
+      "vendo": { "name": "Shotgun", "folders": ["item:Model37"], "description": "" }
+    },
+    {
+      "id": "BoltRifle",
+      "kind": "firearm_from_template",
+      "name": "Bolt Rifle",
+      "nodes": [
+        { "name": "Bolt", "primitive": "cube", "materials": ["PlainShape"], "pos": [0, 0.002, -0.09], "scale": [0.025, 0.021, 0.048] },
+        { "name": "Trigger", "primitive": "cube", "materials": ["PlainShape"], "pos": [0, -0.046, -0.095], "scale": [0.008, 0.058, 0.027] }
+      ],
+      "firearm": {
+        "template": "M24A1",
+        "parts": [ { "role": "bolt", "node": "Bolt" }, { "role": "trigger", "node": "Trigger" } ],
+        "hideTemplate": "bound",
+        "colliders": "template"
+      },
+      "vendo": { "name": "Bolt Rifle", "folders": ["item:M24A1"], "description": "" }
+    },
+    {
+      "id": "BreakShotgun",
+      "kind": "firearm_from_template",
+      "name": "Break Shotgun",
+      "nodes": [
+        { "name": "Barrel", "primitive": "cube", "materials": ["PlainShape"], "pos": [0, 0.026, 0.426], "scale": [0.034, 0.054, 0.66] }
+      ],
+      "firearm": {
+        "template": "ThrowbackSingleShotgun_12Gauge",
+        "parts": [ { "role": "barrel", "node": "Barrel" } ],
+        "hideTemplate": "bound",
+        "colliders": "template"
+      },
+      "vendo": { "name": "Break Shotgun", "folders": ["item:ThrowbackSingleShotgun_12Gauge"], "description": "" }
+    },
+    {
+      "id": "BlockRifle",
+      "kind": "firearm_from_template",
+      "name": "Block Rifle",
+      "nodes": [
+        { "name": "BreechBlock", "primitive": "cube", "materials": ["PlainShape"], "pos": [0.006, 0.046, 0.062], "scale": [0.029, 0.05, 0.043] },
+        { "name": "Hammer", "primitive": "cube", "materials": ["PlainShape"], "pos": [0, 0.039, 0.03], "scale": [0.017, 0.063, 0.044] }
+      ],
+      "firearm": {
+        "template": "RollingBlockRifle8x50",
+        "parts": [ { "role": "breechBlock", "node": "BreechBlock" }, { "role": "hammer", "node": "Hammer" } ],
+        "hideTemplate": "bound",
+        "colliders": "template"
+      },
+      "vendo": { "name": "Block Rifle", "folders": ["item:RollingBlockRifle8x50"], "description": "" }
+    },
+    {
+      "id": "Revolver",
+      "kind": "firearm_from_template",
+      "name": "Revolver",
+      "nodes": [
+        { "name": "Cylinder", "primitive": "cylinder", "materials": ["PlainShape"], "pos": [0, -0.012, 0.002],
+          "rot": [0.7071068, 0, 0, 0.7071068], "scale": [0.039, 0.021, 0.039] },
+        { "name": "Hammer", "primitive": "cube", "materials": ["PlainShape"], "pos": [0, -0.014, -0.046], "scale": [0.01, 0.052, 0.034] },
+        { "name": "Trigger", "primitive": "cube", "materials": ["PlainShape"], "pos": [0, -0.052, -0.014], "scale": [0.006, 0.035, 0.026] }
+      ],
+      "firearm": {
+        "template": "PythonRevolver",
+        "parts": [ { "role": "cylinder", "node": "Cylinder" }, { "role": "hammer", "node": "Hammer" }, { "role": "trigger", "node": "Trigger" } ],
+        "hideTemplate": "bound",
+        "colliders": "template"
+      },
+      "vendo": { "name": "Revolver", "folders": ["item:PythonRevolver"], "description": "" }
+    }
+  ]
+}

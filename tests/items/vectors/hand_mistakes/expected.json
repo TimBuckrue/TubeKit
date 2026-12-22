@@ -1,0 +1,27 @@
+{
+  "package": "ok",
+  "items": [
+    "FineShapes"
+  ],
+  "skipped": {
+    "ShapesNotList": "handShapes",
+    "ShapeNotObject": "handShapes[2]",
+    "NoGrabPoint": "handShapes[0].grabPoint",
+    "EmptyGrabPoint": "handShapes[0].grabPoint",
+    "BadShapeName": "handShapes[1].shape",
+    "EmptyShapeName": "handShapes[1].shape",
+    "SameShapeTwice": "handShapes[1]",
+    "NoHands": "handShapes[1]",
+    "HandNotObject": "handShapes[0].left",
+    "BadBase": "handShapes[0].right.base",
+    "JointsNotObject": "handShapes[0].right.joints",
+    "UnknownJoint": "handShapes[0].right.joints.IndexProximal",
+    "WristInJoints": "handShapes[0].right.joints.wrist",
+    "JointNotRotation": "handShapes[0].right.joints.index4",
+    "JointThreeNumbers": "handShapes[0].right.joints.index4",
+    "WristNotObject": "handShapes[0].right.wrist",
+    "WristMoveShort": "handShapes[0].right.wrist.move",
+    "WristTurnLong": "handShapes[0].right.wrist.turn"
+  },
+  "warnings": 0
+}

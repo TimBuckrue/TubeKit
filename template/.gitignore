@@ -1,0 +1,10 @@
+obj/
+bin/
+build/
+dist/
+selftest_out/
+*.rsp
+*.user
+.vs/
+content_ids/
+*.template.json

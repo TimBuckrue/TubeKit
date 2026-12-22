@@ -1,0 +1,11 @@
+{
+  "package": "ok",
+  "items": [
+    "ShapedCube",
+    "ShapedPistol",
+    "ShapedRound",
+    "OddCube"
+  ],
+  "skipped": {},
+  "warnings": 1
+}

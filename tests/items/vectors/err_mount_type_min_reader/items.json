@@ -1,0 +1,469 @@
+{
+  "format": "tubekit.items",
+  "version": 6,
+  "producer": "make_vectors.py",
+  "source": "made up for TubeKit's tests",
+  "minReader": 5,
+  "materials": [
+    {
+      "id": "Gray",
+      "base": "tex/gray.f45t",
+      "normal": "tex/flat_n.f45t",
+      "packed": "tex/orm.f45t",
+      "color": [
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "Dark",
+      "base": "tex/gray.f45t",
+      "color": [
+        0.3,
+        0.3,
+        0.32
+      ],
+      "roughness": 0.4,
+      "metal": 0.8
+    },
+    {
+      "id": "Glow",
+      "color": [
+        1,
+        0.93,
+        0.62,
+        1
+      ],
+      "blend": "additive"
+    },
+    {
+      "id": "Brass",
+      "color": [
+        0.78,
+        0.6,
+        0.3
+      ],
+      "roughness": 0.3,
+      "metal": 1.0
+    },
+    {
+      "id": "Copper",
+      "color": [
+        0.72,
+        0.45,
+        0.3
+      ],
+      "roughness": 0.35,
+      "metal": 1.0
+    },
+    {
+      "id": "Polymer",
+      "color": [
+        0.08,
+        0.08,
+        0.09
+      ],
+      "roughness": 0.7
+    },
+    {
+      "id": "Steel",
+      "color": [
+        0.3,
+        0.3,
+        0.32
+      ],
+      "roughness": 0.4,
+      "metal": 0.9
+    }
+  ],
+  "meshes": [
+    {
+      "id": 0,
+      "name": "Cube",
+      "off": 0,
+      "len": 648,
+      "v": 24,
+      "i": 36,
+      "flags": 5,
+      "sub": [
+        [
+          0,
+          36
+        ]
+      ],
+      "bounds": [
+        -0.05,
+        -0.05,
+        -0.05,
+        0.05,
+        0.05,
+        0.05
+      ]
+    },
+    {
+      "id": 1,
+      "name": "RailBlock",
+      "off": 656,
+      "len": 648,
+      "v": 24,
+      "i": 36,
+      "flags": 5,
+      "sub": [
+        [
+          0,
+          36
+        ]
+      ],
+      "bounds": [
+        -0.015,
+        0.0,
+        -0.05,
+        0.015,
+        0.03,
+        0.05
+      ]
+    },
+    {
+      "id": 2,
+      "name": "Case",
+      "off": 1312,
+      "len": 648,
+      "v": 24,
+      "i": 36,
+      "flags": 5,
+      "sub": [
+        [
+          0,
+          36
+        ]
+      ],
+      "bounds": [
+        -0.00495,
+        -0.00495,
+        -0.0095,
+        0.00495,
+        0.00495,
+        0.0095
+      ]
+    },
+    {
+      "id": 3,
+      "name": "Bullet",
+      "off": 1968,
+      "len": 648,
+      "v": 24,
+      "i": 36,
+      "flags": 5,
+      "sub": [
+        [
+          0,
+          36
+        ]
+      ],
+      "bounds": [
+        -0.0045,
+        -0.0045,
+        -0.00775,
+        0.0045,
+        0.0045,
+        0.00775
+      ]
+    },
+    {
+      "id": 4,
+      "name": "Frame",
+      "off": 2624,
+      "len": 648,
+      "v": 24,
+      "i": 36,
+      "flags": 5,
+      "sub": [
+        [
+          0,
+          36
+        ]
+      ],
+      "bounds": [
+        -0.015,
+        -0.06,
+        -0.09,
+        0.015,
+        0.06,
+        0.09
+      ]
+    },
+    {
+      "id": 5,
+      "name": "Slide",
+      "off": 3280,
+      "len": 648,
+      "v": 24,
+      "i": 36,
+      "flags": 5,
+      "sub": [
+        [
+          0,
+          36
+        ]
+      ],
+      "bounds": [
+        -0.013,
+        -0.015,
+        -0.093,
+        0.013,
+        0.015,
+        0.093
+      ]
+    },
+    {
+      "id": 6,
+      "name": "Barrel",
+      "off": 3936,
+      "len": 648,
+      "v": 24,
+      "i": 36,
+      "flags": 5,
+      "sub": [
+        [
+          0,
+          36
+        ]
+      ],
+      "bounds": [
+        -0.006,
+        -0.006,
+        -0.057,
+        0.006,
+        0.006,
+        0.057
+      ]
+    },
+    {
+      "id": 7,
+      "name": "MagBody",
+      "off": 4592,
+      "len": 648,
+      "v": 24,
+      "i": 36,
+      "flags": 5,
+      "sub": [
+        [
+          0,
+          36
+        ]
+      ],
+      "bounds": [
+        -0.011,
+        -0.08,
+        -0.017,
+        0.011,
+        0.08,
+        0.017
+      ]
+    },
+    {
+      "id": 8,
+      "name": "Follower",
+      "off": 5248,
+      "len": 648,
+      "v": 24,
+      "i": 36,
+      "flags": 5,
+      "sub": [
+        [
+          0,
+          36
+        ]
+      ],
+      "bounds": [
+        -0.01,
+        -0.003,
+        -0.015,
+        0.01,
+        0.003,
+        0.015
+      ]
+    },
+    {
+      "id": 9,
+      "name": "TwoParts",
+      "off": 5904,
+      "len": 648,
+      "v": 24,
+      "i": 36,
+      "flags": 5,
+      "sub": [
+        [
+          0,
+          18
+        ],
+        [
+          18,
+          18
+        ]
+      ],
+      "bounds": [
+        -0.00495,
+        -0.00495,
+        -0.0095,
+        0.00495,
+        0.00495,
+        0.0095
+      ]
+    }
+  ],
+  "sounds": [
+    {
+      "id": "click",
+      "file": "sfx/click.wav"
+    }
+  ],
+  "definitions": [
+    {
+      "kind": "mountType",
+      "id": "TestDovetail",
+      "name": "Test Dovetail",
+      "template": "1913Rail"
+    }
+  ],
+  "items": [
+    {
+      "id": "TestLaserBlock",
+      "kind": "attachment",
+      "name": "Test Rail Block",
+      "mass": 0.2,
+      "drag": 0.1,
+      "angularDrag": 0.05,
+      "nodes": [
+        {
+          "name": "Body",
+          "mesh": 1,
+          "materials": [
+            "Dark"
+          ],
+          "castShadows": false,
+          "colliders": [
+            {
+              "shape": "box",
+              "center": [
+                0,
+                0.015,
+                0
+              ],
+              "size": [
+                0.03,
+                0.03,
+                0.1
+              ],
+              "surface": "MildSteel_10mm"
+            }
+          ]
+        },
+        {
+          "name": "RailPoint",
+          "role": "attachPoint"
+        },
+        {
+          "name": "Sensor",
+          "role": "mountTrigger",
+          "pos": [
+            0,
+            0.005,
+            0
+          ],
+          "colliders": [
+            {
+              "shape": "box",
+              "size": [
+                0.03,
+                0.02,
+                0.1
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Front",
+          "parent": "Body",
+          "role": "muzzle",
+          "pos": [
+            0,
+            0.015,
+            0.05
+          ]
+        },
+        {
+          "name": "Emitter",
+          "parent": "Body",
+          "pos": [
+            0,
+            0.015,
+            0.05
+          ],
+          "laser": {
+            "copyFrom": "Laser_Nstar",
+            "color": [
+              2,
+              0,
+              0
+            ],
+            "range": 80,
+            "on": true
+          }
+        }
+      ],
+      "grab": {
+        "distance": true,
+        "twoHanded": false,
+        "points": [
+          {
+            "name": "Grip",
+            "node": "Body",
+            "copyFrom": "Laser_Nstar",
+            "copyPoint": "_MainGrip",
+            "pos": [
+              0,
+              0.03,
+              -0.03
+            ],
+            "rot": [
+              0.38268343,
+              0,
+              0,
+              0.92387953
+            ]
+          }
+        ]
+      },
+      "attachment": {
+        "kind": "laserlight",
+        "mounts": [
+          "own:TestDovetail"
+        ],
+        "railFootprint": [
+          -0.05,
+          0.05
+        ],
+        "railSoundsFrom": "Laser_Nstar"
+      },
+      "sounds": {
+        "attach": "click",
+        "detach": "click"
+      },
+      "vendo": {
+        "name": "Test Rail Block",
+        "type": "attachment",
+        "folders": [
+          "item:Laser_Nstar",
+          "game:ToolsAndToys"
+        ],
+        "description": "A made-up rail block for TubeKit's tests.",
+        "related": [
+          "Laser_Nstar"
+        ]
+      }
+    }
+  ]
+}

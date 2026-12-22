@@ -1,0 +1,603 @@
+{
+  "format": "tubekit.campaigns",
+  "version": 1,
+  "minReader": 1,
+  "producer": "written by hand",
+  "campaigns": [
+    {
+      "id": "NegSeed",
+      "name": "NegSeed name",
+      "loadouts": [
+        {
+          "id": "Kit",
+          "name": "Kit"
+        }
+      ],
+      "stages": [
+        {
+          "level": "FLevel_Bunker1_UpperReach",
+          "seed": -1
+        }
+      ]
+    },
+    {
+      "id": "WordSeed",
+      "name": "WordSeed name",
+      "loadouts": [
+        {
+          "id": "Kit",
+          "name": "Kit"
+        }
+      ],
+      "stages": [
+        {
+          "level": "FLevel_Bunker1_UpperReach",
+          "seed": "Random"
+        }
+      ]
+    },
+    {
+      "id": "BigSeed",
+      "name": "BigSeed name",
+      "loadouts": [
+        {
+          "id": "Kit",
+          "name": "Kit"
+        }
+      ],
+      "stages": [
+        {
+          "level": "FLevel_Bunker1_UpperReach",
+          "seed": 2147483647
+        }
+      ]
+    },
+    {
+      "id": "TopSeed",
+      "name": "TopSeed name",
+      "loadouts": [
+        {
+          "id": "Kit",
+          "name": "Kit"
+        }
+      ],
+      "stages": [
+        {
+          "level": "FLevel_Bunker1_UpperReach",
+          "seed": 2147483646
+        },
+        {
+          "level": "FLevel_Bunker1_UpperReach",
+          "seed": 0
+        }
+      ]
+    },
+    {
+      "id": "Back",
+      "name": "Back name",
+      "loadouts": [
+        {
+          "id": "Kit",
+          "name": "Kit"
+        }
+      ],
+      "stages": [
+        {
+          "level": "FLevel_Bunker1_UpperReach"
+        },
+        {
+          "level": "FLevel_Bunker1_UpperReach",
+          "next": 1
+        }
+      ]
+    },
+    {
+      "id": "NextSelf",
+      "name": "NextSelf name",
+      "loadouts": [
+        {
+          "id": "Kit",
+          "name": "Kit"
+        }
+      ],
+      "stages": [
+        {
+          "level": "FLevel_Bunker1_UpperReach",
+          "next": 1
+        },
+        {
+          "level": "FLevel_Bunker1_UpperReach"
+        }
+      ]
+    },
+    {
+      "id": "NextFar",
+      "name": "NextFar name",
+      "loadouts": [
+        {
+          "id": "Kit",
+          "name": "Kit"
+        }
+      ],
+      "stages": [
+        {
+          "level": "FLevel_Bunker1_UpperReach",
+          "next": 3
+        },
+        {
+          "level": "FLevel_Bunker1_UpperReach"
+        }
+      ]
+    },
+    {
+      "id": "NextWord",
+      "name": "NextWord name",
+      "loadouts": [
+        {
+          "id": "Kit",
+          "name": "Kit"
+        }
+      ],
+      "stages": [
+        {
+          "level": "FLevel_Bunker1_UpperReach",
+          "next": "last"
+        },
+        {
+          "level": "FLevel_Bunker1_UpperReach"
+        }
+      ]
+    },
+    {
+      "id": "DoorBack",
+      "name": "DoorBack name",
+      "loadouts": [
+        {
+          "id": "Kit",
+          "name": "Kit"
+        }
+      ],
+      "stages": [
+        {
+          "level": "FLevel_Bunker1_UpperReach"
+        },
+        {
+          "level": "FLevel_Bunker2_Offices",
+          "keycardDoor": {
+            "to": 1,
+            "card": "L1"
+          }
+        }
+      ]
+    },
+    {
+      "id": "Card",
+      "name": "Card name",
+      "loadouts": [
+        {
+          "id": "Kit",
+          "name": "Kit"
+        }
+      ],
+      "stages": [
+        {
+          "level": "FLevel_Bunker1_UpperReach",
+          "keycardDoor": {
+            "to": 2,
+            "card": "L8"
+          }
+        },
+        {
+          "level": "FLevel_Bunker2_Offices"
+        }
+      ]
+    },
+    {
+      "id": "DoorShape",
+      "name": "DoorShape name",
+      "loadouts": [
+        {
+          "id": "Kit",
+          "name": "Kit"
+        }
+      ],
+      "stages": [
+        {
+          "level": "FLevel_Bunker1_UpperReach",
+          "keycardDoor": [
+            2,
+            "L1"
+          ]
+        },
+        {
+          "level": "FLevel_Bunker2_Offices"
+        }
+      ]
+    },
+    {
+      "id": "Extract",
+      "name": "Extract name",
+      "loadouts": [
+        {
+          "id": "Kit",
+          "name": "Kit"
+        }
+      ],
+      "stages": [
+        {
+          "level": "FLevel_Bunker1_UpperReach",
+          "extract": "all"
+        }
+      ]
+    },
+    {
+      "id": "BridgeMid",
+      "name": "BridgeMid name",
+      "loadouts": [
+        {
+          "id": "Kit",
+          "name": "Kit"
+        }
+      ],
+      "stages": [
+        {
+          "level": "FLevel_Bunker6_Bridge"
+        },
+        {
+          "level": "FLevel_Bunker1_UpperReach"
+        }
+      ]
+    },
+    {
+      "id": "BridgeLast",
+      "name": "BridgeLast name",
+      "loadouts": [
+        {
+          "id": "Kit",
+          "name": "Kit"
+        }
+      ],
+      "stages": [
+        {
+          "level": "FLevel_Bunker1_UpperReach"
+        },
+        {
+          "level": "FLevel_Bunker6_Bridge"
+        }
+      ]
+    },
+    {
+      "id": "NoneLast",
+      "name": "NoneLast name",
+      "loadouts": [
+        {
+          "id": "Kit",
+          "name": "Kit"
+        }
+      ],
+      "stages": [
+        {
+          "level": "FLevel_Bunker1_UpperReach"
+        },
+        {
+          "level": "FLevel_Bunker1_UpperReach",
+          "extract": "none"
+        }
+      ]
+    },
+    {
+      "id": "NoneEnd",
+      "name": "NoneEnd name",
+      "loadouts": [
+        {
+          "id": "Kit",
+          "name": "Kit"
+        }
+      ],
+      "stages": [
+        {
+          "level": "FLevel_Bunker1_UpperReach",
+          "extract": "none",
+          "next": "end"
+        },
+        {
+          "level": "FLevel_Bunker1_UpperReach"
+        }
+      ]
+    },
+    {
+      "id": "Unknown",
+      "name": "Unknown name",
+      "loadouts": [
+        {
+          "id": "Kit",
+          "name": "Kit"
+        }
+      ],
+      "stages": [
+        {
+          "level": "FLevel_Bunker9"
+        }
+      ]
+    },
+    {
+      "id": "TestLevel",
+      "name": "TestLevel name",
+      "loadouts": [
+        {
+          "id": "Kit",
+          "name": "Kit"
+        }
+      ],
+      "stages": [
+        {
+          "level": "FLevel_RotTest"
+        }
+      ]
+    },
+    {
+      "id": "StiltsDoor",
+      "name": "StiltsDoor name",
+      "loadouts": [
+        {
+          "id": "Kit",
+          "name": "Kit"
+        }
+      ],
+      "stages": [
+        {
+          "level": "FLevel_Bunker5_Stilts",
+          "keycardDoor": {
+            "to": 2,
+            "card": "L1"
+          }
+        },
+        {
+          "level": "FLevel_Bunker1_UpperReach"
+        }
+      ]
+    },
+    {
+      "id": "MixedDoor",
+      "name": "MixedDoor name",
+      "loadouts": [
+        {
+          "id": "Kit",
+          "name": "Kit"
+        }
+      ],
+      "stages": [
+        {
+          "level": [
+            "FLevel_Bunker1_UpperReach",
+            "FLevel_Bunker5_Stilts",
+            "FLevel_Bunker6_Bridge"
+          ],
+          "keycardDoor": {
+            "to": 3,
+            "card": "WRH"
+          }
+        },
+        {
+          "level": "FLevel_Bunker1_UpperReach"
+        },
+        {
+          "level": "FLevel_Bunker1_UpperReach"
+        }
+      ]
+    },
+    {
+      "id": "SameDoor",
+      "name": "SameDoor name",
+      "loadouts": [
+        {
+          "id": "Kit",
+          "name": "Kit"
+        }
+      ],
+      "stages": [
+        {
+          "level": "FLevel_Bunker1_UpperReach",
+          "keycardDoor": {
+            "to": 2,
+            "card": "L0"
+          }
+        },
+        {
+          "level": "FLevel_Bunker1_UpperReach"
+        }
+      ]
+    },
+    {
+      "id": "Unreached",
+      "name": "Unreached name",
+      "loadouts": [
+        {
+          "id": "Kit",
+          "name": "Kit"
+        }
+      ],
+      "stages": [
+        {
+          "level": "FLevel_Bunker1_UpperReach",
+          "next": 3
+        },
+        {
+          "level": "FLevel_Bunker2_Offices"
+        },
+        {
+          "level": "FLevel_Bunker4_Habs",
+          "next": "end"
+        },
+        {
+          "level": "FLevel_Bunker4_Habs"
+        }
+      ]
+    },
+    {
+      "id": "SameFloor",
+      "name": "SameFloor name",
+      "loadouts": [
+        {
+          "id": "Kit",
+          "name": "Kit"
+        }
+      ],
+      "stages": [
+        {
+          "level": "FLevel_Bunker4_Habs",
+          "seed": 5
+        },
+        {
+          "level": "FLevel_Bunker4_Habs",
+          "seed": 5
+        },
+        {
+          "level": [
+            "FLevel_Bunker4_Habs",
+            "FLevel_Bunker2_Offices"
+          ],
+          "seed": 5
+        }
+      ]
+    },
+    {
+      "id": "Blocks",
+      "name": "Blocks name",
+      "loadouts": [
+        {
+          "id": "Kit",
+          "name": "Kit"
+        }
+      ],
+      "stages": [
+        {
+          "level": "FLevel_Bunker1_UpperReach",
+          "loot": {
+            "base": "game"
+          },
+          "enemies": {
+            "countTimes": 1.25
+          }
+        },
+        {
+          "level": "FLevel_Bunker1_UpperReach",
+          "loot": 3
+        }
+      ]
+    },
+    {
+      "id": "Keys",
+      "name": "Keys name",
+      "loadouts": [
+        {
+          "id": "Kit",
+          "name": "Kit"
+        }
+      ],
+      "stages": [
+        {
+          "level": "FLevel_Bunker1_UpperReach",
+          "music": "loud",
+          "keycardDoor": {
+            "to": 2,
+            "card": "L1",
+            "lock": "x"
+          }
+        },
+        {
+          "level": "FLevel_Bunker2_Offices"
+        }
+      ]
+    },
+    {
+      "id": "Label",
+      "name": "Label name",
+      "loadouts": [
+        {
+          "id": "Kit",
+          "name": "Kit"
+        }
+      ],
+      "stages": [
+        {
+          "level": "FLevel_Bunker1_UpperReach",
+          "label": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+        }
+      ]
+    },
+    {
+      "id": "LevelList",
+      "name": "LevelList name",
+      "loadouts": [
+        {
+          "id": "Kit",
+          "name": "Kit"
+        }
+      ],
+      "stages": [
+        {
+          "level": [
+            "FLevel_Bunker1_UpperReach",
+            "FLevel_Bunker1_UpperReach"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "LevelNine",
+      "name": "LevelNine name",
+      "loadouts": [
+        {
+          "id": "Kit",
+          "name": "Kit"
+        }
+      ],
+      "stages": [
+        {
+          "level": [
+            "FLevel_Bunker1_UpperReach",
+            "FLevel_Bunker1_UpperReach",
+            "FLevel_Bunker1_UpperReach",
+            "FLevel_Bunker1_UpperReach",
+            "FLevel_Bunker1_UpperReach",
+            "FLevel_Bunker1_UpperReach",
+            "FLevel_Bunker1_UpperReach",
+            "FLevel_Bunker1_UpperReach",
+            "FLevel_Bunker1_UpperReach"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "LevelEmpty",
+      "name": "LevelEmpty name",
+      "loadouts": [
+        {
+          "id": "Kit",
+          "name": "Kit"
+        }
+      ],
+      "stages": [
+        {
+          "level": []
+        }
+      ]
+    },
+    {
+      "id": "NoLevel",
+      "name": "NoLevel name",
+      "loadouts": [
+        {
+          "id": "Kit",
+          "name": "Kit"
+        }
+      ],
+      "stages": [
+        {
+          "seed": 3
+        }
+      ]
+    }
+  ]
+}

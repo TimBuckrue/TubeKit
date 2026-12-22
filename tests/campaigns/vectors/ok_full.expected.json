@@ -1,0 +1,61 @@
+{
+ "error": null,
+ "messages": [],
+ "valid": [
+  "HabsGauntlet"
+ ],
+ "invalid": [],
+ "stages": [
+  [
+   {
+    "levels": [
+     "FLevel_Bunker1_UpperReach"
+    ],
+    "seed": 1804289383,
+    "extract": "container",
+    "next": 2,
+    "doorTo": 3,
+    "doorCard": "L2",
+    "loot": null,
+    "enemies": null
+   },
+   {
+    "levels": [
+     "FLevel_Bunker1_UpperReach",
+     "FLevel_Bunker1_InfectedReach"
+    ],
+    "seed": null,
+    "extract": "none",
+    "next": 4,
+    "doorTo": null,
+    "doorCard": null,
+    "loot": null,
+    "enemies": null
+   },
+   {
+    "levels": [
+     "FLevel_Bunker4_Habs"
+    ],
+    "seed": null,
+    "extract": "everything",
+    "next": 4,
+    "doorTo": null,
+    "doorCard": null,
+    "loot": null,
+    "enemies": null
+   },
+   {
+    "levels": [
+     "FLevel_Bunker4_Habs"
+    ],
+    "seed": 1804289383,
+    "extract": "container",
+    "next": 0,
+    "doorTo": null,
+    "doorCard": null,
+    "loot": null,
+    "enemies": null
+   }
+  ]
+ ]
+}

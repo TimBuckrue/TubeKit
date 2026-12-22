@@ -1,0 +1,4 @@
+{
+ "error": "levels.json: version: must be 1 or more.",
+ "errorPath": "version"
+}

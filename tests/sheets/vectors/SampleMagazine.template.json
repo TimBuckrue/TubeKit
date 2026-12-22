@@ -1,0 +1,51 @@
+{
+  "format": "tubekit.template",
+  "version": 1,
+  "id": "SampleMagazine",
+  "contentId": "extref://footlong.base/SampleMagazine",
+  "kind": "magazine",
+  "name": "Sample Magazine \"17\"",
+  "tubekit": "0.2.0",
+  "retubed": "0.2.15",
+  "game": "v000000",
+  "unity": "6000.3.3f1",
+  "written": "2026-12-16T00:00:00Z",
+  "objects": [
+    {"name": "SampleMagazine", "path": "", "parent": null, "pos": [0, 0, 0], "rot": [0, 0, 0, 1], "scale": [1, 1, 1], "active": true, "drawn": false, "byName": true, "box": null, "colliders": []},
+    {"name": "Body", "path": "Body", "parent": "", "pos": [0, 0, 0], "rot": [0, 0, 0, 1], "scale": [1, 1, 1], "active": true, "drawn": true, "byName": true, "box": {"center": [0, -0.05, 0], "size": [0.024, 0.12, 0.033]}, "colliders": []},
+    {"name": "Follower", "path": "Follower", "parent": "", "pos": [0, 0.025, 0], "rot": [0, 0, 0, 1], "scale": [1, 1, 1], "active": true, "drawn": true, "byName": true, "box": {"center": [0, 0, 0], "size": [0.02, 0.004, 0.03]}, "colliders": []},
+    {"name": "DummyRound", "path": "Follower/DummyRound", "parent": "Follower", "pos": [0, 0.03, -0.012], "rot": [-0.1564345, 0, 0, 0.9876883], "scale": [1, 1, 1], "active": true, "drawn": true, "byName": true, "box": {"center": [0, 0, 0.0147], "size": [0.01, 0.01, 0.0295]}, "colliders": []},
+    {"name": "Spring", "path": "Spring", "parent": "", "pos": [0, -0.08, 0], "rot": [0, 0, 0, 1], "scale": [1, 1, 1], "active": true, "drawn": true, "byName": true, "box": {"center": [0, 0, 0], "size": [0.018, 0.1, 0.028]}, "colliders": []},
+    {"name": "_Phys_Main", "path": "_Phys_Main", "parent": "", "pos": [0, -0.03, 0], "rot": [0, 0, 0, 1], "scale": [1, 1, 1], "active": true, "drawn": false, "byName": true, "box": null,
+     "colliders": [{"shape": "box", "center": [0, 0, 0], "size": [0.024, 0.06, 0.033], "trigger": false, "enabled": true}]}
+  ],
+  "roles": {},
+  "points": {},
+  "values": {
+    "mass": 0.08,
+    "magazine.capacity": 17,
+    "magazine.visibleRounds": 17,
+    "magazine.stack.spacing": 0.01,
+    "magazine.stack.straight": 0,
+    "magazine.stack.curveRadius": null
+  },
+  "magazine": {
+    "fit": "extref://footlong.base/RC_Magazine_Sample",
+    "calibers": ["extref://footlong.base/RoundType_Sample9"],
+    "container": "Magazine",
+    "arrangement": "DoubleColumnSingleFeed",
+    "containers": 2,
+    "topRound": {"pos": [0, 0.024, -0.013], "rot": [-0.1564345, 0, 0, 0.9876883]},
+    "perRound": {"pos": [0, 0, 0], "rot": [0, 0, 0, 1]},
+    "follower": "Follower",
+    "spring": "Spring",
+    "shownRounds": ["Follower/DummyRound"],
+    "stacks": [
+      [{"pos": [0, 0.024, -0.013], "rot": [-0.1564345, 0, 0, 0.9876883]},
+       {"pos": [0.0043, 0.0165, -0.013], "rot": [-0.1564345, 0, 0, 0.9876883]},
+       {"pos": [-0.0043, 0.0115, -0.013], "rot": [-0.1564345, 0, 0, 0.9876883]}],
+      [{"pos": [0, 0.024, -0.013], "rot": [-0.1564345, 0, 0, 0.9876883]}]
+    ]
+  },
+  "problems": ["a made-up note: the line separator \u2028 and a tab\t stay text"]
+}

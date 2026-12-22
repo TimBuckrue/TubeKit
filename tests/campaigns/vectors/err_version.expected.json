@@ -1,0 +1,7 @@
+{
+ "error": "campaigns.json: version must be a whole number from 1.",
+ "messages": [],
+ "valid": [],
+ "invalid": [],
+ "stages": []
+}

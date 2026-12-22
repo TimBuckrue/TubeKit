@@ -1,0 +1,10 @@
+{
+ "error": null,
+ "levels": [
+  "Pic"
+ ],
+ "skipped": [],
+ "warnings": [
+  "Pic: picture: the file levels/Pic.png is missing, so the Hub's panel shows the level without a picture."
+ ]
+}

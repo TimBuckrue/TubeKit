@@ -1,0 +1,8 @@
+{
+  "package": "ok",
+  "items": [],
+  "skipped": {
+    "TestCube": "sounds.impact"
+  },
+  "warnings": 0
+}

@@ -1,0 +1,17 @@
+{
+  "guid": "yourname.mymod",
+  "name": "My Mod",
+  "version": "1.0.0",
+  "author": "yourname",
+  "description": "What the mod does, in one sentence. The Mods page shows it.",
+  "retubed": "C:\\RETUBED",
+  "tubekit": "0.1.0",
+  "assembly": "MyMod",
+  "package": {
+    "name": "My_Mod",
+    "files": ["README.md", "LICENSE"]
+  },
+  "bundles": [],
+  "items": null,
+  "website": ""
+}

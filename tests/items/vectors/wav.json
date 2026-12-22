@@ -1,0 +1,121 @@
+{
+  "cases": [
+    {
+      "name": "pcm16 mono",
+      "file": "wav/pcm16_mono.wav",
+      "channels": 1,
+      "rate": 22050,
+      "frames": 8,
+      "samples": [
+        0.0,
+        0.5,
+        -0.5,
+        0.25,
+        -0.25,
+        0.75,
+        -0.75,
+        0.1
+      ]
+    },
+    {
+      "name": "pcm8 stereo",
+      "file": "wav/pcm8_stereo.wav",
+      "channels": 2,
+      "rate": 22050,
+      "frames": 4,
+      "samples": [
+        0.0,
+        0.5,
+        -0.5,
+        0.25,
+        -0.25,
+        0.75,
+        -0.75,
+        0.1
+      ]
+    },
+    {
+      "name": "pcm24 mono 48k",
+      "file": "wav/pcm24_mono_48k.wav",
+      "channels": 1,
+      "rate": 48000,
+      "frames": 8,
+      "samples": [
+        0.0,
+        0.5,
+        -0.5,
+        0.25,
+        -0.25,
+        0.75,
+        -0.75,
+        0.1
+      ]
+    },
+    {
+      "name": "pcm32 mono",
+      "file": "wav/pcm32_mono.wav",
+      "channels": 1,
+      "rate": 22050,
+      "frames": 8,
+      "samples": [
+        0.0,
+        0.5,
+        -0.5,
+        0.25,
+        -0.25,
+        0.75,
+        -0.75,
+        0.1
+      ]
+    },
+    {
+      "name": "float32 stereo",
+      "file": "wav/float32_stereo.wav",
+      "channels": 2,
+      "rate": 22050,
+      "frames": 4,
+      "samples": [
+        0.0,
+        0.5,
+        -0.5,
+        0.25,
+        -0.25,
+        0.75,
+        -0.75,
+        0.1
+      ]
+    },
+    {
+      "name": "extensible pcm16",
+      "file": "wav/extensible_pcm16.wav",
+      "channels": 1,
+      "rate": 22050,
+      "frames": 8,
+      "samples": [
+        0.0,
+        0.5,
+        -0.5,
+        0.25,
+        -0.25,
+        0.75,
+        -0.75,
+        0.1
+      ]
+    },
+    {
+      "name": "wav/not_riff.wav",
+      "file": "wav/not_riff.wav",
+      "error": true
+    },
+    {
+      "name": "wav/no_data.wav",
+      "file": "wav/no_data.wav",
+      "error": true
+    },
+    {
+      "name": "wav/adpcm.wav",
+      "file": "wav/adpcm.wav",
+      "error": true
+    }
+  ]
+}

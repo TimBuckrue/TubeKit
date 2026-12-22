@@ -1,0 +1,51 @@
+{
+  "format": "tubekit.template",
+  "version": 1,
+  "id": "SampleBoltRifle",
+  "contentId": "extref://footlong.base/SampleBoltRifle",
+  "kind": "firearm",
+  "name": "Sample Bolt Rifle",
+  "tubekit": "1.0.0",
+  "retubed": "0.2.20",
+  "game": "v000000",
+  "unity": "6000.3.3f1",
+  "written": "2026-12-21T00:00:00Z",
+  "objects": [
+    {"name": "SampleBoltRifle", "path": "", "parent": null, "pos": [0, 0, 0], "rot": [0, 0, 0, 1], "scale": [1, 1, 1], "active": true, "drawn": false, "byName": true, "box": null, "colliders": []},
+    {"name": "Stock", "path": "Stock", "parent": "", "pos": [0, -0.03, -0.1], "rot": [0, 0, 0, 1], "scale": [1, 1, 1], "active": true, "drawn": true, "byName": true, "box": {"center": [0, 0, 0.2], "size": [0.05, 0.12, 0.9]}, "colliders": []},
+    {"name": "Bolt", "path": "Bolt", "parent": "", "pos": [0, 0.03, -0.02], "rot": [0, 0, 0, 1], "scale": [1, 1, 1], "active": true, "drawn": true, "byName": true, "box": {"center": [0, 0, 0], "size": [0.02, 0.02, 0.14]}, "colliders": []},
+    {"name": "Handle", "path": "Bolt/Handle", "parent": "Bolt", "pos": [0.03, 0.03, -0.06], "rot": [0, 0, 0, 1], "scale": [1, 1, 1], "active": true, "drawn": true, "byName": true, "box": {"center": [0, 0, 0], "size": [0.04, 0.012, 0.012]}, "colliders": []},
+    {"name": "Trigger", "path": "Trigger", "parent": "", "pos": [0, -0.02, -0.06], "rot": [0, 0, 0, 1], "scale": [1, 1, 1], "active": true, "drawn": true, "byName": true, "box": {"center": [0, -0.008, 0], "size": [0.006, 0.02, 0.008]}, "colliders": []},
+    {"name": "_Muzzle", "path": "_Muzzle", "parent": "", "pos": [0, 0.03, 0.62], "rot": [0, 0, 0, 1], "scale": [1, 1, 1], "active": true, "drawn": false, "byName": true, "box": null, "colliders": []},
+    {"name": "_Chamber", "path": "_Chamber", "parent": "", "pos": [0, 0.03, 0.05], "rot": [0, 0, 0, 1], "scale": [1, 1, 1], "active": true, "drawn": false, "byName": true, "box": null, "colliders": []},
+    {"name": "_InternalMagazine", "path": "_InternalMagazine", "parent": "", "pos": [0, 0.0, 0.03], "rot": [0, 0, 0, 1], "scale": [1, 1, 1], "active": true, "drawn": false, "byName": true, "box": null, "colliders": []},
+    {"name": "_MainGrip", "path": "_MainGrip", "parent": "", "pos": [0, -0.05, -0.1], "rot": [-0.1305262, 0, 0, 0.9914449], "scale": [1, 1, 1], "active": true, "drawn": false, "byName": true, "box": null, "colliders": []}
+  ],
+  "roles": {
+    "frame": "",
+    "bolt": "Bolt",
+    "boltHandle": "Bolt/Handle",
+    "trigger": "Trigger"
+  },
+  "points": {
+    "muzzle": {"path": "_Muzzle", "pos": [0, 0.03, 0.62], "rot": [0, 0, 0, 1], "bindable": true},
+    "action": {"path": "_Chamber", "pos": [0, 0.03, 0.05], "rot": [0, 0, 0, 1], "bindable": true},
+    "mainGrip": {"path": "_MainGrip", "pos": [0, -0.05, -0.1], "rot": [-0.1305262, 0, 0, 0.9914449], "bindable": true}
+  },
+  "values": {
+    "mass": 4.1,
+    "firearm.inaccuracyMOA": 0.5,
+    "firearm.recoilFactor": 1
+  },
+  "firearm": {
+    "class": "BoltActionFirearm",
+    "action": "BoltAction",
+    "kind": "boltAction",
+    "fireModes": ["Manual"],
+    "calibers": ["extref://footlong.base/RoundType_Sample308"],
+    "fits": [],
+    "actionMoves": ["Bolt", "_Muzzle", "_Chamber", "_InternalMagazine"],
+    "muzzleMoves": ["_Muzzle"]
+  },
+  "problems": []
+}

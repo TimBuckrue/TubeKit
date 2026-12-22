@@ -1,0 +1,16 @@
+{
+  "guid": "tubekit.test.templateproto",
+  "name": "TubeKit Template Prototype",
+  "version": "0.1.0",
+  "author": "TubeKit_Tests",
+  "namespace": "TubeKit_Tests",
+  "description": "A developer-only prototype that copies game guns, magazines, and rounds at run time and measures them.",
+  "retubed": "C:\\RETUBED",
+  "tubekit": "0.1.0",
+  "assembly": "TubeKitTemplateProto",
+  "package": {"name": "TubeKit_Template_Prototype", "files": []},
+  "bundles": [],
+  "items": null,
+  "suites": ["dump", "gun", "round", "magazine", "rifle", "caliber", "fit", "both", "saves"],
+  "website": ""
+}

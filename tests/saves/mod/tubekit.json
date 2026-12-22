@@ -1,0 +1,17 @@
+{
+  "guid": "tubekit.test.saves",
+  "name": "TubeKit Saves Test",
+  "version": "0.2.0",
+  "author": "TubeKit_Tests",
+  "namespace": "TubeKit_Tests",
+  "description": "TubeKit's own test mod for saves that name items that are not installed. Developer use only.",
+  "retubed": "C:\\RETUBED",
+  "tubekit": "0.3.0",
+  "assembly": "TubeKitSavesTest",
+  "package": {"name": "TubeKit_Saves_Test", "files": []},
+  "bundles": [],
+  "items": null,
+  "suites": ["saves", "saves-vault", "saves-missing", "hub-missing"],
+  "pairSuites": ["saves-missing", "hub-missing"],
+  "website": ""
+}

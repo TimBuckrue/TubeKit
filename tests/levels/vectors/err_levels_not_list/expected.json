@@ -1,0 +1,4 @@
+{
+ "error": "levels.json: levels: must be a list.",
+ "errorPath": "levels"
+}

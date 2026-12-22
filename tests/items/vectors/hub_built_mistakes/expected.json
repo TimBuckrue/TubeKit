@@ -1,0 +1,12 @@
+{
+  "package": "ok",
+  "items": [
+    "HubCubeNoPrice",
+    "HubCubeEmptyPrice",
+    "HubCubeNullPrice",
+    "HubCubeNullMeat",
+    "HubRailNoPrice"
+  ],
+  "skipped": {},
+  "warnings": 5
+}

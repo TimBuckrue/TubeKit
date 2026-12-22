@@ -1,0 +1,57 @@
+{
+  "format": "tubekit.campaigns",
+  "version": 1,
+  "minReader": 1,
+  "producer": "written by hand",
+  "source": "TubeKit's test mod for custom campaigns",
+  "gameBuild": "v200599",
+  "campaigns": [
+    {
+      "id": "Gauntlet",
+      "name": "Gauntlet",
+      "description": "Four stages, a key card door, and a stage with no way home. For TubeKit's tests.",
+      "banner": "gauntlet_banner.png",
+      "difficulty": "normal",
+      "seed": 77,
+      "loadouts": [
+        {
+          "id": "Breacher",
+          "name": "Breacher",
+          "description": "A pistol and four magazines.",
+          "picture": "breacher.png",
+          "price": 100,
+          "items": [
+            { "item": "G17Gen3" },
+            { "item": "GPistol_9mm_17rd_Magazine", "count": 2 },
+            { "item": "own:CampMag", "count": 2 }
+          ]
+        },
+        { "id": "Bare", "name": "Bare", "description": "Only a pistol.", "items": [ { "item": "G17Gen3" } ] },
+        { "game": "FLoadout_0_Scavenger" }
+      ],
+      "stages": [
+        { "level": "FLevel_Bunker1_UpperReach", "label": "Gauntlet Gate", "seed": 1804289383, "extract": "container",
+          "keycardDoor": { "to": 3, "card": "L1" } },
+        { "level": ["FLevel_Bunker1_UpperReach", "FLevel_Bunker1_InfectedReach"], "seed": "random", "extract": "none", "next": 4 },
+        { "level": "FLevel_Bunker1_InfectedReach", "label": "Back Door", "seed": 1189641421, "extract": "everything" },
+        { "level": "FLevel_Bunker1_UpperReach", "extract": "everything" }
+      ]
+    },
+    {
+      "id": "Proving",
+      "name": "Proving",
+      "description": "One stage and the plain banner. For TubeKit's tests.",
+      "loadouts": [ { "id": "Plain", "name": "Plain", "description": "Nothing at all." } ],
+      "stages": [ { "level": "FLevel_Bunker1_UpperReach" } ]
+    },
+    {
+      "id": "Locked",
+      "name": "Locked",
+      "description": "For players of level 20 and up. For TubeKit's tests.",
+      "minPlayerLevel": 20,
+      "difficulty": "hard",
+      "loadouts": [ { "game": "FLoadout_0_Scavenger" } ],
+      "stages": [ { "level": "FLevel_Bunker4_Habs", "seed": 99 } ]
+    }
+  ]
+}

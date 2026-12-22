@@ -1,0 +1,7 @@
+{
+ "error": "campaigns.json: campaigns must be a list.",
+ "messages": [],
+ "valid": [],
+ "invalid": [],
+ "stages": []
+}

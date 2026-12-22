@@ -1,0 +1,1143 @@
+{
+ "format": "tubekit.hand",
+ "version": 1,
+ "tubekit": "0.3.0",
+ "retubed": "0.2.15",
+ "game": "v000000",
+ "unity": "6000.3.3f1",
+ "written": "2026-12-16T00:00:00Z",
+ "asked": {
+  "gloves": [
+   "SampleGlove"
+  ],
+  "items": [
+   "SamplePistol",
+   "Nope"
+  ]
+ },
+ "skeleton": {
+  "joints": [
+   {
+    "name": "palm",
+    "game": "Palm",
+    "parent": "wrist",
+    "finger": "palm"
+   },
+   {
+    "name": "wrist",
+    "game": "Wrist",
+    "parent": null,
+    "finger": "palm"
+   },
+   {
+    "name": "thumb1",
+    "game": "ThumbMetacarpal",
+    "parent": "wrist",
+    "finger": "thumb"
+   },
+   {
+    "name": "thumb2",
+    "game": "ThumbProximal",
+    "parent": "thumb1",
+    "finger": "thumb"
+   },
+   {
+    "name": "thumb3",
+    "game": "ThumbDistal",
+    "parent": "thumb2",
+    "finger": "thumb"
+   },
+   {
+    "name": "thumb4",
+    "game": "ThumbTip",
+    "parent": "thumb3",
+    "finger": "thumb"
+   },
+   {
+    "name": "index1",
+    "game": "IndexMetacarpal",
+    "parent": "wrist",
+    "finger": "index"
+   },
+   {
+    "name": "index2",
+    "game": "IndexProximal",
+    "parent": "index1",
+    "finger": "index"
+   },
+   {
+    "name": "index3",
+    "game": "IndexIntermediate",
+    "parent": "index2",
+    "finger": "index"
+   },
+   {
+    "name": "index4",
+    "game": "IndexDistal",
+    "parent": "index3",
+    "finger": "index"
+   },
+   {
+    "name": "index5",
+    "game": "IndexTip",
+    "parent": "index4",
+    "finger": "index"
+   },
+   {
+    "name": "middle1",
+    "game": "MiddleMetacarpal",
+    "parent": "wrist",
+    "finger": "middle"
+   },
+   {
+    "name": "middle2",
+    "game": "MiddleProximal",
+    "parent": "middle1",
+    "finger": "middle"
+   },
+   {
+    "name": "middle3",
+    "game": "MiddleIntermediate",
+    "parent": "middle2",
+    "finger": "middle"
+   },
+   {
+    "name": "middle4",
+    "game": "MiddleDistal",
+    "parent": "middle3",
+    "finger": "middle"
+   },
+   {
+    "name": "middle5",
+    "game": "MiddleTip",
+    "parent": "middle4",
+    "finger": "middle"
+   },
+   {
+    "name": "ring1",
+    "game": "RingMetacarpal",
+    "parent": "wrist",
+    "finger": "ring"
+   },
+   {
+    "name": "ring2",
+    "game": "RingProximal",
+    "parent": "ring1",
+    "finger": "ring"
+   },
+   {
+    "name": "ring3",
+    "game": "RingIntermediate",
+    "parent": "ring2",
+    "finger": "ring"
+   },
+   {
+    "name": "ring4",
+    "game": "RingDistal",
+    "parent": "ring3",
+    "finger": "ring"
+   },
+   {
+    "name": "ring5",
+    "game": "RingTip",
+    "parent": "ring4",
+    "finger": "ring"
+   },
+   {
+    "name": "little1",
+    "game": "LittleMetacarpal",
+    "parent": "wrist",
+    "finger": "little"
+   },
+   {
+    "name": "little2",
+    "game": "LittleProximal",
+    "parent": "little1",
+    "finger": "little"
+   },
+   {
+    "name": "little3",
+    "game": "LittleIntermediate",
+    "parent": "little2",
+    "finger": "little"
+   },
+   {
+    "name": "little4",
+    "game": "LittleDistal",
+    "parent": "little3",
+    "finger": "little"
+   },
+   {
+    "name": "little5",
+    "game": "LittleTip",
+    "parent": "little4",
+    "finger": "little"
+   }
+  ],
+  "rest": {
+   "left": {
+    "pos": [
+     [
+      0.006,
+      0.0,
+      0.02
+     ],
+     [
+      0.0,
+      -0.02,
+      -0.06
+     ],
+     [
+      0.0,
+      0.0,
+      0.022
+     ],
+     [
+      -0.003,
+      0.0,
+      0.023
+     ],
+     [
+      -0.006,
+      0.0,
+      0.024
+     ],
+     [
+      0.006,
+      0.0,
+      0.025
+     ],
+     [
+      0.003,
+      0.0,
+      0.026
+     ],
+     [
+      0.0,
+      0.0,
+      0.027
+     ],
+     [
+      -0.003,
+      0.0,
+      0.028
+     ],
+     [
+      -0.006,
+      0.0,
+      0.029
+     ],
+     [
+      0.006,
+      0.0,
+      0.03
+     ],
+     [
+      0.003,
+      0.0,
+      0.031
+     ],
+     [
+      0.0,
+      0.0,
+      0.032
+     ],
+     [
+      -0.003,
+      0.0,
+      0.033
+     ],
+     [
+      -0.006,
+      0.0,
+      0.034
+     ],
+     [
+      0.006,
+      0.0,
+      0.035
+     ],
+     [
+      0.003,
+      0.0,
+      0.036
+     ],
+     [
+      0.0,
+      0.0,
+      0.037
+     ],
+     [
+      -0.003,
+      0.0,
+      0.038
+     ],
+     [
+      -0.006,
+      0.0,
+      0.039
+     ],
+     [
+      0.006,
+      0.0,
+      0.04
+     ],
+     [
+      0.003,
+      0.0,
+      0.041
+     ],
+     [
+      0.0,
+      0.0,
+      0.042
+     ],
+     [
+      -0.003,
+      0.0,
+      0.043
+     ],
+     [
+      -0.006,
+      0.0,
+      0.044
+     ],
+     [
+      0.006,
+      0.0,
+      0.045
+     ]
+    ],
+    "rot": [
+     [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ],
+     [
+      0.049979,
+      0.0,
+      0.0,
+      0.99875
+     ],
+     [
+      0.099833,
+      0.0,
+      0.0,
+      0.995004
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ],
+     [
+      0.049979,
+      0.0,
+      0.0,
+      0.99875
+     ],
+     [
+      0.099833,
+      0.0,
+      0.0,
+      0.995004
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ],
+     [
+      0.049979,
+      0.0,
+      0.0,
+      0.99875
+     ],
+     [
+      0.099833,
+      0.0,
+      0.0,
+      0.995004
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ],
+     [
+      0.049979,
+      0.0,
+      0.0,
+      0.99875
+     ],
+     [
+      0.099833,
+      0.0,
+      0.0,
+      0.995004
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ],
+     [
+      0.049979,
+      0.0,
+      0.0,
+      0.99875
+     ],
+     [
+      0.099833,
+      0.0,
+      0.0,
+      0.995004
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ],
+     [
+      0.049979,
+      0.0,
+      0.0,
+      0.99875
+     ],
+     [
+      0.099833,
+      0.0,
+      0.0,
+      0.995004
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ],
+     [
+      0.049979,
+      0.0,
+      0.0,
+      0.99875
+     ],
+     [
+      0.099833,
+      0.0,
+      0.0,
+      0.995004
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ],
+     [
+      0.049979,
+      0.0,
+      0.0,
+      0.99875
+     ],
+     [
+      0.099833,
+      0.0,
+      0.0,
+      0.995004
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ],
+     [
+      0.049979,
+      0.0,
+      0.0,
+      0.99875
+     ]
+    ]
+   },
+   "right": {
+    "pos": [
+     [
+      -0.006,
+      0.0,
+      0.02
+     ],
+     [
+      0.0,
+      -0.02,
+      -0.06
+     ],
+     [
+      0.0,
+      0.0,
+      0.022
+     ],
+     [
+      0.003,
+      0.0,
+      0.023
+     ],
+     [
+      0.006,
+      0.0,
+      0.024
+     ],
+     [
+      -0.006,
+      0.0,
+      0.025
+     ],
+     [
+      -0.003,
+      0.0,
+      0.026
+     ],
+     [
+      0.0,
+      0.0,
+      0.027
+     ],
+     [
+      0.003,
+      0.0,
+      0.028
+     ],
+     [
+      0.006,
+      0.0,
+      0.029
+     ],
+     [
+      -0.006,
+      0.0,
+      0.03
+     ],
+     [
+      -0.003,
+      0.0,
+      0.031
+     ],
+     [
+      0.0,
+      0.0,
+      0.032
+     ],
+     [
+      0.003,
+      0.0,
+      0.033
+     ],
+     [
+      0.006,
+      0.0,
+      0.034
+     ],
+     [
+      -0.006,
+      0.0,
+      0.035
+     ],
+     [
+      -0.003,
+      0.0,
+      0.036
+     ],
+     [
+      0.0,
+      0.0,
+      0.037
+     ],
+     [
+      0.003,
+      0.0,
+      0.038
+     ],
+     [
+      0.006,
+      0.0,
+      0.039
+     ],
+     [
+      -0.006,
+      0.0,
+      0.04
+     ],
+     [
+      -0.003,
+      0.0,
+      0.041
+     ],
+     [
+      0.0,
+      0.0,
+      0.042
+     ],
+     [
+      0.003,
+      0.0,
+      0.043
+     ],
+     [
+      0.006,
+      0.0,
+      0.044
+     ],
+     [
+      -0.006,
+      0.0,
+      0.045
+     ]
+    ],
+    "rot": [
+     [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ],
+     [
+      0.049979,
+      0.0,
+      0.0,
+      0.99875
+     ],
+     [
+      0.099833,
+      0.0,
+      0.0,
+      0.995004
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ],
+     [
+      0.049979,
+      0.0,
+      0.0,
+      0.99875
+     ],
+     [
+      0.099833,
+      0.0,
+      0.0,
+      0.995004
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ],
+     [
+      0.049979,
+      0.0,
+      0.0,
+      0.99875
+     ],
+     [
+      0.099833,
+      0.0,
+      0.0,
+      0.995004
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ],
+     [
+      0.049979,
+      0.0,
+      0.0,
+      0.99875
+     ],
+     [
+      0.099833,
+      0.0,
+      0.0,
+      0.995004
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ],
+     [
+      0.049979,
+      0.0,
+      0.0,
+      0.99875
+     ],
+     [
+      0.099833,
+      0.0,
+      0.0,
+      0.995004
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ],
+     [
+      0.049979,
+      0.0,
+      0.0,
+      0.99875
+     ],
+     [
+      0.099833,
+      0.0,
+      0.0,
+      0.995004
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ],
+     [
+      0.049979,
+      0.0,
+      0.0,
+      0.99875
+     ],
+     [
+      0.099833,
+      0.0,
+      0.0,
+      0.995004
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ],
+     [
+      0.049979,
+      0.0,
+      0.0,
+      0.99875
+     ],
+     [
+      0.099833,
+      0.0,
+      0.0,
+      0.995004
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ],
+     [
+      0.049979,
+      0.0,
+      0.0,
+      0.99875
+     ]
+    ]
+   }
+  },
+  "mirror": {
+   "pos": [
+    -1,
+    1,
+    1
+   ],
+   "rot": [
+    1,
+    -1,
+    -1,
+    1
+   ]
+  }
+ },
+ "models": [
+  {
+   "id": "bare",
+   "name": "the bare hand",
+   "item": null,
+   "bare": true,
+   "worn": "left",
+   "file": "bare.handmesh",
+   "left": {
+    "mesh": "SampleHand",
+    "vertices": 5,
+    "triangles": 3,
+    "submeshes": 1,
+    "bones": [
+     "wrist",
+     "palm",
+     "index2",
+     null
+    ],
+    "rootScale": [
+     1,
+     1,
+     -1
+    ],
+    "jointScales": [
+     [
+      1,
+      1,
+      1
+     ],
+     [
+      1,
+      1,
+      1
+     ],
+     [
+      1,
+      1,
+      1
+     ],
+     [
+      1,
+      1,
+      1
+     ],
+     [
+      1,
+      1,
+      1
+     ],
+     [
+      1,
+      1,
+      1
+     ],
+     [
+      1,
+      1,
+      1
+     ],
+     [
+      1,
+      1,
+      1.25
+     ],
+     [
+      1,
+      1,
+      1
+     ],
+     [
+      1,
+      1,
+      1
+     ],
+     [
+      1,
+      1,
+      1
+     ],
+     [
+      1,
+      1,
+      1
+     ],
+     [
+      1,
+      1,
+      1
+     ],
+     [
+      1,
+      1,
+      1
+     ],
+     [
+      1,
+      1,
+      1
+     ],
+     [
+      1,
+      1,
+      1
+     ],
+     [
+      1,
+      1,
+      1
+     ],
+     [
+      1,
+      1,
+      1
+     ],
+     [
+      1,
+      1,
+      1
+     ],
+     [
+      1,
+      1,
+      1
+     ],
+     [
+      1,
+      1,
+      1
+     ],
+     [
+      1,
+      1,
+      1
+     ],
+     [
+      1,
+      1,
+      1
+     ],
+     [
+      1,
+      1,
+      1
+     ],
+     [
+      1,
+      1,
+      1
+     ],
+     [
+      1,
+      1,
+      1
+     ]
+    ],
+    "materials": [
+     {
+      "name": "SampleSkin",
+      "shader": "Made/Up Lit",
+      "color": [
+       0.9,
+       0.75,
+       0.65,
+       1
+      ],
+      "metallic": null,
+      "smoothness": null,
+      "texture": "sample_skin",
+      "baseMap": "SampleSkin_Color.hand.png",
+      "normalMap": "SampleSkin_Normal.hand.png",
+      "normalScale": 1,
+      "normalFrom": "made up, x from alpha, y from green",
+      "packedMap": "SampleSkin_Pbr.hand.png",
+      "packedChannels": [
+       "occlusion",
+       "roughness",
+       "metal",
+       null
+      ],
+      "packedScale": [
+       1,
+       1,
+       1,
+       1
+      ],
+      "properties": {
+       "color": "_BaseColor",
+       "baseMap": "_BaseMap",
+       "normalMap": "_BumpMap",
+       "normalScale": "_BumpScale",
+       "packedMap": "_PbrMap",
+       "packedScale": "_OccRoughMetal"
+      }
+     }
+    ],
+    "read": "made up"
+   },
+   "right": {
+    "mesh": "SampleHand",
+    "vertices": 5,
+    "triangles": 3,
+    "submeshes": 1,
+    "bones": [
+     "wrist",
+     "palm",
+     "index2",
+     null
+    ],
+    "rootScale": [
+     1,
+     1,
+     1
+    ],
+    "jointScales": null,
+    "materials": [
+     {
+      "name": "SampleSkin",
+      "shader": "Made/Up Lit",
+      "color": [
+       0.9,
+       0.75,
+       0.65,
+       1
+      ],
+      "metallic": null,
+      "smoothness": null,
+      "texture": "sample_skin",
+      "baseMap": "SampleSkin_Color.hand.png",
+      "normalMap": "SampleSkin_Normal.hand.png",
+      "normalScale": 1,
+      "normalFrom": "made up, x from alpha, y from green",
+      "packedMap": "SampleSkin_Pbr.hand.png",
+      "packedChannels": [
+       "occlusion",
+       "roughness",
+       "metal",
+       null
+      ],
+      "packedScale": [
+       1,
+       1,
+       1,
+       1
+      ],
+      "properties": {
+       "color": "_BaseColor",
+       "baseMap": "_BaseMap",
+       "normalMap": "_BumpMap",
+       "normalScale": "_BumpScale",
+       "packedMap": "_PbrMap",
+       "packedScale": "_OccRoughMetal"
+      }
+     }
+    ],
+    "read": "made up"
+   }
+  },
+  {
+   "id": "SampleGlove",
+   "name": "Sample Glove",
+   "item": "extref://footlong.base/Item/SampleGlove",
+   "bare": false,
+   "worn": "right",
+   "file": "SampleGlove.handmesh",
+   "left": null,
+   "right": {
+    "mesh": "SampleGloveRight",
+    "vertices": 5,
+    "triangles": 3,
+    "submeshes": 2,
+    "bones": [
+     "wrist",
+     "palm",
+     "index2"
+    ],
+    "rootScale": [
+     1,
+     1,
+     1
+    ],
+    "jointScales": null,
+    "materials": [
+     {
+      "name": "SampleCloth",
+      "shader": "Made/Up Lit",
+      "color": [
+       0.2,
+       0.25,
+       0.2,
+       1
+      ],
+      "metallic": 0,
+      "smoothness": 0.1,
+      "texture": "sample_cloth",
+      "baseMap": "SampleCloth_Color.hand.png",
+      "normalMap": null,
+      "normalScale": null,
+      "normalFrom": null,
+      "packedMap": null,
+      "packedChannels": null,
+      "packedScale": null,
+      "properties": {
+       "color": "_Color",
+       "metallic": "_Metallic",
+       "smoothness": "_Glossiness",
+       "baseMap": "_MainTex"
+      }
+     },
+     {
+      "name": "SampleSkin",
+      "shader": "Made/Up Lit",
+      "color": [
+       0.9,
+       0.75,
+       0.65,
+       1
+      ],
+      "metallic": null,
+      "smoothness": null,
+      "texture": "sample_skin",
+      "baseMap": "SampleSkin_Color.hand.png",
+      "normalMap": "SampleSkin_Normal.hand.png",
+      "normalScale": 1,
+      "normalFrom": "made up, x from alpha, y from green",
+      "packedMap": "SampleSkin_Pbr.hand.png",
+      "packedChannels": [
+       "occlusion",
+       "roughness",
+       "metal",
+       null
+      ],
+      "packedScale": [
+       1,
+       1,
+       1,
+       1
+      ],
+      "properties": {
+       "color": "_BaseColor",
+       "baseMap": "_BaseMap",
+       "normalMap": "_BumpMap",
+       "normalScale": "_BumpScale",
+       "packedMap": "_PbrMap",
+       "packedScale": "_OccRoughMetal"
+      }
+     }
+    ],
+    "read": "made up"
+   }
+  }
+ ],
+ "items": [
+  {
+   "id": "SamplePistol",
+   "contentId": "extref://footlong.base/SamplePistol",
+   "name": "Sample Pistol",
+   "file": "SamplePistol.handitem.json",
+   "grabPoints": 2,
+   "alternates": 3
+  }
+ ],
+ "problems": [
+  "Nope: the game has no item Nope"
+ ],
+ "complete": true
+}

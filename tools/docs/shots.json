@@ -1,0 +1,1086 @@
+{
+  "format": 1,
+  "about": "The pictures of TubeKit 4 Weenies (docs\\weenies). See tools\\docs\\shots.py for the fields. annotate is filled in after a shot's first capture, from its callouts, in the capture's own coordinates (points for unity shots).",
+  "shots": [
+    {
+      "id": "start-what-is-tubekit-rail-light",
+      "kind": "game",
+      "pages": ["start-what-is-tubekit.md"],
+      "what": "The sample mod's rail light on a rifle's rail in the Indoor Range, switched on.",
+      "setup": {"suite": "docs-items", "picture": "rail_light_on_rail"},
+      "callouts": [],
+      "annotate": {}
+    },
+    {
+      "id": "start-install-tubekit-mods-on",
+      "kind": "launcher",
+      "pages": ["start-install-tubekit.md"],
+      "what": "RETUBED's Mods page of a new data folder, before step 3: Mods on unchecked and no mods installed, the list saying No mods installed.",
+      "setup": {"auto": "modspage;exit", "picture": "mods", "stage": {"updates": "off"}},
+      "callouts": ["the Mods on box", "Install from PC"],
+      "annotate": {"units": "px", "marks": [{"box": [444, 51, 89, 27], "n": 1, "badge": "left"}, {"box": [155.0, 379.0, 127.0, 44.0], "n": 2, "badge": "top"}]}
+    },
+    {
+      "id": "start-install-tubekit-installed",
+      "kind": "launcher",
+      "pages": ["start-install-tubekit.md"],
+      "what": "RETUBED's Mods page with TubeKit's row after the zip was dropped on it.",
+      "setup": {"auto": "modspage;drop={tubekit_zip};exit", "picture": "mods", "stage": {"updates": "off", "mods": "on"}},
+      "callouts": ["TubeKit's row, its version, and no problem written in it"],
+      "annotate": {"units": "px", "marks": [{"box": [34, 88, 499, 30], "n": 1, "badge": "bottom"}]}
+    },
+    {
+      "id": "start-unity-project-checklist",
+      "kind": "unity",
+      "pages": ["start-unity-project.md"],
+      "what": "The top of the TubeKit window on Rail Kit after the RETUBED folder is chosen and the content list read: the profile row and the checklist, RETUBED at C:\\RETUBED, Game content list with its count and its Refresh button. Crop to the profile row and the checklist.",
+      "setup": {"open": "tubekit-window", "target": "profile", "size": [760, 840], "fields": false},
+      "callouts": ["the profile row showing Rail Kit", "the line RETUBED at C:\\RETUBED with its check mark and Change...", "the line Game content list: N items"],
+      "annotate": {"units": "pt", "crop": [0, 0, 760, 66], "marks": [{"box": [3, 1, 400, 20], "n": 1, "badge": "right"}, {"box": [3.0, 27.5, 170.0, 16.3], "n": 2, "badge": "right"}, {"box": [3, 45, 190, 19], "n": 3, "badge": "right"}]}
+    },
+    {
+      "id": "start-first-mod-crate-inspector",
+      "kind": "unity",
+      "pages": ["start-first-mod.md"],
+      "what": "The TubeKit Item inspector of the sample crate, selected in the Project window: Identity open with ID Crate, Display Name Crate, and the content ID line, down to the VendO group with its line Listed in Tools and Toys in sandbox levels.",
+      "setup": {"open": "properties", "target": "item:Crate", "size": [520, 840], "fold": ["Physics", "Grab", "Sounds", "Hub and Facility"], "collapse": ["Transform"]},
+      "callouts": ["ID", "Display Name", "the VendO group"],
+      "annotate": {"units": "pt", "crop": [0, 225, 520, 350], "marks": [{"box": [15.0, 252.9, 500.0, 9.0], "n": 1, "badge": "right"}, {"box": [15.0, 267.3, 500.0, 15.6], "n": 2, "badge": "right"}, {"box": [3.0, 404.4, 515.0, 166.6], "n": 3, "badge": "right"}]}
+    },
+    {
+      "id": "start-first-mod-build-install",
+      "kind": "unity",
+      "pages": ["start-first-mod.md"],
+      "what": "The TubeKit window's build row after Build and Install: the big button reading Build and Install, the arrow beside it, the Last build line ending installed, and the Output ending Done.",
+      "setup": {"open": "tubekit-window", "target": "profile", "size": [760, 840], "fields": false, "run": "build-install"},
+      "callouts": ["the arrow beside Build", "the Build button", "the Output"],
+      "annotate": {"units": "pt", "crop": [0, 190, 760, 167], "marks": [{"box": [739, 199, 19, 15], "n": 1, "badge": "right"}, {"box": [3.0, 200.0, 730.0, 26.0], "n": 2, "badge": "bl"}, {"box": [2.0, 288.4, 754.0, 66.6], "n": 3, "badge": "br"}]}
+    },
+    {
+      "id": "start-first-mod-vendo-first-page",
+      "kind": "game",
+      "pages": ["start-first-mod.md"],
+      "what": "The Indoor Range's VendO on its first page, VENDOS: the app buttons SPAWNR, HIFIVR, CONFIGUR, WIENRPEDIA, and RECYCLR.",
+      "setup": {"suite": "docs-start", "picture": "vendo_first_page"},
+      "callouts": ["SPAWNR"],
+      "annotate": {"units": "frac", "marks": [{"box": [0.096, 0.392, 0.261, 0.12], "n": 1, "badge": "left"}]}
+    },
+    {
+      "id": "start-first-mod-spawnr-folders",
+      "kind": "game",
+      "pages": ["start-first-mod.md"],
+      "what": "SPAWNR open in its folder view: the folder tiles from Attachments to Wearables, Tools and Toys among them, the game's items below.",
+      "setup": {"suite": "docs-start", "picture": "spawnr_folders"},
+      "callouts": ["the Tools and Toys tile"],
+      "annotate": {"units": "frac", "marks": [{"box": [0.11, 0.685, 0.207, 0.185], "n": 1, "badge": "tl"}]}
+    },
+    {
+      "id": "start-first-mod-crate-tile",
+      "kind": "game",
+      "pages": ["start-first-mod.md"],
+      "what": "The folder Tools and Toys open in SPAWNR, its grid shown where the Crate's tile is.",
+      "setup": {"suite": "docs-start", "picture": "crate_listed"},
+      "callouts": ["the Crate's tile"],
+      "annotate": {"units": "frac", "marks": [{"box": [0.103, 0.701, 0.222, 0.203], "n": 1, "badge": "tl", "covers": "the VendO screen's frame right under the last row of tiles"}]}
+    },
+    {
+      "id": "start-first-mod-crate-in-vendo",
+      "kind": "game",
+      "pages": ["start-first-mod.md"],
+      "what": "In the Indoor Range (mod items are not in the Hub's VendO): SPAWNR open on the crate's page in Tools and Toys, with its picture, its name, and the Spawn button.",
+      "setup": {"suite": "docs-start", "picture": "crate_in_vendo"},
+      "callouts": ["the crate's page", "Spawn"],
+      "annotate": {"units": "frac", "marks": [{"box": [0.116, 0.202, 0.561, 0.407], "n": 1, "badge": "tl"}, {"box": [0.629, 0.531, 0.052, 0.084], "n": 2, "badge": "bottom"}]}
+    },
+    {
+      "id": "start-first-mod-crate-spawned",
+      "kind": "game",
+      "pages": ["start-first-mod.md"],
+      "what": "The crate on the VendO's tray in the Indoor Range, as it appears after Spawn (mod items are not in the Hub's VendO).",
+      "setup": {"suite": "docs-start", "picture": "crate_spawned"},
+      "callouts": [],
+      "annotate": {}
+    },
+    {
+      "id": "start-tubekit-window-overview",
+      "kind": "unity",
+      "pages": ["start-tubekit-window.md"],
+      "what": "The whole TubeKit window on Rail Kit, every part numbered top to bottom, with the Crate's ID emptied for the shot (setup.fixture broken) so Problems shows one line and its fix. No Make Sheets: no gun is in the mod. Its marks were placed on item-checks-problems, the same window in the same state.",
+      "setup": {"open": "tubekit-window", "target": "item:Crate", "size": [760, 840], "fields": false, "fixture": "broken"},
+      "callouts": ["the profile row and New", "the checklist", "Mod: the profile's fields, folded", "Items", "Problems", "Build and its arrow", "Check and Test in Game", "Output"],
+      "annotate": {"units": "pt", "marks": [{"box": [3, 1, 640, 20], "n": 1, "badge": "right"}, {"box": [3, 26, 300, 37], "n": 2, "badge": "right"}, {"box": [3, 67, 40, 19], "n": 3, "badge": "right"}, {"box": [3, 92, 754, 92], "n": 4, "badge": "right"}, {"box": [2.3, 190.0, 754.7, 50.0], "n": 5, "badge": "right"}, {"box": [3.0, 246.0, 754.0, 27.7], "n": 6, "badge": "right", "covers": "the lower edge of the Problems group right above the button"}, {"box": [3.0, 279.0, 754.0, 20.3], "n": 7, "badge": "right"}, {"box": [3.0, 317.4, 754.0, 518.6], "n": 8, "badge": "right"}]}
+    },
+    {
+      "id": "item-vendo-picture-window",
+      "kind": "unity",
+      "pages": ["item-vendo-picture.md"],
+      "what": "The VendO Picture window on the crate, View set to Three Quarter.",
+      "setup": {"open": "picture-window", "target": "item:Crate", "size": [760, 620]},
+      "callouts": ["View", "the preview", "Take Picture"],
+      "annotate": {"units": "pt", "crop": [0, 0, 760, 357], "marks": [{"box": [155, 26, 602, 18], "n": 1, "badge": "left"}, {"box": [2, 50, 756, 248], "n": 2, "badge": "left"}, {"box": [3, 307, 754, 31], "n": 3, "badge": "left"}]}
+    },
+    {
+      "id": "item-rail-attachment-gizmos",
+      "kind": "unity",
+      "pages": ["item-rail-attachment.md"],
+      "what": "The Scene view on the rail cover with its attach point selected: the axes, the rail outline, and the sensor box.",
+      "setup": {"open": "scene", "target": "item:RailCover", "view": [18, -35]},
+      "callouts": ["the attach point's axes", "the mount sensor's box"],
+      "annotate": {"units": "pt", "marks": [{"arrow": [[300, 90], [395, 150]], "n": 1}, {"arrow": [[150, 300], [250, 360]], "n": 2}]}
+    },
+    {
+      "id": "item-rail-light-inspector",
+      "kind": "unity",
+      "pages": ["item-rail-light.md"],
+      "what": "The TubeKit Item inspector of the rail light, its Attachment group and the Add Toggle button.",
+      "setup": {"open": "properties", "target": "item:RailLight", "size": [520, 840], "fold": ["Identity", "Physics", "Grab", "Sounds", "VendO", "Hub and Facility"], "collapse": ["Transform"]},
+      "callouts": ["the Attachment group", "Add Toggle"],
+      "annotate": {"units": "pt", "crop": [0, 300, 520, 325], "marks": [{"box": [3.0, 305.7, 515.0, 212.3], "n": 1, "badge": "right"}, {"box": [392.7, 584.7, 124.3, 16.4], "n": 2, "badge": "top"}]}
+    },
+    {
+      "id": "gun-first-pistol-firearm",
+      "kind": "unity",
+      "pages": ["gun-first-pistol.md"],
+      "what": "The TubeKit Firearm inspector of the sample pistol after Make Sheets: Template G17Gen3 with its search button, the values left off with the G17's numbers, Parts and Points (Frame: frame (the root), Slide: slide (G17Gen3_Slide), Muzzle: muzzle point), and the Template Sheet group with the game build and Make Sheets. Needs the sheet of G17Gen3 in the dev project's sheet folder.",
+      "setup": {"open": "properties", "target": "item:Pistol:TubeKitFirearm", "size": [520, 840], "sheets": ["G17Gen3"]},
+      "callouts": ["Template and its search button", "Parts and Points", "the Template Sheet group with Make Sheets"],
+      "annotate": {"units": "pt", "crop": [0, 0, 520, 560], "marks": [{"box": [210.7, 56.7, 307.3, 23.3], "n": 1, "badge": "left"}, {"box": [12, 384.7, 174.7, 70.7], "n": 2, "badge": "right"}, {"box": [12, 480, 506, 64], "n": 3, "badge": "top"}]}
+    },
+    {
+      "id": "gun-templates-sheet-in-scene",
+      "kind": "unity",
+      "pages": ["gun-templates.md", "gun-first-pistol.md"],
+      "what": "The Scene view on the sample pistol with the G17Gen3's sheet drawn behind it in wire boxes: the frame's and the slide's boxes green (the starter binds both), the G17's other parts gray (Hide Template All hides them), and the points as small named axes. Needs the sheet of G17Gen3.",
+      "setup": {"open": "scene", "target": "item:Pistol", "view": [15, -65], "sheets": ["G17Gen3"], "tools": "hidden"},
+      "callouts": ["the slide's green box: a part of yours that replaces the template's", "a gray box: a part of the template that is hidden", "the muzzle point's axes"],
+      "annotate": {"units": "pt", "crop": [160, 100, 560, 320], "marks": [{"box": [246, 125, 250, 71], "n": 1, "badge": "tl", "covers": "the G17Gen3's gray wire boxes around the slide, drawn in the Scene view"}, {"arrow": [[380, 222], [448, 178]], "n": 2}, {"arrow": [[588, 118], [534, 144]], "n": 3}]}
+    },
+    {
+      "id": "gun-hub-facility-group",
+      "kind": "unity",
+      "pages": ["gun-hub-facility.md"],
+      "what": "The Hub and Facility group of the sample magazine's TubeKit Item as gun-hub-facility.md leaves it: In The Hub And Facility on, Meat 40, Mustard 10, Metal 25, the line Recycles for 5, 1, 3 at the start and 20, 5, 12 at the last upgrade, Unlock By Level on with Unlock Level 1, Chip Levels Upper Reach and Infected Reach, Chip Chance 0.25. DocShots sets the fields for the shot (setup.set) and puts them back after it. Crop to the group.",
+      "setup": {"open": "properties", "target": "item:Magazine", "size": [520, 840], "fold": ["Identity", "Physics", "Sounds", "VendO"], "collapse": ["Transform", "TubeKitMagazine"], "set": {"TubeKitItem.hub.inHubAndFacility": true, "TubeKitItem.hub.meat.set": true, "TubeKitItem.hub.meat.value": 40, "TubeKitItem.hub.mustard.set": true, "TubeKitItem.hub.mustard.value": 10, "TubeKitItem.hub.metal.set": true, "TubeKitItem.hub.metal.value": 25, "TubeKitItem.hub.unlockByLevel": true, "TubeKitItem.hub.unlockLevel": 1, "TubeKitItem.hub.chipLevels": 3, "TubeKitItem.hub.chipChance": 0.25}},
+      "callouts": ["In The Hub And Facility", "Meat, Mustard, and Metal", "the recycle line", "Unlock By Level and Unlock Level", "Chip Levels and Chip Chance"],
+      "annotate": {"units": "pt", "crop": [0, 305.3, 520, 208], "marks": [{"box": [13.3, 323.4, 218.7, 20.6], "n": 1, "badge": "right"}, {"box": [212.0, 342.7, 306.0, 58.6], "n": 2, "badge": "left"}, {"arrow": [[364, 411], [326, 411]], "n": 3}, {"box": [212, 422.7, 306, 38], "n": 4, "badge": "left"}, {"box": [212, 467, 306, 36.3], "n": 5, "badge": "left"}]}
+    },
+    {
+      "id": "gun-hub-facility-price-in-hub",
+      "kind": "game",
+      "pages": ["gun-hub-facility.md"],
+      "what": "The Hub's item spawner on the sample magazine with its price in Meat, Mustard, and Metal.",
+      "setup": {"suite": "docs-hub", "picture": "magazine_page"},
+      "callouts": ["the price", "the description"],
+      "annotate": {"units": "frac", "marks": [{"box": [0.487, 0.53, 0.145, 0.087], "n": 1, "badge": "bottom"}, {"box": [0.688, 0.197, 0.24, 0.092], "n": 2, "badge": "left"}]}
+    },
+    {
+      "id": "convert-h3vr-mod-dialog",
+      "kind": "unity",
+      "pages": ["convert-h3vr-mod.md"],
+      "what": "The Import H3VR Mod window, empty.",
+      "setup": {"open": "import-h3vr"},
+      "callouts": ["File... and Folder...", "This mod is my own work", "Grab Points Copy", "Rail Sounds From", "Import"],
+      "annotate": {"units": "pt", "marks": [{"box": [369, 30, 88, 19], "n": 1, "badge": "top"}, {"arrow": [[220, 66], [176, 66]], "n": 2}, {"box": [133.0, 99.0, 325.0, 17.6], "n": 3, "badge": "left"}, {"at": [117.0, 155.2], "n": 4}, {"box": [377, 264, 80, 19], "n": 5, "badge": "top"}]}
+    },
+    {
+      "id": "code-settings-page-configur",
+      "kind": "game",
+      "pages": ["code-settings-page.md", "code-first-mod.md"],
+      "what": "The VendO's ConfiguR app on the sample code mod's page: a toggle and a slider.",
+      "setup": {"suite": "docs-settings", "picture": "configur_page"},
+      "callouts": ["the mod's tab", "the toggle", "the slider"],
+      "annotate": {"units": "frac", "marks": [{"box": [0.059, 0.858, 0.199, 0.048], "n": 1, "badge": "bottom", "covers": "the window's frame under the last tab"}, {"box": [0.282, 0.19, 0.21, 0.124], "n": 2, "badge": "bottom"}, {"box": [0.501, 0.183, 0.212, 0.131], "n": 3, "badge": "bottom", "covers": "the lower edge of the Sandbox Mode Enabled banner, which overlaps the Speed panel"}]}
+    },
+    {
+      "id": "code-wrist-menu-mods-tab",
+      "kind": "game",
+      "pages": ["code-wrist-menu.md"],
+      "what": "The wrist menu's MODS tab in the Hub, listing the sample mod's page and its button.",
+      "setup": {"suite": "docs-wrist", "picture": "mods_tab"},
+      "callouts": ["the MODS tab", "the mod's settings page", "the mod's own button"],
+      "annotate": {"units": "frac", "marks": [{"box": [0.197, 0.052, 0.14, 0.081], "n": 1, "badge": "left"}, {"box": [0.357, 0.267, 0.437, 0.082], "n": 2, "badge": "right", "covers": "the frame of the wrist menu's row"}, {"box": [0.359, 0.172, 0.431, 0.075], "n": 3, "badge": "right", "covers": "the frame of the wrist menu's row and the edge of the row below"}]}
+    },
+    {
+      "id": "item-vendo-entry-in-game",
+      "kind": "game",
+      "pages": ["item-vendo-entry.md"],
+      "what": "The VendO's item spawner on the folder Tools and Toys, scrolled to the crate's button among the game's items.",
+      "setup": {"suite": "docs-start", "picture": "crate_listed"},
+      "callouts": ["the crate's button"],
+      "annotate": {"units": "frac", "marks": [{"box": [0.103, 0.701, 0.222, 0.203], "n": 1, "badge": "tl", "covers": "the VendO screen's frame right under the last row of tiles"}]}
+    },
+    {
+      "id": "item-rail-attachment-on-rifle",
+      "kind": "game",
+      "pages": ["item-rail-attachment.md"],
+      "what": "The sample mod's rail cover on the top rail of a rifle in the Indoor Range, from the right.",
+      "setup": {"suite": "docs-items", "picture": "rail_cover_on_rail"},
+      "callouts": [],
+      "annotate": {}
+    },
+    {
+      "id": "item-rail-light-on",
+      "kind": "game",
+      "pages": ["item-rail-light.md"],
+      "what": "The sample mod's rail light on a rifle's rail, switched on, close up from the front right.",
+      "setup": {"suite": "docs-items", "picture": "rail_light_on_rail_close"},
+      "callouts": [],
+      "annotate": {}
+    },
+    {
+      "id": "item-prop-from-model-wrapped",
+      "kind": "unity",
+      "pages": ["item-prop-from-model.md"],
+      "what": "The Scene view on a copy of the docs' mug (tests\\docs\\shotmod\\art\\Mug.obj, wrapped by the Prop starter as the page does: DocShots' fixture item Mug), its part Body selected so Unity draws the green outline of the Box Collider TubeKit put on it, close around the cup and leaving the handle out.",
+      "setup": {"open": "scene", "target": "item:Mug", "select": "item:Mug/Mug/Body", "view": [18, -35]},
+      "callouts": ["the Box Collider's green outline around the mug's body"],
+      "annotate": {"units": "pt", "marks": [{"box": [277.0, 138.7, 297.0, 324.3], "n": 1, "badge": "tl"}]}
+    },
+    {
+      "id": "item-prop-from-model-inspector",
+      "kind": "unity",
+      "pages": ["item-prop-from-model.md"],
+      "what": "The TubeKit Item inspector of the Mug prefab: Identity open with ID Mug, Display Name Mug, and its content ID line, then Physics with the guessed Mass (about 0.5) and an empty Default Surface with its search button. Grab, Sounds, VendO, and Hub and Facility folded, Transform folded.",
+      "setup": {"open": "properties", "target": "item:Mug", "size": [520, 840], "fold": ["Grab", "Sounds", "VendO", "Hub and Facility"], "collapse": ["Transform"], "fixture": "in-mod"},
+      "callouts": ["ID", "Mass", "Default Surface and its search button"],
+      "annotate": {"units": "pt", "crop": [0, 225, 520, 270], "marks": [{"at": [527.7, 260.4], "n": 1}, {"at": [525.7, 357.0], "n": 2}, {"at": [527.7, 477.0], "n": 3}]}
+    },
+    {
+      "id": "item-materials-urp-lit",
+      "kind": "unity",
+      "pages": ["item-materials.md"],
+      "what": "The Inspector of a URP Lit material: the crate's own Crate Body, made by the Prop starter, with Surface Options and Surface Inputs open: Base Map with its color, Metallic Map and Smoothness, Normal Map, and the Emission box.",
+      "setup": {"open": "properties", "target": "material:Items/Crate Body", "size": [520, 840]},
+      "callouts": ["Base Map and its color", "Metallic Map and Smoothness", "Normal Map", "Emission"],
+      "annotate": {"units": "pt", "crop": [0, 0, 520, 400], "marks": [{"box": [38.0, 219.5, 480.0, 15.6], "n": 1, "badge": "right"}, {"box": [38.0, 240.3, 480.0, 39.7], "n": 2, "badge": "right"}, {"box": [38, 305.5, 140, 19], "n": 3, "badge": "right"}, {"box": [33.0, 371.0, 220.0, 17.6], "n": 4, "badge": "right"}]}
+    },
+    {
+      "id": "item-materials-preview-gui",
+      "kind": "unity",
+      "pages": ["item-materials.md"],
+      "what": "The Inspector of a TubeKit/Item Preview material (DocShots' fixture material Item Preview, the crate's brown, roughness 0.7, metal 0): Base Map with its color, Normal Map (game layout) with its note, Packed Map (occlusion, roughness, metal), Roughness, Metal, Emission, Cutout, Two Sided, Blend, Tiling and Offset.",
+      "setup": {"open": "properties", "target": "material:Item Preview", "size": [700, 560]},
+      "callouts": ["Base Map", "Normal Map (game layout)", "Packed Map (occlusion, roughness, metal)", "Emission"],
+      "annotate": {"units": "pt", "crop": [0, 0, 700, 305], "marks": [{"box": [50, 59.5, 95, 19], "n": 1, "badge": "right"}, {"box": [50, 81.5, 175, 19], "n": 2, "badge": "right"}, {"box": [50, 123, 265, 19], "n": 3, "badge": "right"}, {"box": [50, 184, 75, 19], "n": 4, "badge": "right"}]}
+    },
+    {
+      "id": "item-colliders-surfaces-physics",
+      "kind": "unity",
+      "pages": ["item-colliders-surfaces.md"],
+      "what": "The Physics group of the Mug's TubeKit Item, every other group folded and Transform folded: Mass, Drag, Angular Drag, Gravity, Kinematic, and Default Surface empty with its search button at the right end. Needs a game content list in the DevProject, so the search button is enabled.",
+      "setup": {"open": "properties", "target": "item:Mug", "size": [520, 640], "fold": ["Identity", "Grab", "Sounds", "VendO", "Hub and Facility"], "collapse": ["Transform"]},
+      "callouts": ["Default Surface and its search button"],
+      "annotate": {"units": "pt", "crop": [0, 245, 520, 145], "marks": [{"box": [15, 366.5, 500, 20], "n": 1, "badge": "tr"}]}
+    },
+    {
+      "id": "item-grab-points-inspector",
+      "kind": "unity",
+      "pages": ["item-grab-points.md"],
+      "what": "The TubeKit Grab Point inspector of the Mug's Grip (DocShots' fixture: Add Grab Point, Copy From Foregrip_KVertForegrip, moved to the middle of the handle): Point Name, Copy From with its search button, Copy Point empty, Shape Point, Slide, Near Only, Hands, Distance Multiplier, Copies Around, and the Shape Hands button.",
+      "setup": {"open": "properties", "target": "item:Mug/Grip:TubeKitGrabPoint", "size": [520, 400]},
+      "callouts": ["Copy From and its search button", "Copy Point", "Shape"],
+      "annotate": {"units": "pt", "crop": [0, 0, 520, 255], "marks": [{"box": [15, 76, 500, 19], "n": 1, "badge": "right"}, {"box": [15.0, 97.4, 500.0, 16.4], "n": 2, "badge": "right"}, {"box": [15, 116, 500, 19], "n": 3, "badge": "right"}]}
+    },
+    {
+      "id": "item-grab-points-scene",
+      "kind": "unity",
+      "pages": ["item-grab-points.md"],
+      "what": "The Scene view on a copy of the Mug with its Grip selected: the grab point's two pink rings and short pink line on the handle, and its name Grip above them.",
+      "setup": {"open": "scene", "target": "item:Mug", "select": "item:Mug/Grip", "view": [18, -35], "focus": [0.08], "handles": false},
+      "callouts": ["the pink rings of the grab point", "its name, Grip"],
+      "annotate": {"units": "pt", "marks": [{"box": [372, 240, 64, 44], "n": 1, "badge": "right", "covers": "the mug's handle and its rings, drawn in the Scene view"}, {"arrow": [[300, 160], [393, 229]], "n": 2}]}
+    },
+    {
+      "id": "item-vendo-entry-group",
+      "kind": "unity",
+      "pages": ["item-vendo-entry.md"],
+      "what": "The VendO group of the Crate's TubeKit Item as the page leaves it (setup.fixture vendo: Folders game:ToolsAndToys, Related Box, Description A wooden crate to carry and throw.): Listed, Name, Type Auto, the Folders list with one line (the form list on Game folder, ToolsAndToys, its search button), the line Listed in the game folder Tools and Toys in sandbox levels., Related with Box, Description, and Icon empty. Every other group folded.",
+      "setup": {"open": "properties", "target": "item:Crate", "size": [520, 840], "fixture": "vendo", "fold": ["Identity", "Physics", "Grab", "Sounds", "Hub and Facility"], "collapse": ["Transform"]},
+      "callouts": ["the form list of the folder line, on Game folder", "the line under the folders", "Related", "Description"],
+      "annotate": {"units": "pt", "crop": [0, 305, 520, 300], "marks": [{"box": [38.0, 408.0, 98.0, 19.0], "n": 1, "badge": "top"}, {"box": [15, 455, 290, 19], "n": 2, "badge": "right"}, {"box": [18, 477, 487, 66], "n": 3, "badge": "right"}, {"box": [15, 548, 500, 52], "n": 4, "badge": "right"}]}
+    },
+    {
+      "id": "item-rail-attachment-inspector",
+      "kind": "unity",
+      "pages": ["item-rail-attachment.md"],
+      "what": "The Attachment group of the Rail Cover's TubeKit Item (made by the Rail Attachment starter), every other group folded: Kind Other, Mounts with the line extref://footlong.base/1913Rail and its search button, Auto Rail Footprint unchecked with Rail From -0.03 and Rail To 0.03, Allow Direct Grab, and Rail Sounds From Laser_Nstar.",
+      "setup": {"open": "properties", "target": "item:RailCover", "size": [520, 840], "fold": ["Identity", "Physics", "Grab", "Sounds", "VendO", "Hub and Facility"], "collapse": ["Transform"]},
+      "callouts": ["Kind", "Mounts", "Auto Rail Footprint, Rail From, and Rail To", "Rail Sounds From"],
+      "annotate": {"units": "pt", "crop": [0, 300, 520, 220], "marks": [{"box": [15, 323, 500, 19], "n": 1, "badge": "right"}, {"box": [18, 345, 487, 66], "n": 2, "badge": "right"}, {"box": [15, 418, 500, 58], "n": 3, "badge": "right"}, {"box": [15, 498, 500, 19], "n": 4, "badge": "right"}]}
+    },
+    {
+      "id": "item-rail-light-toggle",
+      "kind": "unity",
+      "pages": ["item-rail-light.md"],
+      "what": "The TubeKit Toggle inspector of the sample Rail Light: Toggle Name Light, Button Secondary, Starts On unchecked, Works While Attached checked, Max Press 0.6, Sound On and Sound Off empty.",
+      "setup": {"open": "properties", "target": "item:RailLight:TubeKitToggle", "size": [520, 260]},
+      "callouts": ["Button"],
+      "annotate": {"units": "pt", "crop": [0, 0, 520, 200], "marks": [{"at": [527.7, 89.5], "n": 1}]}
+    },
+    {
+      "id": "item-checks-problems",
+      "kind": "unity",
+      "pages": ["item-checks.md"],
+      "what": "The TubeKit window on Rail Kit with the Crate's ID emptied (setup.fixture broken, put back after the shot), the Mod group folded: Items with the row (no ID)   Crate and its red mark, and Problems with the red line The item has no ID. Set one with letters, digits, and underscores, and keep it between releases. and its button Make an ID from the name at the right.",
+      "setup": {"open": "tubekit-window", "target": "item:Crate", "size": [760, 840], "fields": false, "fixture": "broken"},
+      "callouts": ["the crate's row under Items", "the error in Problems", "Make an ID from the name"],
+      "annotate": {"units": "pt", "crop": [0, 92, 760, 215], "marks": [{"arrow": [[160, 171.5], [114, 171.5]], "n": 1}, {"box": [2.0, 207.7, 545.0, 32.3], "n": 2, "badge": "right"}, {"box": [594, 208, 163, 20], "n": 3, "badge": "bottom"}]}
+    },
+    {
+      "id": "item-rail-laser-scene",
+      "kind": "unity",
+      "pages": ["item-rail-laser.md"],
+      "what": "The Scene view on a copy of the Rail Laser (the Rail Laser starter) with its Laser selected: the red beam line from the front of the laser with its arrow and the word laser, dotted further on. Frame so the solid part of the line and its label show beside the laser.",
+      "setup": {"open": "scene", "target": "item:RailLaser", "select": "item:RailLaser/Laser", "view": [15, -60], "handles": false},
+      "callouts": ["the beam line and its label laser"],
+      "annotate": {"units": "pt", "marks": [{"arrow": [[700, 110], [690, 214]], "n": 1}]}
+    },
+    {
+      "id": "item-rail-laser-inspector",
+      "kind": "unity",
+      "pages": ["item-rail-laser.md"],
+      "what": "The TubeKit Laser inspector of the Rail Laser's Laser: the help line The beam leaves this node's origin along its z axis., Copy From Laser_Nstar with its search button, Color and Range unchecked reading game item's, and Starts On unchecked.",
+      "setup": {"open": "properties", "target": "item:RailLaser/Laser:TubeKitLaser", "size": [520, 220]},
+      "callouts": ["Copy From and its search button", "Color", "Range", "Starts On"],
+      "annotate": {"units": "pt", "crop": [0, 0, 520, 155], "marks": [{"box": [15, 76, 500, 19], "n": 1, "badge": "right"}, {"box": [15.0, 95.7, 400.0, 18.3], "n": 2, "badge": "right"}, {"box": [15, 116.5, 400, 19], "n": 3, "badge": "right"}, {"box": [15.0, 135.7, 230.0, 18.3], "n": 4, "badge": "right"}]}
+    },
+    {
+      "id": "item-reflex-sight-inspector",
+      "kind": "unity",
+      "pages": ["item-reflex-sight.md"],
+      "what": "The TubeKit Reflex Sight inspector of the Reflex Sight's Lens (the Reflex Sight starter): the help line, Copy From Reflex_MicroT2 with its search button, Holographic Game's, Distance reading game item's, Reticle empty, and the Colors and Brightness lists, empty.",
+      "setup": {"open": "properties", "target": "item:ReflexSight/Lens:TubeKitReflexSight", "size": [520, 320]},
+      "callouts": ["Copy From and its search button", "Holographic", "Reticle", "Colors and Brightness"],
+      "annotate": {"units": "pt", "crop": [0, 0, 520, 205], "marks": [{"box": [15.0, 76.0, 500.0, 18.3], "n": 1, "badge": "right"}, {"box": [15, 96.5, 500, 19], "n": 2, "badge": "right"}, {"box": [15.0, 135.7, 500.0, 20.3], "n": 3, "badge": "right"}, {"box": [3.0, 155.7, 512.0, 40.3], "n": 4, "badge": "right"}]}
+    },
+    {
+      "id": "item-scope-scene",
+      "kind": "unity",
+      "pages": ["item-scope.md"],
+      "what": "The Scene view on a copy of the Scope (the Scope starter) with its Eyepiece selected: the green line through the eyepiece with its arrow and the word scope, the dotted line to the front lens, and the circle on the zoom ring.",
+      "setup": {"open": "scene", "target": "item:Scope", "select": "item:Scope/Eyepiece", "view": [15, -60]},
+      "callouts": ["the scope's line and its label scope", "the ring's circle"],
+      "annotate": {"units": "pt", "marks": [{"arrow": [[470, 110], [500, 186]], "n": 1}, {"box": [270.7, 155.0, 35.3, 103.0], "n": 2, "badge": "bottom", "covers": "the scope's tube and its rings, drawn in the Scene view"}]}
+    },
+    {
+      "id": "item-scope-inspector",
+      "kind": "unity",
+      "pages": ["item-scope.md"],
+      "what": "The TubeKit Scope inspector of the Scope's Eyepiece: the help line, Copy From Scope_VRZ_1_6x24mm with its search button, Objective holding Objective, Zoom checked with Lowest 1 and Highest 6, Field Of View reading game item's, Ring holding Ring, Ring Turn reading game item's, and Reticle empty.",
+      "setup": {"open": "properties", "target": "item:Scope/Eyepiece:TubeKitScope", "size": [520, 300]},
+      "callouts": ["Copy From and its search button", "Objective", "Zoom", "Ring"],
+      "annotate": {"units": "pt", "crop": [0, 0, 520, 215], "marks": [{"box": [15, 76, 500, 19], "n": 1, "badge": "right"}, {"box": [15.0, 96.7, 500.0, 14.4], "n": 2, "badge": "right"}, {"box": [15.0, 116.4, 500.0, 17.6], "n": 3, "badge": "right"}, {"box": [15, 156.5, 500, 19], "n": 4, "badge": "right"}]}
+    },
+    {
+      "id": "item-foregrip-grab-point",
+      "kind": "unity",
+      "pages": ["item-foregrip.md"],
+      "what": "The TubeKit Grab Point inspector of the Foregrip's Grip (DocShots' fixture item Foregrip: the Rail Attachment starter as item-foregrip.md leaves it): Copy From Foregrip_KVertForegrip with its search button, and Copy Point empty.",
+      "setup": {"open": "properties", "target": "item:Foregrip/Grip:TubeKitGrabPoint", "size": [520, 400]},
+      "callouts": ["Copy From, reading Foregrip_KVertForegrip", "Copy Point, empty"],
+      "annotate": {"units": "pt", "crop": [0, 0, 520, 250], "marks": [{"at": [527.7, 85.1], "n": 1}, {"at": [527.7, 105.6], "n": 2}]}
+    },
+    {
+      "id": "item-mount-on-item-inspector",
+      "kind": "unity",
+      "pages": ["item-mount-on-item.md"],
+      "what": "The TubeKit Mount inspector of the Riser's Mount (DocShots' fixture item Riser: the Rail Attachment starter and Add Mount, Length 0.04): the help line, Mount Type empty with Picatinny rail in gray and its search button, and Length 0.04.",
+      "setup": {"open": "properties", "target": "item:Riser/Mount:TubeKitMount", "size": [520, 230]},
+      "callouts": ["Mount Type and its search button", "Length"],
+      "annotate": {"units": "pt", "crop": [0, 0, 520, 125], "marks": [{"box": [15, 76, 500, 19], "n": 1, "badge": "right"}, {"box": [15.0, 97.4, 500.0, 17.6], "n": 2, "badge": "right"}]}
+    },
+    {
+      "id": "item-mount-on-item-scene",
+      "kind": "unity",
+      "pages": ["item-mount-on-item.md"],
+      "what": "The Scene view on a copy of the Riser with its Mount selected: the drawn rail on top of the riser, its outline at both ends, the ticks every 10 mm, the blue z line, the green y arrow, and the label mount Picatinny, 40 mm.",
+      "setup": {"open": "scene", "target": "item:Riser", "select": "item:Riser/Mount", "view": [35, -35], "handles": false, "focus": [0.1]},
+      "callouts": ["the drawn rail and its label"],
+      "annotate": {"units": "pt", "marks": [{"box": [333, 183, 194, 128], "n": 1, "badge": "tl"}]}
+    },
+    {
+      "id": "item-mount-type-list",
+      "kind": "unity",
+      "pages": ["item-mount-type.md"],
+      "what": "The Rail Kit profile in a Properties window with the mount type Dovetail declared (setup.fixture mount-types, put back after the shot): crop to the list Mount Types under Definitions, one row with ID Dovetail, Name Dovetail, Template 1913Rail with its search button, and Content ID empty. The profile has no warning under the list: the fixture also puts the Dovetail Riser and the Dovetail Block in the mod and sets TubeKit Version 1.0.0.",
+      "setup": {"open": "properties", "target": "profile", "size": [520, 840], "fixture": "mount-types"},
+      "callouts": ["ID", "Name", "Template and its search button"],
+      "annotate": {"units": "pt", "crop": [10, 600, 500, 115], "marks": [{"at": [510.7, 638.6], "n": 1}, {"at": [510.7, 658.6], "n": 2}, {"at": [510.7, 681.4], "n": 3}]}
+    },
+    {
+      "id": "item-mount-type-mounts",
+      "kind": "unity",
+      "pages": ["item-mount-type.md"],
+      "what": "The Attachment group of the Dovetail Block's TubeKit Item (DocShots' fixture item DovetailBlock: Mounts own:Dovetail), with the mount type Dovetail declared on the profile (setup.fixture mount-types): Mounts with the one line own:Dovetail and its search button. Every other group folded.",
+      "setup": {"open": "properties", "target": "item:DovetailBlock", "size": [520, 840], "fixture": "mount-types", "fold": ["Identity", "Physics", "Grab", "Sounds", "VendO", "Hub and Facility"], "collapse": ["Transform"]},
+      "callouts": ["Mounts, reading own:Dovetail"],
+      "annotate": {"units": "pt", "crop": [0, 300, 520, 120], "marks": [{"box": [18, 345, 487, 66], "n": 1, "badge": "tr"}]}
+    },
+    {
+      "id": "item-hub-facility-group",
+      "kind": "unity",
+      "pages": ["item-hub-facility.md"],
+      "what": "The Hub and Facility group of the Crate's TubeKit Item sold in the Hub (setup.fixture hub: 60 Meat, 15 Mustard, 70 Metal, Unlock Level 2, Chip Levels Offices and Warehouses, Chip Chance 0.25, put back after the shot), every other group folded: In The Hub And Facility checked, Meat, Mustard, and Metal each checked with its number, the line Recycles for 8, 2, 9 at the start and 30, 7, 35 at the last upgrade, Unlock By Level checked, Unlock Level 2, Chip Levels Mixed (Offices and Warehouses), and Chip Chance 0.25.",
+      "setup": {"open": "properties", "target": "item:Crate", "size": [520, 840], "fixture": "hub", "fold": ["Identity", "Physics", "Grab", "Sounds", "VendO"], "collapse": ["Transform"]},
+      "callouts": ["In The Hub And Facility", "Meat, Mustard, and Metal", "the recycle line", "Unlock By Level and Unlock Level", "Chip Levels and Chip Chance"],
+      "annotate": {"units": "pt", "crop": [0, 322, 520, 205], "marks": [{"box": [15.0, 343.5, 500.0, 19.7], "n": 1, "badge": "right"}, {"box": [15.0, 363.0, 500.0, 57.6], "n": 2, "badge": "right"}, {"box": [15.0, 421.7, 500.0, 18.3], "n": 3, "badge": "right"}, {"box": [15, 443, 500, 39], "n": 4, "badge": "right"}, {"box": [15, 483, 500, 40], "n": 5, "badge": "right"}]}
+    },
+    {
+      "id": "item-rail-laser-on-rifle",
+      "kind": "game",
+      "pages": ["item-rail-laser.md"],
+      "what": "The Rail Kit's Rail Laser (items\\parts) on the bottom rail of a game M4A1 held level in the Indoor Range, switched on: the rifle from its right, a little above, and the beam running to the wall ahead.",
+      "setup": {"suite": "docs-items", "picture": "rail_laser_on_rail"},
+      "callouts": [],
+      "annotate": {}
+    },
+    {
+      "id": "item-rail-laser-dot",
+      "kind": "game",
+      "pages": ["item-rail-laser.md"],
+      "what": "The Rail Laser's dot on the wall of the Indoor Range where its beam lands, close, from in front of the wall and a little to the right.",
+      "setup": {"suite": "docs-items", "picture": "rail_laser_dot"},
+      "callouts": [],
+      "annotate": {}
+    },
+    {
+      "id": "item-reflex-sight-through",
+      "kind": "game",
+      "pages": ["item-reflex-sight.md"],
+      "what": "The view through the Rail Kit's Reflex Sight on the rear top rail of a game M4A1 held level in the Indoor Range and turned down the longest clear line from where it stands, from 12 cm behind its lens along its line: the game's reticle on the aim point far down the range, above the rifle's own front sight post, which stands in a reflex sight's line at rail height.",
+      "setup": {"suite": "docs-items", "picture": "reflex_sight_through"},
+      "callouts": [],
+      "annotate": {}
+    },
+    {
+      "id": "item-scope-1x",
+      "kind": "game",
+      "pages": ["item-scope.md"],
+      "what": "The view from the player's head through the Rail Kit's Scope at 1x, on the rear top rail of a game M4A1 held up to the eye at the scope's eye relief: the game's scope camera's picture in the eyepiece.",
+      "setup": {"suite": "docs-items", "picture": "scope_1x"},
+      "callouts": [],
+      "annotate": {}
+    },
+    {
+      "id": "item-scope-6x",
+      "kind": "game",
+      "pages": ["item-scope.md"],
+      "what": "The same view as item-scope-1x at 6x: the picture in the eyepiece magnified six times.",
+      "setup": {"suite": "docs-items", "picture": "scope_6x"},
+      "callouts": [],
+      "annotate": {}
+    },
+    {
+      "id": "item-foregrip-on-rifle",
+      "kind": "game",
+      "pages": ["item-foregrip.md"],
+      "what": "The Rail Kit's Foregrip hanging from the bottom rail of a game M4A1 held level in the Indoor Range, from the rifle's right.",
+      "setup": {"suite": "docs-items", "picture": "foregrip_on_rail"},
+      "callouts": [],
+      "annotate": {}
+    },
+    {
+      "id": "item-mount-on-item-in-game",
+      "kind": "game",
+      "pages": ["item-mount-on-item.md"],
+      "what": "The Rail Kit's Riser on the rear top rail of a game M4A1 held level in the Indoor Range, with the Rail Cover on the front end of the Riser's own rail, 2 cm past the Riser: from the rifle's right, level with the rail, close, the two blocks one on the other.",
+      "setup": {"suite": "docs-items", "picture": "riser_with_cover"},
+      "callouts": ["the Riser", "the Rail Cover on its mount"],
+      "annotate": {"units": "frac", "marks": [{"box": [0.345, 0.498, 0.24, 0.174], "n": 1, "badge": "left", "covers": "the rifle's rail and receiver around the mount, in the game"}, {"box": [0.418, 0.335, 0.237, 0.174], "n": 2, "badge": "right", "covers": "the rifle around the mount, in the game"}]}
+    },
+    {
+      "id": "item-mount-type-in-game",
+      "kind": "game",
+      "pages": ["item-mount-type.md"],
+      "what": "The Rail Kit's Dovetail Riser on the rear top rail of a game M4A1 held level in the Indoor Range, with the Dovetail Block on the rear end of the riser's Dovetail rail: from the right and a little ahead, framed wider than riser_with_cover so the rifle's own rail ahead, which refuses the block, is in view too.",
+      "setup": {"suite": "docs-items", "picture": "dovetail_block_on_riser"},
+      "callouts": ["the Dovetail Riser", "the Dovetail Block"],
+      "annotate": {"units": "frac", "marks": [{"box": [0.451, 0.5, 0.144, 0.089], "n": 1, "badge": "right", "covers": "the rifle's rail around the mount, in the game"}, {"box": [0.4, 0.4, 0.15, 0.105], "n": 2, "badge": "tl"}]}
+    },
+    {
+      "id": "code-wrist-menu-page",
+      "kind": "game",
+      "pages": ["code-wrist-menu.md"],
+      "what": "My Mod's settings page on the wrist menu in the Hub: Enabled and Speed.",
+      "setup": {"suite": "docs-wrist", "picture": "mods_page"},
+      "callouts": [],
+      "annotate": {}
+    },
+    {
+      "id": "sound-one-gun-list",
+      "kind": "unity",
+      "pages": ["sound-one-gun.md"],
+      "what": "The Rail Kit profile in a Properties window, scrolled to its end and cropped to its Sound Replacements list with one replacement filled in: Sound set to the pages' example name, Clips holding shot, Items reading own:Pistol. DocShots sets the profile up for this shot (setup.sound). The search button beside Sound is enabled only when the project's game content list has sounds: refresh it first (tubekit.py content --sounds --out unity\\DevProject\\UserSettings\\TubeKit).",
+      "setup": {"open": "properties", "target": "profile", "size": [520, 840], "sound": "event:/Example/Pistol/Shot", "scroll": "bottom"},
+      "callouts": ["the Sound Replacements list and its + button", "the search button beside Sound", "Clips", "the search button beside Items"],
+      "annotate": {"units": "pt", "crop": [12, 330, 496, 314], "marks": [{"box": [436, 617, 58, 21], "n": 1, "badge": "left"}, {"box": [470.0, 359.0, 27.0, 20.3], "n": 2, "badge": "right"}, {"box": [36.0, 379.7, 462.0, 64.7], "n": 3, "badge": "left", "covers": "the top edge of the Items field right under the list"}, {"box": [467.4, 449.0, 29.6, 18.3], "n": 4, "badge": "right"}]}
+    },
+    {
+      "id": "hand-read-hands-missing",
+      "kind": "unity",
+      "pages": ["hand-read-hands.md"],
+      "what": "The inspector of the TubeKit Hand Shapes that Shape Hands puts on the sample rail light's Grip, in a project with no hand sheet: the blue line No hand sheet in this project. and the Read Hands button under it, at the right. Needs two DocShots additions: the fixture's RailLight/Grip with a TubeKit Hand Shapes (HandMenus.AddTo, no shapes), and setup.hands \"none\": HandSheets.FolderOverride set to an empty folder for the shot and put back after it.",
+      "setup": {"open": "properties", "target": "item:RailLight/Grip:TubeKitHandShapes", "size": [520, 300], "hands": "none"},
+      "callouts": ["the line No hand sheet in this project.", "Read Hands"],
+      "annotate": {"units": "pt", "crop": [0, 0, 520, 126.7], "marks": [{"box": [14.7, 53.3, 503.3, 40.0], "n": 1, "badge": "bottom"}, {"box": [402.7, 92.7, 115.3, 26.7], "n": 2, "badge": "left"}]}
+    },
+    {
+      "id": "hand-shape-prop-inspector",
+      "kind": "unity",
+      "pages": ["hand-shape-prop.md"],
+      "what": "The TubeKit Hand Shapes inspector of the rail light's Grip on a copy in the scene, so it can be changed, with the right hand wrapped: the Right, Left, and Both buttons on Right, Model on Bare Hand, See Through and Joint Limits, Shapes with Main marked and its list on Game, the Fingers rows with Curl, Spread, and Wrap, the Hand row, the Mirror buttons, and Changes. Needs DocShots additions: setup.hands \"sheet\" (HandSheets.FolderOverride to -tkHands, a hand sheet the lead read with tubekit.py hands --items Laser_Nstar,G17Gen3, never committed), setup.copy (the Properties window on the scene copy's component, not the prefab's, as HandShots.Inspector does), setup.model \"bare\" (HandTool.ModelChoice = HandTool.Bare, HandTool.Shown = Right), and setup.wrap (HandTool.Wrap on the right hand, every finger, before the picture).",
+      "setup": {"open": "properties", "target": "item:RailLight/Grip:TubeKitHandShapes", "size": [520, 760], "hands": "sheet", "copy": true, "model": "bare", "wrap": true},
+      "callouts": ["Right, Left, and Both", "Model", "Main and its list on Game", "Wrap in the Hand row"],
+      "annotate": {"units": "pt", "crop": [0, 0, 520, 400], "marks": [{"box": [14.7, 58.7, 503.3, 22.7], "n": 1, "badge": "left"}, {"box": [210.7, 84.0, 307.3, 22.0], "n": 2, "badge": "left"}, {"box": [12.0, 170.6, 449.3, 20.1], "n": 3, "badge": "left"}, {"at": [440.0, 323.3], "n": 4}]}
+    },
+    {
+      "id": "hand-shape-prop-scene",
+      "kind": "unity",
+      "pages": ["hand-shape-prop.md"],
+      "what": "The Scene view on a copy of the sample rail light, its Grip selected, with the game's bare right hand wrapped around the light's body: the blue square on the wrist, a yellow dot on each fingertip, and the red and green rings on the index finger. The same DocShots additions as hand-shape-prop-inspector, and setup.rings: the finger whose rings show (HandHandles.Show, as HandShots.Look does). Frame on the hand and the light, as HandShots.Scene does.",
+      "setup": {"open": "scene", "target": "item:RailLight/Grip:TubeKitHandShapes", "select": "item:RailLight/Grip", "view": [12, -70], "hands": "sheet", "model": "bare", "wrap": true, "rings": "index", "tools": "hidden"},
+      "callouts": ["the blue square on the wrist", "a yellow fingertip dot", "the red and green rings on the index finger"],
+      "annotate": {"units": "pt", "crop": [186.7, 133.3, 373.3, 220], "marks": [{"box": [430.7, 304, 20, 20], "n": 1, "badge": "right"}, {"box": [310.7, 272.7, 16, 16], "n": 2, "badge": "tl"}, {"box": [252.7, 164, 45.3, 95.3], "n": 3, "badge": "left", "covers": "the hand and the light under the rings, in the Scene view"}]}
+    },
+    {
+      "id": "hand-shape-gun-shapes",
+      "kind": "unity",
+      "pages": ["hand-shape-gun.md"],
+      "what": "The TubeKit Hand Shapes inspector of the sample pistol's Hands MainGrip on a copy in the scene, with the hand sheet of G17Gen3: Grab Point on _MainGrip (main grip), Shapes with Main and the grip's states, TRIGGER_PRESS marked with its slider at 1 and the line TRIGGER_PRESS moves the index finger., each state's mark, and the Own and Drop buttons. Needs the DocShots additions of hand-shape-prop-inspector, the fixture's Pistol with a child Hands MainGrip (HandMenus.AddFor, as HandShots.Copy does), and setup.state (HandTool.SetEditing and HandTool.SetPreview at 1 for that state).",
+      "setup": {"open": "properties", "target": "item:Pistol/Hands MainGrip:TubeKitHandShapes", "size": [520, 840], "hands": "sheet", "copy": true, "model": "bare", "state": "TRIGGER_PRESS", "wrap": true},
+      "callouts": ["Grab Point", "Main", "TRIGGER_PRESS and its slider", "the state's mark: follows, own, or game's", "Own, or Drop"],
+      "annotate": {"units": "pt", "crop": [0, 0, 520, 610], "marks": [{"box": [210.7, 52.7, 307.3, 25.3], "n": 1, "badge": "top"}, {"box": [12.0, 190.7, 56.0, 17.9], "n": 2, "badge": "right"}, {"box": [34.1, 248.7, 319.9, 22.7], "n": 3, "badge": "top"}, {"box": [405.3, 206.7, 48, 214.7], "n": 4, "badge": "bottom"}, {"box": [456.0, 210.1, 62.0, 211.3], "n": 5, "badge": "bottom"}]}
+    },
+    {
+      "id": "hand-shape-gun-scene",
+      "kind": "unity",
+      "pages": ["hand-shape-gun.md"],
+      "what": "The Scene view on a copy of the sample pistol, its Hands MainGrip selected, with the bare right hand on the main grip as the G17Gen3's grip places it, the game's own shape as Shape Hands gives it, seen from the pistol's left side (muzzle left), where the curled fingertips show as in the game. From the right side the bare hand's long finger sausages hide the curl and read as a straight hand. Frame on the hand and the pistol, as HandShots.Scene does.",
+      "setup": {"open": "scene", "target": "item:Pistol/Hands MainGrip:TubeKitHandShapes", "select": "item:Pistol/Hands MainGrip", "view": [5, 90], "hands": "sheet", "model": "bare", "tools": "hidden"},
+      "callouts": [],
+      "annotate": {"units": "pt", "crop": [200, 126.7, 400, 266.7], "marks": []}
+    },
+    {
+      "id": "convert-guns-rows",
+      "kind": "unity",
+      "pages": ["convert-guns.md"],
+      "what": "The TubeKit window on Rail Kit right after TubeKit > Import > H3VR Mod... on the docs' first-game mod OldPistol, with no template sheets in the project (setup.sheets none): Items now listing OldPistol, OldPistolMagazine, and OldPistolRound, the part Converted: OldPistol with Hide, a row each for the pistol (gun, G17Gen3, 4 bound, 1 not), its magazine (GPistol_9mm_17rd_Magazine), and its round (Round_9x19mm_FMJ_115gr), the line No sheet of G17Gen3, GPistol_9mm_17rd_Magazine, and Round_9x19mm_FMJ_115gr with Make Sheets, and Hand Work and Convert Again. A first-game mod is Unity 5.6 bundles nothing here can write, so tests\\docs\\shotmod\\h3vr\\make_oldpistol.py runs TubeKit's own converter on made-up prefabs ahead and keeps its out folder OldPistol, and setup.import imports that folder as the window does once the converter has run (DocShotsHands.ImportFirstGameMod), then takes it all off again after the shot.",
+      "setup": {"open": "tubekit-window", "target": "profile", "size": [760, 840], "fields": false, "import": "tests\\docs\\shotmod\\h3vr\\OldPistol", "sheets": "none"},
+      "callouts": ["Converted: and Hide", "a row: the ID, the kind, the template, and its search button", "N bound, M not", "the line No sheet of ... and Make Sheets", "Hand Work and Convert Again"],
+      "annotate": {"units": "pt", "crop": [0, 65.3, 760, 141.3], "marks": [{"box": [2, 67.3, 127.3, 21.3], "n": 1, "badge": "right"}, {"at": [140, 102.4], "n": 2}, {"arrow": [[792, 102.5], [748, 102.5]], "n": 3}, {"at": [-10, 161.5], "n": 4}, {"box": [594.7, 175.3, 160.7, 23.3], "n": 5, "badge": "left"}]}
+    },
+    {
+      "id": "release-make-zip-output",
+      "kind": "unity",
+      "pages": ["release-make-zip.md"],
+      "what": "The TubeKit window on Rail Kit after Make Zip: the big button reading Make Zip, its arrow, the line Last build ..., zip made., and the Output ending with the zip's path, its size, and Done. Open the project through the C:\\RailKit link (shots.py unity --link), as for start-first-mod-build-install.",
+      "setup": {"open": "tubekit-window", "target": "profile", "size": [760, 840], "fields": false, "run": "make-zip"},
+      "callouts": ["the arrow beside the big button", "the line Last build ..., zip made.", "the zip's path in the Output"],
+      "annotate": {"units": "pt", "crop": [0, 0, 760, 400], "marks": [{"box": [737.3, 195.3, 20.7, 22.7], "n": 1, "badge": "right"}, {"box": [2.0, 255.4, 208.7, 10.7], "n": 2, "badge": "right"}, {"at": [606.0, 353.0], "n": 3}]}
+    },
+    {
+      "id": "release-needs-tubekit-row",
+      "kind": "launcher",
+      "pages": ["release-needs-tubekit.md", "fix-mod-does-not-load.md"],
+      "what": "RETUBED's Mods page of a data folder with mods on and no TubeKit installed, after Rail Kit's zip from Make Zip (yourname-Rail_Kit-1.0.0.zip) is installed and its row selected: the row's state says needs retubed.tubekit, and the line below the list says Needs retubed.tubekit. It is not installed.",
+      "setup": {"auto": "modspage;install={railkit_zip};select=bepinex:yourname.railkit;exit", "picture": "mods", "stage": {"updates": "off", "mods": "on"}},
+      "callouts": ["Rail Kit's row and its state", "the line below the list"],
+      "annotate": {"units": "px", "marks": [{"box": [34, 88, 499, 30], "n": 1, "badge": "bottom"}, {"arrow": [[310, 282], [256, 282]], "n": 2}]}
+    },
+    {
+      "id": "release-auto-update-offer",
+      "kind": "launcher",
+      "pages": ["release-auto-update.md"],
+      "what": "RETUBED's Mods page with TubeKit and Rail Kit 1.0.0 installed, Rail Kit from a zip whose manifest names \"github\": \"yourname/RailKit\", and release 1.1.0 offered: the row says 1.1.0 available, Update beside the selected mod, and the line below the list says Version 1.1.0 is available on github.com/yourname/RailKit. GitHub is faked (stage.github, RETUBED_MOD_UPDATE_FAKE), Check for updates automatically is on and Update mods automatically off. The step updates waits for the look and takes the picture mods_updates, with Rail Kit selected first.",
+      "setup": {"auto": "modspage;select=bepinex:yourname.railkit;updates;exit", "picture": "mods_updates", "stage": {"updates": "on", "mods": "on", "install": ["{tubekit_zip}", "{railkit_github_zip}"], "auto_update": "off", "github": "yourname/RailKit 1.1.0"}},
+      "callouts": ["the row's state 1.1.0 available", "Update", "the line below the list"],
+      "annotate": {"units": "px", "marks": [{"box": [34.0, 119.0, 499.0, 24.0], "n": 1, "badge": "bottom"}, {"arrow": [[349, 205], [349, 244]], "n": 2}, {"arrow": [[424, 294], [356, 283]], "n": 3}]}
+    },
+    {
+      "id": "code-settings-page-rows",
+      "kind": "game",
+      "pages": ["code-settings-page.md"],
+      "what": "The Indoor Range's VendO in ConfiguR on the tab My Mod as code-settings-page.md leaves it: Enabled (On), Speed (100 %), the choice Style (Plain chosen of Plain, Bright, Dark), the button Reset Speed, and the line Changes apply at once. The suite adds the three rows to My Mod's page at run time, after the picture configur_page, with the same calls as the page's code.",
+      "setup": {"suite": "docs-settings", "picture": "configur_rows"},
+      "callouts": ["the choice Style", "the button Reset Speed", "the line Changes apply at once."],
+      "annotate": {"units": "frac", "marks": [{"box": [0.717, 0.183, 0.219, 0.136], "n": 1, "badge": "bottom"}, {"box": [0.279, 0.327, 0.215, 0.129], "n": 2, "badge": "bottom"}, {"box": [0.499, 0.327, 0.215, 0.129], "n": 3, "badge": "bottom"}]}
+    },
+    {
+      "id": "code-vendo-item-page",
+      "kind": "game",
+      "pages": ["code-vendo-item.md"],
+      "what": "In the Indoor Range: SPAWNR open on the page of My Mod's Target Plate in Tools and Toys, its picture drawn by TubeKit (not the blank card: the suite waits for the drawn picture), its name, its description, and Spawn.",
+      "setup": {"suite": "docs-vendo", "picture": "plate_page"},
+      "callouts": ["the drawn picture", "the name and the description", "Spawn"],
+      "annotate": {"units": "frac", "marks": [{"box": [0.113, 0.197, 0.568, 0.324], "n": 1, "badge": "left", "covers": "the top edge of the green bar right under the picture"}, {"box": [0.699, 0.201, 0.214, 0.051], "n": 2, "badge": "top"}, {"box": [0.118, 0.551, 0.158, 0.044]}, {"box": [0.634, 0.531, 0.044, 0.084], "n": 3, "badge": "right"}]}
+    },
+    {
+      "id": "code-vendo-item-spawned",
+      "kind": "game",
+      "pages": ["code-vendo-item.md"],
+      "what": "My Mod's Target Plate standing on the ground in front of the Indoor Range's VendO, after a press of Spawn on its page, from the player's side, a little above.",
+      "setup": {"suite": "docs-vendo", "picture": "plate_spawned"},
+      "callouts": [],
+      "annotate": {}
+    },
+    {
+      "id": "code-runtime-item-on-rail",
+      "kind": "game",
+      "pages": ["code-runtime-item.md"],
+      "what": "My Mod's Rail Lamp (built in code, code-runtime-item.md) on the top rail of a game M4A1 held level in the Indoor Range, switched on, from the rifle's right and ahead, so its lit lens shows.",
+      "setup": {"suite": "docs-vendo", "picture": "rail_lamp_on_rail"},
+      "callouts": [],
+      "annotate": {}
+    },
+    {
+      "id": "code-vendo-folders-folder",
+      "kind": "game",
+      "pages": ["code-vendo-folders.md"],
+      "what": "In the Indoor Range: SPAWNR open on the folder Tools and Toys, at the top of its grid, where its folders come first: the folder tile My Mod among them.",
+      "setup": {"suite": "docs-vendo-folders", "picture": "folder_tile"},
+      "callouts": ["the folder tile My Mod"],
+      "annotate": {"units": "frac", "marks": [{"box": [0.53, 0.49, 0.205, 0.191], "n": 1, "badge": "right"}]}
+    },
+    {
+      "id": "code-vendo-folders-inside",
+      "kind": "game",
+      "pages": ["code-vendo-folders.md"],
+      "what": "SPAWNR open on My Mod's folder (Tools and Toys > My Mod), after a press of its tile: the Target Plate's tile in it.",
+      "setup": {"suite": "docs-vendo-folders", "picture": "folder_open"},
+      "callouts": ["the Target Plate's tile"],
+      "annotate": {"units": "frac", "marks": [{"box": [0.321, 0.304, 0.208, 0.187], "n": 1, "badge": "right"}]}
+    },
+    {
+      "id": "code-vendo-buttons-main-page",
+      "kind": "game",
+      "pages": ["code-vendo-buttons.md"],
+      "what": "The Indoor Range's VendO on its first page, VENDOS: the game's five app buttons, then My Mod's MY MOD (orange) and MY SETTINGS (gray blue).",
+      "setup": {"suite": "docs-vendo-folders", "picture": "main_page"},
+      "callouts": ["MY MOD", "MY SETTINGS"],
+      "annotate": {"units": "frac", "marks": [{"box": [0.642, 0.461, 0.263, 0.124], "n": 1, "badge": "bottom"}, {"box": [0.096, 0.607, 0.263, 0.124], "n": 2, "badge": "right"}]}
+    },
+    {
+      "id": "code-sandbox-level-tile",
+      "kind": "game",
+      "pages": ["code-sandbox-level.md"],
+      "what": "The Hub's sandbox panel, its grid of levels with My Range's tile (no picture, Sandbox Scene under its name) after the game's levels. The suite pictures the panel's grid straight on and fails when the panel is not drawn on the desktop (see the suite's notes).",
+      "setup": {"suite": "docs-levels", "picture": "level_tile"},
+      "callouts": ["the tile My Range"],
+      "annotate": {"units": "frac", "marks": [{"box": [0.501, 0.664, 0.307, 0.253], "n": 1, "badge": "right"}]}
+    },
+    {
+      "id": "code-sandbox-level-inside",
+      "kind": "game",
+      "pages": ["code-sandbox-level.md"],
+      "what": "Inside My Range from its start point, at standing eye height: the green field and the row of posts going into the distance, under the level's sun.",
+      "setup": {"suite": "docs-levels", "picture": "level_inside"},
+      "callouts": [],
+      "annotate": {}
+    },
+    {
+      "id": "code-first-start-task-tile",
+      "kind": "game",
+      "pages": ["code-first-start-task.md"],
+      "what": "The Hub's sandbox panel while My Mod's first-start task runs: the last tile reads My Mod preparing, please wait... The suite shows the tile with the same text as the page's HubTileText (mod.Levels.ShowPreparingTile, the tile a task shows) and pictures the panel's grid.",
+      "setup": {"suite": "docs-levels", "picture": "task_tile"},
+      "callouts": ["the tile My Mod preparing, please wait..."],
+      "annotate": {"units": "frac", "marks": [{"box": [0.191, 0.664, 0.307, 0.254], "n": 1, "badge": "right"}]}
+    },
+    {
+      "id": "code-with-unity-profile",
+      "kind": "unity",
+      "pages": ["code-with-unity.md"],
+      "what": "The Rail Kit profile in a Properties window, scrolled to its end and cropped to its last fields: Code set to Own Source, Source Folder ModSource/RailKit, and Test Suite empty. DocShots sets the profile up for this shot (setup.code) and writes ModSource/RailKit/RailKit.cs beside Assets, then puts the profile back for the next shot.",
+      "setup": {"open": "properties", "target": "profile", "size": [520, 840], "code": "own-source", "scroll": "bottom"},
+      "callouts": ["Code", "Source Folder", "Test Suite"],
+      "annotate": {"units": "pt", "crop": [0, 598, 520, 83.3], "marks": [{"at": [195, 629], "n": 1}, {"at": [195, 648.5], "n": 2}, {"at": [195, 668], "n": 3}]}
+    },
+    {
+      "id": "level-first-scene",
+      "kind": "unity",
+      "pages": ["level-first.md"],
+      "what": "A Scene view of its own on the docs level as TubeKit > Create > Level makes it, from above and behind the start: the gray floor, the concrete and steel walls, the pillar, the green figure of the Player Start with its blue arrow, and the orange box of the VendO Place with its arrow. Nothing selected.",
+      "setup": {"open": "scene", "target": "level:Level", "level": "new", "view": [35, -30]},
+      "callouts": ["the Player Start's green figure", "the VendO Place's orange box"],
+      "annotate": {"units": "frac", "crop": [0.25, 0.2564, 0.4667, 0.3333], "marks": [{"arrow": [[0.5833, 0.5641], [0.51, 0.5256]], "n": 1}, {"arrow": [[0.375, 0.3846], [0.4667, 0.4423]], "n": 2}]}
+    },
+    {
+      "id": "level-first-inspector",
+      "kind": "unity",
+      "pages": ["level-first.md"],
+      "what": "The TubeKit Level inspector of Yard after level-first.md step 8, in a Properties window: Identity with ID Yard, Display Name Yard, the description, Picture set to Level Picture, then Sky and Light, Surfaces, Game, the Check and Take Picture buttons, and the line No problems. Test in Game in the TubeKit window loads the level in the game.",
+      "setup": {"open": "properties", "target": "level:Level:TubeKitLevel", "level": "yard", "size": [520, 840]},
+      "callouts": ["ID", "Display Name", "Description", "Picture", "Take Picture", "the line No problems."],
+      "annotate": {"units": "pt", "crop": [0, 0, 520, 646], "marks": [{"box": [213.0, 84.3, 304.0, 19.7], "n": 1, "badge": "left"}, {"box": [213.0, 104.3, 304.0, 17.7], "n": 2, "badge": "left"}, {"box": [17.0, 145.0, 500.0, 31.0], "n": 3, "badge": "br"}, {"box": [213.0, 199.0, 304.0, 18.3], "n": 4, "badge": "left"}, {"box": [252, 592, 264, 17], "n": 5, "badge": "right"}, {"box": [19, 619, 497, 17], "n": 6, "badge": "br"}]}
+    },
+    {
+      "id": "level-first-levels-list",
+      "kind": "unity",
+      "pages": ["level-first.md"],
+      "what": "The TubeKit window on Rail Kit with its Mod group open, after level-first.md step 11: TubeKit Version 1.0.0, and the Levels list with Level 1 set to the scene Level, its - button, and Add Scene and New Level under it. Crop to the Mod group from TubeKit Version to the Levels list.",
+      "setup": {"open": "tubekit-window", "target": "profile", "level": "in-profile", "size": [760, 840], "action": "build", "fields": true},
+      "callouts": ["TubeKit Version", "Level 1", "New Level"],
+      "annotate": {"units": "pt", "crop": [0, 335, 760, 150], "marks": [{"box": [205, 341, 538, 17], "n": 1, "badge": "left"}, {"box": [205.0, 441.0, 514.0, 18.3], "n": 2, "badge": "left"}, {"box": [390.0, 462.3, 353.0, 18.7], "n": 3, "badge": "right"}]}
+    },
+    {
+      "id": "level-first-test",
+      "kind": "unity",
+      "pages": ["level-first.md"],
+      "what": "The TubeKit window on Rail Kit with Yard in its Levels, after Test in Game passed: the line Test, the date, N passed, 0 failed., the test's pictures under it with levels_Yard_view and levels_Yard_sky among the items' pictures, and the PASS lines in the Output. DocShots presses Test in Game (setup.run test), which starts the game on the desktop for some minutes. Open the project through the C:\\RailKit link (shots.py unity --link) so the Output shows no folder of this PC.",
+      "setup": {"open": "tubekit-window", "target": "profile", "level": "in-profile", "size": [760, 840], "action": "build", "fields": false, "run": "test"},
+      "callouts": ["the test's line", "the picture levels_Yard_view"],
+      "annotate": {"units": "pt", "crop": [0, 0, 760, 412], "marks": [{"arrow": [[280, 273.5], [218, 273.5]], "n": 1}, {"box": [1.0, 287.4, 206.0, 124.6], "n": 2, "badge": "right"}]}
+    },
+    {
+      "id": "level-first-tile",
+      "kind": "game",
+      "pages": ["level-first.md"],
+      "what": "The Hub's sandbox panel, its grid of levels with Yard's tile after the game's levels: its picture and Sandbox Scene under its name. The level is tests\\docs\\shotmod\\items\\yard (tests\\docs\\make_docs_levels.py). Its picture is a flat sketch until make_docs_levels.py --picture copies in the Level Picture.png that DocShots drew for level-first-inspector.",
+      "setup": {"suite": "docs-levels-unity", "picture": "yard_tile"},
+      "callouts": ["the tile Yard"],
+      "annotate": {"units": "frac", "marks": [{"box": [0.5025, 0.6667, 0.3042, 0.2444], "n": 1, "badge": "right"}]}
+    },
+    {
+      "id": "level-first-in-game",
+      "kind": "game",
+      "pages": ["level-first.md"],
+      "what": "Inside Yard from the Player Start at standing eye height, facing as the player does: the floor, the concrete and the steel wall ahead, and the VendO at the left edge, under the blue sky. The pillar stands outside the frame, behind the VendO.",
+      "setup": {"suite": "docs-levels-unity", "picture": "yard_view"},
+      "callouts": [],
+      "annotate": {}
+    },
+    {
+      "id": "level-light-sky-and-light",
+      "kind": "unity",
+      "pages": ["level-light-sky-fog.md"],
+      "what": "The TubeKit Level inspector of Yard at dusk (level-light-sky-fog.md steps 2 to 5): Sky Color with Sky Color orange, Ambient Color with its dark blue Color and Intensity 1, Fog set to Fog with its orange Color and Density 0.02. Crop to the Sky and Light group.",
+      "setup": {"open": "properties", "target": "level:Level:TubeKitLevel", "level": "dusk", "size": [520, 840]},
+      "callouts": ["Sky and Sky Color", "Ambient, its Color, and Intensity", "Fog, its Color, and Density"],
+      "annotate": {"units": "pt", "crop": [0, 265, 520, 182], "marks": [{"box": [212.0, 284.0, 306.0, 39.6], "n": 1, "badge": "left"}, {"box": [212.0, 327.3, 306.0, 57.1], "n": 2, "badge": "left", "covers": "the lower edge of the color bar of the row above"}, {"box": [212, 384, 306, 61], "n": 3, "badge": "left"}]}
+    },
+    {
+      "id": "level-light-shadows-note",
+      "kind": "unity",
+      "pages": ["level-light-sky-fog.md"],
+      "what": "The bottom of the TubeKit Level inspector of Yard at dusk with the lamp's shadows on: its problems, the note The light on Point Light casts shadows. The game's shaders draw no shadows of a level's lights, so it shines without them. Scrolled to the end, cropped to the problems.",
+      "setup": {"open": "properties", "target": "level:Level:TubeKitLevel", "level": "lamp-shadows", "size": [520, 840], "scroll": "bottom"},
+      "callouts": ["the note about shadows"],
+      "annotate": {"units": "pt", "crop": [0, 625, 520, 90], "marks": [{"box": [16, 653, 494, 37], "n": 1, "badge": "bottom"}]}
+    },
+    {
+      "id": "level-light-dusk-in-game",
+      "kind": "game",
+      "pages": ["level-light-sky-fog.md"],
+      "what": "Inside Yard at dusk from the Player Start: the orange sky and fog, the walls lit low by the orange sun, and the lamp's pool of light on the steel wall. The level is tests\\docs\\shotmod\\items\\yard_dusk.",
+      "setup": {"suite": "docs-levels-dusk", "picture": "dusk_view"},
+      "callouts": [],
+      "annotate": {}
+    },
+    {
+      "id": "level-floors-surface",
+      "kind": "unity",
+      "pages": ["level-floors-colliders.md"],
+      "what": "The TubeKit Surface of the docs level's Steel Plate in a Properties window, its header TubeKit Surface: Surface MildSteel_10mm and the search button beside it. The search button is enabled only with a game content list in the project. Crop to the header and the TubeKit Surface.",
+      "setup": {"open": "properties", "target": "level:Level/Steel Plate:TubeKitSurface", "level": "plate", "size": [520, 300]},
+      "callouts": ["the search button beside Surface", "Surface"],
+      "annotate": {"units": "pt", "crop": [0, 0, 520, 100], "marks": [{"box": [489, 55, 29, 21], "n": 1, "badge": "bottom"}, {"box": [212.0, 55.0, 275.0, 21.0], "n": 2, "badge": "left"}]}
+    },
+    {
+      "id": "level-sound-game-group",
+      "kind": "unity",
+      "pages": ["level-sound-and-distance.md"],
+      "what": "The TubeKit Level inspector of Yard cropped to its Game group: Draw Distance 1000, Return To Hub on, and Gunshot Tail, Reverb, and Ambience empty.",
+      "setup": {"open": "properties", "target": "level:Level:TubeKitLevel", "level": "yard", "size": [520, 840]},
+      "callouts": ["Draw Distance", "Return To Hub", "Gunshot Tail, Reverb, and Ambience"],
+      "annotate": {"units": "pt", "crop": [0, 460, 520, 122], "marks": [{"box": [212, 480, 306, 21], "n": 1, "badge": "left"}, {"box": [212, 500, 20, 21], "n": 2, "badge": "right"}, {"box": [212, 520, 306, 61], "n": 3, "badge": "left"}]}
+    },
+    {
+      "id": "level-start-markers",
+      "kind": "unity",
+      "pages": ["level-start-and-vendo.md"],
+      "what": "A Scene view of its own on Yard from above and behind, framed on the two markers after level-start-and-vendo.md steps 2 and 4 (setup.levelFrame: the point and the Scene view's size): the Player Start's green figure 6 m back from the starter's start, its blue arrow toward the walls, and the VendO Place's orange box ahead of it at the left, its arrow toward the figure.",
+      "setup": {"open": "scene", "target": "level:Level", "level": "moved-start", "view": [60, 0], "levelFrame": [-1.2, 0.5, -4.6, 3.5]},
+      "callouts": ["the Player Start's figure", "its blue arrow", "the VendO Place"],
+      "annotate": {"units": "frac", "crop": [0.1667, 0.0897, 0.6333, 0.7308], "marks": [{"arrow": [[0.75, 0.7692], [0.6625, 0.6667]], "n": 1}, {"arrow": [[0.5167, 0.5128], [0.59, 0.5872]], "n": 2}, {"arrow": [[0.2, 0.4231], [0.31, 0.3359]], "n": 3}]}
+    },
+    {
+      "id": "level-checks-problems",
+      "kind": "unity",
+      "pages": ["level-checks.md"],
+      "what": "The bottom of the TubeKit Level inspector of Yard with no Player Start and no picture: the error The level has no TubeKit Player Start. Add one where the player stands when the level loads. with its button Add a player start, and the warning The level has no picture, ... with its button Take Picture. Scrolled to the end, cropped to the problems.",
+      "setup": {"open": "properties", "target": "level:Level:TubeKitLevel", "level": "broken", "size": [520, 840], "scroll": "bottom"},
+      "callouts": ["Add a player start", "Take Picture on the line about the picture"],
+      "annotate": {"units": "pt", "crop": [0, 590, 520, 100], "marks": [{"box": [399, 617, 119, 21], "n": 1, "badge": "left"}, {"box": [431, 645, 87, 21], "n": 2, "badge": "bottom"}]}
+    },
+    {
+      "id": "test-in-game-unity-window",
+      "kind": "unity",
+      "pages": ["test-in-game-unity.md"],
+      "what": "The TubeKit window on Rail Kit (four items, no level) after Test in Game passed: the line Test, the date, N passed, 0 failed., the rows of the test's pictures under it (Box, Crate, RailCover, RailCover_mounted, RailLight, RailLight_mounted, and the light's _on picture), and the Output with Passed: N checks. and the PASS lines. DocShots presses Test in Game (setup.run test). Open the project through the C:\\RailKit link (shots.py unity --link).",
+      "setup": {"open": "tubekit-window", "target": "profile", "size": [760, 840], "action": "build", "fields": false, "run": "test"},
+      "callouts": ["the test's line", "the pictures", "the PASS lines in the Output"],
+      "annotate": {"units": "pt", "crop": [0, 267, 640, 573], "max_width": 540, "marks": [{"arrow": [[320, 270], [222, 274]], "n": 1}, {"arrow": [[476, 642], [357, 547]], "n": 2}, {"arrow": [[150, 684], [52, 684]], "n": 3}]}
+    },
+    {
+      "id": "campaign-first-row",
+      "kind": "game",
+      "pages": ["campaign-about.md", "campaign-first.md"],
+      "what": "The campaign screen of the Hub's Facility panel, Select Campaign, whole: the game's campaign, Facility, first, then Deep Shift on TubeKit's plain banner with its one-line description. My Mod reads tests\\docs\\shotmod\\campaigns.json, the file of campaign-first.md.",
+      "setup": {"suite": "docs-campaigns", "picture": "campaign_row"},
+      "callouts": ["the row Deep Shift"],
+      "annotate": {"units": "frac", "marks": [{"box": [0.054, 0.392, 0.288, 0.106], "n": 1, "badge": "bottom"}]}
+    },
+    {
+      "id": "campaign-first-loadouts",
+      "kind": "game",
+      "pages": ["campaign-about.md", "campaign-first.md"],
+      "what": "Deep Shift picked on the campaign screen and its loadouts opened: the tile Breacher with Cost 1,500 in the game's own cost line, and the game's Scavenger, which shows no cost, with the game's own text.",
+      "setup": {"suite": "docs-campaigns", "picture": "loadouts"},
+      "callouts": ["Breacher and its price", "the Scavenger"],
+      "annotate": {"units": "frac", "crop": [0, 0, 1, 0.56], "marks": [{"box": [0.0483, 0.0904, 0.2942, 0.4044], "n": 1, "badge": "bottom"}, {"box": [0.3492, 0.0933, 0.2892, 0.3956], "n": 2, "badge": "bottom"}]}
+    },
+    {
+      "id": "campaign-check-seed-locked",
+      "kind": "game",
+      "pages": ["campaign-check-and-bake.md"],
+      "what": "The Facility panel's Free Play screen with Deep Shift picked under Select Campaign and 1 Upper Reach under Select Level: Level Seed shows 1804289383 and is locked.",
+      "setup": {"suite": "docs-campaigns", "picture": "seed_locked"},
+      "callouts": ["the seed box"],
+      "annotate": {"units": "frac", "marks": [{"box": [0.3717, 0.7259, 0.5642, 0.077], "n": 1, "badge": "right"}]}
+    },
+    {
+      "id": "gun-first-pistol-fired",
+      "kind": "game",
+      "pages": ["gun-first-pistol.md"],
+      "what": "The Rail Kit pistol held still in the Indoor Range after three shots from a full Rail Kit magazine (the package's own comes first), from its right side and a little behind, the slide where the model puts it. The suite fires it and checks three shots and three cases first.",
+      "setup": {"suite": "docs-guns", "picture": "pistol_fired"},
+      "callouts": [],
+      "annotate": {}
+    },
+    {
+      "id": "gun-first-pistol-part",
+      "kind": "unity",
+      "pages": ["gun-first-pistol.md"],
+      "what": "The TubeKit Part inspector of the sample pistol's Slide: Role Slide, and the line Stands for the template's G17Gen3_Slide. No Pivot line: the Action point places a slide. Needs the sheet of G17Gen3.",
+      "setup": {"open": "properties", "target": "item:Pistol/Slide:TubeKitPart", "size": [520, 300], "collapse": ["Transform", "BoxCollider", "MeshFilter", "MeshRenderer"], "sheets": ["G17Gen3"]},
+      "callouts": ["Role", "the line Stands for the template's ..."],
+      "annotate": {"units": "pt", "crop": [0, 0, 520, 100], "marks": [{"box": [210.7, 52.7, 307.3, 24.6], "n": 1, "badge": "top"}, {"arrow": [[268, 88], [218, 85]], "n": 2}]}
+    },
+    {
+      "id": "gun-first-pistol-page",
+      "kind": "game",
+      "pages": ["gun-first-pistol.md"],
+      "what": "In the Indoor Range: SPAWNR open on the Rail Kit pistol's page, in the folder of the game's G17, with its picture, its name, and Spawn.",
+      "setup": {"suite": "docs-guns", "picture": "pistol_page"},
+      "callouts": ["the pistol's page", "Spawn"],
+      "annotate": {"units": "frac", "marks": [{"box": [0.111, 0.197, 0.522, 0.408], "n": 1, "badge": "left", "covers": "the top pixels of the item names right under the page, which stay readable"}, {"box": [0.631, 0.529, 0.05, 0.083], "n": 2, "badge": "top"}]}
+    },
+    {
+      "id": "gun-rifle-scene",
+      "kind": "unity",
+      "pages": ["gun-rifle.md"],
+      "what": "The Scene view on the fixture's Rifle (the Rifle starter as it comes) with the M4A1's sheet drawn behind it: the receiver's box green, the M4A1's other parts gray, and its points as small named axes, muzzle among them. Needs the sheet of M4A1.",
+      "setup": {"open": "scene", "target": "item:Rifle", "view": [8, -90], "sheets": ["M4A1"], "tools": "hidden", "zoom": 0.75, "frame": "sheet"},
+      "callouts": ["the receiver's green box", "the gray boxes of the M4A1's hidden parts", "the M4A1's muzzle point"],
+      "annotate": {"units": "pt", "crop": [120, 166.7, 680, 180], "marks": [{"arrow": [[253.3, 176.7], [340, 191.3]], "n": 1}, {"box": [150.7, 252.7, 118.7, 56], "n": 2, "badge": "left", "covers": "the M4A1's gray wire boxes at the stock, drawn in the Scene view"}, {"arrow": [[723.3, 196.7], [648, 233.3]], "n": 3}]}
+    },
+    {
+      "id": "gun-rifle-fired",
+      "kind": "game",
+      "pages": ["gun-rifle.md"],
+      "what": "The Rail Kit rifle held still in the Indoor Range after three shots and a short burst from a full M4A1 magazine, from its right side. The suite checks the shots first.",
+      "setup": {"suite": "docs-guns", "picture": "rifle_fired"},
+      "callouts": [],
+      "annotate": {}
+    },
+    {
+      "id": "gun-pump-parts",
+      "kind": "unity",
+      "pages": ["gun-pump.md"],
+      "what": "The TubeKit Firearm inspector of the fixture's Shotgun (the shotgun): Template Model37, Hide Template Bound, Colliders Template, Slide Travel off, and Parts and Points listing ForeEnd: slide, each with the template's part in brackets. Needs the sheet of Model37.",
+      "setup": {"open": "properties", "target": "item:Shotgun:TubeKitFirearm", "size": [520, 840], "sheets": ["Model37"]},
+      "callouts": ["Template", "Hide Template on Bound and Colliders on Template", "Parts and Points"],
+      "annotate": {"units": "pt", "crop": [0, 0, 520, 526.7], "marks": [{"box": [210.7, 56.7, 307.3, 23.2], "n": 1, "badge": "left"}, {"box": [210.7, 100.0, 307.3, 40.1], "n": 2, "badge": "left"}, {"box": [12, 384.7, 174.7, 40], "n": 3, "badge": "right"}]}
+    },
+    {
+      "id": "gun-pump-scene",
+      "kind": "unity",
+      "pages": ["gun-pump.md"],
+      "what": "The Scene view on the fixture's Shotgun with the Model37 sheet drawn behind it, framed on the whole template (setup.frame sheet): the bound shapes' boxes green, every other part of the template orange (Hide Template Bound draws them). Needs the sheet of Model37.",
+      "setup": {"open": "scene", "target": "item:Shotgun", "view": [8, -90], "sheets": ["Model37"], "frame": "sheet", "tools": "hidden", "zoom": 0.75},
+      "callouts": ["the fore-end's green box", "the Model37's parts it still draws, orange"],
+      "annotate": {"units": "pt", "crop": [126.7, 200, 673.3, 120], "marks": [{"arrow": [[440, 290], [464, 257]], "n": 1}, {"box": [130.7, 208, 158, 104], "n": 2, "badge": "bl", "covers": "the Model37's orange wire boxes at the stock, drawn in the Scene view"}]}
+    },
+    {
+      "id": "gun-bolt-action-parts",
+      "kind": "unity",
+      "pages": ["gun-bolt-action.md"],
+      "what": "The TubeKit Firearm inspector of the fixture's BoltRifle (the bolt rifle): Template M24A1, Hide Template Bound, Colliders Template, Slide Travel off, and Parts and Points listing Bolt: bolt, Trigger: trigger, each with the template's part in brackets. Needs the sheet of M24A1.",
+      "setup": {"open": "properties", "target": "item:BoltRifle:TubeKitFirearm", "size": [520, 840], "sheets": ["M24A1"]},
+      "callouts": ["Template", "Hide Template on Bound and Colliders on Template", "Parts and Points"],
+      "annotate": {"units": "pt", "crop": [0, 0, 520, 543.3], "marks": [{"box": [210.7, 56.7, 307.3, 23.2], "n": 1, "badge": "left"}, {"box": [210.7, 100.0, 307.3, 40.7], "n": 2, "badge": "left"}, {"box": [12, 384.7, 174.7, 56], "n": 3, "badge": "right"}]}
+    },
+    {
+      "id": "gun-bolt-action-scene",
+      "kind": "unity",
+      "pages": ["gun-bolt-action.md"],
+      "what": "The Scene view on the fixture's BoltRifle with the M24A1 sheet drawn behind it, framed close on the bound shapes (setup.frame parts, the template's small moving parts): the bound shapes' boxes green, every other part of the template orange (Hide Template Bound draws them). Needs the sheet of M24A1.",
+      "setup": {"open": "scene", "target": "item:BoltRifle", "view": [8, -90], "sheets": ["M24A1"], "frame": "parts", "tools": "hidden", "zoom": 1.8},
+      "callouts": ["the bolt's green box", "the trigger's green box", "the M24A1's parts it still draws, orange"],
+      "annotate": {"units": "pt", "crop": [306.7, 133.3, 493.3, 240], "marks": [{"box": [340.0, 159.3, 120.6, 58.0], "n": 1, "badge": "right", "covers": "the M24A1's wire boxes, drawn in the Scene view around the shapes"}, {"box": [355.3, 224.7, 67.4, 132.7], "n": 2, "badge": "bottom", "covers": "the M24A1's wire boxes, drawn in the Scene view around the shapes"}, {"box": [502.7, 208, 168, 86], "n": 3, "badge": "right", "covers": "the M24A1's wire boxes, drawn in the Scene view around the shapes"}]}
+    },
+    {
+      "id": "gun-break-action-parts",
+      "kind": "unity",
+      "pages": ["gun-break-action.md"],
+      "what": "The TubeKit Firearm inspector of the fixture's BreakShotgun (the break shotgun): Template ThrowbackSingleShotgun_12Gauge, Hide Template Bound, Colliders Template, Slide Travel off, and Parts and Points listing Barrel: barrel, each with the template's part in brackets. Needs the sheet of ThrowbackSingleShotgun_12Gauge.",
+      "setup": {"open": "properties", "target": "item:BreakShotgun:TubeKitFirearm", "size": [520, 840], "sheets": ["ThrowbackSingleShotgun_12Gauge"]},
+      "callouts": ["Template", "Hide Template on Bound and Colliders on Template", "Parts and Points"],
+      "annotate": {"units": "pt", "crop": [0, 0, 520, 526.7], "marks": [{"box": [210.7, 56.7, 307.3, 23.3], "n": 1, "badge": "left"}, {"box": [210.7, 100.0, 307.3, 40.7], "n": 2, "badge": "left"}, {"box": [12, 384.7, 174.7, 40], "n": 3, "badge": "right"}]}
+    },
+    {
+      "id": "gun-break-action-scene",
+      "kind": "unity",
+      "pages": ["gun-break-action.md"],
+      "what": "The Scene view on the fixture's BreakShotgun with the ThrowbackSingleShotgun_12Gauge sheet drawn behind it, framed on the whole template (setup.frame sheet): the bound shapes' boxes green, every other part of the template orange (Hide Template Bound draws them). Needs the sheet of ThrowbackSingleShotgun_12Gauge.",
+      "setup": {"open": "scene", "target": "item:BreakShotgun", "view": [8, -90], "sheets": ["ThrowbackSingleShotgun_12Gauge"], "frame": "sheet", "tools": "hidden", "zoom": 0.75},
+      "callouts": ["the barrel's green box", "the template's parts it still draws, orange"],
+      "annotate": {"units": "pt", "crop": [126.7, 200, 673.3, 120], "marks": [{"arrow": [[440, 292], [470, 248]], "n": 1}, {"box": [128.7, 214.0, 158, 96.7], "n": 2, "badge": "bl", "covers": "the template's orange wire boxes at the stock, drawn in the Scene view"}]}
+    },
+    {
+      "id": "gun-rolling-block-parts",
+      "kind": "unity",
+      "pages": ["gun-rolling-block.md"],
+      "what": "The TubeKit Firearm inspector of the fixture's BlockRifle (the block rifle): Template RollingBlockRifle8x50, Hide Template Bound, Colliders Template, Slide Travel off, and Parts and Points listing BreechBlock: breech block, Hammer: hammer, each with the template's part in brackets. Needs the sheet of RollingBlockRifle8x50.",
+      "setup": {"open": "properties", "target": "item:BlockRifle:TubeKitFirearm", "size": [520, 840], "sheets": ["RollingBlockRifle8x50"]},
+      "callouts": ["Template", "Hide Template on Bound and Colliders on Template", "Parts and Points"],
+      "annotate": {"units": "pt", "crop": [0, 0, 520, 543.3], "marks": [{"box": [210.7, 56.7, 307.3, 23.2], "n": 1, "badge": "left"}, {"box": [210.7, 100.0, 307.3, 40.7], "n": 2, "badge": "left"}, {"box": [12, 384.7, 241.3, 56], "n": 3, "badge": "right"}]}
+    },
+    {
+      "id": "gun-rolling-block-scene",
+      "kind": "unity",
+      "pages": ["gun-rolling-block.md"],
+      "what": "The Scene view on the fixture's BlockRifle with the RollingBlockRifle8x50 sheet drawn behind it, framed close on the bound shapes (setup.frame parts, the template's small moving parts): the bound shapes' boxes green, every other part of the template orange (Hide Template Bound draws them). Needs the sheet of RollingBlockRifle8x50.",
+      "setup": {"open": "scene", "target": "item:BlockRifle", "view": [8, -90], "sheets": ["RollingBlockRifle8x50"], "frame": "parts", "tools": "hidden", "zoom": 1.8},
+      "callouts": ["the block's green box", "the hammer's green box", "the template's parts it still draws, orange"],
+      "annotate": {"units": "pt", "crop": [246.7, 173.3, 326.7, 253.3], "marks": [{"box": [384, 186, 104.7, 123.3], "n": 1, "badge": "right", "covers": "the template's wire boxes, drawn in the Scene view around the shapes"}, {"box": [312.7, 186, 78.7, 139.7], "n": 2, "badge": "left", "covers": "the template's wire boxes, drawn in the Scene view around the shapes"}, {"box": [337.3, 346.7, 56.7, 70.7], "n": 3, "badge": "right", "covers": "the template's wire boxes, drawn in the Scene view around the shapes"}]}
+    },
+    {
+      "id": "gun-revolver-parts",
+      "kind": "unity",
+      "pages": ["gun-revolver.md"],
+      "what": "The TubeKit Firearm inspector of the fixture's Revolver (the revolver): Template PythonRevolver, Hide Template Bound, Colliders Template, Slide Travel off, and Parts and Points listing Cylinder: cylinder, Hammer: hammer, Trigger: trigger, each with the template's part in brackets. Needs the sheet of PythonRevolver.",
+      "setup": {"open": "properties", "target": "item:Revolver:TubeKitFirearm", "size": [520, 840], "sheets": ["PythonRevolver"]},
+      "callouts": ["Template", "Hide Template on Bound and Colliders on Template", "Parts and Points"],
+      "annotate": {"units": "pt", "crop": [0, 0, 520, 560], "marks": [{"box": [210.7, 56.7, 307.3, 23.2], "n": 1, "badge": "left"}, {"box": [210.7, 100.0, 307.3, 40.7], "n": 2, "badge": "left"}, {"box": [12, 384.7, 174.7, 72], "n": 3, "badge": "right"}]}
+    },
+    {
+      "id": "gun-revolver-scene",
+      "kind": "unity",
+      "pages": ["gun-revolver.md"],
+      "what": "The Scene view on the fixture's Revolver with the PythonRevolver sheet drawn behind it, framed close on the bound shapes (setup.frame parts, the template's small moving parts): the bound shapes' boxes green, every other part of the template orange (Hide Template Bound draws them). Needs the sheet of PythonRevolver.",
+      "setup": {"open": "scene", "target": "item:Revolver", "view": [8, -90], "sheets": ["PythonRevolver"], "frame": "parts", "tools": "hidden", "zoom": 1.8},
+      "callouts": ["the cylinder's green box", "the hammer's green box", "the Python's parts it still draws, orange"],
+      "annotate": {"units": "pt", "crop": [200, 153.3, 600, 300], "marks": [{"box": [396, 190.7, 89.3, 85.3], "n": 1, "badge": "bottom", "covers": "the Python's wire boxes, drawn in the Scene view around the shapes"}, {"box": [316.7, 182.7, 72.7, 101.3], "n": 2, "badge": "top", "covers": "the Python's wire boxes, drawn in the Scene view around the shapes"}, {"box": [482.7, 166, 253.3, 83.3], "n": 3, "badge": "bottom", "covers": "the Python's wire boxes, drawn in the Scene view around the shapes"}]}
+    },
+    {
+      "id": "gun-pump-open",
+      "kind": "game",
+      "pages": ["gun-pump.md"],
+      "what": "The Rail Kit shotgun (Model37, its fore-end a plain box bound as the slide) held level in the Indoor Range, its fore-end drawn back after a dry pull let it go, from its right side. The suite checks the fore-end moved before the picture, then loads, closes, and fires it.",
+      "setup": {"suite": "docs-guns", "picture": "pump_open"},
+      "callouts": [],
+      "annotate": {}
+    },
+    {
+      "id": "gun-bolt-action-open",
+      "kind": "game",
+      "pages": ["gun-bolt-action.md"],
+      "what": "The Rail Kit bolt rifle (M24A1, its bolt and trigger plain boxes) held level in the Indoor Range with its bolt open, from its right side. The suite checks the bolt moved before the picture, then loads, closes, and fires it.",
+      "setup": {"suite": "docs-guns", "picture": "bolt_open"},
+      "callouts": [],
+      "annotate": {}
+    },
+    {
+      "id": "gun-break-action-open",
+      "kind": "game",
+      "pages": ["gun-break-action.md"],
+      "what": "The Rail Kit break shotgun (ThrowbackSingleShotgun_12Gauge, its barrel a plain box) held level in the Indoor Range broken open, from its right side, its barrels (a body of their own once open) framed with it. The suite checks the barrel box tipped before the picture, then loads, closes, and fires it.",
+      "setup": {"suite": "docs-guns", "picture": "break_open"},
+      "callouts": [],
+      "annotate": {}
+    },
+    {
+      "id": "gun-rolling-block-open",
+      "kind": "game",
+      "pages": ["gun-rolling-block.md"],
+      "what": "The Rail Kit block rifle (RollingBlockRifle8x50, its block and hammer plain boxes) held level in the Indoor Range, hammer back and block rolled open, from its right side, framed close on the block and the hammer. The suite checks the block box turned before the picture, then loads, closes, and fires it.",
+      "setup": {"suite": "docs-guns", "picture": "block_open"},
+      "callouts": [],
+      "annotate": {}
+    },
+    {
+      "id": "gun-revolver-open",
+      "kind": "game",
+      "pages": ["gun-revolver.md"],
+      "what": "The Rail Kit revolver (PythonRevolver, its cylinder a plain cylinder) held level in the Indoor Range with its cylinder swung out and six rounds in it, from its left side, where the cylinder swings. The suite checks the cylinder moved and the rounds went in before the picture, then closes and fires it.",
+      "setup": {"suite": "docs-guns", "picture": "revolver_open"},
+      "callouts": [],
+      "annotate": {}
+    },
+    {
+      "id": "gun-magazine-stack-scene",
+      "kind": "unity",
+      "pages": ["gun-magazine.md"],
+      "what": "The Scene view on the sample magazine (the Magazine starter) with the GPistol_9mm_17rd_Magazine sheet drawn behind it: the top round's box and the line of the stack, the magazine's Body and Base in front. Needs the sheet of GPistol_9mm_17rd_Magazine.",
+      "setup": {"open": "scene", "target": "item:Magazine", "view": [5, -90], "sheets": ["GPistol_9mm_17rd_Magazine"], "tools": "hidden", "zoom": 0.9, "frame": "sheet"},
+      "callouts": ["the top round", "the line of the stack"],
+      "annotate": {"units": "pt", "crop": [286.7, 13.3, 226.7, 466.7], "marks": [{"box": [345.3, 59.3, 69.3, 25.3], "n": 1, "badge": "right", "covers": "the magazine's wire boxes, drawn in the Scene view"}, {"box": [345.3, 83.3, 49.3, 112], "n": 2, "badge": "right", "covers": "the magazine's wire boxes, drawn in the Scene view"}]}
+    },
+    {
+      "id": "gun-magazine-inspector",
+      "kind": "unity",
+      "pages": ["gun-magazine.md"],
+      "what": "The TubeKit Magazine inspector of the sample magazine with its sheet made: Template, Fit (template's), Mass, Capacity and Visible Rounds off with the template's numbers, Hide Template Auto, Follower, Spring, Own Stack off, Colliders, Calibers (template's), and the Template Sheet group. Needs the sheet of GPistol_9mm_17rd_Magazine.",
+      "setup": {"open": "properties", "target": "item:Magazine:TubeKitMagazine", "size": [520, 840], "sheets": ["GPistol_9mm_17rd_Magazine"]},
+      "callouts": ["Fit", "Capacity and Visible Rounds", "Hide Template", "Own Stack"],
+      "annotate": {"units": "pt", "crop": [0, 0, 520, 426.7], "marks": [{"at": [194.7, 90.6], "n": 1}, {"at": [346.6, 139.3], "n": 2}, {"at": [194.7, 169.3], "n": 3}, {"box": [209.3, 217.4, 25.3, 20.7], "n": 4, "badge": "right"}]}
+    },
+    {
+      "id": "gun-magazine-seated",
+      "kind": "game",
+      "pages": ["gun-magazine.md"],
+      "what": "The Rail Kit magazine seated in a game G17Gen3 held level in the Indoor Range, from the gun's left side and below, so the magazine's base shows under the grip. The suite checks it seated first.",
+      "setup": {"suite": "docs-guns", "picture": "magazine_seated"},
+      "callouts": [],
+      "annotate": {}
+    },
+    {
+      "id": "gun-round-inspector",
+      "kind": "unity",
+      "pages": ["gun-round.md"],
+      "what": "The TubeKit Round inspector of the sample round with its sheet made and Velocity Scale turned on at 1.1 (setup.set, put back after the shot), the other values off with the template's numbers, Own Projectile off. Needs the sheet of Round_9x19mm_FMJ_115gr.",
+      "setup": {"open": "properties", "target": "item:Round:TubeKitRound", "size": [520, 840], "sheets": ["Round_9x19mm_FMJ_115gr"], "set": {"TubeKitRound.velocityScale.set": true, "TubeKitRound.velocityScale.value": 1.1}},
+      "callouts": ["Velocity Scale with its switch on", "Own Projectile"],
+      "annotate": {"units": "pt", "crop": [0, 0, 520, 513.3], "marks": [{"box": [209.3, 300.7, 308.7, 22.1], "n": 1, "badge": "left"}, {"box": [209.3, 398.7, 25.3, 25.3], "n": 2, "badge": "right"}]}
+    },
+    {
+      "id": "gun-own-cartridge-definitions",
+      "kind": "unity",
+      "pages": ["gun-own-cartridge.md"],
+      "what": "The Rail Kit profile in a Properties window, cropped to its Definitions list with the two lines of gun-own-cartridge.md: Kind Caliber, ID Long9, Display Name 9x21 Long, Template RoundType_9x19mmParabellum, and Kind Magazine Fit, ID Long9Fit, Display Name 9x21 Long Magazine, Template RC_Magazine_GPistol_9mm_FullSize. DocShots adds them for the shot (setup.definitions) and takes them out after it. The Template search buttons are enabled only with a game content list in the dev project.",
+      "setup": {"open": "properties", "target": "profile", "size": [520, 840], "definitions": "long9"},
+      "callouts": ["Kind and its list", "ID", "Template and its search button"],
+      "annotate": {"units": "pt", "crop": [0, 466.7, 520, 213.3], "marks": [{"at": [18.7, 505.7], "n": 1}, {"at": [516.7, 506.7], "n": 2}, {"at": [515.4, 549.0], "n": 3}]}
+    },
+    {
+      "id": "gun-parts-points-well",
+      "kind": "unity",
+      "pages": ["gun-parts-and-points.md"],
+      "what": "The Scene view on a copy of the sample pistol with a Well point under the grip and a Well Entry point 32 mm below it along the well's y axis (setup.well), the Well Entry selected: the path line with its arrow into the well, a tick every 10 mm, and its label 32 mm, 0.0 degrees. Frame on the grip and the two points.",
+      "setup": {"open": "scene", "target": "item:Pistol", "select": "item:Pistol/Well Entry", "view": [0, -90], "well": true, "tools": "hidden", "zoom": 0.8},
+      "callouts": ["the Well Entry's axes", "the path, its ticks, and its length", "the Well point's axes"],
+      "annotate": {"units": "pt", "crop": [226.7, 80, 546.7, 373.3], "marks": [{"arrow": [[250, 360], [268, 328]], "n": 1}, {"box": [269.3, 257.3, 24, 64.0], "n": 2, "badge": "left", "covers": "the grip's edges in the Scene view, beside the path"}, {"box": [310.7, 184.6, 42.7, 28.7], "n": 3, "badge": "left"}]}
+    }
+  ]
+}

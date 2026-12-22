@@ -78,7 +78,6 @@ commands, and where everything else is. Read it whole before writing code. Then 
 | [PORTING_H3VR.md](PORTING_H3VR.md) | How do I bring a mod from the first game, H3VR? |
 | [GAMEAPI.md](GAMEAPI.md) | Which game class or method do I patch when TubeKit has no call? |
 | [EXAMPLES.md](EXAMPLES.md) | Which real mods show this working? |
-| [DESIGN.md](DESIGN.md) | How does TubeKit work inside, and what does each module promise? |
 | [CHANGES.md](CHANGES.md) | What did each TubeKit version add, and which version brought a call or a package field? |
 | RETUBED's [modding guide](https://github.com/TimBuckrue/RETUBED/blob/main/docs/MODDING.md) | Plain BepInEx plugins, the console and logs, shader bundles in Unity, the Mods page's zip rules. |
 

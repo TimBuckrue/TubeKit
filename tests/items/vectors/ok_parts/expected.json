@@ -1,0 +1,12 @@
+{
+  "package": "ok",
+  "items": [
+    "TestLaserBlock",
+    "TestReflexSight",
+    "TestScope",
+    "TestMountCube",
+    "DovetailPistol"
+  ],
+  "skipped": {},
+  "warnings": 0
+}

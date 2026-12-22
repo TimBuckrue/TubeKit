@@ -1,0 +1,9 @@
+{
+  "name": "TubeKit.Unity",
+  "rootNamespace": "TubeKit.Unity",
+  "references": [],
+  "includePlatforms": [],
+  "excludePlatforms": [],
+  "allowUnsafeCode": false,
+  "autoReferenced": true
+}

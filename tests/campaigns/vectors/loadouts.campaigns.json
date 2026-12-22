@@ -1,0 +1,202 @@
+{
+  "format": "tubekit.campaigns",
+  "version": 1,
+  "minReader": 1,
+  "producer": "written by hand",
+  "campaigns": [
+    {
+      "id": "Lo",
+      "name": "Lo name",
+      "loadouts": [
+        {
+          "id": "Rich",
+          "name": "Rich",
+          "price": {
+            "money": 1500,
+            "metal": 70
+          }
+        },
+        {
+          "id": "Both",
+          "name": "Both",
+          "randomized": true,
+          "items": [
+            {
+              "item": "G17Gen3"
+            }
+          ]
+        },
+        {
+          "id": "BadItem",
+          "name": "BadItem",
+          "items": [
+            {
+              "item": "own:Hot 9"
+            }
+          ]
+        },
+        {
+          "id": "BadPath",
+          "name": "BadPath",
+          "items": [
+            {
+              "item": "Item\\Belt"
+            }
+          ]
+        },
+        {
+          "id": "BadId",
+          "name": "BadId",
+          "items": [
+            {
+              "item": "extref://Footlong/Item"
+            }
+          ]
+        },
+        {
+          "id": "Zero",
+          "name": "Zero",
+          "items": [
+            {
+              "item": "G17Gen3",
+              "count": 0
+            }
+          ]
+        },
+        {
+          "id": "Hundred",
+          "name": "Hundred",
+          "items": [
+            {
+              "item": "G17Gen3",
+              "count": 100
+            }
+          ]
+        },
+        {
+          "id": "NoName",
+          "name": "  "
+        },
+        {
+          "id": "Neg",
+          "name": "Neg",
+          "price": -1
+        },
+        {
+          "id": "Frac",
+          "name": "Frac",
+          "price": 1.5
+        },
+        {
+          "id": "PriceList",
+          "name": "PriceList",
+          "price": [
+            1
+          ]
+        },
+        {
+          "id": "MoneyObj",
+          "name": "MoneyObj",
+          "price": {
+            "money": 100
+          }
+        }
+      ],
+      "stages": [
+        {
+          "level": "FLevel_Bunker1_UpperReach"
+        }
+      ]
+    },
+    {
+      "id": "Lo2",
+      "name": "Lo2 name",
+      "loadouts": [
+        {
+          "game": "FLoadout_0_Scavenger",
+          "name": "Renamed",
+          "items": []
+        },
+        {
+          "game": "FLoadout_0_Scavenger"
+        },
+        {
+          "game": "Not a name"
+        },
+        {
+          "name": "NoId"
+        },
+        {
+          "id": "Keep",
+          "name": "Keep",
+          "price": 100,
+          "items": [
+            {
+              "item": "G17Gen3",
+              "count": 99,
+              "slot": 1
+            }
+          ],
+          "picture": "missing_pic.png"
+        },
+        {
+          "id": "Gif",
+          "name": "Gif",
+          "picture": "kit.gif"
+        },
+        7,
+        {
+          "id": "Meat",
+          "name": "Meat",
+          "price": {
+            "meat": 10
+          }
+        },
+        {
+          "game": "FLoadout_1_Maintenance",
+          "price": {
+            "mustard": 5
+          }
+        },
+        {
+          "id": "Text",
+          "name": "Text",
+          "price": "1500"
+        },
+        {
+          "id": "Big",
+          "name": "Big",
+          "price": 2147483648
+        },
+        {
+          "id": "FreeZero",
+          "name": "FreeZero",
+          "price": 0
+        }
+      ],
+      "stages": [
+        {
+          "level": "FLevel_Bunker1_UpperReach"
+        }
+      ]
+    },
+    {
+      "id": "NoneLeft",
+      "name": "NoneLeft name",
+      "loadouts": [
+        {
+          "id": "X",
+          "name": "X",
+          "price": {
+            "mustard": 99999
+          }
+        }
+      ],
+      "stages": [
+        {
+          "level": "FLevel_Bunker1_UpperReach"
+        }
+      ]
+    }
+  ]
+}

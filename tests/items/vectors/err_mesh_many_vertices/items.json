@@ -1,0 +1,151 @@
+{
+  "format": "tubekit.items",
+  "version": 1,
+  "producer": "make_vectors.py",
+  "source": "made up for TubeKit's tests",
+  "materials": [
+    {
+      "id": "Gray",
+      "base": "tex/gray.f45t",
+      "normal": "tex/flat_n.f45t",
+      "packed": "tex/orm.f45t",
+      "color": [
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "Dark",
+      "base": "tex/gray.f45t",
+      "color": [
+        0.3,
+        0.3,
+        0.32
+      ],
+      "roughness": 0.4,
+      "metal": 0.8
+    },
+    {
+      "id": "Glow",
+      "color": [
+        1,
+        0.93,
+        0.62,
+        1
+      ],
+      "blend": "additive"
+    }
+  ],
+  "meshes": [
+    {
+      "id": 0,
+      "name": "Cube",
+      "off": 0,
+      "len": 648,
+      "v": 70000,
+      "i": 36,
+      "flags": 5,
+      "sub": [
+        [
+          0,
+          36
+        ]
+      ],
+      "bounds": [
+        -0.05,
+        -0.05,
+        -0.05,
+        0.05,
+        0.05,
+        0.05
+      ]
+    },
+    {
+      "id": 1,
+      "name": "RailBlock",
+      "off": 656,
+      "len": 648,
+      "v": 24,
+      "i": 36,
+      "flags": 5,
+      "sub": [
+        [
+          0,
+          36
+        ]
+      ],
+      "bounds": [
+        -0.015,
+        0.0,
+        -0.05,
+        0.015,
+        0.03,
+        0.05
+      ]
+    }
+  ],
+  "sounds": [
+    {
+      "id": "click",
+      "file": "sfx/click.wav"
+    }
+  ],
+  "items": [
+    {
+      "id": "TestCube",
+      "kind": "prop",
+      "name": "Test Cube",
+      "mass": 0.5,
+      "drag": 0.05,
+      "nodes": [
+        {
+          "name": "Body",
+          "mesh": 0,
+          "materials": [
+            "Gray"
+          ],
+          "colliders": [
+            {
+              "shape": "box",
+              "size": [
+                0.1,
+                0.1,
+                0.1
+              ],
+              "surface": "WoodSpruce_48mm"
+            }
+          ]
+        }
+      ],
+      "grab": {
+        "distance": true,
+        "points": [
+          {
+            "name": "Grip",
+            "node": "Body",
+            "copyFrom": "LootItem_JuiceGlass",
+            "pos": [
+              0,
+              0,
+              0
+            ]
+          }
+        ]
+      },
+      "sounds": {
+        "impact": "click"
+      },
+      "vendo": {
+        "name": "Test Cube",
+        "type": "misc",
+        "folders": [
+          "path:Tools and Toys/TubeKit Tests",
+          "game:ToolsAndToys"
+        ],
+        "description": "A made-up cube for TubeKit's tests."
+      }
+    }
+  ]
+}

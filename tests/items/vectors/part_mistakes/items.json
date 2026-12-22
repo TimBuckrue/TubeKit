@@ -1,0 +1,7635 @@
+{
+  "format": "tubekit.items",
+  "version": 6,
+  "producer": "make_vectors.py",
+  "source": "made up for TubeKit's tests",
+  "minReader": 6,
+  "materials": [
+    {
+      "id": "Gray",
+      "base": "tex/gray.f45t",
+      "normal": "tex/flat_n.f45t",
+      "packed": "tex/orm.f45t",
+      "color": [
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "Dark",
+      "base": "tex/gray.f45t",
+      "color": [
+        0.3,
+        0.3,
+        0.32
+      ],
+      "roughness": 0.4,
+      "metal": 0.8
+    },
+    {
+      "id": "Glow",
+      "color": [
+        1,
+        0.93,
+        0.62,
+        1
+      ],
+      "blend": "additive"
+    },
+    {
+      "id": "Brass",
+      "color": [
+        0.78,
+        0.6,
+        0.3
+      ],
+      "roughness": 0.3,
+      "metal": 1.0
+    },
+    {
+      "id": "Copper",
+      "color": [
+        0.72,
+        0.45,
+        0.3
+      ],
+      "roughness": 0.35,
+      "metal": 1.0
+    },
+    {
+      "id": "Polymer",
+      "color": [
+        0.08,
+        0.08,
+        0.09
+      ],
+      "roughness": 0.7
+    },
+    {
+      "id": "Steel",
+      "color": [
+        0.3,
+        0.3,
+        0.32
+      ],
+      "roughness": 0.4,
+      "metal": 0.9
+    }
+  ],
+  "meshes": [
+    {
+      "id": 0,
+      "name": "Cube",
+      "off": 0,
+      "len": 648,
+      "v": 24,
+      "i": 36,
+      "flags": 5,
+      "sub": [
+        [
+          0,
+          36
+        ]
+      ],
+      "bounds": [
+        -0.05,
+        -0.05,
+        -0.05,
+        0.05,
+        0.05,
+        0.05
+      ]
+    },
+    {
+      "id": 1,
+      "name": "RailBlock",
+      "off": 656,
+      "len": 648,
+      "v": 24,
+      "i": 36,
+      "flags": 5,
+      "sub": [
+        [
+          0,
+          36
+        ]
+      ],
+      "bounds": [
+        -0.015,
+        0.0,
+        -0.05,
+        0.015,
+        0.03,
+        0.05
+      ]
+    },
+    {
+      "id": 2,
+      "name": "Case",
+      "off": 1312,
+      "len": 648,
+      "v": 24,
+      "i": 36,
+      "flags": 5,
+      "sub": [
+        [
+          0,
+          36
+        ]
+      ],
+      "bounds": [
+        -0.00495,
+        -0.00495,
+        -0.0095,
+        0.00495,
+        0.00495,
+        0.0095
+      ]
+    },
+    {
+      "id": 3,
+      "name": "Bullet",
+      "off": 1968,
+      "len": 648,
+      "v": 24,
+      "i": 36,
+      "flags": 5,
+      "sub": [
+        [
+          0,
+          36
+        ]
+      ],
+      "bounds": [
+        -0.0045,
+        -0.0045,
+        -0.00775,
+        0.0045,
+        0.0045,
+        0.00775
+      ]
+    },
+    {
+      "id": 4,
+      "name": "Frame",
+      "off": 2624,
+      "len": 648,
+      "v": 24,
+      "i": 36,
+      "flags": 5,
+      "sub": [
+        [
+          0,
+          36
+        ]
+      ],
+      "bounds": [
+        -0.015,
+        -0.06,
+        -0.09,
+        0.015,
+        0.06,
+        0.09
+      ]
+    },
+    {
+      "id": 5,
+      "name": "Slide",
+      "off": 3280,
+      "len": 648,
+      "v": 24,
+      "i": 36,
+      "flags": 5,
+      "sub": [
+        [
+          0,
+          36
+        ]
+      ],
+      "bounds": [
+        -0.013,
+        -0.015,
+        -0.093,
+        0.013,
+        0.015,
+        0.093
+      ]
+    },
+    {
+      "id": 6,
+      "name": "Barrel",
+      "off": 3936,
+      "len": 648,
+      "v": 24,
+      "i": 36,
+      "flags": 5,
+      "sub": [
+        [
+          0,
+          36
+        ]
+      ],
+      "bounds": [
+        -0.006,
+        -0.006,
+        -0.057,
+        0.006,
+        0.006,
+        0.057
+      ]
+    },
+    {
+      "id": 7,
+      "name": "MagBody",
+      "off": 4592,
+      "len": 648,
+      "v": 24,
+      "i": 36,
+      "flags": 5,
+      "sub": [
+        [
+          0,
+          36
+        ]
+      ],
+      "bounds": [
+        -0.011,
+        -0.08,
+        -0.017,
+        0.011,
+        0.08,
+        0.017
+      ]
+    },
+    {
+      "id": 8,
+      "name": "Follower",
+      "off": 5248,
+      "len": 648,
+      "v": 24,
+      "i": 36,
+      "flags": 5,
+      "sub": [
+        [
+          0,
+          36
+        ]
+      ],
+      "bounds": [
+        -0.01,
+        -0.003,
+        -0.015,
+        0.01,
+        0.003,
+        0.015
+      ]
+    },
+    {
+      "id": 9,
+      "name": "TwoParts",
+      "off": 5904,
+      "len": 648,
+      "v": 24,
+      "i": 36,
+      "flags": 5,
+      "sub": [
+        [
+          0,
+          18
+        ],
+        [
+          18,
+          18
+        ]
+      ],
+      "bounds": [
+        -0.00495,
+        -0.00495,
+        -0.0095,
+        0.00495,
+        0.00495,
+        0.0095
+      ]
+    }
+  ],
+  "sounds": [
+    {
+      "id": "click",
+      "file": "sfx/click.wav"
+    }
+  ],
+  "definitions": [
+    {
+      "kind": "mountType",
+      "id": "TestDovetail",
+      "name": "Test Dovetail",
+      "template": "1913Rail"
+    }
+  ],
+  "items": [
+    {
+      "id": "FineParts",
+      "kind": "attachment",
+      "name": "Test Rail Block",
+      "mass": 0.2,
+      "drag": 0.1,
+      "angularDrag": 0.05,
+      "nodes": [
+        {
+          "name": "Body",
+          "mesh": 1,
+          "materials": [
+            "Dark"
+          ],
+          "castShadows": false,
+          "colliders": [
+            {
+              "shape": "box",
+              "center": [
+                0,
+                0.015,
+                0
+              ],
+              "size": [
+                0.03,
+                0.03,
+                0.1
+              ],
+              "surface": "MildSteel_10mm"
+            }
+          ]
+        },
+        {
+          "name": "RailPoint",
+          "role": "attachPoint"
+        },
+        {
+          "name": "Sensor",
+          "role": "mountTrigger",
+          "pos": [
+            0,
+            0.005,
+            0
+          ],
+          "colliders": [
+            {
+              "shape": "box",
+              "size": [
+                0.03,
+                0.02,
+                0.1
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Front",
+          "parent": "Body",
+          "role": "muzzle",
+          "pos": [
+            0,
+            0.015,
+            0.05
+          ]
+        },
+        {
+          "name": "Emitter",
+          "parent": "Body",
+          "pos": [
+            0,
+            0.015,
+            0.05
+          ],
+          "laser": {
+            "copyFrom": "Laser_Nstar",
+            "color": [
+              2,
+              0,
+              0
+            ],
+            "range": 80,
+            "on": true
+          }
+        }
+      ],
+      "grab": {
+        "distance": true,
+        "twoHanded": false,
+        "points": [
+          {
+            "name": "Grip",
+            "node": "Body",
+            "copyFrom": "Laser_Nstar",
+            "copyPoint": "_MainGrip",
+            "pos": [
+              0,
+              0.03,
+              -0.03
+            ],
+            "rot": [
+              0.38268343,
+              0,
+              0,
+              0.92387953
+            ]
+          }
+        ]
+      },
+      "attachment": {
+        "kind": "laserlight",
+        "mounts": [
+          "own:TestDovetail"
+        ],
+        "railFootprint": [
+          -0.05,
+          0.05
+        ],
+        "railSoundsFrom": "Laser_Nstar"
+      },
+      "sounds": {
+        "attach": "click",
+        "detach": "click"
+      },
+      "vendo": {
+        "name": "Test Rail Block",
+        "type": "attachment",
+        "folders": [
+          "item:Laser_Nstar",
+          "game:ToolsAndToys"
+        ],
+        "description": "A made-up rail block for TubeKit's tests.",
+        "related": [
+          "Laser_Nstar"
+        ]
+      }
+    },
+    {
+      "id": "LaserNotObject",
+      "kind": "attachment",
+      "name": "Test Rail Block",
+      "mass": 0.2,
+      "drag": 0.1,
+      "angularDrag": 0.05,
+      "nodes": [
+        {
+          "name": "Body",
+          "mesh": 1,
+          "materials": [
+            "Dark"
+          ],
+          "castShadows": false,
+          "colliders": [
+            {
+              "shape": "box",
+              "center": [
+                0,
+                0.015,
+                0
+              ],
+              "size": [
+                0.03,
+                0.03,
+                0.1
+              ],
+              "surface": "MildSteel_10mm"
+            }
+          ]
+        },
+        {
+          "name": "RailPoint",
+          "role": "attachPoint"
+        },
+        {
+          "name": "Sensor",
+          "role": "mountTrigger",
+          "pos": [
+            0,
+            0.005,
+            0
+          ],
+          "colliders": [
+            {
+              "shape": "box",
+              "size": [
+                0.03,
+                0.02,
+                0.1
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Front",
+          "parent": "Body",
+          "role": "muzzle",
+          "pos": [
+            0,
+            0.015,
+            0.05
+          ]
+        },
+        {
+          "name": "Emitter",
+          "parent": "Body",
+          "pos": [
+            0,
+            0.015,
+            0.05
+          ],
+          "laser": 5
+        }
+      ],
+      "grab": {
+        "distance": true,
+        "twoHanded": false,
+        "points": [
+          {
+            "name": "Grip",
+            "node": "Body",
+            "copyFrom": "Laser_Nstar",
+            "copyPoint": "_MainGrip",
+            "pos": [
+              0,
+              0.03,
+              -0.03
+            ],
+            "rot": [
+              0.38268343,
+              0,
+              0,
+              0.92387953
+            ]
+          }
+        ]
+      },
+      "attachment": {
+        "kind": "laserlight",
+        "mounts": [
+          "own:TestDovetail"
+        ],
+        "railFootprint": [
+          -0.05,
+          0.05
+        ],
+        "railSoundsFrom": "Laser_Nstar"
+      },
+      "sounds": {
+        "attach": "click",
+        "detach": "click"
+      },
+      "vendo": {
+        "name": "Test Rail Block",
+        "type": "attachment",
+        "folders": [
+          "item:Laser_Nstar",
+          "game:ToolsAndToys"
+        ],
+        "description": "A made-up rail block for TubeKit's tests.",
+        "related": [
+          "Laser_Nstar"
+        ]
+      }
+    },
+    {
+      "id": "LaserCopyFromEmpty",
+      "kind": "attachment",
+      "name": "Test Rail Block",
+      "mass": 0.2,
+      "drag": 0.1,
+      "angularDrag": 0.05,
+      "nodes": [
+        {
+          "name": "Body",
+          "mesh": 1,
+          "materials": [
+            "Dark"
+          ],
+          "castShadows": false,
+          "colliders": [
+            {
+              "shape": "box",
+              "center": [
+                0,
+                0.015,
+                0
+              ],
+              "size": [
+                0.03,
+                0.03,
+                0.1
+              ],
+              "surface": "MildSteel_10mm"
+            }
+          ]
+        },
+        {
+          "name": "RailPoint",
+          "role": "attachPoint"
+        },
+        {
+          "name": "Sensor",
+          "role": "mountTrigger",
+          "pos": [
+            0,
+            0.005,
+            0
+          ],
+          "colliders": [
+            {
+              "shape": "box",
+              "size": [
+                0.03,
+                0.02,
+                0.1
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Front",
+          "parent": "Body",
+          "role": "muzzle",
+          "pos": [
+            0,
+            0.015,
+            0.05
+          ]
+        },
+        {
+          "name": "Emitter",
+          "parent": "Body",
+          "pos": [
+            0,
+            0.015,
+            0.05
+          ],
+          "laser": {
+            "copyFrom": "",
+            "color": [
+              2,
+              0,
+              0
+            ],
+            "range": 80,
+            "on": true
+          }
+        }
+      ],
+      "grab": {
+        "distance": true,
+        "twoHanded": false,
+        "points": [
+          {
+            "name": "Grip",
+            "node": "Body",
+            "copyFrom": "Laser_Nstar",
+            "copyPoint": "_MainGrip",
+            "pos": [
+              0,
+              0.03,
+              -0.03
+            ],
+            "rot": [
+              0.38268343,
+              0,
+              0,
+              0.92387953
+            ]
+          }
+        ]
+      },
+      "attachment": {
+        "kind": "laserlight",
+        "mounts": [
+          "own:TestDovetail"
+        ],
+        "railFootprint": [
+          -0.05,
+          0.05
+        ],
+        "railSoundsFrom": "Laser_Nstar"
+      },
+      "sounds": {
+        "attach": "click",
+        "detach": "click"
+      },
+      "vendo": {
+        "name": "Test Rail Block",
+        "type": "attachment",
+        "folders": [
+          "item:Laser_Nstar",
+          "game:ToolsAndToys"
+        ],
+        "description": "A made-up rail block for TubeKit's tests.",
+        "related": [
+          "Laser_Nstar"
+        ]
+      }
+    },
+    {
+      "id": "LaserCopyFromSpace",
+      "kind": "attachment",
+      "name": "Test Rail Block",
+      "mass": 0.2,
+      "drag": 0.1,
+      "angularDrag": 0.05,
+      "nodes": [
+        {
+          "name": "Body",
+          "mesh": 1,
+          "materials": [
+            "Dark"
+          ],
+          "castShadows": false,
+          "colliders": [
+            {
+              "shape": "box",
+              "center": [
+                0,
+                0.015,
+                0
+              ],
+              "size": [
+                0.03,
+                0.03,
+                0.1
+              ],
+              "surface": "MildSteel_10mm"
+            }
+          ]
+        },
+        {
+          "name": "RailPoint",
+          "role": "attachPoint"
+        },
+        {
+          "name": "Sensor",
+          "role": "mountTrigger",
+          "pos": [
+            0,
+            0.005,
+            0
+          ],
+          "colliders": [
+            {
+              "shape": "box",
+              "size": [
+                0.03,
+                0.02,
+                0.1
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Front",
+          "parent": "Body",
+          "role": "muzzle",
+          "pos": [
+            0,
+            0.015,
+            0.05
+          ]
+        },
+        {
+          "name": "Emitter",
+          "parent": "Body",
+          "pos": [
+            0,
+            0.015,
+            0.05
+          ],
+          "laser": {
+            "copyFrom": "Laser Nstar",
+            "color": [
+              2,
+              0,
+              0
+            ],
+            "range": 80,
+            "on": true
+          }
+        }
+      ],
+      "grab": {
+        "distance": true,
+        "twoHanded": false,
+        "points": [
+          {
+            "name": "Grip",
+            "node": "Body",
+            "copyFrom": "Laser_Nstar",
+            "copyPoint": "_MainGrip",
+            "pos": [
+              0,
+              0.03,
+              -0.03
+            ],
+            "rot": [
+              0.38268343,
+              0,
+              0,
+              0.92387953
+            ]
+          }
+        ]
+      },
+      "attachment": {
+        "kind": "laserlight",
+        "mounts": [
+          "own:TestDovetail"
+        ],
+        "railFootprint": [
+          -0.05,
+          0.05
+        ],
+        "railSoundsFrom": "Laser_Nstar"
+      },
+      "sounds": {
+        "attach": "click",
+        "detach": "click"
+      },
+      "vendo": {
+        "name": "Test Rail Block",
+        "type": "attachment",
+        "folders": [
+          "item:Laser_Nstar",
+          "game:ToolsAndToys"
+        ],
+        "description": "A made-up rail block for TubeKit's tests.",
+        "related": [
+          "Laser_Nstar"
+        ]
+      }
+    },
+    {
+      "id": "LaserCopyFromNumber",
+      "kind": "attachment",
+      "name": "Test Rail Block",
+      "mass": 0.2,
+      "drag": 0.1,
+      "angularDrag": 0.05,
+      "nodes": [
+        {
+          "name": "Body",
+          "mesh": 1,
+          "materials": [
+            "Dark"
+          ],
+          "castShadows": false,
+          "colliders": [
+            {
+              "shape": "box",
+              "center": [
+                0,
+                0.015,
+                0
+              ],
+              "size": [
+                0.03,
+                0.03,
+                0.1
+              ],
+              "surface": "MildSteel_10mm"
+            }
+          ]
+        },
+        {
+          "name": "RailPoint",
+          "role": "attachPoint"
+        },
+        {
+          "name": "Sensor",
+          "role": "mountTrigger",
+          "pos": [
+            0,
+            0.005,
+            0
+          ],
+          "colliders": [
+            {
+              "shape": "box",
+              "size": [
+                0.03,
+                0.02,
+                0.1
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Front",
+          "parent": "Body",
+          "role": "muzzle",
+          "pos": [
+            0,
+            0.015,
+            0.05
+          ]
+        },
+        {
+          "name": "Emitter",
+          "parent": "Body",
+          "pos": [
+            0,
+            0.015,
+            0.05
+          ],
+          "laser": {
+            "copyFrom": 5,
+            "color": [
+              2,
+              0,
+              0
+            ],
+            "range": 80,
+            "on": true
+          }
+        }
+      ],
+      "grab": {
+        "distance": true,
+        "twoHanded": false,
+        "points": [
+          {
+            "name": "Grip",
+            "node": "Body",
+            "copyFrom": "Laser_Nstar",
+            "copyPoint": "_MainGrip",
+            "pos": [
+              0,
+              0.03,
+              -0.03
+            ],
+            "rot": [
+              0.38268343,
+              0,
+              0,
+              0.92387953
+            ]
+          }
+        ]
+      },
+      "attachment": {
+        "kind": "laserlight",
+        "mounts": [
+          "own:TestDovetail"
+        ],
+        "railFootprint": [
+          -0.05,
+          0.05
+        ],
+        "railSoundsFrom": "Laser_Nstar"
+      },
+      "sounds": {
+        "attach": "click",
+        "detach": "click"
+      },
+      "vendo": {
+        "name": "Test Rail Block",
+        "type": "attachment",
+        "folders": [
+          "item:Laser_Nstar",
+          "game:ToolsAndToys"
+        ],
+        "description": "A made-up rail block for TubeKit's tests.",
+        "related": [
+          "Laser_Nstar"
+        ]
+      }
+    },
+    {
+      "id": "LaserColorShort",
+      "kind": "attachment",
+      "name": "Test Rail Block",
+      "mass": 0.2,
+      "drag": 0.1,
+      "angularDrag": 0.05,
+      "nodes": [
+        {
+          "name": "Body",
+          "mesh": 1,
+          "materials": [
+            "Dark"
+          ],
+          "castShadows": false,
+          "colliders": [
+            {
+              "shape": "box",
+              "center": [
+                0,
+                0.015,
+                0
+              ],
+              "size": [
+                0.03,
+                0.03,
+                0.1
+              ],
+              "surface": "MildSteel_10mm"
+            }
+          ]
+        },
+        {
+          "name": "RailPoint",
+          "role": "attachPoint"
+        },
+        {
+          "name": "Sensor",
+          "role": "mountTrigger",
+          "pos": [
+            0,
+            0.005,
+            0
+          ],
+          "colliders": [
+            {
+              "shape": "box",
+              "size": [
+                0.03,
+                0.02,
+                0.1
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Front",
+          "parent": "Body",
+          "role": "muzzle",
+          "pos": [
+            0,
+            0.015,
+            0.05
+          ]
+        },
+        {
+          "name": "Emitter",
+          "parent": "Body",
+          "pos": [
+            0,
+            0.015,
+            0.05
+          ],
+          "laser": {
+            "copyFrom": "Laser_Nstar",
+            "color": [
+              1,
+              0
+            ],
+            "range": 80,
+            "on": true
+          }
+        }
+      ],
+      "grab": {
+        "distance": true,
+        "twoHanded": false,
+        "points": [
+          {
+            "name": "Grip",
+            "node": "Body",
+            "copyFrom": "Laser_Nstar",
+            "copyPoint": "_MainGrip",
+            "pos": [
+              0,
+              0.03,
+              -0.03
+            ],
+            "rot": [
+              0.38268343,
+              0,
+              0,
+              0.92387953
+            ]
+          }
+        ]
+      },
+      "attachment": {
+        "kind": "laserlight",
+        "mounts": [
+          "own:TestDovetail"
+        ],
+        "railFootprint": [
+          -0.05,
+          0.05
+        ],
+        "railSoundsFrom": "Laser_Nstar"
+      },
+      "sounds": {
+        "attach": "click",
+        "detach": "click"
+      },
+      "vendo": {
+        "name": "Test Rail Block",
+        "type": "attachment",
+        "folders": [
+          "item:Laser_Nstar",
+          "game:ToolsAndToys"
+        ],
+        "description": "A made-up rail block for TubeKit's tests.",
+        "related": [
+          "Laser_Nstar"
+        ]
+      }
+    },
+    {
+      "id": "LaserColorNegative",
+      "kind": "attachment",
+      "name": "Test Rail Block",
+      "mass": 0.2,
+      "drag": 0.1,
+      "angularDrag": 0.05,
+      "nodes": [
+        {
+          "name": "Body",
+          "mesh": 1,
+          "materials": [
+            "Dark"
+          ],
+          "castShadows": false,
+          "colliders": [
+            {
+              "shape": "box",
+              "center": [
+                0,
+                0.015,
+                0
+              ],
+              "size": [
+                0.03,
+                0.03,
+                0.1
+              ],
+              "surface": "MildSteel_10mm"
+            }
+          ]
+        },
+        {
+          "name": "RailPoint",
+          "role": "attachPoint"
+        },
+        {
+          "name": "Sensor",
+          "role": "mountTrigger",
+          "pos": [
+            0,
+            0.005,
+            0
+          ],
+          "colliders": [
+            {
+              "shape": "box",
+              "size": [
+                0.03,
+                0.02,
+                0.1
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Front",
+          "parent": "Body",
+          "role": "muzzle",
+          "pos": [
+            0,
+            0.015,
+            0.05
+          ]
+        },
+        {
+          "name": "Emitter",
+          "parent": "Body",
+          "pos": [
+            0,
+            0.015,
+            0.05
+          ],
+          "laser": {
+            "copyFrom": "Laser_Nstar",
+            "color": [
+              1,
+              -1,
+              0
+            ],
+            "range": 80,
+            "on": true
+          }
+        }
+      ],
+      "grab": {
+        "distance": true,
+        "twoHanded": false,
+        "points": [
+          {
+            "name": "Grip",
+            "node": "Body",
+            "copyFrom": "Laser_Nstar",
+            "copyPoint": "_MainGrip",
+            "pos": [
+              0,
+              0.03,
+              -0.03
+            ],
+            "rot": [
+              0.38268343,
+              0,
+              0,
+              0.92387953
+            ]
+          }
+        ]
+      },
+      "attachment": {
+        "kind": "laserlight",
+        "mounts": [
+          "own:TestDovetail"
+        ],
+        "railFootprint": [
+          -0.05,
+          0.05
+        ],
+        "railSoundsFrom": "Laser_Nstar"
+      },
+      "sounds": {
+        "attach": "click",
+        "detach": "click"
+      },
+      "vendo": {
+        "name": "Test Rail Block",
+        "type": "attachment",
+        "folders": [
+          "item:Laser_Nstar",
+          "game:ToolsAndToys"
+        ],
+        "description": "A made-up rail block for TubeKit's tests.",
+        "related": [
+          "Laser_Nstar"
+        ]
+      }
+    },
+    {
+      "id": "LaserAlphaOverOne",
+      "kind": "attachment",
+      "name": "Test Rail Block",
+      "mass": 0.2,
+      "drag": 0.1,
+      "angularDrag": 0.05,
+      "nodes": [
+        {
+          "name": "Body",
+          "mesh": 1,
+          "materials": [
+            "Dark"
+          ],
+          "castShadows": false,
+          "colliders": [
+            {
+              "shape": "box",
+              "center": [
+                0,
+                0.015,
+                0
+              ],
+              "size": [
+                0.03,
+                0.03,
+                0.1
+              ],
+              "surface": "MildSteel_10mm"
+            }
+          ]
+        },
+        {
+          "name": "RailPoint",
+          "role": "attachPoint"
+        },
+        {
+          "name": "Sensor",
+          "role": "mountTrigger",
+          "pos": [
+            0,
+            0.005,
+            0
+          ],
+          "colliders": [
+            {
+              "shape": "box",
+              "size": [
+                0.03,
+                0.02,
+                0.1
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Front",
+          "parent": "Body",
+          "role": "muzzle",
+          "pos": [
+            0,
+            0.015,
+            0.05
+          ]
+        },
+        {
+          "name": "Emitter",
+          "parent": "Body",
+          "pos": [
+            0,
+            0.015,
+            0.05
+          ],
+          "laser": {
+            "copyFrom": "Laser_Nstar",
+            "color": [
+              1,
+              0,
+              0,
+              2
+            ],
+            "range": 80,
+            "on": true
+          }
+        }
+      ],
+      "grab": {
+        "distance": true,
+        "twoHanded": false,
+        "points": [
+          {
+            "name": "Grip",
+            "node": "Body",
+            "copyFrom": "Laser_Nstar",
+            "copyPoint": "_MainGrip",
+            "pos": [
+              0,
+              0.03,
+              -0.03
+            ],
+            "rot": [
+              0.38268343,
+              0,
+              0,
+              0.92387953
+            ]
+          }
+        ]
+      },
+      "attachment": {
+        "kind": "laserlight",
+        "mounts": [
+          "own:TestDovetail"
+        ],
+        "railFootprint": [
+          -0.05,
+          0.05
+        ],
+        "railSoundsFrom": "Laser_Nstar"
+      },
+      "sounds": {
+        "attach": "click",
+        "detach": "click"
+      },
+      "vendo": {
+        "name": "Test Rail Block",
+        "type": "attachment",
+        "folders": [
+          "item:Laser_Nstar",
+          "game:ToolsAndToys"
+        ],
+        "description": "A made-up rail block for TubeKit's tests.",
+        "related": [
+          "Laser_Nstar"
+        ]
+      }
+    },
+    {
+      "id": "LaserRangeZero",
+      "kind": "attachment",
+      "name": "Test Rail Block",
+      "mass": 0.2,
+      "drag": 0.1,
+      "angularDrag": 0.05,
+      "nodes": [
+        {
+          "name": "Body",
+          "mesh": 1,
+          "materials": [
+            "Dark"
+          ],
+          "castShadows": false,
+          "colliders": [
+            {
+              "shape": "box",
+              "center": [
+                0,
+                0.015,
+                0
+              ],
+              "size": [
+                0.03,
+                0.03,
+                0.1
+              ],
+              "surface": "MildSteel_10mm"
+            }
+          ]
+        },
+        {
+          "name": "RailPoint",
+          "role": "attachPoint"
+        },
+        {
+          "name": "Sensor",
+          "role": "mountTrigger",
+          "pos": [
+            0,
+            0.005,
+            0
+          ],
+          "colliders": [
+            {
+              "shape": "box",
+              "size": [
+                0.03,
+                0.02,
+                0.1
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Front",
+          "parent": "Body",
+          "role": "muzzle",
+          "pos": [
+            0,
+            0.015,
+            0.05
+          ]
+        },
+        {
+          "name": "Emitter",
+          "parent": "Body",
+          "pos": [
+            0,
+            0.015,
+            0.05
+          ],
+          "laser": {
+            "copyFrom": "Laser_Nstar",
+            "color": [
+              2,
+              0,
+              0
+            ],
+            "range": 0,
+            "on": true
+          }
+        }
+      ],
+      "grab": {
+        "distance": true,
+        "twoHanded": false,
+        "points": [
+          {
+            "name": "Grip",
+            "node": "Body",
+            "copyFrom": "Laser_Nstar",
+            "copyPoint": "_MainGrip",
+            "pos": [
+              0,
+              0.03,
+              -0.03
+            ],
+            "rot": [
+              0.38268343,
+              0,
+              0,
+              0.92387953
+            ]
+          }
+        ]
+      },
+      "attachment": {
+        "kind": "laserlight",
+        "mounts": [
+          "own:TestDovetail"
+        ],
+        "railFootprint": [
+          -0.05,
+          0.05
+        ],
+        "railSoundsFrom": "Laser_Nstar"
+      },
+      "sounds": {
+        "attach": "click",
+        "detach": "click"
+      },
+      "vendo": {
+        "name": "Test Rail Block",
+        "type": "attachment",
+        "folders": [
+          "item:Laser_Nstar",
+          "game:ToolsAndToys"
+        ],
+        "description": "A made-up rail block for TubeKit's tests.",
+        "related": [
+          "Laser_Nstar"
+        ]
+      }
+    },
+    {
+      "id": "LaserOnText",
+      "kind": "attachment",
+      "name": "Test Rail Block",
+      "mass": 0.2,
+      "drag": 0.1,
+      "angularDrag": 0.05,
+      "nodes": [
+        {
+          "name": "Body",
+          "mesh": 1,
+          "materials": [
+            "Dark"
+          ],
+          "castShadows": false,
+          "colliders": [
+            {
+              "shape": "box",
+              "center": [
+                0,
+                0.015,
+                0
+              ],
+              "size": [
+                0.03,
+                0.03,
+                0.1
+              ],
+              "surface": "MildSteel_10mm"
+            }
+          ]
+        },
+        {
+          "name": "RailPoint",
+          "role": "attachPoint"
+        },
+        {
+          "name": "Sensor",
+          "role": "mountTrigger",
+          "pos": [
+            0,
+            0.005,
+            0
+          ],
+          "colliders": [
+            {
+              "shape": "box",
+              "size": [
+                0.03,
+                0.02,
+                0.1
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Front",
+          "parent": "Body",
+          "role": "muzzle",
+          "pos": [
+            0,
+            0.015,
+            0.05
+          ]
+        },
+        {
+          "name": "Emitter",
+          "parent": "Body",
+          "pos": [
+            0,
+            0.015,
+            0.05
+          ],
+          "laser": {
+            "copyFrom": "Laser_Nstar",
+            "color": [
+              2,
+              0,
+              0
+            ],
+            "range": 80,
+            "on": "yes"
+          }
+        }
+      ],
+      "grab": {
+        "distance": true,
+        "twoHanded": false,
+        "points": [
+          {
+            "name": "Grip",
+            "node": "Body",
+            "copyFrom": "Laser_Nstar",
+            "copyPoint": "_MainGrip",
+            "pos": [
+              0,
+              0.03,
+              -0.03
+            ],
+            "rot": [
+              0.38268343,
+              0,
+              0,
+              0.92387953
+            ]
+          }
+        ]
+      },
+      "attachment": {
+        "kind": "laserlight",
+        "mounts": [
+          "own:TestDovetail"
+        ],
+        "railFootprint": [
+          -0.05,
+          0.05
+        ],
+        "railSoundsFrom": "Laser_Nstar"
+      },
+      "sounds": {
+        "attach": "click",
+        "detach": "click"
+      },
+      "vendo": {
+        "name": "Test Rail Block",
+        "type": "attachment",
+        "folders": [
+          "item:Laser_Nstar",
+          "game:ToolsAndToys"
+        ],
+        "description": "A made-up rail block for TubeKit's tests.",
+        "related": [
+          "Laser_Nstar"
+        ]
+      }
+    },
+    {
+      "id": "ReflexNotObject",
+      "kind": "attachment",
+      "name": "Test Rail Block",
+      "mass": 0.2,
+      "drag": 0.1,
+      "angularDrag": 0.05,
+      "nodes": [
+        {
+          "name": "Body",
+          "mesh": 1,
+          "materials": [
+            "Dark"
+          ],
+          "castShadows": false,
+          "colliders": [
+            {
+              "shape": "box",
+              "center": [
+                0,
+                0.015,
+                0
+              ],
+              "size": [
+                0.03,
+                0.03,
+                0.1
+              ],
+              "surface": "MildSteel_10mm"
+            }
+          ]
+        },
+        {
+          "name": "RailPoint",
+          "role": "attachPoint"
+        },
+        {
+          "name": "Sensor",
+          "role": "mountTrigger",
+          "pos": [
+            0,
+            0.005,
+            0
+          ],
+          "colliders": [
+            {
+              "shape": "box",
+              "size": [
+                0.03,
+                0.02,
+                0.1
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Front",
+          "parent": "Body",
+          "role": "muzzle",
+          "pos": [
+            0,
+            0.015,
+            0.05
+          ]
+        },
+        {
+          "name": "Lens",
+          "parent": "Body",
+          "primitive": "quad",
+          "materials": [
+            "Glow"
+          ],
+          "pos": [
+            0,
+            0.04,
+            0
+          ],
+          "scale": [
+            0.03,
+            0.03,
+            1
+          ],
+          "reflex": [
+            1
+          ]
+        }
+      ],
+      "grab": {
+        "distance": true,
+        "twoHanded": false,
+        "points": [
+          {
+            "name": "Grip",
+            "node": "Body",
+            "copyFrom": "Laser_Nstar",
+            "copyPoint": "_MainGrip",
+            "pos": [
+              0,
+              0.03,
+              -0.03
+            ],
+            "rot": [
+              0.38268343,
+              0,
+              0,
+              0.92387953
+            ]
+          }
+        ]
+      },
+      "attachment": {
+        "kind": "optic",
+        "mounts": [
+          "extref://footlong.base/1913Rail"
+        ],
+        "railFootprint": [
+          -0.05,
+          0.05
+        ],
+        "railSoundsFrom": "Laser_Nstar"
+      },
+      "sounds": {
+        "attach": "click",
+        "detach": "click"
+      },
+      "vendo": {
+        "name": "Test Rail Block",
+        "type": "attachment",
+        "folders": [
+          "item:Laser_Nstar",
+          "game:ToolsAndToys"
+        ],
+        "description": "A made-up rail block for TubeKit's tests.",
+        "related": [
+          "Laser_Nstar"
+        ]
+      }
+    },
+    {
+      "id": "ReflexHoloText",
+      "kind": "attachment",
+      "name": "Test Rail Block",
+      "mass": 0.2,
+      "drag": 0.1,
+      "angularDrag": 0.05,
+      "nodes": [
+        {
+          "name": "Body",
+          "mesh": 1,
+          "materials": [
+            "Dark"
+          ],
+          "castShadows": false,
+          "colliders": [
+            {
+              "shape": "box",
+              "center": [
+                0,
+                0.015,
+                0
+              ],
+              "size": [
+                0.03,
+                0.03,
+                0.1
+              ],
+              "surface": "MildSteel_10mm"
+            }
+          ]
+        },
+        {
+          "name": "RailPoint",
+          "role": "attachPoint"
+        },
+        {
+          "name": "Sensor",
+          "role": "mountTrigger",
+          "pos": [
+            0,
+            0.005,
+            0
+          ],
+          "colliders": [
+            {
+              "shape": "box",
+              "size": [
+                0.03,
+                0.02,
+                0.1
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Front",
+          "parent": "Body",
+          "role": "muzzle",
+          "pos": [
+            0,
+            0.015,
+            0.05
+          ]
+        },
+        {
+          "name": "Lens",
+          "parent": "Body",
+          "primitive": "quad",
+          "materials": [
+            "Glow"
+          ],
+          "pos": [
+            0,
+            0.04,
+            0
+          ],
+          "scale": [
+            0.03,
+            0.03,
+            1
+          ],
+          "reflex": {
+            "copyFrom": "Reflex_MicroT2",
+            "holographic": "yes",
+            "distance": 50,
+            "reticle": "tex/reticle.f45t",
+            "reticleSize": 1.5,
+            "colors": [
+              [
+                1,
+                0,
+                0
+              ],
+              [
+                0,
+                1,
+                0,
+                0.5
+              ]
+            ],
+            "brightness": [
+              0.5,
+              1,
+              2
+            ]
+          }
+        }
+      ],
+      "grab": {
+        "distance": true,
+        "twoHanded": false,
+        "points": [
+          {
+            "name": "Grip",
+            "node": "Body",
+            "copyFrom": "Laser_Nstar",
+            "copyPoint": "_MainGrip",
+            "pos": [
+              0,
+              0.03,
+              -0.03
+            ],
+            "rot": [
+              0.38268343,
+              0,
+              0,
+              0.92387953
+            ]
+          }
+        ]
+      },
+      "attachment": {
+        "kind": "optic",
+        "mounts": [
+          "extref://footlong.base/1913Rail"
+        ],
+        "railFootprint": [
+          -0.05,
+          0.05
+        ],
+        "railSoundsFrom": "Laser_Nstar"
+      },
+      "sounds": {
+        "attach": "click",
+        "detach": "click"
+      },
+      "vendo": {
+        "name": "Test Rail Block",
+        "type": "attachment",
+        "folders": [
+          "item:Laser_Nstar",
+          "game:ToolsAndToys"
+        ],
+        "description": "A made-up rail block for TubeKit's tests.",
+        "related": [
+          "Laser_Nstar"
+        ]
+      }
+    },
+    {
+      "id": "ReflexDistanceZero",
+      "kind": "attachment",
+      "name": "Test Rail Block",
+      "mass": 0.2,
+      "drag": 0.1,
+      "angularDrag": 0.05,
+      "nodes": [
+        {
+          "name": "Body",
+          "mesh": 1,
+          "materials": [
+            "Dark"
+          ],
+          "castShadows": false,
+          "colliders": [
+            {
+              "shape": "box",
+              "center": [
+                0,
+                0.015,
+                0
+              ],
+              "size": [
+                0.03,
+                0.03,
+                0.1
+              ],
+              "surface": "MildSteel_10mm"
+            }
+          ]
+        },
+        {
+          "name": "RailPoint",
+          "role": "attachPoint"
+        },
+        {
+          "name": "Sensor",
+          "role": "mountTrigger",
+          "pos": [
+            0,
+            0.005,
+            0
+          ],
+          "colliders": [
+            {
+              "shape": "box",
+              "size": [
+                0.03,
+                0.02,
+                0.1
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Front",
+          "parent": "Body",
+          "role": "muzzle",
+          "pos": [
+            0,
+            0.015,
+            0.05
+          ]
+        },
+        {
+          "name": "Lens",
+          "parent": "Body",
+          "primitive": "quad",
+          "materials": [
+            "Glow"
+          ],
+          "pos": [
+            0,
+            0.04,
+            0
+          ],
+          "scale": [
+            0.03,
+            0.03,
+            1
+          ],
+          "reflex": {
+            "copyFrom": "Reflex_MicroT2",
+            "holographic": true,
+            "distance": 0,
+            "reticle": "tex/reticle.f45t",
+            "reticleSize": 1.5,
+            "colors": [
+              [
+                1,
+                0,
+                0
+              ],
+              [
+                0,
+                1,
+                0,
+                0.5
+              ]
+            ],
+            "brightness": [
+              0.5,
+              1,
+              2
+            ]
+          }
+        }
+      ],
+      "grab": {
+        "distance": true,
+        "twoHanded": false,
+        "points": [
+          {
+            "name": "Grip",
+            "node": "Body",
+            "copyFrom": "Laser_Nstar",
+            "copyPoint": "_MainGrip",
+            "pos": [
+              0,
+              0.03,
+              -0.03
+            ],
+            "rot": [
+              0.38268343,
+              0,
+              0,
+              0.92387953
+            ]
+          }
+        ]
+      },
+      "attachment": {
+        "kind": "optic",
+        "mounts": [
+          "extref://footlong.base/1913Rail"
+        ],
+        "railFootprint": [
+          -0.05,
+          0.05
+        ],
+        "railSoundsFrom": "Laser_Nstar"
+      },
+      "sounds": {
+        "attach": "click",
+        "detach": "click"
+      },
+      "vendo": {
+        "name": "Test Rail Block",
+        "type": "attachment",
+        "folders": [
+          "item:Laser_Nstar",
+          "game:ToolsAndToys"
+        ],
+        "description": "A made-up rail block for TubeKit's tests.",
+        "related": [
+          "Laser_Nstar"
+        ]
+      }
+    },
+    {
+      "id": "ReflexReticlePng",
+      "kind": "attachment",
+      "name": "Test Rail Block",
+      "mass": 0.2,
+      "drag": 0.1,
+      "angularDrag": 0.05,
+      "nodes": [
+        {
+          "name": "Body",
+          "mesh": 1,
+          "materials": [
+            "Dark"
+          ],
+          "castShadows": false,
+          "colliders": [
+            {
+              "shape": "box",
+              "center": [
+                0,
+                0.015,
+                0
+              ],
+              "size": [
+                0.03,
+                0.03,
+                0.1
+              ],
+              "surface": "MildSteel_10mm"
+            }
+          ]
+        },
+        {
+          "name": "RailPoint",
+          "role": "attachPoint"
+        },
+        {
+          "name": "Sensor",
+          "role": "mountTrigger",
+          "pos": [
+            0,
+            0.005,
+            0
+          ],
+          "colliders": [
+            {
+              "shape": "box",
+              "size": [
+                0.03,
+                0.02,
+                0.1
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Front",
+          "parent": "Body",
+          "role": "muzzle",
+          "pos": [
+            0,
+            0.015,
+            0.05
+          ]
+        },
+        {
+          "name": "Lens",
+          "parent": "Body",
+          "primitive": "quad",
+          "materials": [
+            "Glow"
+          ],
+          "pos": [
+            0,
+            0.04,
+            0
+          ],
+          "scale": [
+            0.03,
+            0.03,
+            1
+          ],
+          "reflex": {
+            "copyFrom": "Reflex_MicroT2",
+            "holographic": true,
+            "distance": 50,
+            "reticle": "tex/reticle.png",
+            "reticleSize": 1.5,
+            "colors": [
+              [
+                1,
+                0,
+                0
+              ],
+              [
+                0,
+                1,
+                0,
+                0.5
+              ]
+            ],
+            "brightness": [
+              0.5,
+              1,
+              2
+            ]
+          }
+        }
+      ],
+      "grab": {
+        "distance": true,
+        "twoHanded": false,
+        "points": [
+          {
+            "name": "Grip",
+            "node": "Body",
+            "copyFrom": "Laser_Nstar",
+            "copyPoint": "_MainGrip",
+            "pos": [
+              0,
+              0.03,
+              -0.03
+            ],
+            "rot": [
+              0.38268343,
+              0,
+              0,
+              0.92387953
+            ]
+          }
+        ]
+      },
+      "attachment": {
+        "kind": "optic",
+        "mounts": [
+          "extref://footlong.base/1913Rail"
+        ],
+        "railFootprint": [
+          -0.05,
+          0.05
+        ],
+        "railSoundsFrom": "Laser_Nstar"
+      },
+      "sounds": {
+        "attach": "click",
+        "detach": "click"
+      },
+      "vendo": {
+        "name": "Test Rail Block",
+        "type": "attachment",
+        "folders": [
+          "item:Laser_Nstar",
+          "game:ToolsAndToys"
+        ],
+        "description": "A made-up rail block for TubeKit's tests.",
+        "related": [
+          "Laser_Nstar"
+        ]
+      }
+    },
+    {
+      "id": "ReflexReticleOutside",
+      "kind": "attachment",
+      "name": "Test Rail Block",
+      "mass": 0.2,
+      "drag": 0.1,
+      "angularDrag": 0.05,
+      "nodes": [
+        {
+          "name": "Body",
+          "mesh": 1,
+          "materials": [
+            "Dark"
+          ],
+          "castShadows": false,
+          "colliders": [
+            {
+              "shape": "box",
+              "center": [
+                0,
+                0.015,
+                0
+              ],
+              "size": [
+                0.03,
+                0.03,
+                0.1
+              ],
+              "surface": "MildSteel_10mm"
+            }
+          ]
+        },
+        {
+          "name": "RailPoint",
+          "role": "attachPoint"
+        },
+        {
+          "name": "Sensor",
+          "role": "mountTrigger",
+          "pos": [
+            0,
+            0.005,
+            0
+          ],
+          "colliders": [
+            {
+              "shape": "box",
+              "size": [
+                0.03,
+                0.02,
+                0.1
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Front",
+          "parent": "Body",
+          "role": "muzzle",
+          "pos": [
+            0,
+            0.015,
+            0.05
+          ]
+        },
+        {
+          "name": "Lens",
+          "parent": "Body",
+          "primitive": "quad",
+          "materials": [
+            "Glow"
+          ],
+          "pos": [
+            0,
+            0.04,
+            0
+          ],
+          "scale": [
+            0.03,
+            0.03,
+            1
+          ],
+          "reflex": {
+            "copyFrom": "Reflex_MicroT2",
+            "holographic": true,
+            "distance": 50,
+            "reticle": "../reticle.f45t",
+            "reticleSize": 1.5,
+            "colors": [
+              [
+                1,
+                0,
+                0
+              ],
+              [
+                0,
+                1,
+                0,
+                0.5
+              ]
+            ],
+            "brightness": [
+              0.5,
+              1,
+              2
+            ]
+          }
+        }
+      ],
+      "grab": {
+        "distance": true,
+        "twoHanded": false,
+        "points": [
+          {
+            "name": "Grip",
+            "node": "Body",
+            "copyFrom": "Laser_Nstar",
+            "copyPoint": "_MainGrip",
+            "pos": [
+              0,
+              0.03,
+              -0.03
+            ],
+            "rot": [
+              0.38268343,
+              0,
+              0,
+              0.92387953
+            ]
+          }
+        ]
+      },
+      "attachment": {
+        "kind": "optic",
+        "mounts": [
+          "extref://footlong.base/1913Rail"
+        ],
+        "railFootprint": [
+          -0.05,
+          0.05
+        ],
+        "railSoundsFrom": "Laser_Nstar"
+      },
+      "sounds": {
+        "attach": "click",
+        "detach": "click"
+      },
+      "vendo": {
+        "name": "Test Rail Block",
+        "type": "attachment",
+        "folders": [
+          "item:Laser_Nstar",
+          "game:ToolsAndToys"
+        ],
+        "description": "A made-up rail block for TubeKit's tests.",
+        "related": [
+          "Laser_Nstar"
+        ]
+      }
+    },
+    {
+      "id": "ReflexReticleMissing",
+      "kind": "attachment",
+      "name": "Test Rail Block",
+      "mass": 0.2,
+      "drag": 0.1,
+      "angularDrag": 0.05,
+      "nodes": [
+        {
+          "name": "Body",
+          "mesh": 1,
+          "materials": [
+            "Dark"
+          ],
+          "castShadows": false,
+          "colliders": [
+            {
+              "shape": "box",
+              "center": [
+                0,
+                0.015,
+                0
+              ],
+              "size": [
+                0.03,
+                0.03,
+                0.1
+              ],
+              "surface": "MildSteel_10mm"
+            }
+          ]
+        },
+        {
+          "name": "RailPoint",
+          "role": "attachPoint"
+        },
+        {
+          "name": "Sensor",
+          "role": "mountTrigger",
+          "pos": [
+            0,
+            0.005,
+            0
+          ],
+          "colliders": [
+            {
+              "shape": "box",
+              "size": [
+                0.03,
+                0.02,
+                0.1
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Front",
+          "parent": "Body",
+          "role": "muzzle",
+          "pos": [
+            0,
+            0.015,
+            0.05
+          ]
+        },
+        {
+          "name": "Lens",
+          "parent": "Body",
+          "primitive": "quad",
+          "materials": [
+            "Glow"
+          ],
+          "pos": [
+            0,
+            0.04,
+            0
+          ],
+          "scale": [
+            0.03,
+            0.03,
+            1
+          ],
+          "reflex": {
+            "copyFrom": "Reflex_MicroT2",
+            "holographic": true,
+            "distance": 50,
+            "reticle": "tex/none.f45t",
+            "reticleSize": 1.5,
+            "colors": [
+              [
+                1,
+                0,
+                0
+              ],
+              [
+                0,
+                1,
+                0,
+                0.5
+              ]
+            ],
+            "brightness": [
+              0.5,
+              1,
+              2
+            ]
+          }
+        }
+      ],
+      "grab": {
+        "distance": true,
+        "twoHanded": false,
+        "points": [
+          {
+            "name": "Grip",
+            "node": "Body",
+            "copyFrom": "Laser_Nstar",
+            "copyPoint": "_MainGrip",
+            "pos": [
+              0,
+              0.03,
+              -0.03
+            ],
+            "rot": [
+              0.38268343,
+              0,
+              0,
+              0.92387953
+            ]
+          }
+        ]
+      },
+      "attachment": {
+        "kind": "optic",
+        "mounts": [
+          "extref://footlong.base/1913Rail"
+        ],
+        "railFootprint": [
+          -0.05,
+          0.05
+        ],
+        "railSoundsFrom": "Laser_Nstar"
+      },
+      "sounds": {
+        "attach": "click",
+        "detach": "click"
+      },
+      "vendo": {
+        "name": "Test Rail Block",
+        "type": "attachment",
+        "folders": [
+          "item:Laser_Nstar",
+          "game:ToolsAndToys"
+        ],
+        "description": "A made-up rail block for TubeKit's tests.",
+        "related": [
+          "Laser_Nstar"
+        ]
+      }
+    },
+    {
+      "id": "ReflexReticleSizeZero",
+      "kind": "attachment",
+      "name": "Test Rail Block",
+      "mass": 0.2,
+      "drag": 0.1,
+      "angularDrag": 0.05,
+      "nodes": [
+        {
+          "name": "Body",
+          "mesh": 1,
+          "materials": [
+            "Dark"
+          ],
+          "castShadows": false,
+          "colliders": [
+            {
+              "shape": "box",
+              "center": [
+                0,
+                0.015,
+                0
+              ],
+              "size": [
+                0.03,
+                0.03,
+                0.1
+              ],
+              "surface": "MildSteel_10mm"
+            }
+          ]
+        },
+        {
+          "name": "RailPoint",
+          "role": "attachPoint"
+        },
+        {
+          "name": "Sensor",
+          "role": "mountTrigger",
+          "pos": [
+            0,
+            0.005,
+            0
+          ],
+          "colliders": [
+            {
+              "shape": "box",
+              "size": [
+                0.03,
+                0.02,
+                0.1
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Front",
+          "parent": "Body",
+          "role": "muzzle",
+          "pos": [
+            0,
+            0.015,
+            0.05
+          ]
+        },
+        {
+          "name": "Lens",
+          "parent": "Body",
+          "primitive": "quad",
+          "materials": [
+            "Glow"
+          ],
+          "pos": [
+            0,
+            0.04,
+            0
+          ],
+          "scale": [
+            0.03,
+            0.03,
+            1
+          ],
+          "reflex": {
+            "copyFrom": "Reflex_MicroT2",
+            "holographic": true,
+            "distance": 50,
+            "reticle": "tex/reticle.f45t",
+            "reticleSize": 0,
+            "colors": [
+              [
+                1,
+                0,
+                0
+              ],
+              [
+                0,
+                1,
+                0,
+                0.5
+              ]
+            ],
+            "brightness": [
+              0.5,
+              1,
+              2
+            ]
+          }
+        }
+      ],
+      "grab": {
+        "distance": true,
+        "twoHanded": false,
+        "points": [
+          {
+            "name": "Grip",
+            "node": "Body",
+            "copyFrom": "Laser_Nstar",
+            "copyPoint": "_MainGrip",
+            "pos": [
+              0,
+              0.03,
+              -0.03
+            ],
+            "rot": [
+              0.38268343,
+              0,
+              0,
+              0.92387953
+            ]
+          }
+        ]
+      },
+      "attachment": {
+        "kind": "optic",
+        "mounts": [
+          "extref://footlong.base/1913Rail"
+        ],
+        "railFootprint": [
+          -0.05,
+          0.05
+        ],
+        "railSoundsFrom": "Laser_Nstar"
+      },
+      "sounds": {
+        "attach": "click",
+        "detach": "click"
+      },
+      "vendo": {
+        "name": "Test Rail Block",
+        "type": "attachment",
+        "folders": [
+          "item:Laser_Nstar",
+          "game:ToolsAndToys"
+        ],
+        "description": "A made-up rail block for TubeKit's tests.",
+        "related": [
+          "Laser_Nstar"
+        ]
+      }
+    },
+    {
+      "id": "ReflexColorsNotList",
+      "kind": "attachment",
+      "name": "Test Rail Block",
+      "mass": 0.2,
+      "drag": 0.1,
+      "angularDrag": 0.05,
+      "nodes": [
+        {
+          "name": "Body",
+          "mesh": 1,
+          "materials": [
+            "Dark"
+          ],
+          "castShadows": false,
+          "colliders": [
+            {
+              "shape": "box",
+              "center": [
+                0,
+                0.015,
+                0
+              ],
+              "size": [
+                0.03,
+                0.03,
+                0.1
+              ],
+              "surface": "MildSteel_10mm"
+            }
+          ]
+        },
+        {
+          "name": "RailPoint",
+          "role": "attachPoint"
+        },
+        {
+          "name": "Sensor",
+          "role": "mountTrigger",
+          "pos": [
+            0,
+            0.005,
+            0
+          ],
+          "colliders": [
+            {
+              "shape": "box",
+              "size": [
+                0.03,
+                0.02,
+                0.1
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Front",
+          "parent": "Body",
+          "role": "muzzle",
+          "pos": [
+            0,
+            0.015,
+            0.05
+          ]
+        },
+        {
+          "name": "Lens",
+          "parent": "Body",
+          "primitive": "quad",
+          "materials": [
+            "Glow"
+          ],
+          "pos": [
+            0,
+            0.04,
+            0
+          ],
+          "scale": [
+            0.03,
+            0.03,
+            1
+          ],
+          "reflex": {
+            "copyFrom": "Reflex_MicroT2",
+            "holographic": true,
+            "distance": 50,
+            "reticle": "tex/reticle.f45t",
+            "reticleSize": 1.5,
+            "colors": "red",
+            "brightness": [
+              0.5,
+              1,
+              2
+            ]
+          }
+        }
+      ],
+      "grab": {
+        "distance": true,
+        "twoHanded": false,
+        "points": [
+          {
+            "name": "Grip",
+            "node": "Body",
+            "copyFrom": "Laser_Nstar",
+            "copyPoint": "_MainGrip",
+            "pos": [
+              0,
+              0.03,
+              -0.03
+            ],
+            "rot": [
+              0.38268343,
+              0,
+              0,
+              0.92387953
+            ]
+          }
+        ]
+      },
+      "attachment": {
+        "kind": "optic",
+        "mounts": [
+          "extref://footlong.base/1913Rail"
+        ],
+        "railFootprint": [
+          -0.05,
+          0.05
+        ],
+        "railSoundsFrom": "Laser_Nstar"
+      },
+      "sounds": {
+        "attach": "click",
+        "detach": "click"
+      },
+      "vendo": {
+        "name": "Test Rail Block",
+        "type": "attachment",
+        "folders": [
+          "item:Laser_Nstar",
+          "game:ToolsAndToys"
+        ],
+        "description": "A made-up rail block for TubeKit's tests.",
+        "related": [
+          "Laser_Nstar"
+        ]
+      }
+    },
+    {
+      "id": "ReflexColorsEmpty",
+      "kind": "attachment",
+      "name": "Test Rail Block",
+      "mass": 0.2,
+      "drag": 0.1,
+      "angularDrag": 0.05,
+      "nodes": [
+        {
+          "name": "Body",
+          "mesh": 1,
+          "materials": [
+            "Dark"
+          ],
+          "castShadows": false,
+          "colliders": [
+            {
+              "shape": "box",
+              "center": [
+                0,
+                0.015,
+                0
+              ],
+              "size": [
+                0.03,
+                0.03,
+                0.1
+              ],
+              "surface": "MildSteel_10mm"
+            }
+          ]
+        },
+        {
+          "name": "RailPoint",
+          "role": "attachPoint"
+        },
+        {
+          "name": "Sensor",
+          "role": "mountTrigger",
+          "pos": [
+            0,
+            0.005,
+            0
+          ],
+          "colliders": [
+            {
+              "shape": "box",
+              "size": [
+                0.03,
+                0.02,
+                0.1
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Front",
+          "parent": "Body",
+          "role": "muzzle",
+          "pos": [
+            0,
+            0.015,
+            0.05
+          ]
+        },
+        {
+          "name": "Lens",
+          "parent": "Body",
+          "primitive": "quad",
+          "materials": [
+            "Glow"
+          ],
+          "pos": [
+            0,
+            0.04,
+            0
+          ],
+          "scale": [
+            0.03,
+            0.03,
+            1
+          ],
+          "reflex": {
+            "copyFrom": "Reflex_MicroT2",
+            "holographic": true,
+            "distance": 50,
+            "reticle": "tex/reticle.f45t",
+            "reticleSize": 1.5,
+            "colors": [],
+            "brightness": [
+              0.5,
+              1,
+              2
+            ]
+          }
+        }
+      ],
+      "grab": {
+        "distance": true,
+        "twoHanded": false,
+        "points": [
+          {
+            "name": "Grip",
+            "node": "Body",
+            "copyFrom": "Laser_Nstar",
+            "copyPoint": "_MainGrip",
+            "pos": [
+              0,
+              0.03,
+              -0.03
+            ],
+            "rot": [
+              0.38268343,
+              0,
+              0,
+              0.92387953
+            ]
+          }
+        ]
+      },
+      "attachment": {
+        "kind": "optic",
+        "mounts": [
+          "extref://footlong.base/1913Rail"
+        ],
+        "railFootprint": [
+          -0.05,
+          0.05
+        ],
+        "railSoundsFrom": "Laser_Nstar"
+      },
+      "sounds": {
+        "attach": "click",
+        "detach": "click"
+      },
+      "vendo": {
+        "name": "Test Rail Block",
+        "type": "attachment",
+        "folders": [
+          "item:Laser_Nstar",
+          "game:ToolsAndToys"
+        ],
+        "description": "A made-up rail block for TubeKit's tests.",
+        "related": [
+          "Laser_Nstar"
+        ]
+      }
+    },
+    {
+      "id": "ReflexColorOverOne",
+      "kind": "attachment",
+      "name": "Test Rail Block",
+      "mass": 0.2,
+      "drag": 0.1,
+      "angularDrag": 0.05,
+      "nodes": [
+        {
+          "name": "Body",
+          "mesh": 1,
+          "materials": [
+            "Dark"
+          ],
+          "castShadows": false,
+          "colliders": [
+            {
+              "shape": "box",
+              "center": [
+                0,
+                0.015,
+                0
+              ],
+              "size": [
+                0.03,
+                0.03,
+                0.1
+              ],
+              "surface": "MildSteel_10mm"
+            }
+          ]
+        },
+        {
+          "name": "RailPoint",
+          "role": "attachPoint"
+        },
+        {
+          "name": "Sensor",
+          "role": "mountTrigger",
+          "pos": [
+            0,
+            0.005,
+            0
+          ],
+          "colliders": [
+            {
+              "shape": "box",
+              "size": [
+                0.03,
+                0.02,
+                0.1
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Front",
+          "parent": "Body",
+          "role": "muzzle",
+          "pos": [
+            0,
+            0.015,
+            0.05
+          ]
+        },
+        {
+          "name": "Lens",
+          "parent": "Body",
+          "primitive": "quad",
+          "materials": [
+            "Glow"
+          ],
+          "pos": [
+            0,
+            0.04,
+            0
+          ],
+          "scale": [
+            0.03,
+            0.03,
+            1
+          ],
+          "reflex": {
+            "copyFrom": "Reflex_MicroT2",
+            "holographic": true,
+            "distance": 50,
+            "reticle": "tex/reticle.f45t",
+            "reticleSize": 1.5,
+            "colors": [
+              [
+                1,
+                0,
+                0
+              ],
+              [
+                2,
+                0,
+                0
+              ]
+            ],
+            "brightness": [
+              0.5,
+              1,
+              2
+            ]
+          }
+        }
+      ],
+      "grab": {
+        "distance": true,
+        "twoHanded": false,
+        "points": [
+          {
+            "name": "Grip",
+            "node": "Body",
+            "copyFrom": "Laser_Nstar",
+            "copyPoint": "_MainGrip",
+            "pos": [
+              0,
+              0.03,
+              -0.03
+            ],
+            "rot": [
+              0.38268343,
+              0,
+              0,
+              0.92387953
+            ]
+          }
+        ]
+      },
+      "attachment": {
+        "kind": "optic",
+        "mounts": [
+          "extref://footlong.base/1913Rail"
+        ],
+        "railFootprint": [
+          -0.05,
+          0.05
+        ],
+        "railSoundsFrom": "Laser_Nstar"
+      },
+      "sounds": {
+        "attach": "click",
+        "detach": "click"
+      },
+      "vendo": {
+        "name": "Test Rail Block",
+        "type": "attachment",
+        "folders": [
+          "item:Laser_Nstar",
+          "game:ToolsAndToys"
+        ],
+        "description": "A made-up rail block for TubeKit's tests.",
+        "related": [
+          "Laser_Nstar"
+        ]
+      }
+    },
+    {
+      "id": "ReflexBrightnessNotList",
+      "kind": "attachment",
+      "name": "Test Rail Block",
+      "mass": 0.2,
+      "drag": 0.1,
+      "angularDrag": 0.05,
+      "nodes": [
+        {
+          "name": "Body",
+          "mesh": 1,
+          "materials": [
+            "Dark"
+          ],
+          "castShadows": false,
+          "colliders": [
+            {
+              "shape": "box",
+              "center": [
+                0,
+                0.015,
+                0
+              ],
+              "size": [
+                0.03,
+                0.03,
+                0.1
+              ],
+              "surface": "MildSteel_10mm"
+            }
+          ]
+        },
+        {
+          "name": "RailPoint",
+          "role": "attachPoint"
+        },
+        {
+          "name": "Sensor",
+          "role": "mountTrigger",
+          "pos": [
+            0,
+            0.005,
+            0
+          ],
+          "colliders": [
+            {
+              "shape": "box",
+              "size": [
+                0.03,
+                0.02,
+                0.1
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Front",
+          "parent": "Body",
+          "role": "muzzle",
+          "pos": [
+            0,
+            0.015,
+            0.05
+          ]
+        },
+        {
+          "name": "Lens",
+          "parent": "Body",
+          "primitive": "quad",
+          "materials": [
+            "Glow"
+          ],
+          "pos": [
+            0,
+            0.04,
+            0
+          ],
+          "scale": [
+            0.03,
+            0.03,
+            1
+          ],
+          "reflex": {
+            "copyFrom": "Reflex_MicroT2",
+            "holographic": true,
+            "distance": 50,
+            "reticle": "tex/reticle.f45t",
+            "reticleSize": 1.5,
+            "colors": [
+              [
+                1,
+                0,
+                0
+              ],
+              [
+                0,
+                1,
+                0,
+                0.5
+              ]
+            ],
+            "brightness": 1
+          }
+        }
+      ],
+      "grab": {
+        "distance": true,
+        "twoHanded": false,
+        "points": [
+          {
+            "name": "Grip",
+            "node": "Body",
+            "copyFrom": "Laser_Nstar",
+            "copyPoint": "_MainGrip",
+            "pos": [
+              0,
+              0.03,
+              -0.03
+            ],
+            "rot": [
+              0.38268343,
+              0,
+              0,
+              0.92387953
+            ]
+          }
+        ]
+      },
+      "attachment": {
+        "kind": "optic",
+        "mounts": [
+          "extref://footlong.base/1913Rail"
+        ],
+        "railFootprint": [
+          -0.05,
+          0.05
+        ],
+        "railSoundsFrom": "Laser_Nstar"
+      },
+      "sounds": {
+        "attach": "click",
+        "detach": "click"
+      },
+      "vendo": {
+        "name": "Test Rail Block",
+        "type": "attachment",
+        "folders": [
+          "item:Laser_Nstar",
+          "game:ToolsAndToys"
+        ],
+        "description": "A made-up rail block for TubeKit's tests.",
+        "related": [
+          "Laser_Nstar"
+        ]
+      }
+    },
+    {
+      "id": "ReflexBrightnessEmpty",
+      "kind": "attachment",
+      "name": "Test Rail Block",
+      "mass": 0.2,
+      "drag": 0.1,
+      "angularDrag": 0.05,
+      "nodes": [
+        {
+          "name": "Body",
+          "mesh": 1,
+          "materials": [
+            "Dark"
+          ],
+          "castShadows": false,
+          "colliders": [
+            {
+              "shape": "box",
+              "center": [
+                0,
+                0.015,
+                0
+              ],
+              "size": [
+                0.03,
+                0.03,
+                0.1
+              ],
+              "surface": "MildSteel_10mm"
+            }
+          ]
+        },
+        {
+          "name": "RailPoint",
+          "role": "attachPoint"
+        },
+        {
+          "name": "Sensor",
+          "role": "mountTrigger",
+          "pos": [
+            0,
+            0.005,
+            0
+          ],
+          "colliders": [
+            {
+              "shape": "box",
+              "size": [
+                0.03,
+                0.02,
+                0.1
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Front",
+          "parent": "Body",
+          "role": "muzzle",
+          "pos": [
+            0,
+            0.015,
+            0.05
+          ]
+        },
+        {
+          "name": "Lens",
+          "parent": "Body",
+          "primitive": "quad",
+          "materials": [
+            "Glow"
+          ],
+          "pos": [
+            0,
+            0.04,
+            0
+          ],
+          "scale": [
+            0.03,
+            0.03,
+            1
+          ],
+          "reflex": {
+            "copyFrom": "Reflex_MicroT2",
+            "holographic": true,
+            "distance": 50,
+            "reticle": "tex/reticle.f45t",
+            "reticleSize": 1.5,
+            "colors": [
+              [
+                1,
+                0,
+                0
+              ],
+              [
+                0,
+                1,
+                0,
+                0.5
+              ]
+            ],
+            "brightness": []
+          }
+        }
+      ],
+      "grab": {
+        "distance": true,
+        "twoHanded": false,
+        "points": [
+          {
+            "name": "Grip",
+            "node": "Body",
+            "copyFrom": "Laser_Nstar",
+            "copyPoint": "_MainGrip",
+            "pos": [
+              0,
+              0.03,
+              -0.03
+            ],
+            "rot": [
+              0.38268343,
+              0,
+              0,
+              0.92387953
+            ]
+          }
+        ]
+      },
+      "attachment": {
+        "kind": "optic",
+        "mounts": [
+          "extref://footlong.base/1913Rail"
+        ],
+        "railFootprint": [
+          -0.05,
+          0.05
+        ],
+        "railSoundsFrom": "Laser_Nstar"
+      },
+      "sounds": {
+        "attach": "click",
+        "detach": "click"
+      },
+      "vendo": {
+        "name": "Test Rail Block",
+        "type": "attachment",
+        "folders": [
+          "item:Laser_Nstar",
+          "game:ToolsAndToys"
+        ],
+        "description": "A made-up rail block for TubeKit's tests.",
+        "related": [
+          "Laser_Nstar"
+        ]
+      }
+    },
+    {
+      "id": "ReflexBrightnessZero",
+      "kind": "attachment",
+      "name": "Test Rail Block",
+      "mass": 0.2,
+      "drag": 0.1,
+      "angularDrag": 0.05,
+      "nodes": [
+        {
+          "name": "Body",
+          "mesh": 1,
+          "materials": [
+            "Dark"
+          ],
+          "castShadows": false,
+          "colliders": [
+            {
+              "shape": "box",
+              "center": [
+                0,
+                0.015,
+                0
+              ],
+              "size": [
+                0.03,
+                0.03,
+                0.1
+              ],
+              "surface": "MildSteel_10mm"
+            }
+          ]
+        },
+        {
+          "name": "RailPoint",
+          "role": "attachPoint"
+        },
+        {
+          "name": "Sensor",
+          "role": "mountTrigger",
+          "pos": [
+            0,
+            0.005,
+            0
+          ],
+          "colliders": [
+            {
+              "shape": "box",
+              "size": [
+                0.03,
+                0.02,
+                0.1
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Front",
+          "parent": "Body",
+          "role": "muzzle",
+          "pos": [
+            0,
+            0.015,
+            0.05
+          ]
+        },
+        {
+          "name": "Lens",
+          "parent": "Body",
+          "primitive": "quad",
+          "materials": [
+            "Glow"
+          ],
+          "pos": [
+            0,
+            0.04,
+            0
+          ],
+          "scale": [
+            0.03,
+            0.03,
+            1
+          ],
+          "reflex": {
+            "copyFrom": "Reflex_MicroT2",
+            "holographic": true,
+            "distance": 50,
+            "reticle": "tex/reticle.f45t",
+            "reticleSize": 1.5,
+            "colors": [
+              [
+                1,
+                0,
+                0
+              ],
+              [
+                0,
+                1,
+                0,
+                0.5
+              ]
+            ],
+            "brightness": [
+              1,
+              0
+            ]
+          }
+        }
+      ],
+      "grab": {
+        "distance": true,
+        "twoHanded": false,
+        "points": [
+          {
+            "name": "Grip",
+            "node": "Body",
+            "copyFrom": "Laser_Nstar",
+            "copyPoint": "_MainGrip",
+            "pos": [
+              0,
+              0.03,
+              -0.03
+            ],
+            "rot": [
+              0.38268343,
+              0,
+              0,
+              0.92387953
+            ]
+          }
+        ]
+      },
+      "attachment": {
+        "kind": "optic",
+        "mounts": [
+          "extref://footlong.base/1913Rail"
+        ],
+        "railFootprint": [
+          -0.05,
+          0.05
+        ],
+        "railSoundsFrom": "Laser_Nstar"
+      },
+      "sounds": {
+        "attach": "click",
+        "detach": "click"
+      },
+      "vendo": {
+        "name": "Test Rail Block",
+        "type": "attachment",
+        "folders": [
+          "item:Laser_Nstar",
+          "game:ToolsAndToys"
+        ],
+        "description": "A made-up rail block for TubeKit's tests.",
+        "related": [
+          "Laser_Nstar"
+        ]
+      }
+    },
+    {
+      "id": "ScopeNotObject",
+      "kind": "attachment",
+      "name": "Test Rail Block",
+      "mass": 0.2,
+      "drag": 0.1,
+      "angularDrag": 0.05,
+      "nodes": [
+        {
+          "name": "Body",
+          "mesh": 1,
+          "materials": [
+            "Dark"
+          ],
+          "castShadows": false,
+          "colliders": [
+            {
+              "shape": "box",
+              "center": [
+                0,
+                0.015,
+                0
+              ],
+              "size": [
+                0.03,
+                0.03,
+                0.1
+              ],
+              "surface": "MildSteel_10mm"
+            }
+          ]
+        },
+        {
+          "name": "RailPoint",
+          "role": "attachPoint"
+        },
+        {
+          "name": "Sensor",
+          "role": "mountTrigger",
+          "pos": [
+            0,
+            0.005,
+            0
+          ],
+          "colliders": [
+            {
+              "shape": "box",
+              "size": [
+                0.03,
+                0.02,
+                0.1
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Front",
+          "parent": "Body",
+          "role": "muzzle",
+          "pos": [
+            0,
+            0.015,
+            0.05
+          ]
+        },
+        {
+          "name": "Eyepiece",
+          "parent": "Body",
+          "primitive": "quad",
+          "materials": [
+            "Glow"
+          ],
+          "pos": [
+            0,
+            0.04,
+            -0.05
+          ],
+          "scale": [
+            0.03,
+            0.03,
+            1
+          ],
+          "scope": "x"
+        },
+        {
+          "name": "Objective",
+          "parent": "Body",
+          "primitive": "quad",
+          "materials": [
+            "Glow"
+          ],
+          "pos": [
+            0,
+            0.04,
+            0.05
+          ],
+          "scale": [
+            0.03,
+            0.03,
+            1
+          ]
+        },
+        {
+          "name": "Ring",
+          "parent": "Body",
+          "pos": [
+            0,
+            0.04,
+            -0.04
+          ]
+        }
+      ],
+      "grab": {
+        "distance": true,
+        "twoHanded": false,
+        "points": [
+          {
+            "name": "Grip",
+            "node": "Body",
+            "copyFrom": "Laser_Nstar",
+            "copyPoint": "_MainGrip",
+            "pos": [
+              0,
+              0.03,
+              -0.03
+            ],
+            "rot": [
+              0.38268343,
+              0,
+              0,
+              0.92387953
+            ]
+          }
+        ]
+      },
+      "attachment": {
+        "kind": "optic",
+        "mounts": [
+          "extref://footlong.base/1913Rail"
+        ],
+        "railFootprint": [
+          -0.05,
+          0.05
+        ],
+        "railSoundsFrom": "Laser_Nstar"
+      },
+      "sounds": {
+        "attach": "click",
+        "detach": "click"
+      },
+      "vendo": {
+        "name": "Test Rail Block",
+        "type": "attachment",
+        "folders": [
+          "item:Laser_Nstar",
+          "game:ToolsAndToys"
+        ],
+        "description": "A made-up rail block for TubeKit's tests.",
+        "related": [
+          "Laser_Nstar"
+        ]
+      }
+    },
+    {
+      "id": "ScopeObjectiveNumber",
+      "kind": "attachment",
+      "name": "Test Rail Block",
+      "mass": 0.2,
+      "drag": 0.1,
+      "angularDrag": 0.05,
+      "nodes": [
+        {
+          "name": "Body",
+          "mesh": 1,
+          "materials": [
+            "Dark"
+          ],
+          "castShadows": false,
+          "colliders": [
+            {
+              "shape": "box",
+              "center": [
+                0,
+                0.015,
+                0
+              ],
+              "size": [
+                0.03,
+                0.03,
+                0.1
+              ],
+              "surface": "MildSteel_10mm"
+            }
+          ]
+        },
+        {
+          "name": "RailPoint",
+          "role": "attachPoint"
+        },
+        {
+          "name": "Sensor",
+          "role": "mountTrigger",
+          "pos": [
+            0,
+            0.005,
+            0
+          ],
+          "colliders": [
+            {
+              "shape": "box",
+              "size": [
+                0.03,
+                0.02,
+                0.1
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Front",
+          "parent": "Body",
+          "role": "muzzle",
+          "pos": [
+            0,
+            0.015,
+            0.05
+          ]
+        },
+        {
+          "name": "Eyepiece",
+          "parent": "Body",
+          "primitive": "quad",
+          "materials": [
+            "Glow"
+          ],
+          "pos": [
+            0,
+            0.04,
+            -0.05
+          ],
+          "scale": [
+            0.03,
+            0.03,
+            1
+          ],
+          "scope": {
+            "copyFrom": "Scope_VRZ_1_6x24mm",
+            "objective": 5,
+            "ring": "Ring",
+            "zoom": [
+              1,
+              6
+            ],
+            "fieldOfView": 20,
+            "ringTurn": -90,
+            "reticle": "tex/reticle.f45t",
+            "reticleSize": 0.8
+          }
+        },
+        {
+          "name": "Objective",
+          "parent": "Body",
+          "primitive": "quad",
+          "materials": [
+            "Glow"
+          ],
+          "pos": [
+            0,
+            0.04,
+            0.05
+          ],
+          "scale": [
+            0.03,
+            0.03,
+            1
+          ]
+        },
+        {
+          "name": "Ring",
+          "parent": "Body",
+          "pos": [
+            0,
+            0.04,
+            -0.04
+          ]
+        }
+      ],
+      "grab": {
+        "distance": true,
+        "twoHanded": false,
+        "points": [
+          {
+            "name": "Grip",
+            "node": "Body",
+            "copyFrom": "Laser_Nstar",
+            "copyPoint": "_MainGrip",
+            "pos": [
+              0,
+              0.03,
+              -0.03
+            ],
+            "rot": [
+              0.38268343,
+              0,
+              0,
+              0.92387953
+            ]
+          }
+        ]
+      },
+      "attachment": {
+        "kind": "optic",
+        "mounts": [
+          "extref://footlong.base/1913Rail"
+        ],
+        "railFootprint": [
+          -0.05,
+          0.05
+        ],
+        "railSoundsFrom": "Laser_Nstar"
+      },
+      "sounds": {
+        "attach": "click",
+        "detach": "click"
+      },
+      "vendo": {
+        "name": "Test Rail Block",
+        "type": "attachment",
+        "folders": [
+          "item:Laser_Nstar",
+          "game:ToolsAndToys"
+        ],
+        "description": "A made-up rail block for TubeKit's tests.",
+        "related": [
+          "Laser_Nstar"
+        ]
+      }
+    },
+    {
+      "id": "ScopeZoomOne",
+      "kind": "attachment",
+      "name": "Test Rail Block",
+      "mass": 0.2,
+      "drag": 0.1,
+      "angularDrag": 0.05,
+      "nodes": [
+        {
+          "name": "Body",
+          "mesh": 1,
+          "materials": [
+            "Dark"
+          ],
+          "castShadows": false,
+          "colliders": [
+            {
+              "shape": "box",
+              "center": [
+                0,
+                0.015,
+                0
+              ],
+              "size": [
+                0.03,
+                0.03,
+                0.1
+              ],
+              "surface": "MildSteel_10mm"
+            }
+          ]
+        },
+        {
+          "name": "RailPoint",
+          "role": "attachPoint"
+        },
+        {
+          "name": "Sensor",
+          "role": "mountTrigger",
+          "pos": [
+            0,
+            0.005,
+            0
+          ],
+          "colliders": [
+            {
+              "shape": "box",
+              "size": [
+                0.03,
+                0.02,
+                0.1
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Front",
+          "parent": "Body",
+          "role": "muzzle",
+          "pos": [
+            0,
+            0.015,
+            0.05
+          ]
+        },
+        {
+          "name": "Eyepiece",
+          "parent": "Body",
+          "primitive": "quad",
+          "materials": [
+            "Glow"
+          ],
+          "pos": [
+            0,
+            0.04,
+            -0.05
+          ],
+          "scale": [
+            0.03,
+            0.03,
+            1
+          ],
+          "scope": {
+            "copyFrom": "Scope_VRZ_1_6x24mm",
+            "objective": "Objective",
+            "ring": "Ring",
+            "zoom": [
+              2
+            ],
+            "fieldOfView": 20,
+            "ringTurn": -90,
+            "reticle": "tex/reticle.f45t",
+            "reticleSize": 0.8
+          }
+        },
+        {
+          "name": "Objective",
+          "parent": "Body",
+          "primitive": "quad",
+          "materials": [
+            "Glow"
+          ],
+          "pos": [
+            0,
+            0.04,
+            0.05
+          ],
+          "scale": [
+            0.03,
+            0.03,
+            1
+          ]
+        },
+        {
+          "name": "Ring",
+          "parent": "Body",
+          "pos": [
+            0,
+            0.04,
+            -0.04
+          ]
+        }
+      ],
+      "grab": {
+        "distance": true,
+        "twoHanded": false,
+        "points": [
+          {
+            "name": "Grip",
+            "node": "Body",
+            "copyFrom": "Laser_Nstar",
+            "copyPoint": "_MainGrip",
+            "pos": [
+              0,
+              0.03,
+              -0.03
+            ],
+            "rot": [
+              0.38268343,
+              0,
+              0,
+              0.92387953
+            ]
+          }
+        ]
+      },
+      "attachment": {
+        "kind": "optic",
+        "mounts": [
+          "extref://footlong.base/1913Rail"
+        ],
+        "railFootprint": [
+          -0.05,
+          0.05
+        ],
+        "railSoundsFrom": "Laser_Nstar"
+      },
+      "sounds": {
+        "attach": "click",
+        "detach": "click"
+      },
+      "vendo": {
+        "name": "Test Rail Block",
+        "type": "attachment",
+        "folders": [
+          "item:Laser_Nstar",
+          "game:ToolsAndToys"
+        ],
+        "description": "A made-up rail block for TubeKit's tests.",
+        "related": [
+          "Laser_Nstar"
+        ]
+      }
+    },
+    {
+      "id": "ScopeZoomZero",
+      "kind": "attachment",
+      "name": "Test Rail Block",
+      "mass": 0.2,
+      "drag": 0.1,
+      "angularDrag": 0.05,
+      "nodes": [
+        {
+          "name": "Body",
+          "mesh": 1,
+          "materials": [
+            "Dark"
+          ],
+          "castShadows": false,
+          "colliders": [
+            {
+              "shape": "box",
+              "center": [
+                0,
+                0.015,
+                0
+              ],
+              "size": [
+                0.03,
+                0.03,
+                0.1
+              ],
+              "surface": "MildSteel_10mm"
+            }
+          ]
+        },
+        {
+          "name": "RailPoint",
+          "role": "attachPoint"
+        },
+        {
+          "name": "Sensor",
+          "role": "mountTrigger",
+          "pos": [
+            0,
+            0.005,
+            0
+          ],
+          "colliders": [
+            {
+              "shape": "box",
+              "size": [
+                0.03,
+                0.02,
+                0.1
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Front",
+          "parent": "Body",
+          "role": "muzzle",
+          "pos": [
+            0,
+            0.015,
+            0.05
+          ]
+        },
+        {
+          "name": "Eyepiece",
+          "parent": "Body",
+          "primitive": "quad",
+          "materials": [
+            "Glow"
+          ],
+          "pos": [
+            0,
+            0.04,
+            -0.05
+          ],
+          "scale": [
+            0.03,
+            0.03,
+            1
+          ],
+          "scope": {
+            "copyFrom": "Scope_VRZ_1_6x24mm",
+            "objective": "Objective",
+            "ring": "Ring",
+            "zoom": [
+              0,
+              4
+            ],
+            "fieldOfView": 20,
+            "ringTurn": -90,
+            "reticle": "tex/reticle.f45t",
+            "reticleSize": 0.8
+          }
+        },
+        {
+          "name": "Objective",
+          "parent": "Body",
+          "primitive": "quad",
+          "materials": [
+            "Glow"
+          ],
+          "pos": [
+            0,
+            0.04,
+            0.05
+          ],
+          "scale": [
+            0.03,
+            0.03,
+            1
+          ]
+        },
+        {
+          "name": "Ring",
+          "parent": "Body",
+          "pos": [
+            0,
+            0.04,
+            -0.04
+          ]
+        }
+      ],
+      "grab": {
+        "distance": true,
+        "twoHanded": false,
+        "points": [
+          {
+            "name": "Grip",
+            "node": "Body",
+            "copyFrom": "Laser_Nstar",
+            "copyPoint": "_MainGrip",
+            "pos": [
+              0,
+              0.03,
+              -0.03
+            ],
+            "rot": [
+              0.38268343,
+              0,
+              0,
+              0.92387953
+            ]
+          }
+        ]
+      },
+      "attachment": {
+        "kind": "optic",
+        "mounts": [
+          "extref://footlong.base/1913Rail"
+        ],
+        "railFootprint": [
+          -0.05,
+          0.05
+        ],
+        "railSoundsFrom": "Laser_Nstar"
+      },
+      "sounds": {
+        "attach": "click",
+        "detach": "click"
+      },
+      "vendo": {
+        "name": "Test Rail Block",
+        "type": "attachment",
+        "folders": [
+          "item:Laser_Nstar",
+          "game:ToolsAndToys"
+        ],
+        "description": "A made-up rail block for TubeKit's tests.",
+        "related": [
+          "Laser_Nstar"
+        ]
+      }
+    },
+    {
+      "id": "ScopeZoomBackwards",
+      "kind": "attachment",
+      "name": "Test Rail Block",
+      "mass": 0.2,
+      "drag": 0.1,
+      "angularDrag": 0.05,
+      "nodes": [
+        {
+          "name": "Body",
+          "mesh": 1,
+          "materials": [
+            "Dark"
+          ],
+          "castShadows": false,
+          "colliders": [
+            {
+              "shape": "box",
+              "center": [
+                0,
+                0.015,
+                0
+              ],
+              "size": [
+                0.03,
+                0.03,
+                0.1
+              ],
+              "surface": "MildSteel_10mm"
+            }
+          ]
+        },
+        {
+          "name": "RailPoint",
+          "role": "attachPoint"
+        },
+        {
+          "name": "Sensor",
+          "role": "mountTrigger",
+          "pos": [
+            0,
+            0.005,
+            0
+          ],
+          "colliders": [
+            {
+              "shape": "box",
+              "size": [
+                0.03,
+                0.02,
+                0.1
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Front",
+          "parent": "Body",
+          "role": "muzzle",
+          "pos": [
+            0,
+            0.015,
+            0.05
+          ]
+        },
+        {
+          "name": "Eyepiece",
+          "parent": "Body",
+          "primitive": "quad",
+          "materials": [
+            "Glow"
+          ],
+          "pos": [
+            0,
+            0.04,
+            -0.05
+          ],
+          "scale": [
+            0.03,
+            0.03,
+            1
+          ],
+          "scope": {
+            "copyFrom": "Scope_VRZ_1_6x24mm",
+            "objective": "Objective",
+            "ring": "Ring",
+            "zoom": [
+              4,
+              2
+            ],
+            "fieldOfView": 20,
+            "ringTurn": -90,
+            "reticle": "tex/reticle.f45t",
+            "reticleSize": 0.8
+          }
+        },
+        {
+          "name": "Objective",
+          "parent": "Body",
+          "primitive": "quad",
+          "materials": [
+            "Glow"
+          ],
+          "pos": [
+            0,
+            0.04,
+            0.05
+          ],
+          "scale": [
+            0.03,
+            0.03,
+            1
+          ]
+        },
+        {
+          "name": "Ring",
+          "parent": "Body",
+          "pos": [
+            0,
+            0.04,
+            -0.04
+          ]
+        }
+      ],
+      "grab": {
+        "distance": true,
+        "twoHanded": false,
+        "points": [
+          {
+            "name": "Grip",
+            "node": "Body",
+            "copyFrom": "Laser_Nstar",
+            "copyPoint": "_MainGrip",
+            "pos": [
+              0,
+              0.03,
+              -0.03
+            ],
+            "rot": [
+              0.38268343,
+              0,
+              0,
+              0.92387953
+            ]
+          }
+        ]
+      },
+      "attachment": {
+        "kind": "optic",
+        "mounts": [
+          "extref://footlong.base/1913Rail"
+        ],
+        "railFootprint": [
+          -0.05,
+          0.05
+        ],
+        "railSoundsFrom": "Laser_Nstar"
+      },
+      "sounds": {
+        "attach": "click",
+        "detach": "click"
+      },
+      "vendo": {
+        "name": "Test Rail Block",
+        "type": "attachment",
+        "folders": [
+          "item:Laser_Nstar",
+          "game:ToolsAndToys"
+        ],
+        "description": "A made-up rail block for TubeKit's tests.",
+        "related": [
+          "Laser_Nstar"
+        ]
+      }
+    },
+    {
+      "id": "ScopeFovZero",
+      "kind": "attachment",
+      "name": "Test Rail Block",
+      "mass": 0.2,
+      "drag": 0.1,
+      "angularDrag": 0.05,
+      "nodes": [
+        {
+          "name": "Body",
+          "mesh": 1,
+          "materials": [
+            "Dark"
+          ],
+          "castShadows": false,
+          "colliders": [
+            {
+              "shape": "box",
+              "center": [
+                0,
+                0.015,
+                0
+              ],
+              "size": [
+                0.03,
+                0.03,
+                0.1
+              ],
+              "surface": "MildSteel_10mm"
+            }
+          ]
+        },
+        {
+          "name": "RailPoint",
+          "role": "attachPoint"
+        },
+        {
+          "name": "Sensor",
+          "role": "mountTrigger",
+          "pos": [
+            0,
+            0.005,
+            0
+          ],
+          "colliders": [
+            {
+              "shape": "box",
+              "size": [
+                0.03,
+                0.02,
+                0.1
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Front",
+          "parent": "Body",
+          "role": "muzzle",
+          "pos": [
+            0,
+            0.015,
+            0.05
+          ]
+        },
+        {
+          "name": "Eyepiece",
+          "parent": "Body",
+          "primitive": "quad",
+          "materials": [
+            "Glow"
+          ],
+          "pos": [
+            0,
+            0.04,
+            -0.05
+          ],
+          "scale": [
+            0.03,
+            0.03,
+            1
+          ],
+          "scope": {
+            "copyFrom": "Scope_VRZ_1_6x24mm",
+            "objective": "Objective",
+            "ring": "Ring",
+            "zoom": [
+              1,
+              6
+            ],
+            "fieldOfView": 0,
+            "ringTurn": -90,
+            "reticle": "tex/reticle.f45t",
+            "reticleSize": 0.8
+          }
+        },
+        {
+          "name": "Objective",
+          "parent": "Body",
+          "primitive": "quad",
+          "materials": [
+            "Glow"
+          ],
+          "pos": [
+            0,
+            0.04,
+            0.05
+          ],
+          "scale": [
+            0.03,
+            0.03,
+            1
+          ]
+        },
+        {
+          "name": "Ring",
+          "parent": "Body",
+          "pos": [
+            0,
+            0.04,
+            -0.04
+          ]
+        }
+      ],
+      "grab": {
+        "distance": true,
+        "twoHanded": false,
+        "points": [
+          {
+            "name": "Grip",
+            "node": "Body",
+            "copyFrom": "Laser_Nstar",
+            "copyPoint": "_MainGrip",
+            "pos": [
+              0,
+              0.03,
+              -0.03
+            ],
+            "rot": [
+              0.38268343,
+              0,
+              0,
+              0.92387953
+            ]
+          }
+        ]
+      },
+      "attachment": {
+        "kind": "optic",
+        "mounts": [
+          "extref://footlong.base/1913Rail"
+        ],
+        "railFootprint": [
+          -0.05,
+          0.05
+        ],
+        "railSoundsFrom": "Laser_Nstar"
+      },
+      "sounds": {
+        "attach": "click",
+        "detach": "click"
+      },
+      "vendo": {
+        "name": "Test Rail Block",
+        "type": "attachment",
+        "folders": [
+          "item:Laser_Nstar",
+          "game:ToolsAndToys"
+        ],
+        "description": "A made-up rail block for TubeKit's tests.",
+        "related": [
+          "Laser_Nstar"
+        ]
+      }
+    },
+    {
+      "id": "ScopeFovNinety",
+      "kind": "attachment",
+      "name": "Test Rail Block",
+      "mass": 0.2,
+      "drag": 0.1,
+      "angularDrag": 0.05,
+      "nodes": [
+        {
+          "name": "Body",
+          "mesh": 1,
+          "materials": [
+            "Dark"
+          ],
+          "castShadows": false,
+          "colliders": [
+            {
+              "shape": "box",
+              "center": [
+                0,
+                0.015,
+                0
+              ],
+              "size": [
+                0.03,
+                0.03,
+                0.1
+              ],
+              "surface": "MildSteel_10mm"
+            }
+          ]
+        },
+        {
+          "name": "RailPoint",
+          "role": "attachPoint"
+        },
+        {
+          "name": "Sensor",
+          "role": "mountTrigger",
+          "pos": [
+            0,
+            0.005,
+            0
+          ],
+          "colliders": [
+            {
+              "shape": "box",
+              "size": [
+                0.03,
+                0.02,
+                0.1
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Front",
+          "parent": "Body",
+          "role": "muzzle",
+          "pos": [
+            0,
+            0.015,
+            0.05
+          ]
+        },
+        {
+          "name": "Eyepiece",
+          "parent": "Body",
+          "primitive": "quad",
+          "materials": [
+            "Glow"
+          ],
+          "pos": [
+            0,
+            0.04,
+            -0.05
+          ],
+          "scale": [
+            0.03,
+            0.03,
+            1
+          ],
+          "scope": {
+            "copyFrom": "Scope_VRZ_1_6x24mm",
+            "objective": "Objective",
+            "ring": "Ring",
+            "zoom": [
+              1,
+              6
+            ],
+            "fieldOfView": 90,
+            "ringTurn": -90,
+            "reticle": "tex/reticle.f45t",
+            "reticleSize": 0.8
+          }
+        },
+        {
+          "name": "Objective",
+          "parent": "Body",
+          "primitive": "quad",
+          "materials": [
+            "Glow"
+          ],
+          "pos": [
+            0,
+            0.04,
+            0.05
+          ],
+          "scale": [
+            0.03,
+            0.03,
+            1
+          ]
+        },
+        {
+          "name": "Ring",
+          "parent": "Body",
+          "pos": [
+            0,
+            0.04,
+            -0.04
+          ]
+        }
+      ],
+      "grab": {
+        "distance": true,
+        "twoHanded": false,
+        "points": [
+          {
+            "name": "Grip",
+            "node": "Body",
+            "copyFrom": "Laser_Nstar",
+            "copyPoint": "_MainGrip",
+            "pos": [
+              0,
+              0.03,
+              -0.03
+            ],
+            "rot": [
+              0.38268343,
+              0,
+              0,
+              0.92387953
+            ]
+          }
+        ]
+      },
+      "attachment": {
+        "kind": "optic",
+        "mounts": [
+          "extref://footlong.base/1913Rail"
+        ],
+        "railFootprint": [
+          -0.05,
+          0.05
+        ],
+        "railSoundsFrom": "Laser_Nstar"
+      },
+      "sounds": {
+        "attach": "click",
+        "detach": "click"
+      },
+      "vendo": {
+        "name": "Test Rail Block",
+        "type": "attachment",
+        "folders": [
+          "item:Laser_Nstar",
+          "game:ToolsAndToys"
+        ],
+        "description": "A made-up rail block for TubeKit's tests.",
+        "related": [
+          "Laser_Nstar"
+        ]
+      }
+    },
+    {
+      "id": "ScopeRingTurnZero",
+      "kind": "attachment",
+      "name": "Test Rail Block",
+      "mass": 0.2,
+      "drag": 0.1,
+      "angularDrag": 0.05,
+      "nodes": [
+        {
+          "name": "Body",
+          "mesh": 1,
+          "materials": [
+            "Dark"
+          ],
+          "castShadows": false,
+          "colliders": [
+            {
+              "shape": "box",
+              "center": [
+                0,
+                0.015,
+                0
+              ],
+              "size": [
+                0.03,
+                0.03,
+                0.1
+              ],
+              "surface": "MildSteel_10mm"
+            }
+          ]
+        },
+        {
+          "name": "RailPoint",
+          "role": "attachPoint"
+        },
+        {
+          "name": "Sensor",
+          "role": "mountTrigger",
+          "pos": [
+            0,
+            0.005,
+            0
+          ],
+          "colliders": [
+            {
+              "shape": "box",
+              "size": [
+                0.03,
+                0.02,
+                0.1
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Front",
+          "parent": "Body",
+          "role": "muzzle",
+          "pos": [
+            0,
+            0.015,
+            0.05
+          ]
+        },
+        {
+          "name": "Eyepiece",
+          "parent": "Body",
+          "primitive": "quad",
+          "materials": [
+            "Glow"
+          ],
+          "pos": [
+            0,
+            0.04,
+            -0.05
+          ],
+          "scale": [
+            0.03,
+            0.03,
+            1
+          ],
+          "scope": {
+            "copyFrom": "Scope_VRZ_1_6x24mm",
+            "objective": "Objective",
+            "ring": "Ring",
+            "zoom": [
+              1,
+              6
+            ],
+            "fieldOfView": 20,
+            "ringTurn": 0,
+            "reticle": "tex/reticle.f45t",
+            "reticleSize": 0.8
+          }
+        },
+        {
+          "name": "Objective",
+          "parent": "Body",
+          "primitive": "quad",
+          "materials": [
+            "Glow"
+          ],
+          "pos": [
+            0,
+            0.04,
+            0.05
+          ],
+          "scale": [
+            0.03,
+            0.03,
+            1
+          ]
+        },
+        {
+          "name": "Ring",
+          "parent": "Body",
+          "pos": [
+            0,
+            0.04,
+            -0.04
+          ]
+        }
+      ],
+      "grab": {
+        "distance": true,
+        "twoHanded": false,
+        "points": [
+          {
+            "name": "Grip",
+            "node": "Body",
+            "copyFrom": "Laser_Nstar",
+            "copyPoint": "_MainGrip",
+            "pos": [
+              0,
+              0.03,
+              -0.03
+            ],
+            "rot": [
+              0.38268343,
+              0,
+              0,
+              0.92387953
+            ]
+          }
+        ]
+      },
+      "attachment": {
+        "kind": "optic",
+        "mounts": [
+          "extref://footlong.base/1913Rail"
+        ],
+        "railFootprint": [
+          -0.05,
+          0.05
+        ],
+        "railSoundsFrom": "Laser_Nstar"
+      },
+      "sounds": {
+        "attach": "click",
+        "detach": "click"
+      },
+      "vendo": {
+        "name": "Test Rail Block",
+        "type": "attachment",
+        "folders": [
+          "item:Laser_Nstar",
+          "game:ToolsAndToys"
+        ],
+        "description": "A made-up rail block for TubeKit's tests.",
+        "related": [
+          "Laser_Nstar"
+        ]
+      }
+    },
+    {
+      "id": "ScopeReticleMissing",
+      "kind": "attachment",
+      "name": "Test Rail Block",
+      "mass": 0.2,
+      "drag": 0.1,
+      "angularDrag": 0.05,
+      "nodes": [
+        {
+          "name": "Body",
+          "mesh": 1,
+          "materials": [
+            "Dark"
+          ],
+          "castShadows": false,
+          "colliders": [
+            {
+              "shape": "box",
+              "center": [
+                0,
+                0.015,
+                0
+              ],
+              "size": [
+                0.03,
+                0.03,
+                0.1
+              ],
+              "surface": "MildSteel_10mm"
+            }
+          ]
+        },
+        {
+          "name": "RailPoint",
+          "role": "attachPoint"
+        },
+        {
+          "name": "Sensor",
+          "role": "mountTrigger",
+          "pos": [
+            0,
+            0.005,
+            0
+          ],
+          "colliders": [
+            {
+              "shape": "box",
+              "size": [
+                0.03,
+                0.02,
+                0.1
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Front",
+          "parent": "Body",
+          "role": "muzzle",
+          "pos": [
+            0,
+            0.015,
+            0.05
+          ]
+        },
+        {
+          "name": "Eyepiece",
+          "parent": "Body",
+          "primitive": "quad",
+          "materials": [
+            "Glow"
+          ],
+          "pos": [
+            0,
+            0.04,
+            -0.05
+          ],
+          "scale": [
+            0.03,
+            0.03,
+            1
+          ],
+          "scope": {
+            "copyFrom": "Scope_VRZ_1_6x24mm",
+            "objective": "Objective",
+            "ring": "Ring",
+            "zoom": [
+              1,
+              6
+            ],
+            "fieldOfView": 20,
+            "ringTurn": -90,
+            "reticle": "tex/none.f45t",
+            "reticleSize": 0.8
+          }
+        },
+        {
+          "name": "Objective",
+          "parent": "Body",
+          "primitive": "quad",
+          "materials": [
+            "Glow"
+          ],
+          "pos": [
+            0,
+            0.04,
+            0.05
+          ],
+          "scale": [
+            0.03,
+            0.03,
+            1
+          ]
+        },
+        {
+          "name": "Ring",
+          "parent": "Body",
+          "pos": [
+            0,
+            0.04,
+            -0.04
+          ]
+        }
+      ],
+      "grab": {
+        "distance": true,
+        "twoHanded": false,
+        "points": [
+          {
+            "name": "Grip",
+            "node": "Body",
+            "copyFrom": "Laser_Nstar",
+            "copyPoint": "_MainGrip",
+            "pos": [
+              0,
+              0.03,
+              -0.03
+            ],
+            "rot": [
+              0.38268343,
+              0,
+              0,
+              0.92387953
+            ]
+          }
+        ]
+      },
+      "attachment": {
+        "kind": "optic",
+        "mounts": [
+          "extref://footlong.base/1913Rail"
+        ],
+        "railFootprint": [
+          -0.05,
+          0.05
+        ],
+        "railSoundsFrom": "Laser_Nstar"
+      },
+      "sounds": {
+        "attach": "click",
+        "detach": "click"
+      },
+      "vendo": {
+        "name": "Test Rail Block",
+        "type": "attachment",
+        "folders": [
+          "item:Laser_Nstar",
+          "game:ToolsAndToys"
+        ],
+        "description": "A made-up rail block for TubeKit's tests.",
+        "related": [
+          "Laser_Nstar"
+        ]
+      }
+    },
+    {
+      "id": "ScopeReticleSizeNegative",
+      "kind": "attachment",
+      "name": "Test Rail Block",
+      "mass": 0.2,
+      "drag": 0.1,
+      "angularDrag": 0.05,
+      "nodes": [
+        {
+          "name": "Body",
+          "mesh": 1,
+          "materials": [
+            "Dark"
+          ],
+          "castShadows": false,
+          "colliders": [
+            {
+              "shape": "box",
+              "center": [
+                0,
+                0.015,
+                0
+              ],
+              "size": [
+                0.03,
+                0.03,
+                0.1
+              ],
+              "surface": "MildSteel_10mm"
+            }
+          ]
+        },
+        {
+          "name": "RailPoint",
+          "role": "attachPoint"
+        },
+        {
+          "name": "Sensor",
+          "role": "mountTrigger",
+          "pos": [
+            0,
+            0.005,
+            0
+          ],
+          "colliders": [
+            {
+              "shape": "box",
+              "size": [
+                0.03,
+                0.02,
+                0.1
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Front",
+          "parent": "Body",
+          "role": "muzzle",
+          "pos": [
+            0,
+            0.015,
+            0.05
+          ]
+        },
+        {
+          "name": "Eyepiece",
+          "parent": "Body",
+          "primitive": "quad",
+          "materials": [
+            "Glow"
+          ],
+          "pos": [
+            0,
+            0.04,
+            -0.05
+          ],
+          "scale": [
+            0.03,
+            0.03,
+            1
+          ],
+          "scope": {
+            "copyFrom": "Scope_VRZ_1_6x24mm",
+            "objective": "Objective",
+            "ring": "Ring",
+            "zoom": [
+              1,
+              6
+            ],
+            "fieldOfView": 20,
+            "ringTurn": -90,
+            "reticle": "tex/reticle.f45t",
+            "reticleSize": -1
+          }
+        },
+        {
+          "name": "Objective",
+          "parent": "Body",
+          "primitive": "quad",
+          "materials": [
+            "Glow"
+          ],
+          "pos": [
+            0,
+            0.04,
+            0.05
+          ],
+          "scale": [
+            0.03,
+            0.03,
+            1
+          ]
+        },
+        {
+          "name": "Ring",
+          "parent": "Body",
+          "pos": [
+            0,
+            0.04,
+            -0.04
+          ]
+        }
+      ],
+      "grab": {
+        "distance": true,
+        "twoHanded": false,
+        "points": [
+          {
+            "name": "Grip",
+            "node": "Body",
+            "copyFrom": "Laser_Nstar",
+            "copyPoint": "_MainGrip",
+            "pos": [
+              0,
+              0.03,
+              -0.03
+            ],
+            "rot": [
+              0.38268343,
+              0,
+              0,
+              0.92387953
+            ]
+          }
+        ]
+      },
+      "attachment": {
+        "kind": "optic",
+        "mounts": [
+          "extref://footlong.base/1913Rail"
+        ],
+        "railFootprint": [
+          -0.05,
+          0.05
+        ],
+        "railSoundsFrom": "Laser_Nstar"
+      },
+      "sounds": {
+        "attach": "click",
+        "detach": "click"
+      },
+      "vendo": {
+        "name": "Test Rail Block",
+        "type": "attachment",
+        "folders": [
+          "item:Laser_Nstar",
+          "game:ToolsAndToys"
+        ],
+        "description": "A made-up rail block for TubeKit's tests.",
+        "related": [
+          "Laser_Nstar"
+        ]
+      }
+    },
+    {
+      "id": "MountNotObject",
+      "kind": "prop",
+      "name": "Test Cube",
+      "mass": 0.5,
+      "drag": 0.05,
+      "nodes": [
+        {
+          "name": "Body",
+          "mesh": 0,
+          "materials": [
+            "Gray"
+          ],
+          "colliders": [
+            {
+              "shape": "box",
+              "size": [
+                0.1,
+                0.1,
+                0.1
+              ],
+              "surface": "WoodSpruce_48mm"
+            }
+          ]
+        },
+        {
+          "name": "TopMount",
+          "parent": "Body",
+          "pos": [
+            0,
+            0.05,
+            0
+          ],
+          "mount": 0.08
+        },
+        {
+          "name": "SideMount",
+          "parent": "Body",
+          "pos": [
+            0.05,
+            0,
+            0
+          ],
+          "rot": [
+            0,
+            0,
+            -0.70710678,
+            0.70710678
+          ],
+          "mount": {
+            "length": 0.05
+          }
+        }
+      ],
+      "grab": {
+        "distance": true,
+        "points": [
+          {
+            "name": "Grip",
+            "node": "Body",
+            "copyFrom": "LootItem_JuiceGlass",
+            "pos": [
+              0,
+              0,
+              0
+            ]
+          }
+        ]
+      },
+      "sounds": {
+        "impact": "click"
+      },
+      "vendo": {
+        "name": "Test Cube",
+        "type": "misc",
+        "folders": [
+          "path:Tools and Toys/TubeKit Tests",
+          "game:ToolsAndToys"
+        ],
+        "description": "A made-up cube for TubeKit's tests."
+      }
+    },
+    {
+      "id": "MountNoLength",
+      "kind": "prop",
+      "name": "Test Cube",
+      "mass": 0.5,
+      "drag": 0.05,
+      "nodes": [
+        {
+          "name": "Body",
+          "mesh": 0,
+          "materials": [
+            "Gray"
+          ],
+          "colliders": [
+            {
+              "shape": "box",
+              "size": [
+                0.1,
+                0.1,
+                0.1
+              ],
+              "surface": "WoodSpruce_48mm"
+            }
+          ]
+        },
+        {
+          "name": "TopMount",
+          "parent": "Body",
+          "pos": [
+            0,
+            0.05,
+            0
+          ],
+          "mount": {
+            "type": "own:TestDovetail"
+          }
+        },
+        {
+          "name": "SideMount",
+          "parent": "Body",
+          "pos": [
+            0.05,
+            0,
+            0
+          ],
+          "rot": [
+            0,
+            0,
+            -0.70710678,
+            0.70710678
+          ],
+          "mount": {
+            "length": 0.05
+          }
+        }
+      ],
+      "grab": {
+        "distance": true,
+        "points": [
+          {
+            "name": "Grip",
+            "node": "Body",
+            "copyFrom": "LootItem_JuiceGlass",
+            "pos": [
+              0,
+              0,
+              0
+            ]
+          }
+        ]
+      },
+      "sounds": {
+        "impact": "click"
+      },
+      "vendo": {
+        "name": "Test Cube",
+        "type": "misc",
+        "folders": [
+          "path:Tools and Toys/TubeKit Tests",
+          "game:ToolsAndToys"
+        ],
+        "description": "A made-up cube for TubeKit's tests."
+      }
+    },
+    {
+      "id": "MountLengthNegative",
+      "kind": "prop",
+      "name": "Test Cube",
+      "mass": 0.5,
+      "drag": 0.05,
+      "nodes": [
+        {
+          "name": "Body",
+          "mesh": 0,
+          "materials": [
+            "Gray"
+          ],
+          "colliders": [
+            {
+              "shape": "box",
+              "size": [
+                0.1,
+                0.1,
+                0.1
+              ],
+              "surface": "WoodSpruce_48mm"
+            }
+          ]
+        },
+        {
+          "name": "TopMount",
+          "parent": "Body",
+          "pos": [
+            0,
+            0.05,
+            0
+          ],
+          "mount": {
+            "type": "own:TestDovetail",
+            "length": -0.01
+          }
+        },
+        {
+          "name": "SideMount",
+          "parent": "Body",
+          "pos": [
+            0.05,
+            0,
+            0
+          ],
+          "rot": [
+            0,
+            0,
+            -0.70710678,
+            0.70710678
+          ],
+          "mount": {
+            "length": 0.05
+          }
+        }
+      ],
+      "grab": {
+        "distance": true,
+        "points": [
+          {
+            "name": "Grip",
+            "node": "Body",
+            "copyFrom": "LootItem_JuiceGlass",
+            "pos": [
+              0,
+              0,
+              0
+            ]
+          }
+        ]
+      },
+      "sounds": {
+        "impact": "click"
+      },
+      "vendo": {
+        "name": "Test Cube",
+        "type": "misc",
+        "folders": [
+          "path:Tools and Toys/TubeKit Tests",
+          "game:ToolsAndToys"
+        ],
+        "description": "A made-up cube for TubeKit's tests."
+      }
+    },
+    {
+      "id": "MountShortType",
+      "kind": "prop",
+      "name": "Test Cube",
+      "mass": 0.5,
+      "drag": 0.05,
+      "nodes": [
+        {
+          "name": "Body",
+          "mesh": 0,
+          "materials": [
+            "Gray"
+          ],
+          "colliders": [
+            {
+              "shape": "box",
+              "size": [
+                0.1,
+                0.1,
+                0.1
+              ],
+              "surface": "WoodSpruce_48mm"
+            }
+          ]
+        },
+        {
+          "name": "TopMount",
+          "parent": "Body",
+          "pos": [
+            0,
+            0.05,
+            0
+          ],
+          "mount": {
+            "type": "1913Rail",
+            "length": 0.08
+          }
+        },
+        {
+          "name": "SideMount",
+          "parent": "Body",
+          "pos": [
+            0.05,
+            0,
+            0
+          ],
+          "rot": [
+            0,
+            0,
+            -0.70710678,
+            0.70710678
+          ],
+          "mount": {
+            "length": 0.05
+          }
+        }
+      ],
+      "grab": {
+        "distance": true,
+        "points": [
+          {
+            "name": "Grip",
+            "node": "Body",
+            "copyFrom": "LootItem_JuiceGlass",
+            "pos": [
+              0,
+              0,
+              0
+            ]
+          }
+        ]
+      },
+      "sounds": {
+        "impact": "click"
+      },
+      "vendo": {
+        "name": "Test Cube",
+        "type": "misc",
+        "folders": [
+          "path:Tools and Toys/TubeKit Tests",
+          "game:ToolsAndToys"
+        ],
+        "description": "A made-up cube for TubeKit's tests."
+      }
+    },
+    {
+      "id": "MountOwnBadId",
+      "kind": "prop",
+      "name": "Test Cube",
+      "mass": 0.5,
+      "drag": 0.05,
+      "nodes": [
+        {
+          "name": "Body",
+          "mesh": 0,
+          "materials": [
+            "Gray"
+          ],
+          "colliders": [
+            {
+              "shape": "box",
+              "size": [
+                0.1,
+                0.1,
+                0.1
+              ],
+              "surface": "WoodSpruce_48mm"
+            }
+          ]
+        },
+        {
+          "name": "TopMount",
+          "parent": "Body",
+          "pos": [
+            0,
+            0.05,
+            0
+          ],
+          "mount": {
+            "type": "own:Test Dovetail",
+            "length": 0.08
+          }
+        },
+        {
+          "name": "SideMount",
+          "parent": "Body",
+          "pos": [
+            0.05,
+            0,
+            0
+          ],
+          "rot": [
+            0,
+            0,
+            -0.70710678,
+            0.70710678
+          ],
+          "mount": {
+            "length": 0.05
+          }
+        }
+      ],
+      "grab": {
+        "distance": true,
+        "points": [
+          {
+            "name": "Grip",
+            "node": "Body",
+            "copyFrom": "LootItem_JuiceGlass",
+            "pos": [
+              0,
+              0,
+              0
+            ]
+          }
+        ]
+      },
+      "sounds": {
+        "impact": "click"
+      },
+      "vendo": {
+        "name": "Test Cube",
+        "type": "misc",
+        "folders": [
+          "path:Tools and Toys/TubeKit Tests",
+          "game:ToolsAndToys"
+        ],
+        "description": "A made-up cube for TubeKit's tests."
+      }
+    },
+    {
+      "id": "TwoPartsOnANode",
+      "kind": "attachment",
+      "name": "Test Rail Block",
+      "mass": 0.2,
+      "drag": 0.1,
+      "angularDrag": 0.05,
+      "nodes": [
+        {
+          "name": "Body",
+          "mesh": 1,
+          "materials": [
+            "Dark"
+          ],
+          "castShadows": false,
+          "colliders": [
+            {
+              "shape": "box",
+              "center": [
+                0,
+                0.015,
+                0
+              ],
+              "size": [
+                0.03,
+                0.03,
+                0.1
+              ],
+              "surface": "MildSteel_10mm"
+            }
+          ]
+        },
+        {
+          "name": "RailPoint",
+          "role": "attachPoint"
+        },
+        {
+          "name": "Sensor",
+          "role": "mountTrigger",
+          "pos": [
+            0,
+            0.005,
+            0
+          ],
+          "colliders": [
+            {
+              "shape": "box",
+              "size": [
+                0.03,
+                0.02,
+                0.1
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Front",
+          "parent": "Body",
+          "role": "muzzle",
+          "pos": [
+            0,
+            0.015,
+            0.05
+          ]
+        },
+        {
+          "name": "Emitter",
+          "parent": "Body",
+          "pos": [
+            0,
+            0.015,
+            0.05
+          ],
+          "laser": {
+            "copyFrom": "Laser_Nstar",
+            "color": [
+              2,
+              0,
+              0
+            ],
+            "range": 80,
+            "on": true
+          },
+          "mount": {
+            "length": 0.01
+          }
+        }
+      ],
+      "grab": {
+        "distance": true,
+        "twoHanded": false,
+        "points": [
+          {
+            "name": "Grip",
+            "node": "Body",
+            "copyFrom": "Laser_Nstar",
+            "copyPoint": "_MainGrip",
+            "pos": [
+              0,
+              0.03,
+              -0.03
+            ],
+            "rot": [
+              0.38268343,
+              0,
+              0,
+              0.92387953
+            ]
+          }
+        ]
+      },
+      "attachment": {
+        "kind": "laserlight",
+        "mounts": [
+          "own:TestDovetail"
+        ],
+        "railFootprint": [
+          -0.05,
+          0.05
+        ],
+        "railSoundsFrom": "Laser_Nstar"
+      },
+      "sounds": {
+        "attach": "click",
+        "detach": "click"
+      },
+      "vendo": {
+        "name": "Test Rail Block",
+        "type": "attachment",
+        "folders": [
+          "item:Laser_Nstar",
+          "game:ToolsAndToys"
+        ],
+        "description": "A made-up rail block for TubeKit's tests.",
+        "related": [
+          "Laser_Nstar"
+        ]
+      }
+    },
+    {
+      "id": "TwoSights",
+      "kind": "attachment",
+      "name": "Test Rail Block",
+      "mass": 0.2,
+      "drag": 0.1,
+      "angularDrag": 0.05,
+      "nodes": [
+        {
+          "name": "Body",
+          "mesh": 1,
+          "materials": [
+            "Dark"
+          ],
+          "castShadows": false,
+          "colliders": [
+            {
+              "shape": "box",
+              "center": [
+                0,
+                0.015,
+                0
+              ],
+              "size": [
+                0.03,
+                0.03,
+                0.1
+              ],
+              "surface": "MildSteel_10mm"
+            }
+          ]
+        },
+        {
+          "name": "RailPoint",
+          "role": "attachPoint"
+        },
+        {
+          "name": "Sensor",
+          "role": "mountTrigger",
+          "pos": [
+            0,
+            0.005,
+            0
+          ],
+          "colliders": [
+            {
+              "shape": "box",
+              "size": [
+                0.03,
+                0.02,
+                0.1
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Front",
+          "parent": "Body",
+          "role": "muzzle",
+          "pos": [
+            0,
+            0.015,
+            0.05
+          ]
+        },
+        {
+          "name": "Eyepiece",
+          "parent": "Body",
+          "primitive": "quad",
+          "materials": [
+            "Glow"
+          ],
+          "pos": [
+            0,
+            0.04,
+            -0.05
+          ],
+          "scale": [
+            0.03,
+            0.03,
+            1
+          ],
+          "scope": {
+            "copyFrom": "Scope_VRZ_1_6x24mm",
+            "objective": "Objective",
+            "ring": "Ring",
+            "zoom": [
+              1,
+              6
+            ],
+            "fieldOfView": 20,
+            "ringTurn": -90,
+            "reticle": "tex/reticle.f45t",
+            "reticleSize": 0.8
+          }
+        },
+        {
+          "name": "Objective",
+          "parent": "Body",
+          "primitive": "quad",
+          "materials": [
+            "Glow"
+          ],
+          "pos": [
+            0,
+            0.04,
+            0.05
+          ],
+          "scale": [
+            0.03,
+            0.03,
+            1
+          ],
+          "reflex": {}
+        },
+        {
+          "name": "Ring",
+          "parent": "Body",
+          "pos": [
+            0,
+            0.04,
+            -0.04
+          ]
+        }
+      ],
+      "grab": {
+        "distance": true,
+        "twoHanded": false,
+        "points": [
+          {
+            "name": "Grip",
+            "node": "Body",
+            "copyFrom": "Laser_Nstar",
+            "copyPoint": "_MainGrip",
+            "pos": [
+              0,
+              0.03,
+              -0.03
+            ],
+            "rot": [
+              0.38268343,
+              0,
+              0,
+              0.92387953
+            ]
+          }
+        ]
+      },
+      "attachment": {
+        "kind": "optic",
+        "mounts": [
+          "extref://footlong.base/1913Rail"
+        ],
+        "railFootprint": [
+          -0.05,
+          0.05
+        ],
+        "railSoundsFrom": "Laser_Nstar"
+      },
+      "sounds": {
+        "attach": "click",
+        "detach": "click"
+      },
+      "vendo": {
+        "name": "Test Rail Block",
+        "type": "attachment",
+        "folders": [
+          "item:Laser_Nstar",
+          "game:ToolsAndToys"
+        ],
+        "description": "A made-up rail block for TubeKit's tests.",
+        "related": [
+          "Laser_Nstar"
+        ]
+      }
+    },
+    {
+      "id": "LensDrawsNothing",
+      "kind": "attachment",
+      "name": "Test Rail Block",
+      "mass": 0.2,
+      "drag": 0.1,
+      "angularDrag": 0.05,
+      "nodes": [
+        {
+          "name": "Body",
+          "mesh": 1,
+          "materials": [
+            "Dark"
+          ],
+          "castShadows": false,
+          "colliders": [
+            {
+              "shape": "box",
+              "center": [
+                0,
+                0.015,
+                0
+              ],
+              "size": [
+                0.03,
+                0.03,
+                0.1
+              ],
+              "surface": "MildSteel_10mm"
+            }
+          ]
+        },
+        {
+          "name": "RailPoint",
+          "role": "attachPoint"
+        },
+        {
+          "name": "Sensor",
+          "role": "mountTrigger",
+          "pos": [
+            0,
+            0.005,
+            0
+          ],
+          "colliders": [
+            {
+              "shape": "box",
+              "size": [
+                0.03,
+                0.02,
+                0.1
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Front",
+          "parent": "Body",
+          "role": "muzzle",
+          "pos": [
+            0,
+            0.015,
+            0.05
+          ]
+        },
+        {
+          "name": "Lens",
+          "parent": "Body",
+          "pos": [
+            0,
+            0.04,
+            0
+          ],
+          "scale": [
+            0.03,
+            0.03,
+            1
+          ],
+          "reflex": {
+            "copyFrom": "Reflex_MicroT2",
+            "holographic": true,
+            "distance": 50,
+            "reticle": "tex/reticle.f45t",
+            "reticleSize": 1.5,
+            "colors": [
+              [
+                1,
+                0,
+                0
+              ],
+              [
+                0,
+                1,
+                0,
+                0.5
+              ]
+            ],
+            "brightness": [
+              0.5,
+              1,
+              2
+            ]
+          }
+        }
+      ],
+      "grab": {
+        "distance": true,
+        "twoHanded": false,
+        "points": [
+          {
+            "name": "Grip",
+            "node": "Body",
+            "copyFrom": "Laser_Nstar",
+            "copyPoint": "_MainGrip",
+            "pos": [
+              0,
+              0.03,
+              -0.03
+            ],
+            "rot": [
+              0.38268343,
+              0,
+              0,
+              0.92387953
+            ]
+          }
+        ]
+      },
+      "attachment": {
+        "kind": "optic",
+        "mounts": [
+          "extref://footlong.base/1913Rail"
+        ],
+        "railFootprint": [
+          -0.05,
+          0.05
+        ],
+        "railSoundsFrom": "Laser_Nstar"
+      },
+      "sounds": {
+        "attach": "click",
+        "detach": "click"
+      },
+      "vendo": {
+        "name": "Test Rail Block",
+        "type": "attachment",
+        "folders": [
+          "item:Laser_Nstar",
+          "game:ToolsAndToys"
+        ],
+        "description": "A made-up rail block for TubeKit's tests.",
+        "related": [
+          "Laser_Nstar"
+        ]
+      }
+    },
+    {
+      "id": "ObjectiveIsEyepiece",
+      "kind": "attachment",
+      "name": "Test Rail Block",
+      "mass": 0.2,
+      "drag": 0.1,
+      "angularDrag": 0.05,
+      "nodes": [
+        {
+          "name": "Body",
+          "mesh": 1,
+          "materials": [
+            "Dark"
+          ],
+          "castShadows": false,
+          "colliders": [
+            {
+              "shape": "box",
+              "center": [
+                0,
+                0.015,
+                0
+              ],
+              "size": [
+                0.03,
+                0.03,
+                0.1
+              ],
+              "surface": "MildSteel_10mm"
+            }
+          ]
+        },
+        {
+          "name": "RailPoint",
+          "role": "attachPoint"
+        },
+        {
+          "name": "Sensor",
+          "role": "mountTrigger",
+          "pos": [
+            0,
+            0.005,
+            0
+          ],
+          "colliders": [
+            {
+              "shape": "box",
+              "size": [
+                0.03,
+                0.02,
+                0.1
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Front",
+          "parent": "Body",
+          "role": "muzzle",
+          "pos": [
+            0,
+            0.015,
+            0.05
+          ]
+        },
+        {
+          "name": "Eyepiece",
+          "parent": "Body",
+          "primitive": "quad",
+          "materials": [
+            "Glow"
+          ],
+          "pos": [
+            0,
+            0.04,
+            -0.05
+          ],
+          "scale": [
+            0.03,
+            0.03,
+            1
+          ],
+          "scope": {
+            "copyFrom": "Scope_VRZ_1_6x24mm",
+            "objective": "Eyepiece",
+            "ring": "Ring",
+            "zoom": [
+              1,
+              6
+            ],
+            "fieldOfView": 20,
+            "ringTurn": -90,
+            "reticle": "tex/reticle.f45t",
+            "reticleSize": 0.8
+          }
+        },
+        {
+          "name": "Objective",
+          "parent": "Body",
+          "primitive": "quad",
+          "materials": [
+            "Glow"
+          ],
+          "pos": [
+            0,
+            0.04,
+            0.05
+          ],
+          "scale": [
+            0.03,
+            0.03,
+            1
+          ]
+        },
+        {
+          "name": "Ring",
+          "parent": "Body",
+          "pos": [
+            0,
+            0.04,
+            -0.04
+          ]
+        }
+      ],
+      "grab": {
+        "distance": true,
+        "twoHanded": false,
+        "points": [
+          {
+            "name": "Grip",
+            "node": "Body",
+            "copyFrom": "Laser_Nstar",
+            "copyPoint": "_MainGrip",
+            "pos": [
+              0,
+              0.03,
+              -0.03
+            ],
+            "rot": [
+              0.38268343,
+              0,
+              0,
+              0.92387953
+            ]
+          }
+        ]
+      },
+      "attachment": {
+        "kind": "optic",
+        "mounts": [
+          "extref://footlong.base/1913Rail"
+        ],
+        "railFootprint": [
+          -0.05,
+          0.05
+        ],
+        "railSoundsFrom": "Laser_Nstar"
+      },
+      "sounds": {
+        "attach": "click",
+        "detach": "click"
+      },
+      "vendo": {
+        "name": "Test Rail Block",
+        "type": "attachment",
+        "folders": [
+          "item:Laser_Nstar",
+          "game:ToolsAndToys"
+        ],
+        "description": "A made-up rail block for TubeKit's tests.",
+        "related": [
+          "Laser_Nstar"
+        ]
+      }
+    },
+    {
+      "id": "ObjectiveUnknown",
+      "kind": "attachment",
+      "name": "Test Rail Block",
+      "mass": 0.2,
+      "drag": 0.1,
+      "angularDrag": 0.05,
+      "nodes": [
+        {
+          "name": "Body",
+          "mesh": 1,
+          "materials": [
+            "Dark"
+          ],
+          "castShadows": false,
+          "colliders": [
+            {
+              "shape": "box",
+              "center": [
+                0,
+                0.015,
+                0
+              ],
+              "size": [
+                0.03,
+                0.03,
+                0.1
+              ],
+              "surface": "MildSteel_10mm"
+            }
+          ]
+        },
+        {
+          "name": "RailPoint",
+          "role": "attachPoint"
+        },
+        {
+          "name": "Sensor",
+          "role": "mountTrigger",
+          "pos": [
+            0,
+            0.005,
+            0
+          ],
+          "colliders": [
+            {
+              "shape": "box",
+              "size": [
+                0.03,
+                0.02,
+                0.1
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Front",
+          "parent": "Body",
+          "role": "muzzle",
+          "pos": [
+            0,
+            0.015,
+            0.05
+          ]
+        },
+        {
+          "name": "Eyepiece",
+          "parent": "Body",
+          "primitive": "quad",
+          "materials": [
+            "Glow"
+          ],
+          "pos": [
+            0,
+            0.04,
+            -0.05
+          ],
+          "scale": [
+            0.03,
+            0.03,
+            1
+          ],
+          "scope": {
+            "copyFrom": "Scope_VRZ_1_6x24mm",
+            "objective": "FrontLens",
+            "ring": "Ring",
+            "zoom": [
+              1,
+              6
+            ],
+            "fieldOfView": 20,
+            "ringTurn": -90,
+            "reticle": "tex/reticle.f45t",
+            "reticleSize": 0.8
+          }
+        },
+        {
+          "name": "Objective",
+          "parent": "Body",
+          "primitive": "quad",
+          "materials": [
+            "Glow"
+          ],
+          "pos": [
+            0,
+            0.04,
+            0.05
+          ],
+          "scale": [
+            0.03,
+            0.03,
+            1
+          ]
+        },
+        {
+          "name": "Ring",
+          "parent": "Body",
+          "pos": [
+            0,
+            0.04,
+            -0.04
+          ]
+        }
+      ],
+      "grab": {
+        "distance": true,
+        "twoHanded": false,
+        "points": [
+          {
+            "name": "Grip",
+            "node": "Body",
+            "copyFrom": "Laser_Nstar",
+            "copyPoint": "_MainGrip",
+            "pos": [
+              0,
+              0.03,
+              -0.03
+            ],
+            "rot": [
+              0.38268343,
+              0,
+              0,
+              0.92387953
+            ]
+          }
+        ]
+      },
+      "attachment": {
+        "kind": "optic",
+        "mounts": [
+          "extref://footlong.base/1913Rail"
+        ],
+        "railFootprint": [
+          -0.05,
+          0.05
+        ],
+        "railSoundsFrom": "Laser_Nstar"
+      },
+      "sounds": {
+        "attach": "click",
+        "detach": "click"
+      },
+      "vendo": {
+        "name": "Test Rail Block",
+        "type": "attachment",
+        "folders": [
+          "item:Laser_Nstar",
+          "game:ToolsAndToys"
+        ],
+        "description": "A made-up rail block for TubeKit's tests.",
+        "related": [
+          "Laser_Nstar"
+        ]
+      }
+    },
+    {
+      "id": "ObjectiveDrawsNothing",
+      "kind": "attachment",
+      "name": "Test Rail Block",
+      "mass": 0.2,
+      "drag": 0.1,
+      "angularDrag": 0.05,
+      "nodes": [
+        {
+          "name": "Body",
+          "mesh": 1,
+          "materials": [
+            "Dark"
+          ],
+          "castShadows": false,
+          "colliders": [
+            {
+              "shape": "box",
+              "center": [
+                0,
+                0.015,
+                0
+              ],
+              "size": [
+                0.03,
+                0.03,
+                0.1
+              ],
+              "surface": "MildSteel_10mm"
+            }
+          ]
+        },
+        {
+          "name": "RailPoint",
+          "role": "attachPoint"
+        },
+        {
+          "name": "Sensor",
+          "role": "mountTrigger",
+          "pos": [
+            0,
+            0.005,
+            0
+          ],
+          "colliders": [
+            {
+              "shape": "box",
+              "size": [
+                0.03,
+                0.02,
+                0.1
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Front",
+          "parent": "Body",
+          "role": "muzzle",
+          "pos": [
+            0,
+            0.015,
+            0.05
+          ]
+        },
+        {
+          "name": "Eyepiece",
+          "parent": "Body",
+          "primitive": "quad",
+          "materials": [
+            "Glow"
+          ],
+          "pos": [
+            0,
+            0.04,
+            -0.05
+          ],
+          "scale": [
+            0.03,
+            0.03,
+            1
+          ],
+          "scope": {
+            "copyFrom": "Scope_VRZ_1_6x24mm",
+            "objective": "Ring",
+            "ring": "Ring",
+            "zoom": [
+              1,
+              6
+            ],
+            "fieldOfView": 20,
+            "ringTurn": -90,
+            "reticle": "tex/reticle.f45t",
+            "reticleSize": 0.8
+          }
+        },
+        {
+          "name": "Objective",
+          "parent": "Body",
+          "primitive": "quad",
+          "materials": [
+            "Glow"
+          ],
+          "pos": [
+            0,
+            0.04,
+            0.05
+          ],
+          "scale": [
+            0.03,
+            0.03,
+            1
+          ]
+        },
+        {
+          "name": "Ring",
+          "parent": "Body",
+          "pos": [
+            0,
+            0.04,
+            -0.04
+          ]
+        }
+      ],
+      "grab": {
+        "distance": true,
+        "twoHanded": false,
+        "points": [
+          {
+            "name": "Grip",
+            "node": "Body",
+            "copyFrom": "Laser_Nstar",
+            "copyPoint": "_MainGrip",
+            "pos": [
+              0,
+              0.03,
+              -0.03
+            ],
+            "rot": [
+              0.38268343,
+              0,
+              0,
+              0.92387953
+            ]
+          }
+        ]
+      },
+      "attachment": {
+        "kind": "optic",
+        "mounts": [
+          "extref://footlong.base/1913Rail"
+        ],
+        "railFootprint": [
+          -0.05,
+          0.05
+        ],
+        "railSoundsFrom": "Laser_Nstar"
+      },
+      "sounds": {
+        "attach": "click",
+        "detach": "click"
+      },
+      "vendo": {
+        "name": "Test Rail Block",
+        "type": "attachment",
+        "folders": [
+          "item:Laser_Nstar",
+          "game:ToolsAndToys"
+        ],
+        "description": "A made-up rail block for TubeKit's tests.",
+        "related": [
+          "Laser_Nstar"
+        ]
+      }
+    },
+    {
+      "id": "RingIsEyepiece",
+      "kind": "attachment",
+      "name": "Test Rail Block",
+      "mass": 0.2,
+      "drag": 0.1,
+      "angularDrag": 0.05,
+      "nodes": [
+        {
+          "name": "Body",
+          "mesh": 1,
+          "materials": [
+            "Dark"
+          ],
+          "castShadows": false,
+          "colliders": [
+            {
+              "shape": "box",
+              "center": [
+                0,
+                0.015,
+                0
+              ],
+              "size": [
+                0.03,
+                0.03,
+                0.1
+              ],
+              "surface": "MildSteel_10mm"
+            }
+          ]
+        },
+        {
+          "name": "RailPoint",
+          "role": "attachPoint"
+        },
+        {
+          "name": "Sensor",
+          "role": "mountTrigger",
+          "pos": [
+            0,
+            0.005,
+            0
+          ],
+          "colliders": [
+            {
+              "shape": "box",
+              "size": [
+                0.03,
+                0.02,
+                0.1
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Front",
+          "parent": "Body",
+          "role": "muzzle",
+          "pos": [
+            0,
+            0.015,
+            0.05
+          ]
+        },
+        {
+          "name": "Eyepiece",
+          "parent": "Body",
+          "primitive": "quad",
+          "materials": [
+            "Glow"
+          ],
+          "pos": [
+            0,
+            0.04,
+            -0.05
+          ],
+          "scale": [
+            0.03,
+            0.03,
+            1
+          ],
+          "scope": {
+            "copyFrom": "Scope_VRZ_1_6x24mm",
+            "objective": "Objective",
+            "ring": "Eyepiece",
+            "zoom": [
+              1,
+              6
+            ],
+            "fieldOfView": 20,
+            "ringTurn": -90,
+            "reticle": "tex/reticle.f45t",
+            "reticleSize": 0.8
+          }
+        },
+        {
+          "name": "Objective",
+          "parent": "Body",
+          "primitive": "quad",
+          "materials": [
+            "Glow"
+          ],
+          "pos": [
+            0,
+            0.04,
+            0.05
+          ],
+          "scale": [
+            0.03,
+            0.03,
+            1
+          ]
+        },
+        {
+          "name": "Ring",
+          "parent": "Body",
+          "pos": [
+            0,
+            0.04,
+            -0.04
+          ]
+        }
+      ],
+      "grab": {
+        "distance": true,
+        "twoHanded": false,
+        "points": [
+          {
+            "name": "Grip",
+            "node": "Body",
+            "copyFrom": "Laser_Nstar",
+            "copyPoint": "_MainGrip",
+            "pos": [
+              0,
+              0.03,
+              -0.03
+            ],
+            "rot": [
+              0.38268343,
+              0,
+              0,
+              0.92387953
+            ]
+          }
+        ]
+      },
+      "attachment": {
+        "kind": "optic",
+        "mounts": [
+          "extref://footlong.base/1913Rail"
+        ],
+        "railFootprint": [
+          -0.05,
+          0.05
+        ],
+        "railSoundsFrom": "Laser_Nstar"
+      },
+      "sounds": {
+        "attach": "click",
+        "detach": "click"
+      },
+      "vendo": {
+        "name": "Test Rail Block",
+        "type": "attachment",
+        "folders": [
+          "item:Laser_Nstar",
+          "game:ToolsAndToys"
+        ],
+        "description": "A made-up rail block for TubeKit's tests.",
+        "related": [
+          "Laser_Nstar"
+        ]
+      }
+    },
+    {
+      "id": "RingUnknown",
+      "kind": "attachment",
+      "name": "Test Rail Block",
+      "mass": 0.2,
+      "drag": 0.1,
+      "angularDrag": 0.05,
+      "nodes": [
+        {
+          "name": "Body",
+          "mesh": 1,
+          "materials": [
+            "Dark"
+          ],
+          "castShadows": false,
+          "colliders": [
+            {
+              "shape": "box",
+              "center": [
+                0,
+                0.015,
+                0
+              ],
+              "size": [
+                0.03,
+                0.03,
+                0.1
+              ],
+              "surface": "MildSteel_10mm"
+            }
+          ]
+        },
+        {
+          "name": "RailPoint",
+          "role": "attachPoint"
+        },
+        {
+          "name": "Sensor",
+          "role": "mountTrigger",
+          "pos": [
+            0,
+            0.005,
+            0
+          ],
+          "colliders": [
+            {
+              "shape": "box",
+              "size": [
+                0.03,
+                0.02,
+                0.1
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Front",
+          "parent": "Body",
+          "role": "muzzle",
+          "pos": [
+            0,
+            0.015,
+            0.05
+          ]
+        },
+        {
+          "name": "Eyepiece",
+          "parent": "Body",
+          "primitive": "quad",
+          "materials": [
+            "Glow"
+          ],
+          "pos": [
+            0,
+            0.04,
+            -0.05
+          ],
+          "scale": [
+            0.03,
+            0.03,
+            1
+          ],
+          "scope": {
+            "copyFrom": "Scope_VRZ_1_6x24mm",
+            "objective": "Objective",
+            "ring": "Knob",
+            "zoom": [
+              1,
+              6
+            ],
+            "fieldOfView": 20,
+            "ringTurn": -90,
+            "reticle": "tex/reticle.f45t",
+            "reticleSize": 0.8
+          }
+        },
+        {
+          "name": "Objective",
+          "parent": "Body",
+          "primitive": "quad",
+          "materials": [
+            "Glow"
+          ],
+          "pos": [
+            0,
+            0.04,
+            0.05
+          ],
+          "scale": [
+            0.03,
+            0.03,
+            1
+          ]
+        },
+        {
+          "name": "Ring",
+          "parent": "Body",
+          "pos": [
+            0,
+            0.04,
+            -0.04
+          ]
+        }
+      ],
+      "grab": {
+        "distance": true,
+        "twoHanded": false,
+        "points": [
+          {
+            "name": "Grip",
+            "node": "Body",
+            "copyFrom": "Laser_Nstar",
+            "copyPoint": "_MainGrip",
+            "pos": [
+              0,
+              0.03,
+              -0.03
+            ],
+            "rot": [
+              0.38268343,
+              0,
+              0,
+              0.92387953
+            ]
+          }
+        ]
+      },
+      "attachment": {
+        "kind": "optic",
+        "mounts": [
+          "extref://footlong.base/1913Rail"
+        ],
+        "railFootprint": [
+          -0.05,
+          0.05
+        ],
+        "railSoundsFrom": "Laser_Nstar"
+      },
+      "sounds": {
+        "attach": "click",
+        "detach": "click"
+      },
+      "vendo": {
+        "name": "Test Rail Block",
+        "type": "attachment",
+        "folders": [
+          "item:Laser_Nstar",
+          "game:ToolsAndToys"
+        ],
+        "description": "A made-up rail block for TubeKit's tests.",
+        "related": [
+          "Laser_Nstar"
+        ]
+      }
+    },
+    {
+      "id": "OwnMountUnknown",
+      "kind": "attachment",
+      "name": "Test Rail Block",
+      "mass": 0.2,
+      "drag": 0.1,
+      "angularDrag": 0.05,
+      "nodes": [
+        {
+          "name": "Body",
+          "mesh": 1,
+          "materials": [
+            "Dark"
+          ],
+          "castShadows": false,
+          "colliders": [
+            {
+              "shape": "box",
+              "center": [
+                0,
+                0.015,
+                0
+              ],
+              "size": [
+                0.03,
+                0.03,
+                0.1
+              ],
+              "surface": "MildSteel_10mm"
+            }
+          ]
+        },
+        {
+          "name": "RailPoint",
+          "role": "attachPoint"
+        },
+        {
+          "name": "Sensor",
+          "role": "mountTrigger",
+          "pos": [
+            0,
+            0.005,
+            0
+          ],
+          "colliders": [
+            {
+              "shape": "box",
+              "size": [
+                0.03,
+                0.02,
+                0.1
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Front",
+          "parent": "Body",
+          "role": "muzzle",
+          "pos": [
+            0,
+            0.015,
+            0.05
+          ]
+        },
+        {
+          "name": "Emitter",
+          "parent": "Body",
+          "pos": [
+            0,
+            0.015,
+            0.05
+          ],
+          "laser": {
+            "copyFrom": "Laser_Nstar",
+            "color": [
+              2,
+              0,
+              0
+            ],
+            "range": 80,
+            "on": true
+          }
+        }
+      ],
+      "grab": {
+        "distance": true,
+        "twoHanded": false,
+        "points": [
+          {
+            "name": "Grip",
+            "node": "Body",
+            "copyFrom": "Laser_Nstar",
+            "copyPoint": "_MainGrip",
+            "pos": [
+              0,
+              0.03,
+              -0.03
+            ],
+            "rot": [
+              0.38268343,
+              0,
+              0,
+              0.92387953
+            ]
+          }
+        ]
+      },
+      "attachment": {
+        "kind": "laserlight",
+        "mounts": [
+          "extref://footlong.base/1913Rail",
+          "own:Nope"
+        ],
+        "railFootprint": [
+          -0.05,
+          0.05
+        ],
+        "railSoundsFrom": "Laser_Nstar"
+      },
+      "sounds": {
+        "attach": "click",
+        "detach": "click"
+      },
+      "vendo": {
+        "name": "Test Rail Block",
+        "type": "attachment",
+        "folders": [
+          "item:Laser_Nstar",
+          "game:ToolsAndToys"
+        ],
+        "description": "A made-up rail block for TubeKit's tests.",
+        "related": [
+          "Laser_Nstar"
+        ]
+      }
+    },
+    {
+      "id": "OwnNodeMountUnknown",
+      "kind": "prop",
+      "name": "Test Cube",
+      "mass": 0.5,
+      "drag": 0.05,
+      "nodes": [
+        {
+          "name": "Body",
+          "mesh": 0,
+          "materials": [
+            "Gray"
+          ],
+          "colliders": [
+            {
+              "shape": "box",
+              "size": [
+                0.1,
+                0.1,
+                0.1
+              ],
+              "surface": "WoodSpruce_48mm"
+            }
+          ]
+        },
+        {
+          "name": "TopMount",
+          "parent": "Body",
+          "pos": [
+            0,
+            0.05,
+            0
+          ],
+          "mount": {
+            "type": "own:Nope",
+            "length": 0.08
+          }
+        },
+        {
+          "name": "SideMount",
+          "parent": "Body",
+          "pos": [
+            0.05,
+            0,
+            0
+          ],
+          "rot": [
+            0,
+            0,
+            -0.70710678,
+            0.70710678
+          ],
+          "mount": {
+            "length": 0.05
+          }
+        }
+      ],
+      "grab": {
+        "distance": true,
+        "points": [
+          {
+            "name": "Grip",
+            "node": "Body",
+            "copyFrom": "LootItem_JuiceGlass",
+            "pos": [
+              0,
+              0,
+              0
+            ]
+          }
+        ]
+      },
+      "sounds": {
+        "impact": "click"
+      },
+      "vendo": {
+        "name": "Test Cube",
+        "type": "misc",
+        "folders": [
+          "path:Tools and Toys/TubeKit Tests",
+          "game:ToolsAndToys"
+        ],
+        "description": "A made-up cube for TubeKit's tests."
+      }
+    },
+    {
+      "id": "OwnRailUnknown",
+      "kind": "firearm_from_template",
+      "name": "Test Pistol",
+      "mass": 0.7,
+      "contentId": "extref://tubekit.tests/Item/TestPistol",
+      "nodes": [
+        {
+          "name": "Frame",
+          "mesh": 4,
+          "materials": [
+            "Polymer"
+          ],
+          "pos": [
+            0,
+            -0.04,
+            0
+          ],
+          "castShadows": true,
+          "colliders": [
+            {
+              "shape": "box",
+              "size": [
+                0.03,
+                0.12,
+                0.18
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Slide",
+          "mesh": 5,
+          "materials": [
+            "Steel"
+          ],
+          "pos": [
+            0,
+            0.035,
+            0.005
+          ],
+          "colliders": [
+            {
+              "shape": "box",
+              "size": [
+                0.026,
+                0.03,
+                0.186
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Barrel",
+          "mesh": 6,
+          "materials": [
+            "Steel"
+          ],
+          "pos": [
+            0,
+            0.03,
+            0.01
+          ]
+        },
+        {
+          "name": "Muzzle",
+          "pos": [
+            0,
+            0.03,
+            0.098
+          ]
+        },
+        {
+          "name": "Chamber",
+          "pos": [
+            0,
+            0.03,
+            -0.03
+          ]
+        },
+        {
+          "name": "Grip",
+          "pos": [
+            0,
+            -0.05,
+            -0.06
+          ],
+          "rot": [
+            0.17364818,
+            0,
+            0,
+            0.98480775
+          ]
+        },
+        {
+          "name": "UnderRail",
+          "pos": [
+            0,
+            -0.01,
+            0.06
+          ]
+        },
+        {
+          "name": "Well",
+          "pos": [
+            0,
+            -0.02,
+            -0.025
+          ],
+          "rot": [
+            0.08715574,
+            0,
+            0,
+            0.9961947
+          ]
+        },
+        {
+          "name": "TopRail",
+          "pos": [
+            0,
+            0.05,
+            0.01
+          ]
+        },
+        {
+          "name": "WellMouth",
+          "pos": [
+            0,
+            -0.118,
+            -0.047
+          ]
+        }
+      ],
+      "firearm": {
+        "template": "G17Gen3",
+        "parts": [
+          {
+            "role": "frame",
+            "node": "Frame"
+          },
+          {
+            "role": "slide",
+            "node": "Slide"
+          },
+          {
+            "part": "G17Gen3_Barrel",
+            "node": "Barrel",
+            "pivot": true
+          }
+        ],
+        "hideTemplate": "all",
+        "colliders": "nodes",
+        "points": {
+          "muzzle": "Muzzle",
+          "action": "Chamber",
+          "well": "Well",
+          "mainGrip": "Grip",
+          "wellEntry": "WellMouth"
+        },
+        "slideTravel": 0.028,
+        "recoilFactor": 1.1,
+        "inaccuracyMOA": 2.5,
+        "shotSoundFrom": "G17Gen3",
+        "keepTags": true,
+        "calibers": [
+          "template",
+          "extref://footlong.base/RoundType/Test"
+        ],
+        "fits": [
+          "template",
+          "RC_Magazine_GPistol_9mm_FullSize"
+        ],
+        "rails": [
+          {
+            "name": "Rail_Own",
+            "node": "UnderRail",
+            "length": 0.04,
+            "type": "own:Nope"
+          },
+          {
+            "node": "TopRail",
+            "length": 0,
+            "type": "own:TestDovetail"
+          }
+        ]
+      },
+      "sounds": {
+        "impact": "click"
+      },
+      "vendo": {
+        "name": "Test Pistol",
+        "folders": [
+          "item:G17Gen3"
+        ],
+        "description": "A made-up pistol for TubeKit's tests.",
+        "related": [
+          "TestMag33",
+          "TestHot9"
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,705 @@
+{
+ "error": null,
+ "messages": [
+  [
+   "warning",
+   "campaign Loot, stage 1, loot: preset moreAmmo is in the list twice, so it counts once."
+  ],
+  [
+   "error",
+   "campaign Loot, stage 1, loot: remove[1].loot names a mod item, which only item and items take. The entry is left out."
+  ],
+  [
+   "error",
+   "campaign Loot, stage 1, loot: remove[2].place must be any, vendo, firearm, melee, ammunition, attachment, explosive, powerup, tool, resource, security, wearable, belt, chestRig, backpack, helmet, or cosmetic, or a list of them. The entry is left out."
+  ],
+  [
+   "error",
+   "campaign Loot, stage 1, loot: remove[3] must be an object. The entry is left out."
+  ],
+  [
+   "error",
+   "campaign Loot, stage 1, loot: remove[4].loot is missing. The entry is left out."
+  ],
+  [
+   "error",
+   "campaign Loot, stage 1, loot: remove[5].loot must be text. The entry is left out."
+  ],
+  [
+   "error",
+   "campaign Loot, stage 1, loot: remove[6].items must be text. The entry is left out."
+  ],
+  [
+   "warning",
+   "campaign Loot, stage 1, loot: remove[7]: weight is not a field TubeKit reads, so it is left out."
+  ],
+  [
+   "error",
+   "campaign Loot, stage 1, loot: weights[1].weight is missing. The entry is left out."
+  ],
+  [
+   "error",
+   "campaign Loot, stage 1, loot: weights[2].weight must be a number above 0, up to 1000. The entry is left out."
+  ],
+  [
+   "error",
+   "campaign Loot, stage 1, loot: weights[3].weight must be a number above 0, up to 1000. The entry is left out."
+  ],
+  [
+   "error",
+   "campaign Loot, stage 1, loot: add[4] has item and loot. Write one of them. The entry is left out."
+  ],
+  [
+   "error",
+   "campaign Loot, stage 1, loot: add[5] has item and items. Write one of them. The entry is left out."
+  ],
+  [
+   "error",
+   "campaign Loot, stage 1, loot: add[6] needs item, items, or loot. The entry is left out."
+  ],
+  [
+   "error",
+   "campaign Loot, stage 1, loot: add[7].place is missing. The entry is left out."
+  ],
+  [
+   "error",
+   "campaign Loot, stage 1, loot: add[8].items must be a list of items, or beside loot, the name of a game item source. The entry is left out."
+  ],
+  [
+   "error",
+   "campaign Loot, stage 1, loot: add[9].items must be a list of 1 to 64. The entry is left out."
+  ],
+  [
+   "error",
+   "campaign Loot, stage 1, loot: add[10].items lists G17Gen3 twice. The entry is left out."
+  ],
+  [
+   "error",
+   "campaign Loot, stage 1, loot: add[11].weight must be a number above 0, up to 1000. The entry is left out."
+  ],
+  [
+   "error",
+   "campaign Loot, stage 1, loot: add[12].budgetTimes must be a number above 0, up to 100. The entry is left out."
+  ],
+  [
+   "error",
+   "campaign Loot, stage 1, loot: add[13].item must name the mod's item as own:<id>, with letters, digits, and underscores. The entry is left out."
+  ],
+  [
+   "warning",
+   "campaign Loot, stage 1, loot: add[14]: count is not a field TubeKit reads, so it is left out."
+  ],
+  [
+   "warning",
+   "campaign Loot, stage 1, loot: add[15].items[0]: slot is not a field TubeKit reads, so it is left out."
+  ],
+  [
+   "error",
+   "campaign Loot, stage 1, loot: add[16].items[0].id is missing. The entry is left out."
+  ],
+  [
+   "error",
+   "campaign Loot, stage 1, loot: add[17].items[0].weight must be a number above 0, up to 1000. The entry is left out."
+  ],
+  [
+   "error",
+   "campaign Loot, stage 1, loot: add[18].items must be a list of items, or beside loot, the name of a game item source. The entry is left out."
+  ],
+  [
+   "error",
+   "campaign Loot, stage 1, loot: add[19].place must be any, vendo, firearm, melee, ammunition, attachment, explosive, powerup, tool, resource, security, wearable, belt, chestRig, backpack, helmet, or cosmetic, or a list of them. The entry is left out."
+  ],
+  [
+   "error",
+   "campaign Loot, stage 1, loot: add[20] must be an object. The entry is left out."
+  ],
+  [
+   "warning",
+   "campaign Loot, stage 1, loot: color is not a field TubeKit reads, so it is left out."
+  ],
+  [
+   "warning",
+   "campaign Loot, stage 2, loot: remove and weights change the game's loot table, and base none has none, so they are left out."
+  ],
+  [
+   "warning",
+   "campaign Loot, stage 2, loot: preset noPowerups changes the game's loot table, and base none has none, so it does nothing."
+  ],
+  [
+   "warning",
+   "campaign Loot, stage 2, loot: base none and no entry for the rooms, so they hold no loot but junk."
+  ],
+  [
+   "warning",
+   "campaign Loot, stage 3, loot: base none and no vendo entry, so the stage's VendOs stand empty."
+  ],
+  [
+   "warning",
+   "campaign Loot, stage 3, loot: base none and no entry for the rooms, so they hold no loot but junk."
+  ],
+  [
+   "error",
+   "campaign Loot, stage 5, loot: base must be game or none. The loot block is left out, so the stage keeps the game's loot."
+  ],
+  [
+   "error",
+   "campaign Loot, stage 6, loot: budget has total and totalTimes. Write one of them. The loot block is left out, so the stage keeps the game's loot."
+  ],
+  [
+   "error",
+   "campaign Loot, stage 7, loot: budget has perRoll and perRollTimes. Write one of them. The loot block is left out, so the stage keeps the game's loot."
+  ],
+  [
+   "error",
+   "campaign Loot, stage 8, loot: budget must be an object of total or totalTimes, and perRoll or perRollTimes. The loot block is left out, so the stage keeps the game's loot."
+  ],
+  [
+   "error",
+   "campaign Loot, stage 9, loot: budget.total must be a whole number from 0 to 1000000. The loot block is left out, so the stage keeps the game's loot."
+  ],
+  [
+   "error",
+   "campaign Loot, stage 10, loot: budget.total must be a whole number from 0 to 1000000. The loot block is left out, so the stage keeps the game's loot."
+  ],
+  [
+   "error",
+   "campaign Loot, stage 11, loot: budget.perRoll must be a whole number from 1 to 1000000. The loot block is left out, so the stage keeps the game's loot."
+  ],
+  [
+   "error",
+   "campaign Loot, stage 12, loot: budget.totalTimes must be a number above 0, up to 100. The loot block is left out, so the stage keeps the game's loot."
+  ],
+  [
+   "error",
+   "campaign Loot, stage 13, loot: budget.perRollTimes must be a number above 0, up to 100. The loot block is left out, so the stage keeps the game's loot."
+  ],
+  [
+   "warning",
+   "campaign Loot, stage 14, loot, budget: extra is not a field TubeKit reads, so it is left out."
+  ],
+  [
+   "error",
+   "campaign Loot, stage 15, loot: weather must be true or false. The loot block is left out, so the stage keeps the game's loot."
+  ],
+  [
+   "error",
+   "campaign Loot, stage 16, loot: presets must be a list of words from moreAmmo, fewerGuns, noExplosives, noPowerups, meleeOnly, rich, and lean. The loot block is left out, so the stage keeps the game's loot."
+  ],
+  [
+   "error",
+   "campaign Loot, stage 17, loot: presets must be a list of words from moreAmmo, fewerGuns, noExplosives, noPowerups, meleeOnly, rich, and lean. The loot block is left out, so the stage keeps the game's loot."
+  ],
+  [
+   "error",
+   "campaign Loot, stage 18, loot: remove must be a list of at most 256. The loot block is left out, so the stage keeps the game's loot."
+  ],
+  [
+   "error",
+   "campaign Loot, stage 19, loot: add must be a list of at most 256. The loot block is left out, so the stage keeps the game's loot."
+  ],
+  [
+   "error",
+   "campaign Loot, stage 20, loot: base must be game or none. The loot block is left out, so the stage keeps the game's loot."
+  ],
+  [
+   "info",
+   "campaign Loot, stage 21, loot: the Bridge has no VendO and no room loot, so loot does nothing there."
+  ]
+ ],
+ "valid": [
+  "Loot"
+ ],
+ "invalid": [],
+ "stages": [
+  [
+   {
+    "levels": [
+     "FLevel_Bunker2_Offices"
+    ],
+    "seed": null,
+    "extract": "container",
+    "next": 2,
+    "doorTo": null,
+    "doorCard": null,
+    "loot": {
+     "base": "game",
+     "total": null,
+     "perRoll": 3000,
+     "totalTimes": 1.2,
+     "perRollTimes": null,
+     "weather": true,
+     "presets": [
+      "moreAmmo",
+      "rich"
+     ],
+     "remove": [
+      {
+       "index": 0,
+       "place": [
+        "firearm"
+       ],
+       "loot": "LP_FIrearmBase_2-6_Sparse",
+       "items": "LF_Revolvers",
+       "weight": null
+      },
+      {
+       "index": 7,
+       "place": [],
+       "loot": "LT_Squlb",
+       "items": null,
+       "weight": null
+      }
+     ],
+     "weights": [
+      {
+       "index": 0,
+       "place": [
+        "vendo"
+       ],
+       "loot": "LP_SoloItem",
+       "items": "LF_GrenadeOffensiveStandard",
+       "weight": 0.5
+      },
+      {
+       "index": 4,
+       "place": [
+        "vendo",
+        "any"
+       ],
+       "loot": "Item/PowerupCapsule_Health",
+       "items": null,
+       "weight": 2
+      }
+     ],
+     "add": [
+      {
+       "index": 0,
+       "place": [
+        "vendo"
+       ],
+       "weight": 1.5,
+       "budgetTimes": 1,
+       "item": null,
+       "loot": "LP_FIrearmBase_2-6_Sparse",
+       "source": null,
+       "items": [
+        {
+         "id": "own:Hot9",
+         "weight": 2
+        },
+        {
+         "id": "G17Gen3",
+         "weight": 1
+        }
+       ]
+      },
+      {
+       "index": 1,
+       "place": [
+        "ammunition",
+        "vendo"
+       ],
+       "weight": 1,
+       "budgetTimes": 2,
+       "item": "own:Hot9Mag",
+       "loot": null,
+       "source": null,
+       "items": null
+      },
+      {
+       "index": 2,
+       "place": [
+        "resource"
+       ],
+       "weight": 1,
+       "budgetTimes": 1,
+       "item": null,
+       "loot": "LT_Squlb",
+       "source": null,
+       "items": null
+      },
+      {
+       "index": 3,
+       "place": [
+        "any"
+       ],
+       "weight": 1,
+       "budgetTimes": 1,
+       "item": null,
+       "loot": null,
+       "source": null,
+       "items": [
+        {
+         "id": "PowerupCapsule_Health",
+         "weight": 3
+        },
+        {
+         "id": "extref://other.mod/Item/Thing",
+         "weight": 1
+        }
+       ]
+      },
+      {
+       "index": 14,
+       "place": [
+        "vendo"
+       ],
+       "weight": 1,
+       "budgetTimes": 1,
+       "item": "G17Gen3",
+       "loot": null,
+       "source": null,
+       "items": null
+      },
+      {
+       "index": 15,
+       "place": [
+        "vendo"
+       ],
+       "weight": 1,
+       "budgetTimes": 1,
+       "item": null,
+       "loot": null,
+       "source": null,
+       "items": [
+        {
+         "id": "G17Gen3",
+         "weight": 1
+        },
+        {
+         "id": "own:Hot9",
+         "weight": 1
+        }
+       ]
+      }
+     ]
+    },
+    "enemies": null
+   },
+   {
+    "levels": [
+     "FLevel_Bunker1_UpperReach"
+    ],
+    "seed": null,
+    "extract": "container",
+    "next": 3,
+    "doorTo": null,
+    "doorCard": null,
+    "loot": {
+     "base": "none",
+     "total": null,
+     "perRoll": null,
+     "totalTimes": null,
+     "perRollTimes": null,
+     "weather": true,
+     "presets": [
+      "noPowerups",
+      "lean"
+     ],
+     "remove": [],
+     "weights": [],
+     "add": [
+      {
+       "index": 0,
+       "place": [
+        "vendo"
+       ],
+       "weight": 1,
+       "budgetTimes": 1,
+       "item": "G17Gen3",
+       "loot": null,
+       "source": null,
+       "items": null
+      }
+     ]
+    },
+    "enemies": null
+   },
+   {
+    "levels": [
+     "FLevel_Bunker1_UpperReach"
+    ],
+    "seed": null,
+    "extract": "container",
+    "next": 4,
+    "doorTo": null,
+    "doorCard": null,
+    "loot": {
+     "base": "none",
+     "total": null,
+     "perRoll": null,
+     "totalTimes": null,
+     "perRollTimes": null,
+     "weather": false,
+     "presets": [],
+     "remove": [],
+     "weights": [],
+     "add": []
+    },
+    "enemies": null
+   },
+   {
+    "levels": [
+     "FLevel_Bunker1_UpperReach"
+    ],
+    "seed": null,
+    "extract": "container",
+    "next": 5,
+    "doorTo": null,
+    "doorCard": null,
+    "loot": {
+     "base": "none",
+     "total": 0,
+     "perRoll": 1,
+     "totalTimes": null,
+     "perRollTimes": null,
+     "weather": true,
+     "presets": [],
+     "remove": [],
+     "weights": [],
+     "add": [
+      {
+       "index": 0,
+       "place": [
+        "any"
+       ],
+       "weight": 1,
+       "budgetTimes": 1,
+       "item": "G17Gen3",
+       "loot": null,
+       "source": null,
+       "items": null
+      }
+     ]
+    },
+    "enemies": null
+   },
+   {
+    "levels": [
+     "FLevel_Bunker1_UpperReach"
+    ],
+    "seed": null,
+    "extract": "container",
+    "next": 6,
+    "doorTo": null,
+    "doorCard": null,
+    "loot": null,
+    "enemies": null
+   },
+   {
+    "levels": [
+     "FLevel_Bunker1_UpperReach"
+    ],
+    "seed": null,
+    "extract": "container",
+    "next": 7,
+    "doorTo": null,
+    "doorCard": null,
+    "loot": null,
+    "enemies": null
+   },
+   {
+    "levels": [
+     "FLevel_Bunker1_UpperReach"
+    ],
+    "seed": null,
+    "extract": "container",
+    "next": 8,
+    "doorTo": null,
+    "doorCard": null,
+    "loot": null,
+    "enemies": null
+   },
+   {
+    "levels": [
+     "FLevel_Bunker1_UpperReach"
+    ],
+    "seed": null,
+    "extract": "container",
+    "next": 9,
+    "doorTo": null,
+    "doorCard": null,
+    "loot": null,
+    "enemies": null
+   },
+   {
+    "levels": [
+     "FLevel_Bunker1_UpperReach"
+    ],
+    "seed": null,
+    "extract": "container",
+    "next": 10,
+    "doorTo": null,
+    "doorCard": null,
+    "loot": null,
+    "enemies": null
+   },
+   {
+    "levels": [
+     "FLevel_Bunker1_UpperReach"
+    ],
+    "seed": null,
+    "extract": "container",
+    "next": 11,
+    "doorTo": null,
+    "doorCard": null,
+    "loot": null,
+    "enemies": null
+   },
+   {
+    "levels": [
+     "FLevel_Bunker1_UpperReach"
+    ],
+    "seed": null,
+    "extract": "container",
+    "next": 12,
+    "doorTo": null,
+    "doorCard": null,
+    "loot": null,
+    "enemies": null
+   },
+   {
+    "levels": [
+     "FLevel_Bunker1_UpperReach"
+    ],
+    "seed": null,
+    "extract": "container",
+    "next": 13,
+    "doorTo": null,
+    "doorCard": null,
+    "loot": null,
+    "enemies": null
+   },
+   {
+    "levels": [
+     "FLevel_Bunker1_UpperReach"
+    ],
+    "seed": null,
+    "extract": "container",
+    "next": 14,
+    "doorTo": null,
+    "doorCard": null,
+    "loot": null,
+    "enemies": null
+   },
+   {
+    "levels": [
+     "FLevel_Bunker1_UpperReach"
+    ],
+    "seed": null,
+    "extract": "container",
+    "next": 15,
+    "doorTo": null,
+    "doorCard": null,
+    "loot": {
+     "base": "game",
+     "total": 100,
+     "perRoll": 10,
+     "totalTimes": null,
+     "perRollTimes": null,
+     "weather": true,
+     "presets": [],
+     "remove": [],
+     "weights": [],
+     "add": []
+    },
+    "enemies": null
+   },
+   {
+    "levels": [
+     "FLevel_Bunker1_UpperReach"
+    ],
+    "seed": null,
+    "extract": "container",
+    "next": 16,
+    "doorTo": null,
+    "doorCard": null,
+    "loot": null,
+    "enemies": null
+   },
+   {
+    "levels": [
+     "FLevel_Bunker1_UpperReach"
+    ],
+    "seed": null,
+    "extract": "container",
+    "next": 17,
+    "doorTo": null,
+    "doorCard": null,
+    "loot": null,
+    "enemies": null
+   },
+   {
+    "levels": [
+     "FLevel_Bunker1_UpperReach"
+    ],
+    "seed": null,
+    "extract": "container",
+    "next": 18,
+    "doorTo": null,
+    "doorCard": null,
+    "loot": null,
+    "enemies": null
+   },
+   {
+    "levels": [
+     "FLevel_Bunker1_UpperReach"
+    ],
+    "seed": null,
+    "extract": "container",
+    "next": 19,
+    "doorTo": null,
+    "doorCard": null,
+    "loot": null,
+    "enemies": null
+   },
+   {
+    "levels": [
+     "FLevel_Bunker1_UpperReach"
+    ],
+    "seed": null,
+    "extract": "container",
+    "next": 20,
+    "doorTo": null,
+    "doorCard": null,
+    "loot": null,
+    "enemies": null
+   },
+   {
+    "levels": [
+     "FLevel_Bunker1_UpperReach"
+    ],
+    "seed": null,
+    "extract": "container",
+    "next": 21,
+    "doorTo": null,
+    "doorCard": null,
+    "loot": null,
+    "enemies": null
+   },
+   {
+    "levels": [
+     "FLevel_Bunker6_Bridge"
+    ],
+    "seed": null,
+    "extract": "container",
+    "next": 0,
+    "doorTo": null,
+    "doorCard": null,
+    "loot": {
+     "base": "game",
+     "total": null,
+     "perRoll": null,
+     "totalTimes": null,
+     "perRollTimes": null,
+     "weather": true,
+     "presets": [],
+     "remove": [],
+     "weights": [],
+     "add": []
+    },
+    "enemies": null
+   }
+  ]
+ ]
+}

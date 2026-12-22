@@ -1,0 +1,29 @@
+{
+ "error": null,
+ "messages": [
+  [
+   "warning",
+   "campaigns.json: extra is not a field TubeKit reads, so it is left out."
+  ]
+ ],
+ "valid": [
+  "A"
+ ],
+ "invalid": [],
+ "stages": [
+  [
+   {
+    "levels": [
+     "FLevel_Bunker1_UpperReach"
+    ],
+    "seed": null,
+    "extract": "container",
+    "next": 0,
+    "doorTo": null,
+    "doorCard": null,
+    "loot": null,
+    "enemies": null
+   }
+  ]
+ ]
+}

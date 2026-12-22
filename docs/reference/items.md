@@ -26,7 +26,7 @@ Items built at run time with the game's own components, item packages, materials
 | [`ItemMode`](#itemmode) | How an item is built. |
 | [`ItemMount`](#itemmount) | A mount on a node of an item, for other attachments: a rail that sits at the node's origin, runs along its z axis, and takes attachments on its +y side, as the game's rails. Its type is a game mount type or one of the mod's own ([`ModItems.AddMountType`](#moditemsaddmounttype)), so an adapter or a riser carries a mount of its own. |
 | [`ItemNode`](#itemnode) | One named node of an item's tree: a child of another node or of the item's root, at a local transform, with an optional mesh, colliders, and role. Node names are kept from the source model, so later kinds can bind parts by name. |
-| [`ItemPackage`](#itempackage) | A folder of items described as data: `items.json` in TubeKit's item package format, and the meshes, textures, and sounds it names, in TubeKit's converted formats. A converter writes it, and a mod lists and builds its items with a few lines. See docs\DESIGN.md, "Item package format". |
+| [`ItemPackage`](#itempackage) | A folder of items described as data: `items.json` in TubeKit's item package format, and the meshes, textures, and sounds it names, in TubeKit's converted formats. A converter writes it, and a mod lists and builds its items with a few lines. See docs\ITEM_PACKAGE.md. |
 | [`ItemReflexSight`](#itemreflexsight) | A reflex or holographic sight, the game's own: the node draws the sight's lens (its mesh, in the node's x and y plane, with the node's z axis pointing from the eye to the target), the game's lens material draws the reticle on it, far ahead on the sight's line, and the game's sight settings menu sets its reticle, color, brightness, and zero. What the mod does not set is copied from a game sight. An item has at most one sight. |
 | [`ItemRoles`](#itemroles) | The roles a node of an item can have: the points the game's systems use. |
 | [`ItemScope`](#itemscope) | A magnified scope, the game's own: the node draws the eyepiece lens (its mesh in the node's x and y plane, the node's z axis pointing from the eye to the target), the game's scope camera draws the magnified picture in it, and the game's eye relief and sight settings menu work on it as on the game's scopes. A zoom ring the hand twists changes the zoom between [`ItemScope.MinZoom`](#itemscopeminzoom) and [`ItemScope.MaxZoom`](#itemscopemaxzoom). What the mod does not set is copied from a game scope. An item has at most one sight. |
@@ -1977,7 +1977,7 @@ The name of one of the item's [`ItemSpec.Toggles`](#itemspectoggles): the node, 
 public sealed class ItemPackage
 ```
 
-A folder of items described as data: `items.json` in TubeKit's item package format, and the meshes, textures, and sounds it names, in TubeKit's converted formats. A converter writes it, and a mod lists and builds its items with a few lines. See docs\DESIGN.md, "Item package format".
+A folder of items described as data: `items.json` in TubeKit's item package format, and the meshes, textures, and sounds it names, in TubeKit's converted formats. A converter writes it, and a mod lists and builds its items with a few lines. See docs\ITEM_PACKAGE.md.
 
 | Member | What it does |
 | --- | --- |

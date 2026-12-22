@@ -1,0 +1,17 @@
+{
+  "guid": "tubekit.test.hub",
+  "name": "TubeKit Hub Test",
+  "version": "0.2.0",
+  "author": "TubeKit_Tests",
+  "namespace": "TubeKit_Tests",
+  "description": "TubeKit's own test mod for items in the Hub and the Facility. Developer use only.",
+  "retubed": "C:\\RETUBED",
+  "tubekit": "0.4.0",
+  "assembly": "TubeKitHubTest",
+  "package": {"name": "TubeKit_Hub_Test", "files": []},
+  "bundles": [],
+  "items": "items",
+  "suites": ["hub", "hub-chips", "hub-leak", "hub-facility", "hub-upload", "hub-upload-restart", "hub-built", "hub-built-restart"],
+  "pairSuites": ["hub-upload", "hub-upload-restart", "hub-built", "hub-built-restart"],
+  "website": ""
+}

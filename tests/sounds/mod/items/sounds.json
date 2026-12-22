@@ -1,0 +1,10 @@
+{
+  "format": "tubekit.sounds",
+  "version": 1,
+  "producer": "written by hand",
+  "note": "Read by TubeKit by itself when the test mod registers. Its sounds do not exist in the game: the suite checks the reasons. The replacements the suite plays are made at run time from the sounds it hears.",
+  "replace": [
+    { "sound": "event:/TubeKit/Test/NoSuchSound", "files": ["sounds/beep_high.wav"], "items": ["own:SoundPistol"] },
+    { "sound": "event:/TubeKit/Test/MissingFile", "files": ["sounds/not_there.wav"] }
+  ]
+}

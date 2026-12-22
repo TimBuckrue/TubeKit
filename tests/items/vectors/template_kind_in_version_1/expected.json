@@ -1,0 +1,10 @@
+{
+  "package": "ok",
+  "items": [
+    "TestCube"
+  ],
+  "skipped": {
+    "Plain9": "kind"
+  },
+  "warnings": 0
+}

@@ -1,0 +1,65 @@
+{
+  "format": "tubekit.items",
+  "version": 2,
+  "minReader": 2,
+  "producer": "written by hand",
+  "source": "TubeKit's test mod for a caliber and a magazine fit of a mod's own: Unity's built-in shapes and plain materials only",
+  "definitions": [
+    { "kind": "caliber", "id": "TestCal9", "name": "Test 9 mm", "template": "RoundType_9x19mmParabellum" },
+    { "kind": "magazineFit", "id": "TestFit9", "name": "Test pistol magazine", "template": "RC_Magazine_GPistol_9mm_FullSize" }
+  ],
+  "materials": [
+    { "id": "Copper", "color": [0.8, 0.4, 0.25], "roughness": 0.35, "metal": 1 },
+    { "id": "Purple", "color": [0.45, 0.2, 0.6], "roughness": 0.6 },
+    { "id": "Slate", "color": [0.2, 0.22, 0.26], "roughness": 0.5, "metal": 0.6 }
+  ],
+  "items": [
+    {
+      "id": "OwnRound",
+      "kind": "round",
+      "name": "Test 9 mm round",
+      "nodes": [
+        { "name": "Cartridge", "primitive": "capsule", "materials": ["Copper"],
+          "pos": [0, 0, 0.01485], "rot": [0.7071068, 0, 0, 0.7071068], "scale": [0.0099, 0.01485, 0.0099] }
+      ],
+      "round": {
+        "template": "Round_9x19mm_FMJ_115gr",
+        "caliber": "own:TestCal9"
+      },
+      "vendo": { "description": "A round of the test caliber. For TubeKit's tests." }
+    },
+    {
+      "id": "OwnMag",
+      "kind": "magazine",
+      "name": "Test 9 mm magazine",
+      "nodes": [
+        { "name": "Body", "primitive": "cube", "materials": ["Purple"],
+          "pos": [0, -0.031, 0.001], "scale": [0.024, 0.124, 0.034] }
+      ],
+      "magazine": {
+        "template": "GPistol_9mm_17rd_Magazine",
+        "fit": "own:TestFit9",
+        "calibers": ["own:TestCal9"],
+        "colliders": "template"
+      },
+      "vendo": { "description": "A magazine of the test fit and caliber. For TubeKit's tests." }
+    },
+    {
+      "id": "OwnPistol",
+      "kind": "firearm_from_template",
+      "name": "Test 9 mm pistol",
+      "nodes": [
+        { "name": "Slide", "primitive": "cube", "materials": ["Slate"],
+          "pos": [0, 0.0082, 0.092], "scale": [0.0255, 0.035, 0.184] }
+      ],
+      "firearm": {
+        "template": "G17Gen3",
+        "parts": [ { "role": "slide", "node": "Slide" } ],
+        "hideTemplate": "bound",
+        "calibers": ["own:TestCal9"],
+        "fits": ["own:TestFit9"]
+      },
+      "vendo": { "description": "A pistol that takes only the test caliber and fit. For TubeKit's tests." }
+    }
+  ]
+}

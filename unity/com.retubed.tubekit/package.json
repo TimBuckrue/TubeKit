@@ -1,0 +1,12 @@
+{
+  "name": "com.retubed.tubekit",
+  "version": "1.0.0",
+  "displayName": "TubeKit for Unity",
+  "description": "Build RETUBED mods in the Unity editor: items and rail attachments set up on prefabs, checked, exported as TubeKit item packages, and built, installed, and tested from one window.",
+  "unity": "6000.3",
+  "author": { "name": "TimBuckrue" },
+  "license": "MIT",
+  "dependencies": {
+    "com.unity.render-pipelines.universal": "17.3.0"
+  }
+}

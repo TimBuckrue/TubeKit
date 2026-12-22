@@ -1,0 +1,438 @@
+{
+  "format": "tubekit.items",
+  "version": 1,
+  "producer": "make_vectors.py",
+  "source": "made up for TubeKit's in-game item tests",
+  "materials": [
+    {
+      "id": "Gray",
+      "base": "tex/gray.f45t",
+      "normal": "tex/flat_n.f45t",
+      "packed": "tex/orm.f45t",
+      "color": [
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "Dark",
+      "base": "tex/gray.f45t",
+      "color": [
+        0.3,
+        0.3,
+        0.32
+      ],
+      "roughness": 0.4,
+      "metal": 0.8
+    },
+    {
+      "id": "Glow",
+      "color": [
+        1,
+        0.93,
+        0.62,
+        1
+      ],
+      "blend": "additive"
+    }
+  ],
+  "meshes": [
+    {
+      "id": 0,
+      "name": "Cube",
+      "off": 0,
+      "len": 648,
+      "v": 24,
+      "i": 36,
+      "flags": 5,
+      "sub": [
+        [
+          0,
+          36
+        ]
+      ],
+      "bounds": [
+        -0.05,
+        -0.05,
+        -0.05,
+        0.05,
+        0.05,
+        0.05
+      ]
+    },
+    {
+      "id": 1,
+      "name": "RailBlock",
+      "off": 656,
+      "len": 648,
+      "v": 24,
+      "i": 36,
+      "flags": 5,
+      "sub": [
+        [
+          0,
+          36
+        ]
+      ],
+      "bounds": [
+        -0.015,
+        0.0,
+        -0.05,
+        0.015,
+        0.03,
+        0.05
+      ]
+    }
+  ],
+  "sounds": [
+    {
+      "id": "click",
+      "file": "sfx/click.wav"
+    }
+  ],
+  "items": [
+    {
+      "id": "TestCube",
+      "kind": "prop",
+      "name": "Test Cube",
+      "mass": 0.5,
+      "drag": 0.05,
+      "nodes": [
+        {
+          "name": "Body",
+          "mesh": 0,
+          "materials": [
+            "Gray"
+          ],
+          "colliders": [
+            {
+              "shape": "box",
+              "size": [
+                0.1,
+                0.1,
+                0.1
+              ],
+              "surface": "WoodSpruce_48mm"
+            }
+          ]
+        }
+      ],
+      "grab": {
+        "distance": true,
+        "points": [
+          {
+            "name": "Grip",
+            "node": "Body",
+            "copyFrom": "LootItem_JuiceGlass",
+            "pos": [
+              0,
+              0,
+              0
+            ]
+          }
+        ]
+      },
+      "sounds": {
+        "impact": "click"
+      },
+      "vendo": {
+        "name": "Test Cube",
+        "type": "misc",
+        "folders": [
+          "path:Tools and Toys/TubeKit Tests",
+          "game:ToolsAndToys"
+        ],
+        "description": "A made-up cube for TubeKit's tests."
+      }
+    },
+    {
+      "id": "TestRailBlock",
+      "kind": "attachment",
+      "name": "Test Rail Block",
+      "mass": 0.2,
+      "drag": 0.1,
+      "angularDrag": 0.05,
+      "nodes": [
+        {
+          "name": "Body",
+          "mesh": 1,
+          "materials": [
+            "Dark"
+          ],
+          "castShadows": false,
+          "colliders": [
+            {
+              "shape": "box",
+              "center": [
+                0,
+                0.015,
+                0
+              ],
+              "size": [
+                0.03,
+                0.03,
+                0.1
+              ],
+              "surface": "MildSteel_10mm"
+            }
+          ]
+        },
+        {
+          "name": "RailPoint",
+          "role": "attachPoint"
+        },
+        {
+          "name": "Sensor",
+          "role": "mountTrigger",
+          "pos": [
+            0,
+            0.005,
+            0
+          ],
+          "colliders": [
+            {
+              "shape": "box",
+              "size": [
+                0.03,
+                0.02,
+                0.1
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Front",
+          "parent": "Body",
+          "role": "muzzle",
+          "pos": [
+            0,
+            0.015,
+            0.05
+          ]
+        }
+      ],
+      "grab": {
+        "distance": true,
+        "twoHanded": false,
+        "points": [
+          {
+            "name": "Grip",
+            "node": "Body",
+            "copyFrom": "Laser_Nstar",
+            "copyPoint": "_MainGrip",
+            "pos": [
+              0,
+              0.03,
+              -0.03
+            ],
+            "rot": [
+              0.38268343,
+              0,
+              0,
+              0.92387953
+            ]
+          }
+        ]
+      },
+      "attachment": {
+        "kind": "laserlight",
+        "mounts": [
+          "extref://footlong.base/1913Rail"
+        ],
+        "railFootprint": [
+          -0.05,
+          0.05
+        ],
+        "railSoundsFrom": "Laser_Nstar"
+      },
+      "sounds": {
+        "attach": "click",
+        "detach": "click"
+      },
+      "vendo": {
+        "name": "Test Rail Block",
+        "type": "attachment",
+        "folders": [
+          "item:Laser_Nstar",
+          "game:ToolsAndToys"
+        ],
+        "description": "A made-up rail block for TubeKit's tests.",
+        "related": [
+          "Laser_Nstar"
+        ],
+        "icon": "icons/TestRailBlock.png"
+      }
+    },
+    {
+      "id": "TestRailLight",
+      "kind": "attachment",
+      "name": "Test Rail Light",
+      "mass": 0.2,
+      "drag": 0.1,
+      "angularDrag": 0.05,
+      "nodes": [
+        {
+          "name": "Body",
+          "mesh": 1,
+          "materials": [
+            "Dark"
+          ],
+          "castShadows": false,
+          "colliders": [
+            {
+              "shape": "box",
+              "center": [
+                0,
+                0.015,
+                0
+              ],
+              "size": [
+                0.03,
+                0.03,
+                0.1
+              ],
+              "surface": "MildSteel_10mm"
+            }
+          ]
+        },
+        {
+          "name": "RailPoint",
+          "role": "attachPoint"
+        },
+        {
+          "name": "Sensor",
+          "role": "mountTrigger",
+          "pos": [
+            0,
+            0.005,
+            0
+          ],
+          "colliders": [
+            {
+              "shape": "box",
+              "size": [
+                0.03,
+                0.02,
+                0.1
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Front",
+          "parent": "Body",
+          "role": "muzzle",
+          "pos": [
+            0,
+            0.015,
+            0.05
+          ]
+        },
+        {
+          "name": "Lens",
+          "parent": "Body",
+          "primitive": "sphere",
+          "materials": [
+            "Glow"
+          ],
+          "pos": [
+            0,
+            0.015,
+            0.052
+          ],
+          "scale": [
+            0.02,
+            0.02,
+            0.006
+          ],
+          "showWhen": "Light"
+        },
+        {
+          "name": "Beam",
+          "parent": "Body",
+          "pos": [
+            0,
+            0.015,
+            0.055
+          ],
+          "showWhen": "Light",
+          "light": {
+            "type": "spot",
+            "color": [
+              4.5,
+              4.5,
+              4.5
+            ],
+            "intensity": 1.0,
+            "range": 150,
+            "spotAngle": 40,
+            "innerAngle": 35.2
+          }
+        }
+      ],
+      "grab": {
+        "distance": true,
+        "twoHanded": false,
+        "points": [
+          {
+            "name": "Grip",
+            "node": "Body",
+            "copyFrom": "Laser_Nstar",
+            "copyPoint": "_MainGrip",
+            "pos": [
+              0,
+              0.03,
+              -0.03
+            ],
+            "rot": [
+              0.38268343,
+              0,
+              0,
+              0.92387953
+            ]
+          }
+        ]
+      },
+      "attachment": {
+        "kind": "laserlight",
+        "mounts": [
+          "extref://footlong.base/1913Rail"
+        ],
+        "railFootprint": [
+          -0.05,
+          0.05
+        ],
+        "railSoundsFrom": "Laser_Nstar"
+      },
+      "sounds": {
+        "attach": "click",
+        "detach": "click"
+      },
+      "vendo": {
+        "name": "Test Rail Light",
+        "type": "attachment",
+        "folders": [
+          "item:Laser_Nstar",
+          "game:ToolsAndToys"
+        ],
+        "description": "A made-up rail light for TubeKit's tests.",
+        "related": [
+          "Laser_Nstar"
+        ]
+      },
+      "toggles": [
+        {
+          "name": "Light",
+          "button": "secondary",
+          "on": false,
+          "whileAttached": true,
+          "maxPress": 0.6,
+          "soundOn": "click",
+          "soundOff": "click"
+        }
+      ]
+    }
+  ]
+}

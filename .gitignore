@@ -1,0 +1,46 @@
+# build outputs
+build/
+dist/
+*.rsp
+
+# test outputs
+tests/_out/
+tests/**/obj/
+tests/**/build/
+selftest_out/
+
+# Python
+__pycache__/
+*.pyc
+
+# content converted from a player's game files: never in the repository
+cache/
+*.lock
+
+# the game API listing a modder makes on their own PC (tools\gameapi writes it there)
+gameapi_out/
+
+# the content listing a modder makes of their own game (tools\\tubekit.py content writes it in their user folder)
+content_ids/
+
+# template sheets a modder makes of their own game (tools\\tubekit.py templates): the hand-written samples are kept
+*.template.json
+!tests/sheets/vectors/*.template.json
+
+# the Unity development project: only its settings and assets are kept
+unity/DevProject/Library/
+unity/DevProject/Temp/
+unity/DevProject/Logs/
+unity/DevProject/UserSettings/
+unity/DevProject/obj/
+unity/DevProject/TubeKitBuild/
+unity/DevProject/ModSource/
+unity/DevProject/TubeKitTestOut/
+unity/DevProject/ProjectSettings/SceneTemplateSettings.json
+unity/DevProject/*.csproj
+unity/DevProject/*.sln
+unity/DevProject/*.slnx
+unity/_check/
+
+# local screenshots: they show local paths, so they are not committed
+unity/screenshots/

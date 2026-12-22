@@ -1,0 +1,22 @@
+{
+  "format": "tubekit.items",
+  "version": 5,
+  "minReader": 1,
+  "producer": "written by hand",
+  "source": "TubeKit's test mod for custom campaigns: Unity's built-in shapes and plain materials only",
+  "materials": [
+    { "id": "Orange", "color": [0.9, 0.45, 0.1], "roughness": 0.5 }
+  ],
+  "items": [
+    {
+      "id": "CampMag",
+      "kind": "magazine",
+      "name": "Campaign test magazine",
+      "nodes": [
+        { "name": "Body", "primitive": "cube", "materials": ["Orange"], "pos": [0, -0.06, 0.001], "scale": [0.024, 0.17, 0.034] }
+      ],
+      "magazine": { "template": "GPistol_9mm_17rd_Magazine", "colliders": "template" },
+      "vendo": { "folders": ["item:GPistol_9mm_17rd_Magazine"], "description": "In the Gauntlet campaign's Breacher loadout. For TubeKit's tests." }
+    }
+  ]
+}

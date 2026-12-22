@@ -1,0 +1,9 @@
+{
+  "name": "TubeKit.Unity.DevTests",
+  "rootNamespace": "TubeKit.Unity.DevTests",
+  "references": ["TubeKit.Unity", "TubeKit.Unity.Editor", "Unity.RenderPipelines.Core.Runtime", "Unity.RenderPipelines.Universal.Runtime"],
+  "includePlatforms": ["Editor"],
+  "excludePlatforms": [],
+  "allowUnsafeCode": true,
+  "autoReferenced": false
+}

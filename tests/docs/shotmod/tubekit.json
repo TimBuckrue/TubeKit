@@ -1,0 +1,16 @@
+{
+  "guid": "yourname.railkit",
+  "name": "Rail Kit",
+  "version": "1.0.0",
+  "author": "yourname",
+  "namespace": "yourname",
+  "description": "A box, a rail cover, and a rail light.",
+  "retubed": "C:\\RETUBED",
+  "tubekit": "0.4.0",
+  "assembly": "TubeKitDocsShots",
+  "package": {"name": "Rail_Kit", "files": []},
+  "bundles": ["campaigns.json"],
+  "items": "items",
+  "suites": ["docs-start", "docs-items", "docs-hub", "docs-settings", "docs-wrist", "docs-vendo", "docs-vendo-folders", "docs-levels", "docs-levels-unity", "docs-levels-dusk", "docs-campaigns", "docs-guns"],
+  "website": ""
+}

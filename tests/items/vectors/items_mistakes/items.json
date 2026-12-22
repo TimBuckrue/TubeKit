@@ -1,0 +1,6182 @@
+{
+  "format": "tubekit.items",
+  "version": 1,
+  "producer": "make_vectors.py",
+  "source": "made up for TubeKit's tests",
+  "materials": [
+    {
+      "id": "Gray",
+      "base": "tex/gray.f45t",
+      "normal": "tex/flat_n.f45t",
+      "packed": "tex/orm.f45t",
+      "color": [
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "Dark",
+      "base": "tex/gray.f45t",
+      "color": [
+        0.3,
+        0.3,
+        0.32
+      ],
+      "roughness": 0.4,
+      "metal": 0.8
+    },
+    {
+      "id": "Glow",
+      "color": [
+        1,
+        0.93,
+        0.62,
+        1
+      ],
+      "blend": "additive"
+    },
+    {
+      "id": "Missing",
+      "base": "tex/not_there.f45t"
+    }
+  ],
+  "meshes": [
+    {
+      "id": 0,
+      "name": "Cube",
+      "off": 0,
+      "len": 648,
+      "v": 24,
+      "i": 36,
+      "flags": 5,
+      "sub": [
+        [
+          0,
+          36
+        ]
+      ],
+      "bounds": [
+        -0.05,
+        -0.05,
+        -0.05,
+        0.05,
+        0.05,
+        0.05
+      ]
+    },
+    {
+      "id": 1,
+      "name": "RailBlock",
+      "off": 656,
+      "len": 648,
+      "v": 24,
+      "i": 36,
+      "flags": 5,
+      "sub": [
+        [
+          0,
+          36
+        ]
+      ],
+      "bounds": [
+        -0.015,
+        0.0,
+        -0.05,
+        0.015,
+        0.03,
+        0.05
+      ]
+    }
+  ],
+  "sounds": [
+    {
+      "id": "click",
+      "file": "sfx/click.wav"
+    }
+  ],
+  "items": [
+    {
+      "id": "Fine",
+      "kind": "prop",
+      "name": "Test Cube",
+      "mass": 0.5,
+      "drag": 0.05,
+      "nodes": [
+        {
+          "name": "Body",
+          "mesh": 0,
+          "materials": [
+            "Gray"
+          ],
+          "colliders": [
+            {
+              "shape": "box",
+              "size": [
+                0.1,
+                0.1,
+                0.1
+              ],
+              "surface": "WoodSpruce_48mm"
+            }
+          ]
+        }
+      ],
+      "grab": {
+        "distance": true,
+        "points": [
+          {
+            "name": "Grip",
+            "node": "Body",
+            "copyFrom": "LootItem_JuiceGlass",
+            "pos": [
+              0,
+              0,
+              0
+            ]
+          }
+        ]
+      },
+      "sounds": {
+        "impact": "click"
+      },
+      "vendo": {
+        "name": "Test Cube",
+        "type": "misc",
+        "folders": [
+          "path:Tools and Toys/TubeKit Tests",
+          "game:ToolsAndToys"
+        ],
+        "description": "A made-up cube for TubeKit's tests."
+      }
+    },
+    {
+      "id": "NoName",
+      "kind": "prop",
+      "mass": 0.5,
+      "drag": 0.05,
+      "nodes": [
+        {
+          "name": "Body",
+          "mesh": 0,
+          "materials": [
+            "Gray"
+          ],
+          "colliders": [
+            {
+              "shape": "box",
+              "size": [
+                0.1,
+                0.1,
+                0.1
+              ],
+              "surface": "WoodSpruce_48mm"
+            }
+          ]
+        }
+      ],
+      "grab": {
+        "distance": true,
+        "points": [
+          {
+            "name": "Grip",
+            "node": "Body",
+            "copyFrom": "LootItem_JuiceGlass",
+            "pos": [
+              0,
+              0,
+              0
+            ]
+          }
+        ]
+      },
+      "sounds": {
+        "impact": "click"
+      },
+      "vendo": {
+        "name": "Test Cube",
+        "type": "misc",
+        "folders": [
+          "path:Tools and Toys/TubeKit Tests",
+          "game:ToolsAndToys"
+        ],
+        "description": "A made-up cube for TubeKit's tests."
+      }
+    },
+    {
+      "id": "KindNumber",
+      "kind": 5,
+      "name": "Test Cube",
+      "mass": 0.5,
+      "drag": 0.05,
+      "nodes": [
+        {
+          "name": "Body",
+          "mesh": 0,
+          "materials": [
+            "Gray"
+          ],
+          "colliders": [
+            {
+              "shape": "box",
+              "size": [
+                0.1,
+                0.1,
+                0.1
+              ],
+              "surface": "WoodSpruce_48mm"
+            }
+          ]
+        }
+      ],
+      "grab": {
+        "distance": true,
+        "points": [
+          {
+            "name": "Grip",
+            "node": "Body",
+            "copyFrom": "LootItem_JuiceGlass",
+            "pos": [
+              0,
+              0,
+              0
+            ]
+          }
+        ]
+      },
+      "sounds": {
+        "impact": "click"
+      },
+      "vendo": {
+        "name": "Test Cube",
+        "type": "misc",
+        "folders": [
+          "path:Tools and Toys/TubeKit Tests",
+          "game:ToolsAndToys"
+        ],
+        "description": "A made-up cube for TubeKit's tests."
+      }
+    },
+    {
+      "id": "NoKind",
+      "name": "Test Cube",
+      "mass": 0.5,
+      "drag": 0.05,
+      "nodes": [
+        {
+          "name": "Body",
+          "mesh": 0,
+          "materials": [
+            "Gray"
+          ],
+          "colliders": [
+            {
+              "shape": "box",
+              "size": [
+                0.1,
+                0.1,
+                0.1
+              ],
+              "surface": "WoodSpruce_48mm"
+            }
+          ]
+        }
+      ],
+      "grab": {
+        "distance": true,
+        "points": [
+          {
+            "name": "Grip",
+            "node": "Body",
+            "copyFrom": "LootItem_JuiceGlass",
+            "pos": [
+              0,
+              0,
+              0
+            ]
+          }
+        ]
+      },
+      "sounds": {
+        "impact": "click"
+      },
+      "vendo": {
+        "name": "Test Cube",
+        "type": "misc",
+        "folders": [
+          "path:Tools and Toys/TubeKit Tests",
+          "game:ToolsAndToys"
+        ],
+        "description": "A made-up cube for TubeKit's tests."
+      }
+    },
+    {
+      "id": "NoNodes",
+      "kind": "prop",
+      "name": "Test Cube",
+      "mass": 0.5,
+      "drag": 0.05,
+      "grab": {
+        "distance": true,
+        "points": [
+          {
+            "name": "Grip",
+            "node": "Body",
+            "copyFrom": "LootItem_JuiceGlass",
+            "pos": [
+              0,
+              0,
+              0
+            ]
+          }
+        ]
+      },
+      "sounds": {
+        "impact": "click"
+      },
+      "vendo": {
+        "name": "Test Cube",
+        "type": "misc",
+        "folders": [
+          "path:Tools and Toys/TubeKit Tests",
+          "game:ToolsAndToys"
+        ],
+        "description": "A made-up cube for TubeKit's tests."
+      }
+    },
+    {
+      "id": "EmptyNodes",
+      "kind": "prop",
+      "name": "Test Cube",
+      "mass": 0.5,
+      "drag": 0.05,
+      "nodes": [],
+      "grab": {
+        "distance": true,
+        "points": [
+          {
+            "name": "Grip",
+            "node": "Body",
+            "copyFrom": "LootItem_JuiceGlass",
+            "pos": [
+              0,
+              0,
+              0
+            ]
+          }
+        ]
+      },
+      "sounds": {
+        "impact": "click"
+      },
+      "vendo": {
+        "name": "Test Cube",
+        "type": "misc",
+        "folders": [
+          "path:Tools and Toys/TubeKit Tests",
+          "game:ToolsAndToys"
+        ],
+        "description": "A made-up cube for TubeKit's tests."
+      }
+    },
+    {
+      "id": "DupNode",
+      "kind": "prop",
+      "name": "Test Cube",
+      "mass": 0.5,
+      "drag": 0.05,
+      "nodes": [
+        {
+          "name": "Body",
+          "mesh": 0,
+          "materials": [
+            "Gray"
+          ],
+          "colliders": [
+            {
+              "shape": "box",
+              "size": [
+                0.1,
+                0.1,
+                0.1
+              ],
+              "surface": "WoodSpruce_48mm"
+            }
+          ]
+        },
+        {
+          "name": "Body"
+        }
+      ],
+      "grab": {
+        "distance": true,
+        "points": [
+          {
+            "name": "Grip",
+            "node": "Body",
+            "copyFrom": "LootItem_JuiceGlass",
+            "pos": [
+              0,
+              0,
+              0
+            ]
+          }
+        ]
+      },
+      "sounds": {
+        "impact": "click"
+      },
+      "vendo": {
+        "name": "Test Cube",
+        "type": "misc",
+        "folders": [
+          "path:Tools and Toys/TubeKit Tests",
+          "game:ToolsAndToys"
+        ],
+        "description": "A made-up cube for TubeKit's tests."
+      }
+    },
+    {
+      "id": "BadParent",
+      "kind": "prop",
+      "name": "Test Cube",
+      "mass": 0.5,
+      "drag": 0.05,
+      "nodes": [
+        {
+          "name": "Body",
+          "mesh": 0,
+          "materials": [
+            "Gray"
+          ],
+          "colliders": [
+            {
+              "shape": "box",
+              "size": [
+                0.1,
+                0.1,
+                0.1
+              ],
+              "surface": "WoodSpruce_48mm"
+            }
+          ],
+          "parent": "Nowhere"
+        }
+      ],
+      "grab": {
+        "distance": true,
+        "points": [
+          {
+            "name": "Grip",
+            "node": "Body",
+            "copyFrom": "LootItem_JuiceGlass",
+            "pos": [
+              0,
+              0,
+              0
+            ]
+          }
+        ]
+      },
+      "sounds": {
+        "impact": "click"
+      },
+      "vendo": {
+        "name": "Test Cube",
+        "type": "misc",
+        "folders": [
+          "path:Tools and Toys/TubeKit Tests",
+          "game:ToolsAndToys"
+        ],
+        "description": "A made-up cube for TubeKit's tests."
+      }
+    },
+    {
+      "id": "Loop",
+      "kind": "prop",
+      "name": "Test Cube",
+      "mass": 0.5,
+      "drag": 0.05,
+      "nodes": [
+        {
+          "name": "A",
+          "parent": "B"
+        },
+        {
+          "name": "B",
+          "parent": "A"
+        }
+      ],
+      "grab": {
+        "distance": true,
+        "points": [
+          {
+            "name": "Grip",
+            "node": "Body",
+            "copyFrom": "LootItem_JuiceGlass",
+            "pos": [
+              0,
+              0,
+              0
+            ]
+          }
+        ]
+      },
+      "sounds": {
+        "impact": "click"
+      },
+      "vendo": {
+        "name": "Test Cube",
+        "type": "misc",
+        "folders": [
+          "path:Tools and Toys/TubeKit Tests",
+          "game:ToolsAndToys"
+        ],
+        "description": "A made-up cube for TubeKit's tests."
+      }
+    },
+    {
+      "id": "SelfParent",
+      "kind": "prop",
+      "name": "Test Cube",
+      "mass": 0.5,
+      "drag": 0.05,
+      "nodes": [
+        {
+          "name": "Body",
+          "mesh": 0,
+          "materials": [
+            "Gray"
+          ],
+          "colliders": [
+            {
+              "shape": "box",
+              "size": [
+                0.1,
+                0.1,
+                0.1
+              ],
+              "surface": "WoodSpruce_48mm"
+            }
+          ],
+          "parent": "Body"
+        }
+      ],
+      "grab": {
+        "distance": true,
+        "points": [
+          {
+            "name": "Grip",
+            "node": "Body",
+            "copyFrom": "LootItem_JuiceGlass",
+            "pos": [
+              0,
+              0,
+              0
+            ]
+          }
+        ]
+      },
+      "sounds": {
+        "impact": "click"
+      },
+      "vendo": {
+        "name": "Test Cube",
+        "type": "misc",
+        "folders": [
+          "path:Tools and Toys/TubeKit Tests",
+          "game:ToolsAndToys"
+        ],
+        "description": "A made-up cube for TubeKit's tests."
+      }
+    },
+    {
+      "id": "BadRot",
+      "kind": "prop",
+      "name": "Test Cube",
+      "mass": 0.5,
+      "drag": 0.05,
+      "nodes": [
+        {
+          "name": "Body",
+          "mesh": 0,
+          "materials": [
+            "Gray"
+          ],
+          "colliders": [
+            {
+              "shape": "box",
+              "size": [
+                0.1,
+                0.1,
+                0.1
+              ],
+              "surface": "WoodSpruce_48mm"
+            }
+          ],
+          "rot": [
+            0,
+            0
+          ]
+        }
+      ],
+      "grab": {
+        "distance": true,
+        "points": [
+          {
+            "name": "Grip",
+            "node": "Body",
+            "copyFrom": "LootItem_JuiceGlass",
+            "pos": [
+              0,
+              0,
+              0
+            ]
+          }
+        ]
+      },
+      "sounds": {
+        "impact": "click"
+      },
+      "vendo": {
+        "name": "Test Cube",
+        "type": "misc",
+        "folders": [
+          "path:Tools and Toys/TubeKit Tests",
+          "game:ToolsAndToys"
+        ],
+        "description": "A made-up cube for TubeKit's tests."
+      }
+    },
+    {
+      "id": "LongRot",
+      "kind": "prop",
+      "name": "Test Cube",
+      "mass": 0.5,
+      "drag": 0.05,
+      "nodes": [
+        {
+          "name": "Body",
+          "mesh": 0,
+          "materials": [
+            "Gray"
+          ],
+          "colliders": [
+            {
+              "shape": "box",
+              "size": [
+                0.1,
+                0.1,
+                0.1
+              ],
+              "surface": "WoodSpruce_48mm"
+            }
+          ],
+          "rot": [
+            0,
+            0,
+            0,
+            2
+          ]
+        }
+      ],
+      "grab": {
+        "distance": true,
+        "points": [
+          {
+            "name": "Grip",
+            "node": "Body",
+            "copyFrom": "LootItem_JuiceGlass",
+            "pos": [
+              0,
+              0,
+              0
+            ]
+          }
+        ]
+      },
+      "sounds": {
+        "impact": "click"
+      },
+      "vendo": {
+        "name": "Test Cube",
+        "type": "misc",
+        "folders": [
+          "path:Tools and Toys/TubeKit Tests",
+          "game:ToolsAndToys"
+        ],
+        "description": "A made-up cube for TubeKit's tests."
+      }
+    },
+    {
+      "id": "ZeroScale",
+      "kind": "prop",
+      "name": "Test Cube",
+      "mass": 0.5,
+      "drag": 0.05,
+      "nodes": [
+        {
+          "name": "Body",
+          "mesh": 0,
+          "materials": [
+            "Gray"
+          ],
+          "colliders": [
+            {
+              "shape": "box",
+              "size": [
+                0.1,
+                0.1,
+                0.1
+              ],
+              "surface": "WoodSpruce_48mm"
+            }
+          ],
+          "scale": [
+            1,
+            0,
+            1
+          ]
+        }
+      ],
+      "grab": {
+        "distance": true,
+        "points": [
+          {
+            "name": "Grip",
+            "node": "Body",
+            "copyFrom": "LootItem_JuiceGlass",
+            "pos": [
+              0,
+              0,
+              0
+            ]
+          }
+        ]
+      },
+      "sounds": {
+        "impact": "click"
+      },
+      "vendo": {
+        "name": "Test Cube",
+        "type": "misc",
+        "folders": [
+          "path:Tools and Toys/TubeKit Tests",
+          "game:ToolsAndToys"
+        ],
+        "description": "A made-up cube for TubeKit's tests."
+      }
+    },
+    {
+      "id": "UnknownMesh",
+      "kind": "prop",
+      "name": "Test Cube",
+      "mass": 0.5,
+      "drag": 0.05,
+      "nodes": [
+        {
+          "name": "Body",
+          "mesh": 9,
+          "materials": [
+            "Gray"
+          ],
+          "colliders": [
+            {
+              "shape": "box",
+              "size": [
+                0.1,
+                0.1,
+                0.1
+              ],
+              "surface": "WoodSpruce_48mm"
+            }
+          ]
+        }
+      ],
+      "grab": {
+        "distance": true,
+        "points": [
+          {
+            "name": "Grip",
+            "node": "Body",
+            "copyFrom": "LootItem_JuiceGlass",
+            "pos": [
+              0,
+              0,
+              0
+            ]
+          }
+        ]
+      },
+      "sounds": {
+        "impact": "click"
+      },
+      "vendo": {
+        "name": "Test Cube",
+        "type": "misc",
+        "folders": [
+          "path:Tools and Toys/TubeKit Tests",
+          "game:ToolsAndToys"
+        ],
+        "description": "A made-up cube for TubeKit's tests."
+      }
+    },
+    {
+      "id": "MatCount",
+      "kind": "prop",
+      "name": "Test Cube",
+      "mass": 0.5,
+      "drag": 0.05,
+      "nodes": [
+        {
+          "name": "Body",
+          "mesh": 0,
+          "materials": [
+            "Gray",
+            "Dark"
+          ],
+          "colliders": [
+            {
+              "shape": "box",
+              "size": [
+                0.1,
+                0.1,
+                0.1
+              ],
+              "surface": "WoodSpruce_48mm"
+            }
+          ]
+        }
+      ],
+      "grab": {
+        "distance": true,
+        "points": [
+          {
+            "name": "Grip",
+            "node": "Body",
+            "copyFrom": "LootItem_JuiceGlass",
+            "pos": [
+              0,
+              0,
+              0
+            ]
+          }
+        ]
+      },
+      "sounds": {
+        "impact": "click"
+      },
+      "vendo": {
+        "name": "Test Cube",
+        "type": "misc",
+        "folders": [
+          "path:Tools and Toys/TubeKit Tests",
+          "game:ToolsAndToys"
+        ],
+        "description": "A made-up cube for TubeKit's tests."
+      }
+    },
+    {
+      "id": "UnknownMat",
+      "kind": "prop",
+      "name": "Test Cube",
+      "mass": 0.5,
+      "drag": 0.05,
+      "nodes": [
+        {
+          "name": "Body",
+          "mesh": 0,
+          "materials": [
+            "Chrome"
+          ],
+          "colliders": [
+            {
+              "shape": "box",
+              "size": [
+                0.1,
+                0.1,
+                0.1
+              ],
+              "surface": "WoodSpruce_48mm"
+            }
+          ]
+        }
+      ],
+      "grab": {
+        "distance": true,
+        "points": [
+          {
+            "name": "Grip",
+            "node": "Body",
+            "copyFrom": "LootItem_JuiceGlass",
+            "pos": [
+              0,
+              0,
+              0
+            ]
+          }
+        ]
+      },
+      "sounds": {
+        "impact": "click"
+      },
+      "vendo": {
+        "name": "Test Cube",
+        "type": "misc",
+        "folders": [
+          "path:Tools and Toys/TubeKit Tests",
+          "game:ToolsAndToys"
+        ],
+        "description": "A made-up cube for TubeKit's tests."
+      }
+    },
+    {
+      "id": "MeshNoMats",
+      "kind": "prop",
+      "name": "Test Cube",
+      "mass": 0.5,
+      "drag": 0.05,
+      "nodes": [
+        {
+          "name": "Body",
+          "mesh": 0,
+          "colliders": [
+            {
+              "shape": "box",
+              "size": [
+                0.1,
+                0.1,
+                0.1
+              ],
+              "surface": "WoodSpruce_48mm"
+            }
+          ]
+        }
+      ],
+      "grab": {
+        "distance": true,
+        "points": [
+          {
+            "name": "Grip",
+            "node": "Body",
+            "copyFrom": "LootItem_JuiceGlass",
+            "pos": [
+              0,
+              0,
+              0
+            ]
+          }
+        ]
+      },
+      "sounds": {
+        "impact": "click"
+      },
+      "vendo": {
+        "name": "Test Cube",
+        "type": "misc",
+        "folders": [
+          "path:Tools and Toys/TubeKit Tests",
+          "game:ToolsAndToys"
+        ],
+        "description": "A made-up cube for TubeKit's tests."
+      }
+    },
+    {
+      "id": "BoxNoSize",
+      "kind": "prop",
+      "name": "Test Cube",
+      "mass": 0.5,
+      "drag": 0.05,
+      "nodes": [
+        {
+          "name": "Body",
+          "mesh": 0,
+          "materials": [
+            "Gray"
+          ],
+          "colliders": [
+            {
+              "shape": "box",
+              "surface": "WoodSpruce_48mm"
+            }
+          ]
+        }
+      ],
+      "grab": {
+        "distance": true,
+        "points": [
+          {
+            "name": "Grip",
+            "node": "Body",
+            "copyFrom": "LootItem_JuiceGlass",
+            "pos": [
+              0,
+              0,
+              0
+            ]
+          }
+        ]
+      },
+      "sounds": {
+        "impact": "click"
+      },
+      "vendo": {
+        "name": "Test Cube",
+        "type": "misc",
+        "folders": [
+          "path:Tools and Toys/TubeKit Tests",
+          "game:ToolsAndToys"
+        ],
+        "description": "A made-up cube for TubeKit's tests."
+      }
+    },
+    {
+      "id": "BoxNegSize",
+      "kind": "prop",
+      "name": "Test Cube",
+      "mass": 0.5,
+      "drag": 0.05,
+      "nodes": [
+        {
+          "name": "Body",
+          "mesh": 0,
+          "materials": [
+            "Gray"
+          ],
+          "colliders": [
+            {
+              "shape": "box",
+              "size": [
+                0.1,
+                -0.1,
+                0.1
+              ],
+              "surface": "WoodSpruce_48mm"
+            }
+          ]
+        }
+      ],
+      "grab": {
+        "distance": true,
+        "points": [
+          {
+            "name": "Grip",
+            "node": "Body",
+            "copyFrom": "LootItem_JuiceGlass",
+            "pos": [
+              0,
+              0,
+              0
+            ]
+          }
+        ]
+      },
+      "sounds": {
+        "impact": "click"
+      },
+      "vendo": {
+        "name": "Test Cube",
+        "type": "misc",
+        "folders": [
+          "path:Tools and Toys/TubeKit Tests",
+          "game:ToolsAndToys"
+        ],
+        "description": "A made-up cube for TubeKit's tests."
+      }
+    },
+    {
+      "id": "SphereNoRadius",
+      "kind": "prop",
+      "name": "Test Cube",
+      "mass": 0.5,
+      "drag": 0.05,
+      "nodes": [
+        {
+          "name": "Body",
+          "mesh": 0,
+          "materials": [
+            "Gray"
+          ],
+          "colliders": [
+            {
+              "shape": "sphere",
+              "size": [
+                0.1,
+                0.1,
+                0.1
+              ],
+              "surface": "WoodSpruce_48mm"
+            }
+          ]
+        }
+      ],
+      "grab": {
+        "distance": true,
+        "points": [
+          {
+            "name": "Grip",
+            "node": "Body",
+            "copyFrom": "LootItem_JuiceGlass",
+            "pos": [
+              0,
+              0,
+              0
+            ]
+          }
+        ]
+      },
+      "sounds": {
+        "impact": "click"
+      },
+      "vendo": {
+        "name": "Test Cube",
+        "type": "misc",
+        "folders": [
+          "path:Tools and Toys/TubeKit Tests",
+          "game:ToolsAndToys"
+        ],
+        "description": "A made-up cube for TubeKit's tests."
+      }
+    },
+    {
+      "id": "CapsuleAxis",
+      "kind": "prop",
+      "name": "Test Cube",
+      "mass": 0.5,
+      "drag": 0.05,
+      "nodes": [
+        {
+          "name": "Body",
+          "mesh": 0,
+          "materials": [
+            "Gray"
+          ],
+          "colliders": [
+            {
+              "shape": "capsule",
+              "size": [
+                0.1,
+                0.1,
+                0.1
+              ],
+              "surface": "WoodSpruce_48mm",
+              "radius": 0.1,
+              "height": 0.2,
+              "axis": 3
+            }
+          ]
+        }
+      ],
+      "grab": {
+        "distance": true,
+        "points": [
+          {
+            "name": "Grip",
+            "node": "Body",
+            "copyFrom": "LootItem_JuiceGlass",
+            "pos": [
+              0,
+              0,
+              0
+            ]
+          }
+        ]
+      },
+      "sounds": {
+        "impact": "click"
+      },
+      "vendo": {
+        "name": "Test Cube",
+        "type": "misc",
+        "folders": [
+          "path:Tools and Toys/TubeKit Tests",
+          "game:ToolsAndToys"
+        ],
+        "description": "A made-up cube for TubeKit's tests."
+      }
+    },
+    {
+      "id": "BadShape",
+      "kind": "prop",
+      "name": "Test Cube",
+      "mass": 0.5,
+      "drag": 0.05,
+      "nodes": [
+        {
+          "name": "Body",
+          "mesh": 0,
+          "materials": [
+            "Gray"
+          ],
+          "colliders": [
+            {
+              "shape": "cone",
+              "size": [
+                0.1,
+                0.1,
+                0.1
+              ],
+              "surface": "WoodSpruce_48mm"
+            }
+          ]
+        }
+      ],
+      "grab": {
+        "distance": true,
+        "points": [
+          {
+            "name": "Grip",
+            "node": "Body",
+            "copyFrom": "LootItem_JuiceGlass",
+            "pos": [
+              0,
+              0,
+              0
+            ]
+          }
+        ]
+      },
+      "sounds": {
+        "impact": "click"
+      },
+      "vendo": {
+        "name": "Test Cube",
+        "type": "misc",
+        "folders": [
+          "path:Tools and Toys/TubeKit Tests",
+          "game:ToolsAndToys"
+        ],
+        "description": "A made-up cube for TubeKit's tests."
+      }
+    },
+    {
+      "id": "ConvexNoMesh",
+      "kind": "prop",
+      "name": "Test Cube",
+      "mass": 0.5,
+      "drag": 0.05,
+      "nodes": [
+        {
+          "name": "Body",
+          "mesh": 0,
+          "materials": [
+            "Gray"
+          ],
+          "colliders": [
+            {
+              "shape": "convexMesh",
+              "size": [
+                0.1,
+                0.1,
+                0.1
+              ],
+              "surface": "WoodSpruce_48mm"
+            }
+          ]
+        }
+      ],
+      "grab": {
+        "distance": true,
+        "points": [
+          {
+            "name": "Grip",
+            "node": "Body",
+            "copyFrom": "LootItem_JuiceGlass",
+            "pos": [
+              0,
+              0,
+              0
+            ]
+          }
+        ]
+      },
+      "sounds": {
+        "impact": "click"
+      },
+      "vendo": {
+        "name": "Test Cube",
+        "type": "misc",
+        "folders": [
+          "path:Tools and Toys/TubeKit Tests",
+          "game:ToolsAndToys"
+        ],
+        "description": "A made-up cube for TubeKit's tests."
+      }
+    },
+    {
+      "id": "EmptySurface",
+      "kind": "prop",
+      "name": "Test Cube",
+      "mass": 0.5,
+      "drag": 0.05,
+      "nodes": [
+        {
+          "name": "Body",
+          "mesh": 0,
+          "materials": [
+            "Gray"
+          ],
+          "colliders": [
+            {
+              "shape": "box",
+              "size": [
+                0.1,
+                0.1,
+                0.1
+              ],
+              "surface": ""
+            }
+          ]
+        }
+      ],
+      "grab": {
+        "distance": true,
+        "points": [
+          {
+            "name": "Grip",
+            "node": "Body",
+            "copyFrom": "LootItem_JuiceGlass",
+            "pos": [
+              0,
+              0,
+              0
+            ]
+          }
+        ]
+      },
+      "sounds": {
+        "impact": "click"
+      },
+      "vendo": {
+        "name": "Test Cube",
+        "type": "misc",
+        "folders": [
+          "path:Tools and Toys/TubeKit Tests",
+          "game:ToolsAndToys"
+        ],
+        "description": "A made-up cube for TubeKit's tests."
+      }
+    },
+    {
+      "id": "PropAttachPoint",
+      "kind": "prop",
+      "name": "Test Cube",
+      "mass": 0.5,
+      "drag": 0.05,
+      "nodes": [
+        {
+          "name": "Body",
+          "mesh": 0,
+          "materials": [
+            "Gray"
+          ],
+          "colliders": [
+            {
+              "shape": "box",
+              "size": [
+                0.1,
+                0.1,
+                0.1
+              ],
+              "surface": "WoodSpruce_48mm"
+            }
+          ]
+        },
+        {
+          "name": "P",
+          "role": "attachPoint"
+        }
+      ],
+      "grab": {
+        "distance": true,
+        "points": [
+          {
+            "name": "Grip",
+            "node": "Body",
+            "copyFrom": "LootItem_JuiceGlass",
+            "pos": [
+              0,
+              0,
+              0
+            ]
+          }
+        ]
+      },
+      "sounds": {
+        "impact": "click"
+      },
+      "vendo": {
+        "name": "Test Cube",
+        "type": "misc",
+        "folders": [
+          "path:Tools and Toys/TubeKit Tests",
+          "game:ToolsAndToys"
+        ],
+        "description": "A made-up cube for TubeKit's tests."
+      }
+    },
+    {
+      "id": "TwoAttachPoints",
+      "kind": "attachment",
+      "name": "Test Rail Block",
+      "mass": 0.2,
+      "drag": 0.1,
+      "angularDrag": 0.05,
+      "nodes": [
+        {
+          "name": "Body",
+          "mesh": 1,
+          "materials": [
+            "Dark"
+          ],
+          "castShadows": false,
+          "colliders": [
+            {
+              "shape": "box",
+              "center": [
+                0,
+                0.015,
+                0
+              ],
+              "size": [
+                0.03,
+                0.03,
+                0.1
+              ],
+              "surface": "MildSteel_10mm"
+            }
+          ]
+        },
+        {
+          "name": "RailPoint",
+          "role": "attachPoint"
+        },
+        {
+          "name": "Sensor",
+          "role": "mountTrigger",
+          "pos": [
+            0,
+            0.005,
+            0
+          ],
+          "colliders": [
+            {
+              "shape": "box",
+              "size": [
+                0.03,
+                0.02,
+                0.1
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Front",
+          "parent": "Body",
+          "role": "muzzle",
+          "pos": [
+            0,
+            0.015,
+            0.05
+          ]
+        },
+        {
+          "name": "P2",
+          "role": "attachPoint"
+        }
+      ],
+      "grab": {
+        "distance": true,
+        "twoHanded": false,
+        "points": [
+          {
+            "name": "Grip",
+            "node": "Body",
+            "copyFrom": "Laser_Nstar",
+            "copyPoint": "_MainGrip",
+            "pos": [
+              0,
+              0.03,
+              -0.03
+            ],
+            "rot": [
+              0.38268343,
+              0,
+              0,
+              0.92387953
+            ]
+          }
+        ]
+      },
+      "attachment": {
+        "kind": "laserlight",
+        "mounts": [
+          "extref://footlong.base/1913Rail"
+        ],
+        "railFootprint": [
+          -0.05,
+          0.05
+        ],
+        "railSoundsFrom": "Laser_Nstar"
+      },
+      "sounds": {
+        "attach": "click",
+        "detach": "click"
+      },
+      "vendo": {
+        "name": "Test Rail Block",
+        "type": "attachment",
+        "folders": [
+          "item:Laser_Nstar",
+          "game:ToolsAndToys"
+        ],
+        "description": "A made-up rail block for TubeKit's tests.",
+        "related": [
+          "Laser_Nstar"
+        ]
+      }
+    },
+    {
+      "id": "TriggerNoBox",
+      "kind": "attachment",
+      "name": "Test Rail Block",
+      "mass": 0.2,
+      "drag": 0.1,
+      "angularDrag": 0.05,
+      "nodes": [
+        {
+          "name": "Body",
+          "mesh": 1,
+          "materials": [
+            "Dark"
+          ],
+          "castShadows": false,
+          "colliders": [
+            {
+              "shape": "box",
+              "center": [
+                0,
+                0.015,
+                0
+              ],
+              "size": [
+                0.03,
+                0.03,
+                0.1
+              ],
+              "surface": "MildSteel_10mm"
+            }
+          ]
+        },
+        {
+          "name": "RailPoint",
+          "role": "attachPoint"
+        },
+        {
+          "name": "Sensor",
+          "role": "mountTrigger",
+          "pos": [
+            0,
+            0.005,
+            0
+          ],
+          "colliders": [
+            {
+              "shape": "sphere",
+              "radius": 0.01
+            }
+          ]
+        },
+        {
+          "name": "Front",
+          "parent": "Body",
+          "role": "muzzle",
+          "pos": [
+            0,
+            0.015,
+            0.05
+          ]
+        }
+      ],
+      "grab": {
+        "distance": true,
+        "twoHanded": false,
+        "points": [
+          {
+            "name": "Grip",
+            "node": "Body",
+            "copyFrom": "Laser_Nstar",
+            "copyPoint": "_MainGrip",
+            "pos": [
+              0,
+              0.03,
+              -0.03
+            ],
+            "rot": [
+              0.38268343,
+              0,
+              0,
+              0.92387953
+            ]
+          }
+        ]
+      },
+      "attachment": {
+        "kind": "laserlight",
+        "mounts": [
+          "extref://footlong.base/1913Rail"
+        ],
+        "railFootprint": [
+          -0.05,
+          0.05
+        ],
+        "railSoundsFrom": "Laser_Nstar"
+      },
+      "sounds": {
+        "attach": "click",
+        "detach": "click"
+      },
+      "vendo": {
+        "name": "Test Rail Block",
+        "type": "attachment",
+        "folders": [
+          "item:Laser_Nstar",
+          "game:ToolsAndToys"
+        ],
+        "description": "A made-up rail block for TubeKit's tests.",
+        "related": [
+          "Laser_Nstar"
+        ]
+      }
+    },
+    {
+      "id": "AttachmentMissing",
+      "kind": "attachment",
+      "name": "Test Rail Block",
+      "mass": 0.2,
+      "drag": 0.1,
+      "angularDrag": 0.05,
+      "nodes": [
+        {
+          "name": "Body",
+          "mesh": 1,
+          "materials": [
+            "Dark"
+          ],
+          "castShadows": false,
+          "colliders": [
+            {
+              "shape": "box",
+              "center": [
+                0,
+                0.015,
+                0
+              ],
+              "size": [
+                0.03,
+                0.03,
+                0.1
+              ],
+              "surface": "MildSteel_10mm"
+            }
+          ]
+        },
+        {
+          "name": "RailPoint",
+          "role": "attachPoint"
+        },
+        {
+          "name": "Sensor",
+          "role": "mountTrigger",
+          "pos": [
+            0,
+            0.005,
+            0
+          ],
+          "colliders": [
+            {
+              "shape": "box",
+              "size": [
+                0.03,
+                0.02,
+                0.1
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Front",
+          "parent": "Body",
+          "role": "muzzle",
+          "pos": [
+            0,
+            0.015,
+            0.05
+          ]
+        }
+      ],
+      "grab": {
+        "distance": true,
+        "twoHanded": false,
+        "points": [
+          {
+            "name": "Grip",
+            "node": "Body",
+            "copyFrom": "Laser_Nstar",
+            "copyPoint": "_MainGrip",
+            "pos": [
+              0,
+              0.03,
+              -0.03
+            ],
+            "rot": [
+              0.38268343,
+              0,
+              0,
+              0.92387953
+            ]
+          }
+        ]
+      },
+      "sounds": {
+        "attach": "click",
+        "detach": "click"
+      },
+      "vendo": {
+        "name": "Test Rail Block",
+        "type": "attachment",
+        "folders": [
+          "item:Laser_Nstar",
+          "game:ToolsAndToys"
+        ],
+        "description": "A made-up rail block for TubeKit's tests.",
+        "related": [
+          "Laser_Nstar"
+        ]
+      }
+    },
+    {
+      "id": "BadMount",
+      "kind": "attachment",
+      "name": "Test Rail Block",
+      "mass": 0.2,
+      "drag": 0.1,
+      "angularDrag": 0.05,
+      "nodes": [
+        {
+          "name": "Body",
+          "mesh": 1,
+          "materials": [
+            "Dark"
+          ],
+          "castShadows": false,
+          "colliders": [
+            {
+              "shape": "box",
+              "center": [
+                0,
+                0.015,
+                0
+              ],
+              "size": [
+                0.03,
+                0.03,
+                0.1
+              ],
+              "surface": "MildSteel_10mm"
+            }
+          ]
+        },
+        {
+          "name": "RailPoint",
+          "role": "attachPoint"
+        },
+        {
+          "name": "Sensor",
+          "role": "mountTrigger",
+          "pos": [
+            0,
+            0.005,
+            0
+          ],
+          "colliders": [
+            {
+              "shape": "box",
+              "size": [
+                0.03,
+                0.02,
+                0.1
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Front",
+          "parent": "Body",
+          "role": "muzzle",
+          "pos": [
+            0,
+            0.015,
+            0.05
+          ]
+        }
+      ],
+      "grab": {
+        "distance": true,
+        "twoHanded": false,
+        "points": [
+          {
+            "name": "Grip",
+            "node": "Body",
+            "copyFrom": "Laser_Nstar",
+            "copyPoint": "_MainGrip",
+            "pos": [
+              0,
+              0.03,
+              -0.03
+            ],
+            "rot": [
+              0.38268343,
+              0,
+              0,
+              0.92387953
+            ]
+          }
+        ]
+      },
+      "attachment": {
+        "kind": "laserlight",
+        "mounts": [
+          "1913Rail"
+        ],
+        "railFootprint": [
+          -0.05,
+          0.05
+        ],
+        "railSoundsFrom": "Laser_Nstar"
+      },
+      "sounds": {
+        "attach": "click",
+        "detach": "click"
+      },
+      "vendo": {
+        "name": "Test Rail Block",
+        "type": "attachment",
+        "folders": [
+          "item:Laser_Nstar",
+          "game:ToolsAndToys"
+        ],
+        "description": "A made-up rail block for TubeKit's tests.",
+        "related": [
+          "Laser_Nstar"
+        ]
+      }
+    },
+    {
+      "id": "EmptyMounts",
+      "kind": "attachment",
+      "name": "Test Rail Block",
+      "mass": 0.2,
+      "drag": 0.1,
+      "angularDrag": 0.05,
+      "nodes": [
+        {
+          "name": "Body",
+          "mesh": 1,
+          "materials": [
+            "Dark"
+          ],
+          "castShadows": false,
+          "colliders": [
+            {
+              "shape": "box",
+              "center": [
+                0,
+                0.015,
+                0
+              ],
+              "size": [
+                0.03,
+                0.03,
+                0.1
+              ],
+              "surface": "MildSteel_10mm"
+            }
+          ]
+        },
+        {
+          "name": "RailPoint",
+          "role": "attachPoint"
+        },
+        {
+          "name": "Sensor",
+          "role": "mountTrigger",
+          "pos": [
+            0,
+            0.005,
+            0
+          ],
+          "colliders": [
+            {
+              "shape": "box",
+              "size": [
+                0.03,
+                0.02,
+                0.1
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Front",
+          "parent": "Body",
+          "role": "muzzle",
+          "pos": [
+            0,
+            0.015,
+            0.05
+          ]
+        }
+      ],
+      "grab": {
+        "distance": true,
+        "twoHanded": false,
+        "points": [
+          {
+            "name": "Grip",
+            "node": "Body",
+            "copyFrom": "Laser_Nstar",
+            "copyPoint": "_MainGrip",
+            "pos": [
+              0,
+              0.03,
+              -0.03
+            ],
+            "rot": [
+              0.38268343,
+              0,
+              0,
+              0.92387953
+            ]
+          }
+        ]
+      },
+      "attachment": {
+        "kind": "laserlight",
+        "mounts": [],
+        "railFootprint": [
+          -0.05,
+          0.05
+        ],
+        "railSoundsFrom": "Laser_Nstar"
+      },
+      "sounds": {
+        "attach": "click",
+        "detach": "click"
+      },
+      "vendo": {
+        "name": "Test Rail Block",
+        "type": "attachment",
+        "folders": [
+          "item:Laser_Nstar",
+          "game:ToolsAndToys"
+        ],
+        "description": "A made-up rail block for TubeKit's tests.",
+        "related": [
+          "Laser_Nstar"
+        ]
+      }
+    },
+    {
+      "id": "Footprint",
+      "kind": "attachment",
+      "name": "Test Rail Block",
+      "mass": 0.2,
+      "drag": 0.1,
+      "angularDrag": 0.05,
+      "nodes": [
+        {
+          "name": "Body",
+          "mesh": 1,
+          "materials": [
+            "Dark"
+          ],
+          "castShadows": false,
+          "colliders": [
+            {
+              "shape": "box",
+              "center": [
+                0,
+                0.015,
+                0
+              ],
+              "size": [
+                0.03,
+                0.03,
+                0.1
+              ],
+              "surface": "MildSteel_10mm"
+            }
+          ]
+        },
+        {
+          "name": "RailPoint",
+          "role": "attachPoint"
+        },
+        {
+          "name": "Sensor",
+          "role": "mountTrigger",
+          "pos": [
+            0,
+            0.005,
+            0
+          ],
+          "colliders": [
+            {
+              "shape": "box",
+              "size": [
+                0.03,
+                0.02,
+                0.1
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Front",
+          "parent": "Body",
+          "role": "muzzle",
+          "pos": [
+            0,
+            0.015,
+            0.05
+          ]
+        }
+      ],
+      "grab": {
+        "distance": true,
+        "twoHanded": false,
+        "points": [
+          {
+            "name": "Grip",
+            "node": "Body",
+            "copyFrom": "Laser_Nstar",
+            "copyPoint": "_MainGrip",
+            "pos": [
+              0,
+              0.03,
+              -0.03
+            ],
+            "rot": [
+              0.38268343,
+              0,
+              0,
+              0.92387953
+            ]
+          }
+        ]
+      },
+      "attachment": {
+        "kind": "laserlight",
+        "mounts": [
+          "extref://footlong.base/1913Rail"
+        ],
+        "railFootprint": [
+          0.05,
+          -0.05
+        ],
+        "railSoundsFrom": "Laser_Nstar"
+      },
+      "sounds": {
+        "attach": "click",
+        "detach": "click"
+      },
+      "vendo": {
+        "name": "Test Rail Block",
+        "type": "attachment",
+        "folders": [
+          "item:Laser_Nstar",
+          "game:ToolsAndToys"
+        ],
+        "description": "A made-up rail block for TubeKit's tests.",
+        "related": [
+          "Laser_Nstar"
+        ]
+      }
+    },
+    {
+      "id": "BadAttKind",
+      "kind": "attachment",
+      "name": "Test Rail Block",
+      "mass": 0.2,
+      "drag": 0.1,
+      "angularDrag": 0.05,
+      "nodes": [
+        {
+          "name": "Body",
+          "mesh": 1,
+          "materials": [
+            "Dark"
+          ],
+          "castShadows": false,
+          "colliders": [
+            {
+              "shape": "box",
+              "center": [
+                0,
+                0.015,
+                0
+              ],
+              "size": [
+                0.03,
+                0.03,
+                0.1
+              ],
+              "surface": "MildSteel_10mm"
+            }
+          ]
+        },
+        {
+          "name": "RailPoint",
+          "role": "attachPoint"
+        },
+        {
+          "name": "Sensor",
+          "role": "mountTrigger",
+          "pos": [
+            0,
+            0.005,
+            0
+          ],
+          "colliders": [
+            {
+              "shape": "box",
+              "size": [
+                0.03,
+                0.02,
+                0.1
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Front",
+          "parent": "Body",
+          "role": "muzzle",
+          "pos": [
+            0,
+            0.015,
+            0.05
+          ]
+        }
+      ],
+      "grab": {
+        "distance": true,
+        "twoHanded": false,
+        "points": [
+          {
+            "name": "Grip",
+            "node": "Body",
+            "copyFrom": "Laser_Nstar",
+            "copyPoint": "_MainGrip",
+            "pos": [
+              0,
+              0.03,
+              -0.03
+            ],
+            "rot": [
+              0.38268343,
+              0,
+              0,
+              0.92387953
+            ]
+          }
+        ]
+      },
+      "attachment": {
+        "kind": "scope",
+        "mounts": [
+          "extref://footlong.base/1913Rail"
+        ],
+        "railFootprint": [
+          -0.05,
+          0.05
+        ],
+        "railSoundsFrom": "Laser_Nstar"
+      },
+      "sounds": {
+        "attach": "click",
+        "detach": "click"
+      },
+      "vendo": {
+        "name": "Test Rail Block",
+        "type": "attachment",
+        "folders": [
+          "item:Laser_Nstar",
+          "game:ToolsAndToys"
+        ],
+        "description": "A made-up rail block for TubeKit's tests.",
+        "related": [
+          "Laser_Nstar"
+        ]
+      }
+    },
+    {
+      "id": "GrabNoCopyFrom",
+      "kind": "prop",
+      "name": "Test Cube",
+      "mass": 0.5,
+      "drag": 0.05,
+      "nodes": [
+        {
+          "name": "Body",
+          "mesh": 0,
+          "materials": [
+            "Gray"
+          ],
+          "colliders": [
+            {
+              "shape": "box",
+              "size": [
+                0.1,
+                0.1,
+                0.1
+              ],
+              "surface": "WoodSpruce_48mm"
+            }
+          ]
+        }
+      ],
+      "grab": {
+        "distance": true,
+        "points": [
+          {
+            "name": "Grip",
+            "node": "Body",
+            "pos": [
+              0,
+              0,
+              0
+            ]
+          }
+        ]
+      },
+      "sounds": {
+        "impact": "click"
+      },
+      "vendo": {
+        "name": "Test Cube",
+        "type": "misc",
+        "folders": [
+          "path:Tools and Toys/TubeKit Tests",
+          "game:ToolsAndToys"
+        ],
+        "description": "A made-up cube for TubeKit's tests."
+      }
+    },
+    {
+      "id": "GrabBadNode",
+      "kind": "prop",
+      "name": "Test Cube",
+      "mass": 0.5,
+      "drag": 0.05,
+      "nodes": [
+        {
+          "name": "Body",
+          "mesh": 0,
+          "materials": [
+            "Gray"
+          ],
+          "colliders": [
+            {
+              "shape": "box",
+              "size": [
+                0.1,
+                0.1,
+                0.1
+              ],
+              "surface": "WoodSpruce_48mm"
+            }
+          ]
+        }
+      ],
+      "grab": {
+        "distance": true,
+        "points": [
+          {
+            "name": "Grip",
+            "node": "Handle",
+            "copyFrom": "LootItem_JuiceGlass",
+            "pos": [
+              0,
+              0,
+              0
+            ]
+          }
+        ]
+      },
+      "sounds": {
+        "impact": "click"
+      },
+      "vendo": {
+        "name": "Test Cube",
+        "type": "misc",
+        "folders": [
+          "path:Tools and Toys/TubeKit Tests",
+          "game:ToolsAndToys"
+        ],
+        "description": "A made-up cube for TubeKit's tests."
+      }
+    },
+    {
+      "id": "EdgeNoLength",
+      "kind": "prop",
+      "name": "Test Cube",
+      "mass": 0.5,
+      "drag": 0.05,
+      "nodes": [
+        {
+          "name": "Body",
+          "mesh": 0,
+          "materials": [
+            "Gray"
+          ],
+          "colliders": [
+            {
+              "shape": "box",
+              "size": [
+                0.1,
+                0.1,
+                0.1
+              ],
+              "surface": "WoodSpruce_48mm"
+            }
+          ]
+        }
+      ],
+      "grab": {
+        "distance": true,
+        "points": [
+          {
+            "name": "Grip",
+            "node": "Body",
+            "copyFrom": "LootItem_JuiceGlass",
+            "pos": [
+              0,
+              0,
+              0
+            ],
+            "shape": "edge"
+          }
+        ]
+      },
+      "sounds": {
+        "impact": "click"
+      },
+      "vendo": {
+        "name": "Test Cube",
+        "type": "misc",
+        "folders": [
+          "path:Tools and Toys/TubeKit Tests",
+          "game:ToolsAndToys"
+        ],
+        "description": "A made-up cube for TubeKit's tests."
+      }
+    },
+    {
+      "id": "GrabDupName",
+      "kind": "prop",
+      "name": "Test Cube",
+      "mass": 0.5,
+      "drag": 0.05,
+      "nodes": [
+        {
+          "name": "Body",
+          "mesh": 0,
+          "materials": [
+            "Gray"
+          ],
+          "colliders": [
+            {
+              "shape": "box",
+              "size": [
+                0.1,
+                0.1,
+                0.1
+              ],
+              "surface": "WoodSpruce_48mm"
+            }
+          ]
+        }
+      ],
+      "grab": {
+        "distance": true,
+        "points": [
+          {
+            "name": "Grip",
+            "node": "Body",
+            "copyFrom": "LootItem_JuiceGlass",
+            "pos": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "name": "Grip",
+            "node": "Body",
+            "copyFrom": "LootItem_JuiceGlass",
+            "pos": [
+              0,
+              0,
+              0
+            ]
+          }
+        ]
+      },
+      "sounds": {
+        "impact": "click"
+      },
+      "vendo": {
+        "name": "Test Cube",
+        "type": "misc",
+        "folders": [
+          "path:Tools and Toys/TubeKit Tests",
+          "game:ToolsAndToys"
+        ],
+        "description": "A made-up cube for TubeKit's tests."
+      }
+    },
+    {
+      "id": "BadHands",
+      "kind": "prop",
+      "name": "Test Cube",
+      "mass": 0.5,
+      "drag": 0.05,
+      "nodes": [
+        {
+          "name": "Body",
+          "mesh": 0,
+          "materials": [
+            "Gray"
+          ],
+          "colliders": [
+            {
+              "shape": "box",
+              "size": [
+                0.1,
+                0.1,
+                0.1
+              ],
+              "surface": "WoodSpruce_48mm"
+            }
+          ]
+        }
+      ],
+      "grab": {
+        "distance": true,
+        "points": [
+          {
+            "name": "Grip",
+            "node": "Body",
+            "copyFrom": "LootItem_JuiceGlass",
+            "pos": [
+              0,
+              0,
+              0
+            ],
+            "hands": "both hands"
+          }
+        ]
+      },
+      "sounds": {
+        "impact": "click"
+      },
+      "vendo": {
+        "name": "Test Cube",
+        "type": "misc",
+        "folders": [
+          "path:Tools and Toys/TubeKit Tests",
+          "game:ToolsAndToys"
+        ],
+        "description": "A made-up cube for TubeKit's tests."
+      }
+    },
+    {
+      "id": "CopiesTooMany",
+      "kind": "prop",
+      "name": "Test Cube",
+      "mass": 0.5,
+      "drag": 0.05,
+      "nodes": [
+        {
+          "name": "Body",
+          "mesh": 0,
+          "materials": [
+            "Gray"
+          ],
+          "colliders": [
+            {
+              "shape": "box",
+              "size": [
+                0.1,
+                0.1,
+                0.1
+              ],
+              "surface": "WoodSpruce_48mm"
+            }
+          ]
+        }
+      ],
+      "grab": {
+        "distance": true,
+        "points": [
+          {
+            "name": "Grip",
+            "node": "Body",
+            "copyFrom": "LootItem_JuiceGlass",
+            "pos": [
+              0,
+              0,
+              0
+            ],
+            "copiesAround": 65
+          }
+        ]
+      },
+      "sounds": {
+        "impact": "click"
+      },
+      "vendo": {
+        "name": "Test Cube",
+        "type": "misc",
+        "folders": [
+          "path:Tools and Toys/TubeKit Tests",
+          "game:ToolsAndToys"
+        ],
+        "description": "A made-up cube for TubeKit's tests."
+      }
+    },
+    {
+      "id": "ZeroAxis",
+      "kind": "prop",
+      "name": "Test Cube",
+      "mass": 0.5,
+      "drag": 0.05,
+      "nodes": [
+        {
+          "name": "Body",
+          "mesh": 0,
+          "materials": [
+            "Gray"
+          ],
+          "colliders": [
+            {
+              "shape": "box",
+              "size": [
+                0.1,
+                0.1,
+                0.1
+              ],
+              "surface": "WoodSpruce_48mm"
+            }
+          ]
+        }
+      ],
+      "grab": {
+        "distance": true,
+        "points": [
+          {
+            "name": "Grip",
+            "node": "Body",
+            "copyFrom": "LootItem_JuiceGlass",
+            "pos": [
+              0,
+              0,
+              0
+            ],
+            "copiesAxis": [
+              0,
+              0,
+              0
+            ]
+          }
+        ]
+      },
+      "sounds": {
+        "impact": "click"
+      },
+      "vendo": {
+        "name": "Test Cube",
+        "type": "misc",
+        "folders": [
+          "path:Tools and Toys/TubeKit Tests",
+          "game:ToolsAndToys"
+        ],
+        "description": "A made-up cube for TubeKit's tests."
+      }
+    },
+    {
+      "id": "GrabNotObject",
+      "kind": "prop",
+      "name": "Test Cube",
+      "mass": 0.5,
+      "drag": 0.05,
+      "nodes": [
+        {
+          "name": "Body",
+          "mesh": 0,
+          "materials": [
+            "Gray"
+          ],
+          "colliders": [
+            {
+              "shape": "box",
+              "size": [
+                0.1,
+                0.1,
+                0.1
+              ],
+              "surface": "WoodSpruce_48mm"
+            }
+          ]
+        }
+      ],
+      "grab": [
+        1
+      ],
+      "sounds": {
+        "impact": "click"
+      },
+      "vendo": {
+        "name": "Test Cube",
+        "type": "misc",
+        "folders": [
+          "path:Tools and Toys/TubeKit Tests",
+          "game:ToolsAndToys"
+        ],
+        "description": "A made-up cube for TubeKit's tests."
+      }
+    },
+    {
+      "id": "MassZero",
+      "kind": "prop",
+      "name": "Test Cube",
+      "mass": 0,
+      "drag": 0.05,
+      "nodes": [
+        {
+          "name": "Body",
+          "mesh": 0,
+          "materials": [
+            "Gray"
+          ],
+          "colliders": [
+            {
+              "shape": "box",
+              "size": [
+                0.1,
+                0.1,
+                0.1
+              ],
+              "surface": "WoodSpruce_48mm"
+            }
+          ]
+        }
+      ],
+      "grab": {
+        "distance": true,
+        "points": [
+          {
+            "name": "Grip",
+            "node": "Body",
+            "copyFrom": "LootItem_JuiceGlass",
+            "pos": [
+              0,
+              0,
+              0
+            ]
+          }
+        ]
+      },
+      "sounds": {
+        "impact": "click"
+      },
+      "vendo": {
+        "name": "Test Cube",
+        "type": "misc",
+        "folders": [
+          "path:Tools and Toys/TubeKit Tests",
+          "game:ToolsAndToys"
+        ],
+        "description": "A made-up cube for TubeKit's tests."
+      }
+    },
+    {
+      "id": "MassText",
+      "kind": "prop",
+      "name": "Test Cube",
+      "mass": "1 kg",
+      "drag": 0.05,
+      "nodes": [
+        {
+          "name": "Body",
+          "mesh": 0,
+          "materials": [
+            "Gray"
+          ],
+          "colliders": [
+            {
+              "shape": "box",
+              "size": [
+                0.1,
+                0.1,
+                0.1
+              ],
+              "surface": "WoodSpruce_48mm"
+            }
+          ]
+        }
+      ],
+      "grab": {
+        "distance": true,
+        "points": [
+          {
+            "name": "Grip",
+            "node": "Body",
+            "copyFrom": "LootItem_JuiceGlass",
+            "pos": [
+              0,
+              0,
+              0
+            ]
+          }
+        ]
+      },
+      "sounds": {
+        "impact": "click"
+      },
+      "vendo": {
+        "name": "Test Cube",
+        "type": "misc",
+        "folders": [
+          "path:Tools and Toys/TubeKit Tests",
+          "game:ToolsAndToys"
+        ],
+        "description": "A made-up cube for TubeKit's tests."
+      }
+    },
+    {
+      "id": "NegDrag",
+      "kind": "prop",
+      "name": "Test Cube",
+      "mass": 0.5,
+      "drag": -1,
+      "nodes": [
+        {
+          "name": "Body",
+          "mesh": 0,
+          "materials": [
+            "Gray"
+          ],
+          "colliders": [
+            {
+              "shape": "box",
+              "size": [
+                0.1,
+                0.1,
+                0.1
+              ],
+              "surface": "WoodSpruce_48mm"
+            }
+          ]
+        }
+      ],
+      "grab": {
+        "distance": true,
+        "points": [
+          {
+            "name": "Grip",
+            "node": "Body",
+            "copyFrom": "LootItem_JuiceGlass",
+            "pos": [
+              0,
+              0,
+              0
+            ]
+          }
+        ]
+      },
+      "sounds": {
+        "impact": "click"
+      },
+      "vendo": {
+        "name": "Test Cube",
+        "type": "misc",
+        "folders": [
+          "path:Tools and Toys/TubeKit Tests",
+          "game:ToolsAndToys"
+        ],
+        "description": "A made-up cube for TubeKit's tests."
+      }
+    },
+    {
+      "id": "GravityText",
+      "kind": "prop",
+      "name": "Test Cube",
+      "mass": 0.5,
+      "drag": 0.05,
+      "nodes": [
+        {
+          "name": "Body",
+          "mesh": 0,
+          "materials": [
+            "Gray"
+          ],
+          "colliders": [
+            {
+              "shape": "box",
+              "size": [
+                0.1,
+                0.1,
+                0.1
+              ],
+              "surface": "WoodSpruce_48mm"
+            }
+          ]
+        }
+      ],
+      "grab": {
+        "distance": true,
+        "points": [
+          {
+            "name": "Grip",
+            "node": "Body",
+            "copyFrom": "LootItem_JuiceGlass",
+            "pos": [
+              0,
+              0,
+              0
+            ]
+          }
+        ]
+      },
+      "sounds": {
+        "impact": "click"
+      },
+      "vendo": {
+        "name": "Test Cube",
+        "type": "misc",
+        "folders": [
+          "path:Tools and Toys/TubeKit Tests",
+          "game:ToolsAndToys"
+        ],
+        "description": "A made-up cube for TubeKit's tests."
+      },
+      "gravity": "yes"
+    },
+    {
+      "id": "BadContentId",
+      "kind": "prop",
+      "name": "Test Cube",
+      "mass": 0.5,
+      "drag": 0.05,
+      "nodes": [
+        {
+          "name": "Body",
+          "mesh": 0,
+          "materials": [
+            "Gray"
+          ],
+          "colliders": [
+            {
+              "shape": "box",
+              "size": [
+                0.1,
+                0.1,
+                0.1
+              ],
+              "surface": "WoodSpruce_48mm"
+            }
+          ]
+        }
+      ],
+      "grab": {
+        "distance": true,
+        "points": [
+          {
+            "name": "Grip",
+            "node": "Body",
+            "copyFrom": "LootItem_JuiceGlass",
+            "pos": [
+              0,
+              0,
+              0
+            ]
+          }
+        ]
+      },
+      "sounds": {
+        "impact": "click"
+      },
+      "vendo": {
+        "name": "Test Cube",
+        "type": "misc",
+        "folders": [
+          "path:Tools and Toys/TubeKit Tests",
+          "game:ToolsAndToys"
+        ],
+        "description": "A made-up cube for TubeKit's tests."
+      },
+      "contentId": "mymod/Item/x"
+    },
+    {
+      "id": "UnknownSound",
+      "kind": "prop",
+      "name": "Test Cube",
+      "mass": 0.5,
+      "drag": 0.05,
+      "nodes": [
+        {
+          "name": "Body",
+          "mesh": 0,
+          "materials": [
+            "Gray"
+          ],
+          "colliders": [
+            {
+              "shape": "box",
+              "size": [
+                0.1,
+                0.1,
+                0.1
+              ],
+              "surface": "WoodSpruce_48mm"
+            }
+          ]
+        }
+      ],
+      "grab": {
+        "distance": true,
+        "points": [
+          {
+            "name": "Grip",
+            "node": "Body",
+            "copyFrom": "LootItem_JuiceGlass",
+            "pos": [
+              0,
+              0,
+              0
+            ]
+          }
+        ]
+      },
+      "sounds": {
+        "impact": "bang"
+      },
+      "vendo": {
+        "name": "Test Cube",
+        "type": "misc",
+        "folders": [
+          "path:Tools and Toys/TubeKit Tests",
+          "game:ToolsAndToys"
+        ],
+        "description": "A made-up cube for TubeKit's tests."
+      }
+    },
+    {
+      "id": "BadVendoType",
+      "kind": "prop",
+      "name": "Test Cube",
+      "mass": 0.5,
+      "drag": 0.05,
+      "nodes": [
+        {
+          "name": "Body",
+          "mesh": 0,
+          "materials": [
+            "Gray"
+          ],
+          "colliders": [
+            {
+              "shape": "box",
+              "size": [
+                0.1,
+                0.1,
+                0.1
+              ],
+              "surface": "WoodSpruce_48mm"
+            }
+          ]
+        }
+      ],
+      "grab": {
+        "distance": true,
+        "points": [
+          {
+            "name": "Grip",
+            "node": "Body",
+            "copyFrom": "LootItem_JuiceGlass",
+            "pos": [
+              0,
+              0,
+              0
+            ]
+          }
+        ]
+      },
+      "sounds": {
+        "impact": "click"
+      },
+      "vendo": {
+        "name": "Test Cube",
+        "type": "gadget",
+        "folders": [
+          "path:Tools and Toys/TubeKit Tests",
+          "game:ToolsAndToys"
+        ],
+        "description": "A made-up cube for TubeKit's tests."
+      }
+    },
+    {
+      "id": "BadFolder",
+      "kind": "prop",
+      "name": "Test Cube",
+      "mass": 0.5,
+      "drag": 0.05,
+      "nodes": [
+        {
+          "name": "Body",
+          "mesh": 0,
+          "materials": [
+            "Gray"
+          ],
+          "colliders": [
+            {
+              "shape": "box",
+              "size": [
+                0.1,
+                0.1,
+                0.1
+              ],
+              "surface": "WoodSpruce_48mm"
+            }
+          ]
+        }
+      ],
+      "grab": {
+        "distance": true,
+        "points": [
+          {
+            "name": "Grip",
+            "node": "Body",
+            "copyFrom": "LootItem_JuiceGlass",
+            "pos": [
+              0,
+              0,
+              0
+            ]
+          }
+        ]
+      },
+      "sounds": {
+        "impact": "click"
+      },
+      "vendo": {
+        "name": "Test Cube",
+        "type": "misc",
+        "folders": [
+          "Tools"
+        ],
+        "description": "A made-up cube for TubeKit's tests."
+      }
+    },
+    {
+      "id": "PipeFolder",
+      "kind": "prop",
+      "name": "Test Cube",
+      "mass": 0.5,
+      "drag": 0.05,
+      "nodes": [
+        {
+          "name": "Body",
+          "mesh": 0,
+          "materials": [
+            "Gray"
+          ],
+          "colliders": [
+            {
+              "shape": "box",
+              "size": [
+                0.1,
+                0.1,
+                0.1
+              ],
+              "surface": "WoodSpruce_48mm"
+            }
+          ]
+        }
+      ],
+      "grab": {
+        "distance": true,
+        "points": [
+          {
+            "name": "Grip",
+            "node": "Body",
+            "copyFrom": "LootItem_JuiceGlass",
+            "pos": [
+              0,
+              0,
+              0
+            ]
+          }
+        ]
+      },
+      "sounds": {
+        "impact": "click"
+      },
+      "vendo": {
+        "name": "Test Cube",
+        "type": "misc",
+        "folders": [
+          "game:A|game:B"
+        ],
+        "description": "A made-up cube for TubeKit's tests."
+      }
+    },
+    {
+      "id": "BadRelated",
+      "kind": "prop",
+      "name": "Test Cube",
+      "mass": 0.5,
+      "drag": 0.05,
+      "nodes": [
+        {
+          "name": "Body",
+          "mesh": 0,
+          "materials": [
+            "Gray"
+          ],
+          "colliders": [
+            {
+              "shape": "box",
+              "size": [
+                0.1,
+                0.1,
+                0.1
+              ],
+              "surface": "WoodSpruce_48mm"
+            }
+          ]
+        }
+      ],
+      "grab": {
+        "distance": true,
+        "points": [
+          {
+            "name": "Grip",
+            "node": "Body",
+            "copyFrom": "LootItem_JuiceGlass",
+            "pos": [
+              0,
+              0,
+              0
+            ]
+          }
+        ]
+      },
+      "sounds": {
+        "impact": "click"
+      },
+      "vendo": {
+        "name": "Test Cube",
+        "type": "misc",
+        "folders": [
+          "path:Tools and Toys/TubeKit Tests",
+          "game:ToolsAndToys"
+        ],
+        "description": "A made-up cube for TubeKit's tests.",
+        "related": [
+          "Laser Nstar"
+        ]
+      }
+    },
+    {
+      "id": "EmptyVendoName",
+      "kind": "prop",
+      "name": "Test Cube",
+      "mass": 0.5,
+      "drag": 0.05,
+      "nodes": [
+        {
+          "name": "Body",
+          "mesh": 0,
+          "materials": [
+            "Gray"
+          ],
+          "colliders": [
+            {
+              "shape": "box",
+              "size": [
+                0.1,
+                0.1,
+                0.1
+              ],
+              "surface": "WoodSpruce_48mm"
+            }
+          ]
+        }
+      ],
+      "grab": {
+        "distance": true,
+        "points": [
+          {
+            "name": "Grip",
+            "node": "Body",
+            "copyFrom": "LootItem_JuiceGlass",
+            "pos": [
+              0,
+              0,
+              0
+            ]
+          }
+        ]
+      },
+      "sounds": {
+        "impact": "click"
+      },
+      "vendo": {
+        "name": "",
+        "type": "misc",
+        "folders": [
+          "path:Tools and Toys/TubeKit Tests",
+          "game:ToolsAndToys"
+        ],
+        "description": "A made-up cube for TubeKit's tests."
+      }
+    },
+    {
+      "id": "BadIconPath",
+      "kind": "prop",
+      "name": "Test Cube",
+      "mass": 0.5,
+      "drag": 0.05,
+      "nodes": [
+        {
+          "name": "Body",
+          "mesh": 0,
+          "materials": [
+            "Gray"
+          ],
+          "colliders": [
+            {
+              "shape": "box",
+              "size": [
+                0.1,
+                0.1,
+                0.1
+              ],
+              "surface": "WoodSpruce_48mm"
+            }
+          ]
+        }
+      ],
+      "grab": {
+        "distance": true,
+        "points": [
+          {
+            "name": "Grip",
+            "node": "Body",
+            "copyFrom": "LootItem_JuiceGlass",
+            "pos": [
+              0,
+              0,
+              0
+            ]
+          }
+        ]
+      },
+      "sounds": {
+        "impact": "click"
+      },
+      "vendo": {
+        "name": "Test Cube",
+        "type": "misc",
+        "folders": [
+          "path:Tools and Toys/TubeKit Tests",
+          "game:ToolsAndToys"
+        ],
+        "description": "A made-up cube for TubeKit's tests.",
+        "icon": "C:/x.png"
+      }
+    },
+    {
+      "id": "MissingTexture",
+      "kind": "prop",
+      "name": "Test Cube",
+      "mass": 0.5,
+      "drag": 0.05,
+      "nodes": [
+        {
+          "name": "Body",
+          "mesh": 0,
+          "materials": [
+            "Missing"
+          ],
+          "colliders": [
+            {
+              "shape": "box",
+              "size": [
+                0.1,
+                0.1,
+                0.1
+              ],
+              "surface": "WoodSpruce_48mm"
+            }
+          ]
+        }
+      ],
+      "grab": {
+        "distance": true,
+        "points": [
+          {
+            "name": "Grip",
+            "node": "Body",
+            "copyFrom": "LootItem_JuiceGlass",
+            "pos": [
+              0,
+              0,
+              0
+            ]
+          }
+        ]
+      },
+      "sounds": {
+        "impact": "click"
+      },
+      "vendo": {
+        "name": "Test Cube",
+        "type": "misc",
+        "folders": [
+          "path:Tools and Toys/TubeKit Tests",
+          "game:ToolsAndToys"
+        ],
+        "description": "A made-up cube for TubeKit's tests."
+      }
+    },
+    {
+      "id": "LightNoType",
+      "kind": "attachment",
+      "name": "Test Rail Light",
+      "mass": 0.2,
+      "drag": 0.1,
+      "angularDrag": 0.05,
+      "nodes": [
+        {
+          "name": "Body",
+          "mesh": 1,
+          "materials": [
+            "Dark"
+          ],
+          "castShadows": false,
+          "colliders": [
+            {
+              "shape": "box",
+              "center": [
+                0,
+                0.015,
+                0
+              ],
+              "size": [
+                0.03,
+                0.03,
+                0.1
+              ],
+              "surface": "MildSteel_10mm"
+            }
+          ]
+        },
+        {
+          "name": "RailPoint",
+          "role": "attachPoint"
+        },
+        {
+          "name": "Sensor",
+          "role": "mountTrigger",
+          "pos": [
+            0,
+            0.005,
+            0
+          ],
+          "colliders": [
+            {
+              "shape": "box",
+              "size": [
+                0.03,
+                0.02,
+                0.1
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Front",
+          "parent": "Body",
+          "role": "muzzle",
+          "pos": [
+            0,
+            0.015,
+            0.05
+          ]
+        },
+        {
+          "name": "Lens",
+          "parent": "Body",
+          "primitive": "sphere",
+          "materials": [
+            "Glow"
+          ],
+          "pos": [
+            0,
+            0.015,
+            0.052
+          ],
+          "scale": [
+            0.02,
+            0.02,
+            0.006
+          ],
+          "showWhen": "Light"
+        },
+        {
+          "name": "Beam",
+          "parent": "Body",
+          "pos": [
+            0,
+            0.015,
+            0.055
+          ],
+          "showWhen": "Light",
+          "light": {
+            "color": [
+              4.5,
+              4.5,
+              4.5
+            ],
+            "intensity": 1.0,
+            "range": 150,
+            "spotAngle": 40,
+            "innerAngle": 35.2
+          }
+        }
+      ],
+      "grab": {
+        "distance": true,
+        "twoHanded": false,
+        "points": [
+          {
+            "name": "Grip",
+            "node": "Body",
+            "copyFrom": "Laser_Nstar",
+            "copyPoint": "_MainGrip",
+            "pos": [
+              0,
+              0.03,
+              -0.03
+            ],
+            "rot": [
+              0.38268343,
+              0,
+              0,
+              0.92387953
+            ]
+          }
+        ]
+      },
+      "attachment": {
+        "kind": "laserlight",
+        "mounts": [
+          "extref://footlong.base/1913Rail"
+        ],
+        "railFootprint": [
+          -0.05,
+          0.05
+        ],
+        "railSoundsFrom": "Laser_Nstar"
+      },
+      "sounds": {
+        "attach": "click",
+        "detach": "click"
+      },
+      "vendo": {
+        "name": "Test Rail Light",
+        "type": "attachment",
+        "folders": [
+          "item:Laser_Nstar",
+          "game:ToolsAndToys"
+        ],
+        "description": "A made-up rail light for TubeKit's tests.",
+        "related": [
+          "Laser_Nstar"
+        ]
+      },
+      "toggles": [
+        {
+          "name": "Light",
+          "button": "secondary",
+          "on": false,
+          "whileAttached": true,
+          "maxPress": 0.6,
+          "soundOn": "click",
+          "soundOff": "click"
+        }
+      ]
+    },
+    {
+      "id": "BadLightType",
+      "kind": "attachment",
+      "name": "Test Rail Light",
+      "mass": 0.2,
+      "drag": 0.1,
+      "angularDrag": 0.05,
+      "nodes": [
+        {
+          "name": "Body",
+          "mesh": 1,
+          "materials": [
+            "Dark"
+          ],
+          "castShadows": false,
+          "colliders": [
+            {
+              "shape": "box",
+              "center": [
+                0,
+                0.015,
+                0
+              ],
+              "size": [
+                0.03,
+                0.03,
+                0.1
+              ],
+              "surface": "MildSteel_10mm"
+            }
+          ]
+        },
+        {
+          "name": "RailPoint",
+          "role": "attachPoint"
+        },
+        {
+          "name": "Sensor",
+          "role": "mountTrigger",
+          "pos": [
+            0,
+            0.005,
+            0
+          ],
+          "colliders": [
+            {
+              "shape": "box",
+              "size": [
+                0.03,
+                0.02,
+                0.1
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Front",
+          "parent": "Body",
+          "role": "muzzle",
+          "pos": [
+            0,
+            0.015,
+            0.05
+          ]
+        },
+        {
+          "name": "Lens",
+          "parent": "Body",
+          "primitive": "sphere",
+          "materials": [
+            "Glow"
+          ],
+          "pos": [
+            0,
+            0.015,
+            0.052
+          ],
+          "scale": [
+            0.02,
+            0.02,
+            0.006
+          ],
+          "showWhen": "Light"
+        },
+        {
+          "name": "Beam",
+          "parent": "Body",
+          "pos": [
+            0,
+            0.015,
+            0.055
+          ],
+          "showWhen": "Light",
+          "light": {
+            "type": "area",
+            "color": [
+              4.5,
+              4.5,
+              4.5
+            ],
+            "intensity": 1.0,
+            "range": 150,
+            "spotAngle": 40,
+            "innerAngle": 35.2
+          }
+        }
+      ],
+      "grab": {
+        "distance": true,
+        "twoHanded": false,
+        "points": [
+          {
+            "name": "Grip",
+            "node": "Body",
+            "copyFrom": "Laser_Nstar",
+            "copyPoint": "_MainGrip",
+            "pos": [
+              0,
+              0.03,
+              -0.03
+            ],
+            "rot": [
+              0.38268343,
+              0,
+              0,
+              0.92387953
+            ]
+          }
+        ]
+      },
+      "attachment": {
+        "kind": "laserlight",
+        "mounts": [
+          "extref://footlong.base/1913Rail"
+        ],
+        "railFootprint": [
+          -0.05,
+          0.05
+        ],
+        "railSoundsFrom": "Laser_Nstar"
+      },
+      "sounds": {
+        "attach": "click",
+        "detach": "click"
+      },
+      "vendo": {
+        "name": "Test Rail Light",
+        "type": "attachment",
+        "folders": [
+          "item:Laser_Nstar",
+          "game:ToolsAndToys"
+        ],
+        "description": "A made-up rail light for TubeKit's tests.",
+        "related": [
+          "Laser_Nstar"
+        ]
+      },
+      "toggles": [
+        {
+          "name": "Light",
+          "button": "secondary",
+          "on": false,
+          "whileAttached": true,
+          "maxPress": 0.6,
+          "soundOn": "click",
+          "soundOff": "click"
+        }
+      ]
+    },
+    {
+      "id": "InnerTooWide",
+      "kind": "attachment",
+      "name": "Test Rail Light",
+      "mass": 0.2,
+      "drag": 0.1,
+      "angularDrag": 0.05,
+      "nodes": [
+        {
+          "name": "Body",
+          "mesh": 1,
+          "materials": [
+            "Dark"
+          ],
+          "castShadows": false,
+          "colliders": [
+            {
+              "shape": "box",
+              "center": [
+                0,
+                0.015,
+                0
+              ],
+              "size": [
+                0.03,
+                0.03,
+                0.1
+              ],
+              "surface": "MildSteel_10mm"
+            }
+          ]
+        },
+        {
+          "name": "RailPoint",
+          "role": "attachPoint"
+        },
+        {
+          "name": "Sensor",
+          "role": "mountTrigger",
+          "pos": [
+            0,
+            0.005,
+            0
+          ],
+          "colliders": [
+            {
+              "shape": "box",
+              "size": [
+                0.03,
+                0.02,
+                0.1
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Front",
+          "parent": "Body",
+          "role": "muzzle",
+          "pos": [
+            0,
+            0.015,
+            0.05
+          ]
+        },
+        {
+          "name": "Lens",
+          "parent": "Body",
+          "primitive": "sphere",
+          "materials": [
+            "Glow"
+          ],
+          "pos": [
+            0,
+            0.015,
+            0.052
+          ],
+          "scale": [
+            0.02,
+            0.02,
+            0.006
+          ],
+          "showWhen": "Light"
+        },
+        {
+          "name": "Beam",
+          "parent": "Body",
+          "pos": [
+            0,
+            0.015,
+            0.055
+          ],
+          "showWhen": "Light",
+          "light": {
+            "type": "spot",
+            "color": [
+              4.5,
+              4.5,
+              4.5
+            ],
+            "intensity": 1.0,
+            "range": 150,
+            "spotAngle": 40,
+            "innerAngle": 50
+          }
+        }
+      ],
+      "grab": {
+        "distance": true,
+        "twoHanded": false,
+        "points": [
+          {
+            "name": "Grip",
+            "node": "Body",
+            "copyFrom": "Laser_Nstar",
+            "copyPoint": "_MainGrip",
+            "pos": [
+              0,
+              0.03,
+              -0.03
+            ],
+            "rot": [
+              0.38268343,
+              0,
+              0,
+              0.92387953
+            ]
+          }
+        ]
+      },
+      "attachment": {
+        "kind": "laserlight",
+        "mounts": [
+          "extref://footlong.base/1913Rail"
+        ],
+        "railFootprint": [
+          -0.05,
+          0.05
+        ],
+        "railSoundsFrom": "Laser_Nstar"
+      },
+      "sounds": {
+        "attach": "click",
+        "detach": "click"
+      },
+      "vendo": {
+        "name": "Test Rail Light",
+        "type": "attachment",
+        "folders": [
+          "item:Laser_Nstar",
+          "game:ToolsAndToys"
+        ],
+        "description": "A made-up rail light for TubeKit's tests.",
+        "related": [
+          "Laser_Nstar"
+        ]
+      },
+      "toggles": [
+        {
+          "name": "Light",
+          "button": "secondary",
+          "on": false,
+          "whileAttached": true,
+          "maxPress": 0.6,
+          "soundOn": "click",
+          "soundOff": "click"
+        }
+      ]
+    },
+    {
+      "id": "SpotTooWide",
+      "kind": "attachment",
+      "name": "Test Rail Light",
+      "mass": 0.2,
+      "drag": 0.1,
+      "angularDrag": 0.05,
+      "nodes": [
+        {
+          "name": "Body",
+          "mesh": 1,
+          "materials": [
+            "Dark"
+          ],
+          "castShadows": false,
+          "colliders": [
+            {
+              "shape": "box",
+              "center": [
+                0,
+                0.015,
+                0
+              ],
+              "size": [
+                0.03,
+                0.03,
+                0.1
+              ],
+              "surface": "MildSteel_10mm"
+            }
+          ]
+        },
+        {
+          "name": "RailPoint",
+          "role": "attachPoint"
+        },
+        {
+          "name": "Sensor",
+          "role": "mountTrigger",
+          "pos": [
+            0,
+            0.005,
+            0
+          ],
+          "colliders": [
+            {
+              "shape": "box",
+              "size": [
+                0.03,
+                0.02,
+                0.1
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Front",
+          "parent": "Body",
+          "role": "muzzle",
+          "pos": [
+            0,
+            0.015,
+            0.05
+          ]
+        },
+        {
+          "name": "Lens",
+          "parent": "Body",
+          "primitive": "sphere",
+          "materials": [
+            "Glow"
+          ],
+          "pos": [
+            0,
+            0.015,
+            0.052
+          ],
+          "scale": [
+            0.02,
+            0.02,
+            0.006
+          ],
+          "showWhen": "Light"
+        },
+        {
+          "name": "Beam",
+          "parent": "Body",
+          "pos": [
+            0,
+            0.015,
+            0.055
+          ],
+          "showWhen": "Light",
+          "light": {
+            "type": "spot",
+            "color": [
+              4.5,
+              4.5,
+              4.5
+            ],
+            "intensity": 1.0,
+            "range": 150,
+            "spotAngle": 180,
+            "innerAngle": 35.2
+          }
+        }
+      ],
+      "grab": {
+        "distance": true,
+        "twoHanded": false,
+        "points": [
+          {
+            "name": "Grip",
+            "node": "Body",
+            "copyFrom": "Laser_Nstar",
+            "copyPoint": "_MainGrip",
+            "pos": [
+              0,
+              0.03,
+              -0.03
+            ],
+            "rot": [
+              0.38268343,
+              0,
+              0,
+              0.92387953
+            ]
+          }
+        ]
+      },
+      "attachment": {
+        "kind": "laserlight",
+        "mounts": [
+          "extref://footlong.base/1913Rail"
+        ],
+        "railFootprint": [
+          -0.05,
+          0.05
+        ],
+        "railSoundsFrom": "Laser_Nstar"
+      },
+      "sounds": {
+        "attach": "click",
+        "detach": "click"
+      },
+      "vendo": {
+        "name": "Test Rail Light",
+        "type": "attachment",
+        "folders": [
+          "item:Laser_Nstar",
+          "game:ToolsAndToys"
+        ],
+        "description": "A made-up rail light for TubeKit's tests.",
+        "related": [
+          "Laser_Nstar"
+        ]
+      },
+      "toggles": [
+        {
+          "name": "Light",
+          "button": "secondary",
+          "on": false,
+          "whileAttached": true,
+          "maxPress": 0.6,
+          "soundOn": "click",
+          "soundOff": "click"
+        }
+      ]
+    },
+    {
+      "id": "RangeZero",
+      "kind": "attachment",
+      "name": "Test Rail Light",
+      "mass": 0.2,
+      "drag": 0.1,
+      "angularDrag": 0.05,
+      "nodes": [
+        {
+          "name": "Body",
+          "mesh": 1,
+          "materials": [
+            "Dark"
+          ],
+          "castShadows": false,
+          "colliders": [
+            {
+              "shape": "box",
+              "center": [
+                0,
+                0.015,
+                0
+              ],
+              "size": [
+                0.03,
+                0.03,
+                0.1
+              ],
+              "surface": "MildSteel_10mm"
+            }
+          ]
+        },
+        {
+          "name": "RailPoint",
+          "role": "attachPoint"
+        },
+        {
+          "name": "Sensor",
+          "role": "mountTrigger",
+          "pos": [
+            0,
+            0.005,
+            0
+          ],
+          "colliders": [
+            {
+              "shape": "box",
+              "size": [
+                0.03,
+                0.02,
+                0.1
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Front",
+          "parent": "Body",
+          "role": "muzzle",
+          "pos": [
+            0,
+            0.015,
+            0.05
+          ]
+        },
+        {
+          "name": "Lens",
+          "parent": "Body",
+          "primitive": "sphere",
+          "materials": [
+            "Glow"
+          ],
+          "pos": [
+            0,
+            0.015,
+            0.052
+          ],
+          "scale": [
+            0.02,
+            0.02,
+            0.006
+          ],
+          "showWhen": "Light"
+        },
+        {
+          "name": "Beam",
+          "parent": "Body",
+          "pos": [
+            0,
+            0.015,
+            0.055
+          ],
+          "showWhen": "Light",
+          "light": {
+            "type": "spot",
+            "color": [
+              4.5,
+              4.5,
+              4.5
+            ],
+            "intensity": 1.0,
+            "range": 0,
+            "spotAngle": 40,
+            "innerAngle": 35.2
+          }
+        }
+      ],
+      "grab": {
+        "distance": true,
+        "twoHanded": false,
+        "points": [
+          {
+            "name": "Grip",
+            "node": "Body",
+            "copyFrom": "Laser_Nstar",
+            "copyPoint": "_MainGrip",
+            "pos": [
+              0,
+              0.03,
+              -0.03
+            ],
+            "rot": [
+              0.38268343,
+              0,
+              0,
+              0.92387953
+            ]
+          }
+        ]
+      },
+      "attachment": {
+        "kind": "laserlight",
+        "mounts": [
+          "extref://footlong.base/1913Rail"
+        ],
+        "railFootprint": [
+          -0.05,
+          0.05
+        ],
+        "railSoundsFrom": "Laser_Nstar"
+      },
+      "sounds": {
+        "attach": "click",
+        "detach": "click"
+      },
+      "vendo": {
+        "name": "Test Rail Light",
+        "type": "attachment",
+        "folders": [
+          "item:Laser_Nstar",
+          "game:ToolsAndToys"
+        ],
+        "description": "A made-up rail light for TubeKit's tests.",
+        "related": [
+          "Laser_Nstar"
+        ]
+      },
+      "toggles": [
+        {
+          "name": "Light",
+          "button": "secondary",
+          "on": false,
+          "whileAttached": true,
+          "maxPress": 0.6,
+          "soundOn": "click",
+          "soundOff": "click"
+        }
+      ]
+    },
+    {
+      "id": "LightColor",
+      "kind": "attachment",
+      "name": "Test Rail Light",
+      "mass": 0.2,
+      "drag": 0.1,
+      "angularDrag": 0.05,
+      "nodes": [
+        {
+          "name": "Body",
+          "mesh": 1,
+          "materials": [
+            "Dark"
+          ],
+          "castShadows": false,
+          "colliders": [
+            {
+              "shape": "box",
+              "center": [
+                0,
+                0.015,
+                0
+              ],
+              "size": [
+                0.03,
+                0.03,
+                0.1
+              ],
+              "surface": "MildSteel_10mm"
+            }
+          ]
+        },
+        {
+          "name": "RailPoint",
+          "role": "attachPoint"
+        },
+        {
+          "name": "Sensor",
+          "role": "mountTrigger",
+          "pos": [
+            0,
+            0.005,
+            0
+          ],
+          "colliders": [
+            {
+              "shape": "box",
+              "size": [
+                0.03,
+                0.02,
+                0.1
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Front",
+          "parent": "Body",
+          "role": "muzzle",
+          "pos": [
+            0,
+            0.015,
+            0.05
+          ]
+        },
+        {
+          "name": "Lens",
+          "parent": "Body",
+          "primitive": "sphere",
+          "materials": [
+            "Glow"
+          ],
+          "pos": [
+            0,
+            0.015,
+            0.052
+          ],
+          "scale": [
+            0.02,
+            0.02,
+            0.006
+          ],
+          "showWhen": "Light"
+        },
+        {
+          "name": "Beam",
+          "parent": "Body",
+          "pos": [
+            0,
+            0.015,
+            0.055
+          ],
+          "showWhen": "Light",
+          "light": {
+            "type": "spot",
+            "color": [
+              1,
+              -1,
+              1
+            ],
+            "intensity": 1.0,
+            "range": 150,
+            "spotAngle": 40,
+            "innerAngle": 35.2
+          }
+        }
+      ],
+      "grab": {
+        "distance": true,
+        "twoHanded": false,
+        "points": [
+          {
+            "name": "Grip",
+            "node": "Body",
+            "copyFrom": "Laser_Nstar",
+            "copyPoint": "_MainGrip",
+            "pos": [
+              0,
+              0.03,
+              -0.03
+            ],
+            "rot": [
+              0.38268343,
+              0,
+              0,
+              0.92387953
+            ]
+          }
+        ]
+      },
+      "attachment": {
+        "kind": "laserlight",
+        "mounts": [
+          "extref://footlong.base/1913Rail"
+        ],
+        "railFootprint": [
+          -0.05,
+          0.05
+        ],
+        "railSoundsFrom": "Laser_Nstar"
+      },
+      "sounds": {
+        "attach": "click",
+        "detach": "click"
+      },
+      "vendo": {
+        "name": "Test Rail Light",
+        "type": "attachment",
+        "folders": [
+          "item:Laser_Nstar",
+          "game:ToolsAndToys"
+        ],
+        "description": "A made-up rail light for TubeKit's tests.",
+        "related": [
+          "Laser_Nstar"
+        ]
+      },
+      "toggles": [
+        {
+          "name": "Light",
+          "button": "secondary",
+          "on": false,
+          "whileAttached": true,
+          "maxPress": 0.6,
+          "soundOn": "click",
+          "soundOff": "click"
+        }
+      ]
+    },
+    {
+      "id": "ShowWhenUnknown",
+      "kind": "attachment",
+      "name": "Test Rail Light",
+      "mass": 0.2,
+      "drag": 0.1,
+      "angularDrag": 0.05,
+      "nodes": [
+        {
+          "name": "Body",
+          "mesh": 1,
+          "materials": [
+            "Dark"
+          ],
+          "castShadows": false,
+          "colliders": [
+            {
+              "shape": "box",
+              "center": [
+                0,
+                0.015,
+                0
+              ],
+              "size": [
+                0.03,
+                0.03,
+                0.1
+              ],
+              "surface": "MildSteel_10mm"
+            }
+          ]
+        },
+        {
+          "name": "RailPoint",
+          "role": "attachPoint"
+        },
+        {
+          "name": "Sensor",
+          "role": "mountTrigger",
+          "pos": [
+            0,
+            0.005,
+            0
+          ],
+          "colliders": [
+            {
+              "shape": "box",
+              "size": [
+                0.03,
+                0.02,
+                0.1
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Front",
+          "parent": "Body",
+          "role": "muzzle",
+          "pos": [
+            0,
+            0.015,
+            0.05
+          ]
+        },
+        {
+          "name": "Lens",
+          "parent": "Body",
+          "primitive": "sphere",
+          "materials": [
+            "Glow"
+          ],
+          "pos": [
+            0,
+            0.015,
+            0.052
+          ],
+          "scale": [
+            0.02,
+            0.02,
+            0.006
+          ],
+          "showWhen": "Laser"
+        },
+        {
+          "name": "Beam",
+          "parent": "Body",
+          "pos": [
+            0,
+            0.015,
+            0.055
+          ],
+          "showWhen": "Light",
+          "light": {
+            "type": "spot",
+            "color": [
+              4.5,
+              4.5,
+              4.5
+            ],
+            "intensity": 1.0,
+            "range": 150,
+            "spotAngle": 40,
+            "innerAngle": 35.2
+          }
+        }
+      ],
+      "grab": {
+        "distance": true,
+        "twoHanded": false,
+        "points": [
+          {
+            "name": "Grip",
+            "node": "Body",
+            "copyFrom": "Laser_Nstar",
+            "copyPoint": "_MainGrip",
+            "pos": [
+              0,
+              0.03,
+              -0.03
+            ],
+            "rot": [
+              0.38268343,
+              0,
+              0,
+              0.92387953
+            ]
+          }
+        ]
+      },
+      "attachment": {
+        "kind": "laserlight",
+        "mounts": [
+          "extref://footlong.base/1913Rail"
+        ],
+        "railFootprint": [
+          -0.05,
+          0.05
+        ],
+        "railSoundsFrom": "Laser_Nstar"
+      },
+      "sounds": {
+        "attach": "click",
+        "detach": "click"
+      },
+      "vendo": {
+        "name": "Test Rail Light",
+        "type": "attachment",
+        "folders": [
+          "item:Laser_Nstar",
+          "game:ToolsAndToys"
+        ],
+        "description": "A made-up rail light for TubeKit's tests.",
+        "related": [
+          "Laser_Nstar"
+        ]
+      },
+      "toggles": [
+        {
+          "name": "Light",
+          "button": "secondary",
+          "on": false,
+          "whileAttached": true,
+          "maxPress": 0.6,
+          "soundOn": "click",
+          "soundOff": "click"
+        }
+      ]
+    },
+    {
+      "id": "PrimitiveAndMesh",
+      "kind": "attachment",
+      "name": "Test Rail Light",
+      "mass": 0.2,
+      "drag": 0.1,
+      "angularDrag": 0.05,
+      "nodes": [
+        {
+          "name": "Body",
+          "mesh": 1,
+          "materials": [
+            "Dark"
+          ],
+          "castShadows": false,
+          "colliders": [
+            {
+              "shape": "box",
+              "center": [
+                0,
+                0.015,
+                0
+              ],
+              "size": [
+                0.03,
+                0.03,
+                0.1
+              ],
+              "surface": "MildSteel_10mm"
+            }
+          ]
+        },
+        {
+          "name": "RailPoint",
+          "role": "attachPoint"
+        },
+        {
+          "name": "Sensor",
+          "role": "mountTrigger",
+          "pos": [
+            0,
+            0.005,
+            0
+          ],
+          "colliders": [
+            {
+              "shape": "box",
+              "size": [
+                0.03,
+                0.02,
+                0.1
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Front",
+          "parent": "Body",
+          "role": "muzzle",
+          "pos": [
+            0,
+            0.015,
+            0.05
+          ]
+        },
+        {
+          "name": "Lens",
+          "parent": "Body",
+          "primitive": "sphere",
+          "materials": [
+            "Glow"
+          ],
+          "pos": [
+            0,
+            0.015,
+            0.052
+          ],
+          "scale": [
+            0.02,
+            0.02,
+            0.006
+          ],
+          "showWhen": "Light",
+          "mesh": 0
+        },
+        {
+          "name": "Beam",
+          "parent": "Body",
+          "pos": [
+            0,
+            0.015,
+            0.055
+          ],
+          "showWhen": "Light",
+          "light": {
+            "type": "spot",
+            "color": [
+              4.5,
+              4.5,
+              4.5
+            ],
+            "intensity": 1.0,
+            "range": 150,
+            "spotAngle": 40,
+            "innerAngle": 35.2
+          }
+        }
+      ],
+      "grab": {
+        "distance": true,
+        "twoHanded": false,
+        "points": [
+          {
+            "name": "Grip",
+            "node": "Body",
+            "copyFrom": "Laser_Nstar",
+            "copyPoint": "_MainGrip",
+            "pos": [
+              0,
+              0.03,
+              -0.03
+            ],
+            "rot": [
+              0.38268343,
+              0,
+              0,
+              0.92387953
+            ]
+          }
+        ]
+      },
+      "attachment": {
+        "kind": "laserlight",
+        "mounts": [
+          "extref://footlong.base/1913Rail"
+        ],
+        "railFootprint": [
+          -0.05,
+          0.05
+        ],
+        "railSoundsFrom": "Laser_Nstar"
+      },
+      "sounds": {
+        "attach": "click",
+        "detach": "click"
+      },
+      "vendo": {
+        "name": "Test Rail Light",
+        "type": "attachment",
+        "folders": [
+          "item:Laser_Nstar",
+          "game:ToolsAndToys"
+        ],
+        "description": "A made-up rail light for TubeKit's tests.",
+        "related": [
+          "Laser_Nstar"
+        ]
+      },
+      "toggles": [
+        {
+          "name": "Light",
+          "button": "secondary",
+          "on": false,
+          "whileAttached": true,
+          "maxPress": 0.6,
+          "soundOn": "click",
+          "soundOff": "click"
+        }
+      ]
+    },
+    {
+      "id": "PrimitiveNoMats",
+      "kind": "attachment",
+      "name": "Test Rail Light",
+      "mass": 0.2,
+      "drag": 0.1,
+      "angularDrag": 0.05,
+      "nodes": [
+        {
+          "name": "Body",
+          "mesh": 1,
+          "materials": [
+            "Dark"
+          ],
+          "castShadows": false,
+          "colliders": [
+            {
+              "shape": "box",
+              "center": [
+                0,
+                0.015,
+                0
+              ],
+              "size": [
+                0.03,
+                0.03,
+                0.1
+              ],
+              "surface": "MildSteel_10mm"
+            }
+          ]
+        },
+        {
+          "name": "RailPoint",
+          "role": "attachPoint"
+        },
+        {
+          "name": "Sensor",
+          "role": "mountTrigger",
+          "pos": [
+            0,
+            0.005,
+            0
+          ],
+          "colliders": [
+            {
+              "shape": "box",
+              "size": [
+                0.03,
+                0.02,
+                0.1
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Front",
+          "parent": "Body",
+          "role": "muzzle",
+          "pos": [
+            0,
+            0.015,
+            0.05
+          ]
+        },
+        {
+          "name": "Lens",
+          "parent": "Body",
+          "primitive": "sphere",
+          "pos": [
+            0,
+            0.015,
+            0.052
+          ],
+          "scale": [
+            0.02,
+            0.02,
+            0.006
+          ],
+          "showWhen": "Light"
+        },
+        {
+          "name": "Beam",
+          "parent": "Body",
+          "pos": [
+            0,
+            0.015,
+            0.055
+          ],
+          "showWhen": "Light",
+          "light": {
+            "type": "spot",
+            "color": [
+              4.5,
+              4.5,
+              4.5
+            ],
+            "intensity": 1.0,
+            "range": 150,
+            "spotAngle": 40,
+            "innerAngle": 35.2
+          }
+        }
+      ],
+      "grab": {
+        "distance": true,
+        "twoHanded": false,
+        "points": [
+          {
+            "name": "Grip",
+            "node": "Body",
+            "copyFrom": "Laser_Nstar",
+            "copyPoint": "_MainGrip",
+            "pos": [
+              0,
+              0.03,
+              -0.03
+            ],
+            "rot": [
+              0.38268343,
+              0,
+              0,
+              0.92387953
+            ]
+          }
+        ]
+      },
+      "attachment": {
+        "kind": "laserlight",
+        "mounts": [
+          "extref://footlong.base/1913Rail"
+        ],
+        "railFootprint": [
+          -0.05,
+          0.05
+        ],
+        "railSoundsFrom": "Laser_Nstar"
+      },
+      "sounds": {
+        "attach": "click",
+        "detach": "click"
+      },
+      "vendo": {
+        "name": "Test Rail Light",
+        "type": "attachment",
+        "folders": [
+          "item:Laser_Nstar",
+          "game:ToolsAndToys"
+        ],
+        "description": "A made-up rail light for TubeKit's tests.",
+        "related": [
+          "Laser_Nstar"
+        ]
+      },
+      "toggles": [
+        {
+          "name": "Light",
+          "button": "secondary",
+          "on": false,
+          "whileAttached": true,
+          "maxPress": 0.6,
+          "soundOn": "click",
+          "soundOff": "click"
+        }
+      ]
+    },
+    {
+      "id": "PrimitiveTwoMats",
+      "kind": "attachment",
+      "name": "Test Rail Light",
+      "mass": 0.2,
+      "drag": 0.1,
+      "angularDrag": 0.05,
+      "nodes": [
+        {
+          "name": "Body",
+          "mesh": 1,
+          "materials": [
+            "Dark"
+          ],
+          "castShadows": false,
+          "colliders": [
+            {
+              "shape": "box",
+              "center": [
+                0,
+                0.015,
+                0
+              ],
+              "size": [
+                0.03,
+                0.03,
+                0.1
+              ],
+              "surface": "MildSteel_10mm"
+            }
+          ]
+        },
+        {
+          "name": "RailPoint",
+          "role": "attachPoint"
+        },
+        {
+          "name": "Sensor",
+          "role": "mountTrigger",
+          "pos": [
+            0,
+            0.005,
+            0
+          ],
+          "colliders": [
+            {
+              "shape": "box",
+              "size": [
+                0.03,
+                0.02,
+                0.1
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Front",
+          "parent": "Body",
+          "role": "muzzle",
+          "pos": [
+            0,
+            0.015,
+            0.05
+          ]
+        },
+        {
+          "name": "Lens",
+          "parent": "Body",
+          "primitive": "sphere",
+          "materials": [
+            "Glow",
+            "Dark"
+          ],
+          "pos": [
+            0,
+            0.015,
+            0.052
+          ],
+          "scale": [
+            0.02,
+            0.02,
+            0.006
+          ],
+          "showWhen": "Light"
+        },
+        {
+          "name": "Beam",
+          "parent": "Body",
+          "pos": [
+            0,
+            0.015,
+            0.055
+          ],
+          "showWhen": "Light",
+          "light": {
+            "type": "spot",
+            "color": [
+              4.5,
+              4.5,
+              4.5
+            ],
+            "intensity": 1.0,
+            "range": 150,
+            "spotAngle": 40,
+            "innerAngle": 35.2
+          }
+        }
+      ],
+      "grab": {
+        "distance": true,
+        "twoHanded": false,
+        "points": [
+          {
+            "name": "Grip",
+            "node": "Body",
+            "copyFrom": "Laser_Nstar",
+            "copyPoint": "_MainGrip",
+            "pos": [
+              0,
+              0.03,
+              -0.03
+            ],
+            "rot": [
+              0.38268343,
+              0,
+              0,
+              0.92387953
+            ]
+          }
+        ]
+      },
+      "attachment": {
+        "kind": "laserlight",
+        "mounts": [
+          "extref://footlong.base/1913Rail"
+        ],
+        "railFootprint": [
+          -0.05,
+          0.05
+        ],
+        "railSoundsFrom": "Laser_Nstar"
+      },
+      "sounds": {
+        "attach": "click",
+        "detach": "click"
+      },
+      "vendo": {
+        "name": "Test Rail Light",
+        "type": "attachment",
+        "folders": [
+          "item:Laser_Nstar",
+          "game:ToolsAndToys"
+        ],
+        "description": "A made-up rail light for TubeKit's tests.",
+        "related": [
+          "Laser_Nstar"
+        ]
+      },
+      "toggles": [
+        {
+          "name": "Light",
+          "button": "secondary",
+          "on": false,
+          "whileAttached": true,
+          "maxPress": 0.6,
+          "soundOn": "click",
+          "soundOff": "click"
+        }
+      ]
+    },
+    {
+      "id": "BadPrimitive",
+      "kind": "attachment",
+      "name": "Test Rail Light",
+      "mass": 0.2,
+      "drag": 0.1,
+      "angularDrag": 0.05,
+      "nodes": [
+        {
+          "name": "Body",
+          "mesh": 1,
+          "materials": [
+            "Dark"
+          ],
+          "castShadows": false,
+          "colliders": [
+            {
+              "shape": "box",
+              "center": [
+                0,
+                0.015,
+                0
+              ],
+              "size": [
+                0.03,
+                0.03,
+                0.1
+              ],
+              "surface": "MildSteel_10mm"
+            }
+          ]
+        },
+        {
+          "name": "RailPoint",
+          "role": "attachPoint"
+        },
+        {
+          "name": "Sensor",
+          "role": "mountTrigger",
+          "pos": [
+            0,
+            0.005,
+            0
+          ],
+          "colliders": [
+            {
+              "shape": "box",
+              "size": [
+                0.03,
+                0.02,
+                0.1
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Front",
+          "parent": "Body",
+          "role": "muzzle",
+          "pos": [
+            0,
+            0.015,
+            0.05
+          ]
+        },
+        {
+          "name": "Lens",
+          "parent": "Body",
+          "primitive": "torus",
+          "materials": [
+            "Glow"
+          ],
+          "pos": [
+            0,
+            0.015,
+            0.052
+          ],
+          "scale": [
+            0.02,
+            0.02,
+            0.006
+          ],
+          "showWhen": "Light"
+        },
+        {
+          "name": "Beam",
+          "parent": "Body",
+          "pos": [
+            0,
+            0.015,
+            0.055
+          ],
+          "showWhen": "Light",
+          "light": {
+            "type": "spot",
+            "color": [
+              4.5,
+              4.5,
+              4.5
+            ],
+            "intensity": 1.0,
+            "range": 150,
+            "spotAngle": 40,
+            "innerAngle": 35.2
+          }
+        }
+      ],
+      "grab": {
+        "distance": true,
+        "twoHanded": false,
+        "points": [
+          {
+            "name": "Grip",
+            "node": "Body",
+            "copyFrom": "Laser_Nstar",
+            "copyPoint": "_MainGrip",
+            "pos": [
+              0,
+              0.03,
+              -0.03
+            ],
+            "rot": [
+              0.38268343,
+              0,
+              0,
+              0.92387953
+            ]
+          }
+        ]
+      },
+      "attachment": {
+        "kind": "laserlight",
+        "mounts": [
+          "extref://footlong.base/1913Rail"
+        ],
+        "railFootprint": [
+          -0.05,
+          0.05
+        ],
+        "railSoundsFrom": "Laser_Nstar"
+      },
+      "sounds": {
+        "attach": "click",
+        "detach": "click"
+      },
+      "vendo": {
+        "name": "Test Rail Light",
+        "type": "attachment",
+        "folders": [
+          "item:Laser_Nstar",
+          "game:ToolsAndToys"
+        ],
+        "description": "A made-up rail light for TubeKit's tests.",
+        "related": [
+          "Laser_Nstar"
+        ]
+      },
+      "toggles": [
+        {
+          "name": "Light",
+          "button": "secondary",
+          "on": false,
+          "whileAttached": true,
+          "maxPress": 0.6,
+          "soundOn": "click",
+          "soundOff": "click"
+        }
+      ]
+    },
+    {
+      "id": "DupToggle",
+      "kind": "attachment",
+      "name": "Test Rail Light",
+      "mass": 0.2,
+      "drag": 0.1,
+      "angularDrag": 0.05,
+      "nodes": [
+        {
+          "name": "Body",
+          "mesh": 1,
+          "materials": [
+            "Dark"
+          ],
+          "castShadows": false,
+          "colliders": [
+            {
+              "shape": "box",
+              "center": [
+                0,
+                0.015,
+                0
+              ],
+              "size": [
+                0.03,
+                0.03,
+                0.1
+              ],
+              "surface": "MildSteel_10mm"
+            }
+          ]
+        },
+        {
+          "name": "RailPoint",
+          "role": "attachPoint"
+        },
+        {
+          "name": "Sensor",
+          "role": "mountTrigger",
+          "pos": [
+            0,
+            0.005,
+            0
+          ],
+          "colliders": [
+            {
+              "shape": "box",
+              "size": [
+                0.03,
+                0.02,
+                0.1
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Front",
+          "parent": "Body",
+          "role": "muzzle",
+          "pos": [
+            0,
+            0.015,
+            0.05
+          ]
+        },
+        {
+          "name": "Lens",
+          "parent": "Body",
+          "primitive": "sphere",
+          "materials": [
+            "Glow"
+          ],
+          "pos": [
+            0,
+            0.015,
+            0.052
+          ],
+          "scale": [
+            0.02,
+            0.02,
+            0.006
+          ],
+          "showWhen": "Light"
+        },
+        {
+          "name": "Beam",
+          "parent": "Body",
+          "pos": [
+            0,
+            0.015,
+            0.055
+          ],
+          "showWhen": "Light",
+          "light": {
+            "type": "spot",
+            "color": [
+              4.5,
+              4.5,
+              4.5
+            ],
+            "intensity": 1.0,
+            "range": 150,
+            "spotAngle": 40,
+            "innerAngle": 35.2
+          }
+        }
+      ],
+      "grab": {
+        "distance": true,
+        "twoHanded": false,
+        "points": [
+          {
+            "name": "Grip",
+            "node": "Body",
+            "copyFrom": "Laser_Nstar",
+            "copyPoint": "_MainGrip",
+            "pos": [
+              0,
+              0.03,
+              -0.03
+            ],
+            "rot": [
+              0.38268343,
+              0,
+              0,
+              0.92387953
+            ]
+          }
+        ]
+      },
+      "attachment": {
+        "kind": "laserlight",
+        "mounts": [
+          "extref://footlong.base/1913Rail"
+        ],
+        "railFootprint": [
+          -0.05,
+          0.05
+        ],
+        "railSoundsFrom": "Laser_Nstar"
+      },
+      "sounds": {
+        "attach": "click",
+        "detach": "click"
+      },
+      "vendo": {
+        "name": "Test Rail Light",
+        "type": "attachment",
+        "folders": [
+          "item:Laser_Nstar",
+          "game:ToolsAndToys"
+        ],
+        "description": "A made-up rail light for TubeKit's tests.",
+        "related": [
+          "Laser_Nstar"
+        ]
+      },
+      "toggles": [
+        {
+          "name": "Light",
+          "button": "secondary",
+          "on": false,
+          "whileAttached": true,
+          "maxPress": 0.6,
+          "soundOn": "click",
+          "soundOff": "click"
+        },
+        {
+          "name": "Light"
+        }
+      ]
+    },
+    {
+      "id": "ToggleNoName",
+      "kind": "attachment",
+      "name": "Test Rail Light",
+      "mass": 0.2,
+      "drag": 0.1,
+      "angularDrag": 0.05,
+      "nodes": [
+        {
+          "name": "Body",
+          "mesh": 1,
+          "materials": [
+            "Dark"
+          ],
+          "castShadows": false,
+          "colliders": [
+            {
+              "shape": "box",
+              "center": [
+                0,
+                0.015,
+                0
+              ],
+              "size": [
+                0.03,
+                0.03,
+                0.1
+              ],
+              "surface": "MildSteel_10mm"
+            }
+          ]
+        },
+        {
+          "name": "RailPoint",
+          "role": "attachPoint"
+        },
+        {
+          "name": "Sensor",
+          "role": "mountTrigger",
+          "pos": [
+            0,
+            0.005,
+            0
+          ],
+          "colliders": [
+            {
+              "shape": "box",
+              "size": [
+                0.03,
+                0.02,
+                0.1
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Front",
+          "parent": "Body",
+          "role": "muzzle",
+          "pos": [
+            0,
+            0.015,
+            0.05
+          ]
+        },
+        {
+          "name": "Lens",
+          "parent": "Body",
+          "primitive": "sphere",
+          "materials": [
+            "Glow"
+          ],
+          "pos": [
+            0,
+            0.015,
+            0.052
+          ],
+          "scale": [
+            0.02,
+            0.02,
+            0.006
+          ],
+          "showWhen": "Light"
+        },
+        {
+          "name": "Beam",
+          "parent": "Body",
+          "pos": [
+            0,
+            0.015,
+            0.055
+          ],
+          "showWhen": "Light",
+          "light": {
+            "type": "spot",
+            "color": [
+              4.5,
+              4.5,
+              4.5
+            ],
+            "intensity": 1.0,
+            "range": 150,
+            "spotAngle": 40,
+            "innerAngle": 35.2
+          }
+        }
+      ],
+      "grab": {
+        "distance": true,
+        "twoHanded": false,
+        "points": [
+          {
+            "name": "Grip",
+            "node": "Body",
+            "copyFrom": "Laser_Nstar",
+            "copyPoint": "_MainGrip",
+            "pos": [
+              0,
+              0.03,
+              -0.03
+            ],
+            "rot": [
+              0.38268343,
+              0,
+              0,
+              0.92387953
+            ]
+          }
+        ]
+      },
+      "attachment": {
+        "kind": "laserlight",
+        "mounts": [
+          "extref://footlong.base/1913Rail"
+        ],
+        "railFootprint": [
+          -0.05,
+          0.05
+        ],
+        "railSoundsFrom": "Laser_Nstar"
+      },
+      "sounds": {
+        "attach": "click",
+        "detach": "click"
+      },
+      "vendo": {
+        "name": "Test Rail Light",
+        "type": "attachment",
+        "folders": [
+          "item:Laser_Nstar",
+          "game:ToolsAndToys"
+        ],
+        "description": "A made-up rail light for TubeKit's tests.",
+        "related": [
+          "Laser_Nstar"
+        ]
+      },
+      "toggles": [
+        {
+          "button": "secondary",
+          "on": false,
+          "whileAttached": true,
+          "maxPress": 0.6,
+          "soundOn": "click",
+          "soundOff": "click"
+        }
+      ]
+    },
+    {
+      "id": "ToggleSound",
+      "kind": "attachment",
+      "name": "Test Rail Light",
+      "mass": 0.2,
+      "drag": 0.1,
+      "angularDrag": 0.05,
+      "nodes": [
+        {
+          "name": "Body",
+          "mesh": 1,
+          "materials": [
+            "Dark"
+          ],
+          "castShadows": false,
+          "colliders": [
+            {
+              "shape": "box",
+              "center": [
+                0,
+                0.015,
+                0
+              ],
+              "size": [
+                0.03,
+                0.03,
+                0.1
+              ],
+              "surface": "MildSteel_10mm"
+            }
+          ]
+        },
+        {
+          "name": "RailPoint",
+          "role": "attachPoint"
+        },
+        {
+          "name": "Sensor",
+          "role": "mountTrigger",
+          "pos": [
+            0,
+            0.005,
+            0
+          ],
+          "colliders": [
+            {
+              "shape": "box",
+              "size": [
+                0.03,
+                0.02,
+                0.1
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Front",
+          "parent": "Body",
+          "role": "muzzle",
+          "pos": [
+            0,
+            0.015,
+            0.05
+          ]
+        },
+        {
+          "name": "Lens",
+          "parent": "Body",
+          "primitive": "sphere",
+          "materials": [
+            "Glow"
+          ],
+          "pos": [
+            0,
+            0.015,
+            0.052
+          ],
+          "scale": [
+            0.02,
+            0.02,
+            0.006
+          ],
+          "showWhen": "Light"
+        },
+        {
+          "name": "Beam",
+          "parent": "Body",
+          "pos": [
+            0,
+            0.015,
+            0.055
+          ],
+          "showWhen": "Light",
+          "light": {
+            "type": "spot",
+            "color": [
+              4.5,
+              4.5,
+              4.5
+            ],
+            "intensity": 1.0,
+            "range": 150,
+            "spotAngle": 40,
+            "innerAngle": 35.2
+          }
+        }
+      ],
+      "grab": {
+        "distance": true,
+        "twoHanded": false,
+        "points": [
+          {
+            "name": "Grip",
+            "node": "Body",
+            "copyFrom": "Laser_Nstar",
+            "copyPoint": "_MainGrip",
+            "pos": [
+              0,
+              0.03,
+              -0.03
+            ],
+            "rot": [
+              0.38268343,
+              0,
+              0,
+              0.92387953
+            ]
+          }
+        ]
+      },
+      "attachment": {
+        "kind": "laserlight",
+        "mounts": [
+          "extref://footlong.base/1913Rail"
+        ],
+        "railFootprint": [
+          -0.05,
+          0.05
+        ],
+        "railSoundsFrom": "Laser_Nstar"
+      },
+      "sounds": {
+        "attach": "click",
+        "detach": "click"
+      },
+      "vendo": {
+        "name": "Test Rail Light",
+        "type": "attachment",
+        "folders": [
+          "item:Laser_Nstar",
+          "game:ToolsAndToys"
+        ],
+        "description": "A made-up rail light for TubeKit's tests.",
+        "related": [
+          "Laser_Nstar"
+        ]
+      },
+      "toggles": [
+        {
+          "name": "Light",
+          "button": "secondary",
+          "on": false,
+          "whileAttached": true,
+          "maxPress": 0.6,
+          "soundOn": "beep",
+          "soundOff": "click"
+        }
+      ]
+    },
+    {
+      "id": "BadButton",
+      "kind": "attachment",
+      "name": "Test Rail Light",
+      "mass": 0.2,
+      "drag": 0.1,
+      "angularDrag": 0.05,
+      "nodes": [
+        {
+          "name": "Body",
+          "mesh": 1,
+          "materials": [
+            "Dark"
+          ],
+          "castShadows": false,
+          "colliders": [
+            {
+              "shape": "box",
+              "center": [
+                0,
+                0.015,
+                0
+              ],
+              "size": [
+                0.03,
+                0.03,
+                0.1
+              ],
+              "surface": "MildSteel_10mm"
+            }
+          ]
+        },
+        {
+          "name": "RailPoint",
+          "role": "attachPoint"
+        },
+        {
+          "name": "Sensor",
+          "role": "mountTrigger",
+          "pos": [
+            0,
+            0.005,
+            0
+          ],
+          "colliders": [
+            {
+              "shape": "box",
+              "size": [
+                0.03,
+                0.02,
+                0.1
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Front",
+          "parent": "Body",
+          "role": "muzzle",
+          "pos": [
+            0,
+            0.015,
+            0.05
+          ]
+        },
+        {
+          "name": "Lens",
+          "parent": "Body",
+          "primitive": "sphere",
+          "materials": [
+            "Glow"
+          ],
+          "pos": [
+            0,
+            0.015,
+            0.052
+          ],
+          "scale": [
+            0.02,
+            0.02,
+            0.006
+          ],
+          "showWhen": "Light"
+        },
+        {
+          "name": "Beam",
+          "parent": "Body",
+          "pos": [
+            0,
+            0.015,
+            0.055
+          ],
+          "showWhen": "Light",
+          "light": {
+            "type": "spot",
+            "color": [
+              4.5,
+              4.5,
+              4.5
+            ],
+            "intensity": 1.0,
+            "range": 150,
+            "spotAngle": 40,
+            "innerAngle": 35.2
+          }
+        }
+      ],
+      "grab": {
+        "distance": true,
+        "twoHanded": false,
+        "points": [
+          {
+            "name": "Grip",
+            "node": "Body",
+            "copyFrom": "Laser_Nstar",
+            "copyPoint": "_MainGrip",
+            "pos": [
+              0,
+              0.03,
+              -0.03
+            ],
+            "rot": [
+              0.38268343,
+              0,
+              0,
+              0.92387953
+            ]
+          }
+        ]
+      },
+      "attachment": {
+        "kind": "laserlight",
+        "mounts": [
+          "extref://footlong.base/1913Rail"
+        ],
+        "railFootprint": [
+          -0.05,
+          0.05
+        ],
+        "railSoundsFrom": "Laser_Nstar"
+      },
+      "sounds": {
+        "attach": "click",
+        "detach": "click"
+      },
+      "vendo": {
+        "name": "Test Rail Light",
+        "type": "attachment",
+        "folders": [
+          "item:Laser_Nstar",
+          "game:ToolsAndToys"
+        ],
+        "description": "A made-up rail light for TubeKit's tests.",
+        "related": [
+          "Laser_Nstar"
+        ]
+      },
+      "toggles": [
+        {
+          "name": "Light",
+          "button": "grip",
+          "on": false,
+          "whileAttached": true,
+          "maxPress": 0.6,
+          "soundOn": "click",
+          "soundOff": "click"
+        }
+      ]
+    },
+    {
+      "id": "MaxPressZero",
+      "kind": "attachment",
+      "name": "Test Rail Light",
+      "mass": 0.2,
+      "drag": 0.1,
+      "angularDrag": 0.05,
+      "nodes": [
+        {
+          "name": "Body",
+          "mesh": 1,
+          "materials": [
+            "Dark"
+          ],
+          "castShadows": false,
+          "colliders": [
+            {
+              "shape": "box",
+              "center": [
+                0,
+                0.015,
+                0
+              ],
+              "size": [
+                0.03,
+                0.03,
+                0.1
+              ],
+              "surface": "MildSteel_10mm"
+            }
+          ]
+        },
+        {
+          "name": "RailPoint",
+          "role": "attachPoint"
+        },
+        {
+          "name": "Sensor",
+          "role": "mountTrigger",
+          "pos": [
+            0,
+            0.005,
+            0
+          ],
+          "colliders": [
+            {
+              "shape": "box",
+              "size": [
+                0.03,
+                0.02,
+                0.1
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Front",
+          "parent": "Body",
+          "role": "muzzle",
+          "pos": [
+            0,
+            0.015,
+            0.05
+          ]
+        },
+        {
+          "name": "Lens",
+          "parent": "Body",
+          "primitive": "sphere",
+          "materials": [
+            "Glow"
+          ],
+          "pos": [
+            0,
+            0.015,
+            0.052
+          ],
+          "scale": [
+            0.02,
+            0.02,
+            0.006
+          ],
+          "showWhen": "Light"
+        },
+        {
+          "name": "Beam",
+          "parent": "Body",
+          "pos": [
+            0,
+            0.015,
+            0.055
+          ],
+          "showWhen": "Light",
+          "light": {
+            "type": "spot",
+            "color": [
+              4.5,
+              4.5,
+              4.5
+            ],
+            "intensity": 1.0,
+            "range": 150,
+            "spotAngle": 40,
+            "innerAngle": 35.2
+          }
+        }
+      ],
+      "grab": {
+        "distance": true,
+        "twoHanded": false,
+        "points": [
+          {
+            "name": "Grip",
+            "node": "Body",
+            "copyFrom": "Laser_Nstar",
+            "copyPoint": "_MainGrip",
+            "pos": [
+              0,
+              0.03,
+              -0.03
+            ],
+            "rot": [
+              0.38268343,
+              0,
+              0,
+              0.92387953
+            ]
+          }
+        ]
+      },
+      "attachment": {
+        "kind": "laserlight",
+        "mounts": [
+          "extref://footlong.base/1913Rail"
+        ],
+        "railFootprint": [
+          -0.05,
+          0.05
+        ],
+        "railSoundsFrom": "Laser_Nstar"
+      },
+      "sounds": {
+        "attach": "click",
+        "detach": "click"
+      },
+      "vendo": {
+        "name": "Test Rail Light",
+        "type": "attachment",
+        "folders": [
+          "item:Laser_Nstar",
+          "game:ToolsAndToys"
+        ],
+        "description": "A made-up rail light for TubeKit's tests.",
+        "related": [
+          "Laser_Nstar"
+        ]
+      },
+      "toggles": [
+        {
+          "name": "Light",
+          "button": "secondary",
+          "on": false,
+          "whileAttached": true,
+          "maxPress": 0,
+          "soundOn": "click",
+          "soundOff": "click"
+        }
+      ]
+    },
+    {
+      "id": "has space",
+      "kind": "prop",
+      "name": "Test Cube",
+      "mass": 0.5,
+      "drag": 0.05,
+      "nodes": [
+        {
+          "name": "Body",
+          "mesh": 0,
+          "materials": [
+            "Gray"
+          ],
+          "colliders": [
+            {
+              "shape": "box",
+              "size": [
+                0.1,
+                0.1,
+                0.1
+              ],
+              "surface": "WoodSpruce_48mm"
+            }
+          ]
+        }
+      ],
+      "grab": {
+        "distance": true,
+        "points": [
+          {
+            "name": "Grip",
+            "node": "Body",
+            "copyFrom": "LootItem_JuiceGlass",
+            "pos": [
+              0,
+              0,
+              0
+            ]
+          }
+        ]
+      },
+      "sounds": {
+        "impact": "click"
+      },
+      "vendo": {
+        "name": "Test Cube",
+        "type": "misc",
+        "folders": [
+          "path:Tools and Toys/TubeKit Tests",
+          "game:ToolsAndToys"
+        ],
+        "description": "A made-up cube for TubeKit's tests."
+      }
+    },
+    {
+      "id": "Fine",
+      "kind": "prop",
+      "name": "Test Cube",
+      "mass": 0.5,
+      "drag": 0.05,
+      "nodes": [
+        {
+          "name": "Body",
+          "mesh": 0,
+          "materials": [
+            "Gray"
+          ],
+          "colliders": [
+            {
+              "shape": "box",
+              "size": [
+                0.1,
+                0.1,
+                0.1
+              ],
+              "surface": "WoodSpruce_48mm"
+            }
+          ]
+        }
+      ],
+      "grab": {
+        "distance": true,
+        "points": [
+          {
+            "name": "Grip",
+            "node": "Body",
+            "copyFrom": "LootItem_JuiceGlass",
+            "pos": [
+              0,
+              0,
+              0
+            ]
+          }
+        ]
+      },
+      "sounds": {
+        "impact": "click"
+      },
+      "vendo": {
+        "name": "Test Cube",
+        "type": "misc",
+        "folders": [
+          "path:Tools and Toys/TubeKit Tests",
+          "game:ToolsAndToys"
+        ],
+        "description": "A made-up cube for TubeKit's tests."
+      }
+    },
+    42
+  ]
+}

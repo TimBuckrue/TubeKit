@@ -1,0 +1,30 @@
+{
+  "format": "tubekit.campaigns",
+  "version": 1,
+  "gameBuild": "v200599",
+  "campaigns": [
+    {
+      "id": "DeepShift",
+      "name": "Deep Shift",
+      "description": "Three floors down. One way home.",
+      "loadouts": [
+        {
+          "id": "Breacher",
+          "name": "Breacher",
+          "description": "A shotgun and a belt.",
+          "price": 1500,
+          "items": [
+            { "item": "Item/Belt_Civ_Machinist" },
+            { "item": "LootTable/FLoadout_1_ShotgunTable" }
+          ]
+        },
+        { "game": "FLoadout_0_Scavenger" }
+      ],
+      "stages": [
+        { "level": "FLevel_Bunker1_UpperReach", "seed": 1804289383, "keycardDoor": { "to": 3, "card": "L2" } },
+        { "level": "FLevel_Bunker2_Offices", "extract": "none" },
+        { "level": "FLevel_Bunker4_Habs", "extract": "everything", "label": "The Last Floor" }
+      ]
+    }
+  ]
+}

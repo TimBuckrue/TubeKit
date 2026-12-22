@@ -1,0 +1,174 @@
+//# TubeKit for Unity fills this template into src\SelfTestLevels.cs of a mod's build folder (ModSource.cs, and
+//# tests\tools\test_unity_templates.py the same way). Lines that start with //# are left out.
+//# Placeholders, each in double braces: NAMESPACE the mod's namespace, CLASS the plugin's class. Nothing else.
+// The mod's desktop self-test for its levels made in the editor: the fourth part of the suite "items"
+// (SelfTestItems.cs), written by TubeKit for Unity at every build. Files named SelfTest*.cs are left out of the players'
+// build, so nothing here ships. It runs first, from the Hub, before the items.
+//
+// For every level of the item package's level file, as TubeKit added it (LevelPackage, LevelHandle):
+//   - it is listed, and the Hub's sandbox panel shows it with its name, and its picture when it has one
+//   - it loads and is built (LevelHandle.IsBuilt). When it is not, the check names TubeKit's reason
+//   - the player stands on the level's ground at its start, and still stands there a second later
+//   - the VendO stands on the level's ground
+//   - pictures as the game draws them: levels_<id>_view from the player's head, with the check that it is not black,
+//     and levels_<id>_sky upward. A picture that cannot be taken is one log line, never a failed check
+//   - leaving returns to the Hub, the level is taken down (LevelHandle.Unloaded), and nothing of it is left
+// The game's classes are named only for the player's head and the VendO: TubeKit has no call for those.
+using System;
+using System.Collections;
+using System.Collections.Generic;
+using System.Linq;
+using Footlong;
+using TubeKit;
+using UnityEngine;
+
+namespace {{NAMESPACE}}
+{
+    public partial class {{CLASS}}
+    {
+        sealed partial class ItemsSuite
+        {
+            /// <summary>The time the levels may take: four minutes a level.</summary>
+            internal static float LevelsSeconds({{CLASS}} owner) => owner.Levels != null ? 240f * owner.Levels.Levels.Count : 0f;
+
+            IEnumerator LevelsEverything()
+            {
+                var levels = owner.Levels;
+                if (levels == null) yield break;
+                run.Stage("the levels", 60f);
+                run.Check("TubeKit's levels work on this game build", TubeFeatures.Levels.IsAvailable, TubeFeatures.Levels.ToString());
+                run.Check("the levels were read", levels.Status.IsAvailable, levels.Status.ToString());
+                run.Check("no level was left out", levels.Skipped.Count == 0, string.Join("; ", levels.Skipped.Select(kv => kv.Key + ": " + kv.Value)));
+                yield return run.WaitForHub();
+                foreach (var level in levels.Levels)
+                    yield return run.Guard(level.Definition.Id + ": its checks", OneLevel(level));
+            }
+
+            IEnumerator OneLevel(LevelHandle level)
+            {
+                string id = level.Definition.Id, name = level.Definition.Name;
+                run.Stage(id + ": in the Hub's panel", 120f);
+                yield return Until(() => level.Status.State != FeatureState.Waiting, 60f);
+                run.Check(id + ": listed", level.Status.IsAvailable, level.Status.ToString());
+                if (!level.Status.IsAvailable) yield break;
+                var tile = GridItem(level.ContentId);
+                run.Check(id + ": in the Hub's sandbox panel", tile != null, level.ContentId);
+                if (tile != null)
+                {
+                    var texts = tile.GetComponentsInChildren<TMPro.TMP_Text>(true).Select(t => t.text ?? "").ToList();
+                    run.Check(id + ": the panel shows its name", texts.Contains(name), string.Join(" | ", texts));
+                    if (level.Definition.ThumbnailFile != null)
+                        run.Check(id + ": the panel shows its picture",
+                                  tile.GetComponentsInChildren<UnityEngine.UI.Image>(true).Any(i => i.sprite != null && i.sprite.texture != null && i.sprite.texture.width >= 64));
+                }
+
+                run.Stage(id + ": loading", 360f);
+                int unloaded = 0;
+                Action<LevelHandle> onUnloaded = h => unloaded++;
+                level.Unloaded += onUnloaded;
+                try
+                {
+                    yield return run.LoadLevel(level.ContentId, 300f);
+                    yield return Until(() => level.IsBuilt || level.FailReason != null, 60f);
+                    yield return run.WaitGame(2f);
+                    run.Check(id + ": loads and is built", level.IsBuilt && level.IsCurrent, level.FailReason ?? (level.IsBuilt ? "built" : "not built"));
+                    if (level.IsBuilt)
+                    {
+                        run.Stage(id + ": the player and the VendO", 120f);
+                        var root = LevelRoot(name);
+                        float before = Feet(out var ground, root);
+                        yield return run.WaitGame(1f);
+                        float after = Feet(out _, root);
+                        run.Check(id + ": the player stands on the level's ground", ground != null, ground != null ? $"on {ground.name}" : "no ground of the level under the player");
+                        run.Check(id + ": the player still stands there a second later", !float.IsNaN(before) && !float.IsNaN(after) && Mathf.Abs(after - before) < 0.05f,
+                                  $"feet at {before:F2} m, then {after:F2} m");
+                        var vendo = Vendo();
+                        Collider under = null;
+                        if (vendo != null)
+                            foreach (var h in Physics.RaycastAll(vendo.position + Vector3.up * 0.5f, Vector3.down, 1.5f, ~0, QueryTriggerInteraction.Ignore))
+                                if (root != null && h.collider.transform.IsChildOf(root.transform)) { under = h.collider; break; }
+                        run.Check(id + ": the VendO stands on the level", under != null,
+                                  vendo == null ? "no VendO" : under != null ? $"at {vendo.position} on {under.name}" : $"at {vendo.position}, no ground of the level under it. Add a TubeKit VendO Place");
+
+                        run.Stage(id + ": pictures", 120f);
+                        var head = Singleton<Player>.I != null ? Singleton<Player>.I.Head : null;
+                        var eye = head != null ? head.position + Vector3.up * 0.2f : Vector3.up * 1.7f;
+                        var look = head != null ? Vector3.ProjectOnPlane(head.forward, Vector3.up).normalized : Vector3.forward;
+                        if (look.sqrMagnitude < 0.5f) look = Vector3.forward;
+                        yield return Shot("levels_" + id + "_view", eye, eye + look * 10f - Vector3.up * 0.5f);
+                        if (shotBrightness >= 0f) run.Check(id + ": the level is not black", shotBrightness > 5f, $"brightness {shotBrightness:F1} of 255");
+                        yield return Shot("levels_" + id + "_sky", eye, eye + Vector3.up * 10f + look * 3f);
+                        if (shotBrightness >= 0f) run.Log($"{id}: the sky's brightness is {shotBrightness:F1} of 255");
+                    }
+
+                    run.Stage(id + ": leaving", 180f);
+                    if (!(TubeGame.CurrentScene != null && TubeGame.CurrentScene.IsHub)) yield return run.ReturnToHub();
+                    yield return Until(() => unloaded > 0, 60f);
+                    run.Check(id + ": leaving takes the level down", unloaded == 1 && !level.IsCurrent, $"taken down {unloaded} times, current {level.IsCurrent}");
+                    run.Check(id + ": nothing of the level is left in the Hub", LevelRoot(name) == null);
+                }
+                finally { level.Unloaded -= onUnloaded; }
+            }
+
+            /// <summary>the level's root object: TubeKit names it after the level</summary>
+            static GameObject LevelRoot(string name)
+            {
+                foreach (var go in Resources.FindObjectsOfTypeAll<GameObject>())
+                    if (go != null && go.scene.IsValid() && go.transform.parent == null && go.name == name && go.activeInHierarchy) return go;
+                return null;
+            }
+
+            /// <summary>the grid item TubeKit adds to the Hub's panel for a level: named "TubeKit level: " and its content ID</summary>
+            static GameObject GridItem(string contentId)
+            {
+                foreach (var go in Resources.FindObjectsOfTypeAll<GameObject>())
+                    if (go != null && go.scene.IsValid() && go.activeSelf && go.name == "TubeKit level: " + contentId) return go;
+                return null;
+            }
+
+            /// <summary>the height of the player's feet, and the level's collider under them within 5 cm, or NaN</summary>
+            static float Feet(out Collider ground, GameObject root)
+            {
+                ground = null;
+                var p = Singleton<Player>.I;
+                if (p == null) return float.NaN;
+                var feet = p.transform.position;
+                foreach (var h in Physics.RaycastAll(feet + Vector3.up * 0.5f, Vector3.down, 3f, ~0, QueryTriggerInteraction.Ignore))
+                    if (root != null && h.collider.transform.IsChildOf(root.transform) && Mathf.Abs(feet.y - h.point.y) < 0.05f) { ground = h.collider; break; }
+                return feet.y;
+            }
+
+            static Transform Vendo()
+            {
+                var f = GameObject.Find("Functional Items");
+                var t = f != null ? f.transform.Find("VendoMK1") : null;
+                if (t != null) return t;
+                var v = UnityEngine.Object.FindAnyObjectByType<Footlong.Vendo>();
+                return v != null ? v.transform : null;
+            }
+
+            /// <summary>SelfTestRun.Picture: a picture that cannot be taken is one log line. shotBrightness is -1 then</summary>
+            IEnumerator Shot(string name, Vector3 from, Vector3 at)
+            {
+                shotBrightness = -1f;
+                var part = run.Picture(name, from, at);
+                while (true)
+                {
+                    object step;
+                    try
+                    {
+                        if (!part.MoveNext()) break;
+                        step = part.Current;
+                    }
+                    catch (Exception e)
+                    {
+                        run.Log($"picture {name} failed: {e.Message}");
+                        yield break;
+                    }
+                    yield return step;
+                }
+                shotBrightness = run.LastPictureBrightness;
+            }
+        }
+    }
+}

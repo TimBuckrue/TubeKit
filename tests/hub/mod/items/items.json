@@ -1,0 +1,136 @@
+{
+  "format": "tubekit.items",
+  "version": 5,
+  "minReader": 1,
+  "producer": "written by hand",
+  "source": "TubeKit's test mod for items in the Hub and the Facility: Unity's built-in shapes and plain materials only",
+  "materials": [
+    { "id": "Brass", "color": [0.85, 0.65, 0.25], "roughness": 0.35, "metal": 1 },
+    { "id": "Teal", "color": [0.1, 0.55, 0.55], "roughness": 0.5 },
+    { "id": "Purple", "color": [0.45, 0.15, 0.6], "roughness": 0.5 },
+    { "id": "Orange", "color": [0.9, 0.45, 0.1], "roughness": 0.6 },
+    { "id": "Dark", "color": [0.12, 0.12, 0.13], "roughness": 0.45, "metal": 1 }
+  ],
+  "items": [
+    {
+      "id": "HubMag",
+      "kind": "magazine",
+      "name": "Hub test magazine",
+      "nodes": [
+        { "name": "Body", "primitive": "cube", "materials": ["Teal"], "pos": [0, -0.06, 0.001], "scale": [0.024, 0.17, 0.034] }
+      ],
+      "magazine": { "template": "GPistol_9mm_17rd_Magazine", "colliders": "template" },
+      "vendo": { "folders": ["item:GPistol_9mm_17rd_Magazine"], "description": "Sold for 60 Meat, 15 Mustard, and 70 Metal from level 6, and on a chip in every VendO of the first stage. For TubeKit's tests." },
+      "hub": {
+        "price": { "meat": 60, "mustard": 15, "metal": 70 },
+        "unlockLevel": 6,
+        "chip": { "levels": ["FLevel_Bunker1_UpperReach", "FLevel_Bunker1_InfectedReach"], "chance": 1 }
+      }
+    },
+    {
+      "id": "HubRound",
+      "kind": "round",
+      "name": "Hub test round",
+      "nodes": [
+        { "name": "Cartridge", "primitive": "capsule", "materials": ["Brass"],
+          "pos": [0, 0, 0.01485], "rot": [0.7071068, 0, 0, 0.7071068], "scale": [0.0099, 0.01485, 0.0099] }
+      ],
+      "round": { "template": "Round_9x19mm_FMJ_115gr" },
+      "vendo": { "folders": ["item:Round_9x19mm_FMJ_115gr"], "description": "Free, from the start. For TubeKit's tests." },
+      "hub": { "price": { "meat": 0, "mustard": 0, "metal": 0 }, "unlockLevel": 1 }
+    },
+    {
+      "id": "HubPistol",
+      "kind": "firearm_from_template",
+      "name": "Hub test pistol",
+      "nodes": [ { "name": "Marker" } ],
+      "firearm": { "template": "G17Gen3", "hideTemplate": "bound" },
+      "vendo": { "folders": ["item:G17Gen3"], "description": "The G17 at its own price, from the start, and on a chip in every VendO of Offices only. For TubeKit's tests." },
+      "hub": { "unlockLevel": 1, "chip": { "levels": ["FLevel_Bunker2_Offices"], "chance": 1 } }
+    },
+    {
+      "id": "HubHalf",
+      "kind": "magazine",
+      "name": "Hub test magazine, half the VendOs",
+      "nodes": [
+        { "name": "Body", "primitive": "cube", "materials": ["Purple"], "pos": [0, -0.06, 0.001], "scale": [0.024, 0.17, 0.034] }
+      ],
+      "magazine": { "template": "GPistol_9mm_17rd_Magazine", "colliders": "template" },
+      "vendo": { "folders": ["item:GPistol_9mm_17rd_Magazine"], "description": "On a chip in half the VendOs of every campaign level, and not by level. For TubeKit's tests." },
+      "hub": { "price": { "meat": 5, "mustard": 5, "metal": 5 }, "chip": { "levels": ["all"], "chance": 0.5 } }
+    },
+    {
+      "id": "LootMag",
+      "kind": "magazine",
+      "name": "Loot test magazine",
+      "nodes": [
+        { "name": "Body", "primitive": "cube", "materials": ["Brass"], "pos": [0, -0.06, 0.001], "scale": [0.024, 0.17, 0.034] }
+      ],
+      "magazine": { "template": "GPistol_9mm_17rd_Magazine", "colliders": "template", "inLoot": true },
+      "vendo": { "folders": ["item:GPistol_9mm_17rd_Magazine"], "description": "In the game's loot, with no hub part: it can land on a game chip. For TubeKit's tests." }
+    },
+    {
+      "id": "HubCrate",
+      "kind": "prop",
+      "name": "Hub test crate",
+      "mass": 0.6,
+      "nodes": [
+        { "name": "Hull",
+          "colliders": [ { "shape": "box", "center": [0, 0.06, 0], "size": [0.16, 0.12, 0.12] } ] },
+        { "name": "Body", "parent": "Hull", "primitive": "cube", "materials": ["Orange"], "pos": [0, 0.06, 0], "scale": [0.16, 0.12, 0.12] }
+      ],
+      "grab": { "distance": true, "points": [ { "name": "Grip", "node": "Hull", "copyFrom": "LootItem_JuiceGlass", "pos": [0, 0.06, 0] } ] },
+      "vendo": { "type": "misc", "folders": ["game:ToolsAndToys"], "description": "A prop at 40 Meat, 10 Mustard, and 25 Metal from level 3, and on a chip in every VendO of the first stage. For TubeKit's tests." },
+      "hub": {
+        "price": { "meat": 40, "mustard": 10, "metal": 25 },
+        "unlockLevel": 3,
+        "chip": { "levels": ["FLevel_Bunker1_UpperReach", "FLevel_Bunker1_InfectedReach"], "chance": 1 }
+      }
+    },
+    {
+      "id": "HubRail",
+      "kind": "attachment",
+      "name": "Hub test rail block",
+      "mass": 0.2,
+      "nodes": [
+        { "name": "Hull",
+          "colliders": [ { "shape": "box", "center": [0, 0.015, 0], "size": [0.03, 0.03, 0.1], "surface": "MildSteel_10mm" } ] },
+        { "name": "Body", "parent": "Hull", "primitive": "cube", "materials": ["Dark"], "pos": [0, 0.015, 0], "scale": [0.03, 0.03, 0.1] },
+        { "name": "Cap", "parent": "Hull", "primitive": "cylinder", "materials": ["Purple"], "pos": [0, 0.015, 0.051], "rot": [0.70711, 0, 0, 0.70711], "scale": [0.024, 0.002, 0.024] },
+        { "name": "RailPoint", "role": "attachPoint" },
+        { "name": "Sensor", "role": "mountTrigger", "pos": [0, 0.005, 0],
+          "colliders": [ { "shape": "box", "size": [0.03, 0.02, 0.1] } ] }
+      ],
+      "grab": { "distance": true, "twoHanded": false,
+                "points": [ { "name": "Grip", "node": "Hull", "copyFrom": "Laser_Nstar", "copyPoint": "_MainGrip", "pos": [0, 0.03, -0.03], "rot": [0.38268343, 0, 0, 0.92387953] } ] },
+      "attachment": { "kind": "laserlight", "mounts": ["extref://footlong.base/1913Rail"], "railFootprint": [-0.05, 0.05], "railSoundsFrom": "Laser_Nstar" },
+      "vendo": { "type": "attachment", "folders": ["item:Laser_Nstar", "game:ToolsAndToys"], "description": "An attachment at 30 Meat and 20 Metal from the start, and on a chip in every VendO of Offices only. For TubeKit's tests." },
+      "hub": {
+        "price": { "meat": 30, "metal": 20 },
+        "unlockLevel": 1,
+        "chip": { "levels": ["FLevel_Bunker2_Offices"], "chance": 1 }
+      }
+    },
+    {
+      "id": "HubBox",
+      "kind": "prop",
+      "name": "Hub test box, sandbox only",
+      "mass": 0.4,
+      "nodes": [
+        { "name": "Hull",
+          "colliders": [ { "shape": "box", "center": [0, 0.05, 0], "size": [0.1, 0.1, 0.1] } ] },
+        { "name": "Body", "parent": "Hull", "primitive": "cube", "materials": ["Teal"], "pos": [0, 0.05, 0], "scale": [0.1, 0.1, 0.1] }
+      ],
+      "grab": { "distance": true, "points": [ { "name": "Grip", "node": "Hull", "copyFrom": "LootItem_JuiceGlass", "pos": [0, 0.05, 0] } ] },
+      "vendo": { "type": "misc", "folders": ["game:ToolsAndToys"], "description": "A prop with no hub part: no price, so the RecyclR takes it for nothing. For TubeKit's tests." }
+    },
+    {
+      "id": "HubCarbine",
+      "kind": "firearm_from_template",
+      "name": "Hub test carbine",
+      "nodes": [ { "name": "Marker" } ],
+      "firearm": { "template": "M4A1", "hideTemplate": "bound" },
+      "vendo": { "folders": ["item:M4A1"], "description": "The M4A1 with no hub part: a mod gun to mount the test rail block on. For TubeKit's tests." }
+    }
+  ]
+}

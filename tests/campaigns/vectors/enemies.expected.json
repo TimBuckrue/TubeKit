@@ -1,0 +1,548 @@
+{
+ "error": null,
+ "messages": [
+  [
+   "warning",
+   "campaign Foes, stage 1, enemies, alert: max is not a field TubeKit reads, so it is left out."
+  ],
+  [
+   "error",
+   "campaign Foes, stage 1, enemies: replace lists SProfile_SoSecGuard_T0 twice. The entry is left out."
+  ],
+  [
+   "error",
+   "campaign Foes, stage 1, enemies: replace[2].from is missing. The entry is left out."
+  ],
+  [
+   "error",
+   "campaign Foes, stage 1, enemies: replace[3].to must be a list of 1 to 16. The entry is left out."
+  ],
+  [
+   "error",
+   "campaign Foes, stage 1, enemies: replace[4].to is missing. The entry is left out."
+  ],
+  [
+   "error",
+   "campaign Foes, stage 1, enemies: replace[5].to[0].id names a mod item, which only item and items take. The entry is left out."
+  ],
+  [
+   "error",
+   "campaign Foes, stage 1, enemies: replace[6].from names a mod item, which only item and items take. The entry is left out."
+  ],
+  [
+   "warning",
+   "campaign Foes, stage 1, enemies: replace[7]: chance is not a field TubeKit reads, so it is left out."
+  ],
+  [
+   "error",
+   "campaign Foes, stage 1, enemies: replace[8] must be an object. The entry is left out."
+  ],
+  [
+   "warning",
+   "campaign Foes, stage 1, enemies: waves is not a field TubeKit reads, so it is left out."
+  ],
+  [
+   "error",
+   "campaign Foes, stage 3, enemies: rooms must be an object of chance and encounters. The enemies block is left out, so the stage keeps the game's enemies."
+  ],
+  [
+   "error",
+   "campaign Foes, stage 4, enemies: rooms.chance must be a number from 0 to 1. The enemies block is left out, so the stage keeps the game's enemies."
+  ],
+  [
+   "error",
+   "campaign Foes, stage 5, enemies: rooms.chance must be a number from 0 to 1. The enemies block is left out, so the stage keeps the game's enemies."
+  ],
+  [
+   "error",
+   "campaign Foes, stage 6, enemies: rooms.encounters must be a list of 1 to 32. The enemies block is left out, so the stage keeps the game's enemies."
+  ],
+  [
+   "error",
+   "campaign Foes, stage 7, enemies: rooms.encounters lists EE_A twice. The enemies block is left out, so the stage keeps the game's enemies."
+  ],
+  [
+   "error",
+   "campaign Foes, stage 8, enemies: rooms.encounters[0].weight must be a number above 0, up to 1000. The enemies block is left out, so the stage keeps the game's enemies."
+  ],
+  [
+   "error",
+   "campaign Foes, stage 9, enemies: rooms.encounters[0].id names a mod item, which only item and items take. The enemies block is left out, so the stage keeps the game's enemies."
+  ],
+  [
+   "error",
+   "campaign Foes, stage 10, enemies: halls must be an object of density, min, max, and encounters. The enemies block is left out, so the stage keeps the game's enemies."
+  ],
+  [
+   "error",
+   "campaign Foes, stage 11, enemies: halls.max must be at least halls.min. The enemies block is left out, so the stage keeps the game's enemies."
+  ],
+  [
+   "error",
+   "campaign Foes, stage 12, enemies: halls.density must be a number from 0 to 10. The enemies block is left out, so the stage keeps the game's enemies."
+  ],
+  [
+   "error",
+   "campaign Foes, stage 13, enemies: halls.max must be a whole number from 0 to 20. The enemies block is left out, so the stage keeps the game's enemies."
+  ],
+  [
+   "error",
+   "campaign Foes, stage 14, enemies: halls.min must be a whole number from 0 to 20. The enemies block is left out, so the stage keeps the game's enemies."
+  ],
+  [
+   "warning",
+   "campaign Foes, stage 15, enemies, rooms: size is not a field TubeKit reads, so it is left out."
+  ],
+  [
+   "error",
+   "campaign Foes, stage 16, enemies: countTimes must be a number from 0 to 10. The enemies block is left out, so the stage keeps the game's enemies."
+  ],
+  [
+   "error",
+   "campaign Foes, stage 17, enemies: civilians must be true or false. The enemies block is left out, so the stage keeps the game's enemies."
+  ],
+  [
+   "error",
+   "campaign Foes, stage 18, enemies: repopulate must be true or false. The enemies block is left out, so the stage keeps the game's enemies."
+  ],
+  [
+   "error",
+   "campaign Foes, stage 19, enemies: alert must be an object of pool and first. The enemies block is left out, so the stage keeps the game's enemies."
+  ],
+  [
+   "error",
+   "campaign Foes, stage 20, enemies: alert.pool names a mod item, which only item and items take. The enemies block is left out, so the stage keeps the game's enemies."
+  ],
+  [
+   "error",
+   "campaign Foes, stage 21, enemies: alert.pool must be text. The enemies block is left out, so the stage keeps the game's enemies."
+  ],
+  [
+   "error",
+   "campaign Foes, stage 22, enemies: alert.first must be a whole number from 0 to 10. The enemies block is left out, so the stage keeps the game's enemies."
+  ],
+  [
+   "error",
+   "campaign Foes, stage 23, enemies: replace must be a list of at most 32. The enemies block is left out, so the stage keeps the game's enemies."
+  ],
+  [
+   "error",
+   "campaign Foes, stage 24, enemies: replace must be a list of at most 32. The enemies block is left out, so the stage keeps the game's enemies."
+  ],
+  [
+   "warning",
+   "campaign Foes, stage 1, enemies: boss false takes out the Warehouses boss and the WRH key card it carries. Give the card another way, or the Warehouses end room stays locked."
+  ],
+  [
+   "info",
+   "campaign Foes, stage 2, enemies: only Warehouses has a boss, so boss does nothing here."
+  ],
+  [
+   "info",
+   "campaign Foes, stage 25, enemies: the Bridge has no room or hall enemies, so enemies does nothing there."
+  ]
+ ],
+ "valid": [
+  "Foes"
+ ],
+ "invalid": [],
+ "stages": [
+  [
+   {
+    "levels": [
+     "FLevel_Bunker3_Warehouses"
+    ],
+    "seed": null,
+    "extract": "container",
+    "next": 2,
+    "doorTo": null,
+    "doorCard": null,
+    "loot": null,
+    "enemies": {
+     "roomChance": 0.5,
+     "rooms": [
+      {
+       "id": "EE_Bunker_SoSecHighLevelA",
+       "weight": 2
+      },
+      {
+       "id": "EE_Bunker_SoSecMidLevelA",
+       "weight": 1
+      }
+     ],
+     "hallDensity": 0.2,
+     "hallMin": 1,
+     "hallMax": 3,
+     "halls": [
+      {
+       "id": "EE_Bunker_OperatorGuardT0",
+       "weight": 1
+      }
+     ],
+     "countTimes": 1.5,
+     "replace": [
+      {
+       "index": 0,
+       "from": "SProfile_SoSecGuard_T0",
+       "to": [
+        {
+         "id": "SProfile_OperatorGuard_T0",
+         "weight": 1
+        },
+        {
+         "id": "SProfile_SoSecGuard_T0",
+         "weight": 3
+        }
+       ]
+      },
+      {
+       "index": 7,
+       "from": "SProfile_SoSecGuard_T4",
+       "to": [
+        {
+         "id": "SProfile_SoSecGuard_T1",
+         "weight": 1
+        }
+       ]
+      }
+     ],
+     "civilians": false,
+     "boss": false,
+     "repopulate": false,
+     "alertPool": "SPP_AlertResponseCQB",
+     "alertFirst": 2
+    }
+   },
+   {
+    "levels": [
+     "FLevel_Bunker1_UpperReach"
+    ],
+    "seed": null,
+    "extract": "container",
+    "next": 3,
+    "doorTo": null,
+    "doorCard": null,
+    "loot": null,
+    "enemies": {
+     "roomChance": null,
+     "rooms": null,
+     "hallDensity": null,
+     "hallMin": null,
+     "hallMax": null,
+     "halls": null,
+     "countTimes": null,
+     "replace": [],
+     "civilians": true,
+     "boss": true,
+     "repopulate": null,
+     "alertPool": null,
+     "alertFirst": null
+    }
+   },
+   {
+    "levels": [
+     "FLevel_Bunker1_UpperReach"
+    ],
+    "seed": null,
+    "extract": "container",
+    "next": 4,
+    "doorTo": null,
+    "doorCard": null,
+    "loot": null,
+    "enemies": null
+   },
+   {
+    "levels": [
+     "FLevel_Bunker1_UpperReach"
+    ],
+    "seed": null,
+    "extract": "container",
+    "next": 5,
+    "doorTo": null,
+    "doorCard": null,
+    "loot": null,
+    "enemies": null
+   },
+   {
+    "levels": [
+     "FLevel_Bunker1_UpperReach"
+    ],
+    "seed": null,
+    "extract": "container",
+    "next": 6,
+    "doorTo": null,
+    "doorCard": null,
+    "loot": null,
+    "enemies": null
+   },
+   {
+    "levels": [
+     "FLevel_Bunker1_UpperReach"
+    ],
+    "seed": null,
+    "extract": "container",
+    "next": 7,
+    "doorTo": null,
+    "doorCard": null,
+    "loot": null,
+    "enemies": null
+   },
+   {
+    "levels": [
+     "FLevel_Bunker1_UpperReach"
+    ],
+    "seed": null,
+    "extract": "container",
+    "next": 8,
+    "doorTo": null,
+    "doorCard": null,
+    "loot": null,
+    "enemies": null
+   },
+   {
+    "levels": [
+     "FLevel_Bunker1_UpperReach"
+    ],
+    "seed": null,
+    "extract": "container",
+    "next": 9,
+    "doorTo": null,
+    "doorCard": null,
+    "loot": null,
+    "enemies": null
+   },
+   {
+    "levels": [
+     "FLevel_Bunker1_UpperReach"
+    ],
+    "seed": null,
+    "extract": "container",
+    "next": 10,
+    "doorTo": null,
+    "doorCard": null,
+    "loot": null,
+    "enemies": null
+   },
+   {
+    "levels": [
+     "FLevel_Bunker1_UpperReach"
+    ],
+    "seed": null,
+    "extract": "container",
+    "next": 11,
+    "doorTo": null,
+    "doorCard": null,
+    "loot": null,
+    "enemies": null
+   },
+   {
+    "levels": [
+     "FLevel_Bunker1_UpperReach"
+    ],
+    "seed": null,
+    "extract": "container",
+    "next": 12,
+    "doorTo": null,
+    "doorCard": null,
+    "loot": null,
+    "enemies": null
+   },
+   {
+    "levels": [
+     "FLevel_Bunker1_UpperReach"
+    ],
+    "seed": null,
+    "extract": "container",
+    "next": 13,
+    "doorTo": null,
+    "doorCard": null,
+    "loot": null,
+    "enemies": null
+   },
+   {
+    "levels": [
+     "FLevel_Bunker1_UpperReach"
+    ],
+    "seed": null,
+    "extract": "container",
+    "next": 14,
+    "doorTo": null,
+    "doorCard": null,
+    "loot": null,
+    "enemies": null
+   },
+   {
+    "levels": [
+     "FLevel_Bunker1_UpperReach"
+    ],
+    "seed": null,
+    "extract": "container",
+    "next": 15,
+    "doorTo": null,
+    "doorCard": null,
+    "loot": null,
+    "enemies": null
+   },
+   {
+    "levels": [
+     "FLevel_Bunker1_UpperReach"
+    ],
+    "seed": null,
+    "extract": "container",
+    "next": 16,
+    "doorTo": null,
+    "doorCard": null,
+    "loot": null,
+    "enemies": {
+     "roomChance": 0,
+     "rooms": null,
+     "hallDensity": 0,
+     "hallMin": 0,
+     "hallMax": 0,
+     "halls": null,
+     "countTimes": null,
+     "replace": [],
+     "civilians": null,
+     "boss": null,
+     "repopulate": null,
+     "alertPool": null,
+     "alertFirst": null
+    }
+   },
+   {
+    "levels": [
+     "FLevel_Bunker1_UpperReach"
+    ],
+    "seed": null,
+    "extract": "container",
+    "next": 17,
+    "doorTo": null,
+    "doorCard": null,
+    "loot": null,
+    "enemies": null
+   },
+   {
+    "levels": [
+     "FLevel_Bunker1_UpperReach"
+    ],
+    "seed": null,
+    "extract": "container",
+    "next": 18,
+    "doorTo": null,
+    "doorCard": null,
+    "loot": null,
+    "enemies": null
+   },
+   {
+    "levels": [
+     "FLevel_Bunker1_UpperReach"
+    ],
+    "seed": null,
+    "extract": "container",
+    "next": 19,
+    "doorTo": null,
+    "doorCard": null,
+    "loot": null,
+    "enemies": null
+   },
+   {
+    "levels": [
+     "FLevel_Bunker1_UpperReach"
+    ],
+    "seed": null,
+    "extract": "container",
+    "next": 20,
+    "doorTo": null,
+    "doorCard": null,
+    "loot": null,
+    "enemies": null
+   },
+   {
+    "levels": [
+     "FLevel_Bunker1_UpperReach"
+    ],
+    "seed": null,
+    "extract": "container",
+    "next": 21,
+    "doorTo": null,
+    "doorCard": null,
+    "loot": null,
+    "enemies": null
+   },
+   {
+    "levels": [
+     "FLevel_Bunker1_UpperReach"
+    ],
+    "seed": null,
+    "extract": "container",
+    "next": 22,
+    "doorTo": null,
+    "doorCard": null,
+    "loot": null,
+    "enemies": null
+   },
+   {
+    "levels": [
+     "FLevel_Bunker1_UpperReach"
+    ],
+    "seed": null,
+    "extract": "container",
+    "next": 23,
+    "doorTo": null,
+    "doorCard": null,
+    "loot": null,
+    "enemies": null
+   },
+   {
+    "levels": [
+     "FLevel_Bunker1_UpperReach"
+    ],
+    "seed": null,
+    "extract": "container",
+    "next": 24,
+    "doorTo": null,
+    "doorCard": null,
+    "loot": null,
+    "enemies": null
+   },
+   {
+    "levels": [
+     "FLevel_Bunker1_UpperReach"
+    ],
+    "seed": null,
+    "extract": "container",
+    "next": 25,
+    "doorTo": null,
+    "doorCard": null,
+    "loot": null,
+    "enemies": null
+   },
+   {
+    "levels": [
+     "FLevel_Bunker6_Bridge"
+    ],
+    "seed": null,
+    "extract": "container",
+    "next": 0,
+    "doorTo": null,
+    "doorCard": null,
+    "loot": null,
+    "enemies": {
+     "roomChance": null,
+     "rooms": null,
+     "hallDensity": null,
+     "hallMin": null,
+     "hallMax": null,
+     "halls": null,
+     "countTimes": null,
+     "replace": [],
+     "civilians": null,
+     "boss": null,
+     "repopulate": null,
+     "alertPool": null,
+     "alertFirst": null
+    }
+   }
+  ]
+ ]
+}

@@ -1,0 +1,453 @@
+{
+ "error": null,
+ "messages": [
+  [
+   "error",
+   "campaign NegSeed, stage 1: seed must be a whole number from 0 to 2147483646, or random."
+  ],
+  [
+   "error",
+   "campaign WordSeed, stage 1: seed must be a whole number from 0 to 2147483646, or random."
+  ],
+  [
+   "error",
+   "campaign BigSeed, stage 1: seed must be a whole number from 0 to 2147483646, or random."
+  ],
+  [
+   "error",
+   "campaign NextFar, stage 1: next must be a later stage or end."
+  ],
+  [
+   "error",
+   "campaign NextWord, stage 1: next must be a later stage or end."
+  ],
+  [
+   "error",
+   "campaign Card, stage 1: keycardDoor.card must be L0 to L7 or WRH."
+  ],
+  [
+   "error",
+   "campaign DoorShape, stage 1: keycardDoor must be an object with to and card."
+  ],
+  [
+   "error",
+   "campaign Extract, stage 1: extract must be container, everything, or none."
+  ],
+  [
+   "warning",
+   "campaign Blocks, stage 2: loot must be an object, so it is left out."
+  ],
+  [
+   "warning",
+   "campaign Keys, stage 1, keycardDoor: lock is not a field TubeKit reads, so it is left out."
+  ],
+  [
+   "warning",
+   "campaign Keys, stage 1: music is not a field TubeKit reads, so it is left out."
+  ],
+  [
+   "error",
+   "campaign Label, stage 1: label must be 1 to 40 characters."
+  ],
+  [
+   "error",
+   "campaign LevelList, stage 1: FLevel_Bunker1_UpperReach is in the level list twice."
+  ],
+  [
+   "error",
+   "campaign LevelNine, stage 1: level must be a level's asset name or a list of 1 to 8."
+  ],
+  [
+   "error",
+   "campaign LevelEmpty, stage 1: level must be a level's asset name or a list of 1 to 8."
+  ],
+  [
+   "error",
+   "campaign NoLevel, stage 1: level is missing."
+  ],
+  [
+   "error",
+   "campaign Back, stage 2: next must be a later stage or end."
+  ],
+  [
+   "error",
+   "campaign NextSelf, stage 1: next must be a later stage or end."
+  ],
+  [
+   "error",
+   "campaign DoorBack, stage 2: keycardDoor.to must be a later stage."
+  ],
+  [
+   "error",
+   "campaign BridgeMid, stage 1: the Bridge ends the run, so it must be the last stage."
+  ],
+  [
+   "error",
+   "campaign NoneLast, stage 2: extract none on the last stage leaves no way home."
+  ],
+  [
+   "error",
+   "campaign NoneEnd, stage 1: extract none with next end leaves no way home."
+  ],
+  [
+   "error",
+   "campaign Unknown, stage 1: FLevel_Bunker9 is not a Facility level of this game."
+  ],
+  [
+   "warning",
+   "campaign TestLevel, stage 1: FLevel_RotTest is a test level. Use one of the seven campaign levels."
+  ],
+  [
+   "warning",
+   "campaign StiltsDoor, stage 1: Stilts has no key card door, so keycardDoor is left out."
+  ],
+  [
+   "error",
+   "campaign MixedDoor, stage 1: the Bridge ends the run, so it must be the last stage."
+  ],
+  [
+   "warning",
+   "campaign MixedDoor, stage 1: Stilts and the Bridge have no key card door, so the door is there only when another level is picked."
+  ],
+  [
+   "warning",
+   "campaign SameDoor, stage 1: keycardDoor.to and next lead to the same stage."
+  ],
+  [
+   "warning",
+   "campaign Unreached: stage 2 can never be reached."
+  ],
+  [
+   "warning",
+   "campaign Unreached: stage 4 can never be reached."
+  ],
+  [
+   "info",
+   "campaign SameFloor: stages 1 and 2 are the same floor (Habs, seed 5)."
+  ],
+  [
+   "warning",
+   "campaign Keys, stage 1: keycardDoor.to and next lead to the same stage."
+  ]
+ ],
+ "valid": [
+  "TopSeed",
+  "BridgeLast",
+  "TestLevel",
+  "StiltsDoor",
+  "SameDoor",
+  "Unreached",
+  "SameFloor",
+  "Blocks",
+  "Keys"
+ ],
+ "invalid": [
+  "NegSeed",
+  "WordSeed",
+  "BigSeed",
+  "Back",
+  "NextSelf",
+  "NextFar",
+  "NextWord",
+  "DoorBack",
+  "Card",
+  "DoorShape",
+  "Extract",
+  "BridgeMid",
+  "NoneLast",
+  "NoneEnd",
+  "Unknown",
+  "MixedDoor",
+  "Label",
+  "LevelList",
+  "LevelNine",
+  "LevelEmpty",
+  "NoLevel"
+ ],
+ "stages": [
+  [
+   {
+    "levels": [
+     "FLevel_Bunker1_UpperReach"
+    ],
+    "seed": 2147483646,
+    "extract": "container",
+    "next": 2,
+    "doorTo": null,
+    "doorCard": null,
+    "loot": null,
+    "enemies": null
+   },
+   {
+    "levels": [
+     "FLevel_Bunker1_UpperReach"
+    ],
+    "seed": 0,
+    "extract": "container",
+    "next": 0,
+    "doorTo": null,
+    "doorCard": null,
+    "loot": null,
+    "enemies": null
+   }
+  ],
+  [
+   {
+    "levels": [
+     "FLevel_Bunker1_UpperReach"
+    ],
+    "seed": null,
+    "extract": "container",
+    "next": 2,
+    "doorTo": null,
+    "doorCard": null,
+    "loot": null,
+    "enemies": null
+   },
+   {
+    "levels": [
+     "FLevel_Bunker6_Bridge"
+    ],
+    "seed": null,
+    "extract": "container",
+    "next": 0,
+    "doorTo": null,
+    "doorCard": null,
+    "loot": null,
+    "enemies": null
+   }
+  ],
+  [
+   {
+    "levels": [
+     "FLevel_RotTest"
+    ],
+    "seed": null,
+    "extract": "container",
+    "next": 0,
+    "doorTo": null,
+    "doorCard": null,
+    "loot": null,
+    "enemies": null
+   }
+  ],
+  [
+   {
+    "levels": [
+     "FLevel_Bunker5_Stilts"
+    ],
+    "seed": null,
+    "extract": "container",
+    "next": 2,
+    "doorTo": null,
+    "doorCard": null,
+    "loot": null,
+    "enemies": null
+   },
+   {
+    "levels": [
+     "FLevel_Bunker1_UpperReach"
+    ],
+    "seed": null,
+    "extract": "container",
+    "next": 0,
+    "doorTo": null,
+    "doorCard": null,
+    "loot": null,
+    "enemies": null
+   }
+  ],
+  [
+   {
+    "levels": [
+     "FLevel_Bunker1_UpperReach"
+    ],
+    "seed": null,
+    "extract": "container",
+    "next": 2,
+    "doorTo": 2,
+    "doorCard": "L0",
+    "loot": null,
+    "enemies": null
+   },
+   {
+    "levels": [
+     "FLevel_Bunker1_UpperReach"
+    ],
+    "seed": null,
+    "extract": "container",
+    "next": 0,
+    "doorTo": null,
+    "doorCard": null,
+    "loot": null,
+    "enemies": null
+   }
+  ],
+  [
+   {
+    "levels": [
+     "FLevel_Bunker1_UpperReach"
+    ],
+    "seed": null,
+    "extract": "container",
+    "next": 3,
+    "doorTo": null,
+    "doorCard": null,
+    "loot": null,
+    "enemies": null
+   },
+   {
+    "levels": [
+     "FLevel_Bunker2_Offices"
+    ],
+    "seed": null,
+    "extract": "container",
+    "next": 3,
+    "doorTo": null,
+    "doorCard": null,
+    "loot": null,
+    "enemies": null
+   },
+   {
+    "levels": [
+     "FLevel_Bunker4_Habs"
+    ],
+    "seed": null,
+    "extract": "container",
+    "next": 0,
+    "doorTo": null,
+    "doorCard": null,
+    "loot": null,
+    "enemies": null
+   },
+   {
+    "levels": [
+     "FLevel_Bunker4_Habs"
+    ],
+    "seed": null,
+    "extract": "container",
+    "next": 0,
+    "doorTo": null,
+    "doorCard": null,
+    "loot": null,
+    "enemies": null
+   }
+  ],
+  [
+   {
+    "levels": [
+     "FLevel_Bunker4_Habs"
+    ],
+    "seed": 5,
+    "extract": "container",
+    "next": 2,
+    "doorTo": null,
+    "doorCard": null,
+    "loot": null,
+    "enemies": null
+   },
+   {
+    "levels": [
+     "FLevel_Bunker4_Habs"
+    ],
+    "seed": 5,
+    "extract": "container",
+    "next": 3,
+    "doorTo": null,
+    "doorCard": null,
+    "loot": null,
+    "enemies": null
+   },
+   {
+    "levels": [
+     "FLevel_Bunker4_Habs",
+     "FLevel_Bunker2_Offices"
+    ],
+    "seed": 5,
+    "extract": "container",
+    "next": 0,
+    "doorTo": null,
+    "doorCard": null,
+    "loot": null,
+    "enemies": null
+   }
+  ],
+  [
+   {
+    "levels": [
+     "FLevel_Bunker1_UpperReach"
+    ],
+    "seed": null,
+    "extract": "container",
+    "next": 2,
+    "doorTo": null,
+    "doorCard": null,
+    "loot": {
+     "base": "game",
+     "total": null,
+     "perRoll": null,
+     "totalTimes": null,
+     "perRollTimes": null,
+     "weather": true,
+     "presets": [],
+     "remove": [],
+     "weights": [],
+     "add": []
+    },
+    "enemies": {
+     "roomChance": null,
+     "rooms": null,
+     "hallDensity": null,
+     "hallMin": null,
+     "hallMax": null,
+     "halls": null,
+     "countTimes": 1.25,
+     "replace": [],
+     "civilians": null,
+     "boss": null,
+     "repopulate": null,
+     "alertPool": null,
+     "alertFirst": null
+    }
+   },
+   {
+    "levels": [
+     "FLevel_Bunker1_UpperReach"
+    ],
+    "seed": null,
+    "extract": "container",
+    "next": 0,
+    "doorTo": null,
+    "doorCard": null,
+    "loot": null,
+    "enemies": null
+   }
+  ],
+  [
+   {
+    "levels": [
+     "FLevel_Bunker1_UpperReach"
+    ],
+    "seed": null,
+    "extract": "container",
+    "next": 2,
+    "doorTo": 2,
+    "doorCard": "L1",
+    "loot": null,
+    "enemies": null
+   },
+   {
+    "levels": [
+     "FLevel_Bunker2_Offices"
+    ],
+    "seed": null,
+    "extract": "container",
+    "next": 0,
+    "doorTo": null,
+    "doorCard": null,
+    "loot": null,
+    "enemies": null
+   }
+  ]
+ ]
+}

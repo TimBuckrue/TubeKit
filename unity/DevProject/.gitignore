@@ -1,0 +1,12 @@
+# Made by the tests and the test mods (TubeKitTests\Editor\Batch.cs): never committed.
+/Assets/_Tk*/
+/Assets/_Tk*.meta
+# An import of a first-game mod, or of a converted package: someone else's content.
+/Assets/_Local/
+/Assets/_Local.meta
+# Test results, pictures, and reports.
+/TubeKitTestOut/
+/TubeKitBuild/
+# Made by Set Up Project each time the tests need it.
+/Assets/Sample Mod/
+/Assets/Sample Mod.meta

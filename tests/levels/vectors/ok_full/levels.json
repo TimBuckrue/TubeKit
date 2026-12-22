@@ -1,0 +1,181 @@
+{
+ "format": "tubekit.levels",
+ "version": 1,
+ "producer": "make_vectors",
+ "levels": [
+  {
+   "id": "Full",
+   "name": "Shape Yard",
+   "spawn": {
+    "pos": [
+     1,
+     0,
+     2
+    ],
+    "rot": [
+     0,
+     0.7071068,
+     0,
+     0.7071068
+    ]
+   },
+   "nodes": [
+    {
+     "name": "Floor",
+     "primitive": "cube",
+     "materials": [
+      "Gray"
+     ],
+     "pos": [
+      0,
+      -0.5,
+      0
+     ],
+     "scale": [
+      20,
+      1,
+      20
+     ],
+     "colliders": [
+      {
+       "shape": "box",
+       "size": [
+        1,
+        1,
+        1
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Wall",
+     "parent": 0,
+     "mesh": 1,
+     "materials": [
+      "Gray",
+      "Steel"
+     ],
+     "castShadows": true,
+     "surface": "MildSteel_10mm",
+     "colliders": [
+      {
+       "shape": "mesh",
+       "mesh": 1
+      },
+      {
+       "shape": "convexMesh",
+       "mesh": 0
+      },
+      {
+       "shape": "sphere",
+       "radius": 0.5,
+       "center": [
+        0,
+        1,
+        0
+       ]
+      },
+      {
+       "shape": "capsule",
+       "radius": 0.2,
+       "height": 1,
+       "axis": 2
+      }
+     ]
+    },
+    {
+     "name": "Sun",
+     "rot": [
+      0.3826834,
+      0,
+      0,
+      0.9238795
+     ],
+     "light": {
+      "type": "directional",
+      "color": [
+       1,
+       0.95,
+       0.9
+      ],
+      "intensity": 1.2,
+      "range": -5
+     }
+    },
+    {
+     "name": "Lamp",
+     "pos": [
+      0,
+      3,
+      0
+     ],
+     "light": {
+      "type": "point",
+      "range": 8,
+      "intensity": 2
+     }
+    },
+    {
+     "name": "Spot",
+     "pos": [
+      2,
+      3,
+      0
+     ],
+     "light": {
+      "type": "spot",
+      "spotAngle": 60,
+      "innerAngle": 20
+     }
+    },
+    {
+     "name": "Empty"
+    }
+   ],
+   "contentId": "extref://yourname.yard/Scene/Yard",
+   "sceneGuid": "00112233445566778899AABBCCDDEEFF",
+   "description": "A yard of shapes.",
+   "gridDescription": "",
+   "picture": "levels/Full.png",
+   "vendo": {
+    "pos": [
+     3,
+     0,
+     4
+    ]
+   },
+   "drawDistance": 800,
+   "returnToHub": false,
+   "sound": {
+    "tail": "OutsideForest",
+    "reverb": null,
+    "ambience": "None"
+   },
+   "sky": {
+    "color": [
+     0.4,
+     0.6,
+     0.9
+    ]
+   },
+   "ambient": {
+    "color": [
+     0.5,
+     0.5,
+     0.5,
+     1
+    ],
+    "intensity": 1.5
+   },
+   "fog": {
+    "color": [
+     0.7,
+     0.7,
+     0.75
+    ],
+    "density": 0.01
+   },
+   "surface": "Concrete_Solid"
+  }
+ ]
+}

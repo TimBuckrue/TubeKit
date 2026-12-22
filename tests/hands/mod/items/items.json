@@ -1,0 +1,57 @@
+{
+  "format": "tubekit.items",
+  "version": 3,
+  "minReader": 1,
+  "producer": "written by hand",
+  "source": "TubeKit's test mod for hand shapes: Unity's built-in shapes and plain materials only. Each number of a hand shape is a made-up change, the same as in src\\SelfTestHands.cs",
+  "materials": [
+    { "id": "Orange", "color": [0.95, 0.45, 0.1], "roughness": 0.6 },
+    { "id": "Teal", "color": [0.1, 0.55, 0.55], "roughness": 0.5 }
+  ],
+  "items": [
+    {
+      "id": "TestShapedGrip",
+      "kind": "prop",
+      "name": "Test shaped grip",
+      "mass": 0.3,
+      "nodes": [
+        { "name": "Body", "primitive": "cube", "materials": ["Teal"], "scale": [0.03, 0.03, 0.12],
+          "colliders": [ { "shape": "box", "size": [1, 1, 1] } ] }
+      ],
+      "grab": { "points": [ { "name": "Grip", "node": "Body", "copyFrom": "Laser_Nstar", "copyPoint": "_MainGrip" } ] },
+      "handShapes": [
+        { "grabPoint": "Grip",
+          "right": { "joints": { "index2": [0, 0, 0.1305262, 0.9914449], "middle2": [0, 0, 0.0871557, 0.9961947] },
+                     "wrist": { "move": [0, 0.006, -0.004], "turn": [0.052336, 0, 0, 0.9986295] } },
+          "left": { "joints": { "thumb2": [0, 0.1045285, 0, 0.9945219], "ring2": [0, 0, -0.0871557, 0.9961947] },
+                    "wrist": { "move": [0.004, 0, 0], "turn": [0, -0.0436194, 0, 0.9990482] } } }
+      ],
+      "vendo": { "description": "A block that copies the hold of a game laser, with the hand shaped on it. For TubeKit's tests." }
+    },
+    {
+      "id": "TestShapedPistol",
+      "kind": "firearm_from_template",
+      "name": "Test shaped pistol",
+      "nodes": [
+        { "name": "Slide", "primitive": "cube", "materials": ["Orange"],
+          "pos": [0, 0.0082, 0.092], "scale": [0.0255, 0.035, 0.184] }
+      ],
+      "firearm": {
+        "template": "G17Gen3",
+        "parts": [ { "role": "slide", "node": "Slide" } ],
+        "hideTemplate": "bound"
+      },
+      "handShapes": [
+        { "grabPoint": "_MainGrip",
+          "right": { "joints": { "thumb2": [0, 0, 0.1045285, 0.9945219], "ring2": [0, 0, 0.0871557, 0.9961947],
+                                 "little2": [0, 0, 0.0871557, 0.9961947] },
+                     "wrist": { "move": [0, 0.003, 0], "turn": [0, -0.0348995, 0, 0.9993908] } },
+          "left": { "joints": { "thumb3": [0, 0.0871557, 0, 0.9961947], "middle2": [0, 0, -0.0697565, 0.9975641] },
+                    "wrist": { "move": [0.002, 0, 0] } } },
+        { "grabPoint": "_MainGrip", "shape": "TRIGGER_PRESS",
+          "right": { "joints": { "index2": [0, 0, 0.1564345, 0.9876883] } } }
+      ],
+      "vendo": { "description": "A pistol on the G17 whose main grip is shaped, with a trigger state of its own. For TubeKit's tests." }
+    }
+  ]
+}

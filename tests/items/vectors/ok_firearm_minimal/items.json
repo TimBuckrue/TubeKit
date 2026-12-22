@@ -1,0 +1,342 @@
+{
+  "format": "tubekit.items",
+  "version": 2,
+  "producer": "make_vectors.py",
+  "source": "made up for TubeKit's tests",
+  "minReader": 1,
+  "materials": [
+    {
+      "id": "Gray",
+      "base": "tex/gray.f45t",
+      "normal": "tex/flat_n.f45t",
+      "packed": "tex/orm.f45t",
+      "color": [
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "Dark",
+      "base": "tex/gray.f45t",
+      "color": [
+        0.3,
+        0.3,
+        0.32
+      ],
+      "roughness": 0.4,
+      "metal": 0.8
+    },
+    {
+      "id": "Glow",
+      "color": [
+        1,
+        0.93,
+        0.62,
+        1
+      ],
+      "blend": "additive"
+    },
+    {
+      "id": "Brass",
+      "color": [
+        0.78,
+        0.6,
+        0.3
+      ],
+      "roughness": 0.3,
+      "metal": 1.0
+    },
+    {
+      "id": "Copper",
+      "color": [
+        0.72,
+        0.45,
+        0.3
+      ],
+      "roughness": 0.35,
+      "metal": 1.0
+    },
+    {
+      "id": "Polymer",
+      "color": [
+        0.08,
+        0.08,
+        0.09
+      ],
+      "roughness": 0.7
+    },
+    {
+      "id": "Steel",
+      "color": [
+        0.3,
+        0.3,
+        0.32
+      ],
+      "roughness": 0.4,
+      "metal": 0.9
+    }
+  ],
+  "meshes": [
+    {
+      "id": 0,
+      "name": "Cube",
+      "off": 0,
+      "len": 648,
+      "v": 24,
+      "i": 36,
+      "flags": 5,
+      "sub": [
+        [
+          0,
+          36
+        ]
+      ],
+      "bounds": [
+        -0.05,
+        -0.05,
+        -0.05,
+        0.05,
+        0.05,
+        0.05
+      ]
+    },
+    {
+      "id": 1,
+      "name": "RailBlock",
+      "off": 656,
+      "len": 648,
+      "v": 24,
+      "i": 36,
+      "flags": 5,
+      "sub": [
+        [
+          0,
+          36
+        ]
+      ],
+      "bounds": [
+        -0.015,
+        0.0,
+        -0.05,
+        0.015,
+        0.03,
+        0.05
+      ]
+    },
+    {
+      "id": 2,
+      "name": "Case",
+      "off": 1312,
+      "len": 648,
+      "v": 24,
+      "i": 36,
+      "flags": 5,
+      "sub": [
+        [
+          0,
+          36
+        ]
+      ],
+      "bounds": [
+        -0.00495,
+        -0.00495,
+        -0.0095,
+        0.00495,
+        0.00495,
+        0.0095
+      ]
+    },
+    {
+      "id": 3,
+      "name": "Bullet",
+      "off": 1968,
+      "len": 648,
+      "v": 24,
+      "i": 36,
+      "flags": 5,
+      "sub": [
+        [
+          0,
+          36
+        ]
+      ],
+      "bounds": [
+        -0.0045,
+        -0.0045,
+        -0.00775,
+        0.0045,
+        0.0045,
+        0.00775
+      ]
+    },
+    {
+      "id": 4,
+      "name": "Frame",
+      "off": 2624,
+      "len": 648,
+      "v": 24,
+      "i": 36,
+      "flags": 5,
+      "sub": [
+        [
+          0,
+          36
+        ]
+      ],
+      "bounds": [
+        -0.015,
+        -0.06,
+        -0.09,
+        0.015,
+        0.06,
+        0.09
+      ]
+    },
+    {
+      "id": 5,
+      "name": "Slide",
+      "off": 3280,
+      "len": 648,
+      "v": 24,
+      "i": 36,
+      "flags": 5,
+      "sub": [
+        [
+          0,
+          36
+        ]
+      ],
+      "bounds": [
+        -0.013,
+        -0.015,
+        -0.093,
+        0.013,
+        0.015,
+        0.093
+      ]
+    },
+    {
+      "id": 6,
+      "name": "Barrel",
+      "off": 3936,
+      "len": 648,
+      "v": 24,
+      "i": 36,
+      "flags": 5,
+      "sub": [
+        [
+          0,
+          36
+        ]
+      ],
+      "bounds": [
+        -0.006,
+        -0.006,
+        -0.057,
+        0.006,
+        0.006,
+        0.057
+      ]
+    },
+    {
+      "id": 7,
+      "name": "MagBody",
+      "off": 4592,
+      "len": 648,
+      "v": 24,
+      "i": 36,
+      "flags": 5,
+      "sub": [
+        [
+          0,
+          36
+        ]
+      ],
+      "bounds": [
+        -0.011,
+        -0.08,
+        -0.017,
+        0.011,
+        0.08,
+        0.017
+      ]
+    },
+    {
+      "id": 8,
+      "name": "Follower",
+      "off": 5248,
+      "len": 648,
+      "v": 24,
+      "i": 36,
+      "flags": 5,
+      "sub": [
+        [
+          0,
+          36
+        ]
+      ],
+      "bounds": [
+        -0.01,
+        -0.003,
+        -0.015,
+        0.01,
+        0.003,
+        0.015
+      ]
+    },
+    {
+      "id": 9,
+      "name": "TwoParts",
+      "off": 5904,
+      "len": 648,
+      "v": 24,
+      "i": 36,
+      "flags": 5,
+      "sub": [
+        [
+          0,
+          18
+        ],
+        [
+          18,
+          18
+        ]
+      ],
+      "bounds": [
+        -0.00495,
+        -0.00495,
+        -0.0095,
+        0.00495,
+        0.00495,
+        0.0095
+      ]
+    }
+  ],
+  "sounds": [
+    {
+      "id": "click",
+      "file": "sfx/click.wav"
+    }
+  ],
+  "items": [
+    {
+      "id": "PlainPistol",
+      "kind": "firearm_from_template",
+      "name": "Plain Pistol",
+      "nodes": [
+        {
+          "name": "Frame",
+          "mesh": 4,
+          "materials": [
+            "Polymer"
+          ]
+        }
+      ],
+      "firearm": {
+        "template": "G17Gen3"
+      }
+    }
+  ]
+}

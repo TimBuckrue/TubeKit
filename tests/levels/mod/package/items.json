@@ -1,0 +1,46 @@
+{
+ "format": "tubekit.items",
+ "version": 1,
+ "producer": "make_package",
+ "source": "TubeKit's level test",
+ "materials": [
+  {
+   "id": "Ground",
+   "color": [
+    0.42,
+    0.45,
+    0.38
+   ],
+   "roughness": 0.95
+  },
+  {
+   "id": "Concrete",
+   "color": [
+    0.62,
+    0.62,
+    0.6
+   ],
+   "roughness": 0.9
+  },
+  {
+   "id": "Steel",
+   "color": [
+    0.55,
+    0.57,
+    0.6
+   ],
+   "roughness": 0.35,
+   "metal": 1.0
+  },
+  {
+   "id": "Marker",
+   "color": [
+    0.9,
+    0.5,
+    0.1
+   ],
+   "roughness": 0.5
+  }
+ ],
+ "items": []
+}

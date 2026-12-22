@@ -1,0 +1,36 @@
+{
+  "format": "tubekit.template",
+  "version": 1,
+  "id": "SampleRound",
+  "contentId": "extref://footlong.base/SampleRound",
+  "kind": "round",
+  "objects": [
+    {"name": "SampleRound", "path": ""},
+    {"name": "Bullet_Live", "path": "Bullet_Live", "parent": "", "drawn": true, "box": {"center": [0, 0, 0.024], "size": [0.009, 0.009, 0.011]}},
+    {"name": "Case_Live", "path": "Case_Live", "parent": "", "drawn": true, "box": {"center": [0, 0, 0.0095], "size": [0.01, 0.01, 0.019]},
+     "colliders": [{"shape": "capsule", "center": [0, 0, 0.0095], "radius": 0.005, "height": 0.019, "axis": 2}]},
+    {"name": "Case_Spent", "path": "Case_Spent", "parent": "", "active": false, "box": {"center": [0, 0, 0.0095], "size": [0.01, 0.01, 0.019]}}
+  ],
+  "values": {
+    "mass": 0.012,
+    "round.projectiles": 1,
+    "round.velocity": 350.5,
+    "round.spread": 0,
+    "round.inaccuracy": 1,
+    "round.projectile.mass": 0.0075,
+    "round.projectile.diameter": 0.009,
+    "round.projectile.length": 0.0155
+  },
+  "round": {
+    "caliber": "extref://footlong.base/RoundType_Sample9",
+    "projectile": "extref://footlong.base/Projectile_Sample9",
+    "live": ["Bullet_Live", "Case_Live"],
+    "spent": ["Case_Spent"],
+    "liveBox": {"center": [0, 0, 0.01475], "size": [0.01, 0.01, 0.0295]},
+    "spentBox": {"center": [0, 0, 0.0095], "size": [0.01, 0.01, 0.019]},
+    "pressurePSI": 21000,
+    "recoilMultiplier": 1,
+    "damageMultiplier": 1,
+    "dragMultiplier": null
+  }
+}

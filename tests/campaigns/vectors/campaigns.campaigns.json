@@ -1,0 +1,209 @@
+{
+  "format": "tubekit.campaigns",
+  "version": 1,
+  "minReader": 1,
+  "producer": "written by hand",
+  "campaigns": [
+    "not an object",
+    {
+      "id": "bad id",
+      "name": "x",
+      "loadouts": [],
+      "stages": []
+    },
+    {
+      "id": "NoName",
+      "name": "",
+      "loadouts": [
+        {
+          "id": "Kit",
+          "name": "Kit"
+        }
+      ],
+      "stages": [
+        {
+          "level": "FLevel_Bunker1_UpperReach"
+        }
+      ]
+    },
+    {
+      "id": "Level0",
+      "name": "Level0 name",
+      "minPlayerLevel": 0,
+      "loadouts": [
+        {
+          "id": "Kit",
+          "name": "Kit"
+        }
+      ],
+      "stages": [
+        {
+          "level": "FLevel_Bunker1_UpperReach"
+        }
+      ]
+    },
+    {
+      "id": "Level31",
+      "name": "Level31 name",
+      "minPlayerLevel": 31,
+      "loadouts": [
+        {
+          "id": "Kit",
+          "name": "Kit"
+        }
+      ],
+      "stages": [
+        {
+          "level": "FLevel_Bunker1_UpperReach"
+        }
+      ]
+    },
+    {
+      "id": "Diff",
+      "name": "Diff name",
+      "difficulty": "brutal",
+      "loadouts": [
+        {
+          "id": "Kit",
+          "name": "Kit"
+        }
+      ],
+      "stages": [
+        {
+          "level": "FLevel_Bunker1_UpperReach"
+        }
+      ]
+    },
+    {
+      "id": "Seed",
+      "name": "Seed name",
+      "seed": 2147483647,
+      "loadouts": [
+        {
+          "id": "Kit",
+          "name": "Kit"
+        }
+      ],
+      "stages": [
+        {
+          "level": "FLevel_Bunker1_UpperReach"
+        }
+      ]
+    },
+    {
+      "id": "Empty",
+      "name": "Empty name",
+      "loadouts": [
+        {
+          "id": "Kit",
+          "name": "Kit"
+        }
+      ],
+      "stages": []
+    },
+    {
+      "id": "NoLoadouts",
+      "name": "NoLoadouts name",
+      "loadouts": [],
+      "stages": [
+        {
+          "level": "FLevel_Bunker1_UpperReach"
+        }
+      ]
+    },
+    {
+      "id": "Fine",
+      "name": "Fine name",
+      "color": "red",
+      "loadouts": [
+        {
+          "id": "Kit",
+          "name": "Kit"
+        }
+      ],
+      "stages": [
+        {
+          "level": "FLevel_Bunker1_UpperReach"
+        }
+      ]
+    },
+    {
+      "id": "Fine",
+      "name": "Fine name",
+      "loadouts": [
+        {
+          "id": "Kit",
+          "name": "Kit"
+        }
+      ],
+      "stages": [
+        {
+          "level": "FLevel_Bunker2_Offices"
+        }
+      ]
+    },
+    {
+      "id": "Thirteen",
+      "name": "Thirteen name",
+      "loadouts": [
+        {
+          "id": "K0",
+          "name": "K"
+        },
+        {
+          "id": "K1",
+          "name": "K"
+        },
+        {
+          "id": "K2",
+          "name": "K"
+        },
+        {
+          "id": "K3",
+          "name": "K"
+        },
+        {
+          "id": "K4",
+          "name": "K"
+        },
+        {
+          "id": "K5",
+          "name": "K"
+        },
+        {
+          "id": "K6",
+          "name": "K"
+        },
+        {
+          "id": "K7",
+          "name": "K"
+        },
+        {
+          "id": "K8",
+          "name": "K"
+        },
+        {
+          "id": "K9",
+          "name": "K"
+        },
+        {
+          "id": "K10",
+          "name": "K"
+        },
+        {
+          "id": "K11",
+          "name": "K"
+        },
+        {
+          "id": "K12",
+          "name": "K"
+        }
+      ],
+      "stages": [
+        {
+          "level": "FLevel_Bunker1_UpperReach"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,65 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!--
+    For Visual Studio, Rider, or "dotnet build" with a .NET SDK. It builds the same DLL as build.cmd, from the same
+    files, against the same references: the game's own assemblies (with its own mscorlib), BepInEx, HarmonyX, and the
+    TubeKit.dll installed in RETUBED. You do not need it: build.cmd needs only RETUBED.
+
+      dotnet build                      the developer build, to build\MyMod.dll
+      dotnet build -c Release           the players' build, to build\release\MyMod.dll (no SelfTest*.cs)
+
+    RETUBED's folder: "retubed" in tubekit.json is not read here. Set it below, or pass -p:RETUBED=D:\Games\RETUBED.
+    Before each build, TubeKit's tools write obj\ModInfo.cs and obj\AssemblyInfo.cs from tubekit.json.
+  -->
+  <PropertyGroup>
+    <RETUBED Condition="'$(RETUBED)' == ''">C:\RETUBED</RETUBED>
+    <TargetFramework>netstandard2.1</TargetFramework>
+    <AssemblyName>MyMod</AssemblyName>
+    <RootNamespace>MyMod</RootNamespace>
+    <LangVersion>9.0</LangVersion>
+    <Nullable>disable</Nullable>
+    <Deterministic>true</Deterministic>
+    <Optimize>true</Optimize>
+    <DebugType>none</DebugType>
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+    <GenerateDependencyFile>false</GenerateDependencyFile>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <DisableImplicitFrameworkReferences>true</DisableImplicitFrameworkReferences>
+    <NoStdLib>true</NoStdLib>
+    <NoWarn>$(NoWarn);CS1701;CS1702;MSB3277;MSB3246</NoWarn>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <OutputPath>build\</OutputPath>
+    <GameManaged>$([System.IO.Directory]::GetDirectories('$(RETUBED)\recompdata\game', '*_Data')[0])\Managed</GameManaged>
+    <BepInExCore>$(RETUBED)\recompdata\mods\BepInEx\core</BepInExCore>
+    <TubeKitTools Condition="'$(TubeKitTools)' == ''">$(TUBEKIT_TOOLS)</TubeKitTools>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(Configuration)' == 'Release'">
+    <DefineConstants>$(DefineConstants);RELEASE</DefineConstants>
+    <OutputPath>build\release\</OutputPath>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Include="src\**\*.cs" />
+    <Compile Remove="src\**\SelfTest*.cs" Condition="'$(Configuration)' == 'Release'" />
+    <Compile Include="obj\ModInfo.cs;obj\AssemblyInfo.cs" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- the game's assemblies, its mscorlib and netstandard among them -->
+    <Reference Include="$(GameManaged)\*.dll" Private="false" />
+    <Reference Include="$(BepInExCore)\BepInEx.dll" Private="false" />
+    <Reference Include="$(BepInExCore)\0Harmony.dll" Private="false" />
+    <TubeKitDll Include="$(RETUBED)\recompdata\mods\BepInEx\plugins\**\TubeKit.dll" />
+    <Reference Include="@(TubeKitDll)" Private="false" />
+  </ItemGroup>
+
+  <!-- obj\ModInfo.cs and obj\AssemblyInfo.cs from tubekit.json, by TubeKit's tools on RETUBED's Python -->
+  <Target Name="TubeKitGenerate" BeforeTargets="CoreCompile">
+    <ItemGroup>
+      <TubeKitPy Include="$(TubeKitTools)\tubekit.py" Condition="'$(TubeKitTools)' != ''" />
+      <TubeKitPy Include="$(RETUBED)\recompdata\mods\BepInEx\plugins\*\tools\tubekit.py" Condition="'$(TubeKitTools)' == ''" />
+    </ItemGroup>
+    <Error Condition="'@(TubeKitPy)' == ''" Text="TubeKit's tools were not found. Install TubeKit on RETUBED's Mods page, or set TUBEKIT_TOOLS." />
+    <Exec Command="&quot;$(RETUBED)\app\python\python.exe&quot; -E -s &quot;%(TubeKitPy.FullPath)&quot; generate --project &quot;$(MSBuildProjectDirectory)&quot;" />
+  </Target>
+</Project>

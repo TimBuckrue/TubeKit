@@ -1,0 +1,140 @@
+{
+ "error": null,
+ "messages": [
+  [
+   "error",
+   "campaign Lo, loadout Rich: price is Money only, like the game's own loadouts, so Meat, Mustard, and Metal cannot be part of it. Write the Money alone, such as \"price\": 1500. The loadout is left out."
+  ],
+  [
+   "error",
+   "campaign Lo, loadout Both: a loadout has items or randomized true, not both. The loadout is left out."
+  ],
+  [
+   "error",
+   "campaign Lo, loadout BadItem: items[0].item must name the mod's item as own:<id>, with letters, digits, and underscores. The loadout is left out."
+  ],
+  [
+   "error",
+   "campaign Lo, loadout BadPath: items[0].item must be a game item's content path, a content ID, or own:<id>. The loadout is left out."
+  ],
+  [
+   "error",
+   "campaign Lo, loadout BadId: items[0].item is not a content ID. The loadout is left out."
+  ],
+  [
+   "error",
+   "campaign Lo, loadout Zero: items[0].count must be a whole number from 1 to 99. The loadout is left out."
+  ],
+  [
+   "error",
+   "campaign Lo, loadout Hundred: items[0].count must be a whole number from 1 to 99. The loadout is left out."
+  ],
+  [
+   "error",
+   "campaign Lo, loadout NoName: name is missing. The loadout is left out."
+  ],
+  [
+   "error",
+   "campaign Lo, loadout Neg: price must be a whole number of Money from 0, such as 1500. The loadout is left out."
+  ],
+  [
+   "error",
+   "campaign Lo, loadout Frac: price must be a whole number of Money from 0, such as 1500. The loadout is left out."
+  ],
+  [
+   "error",
+   "campaign Lo, loadout PriceList: price must be a whole number of Money from 0, such as 1500. The loadout is left out."
+  ],
+  [
+   "error",
+   "campaign Lo, loadout MoneyObj: price must be a whole number of Money from 0, such as 1500. The loadout is left out."
+  ],
+  [
+   "error",
+   "campaign Lo: no loadout is left."
+  ],
+  [
+   "warning",
+   "campaign Lo2, loadout FLoadout_0_Scavenger: name is not read for a game loadout, so it is left out."
+  ],
+  [
+   "warning",
+   "campaign Lo2, loadout FLoadout_0_Scavenger: items is not read for a game loadout, so it is left out."
+  ],
+  [
+   "error",
+   "campaign Lo2, loadout FLoadout_0_Scavenger: it is in the list twice, so this one is left out."
+  ],
+  [
+   "error",
+   "campaign Lo2: loadouts[2]: game must be a game loadout's asset name, so it is left out."
+  ],
+  [
+   "error",
+   "campaign Lo2: loadouts[3]: id must be letters, digits, and underscores, so it is left out."
+  ],
+  [
+   "warning",
+   "campaign Lo2, loadout Keep: picture missing_pic.png was not found. The game's plain loadout picture is used."
+  ],
+  [
+   "warning",
+   "campaign Lo2, loadout Keep: items[0]: slot is not a field TubeKit reads, so it is left out."
+  ],
+  [
+   "warning",
+   "campaign Lo2, loadout Gif: picture kit.gif is not a PNG or JPG file. The game's plain loadout picture is used."
+  ],
+  [
+   "error",
+   "campaign Lo2: loadouts[6] must be an object, so it is left out."
+  ],
+  [
+   "error",
+   "campaign Lo2, loadout Meat: price is Money only, like the game's own loadouts, so Meat, Mustard, and Metal cannot be part of it. Write the Money alone, such as \"price\": 1500. The loadout is left out."
+  ],
+  [
+   "error",
+   "campaign Lo2, loadout FLoadout_1_Maintenance: price is Money only, like the game's own loadouts, so Meat, Mustard, and Metal cannot be part of it. Write the Money alone, such as \"price\": 1500. The loadout is left out."
+  ],
+  [
+   "error",
+   "campaign Lo2, loadout Text: price must be a whole number of Money from 0, such as 1500. The loadout is left out."
+  ],
+  [
+   "error",
+   "campaign Lo2, loadout Big: price must be a whole number of Money from 0, such as 1500. The loadout is left out."
+  ],
+  [
+   "error",
+   "campaign NoneLeft, loadout X: price is Money only, like the game's own loadouts, so Meat, Mustard, and Metal cannot be part of it. Write the Money alone, such as \"price\": 1500. The loadout is left out."
+  ],
+  [
+   "error",
+   "campaign NoneLeft: no loadout is left."
+  ]
+ ],
+ "valid": [
+  "Lo2"
+ ],
+ "invalid": [
+  "Lo",
+  "NoneLeft"
+ ],
+ "stages": [
+  [
+   {
+    "levels": [
+     "FLevel_Bunker1_UpperReach"
+    ],
+    "seed": null,
+    "extract": "container",
+    "next": 0,
+    "doorTo": null,
+    "doorCard": null,
+    "loot": null,
+    "enemies": null
+   }
+  ]
+ ]
+}

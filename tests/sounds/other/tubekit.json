@@ -1,0 +1,15 @@
+{
+  "guid": "tubekit.test.sounds.other",
+  "name": "TubeKit Sounds Other",
+  "version": "0.1.0",
+  "author": "TubeKit_Tests",
+  "namespace": "TubeKit_Tests",
+  "description": "A second mod for TubeKit's sounds test: two mods that replace the same sound, and a sounds.json beside the DLL. Developer use only.",
+  "retubed": "C:\\RETUBED",
+  "tubekit": "1.0.0",
+  "assembly": "TubeKitSoundsOther",
+  "package": {"name": "TubeKit_Sounds_Other", "files": []},
+  "bundles": ["sounds.json"],
+  "items": null,
+  "website": ""
+}

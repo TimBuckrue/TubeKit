@@ -1,0 +1,15 @@
+{
+ "format": "tubekit.origin",
+ "version": 1,
+ "producer": "tubekit_py 1.0.0",
+ "shippable": true,
+ "sources": [
+  {
+   "id": "mod",
+   "kind": "mod",
+   "own": true,
+   "what": "a first-game mod, OldPistol"
+  }
+ ],
+ "reason": "Every source is marked as the mod author's own work, so the author may ship it."
+}

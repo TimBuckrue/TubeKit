@@ -1,0 +1,65 @@
+{
+ "format": "tubekit.choices",
+ "version": 1,
+ "calibers": {
+  "18": {
+   "game": "RoundType_9x19mmParabellum",
+   "own": null,
+   "round": "Round_9x19mm_FMJ_115gr"
+  }
+ },
+ "fits": {
+  "39": {
+   "game": null,
+   "own": {
+    "id": "MagazineFit39",
+    "name": "OldPistol magazine",
+    "template": "RC_Magazine_GPistol_9mm_FullSize"
+   }
+  }
+ },
+ "items": {
+  "mod:OldPistol": {
+   "template": "G17Gen3",
+   "shotSoundFrom": null,
+   "mainGrip": "converted",
+   "parts": [
+    {
+     "role": "slide",
+     "node": "_Slide"
+    },
+    {
+     "role": "trigger",
+     "node": "Trigger",
+     "pivot": true
+    },
+    {
+     "role": "slideStop",
+     "node": "Catch",
+     "pivot": true
+    },
+    {
+     "role": "magazineCatch",
+     "node": "Release",
+     "pivot": true
+    }
+   ],
+   "points": {
+    "muzzle": "Point_Muzzle",
+    "well": "Well",
+    "action": "Action",
+    "mainGrip": "MainGrip",
+    "foreGrip": "MainGrip",
+    "rail:_RailMount": "Rail_RailMount"
+   }
+  },
+  "mod:OldPistolMagazine": {
+   "template": "GPistol_9mm_17rd_Magazine",
+   "fit": "own:MagazineFit39"
+  },
+  "mod:OldPistolRound": {
+   "template": "Round_9x19mm_FMJ_115gr",
+   "caliber": "RoundType_9x19mmParabellum"
+  }
+ }
+}

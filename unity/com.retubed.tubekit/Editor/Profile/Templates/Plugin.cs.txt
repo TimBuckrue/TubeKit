@@ -1,0 +1,89 @@
+//# TubeKit for Unity fills this template into src\Plugin.cs of a mod's build folder (ModSource.cs, and
+//# tests\tools\test_unity_templates.py the same way). Lines that start with //# are left out.
+//# Placeholders, each in double braces: NAMESPACE the mod's namespace, CLASS the plugin's class, and VENDO_BUTTONS, a
+//# line of its own that the profile's VendO buttons replace, one statement per line. A line that starts with //?levels
+//# or //?sounds is kept only for a mod with levels or sound replacements, one with //!sounds only without (ModSource.Fill).
+//# A part's TubeKit types and calls are named only on such lines, so a mod without the part loads on an older TubeKit.
+// The mod's plugin, written by TubeKit for Unity from the mod's profile at every build. Do not edit it: change the
+// profile. Its name, GUID, version, author, and the oldest TubeKit it needs come from tubekit.json through ModInfo,
+// which TubeKit's build writes into obj\ModInfo.cs.
+using System.Collections.Generic;
+using BepInEx;
+using TubeKit;
+
+namespace {{NAMESPACE}}
+{
+    [BepInPlugin(ModInfo.Guid, ModInfo.Name, ModInfo.Version)]
+    [BepInDependency(TubeKitInfo.Guid, ModInfo.TubeKit)]
+    public partial class {{CLASS}} : BaseUnityPlugin
+    {
+        internal TubeMod Mod;
+
+        /// <summary>The item package beside the DLL: items\items.json. Null for a mod of sound replacements alone.</summary>
+        internal ItemPackage Package;
+
+        /// <summary>The package's items in the VendO: every item with a VendO part.</summary>
+        internal IReadOnlyList<VendoItem> Listed = new VendoItem[0];
+
+//?levels         /// <summary>The levels made in the editor: items\levels.json. Null for a mod without levels.</summary>
+//?levels         internal LevelPackage Levels;
+//?levels
+        void Awake()
+        {
+            // TubeKit reads items\sounds.json, the profile's sound replacements, by itself here
+            Mod = TubeMod.Register(this);
+            // a mod of sound replacements alone ships no item package
+            if (System.IO.File.Exists(Mod.Paths.InPlugin("items/items.json"))) Package = Mod.Items.LoadPackage("items");
+//?levels             // the sandbox levels, in the Hub's sandbox panel
+//?levels             if (Package != null && Package.Status.IsAvailable && System.IO.File.Exists(Mod.Paths.InPlugin("items/levels.json")))
+//?levels             {
+//?levels                 try { AddLevels(); }
+//?levels                 catch (System.Exception e) { Mod.Log.Error(ModInfo.Name + " cannot add its levels: " + e.Message + " It needs TubeKit 1.0.0 or newer."); }
+//?levels             }
+#if !RELEASE
+            // the desktop self-test "items": src\SelfTestItems.cs, left out of the players' build
+            AddSelfTests();
+#endif
+            if (Package == null)
+            {
+//?sounds                 Mod.Log.Info(ModInfo.Name + " " + ModInfo.Version + ": no items, " + Mod.Sounds.All.Count + " sound replacements.");
+//!sounds                 Mod.Log.Info(ModInfo.Name + " " + ModInfo.Version + ": no items.");
+                AddButtons();
+                return;
+            }
+            if (!Package.Status.IsAvailable)
+            {
+                Mod.Log.Error(ModInfo.Name + " cannot read its items: " + Package.Status.Reason + " Install the mod again.");
+                return;
+            }
+            Listed = Mod.Vendo.AddPackage(Package);
+            // the sandbox levels' VendOs list every listed item. The Hub's and the Facility's list only those their Hub part sells
+            Mod.Log.Info(ModInfo.Name + " " + ModInfo.Version + ": " + Listed.Count + " of " + Package.Items.Count + " items in the VendO in sandbox levels.");
+            foreach (var skipped in Package.Skipped)
+                Mod.Log.Warning("Item " + skipped.Key + " was left out: " + skipped.Value);
+            AddButtons();
+        }
+
+//?levels         /// <summary>The levels of items\levels.json. A method of its own, so an older TubeKit without levels stops only here.</summary>
+//?levels         void AddLevels()
+//?levels         {
+//?levels             Levels = Mod.Levels.AddPackage(Package);
+//?levels         }
+//?levels
+        /// <summary>The profile's buttons on the VendO's main page, in its order.</summary>
+        void AddButtons()
+        {
+            {{VENDO_BUTTONS}}
+        }
+
+        /// <summary>The listed item with this ID, or null.</summary>
+        VendoItem ListedItem(string id)
+        {
+            foreach (var item in Listed)
+                if (item.Definition.Id == id) return item;
+            return null;
+        }
+
+        partial void AddSelfTests();
+    }
+}

@@ -1,0 +1,12 @@
+{
+  "package": "ok",
+  "items": [
+    "TestCube",
+    "TestRailBlock",
+    "OwnHot9",
+    "OwnMag",
+    "OwnPistol"
+  ],
+  "skipped": {},
+  "warnings": 0
+}

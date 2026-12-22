@@ -1,0 +1,72 @@
+{
+  "format": "tubekit.campaigns",
+  "version": 1,
+  "minReader": 1,
+  "producer": "written by hand",
+  "campaigns": [
+    {
+      "id": "Pics",
+      "name": "Pics name",
+      "banner": "missing_banner.png",
+      "loadouts": [
+        {
+          "id": "Kit",
+          "name": "Kit"
+        }
+      ],
+      "stages": [
+        {
+          "level": "FLevel_Bunker1_UpperReach"
+        }
+      ]
+    },
+    {
+      "id": "Bmp",
+      "name": "Bmp name",
+      "banner": "banner.bmp",
+      "loadouts": [
+        {
+          "id": "Kit",
+          "name": "Kit"
+        }
+      ],
+      "stages": [
+        {
+          "level": "FLevel_Bunker1_UpperReach"
+        }
+      ]
+    },
+    {
+      "id": "Up",
+      "name": "Up name",
+      "banner": "../banner.png",
+      "loadouts": [
+        {
+          "id": "Kit",
+          "name": "Kit"
+        }
+      ],
+      "stages": [
+        {
+          "level": "FLevel_Bunker1_UpperReach"
+        }
+      ]
+    },
+    {
+      "id": "Ok",
+      "name": "Ok name",
+      "banner": "banner.jpg",
+      "loadouts": [
+        {
+          "id": "Kit",
+          "name": "Kit"
+        }
+      ],
+      "stages": [
+        {
+          "level": "FLevel_Bunker1_UpperReach"
+        }
+      ]
+    }
+  ]
+}

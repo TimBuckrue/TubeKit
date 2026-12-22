@@ -1,0 +1,407 @@
+//# TubeKit for Unity fills this template into src\SelfTestItems.cs of a mod's build folder (ModSource.cs, and
+//# tests\tools\test_unity_templates.py the same way). Lines that start with //# are left out.
+//# Placeholders, each in double braces: NAMESPACE the mod's namespace, CLASS the plugin's class. Nothing else. A line
+//# that starts with //?buttons, //?guns, //?hands, //?levels, or //?sounds is kept only for a mod with that part, one
+//# with //!sounds only without (ModSource.Fill). SelfTestButtons.cs, SelfTestGuns.cs, SelfTestHands.cs, and
+//# SelfTestLevels.cs are written only for a mod with the part.
+// The mod's desktop self-test, suite "items", written by TubeKit for Unity from the mod's profile at every build. Files
+// named SelfTest*.cs are left out of the players' build, so nothing here ships. Test in Game in the TubeKit window runs
+// it, or "tubekit.py test --suite items" in the build folder.
+//
+// For every item the package lists in the VendO, read from the loaded package (PackageItem, its ItemSpec):
+//   - it is in the VendO's list (VendoItem.Status)
+//   - it spawns through the game's spawning as the VendO does (SelfTestRun.Spawn), and a prop or an attachment is a
+//     TubeKit item
+//   - it stays above the ground and comes to rest within 6 seconds. A round is held still instead (Arms.Steady), since
+//     a round rolls
+//   - an attachment goes on a rail of a game M4A1 spawned for the test and comes off again, by the game's own fit
+//     (Attachment.TryAttach and Detach, as TubeKit's own items test does it)
+//   - each toggle flips on and off (BuiltItem.SetToggle and IsOn), with the nodes it shows and their lights
+//   - pictures as the game draws them (SelfTestRun.Picture, items_<name>.png in the test's out folder): <id> once it
+//     rests, with the check that it is not black, <id>_mounted while on the rail, <id>_<toggle>_on while each toggle
+//     is on. A picture that cannot be taken is one log line, never a failed check.
+// Before the Indoor Range loads, each grab point the package shapes is shown with each hand and pictured in the Hub:
+// src\SelfTestHands.cs. Rounds, magazines, and guns made from a game item are fired after the items: src\SelfTestGuns.cs.
+// The levels made in the editor are loaded first, from the Hub: src\SelfTestLevels.cs. The profile's VendO buttons are
+// looked for in the Hub, then shown and pressed in the Indoor Range: src\SelfTestButtons.cs.
+// Then Clear Everything takes every spawned item. Every check names the item's ID. Nothing here saves the game.
+// The game's classes are named only for the player's head and the gun's rails: TubeKit has no call for those.
+using System;
+using System.Collections;
+using System.Collections.Generic;
+using System.Linq;
+using Footlong;
+using TubeKit;
+using UnityEngine;
+
+namespace {{NAMESPACE}}
+{
+    public partial class {{CLASS}}
+    {
+        partial void AddSelfTests()
+        {
+            int n = Package != null && Package.Status.IsAvailable ? Package.Items.Count : 0;
+            // a round, a magazine, or a gun is also fired, from a gun and a magazine spawned for it
+            int fired = Package != null && Package.Status.IsAvailable ? Package.Items.Count(i => i.TemplateId != null) : 0;
+            // and each shaped grab point is shown with each hand (SelfTestHands.cs)
+            float limit = 900f + 120f * n + 300f * fired;
+//?hands             limit += ItemsSuite.HandsSeconds;
+//?levels             limit += ItemsSuite.LevelsSeconds(this);
+//?buttons             limit += ItemsSuite.ButtonsSeconds;
+            Mod.SelfTest.Suite("items", run => new ItemsSuite(this, run).Run(), new SelfTestOptions { TimeLimitSeconds = limit });
+        }
+
+        sealed partial class ItemsSuite
+        {
+            const string Level = "extref://footlong.base/Scene/Sandbox_IndoorRange";
+            const string GunId = "extref://footlong.base/M4A1";
+            const float RestSeconds = 6f;
+
+            readonly {{CLASS}} owner;
+            readonly SelfTestRun run;
+            readonly List<GameObject> made = new List<GameObject>();
+            GameObject gun;
+            bool gunTried;
+            float shotBrightness = -1f;
+            Vector3 front, fwd, right;
+
+            internal ItemsSuite({{CLASS}} owner, SelfTestRun run)
+            {
+                this.owner = owner;
+                this.run = run;
+            }
+
+            /// <summary>
+            /// The profile's sound replacements, as TubeKit read them from items\sounds.json: a mistake is a failed check.
+            /// The test runs without the game's sound, so whether the game has each sound stays unchecked here: TubeKit
+            /// checks it when the game runs with sound, and the mod's log says so.
+            /// </summary>
+            IEnumerator Sounds()
+            {
+//?sounds                 var all = owner.Mod.Sounds.All;
+//?sounds                 if (all.Count == 0) yield break;
+//?sounds                 run.Stage("the sound replacements", 30f);
+//?sounds                 run.Check("TubeKit's sound replacement works on this game build", TubeFeatures.Sounds.IsAvailable, TubeFeatures.Sounds.ToString());
+//?sounds                 float t0 = Time.realtimeSinceStartup;
+//?sounds                 while (Time.realtimeSinceStartup - t0 < 3f) yield return null;
+//?sounds                 foreach (var s in all)
+//?sounds                 {
+//?sounds                     if (s.Status.State == FeatureState.Waiting)
+//?sounds                         run.Log(s.Definition.Sound + ": read. Whether the game has it is checked when the game runs with sound");
+//?sounds                     else
+//?sounds                         run.Check(s.Definition.Sound + ": read and usable", s.Status.State != FeatureState.Unavailable, s.Status.ToString());
+//?sounds                 }
+//!sounds                 yield break;
+            }
+
+            internal IEnumerator Run()
+            {
+                var pack = owner.Package;
+                yield return Sounds();
+                if (pack == null)
+                {
+                    run.Log("the mod ships no items: only its sound replacements are checked");
+                    yield break;
+                }
+                run.Stage("the item package", 30f);
+                run.Check("TubeKit's items work on this game build", TubeFeatures.Items.IsAvailable, TubeFeatures.Items.ToString());
+                run.Check("the item package was read", pack.Status.IsAvailable, pack.Status.ToString());
+                if (!pack.Status.IsAvailable) yield break;
+                run.Check("no item was left out", pack.Skipped.Count == 0, string.Join("; ", pack.Skipped.Select(kv => kv.Key + ": " + kv.Value)));
+//?levels                 // the levels made in the editor, from the Hub where the suite starts (SelfTestLevels.cs)
+//?levels                 yield return run.Guard("the levels", LevelsEverything());
+//?levels                 if (pack.Items.Count == 0 && pack.Skipped.Count == 0 && owner.Levels != null)
+//?levels                 {
+//?levels                     run.Log("the mod ships no items: only its levels are checked");
+//?levels                     yield break;
+//?levels                 }
+                var items = pack.Items.Where(i => i.Vendo != null).ToList();
+                run.Check("the package lists its items in the VendO", items.Count > 0 && owner.Listed.Count == items.Count,
+                          $"{items.Count} with a VendO part, {owner.Listed.Count} listed");
+                if (items.Count == 0) yield break;
+//?guns                 // rounds, magazines, and guns need TubeKit's features for them: without one, the test stops here
+//?guns                 if (!KindsWork(items)) yield break;
+
+//?hands                 // the hands on each shaped grab point, in the Hub where the suite starts (SelfTestHands.cs)
+//?hands                 yield return run.Guard("hand shapes", HandsEverything(items));
+//?buttons                 // the profile's VendO buttons on the Hub's VendO (SelfTestButtons.cs)
+//?buttons                 yield return run.Guard("the VendO buttons in the Hub", ButtonsInHub());
+
+                run.Stage("loading the Indoor Range", 360f);
+                int failedBefore = run.Failed;
+                yield return run.LoadLevel(Level, 300f);
+                bool there = TubeGame.CurrentScene != null && TubeGame.CurrentScene.ContentId == Level;
+                if (!there)
+                {
+                    if (run.Failed == failedBefore) run.Check("the Indoor Range is loaded", false, TubeGame.CurrentScene?.ToString());
+                    yield break;
+                }
+                var head = Singleton<Player>.I != null ? Singleton<Player>.I.Head : null;
+                fwd = head != null ? Vector3.ProjectOnPlane(head.forward, Vector3.up).normalized : Vector3.forward;
+                if (fwd.sqrMagnitude < 0.5f) fwd = Vector3.forward;
+                right = Vector3.Cross(Vector3.up, fwd);
+                front = (head != null ? head.position : Vector3.up * 1.5f) + fwd * 0.8f;
+
+                run.Stage("the VendO's list", 60f);
+                yield return Until(() => items.All(i => Handle(i) != null && Handle(i).Status.IsAvailable), 30f);
+                foreach (var item in items)
+                {
+                    var v = Handle(item);
+                    run.Check(item.Id + ": in the VendO's list", v != null && v.Status.IsAvailable, v == null ? "no VendO entry" : v.Status.ToString());
+                }
+//?buttons                 // the profile's VendO buttons on the range's VendO, each pressed (SelfTestButtons.cs)
+//?buttons                 yield return run.Guard("the VendO buttons", ButtonsInRange());
+
+                for (int k = 0; k < items.Count; k++)
+                {
+                    var item = items[k];
+                    // a row of five across the view, the next row further away
+                    var at = front + right * ((k % 5 - 2) * 0.45f) + fwd * (k / 5 * 0.45f) + Vector3.up * 0.3f;
+                    run.Stage(item.Id, 240f);
+                    yield return run.Guard(item.Id + ": its checks", OneItem(item, at));
+                }
+
+//?guns                 // rounds, magazines, and guns: fired at one place in front of the player, below the row (SelfTestGuns.cs)
+//?guns                 yield return FireEverything(items);
+
+                run.Stage("Clear Everything", 60f);
+                run.ClearEverything();
+                yield return null;
+                yield return null;
+                yield return run.WaitGame(0.5f);
+                int left = made.Count(g => g != null) + (gun != null ? 1 : 0);
+                int live = items.Sum(i => Handle(i) != null ? Handle(i).Live.Count(g => g != null) : 0);
+                run.Check("Clear Everything removes every spawned item", left == 0 && live == 0, $"{left} object(s) left, {live} listed as live");
+            }
+
+            IEnumerator OneItem(PackageItem item, Vector3 at)
+            {
+                string id = item.Id;
+                var v = Handle(item);
+                GameObject go = null;
+                yield return run.Spawn(item.ContentId, at, g => go = g, 60f);
+                made.Add(go);
+                // a round, a magazine, or a gun is a copy of a game item (its template), which the game spawns as its own
+                bool fromTemplate = item.TemplateId != null;
+                if (fromTemplate)
+                    run.Check(id + ": spawns through the VendO's spawning, made from " + item.TemplateId, go != null && go.activeInHierarchy,
+                              go == null ? "nothing was made (see the log)" : go.name);
+                else
+                    run.Check(id + ": spawns through the VendO's spawning", go != null && v != null && v.Live.Contains(go),
+                              go == null ? "nothing was made (see the log)" : go.name);
+                if (go == null) yield break;
+                var built = fromTemplate ? null : Built(go);
+                if (!fromTemplate)
+                    run.Check(id + ": exists in the level as a TubeKit item", go.activeInHierarchy && built != null && built.Spec != null,
+                              $"{go.name}, active {go.activeInHierarchy}, TubeKit item {built != null}");
+
+                // it falls, lands, and lies still. A round rolls, so it is held still where it spawned instead
+                bool rolls = item.Kind == ItemKind.Round;
+                if (rolls)
+                {
+                    run.Arms.Steady(go);
+                    yield return run.WaitGame(0.5f);
+                }
+                var body = go.GetComponent<Rigidbody>();
+                float startY = go.transform.position.y, moved = -1f;
+                bool rested = rolls;
+                for (int i = 0; !rolls && i < RestSeconds * 4f && go != null; i++)
+                {
+                    var before = go.transform.position;
+                    yield return run.WaitGame(0.25f);
+                    if (go == null) break;
+                    moved = Vector3.Distance(before, go.transform.position);
+                    bool still = body == null || body.isKinematic || body.IsSleeping() || body.linearVelocity.magnitude < 0.05f;
+                    if (i >= 3 && moved < 0.002f && still)
+                    {
+                        rested = true;
+                        break;
+                    }
+                }
+                run.Check(id + ": stays above the ground", go != null && go.transform.position.y > startY - 3f,
+                          go == null ? "the item is gone" : $"{startY - go.transform.position.y:F2} m below where it spawned");
+                if (!rolls)
+                    run.Check(id + ": comes to rest within " + RestSeconds + " s", go != null && rested,
+                              go == null ? "the item is gone" : $"moved {moved * 1000f:F1} mm in the last 0.25 s");
+                if (go == null) yield break;
+
+                // the picture as the game draws it: from the player's side, a little to the right and above
+                yield return Picture(id, go, -fwd + right * 0.3f + Vector3.up * 0.4f);
+                if (shotBrightness >= 0f)
+                    run.Check(id + ": its picture is not black", shotBrightness > 3f, $"brightness {shotBrightness:F1} of 255");
+                else run.Log($"{id}: no picture was taken, so its brightness is not checked.");
+                if (built == null) yield break;
+                var spec = built.Spec;
+
+                if (item.Kind == ItemKind.Attachment)
+                    yield return OnRail(id, go, built, spec);
+
+                foreach (var t in spec.Toggles)
+                    yield return Toggle(id, built, spec, t.Name);
+                foreach (var nd in spec.Nodes.Where(n => n.Light != null && !Switched(spec, n)))
+                {
+                    var l = built.Node(nd.Name) != null ? built.Node(nd.Name).GetComponent<Light>() : null;
+                    run.Check($"{id}: the light on {nd.Name} shines", l != null && l.isActiveAndEnabled && l.intensity > 0f,
+                              l == null ? "no light" : $"enabled {l.isActiveAndEnabled}, intensity {l.intensity}");
+                }
+            }
+
+            IEnumerator OnRail(string id, GameObject go, BuiltItem built, ItemSpec spec)
+            {
+                var mounts = spec.Attachment != null && spec.Attachment.Mounts != null && spec.Attachment.Mounts.Count > 0
+                    ? spec.Attachment.Mounts.ToList() : new List<string> { MountTypes.Picatinny };
+                if (!gunTried)
+                {
+                    gunTried = true;
+                    yield return run.Spawn(GunId, front - right * 1.5f + Vector3.up * 0.4f, g => gun = g, 60f);
+                    var gb = gun != null ? gun.GetComponent<Rigidbody>() : null;
+                    if (gb != null) gb.isKinematic = true;
+                    run.Check("a game M4A1 spawned for the rail checks", gun != null, gun == null ? "no gun (see the log)" : gun.name);
+                }
+                if (gun == null) yield break;
+                var mount = FindMount(gun, mounts);
+                if (mount == null)
+                {
+                    run.Log($"{id}: the M4A1 has no rail of the mounts it fits ({string.Join(", ", mounts)}). Its rail checks are left out.");
+                    yield break;
+                }
+                var att = go.GetComponent<Attachment>();
+                run.Check(id + ": is an attachment of the game", att != null);
+                if (att == null) yield break;
+
+                bool on = false;
+                var mt = mount.transform;
+                var rb = go.GetComponent<Rigidbody>();
+                go.transform.SetPositionAndRotation(mt.position + mt.up * 0.003f, mt.rotation);
+                if (rb != null) { rb.position = go.transform.position; rb.rotation = go.transform.rotation; }
+                Physics.SyncTransforms();
+                try { on = att.TryAttach(mount); } catch (Exception e) { run.Log(id + ": TryAttach: " + e.Message); }
+                yield return null;
+                yield return null;
+                run.Check(id + ": goes on a rail of a game M4A1", on && att.Attached && att.AttachedMount == mount && built.IsAttached,
+                          $"TryAttach {on}, attached {att.Attached}, TubeKit says attached {built.IsAttached}, rail {mount.name}");
+                // on the rail, from the gun's side and a little above, framed on the attachment
+                if (att.Attached) yield return Picture(id + "_mounted", go, mt.right + Vector3.up * 0.35f);
+
+                bool off = false;
+                try { off = att.Detach(); } catch (Exception e) { run.Log(id + ": Detach: " + e.Message); }
+                yield return null;
+                yield return null;
+                run.Check(id + ": comes off the rail", off && !att.Attached && !built.IsAttached,
+                          $"Detach {off}, attached {att.Attached}, TubeKit says attached {built.IsAttached}");
+            }
+
+            IEnumerator Toggle(string id, BuiltItem built, ItemSpec spec, string toggle)
+            {
+                bool was = built.IsOn(toggle);
+                var shown = spec.Nodes.Where(n => n.ShowWhen == toggle).ToList();
+                built.SetToggle(toggle, true);
+                yield return null;
+                run.Check($"{id}: the toggle {toggle} turns on", built.IsOn(toggle));
+                foreach (var nd in shown) CheckShown(id, built, nd, toggle, true);
+                if (built.IsOn(toggle)) yield return Picture($"{id}_{toggle}_on", built.Root, -fwd + right * 0.3f + Vector3.up * 0.4f);
+                built.SetToggle(toggle, false);
+                yield return null;
+                run.Check($"{id}: the toggle {toggle} turns off", !built.IsOn(toggle));
+                foreach (var nd in shown) CheckShown(id, built, nd, toggle, false);
+                built.SetToggle(toggle, was);
+                yield return null;
+            }
+
+            void CheckShown(string id, BuiltItem built, ItemNode nd, string toggle, bool on)
+            {
+                var tr = built.Node(nd.Name);
+                bool active = tr != null && tr.gameObject.activeInHierarchy;
+                run.Check($"{id}: {nd.Name} {(on ? "shows" : "hides")} while {toggle} is {(on ? "on" : "off")}", tr != null && active == on,
+                          tr == null ? "no such node" : $"active {active}");
+                if (nd.Light == null) return;
+                var l = tr != null ? tr.GetComponent<Light>() : null;
+                bool lit = l != null && l.isActiveAndEnabled && l.intensity > 0f;
+                run.Check($"{id}: the light on {nd.Name} is {(on ? "on" : "off")} while {toggle} is {(on ? "on" : "off")}", l != null && lit == on,
+                          l == null ? "no light" : $"enabled {l.isActiveAndEnabled}, intensity {l.intensity}");
+            }
+
+            /// <summary>a node shown only by a toggle: its own showWhen or one of its parents'</summary>
+            static bool Switched(ItemSpec spec, ItemNode node)
+            {
+                for (int depth = 0; node != null && depth < 64; depth++)
+                {
+                    if (!string.IsNullOrEmpty(node.ShowWhen)) return true;
+                    string parent = node.Parent;
+                    node = string.IsNullOrEmpty(parent) ? null : spec.Nodes.FirstOrDefault(n => n.Name == parent);
+                }
+                return false;
+            }
+
+            VendoItem Handle(PackageItem item)
+            {
+                return owner.Listed.FirstOrDefault(v => v.Definition == item.Vendo) ?? owner.Listed.FirstOrDefault(v => v.ContentId == item.ContentId);
+            }
+
+            BuiltItem Built(GameObject go)
+            {
+                return owner.Mod.Items.Live.FirstOrDefault(b => b != null && b.Root == go);
+            }
+
+            static AttachmentMount FindMount(GameObject gun, List<string> mountIds)
+            {
+                var rails = gun.GetComponentsInChildren<AttachmentMount>(true)
+                    .Where(m => m.Mounts.Any(x => x.IsRail && x.MountType != null && mountIds.Contains(x.MountType.RefId.RefId))).ToList();
+                return rails.FirstOrDefault(m => m.name.Contains("HandguardRailTop")) ?? rails.FirstOrDefault();
+            }
+
+            /// <summary>
+            /// SelfTestRun.Picture of an object: from about twice its size away (at least 0.3 m) along a direction,
+            /// toward the middle of what it draws. A picture that cannot be taken is one log line, never a failed
+            /// check: shotBrightness is then -1, else run.LastPictureBrightness.
+            /// </summary>
+            IEnumerator Picture(string name, GameObject go, Vector3 direction)
+            {
+                shotBrightness = -1f;
+                if (go == null || !DrawnBounds(go, out var b))
+                {
+                    run.Log($"picture {name}: nothing is drawn, so no picture was taken.");
+                    yield break;
+                }
+                float size = Mathf.Max(b.size.x, Mathf.Max(b.size.y, b.size.z));
+                var from = b.center + direction.normalized * Mathf.Max(0.3f, 2f * size);
+                var part = run.Picture(name, from, b.center);
+                while (true)
+                {
+                    object step;
+                    try
+                    {
+                        if (!part.MoveNext()) break;
+                        step = part.Current;
+                    }
+                    catch (Exception e)
+                    {
+                        run.Log($"picture {name} failed: {e.Message}");
+                        yield break;
+                    }
+                    yield return step;
+                }
+                shotBrightness = run.LastPictureBrightness;
+            }
+
+            static bool DrawnBounds(GameObject go, out Bounds bounds)
+            {
+                bounds = default;
+                bool any = false;
+                foreach (var r in go.GetComponentsInChildren<Renderer>())
+                {
+                    if (r == null || !r.enabled || !r.gameObject.activeInHierarchy) continue;
+                    if (!any) { bounds = r.bounds; any = true; }
+                    else bounds.Encapsulate(r.bounds);
+                }
+                return any;
+            }
+
+            static IEnumerator Until(Func<bool> done, float seconds)
+            {
+                float until = Time.realtimeSinceStartup + seconds;
+                while (!done() && Time.realtimeSinceStartup < until) yield return null;
+            }
+        }
+    }
+}

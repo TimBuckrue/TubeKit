@@ -1,0 +1,81 @@
+//# TubeKit for Unity fills this template into src\SelfTestButtons.cs of a mod's build folder (ModSource.cs, and
+//# tests\tools\test_unity_templates.py the same way), only for a mod whose profile has VendO buttons. Lines that start
+//# with //# are left out. Placeholders, each in double braces: NAMESPACE the mod's namespace, CLASS the plugin's class.
+//# Nothing else.
+// The mod's desktop self-test for the profile's VendO buttons: a part of the suite "items" (SelfTestItems.cs), written by
+// TubeKit for Unity at every build. Files named SelfTest*.cs are left out of the players' build, so nothing here ships.
+//
+// For every button the plugin added (ModVendo.Buttons), on the VendO's main page as the player sees it:
+//   - in the Hub, where the suite starts: a button with Sandbox Only off is on the page, one with it on is not
+//   - in the Indoor Range: every button is on the page. Pressed as a hand presses it (SelfTestRun.PressVendoButton),
+//     it does what it says, and the VendO shows SPAWNR, where an item or a folder opens
+// It calls only TubeKit.
+using System.Collections;
+using System.Linq;
+using TubeKit;
+using UnityEngine;
+
+namespace {{NAMESPACE}}
+{
+    public partial class {{CLASS}}
+    {
+        sealed partial class ItemsSuite
+        {
+            /// <summary>The time the buttons may take, in the Hub and in the Indoor Range.</summary>
+            internal const float ButtonsSeconds = 300f;
+
+            /// <summary>The longest wait for a VendO to show the buttons, in real seconds.</summary>
+            const float ButtonWait = 20f;
+
+            /// <summary>In the Hub: a button with Sandbox Only off is shown, one with it on is not.</summary>
+            IEnumerator ButtonsInHub()
+            {
+                var buttons = owner.Mod.Vendo.Buttons;
+                if (buttons.Count == 0) yield break;
+                run.Stage("the VendO buttons in the Hub", 60f);
+                yield return run.WaitForHub();
+                // TubeKit's VendO module starts with the game, and the Hub's VendO builds its main page a moment after the
+                // Hub is there: a few seconds, longer while a button that shows in the Hub is not on it yet
+                yield return run.WaitGame(3f);
+                yield return Until(() => buttons.All(b => b.Status.State != FeatureState.Waiting)
+                                         && buttons.Where(b => !b.Definition.SandboxOnly).All(b => b.ShownIn > 0), ButtonWait);
+                if (!run.Check("the profile's VendO buttons are ready", buttons.All(b => b.Status.State != FeatureState.Waiting),
+                               string.Join(", ", buttons.Select(b => b.Definition.Name + ": " + b.Status))))
+                    yield break;
+                run.Log("the Hub's VendO shows " + (run.VendoCurrentApp() ?? "nothing yet"));
+                foreach (var b in buttons)
+                {
+                    string name = b.Definition.Name;
+                    if (b.Definition.SandboxOnly)
+                        run.Check($"the VendO button {name} is not in the Hub, as Sandbox Only says", !run.VendoButtonShown(b) && b.ShownIn == 0,
+                                  $"{b.Status}, shown in {b.ShownIn}");
+                    else
+                        run.Check($"the VendO button {name} is in the Hub", run.VendoButtonShown(b) && b.Status.IsAvailable && b.ShownIn > 0,
+                                  $"{b.Status}, shown in {b.ShownIn}");
+                }
+            }
+
+            /// <summary>In the Indoor Range: every button is shown, and a press opens SPAWNR on what it names.</summary>
+            IEnumerator ButtonsInRange()
+            {
+                var buttons = owner.Mod.Vendo.Buttons;
+                if (buttons.Count == 0) yield break;
+                run.Stage("the VendO buttons", 60f + 60f * buttons.Count);
+                yield return Until(() => buttons.All(b => b.ShownIn > 0), ButtonWait);
+                foreach (var b in buttons)
+                {
+                    string name = b.Definition.Name;
+                    if (!run.Check($"the VendO button {name} is on the VendO's main page", run.VendoButtonShown(b) && b.Status.IsAvailable && b.ShownIn > 0,
+                                   $"{b.Status}, shown in {b.ShownIn}"))
+                        continue;
+                    int was = b.Presses;
+                    // its own check: the VendO button <name> did what it says
+                    yield return run.PressVendoButton(b);
+                    string app = run.VendoCurrentApp();
+                    run.Check($"the VendO button {name} opens SPAWNR", b.Presses == was + 1 && app == "Spawnr",
+                              $"{b.Presses - was} press(es), the VendO shows {app ?? "nothing"}");
+                }
+            }
+        }
+    }
+}

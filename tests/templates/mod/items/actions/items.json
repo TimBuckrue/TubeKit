@@ -1,0 +1,127 @@
+{
+  "format": "tubekit.items",
+  "version": 2,
+  "minReader": 1,
+  "producer": "written by hand",
+  "source": "TubeKit's test mod: a gun on each kind of action that does not load itself, its moving parts drawn by boxes bound by role, the rest the template's",
+  "materials": [
+    { "id": "Orange", "color": [0.95, 0.45, 0.1], "roughness": 0.6 },
+    { "id": "Red", "color": [0.85, 0.12, 0.1], "roughness": 0.5 },
+    { "id": "Yellow", "color": [0.95, 0.85, 0.15], "roughness": 0.5 },
+    { "id": "Blue", "color": [0.15, 0.35, 0.9], "roughness": 0.5 },
+    { "id": "Teal", "color": [0.1, 0.55, 0.55], "roughness": 0.5 }
+  ],
+  "items": [
+    {
+      "id": "TestPumpGun",
+      "kind": "firearm_from_template",
+      "name": "Test pump gun",
+      "nodes": [
+        { "name": "Badge", "primitive": "cube", "materials": ["Teal"], "pos": [0.03, 0, 0], "scale": [0.004, 0.02, 0.04] },
+        { "name": "ForeEnd", "primitive": "cube", "materials": ["Orange"], "pos": [0, -0.03, 0.28], "scale": [0.045, 0.04, 0.16] }
+      ],
+      "firearm": {
+        "template": "Model37",
+        "parts": [ { "role": "slide", "node": "ForeEnd" } ],
+        "hideTemplate": "bound",
+        "colliders": "template"
+      },
+      "vendo": { "description": "A pump gun on the Model37, its fore-end and carrier drawn by a box. For TubeKit's tests." }
+    },
+    {
+      "id": "TestBoltRifle",
+      "kind": "firearm_from_template",
+      "name": "Test bolt rifle",
+      "nodes": [
+        { "name": "Badge", "primitive": "cube", "materials": ["Teal"], "pos": [0.03, 0, 0], "scale": [0.004, 0.02, 0.04] },
+        { "name": "BoltBox", "primitive": "cube", "materials": ["Orange"], "pos": [0, 0.02, -0.05], "scale": [0.02, 0.02, 0.12] },
+        { "name": "TriggerBox", "primitive": "cube", "materials": ["Red"], "pos": [0, -0.04, -0.06], "scale": [0.006, 0.025, 0.006] }
+      ],
+      "firearm": {
+        "template": "M24A1",
+        "parts": [
+          { "role": "bolt", "node": "BoltBox" },
+          { "role": "trigger", "node": "TriggerBox" }
+        ],
+        "hideTemplate": "bound",
+        "colliders": "template",
+        "recoilFactor": 0.9
+      },
+      "vendo": { "description": "A bolt action on the M24A1, its bolt and trigger drawn by boxes. For TubeKit's tests." }
+    },
+    {
+      "id": "TestBreakShotgun",
+      "kind": "firearm_from_template",
+      "name": "Test break shotgun",
+      "nodes": [
+        { "name": "Badge", "primitive": "cube", "materials": ["Teal"], "pos": [0.03, 0, 0], "scale": [0.004, 0.02, 0.04] },
+        { "name": "BarrelBox", "primitive": "cube", "materials": ["Orange"], "pos": [0, 0.02, 0.3], "scale": [0.025, 0.025, 0.5] }
+      ],
+      "firearm": {
+        "template": "ThrowbackSingleShotgun_12Gauge",
+        "parts": [ { "role": "barrel", "node": "BarrelBox" } ],
+        "hideTemplate": "bound",
+        "colliders": "template"
+      },
+      "vendo": { "description": "A break action on the single-barreled shotgun, its barrel drawn by a box. For TubeKit's tests." }
+    },
+    {
+      "id": "TestDoubleShotgun",
+      "kind": "firearm_from_template",
+      "name": "Test double shotgun",
+      "nodes": [
+        { "name": "Badge", "primitive": "cube", "materials": ["Teal"], "pos": [0.03, 0, 0], "scale": [0.004, 0.02, 0.04] },
+        { "name": "BarrelsBox", "primitive": "cube", "materials": ["Orange"], "pos": [0, 0.02, 0.25], "scale": [0.05, 0.025, 0.4] }
+      ],
+      "firearm": {
+        "template": "CoachGun12g",
+        "parts": [ { "role": "barrel", "node": "BarrelsBox" } ],
+        "hideTemplate": "bound",
+        "colliders": "template"
+      },
+      "vendo": { "description": "A break action on the coach gun, its two barrels drawn by a box. For TubeKit's tests." }
+    },
+    {
+      "id": "TestRollingBlock",
+      "kind": "firearm_from_template",
+      "name": "Test rolling block",
+      "nodes": [
+        { "name": "Badge", "primitive": "cube", "materials": ["Teal"], "pos": [0.03, 0, 0], "scale": [0.004, 0.02, 0.04] },
+        { "name": "BlockBox", "primitive": "cube", "materials": ["Orange"], "pos": [0, 0.01, -0.01], "scale": [0.018, 0.03, 0.02] },
+        { "name": "HammerBox", "primitive": "cube", "materials": ["Yellow"], "pos": [0, 0.03, -0.04], "scale": [0.008, 0.03, 0.01] }
+      ],
+      "firearm": {
+        "template": "RollingBlockRifle8x50",
+        "parts": [
+          { "role": "breechBlock", "node": "BlockBox" },
+          { "role": "hammer", "node": "HammerBox" }
+        ],
+        "hideTemplate": "bound",
+        "colliders": "template"
+      },
+      "vendo": { "description": "A rolling block on the 8x50 rifle, its block and hammer drawn by boxes. For TubeKit's tests." }
+    },
+    {
+      "id": "TestRevolver",
+      "kind": "firearm_from_template",
+      "name": "Test revolver",
+      "nodes": [
+        { "name": "Badge", "primitive": "cube", "materials": ["Teal"], "pos": [0.02, 0, 0], "scale": [0.004, 0.02, 0.03] },
+        { "name": "CylinderBox", "primitive": "cylinder", "materials": ["Orange"], "pos": [0, 0.03, 0.02], "rot": [0.7071068, 0, 0, 0.7071068], "scale": [0.038, 0.019, 0.038] },
+        { "name": "HammerBox", "primitive": "cube", "materials": ["Yellow"], "pos": [0, 0.045, -0.03], "scale": [0.006, 0.02, 0.008] },
+        { "name": "TriggerBox", "primitive": "cube", "materials": ["Red"], "pos": [0, 0.0, -0.01], "scale": [0.005, 0.02, 0.005] }
+      ],
+      "firearm": {
+        "template": "PythonRevolver",
+        "parts": [
+          { "role": "cylinder", "node": "CylinderBox" },
+          { "role": "hammer", "node": "HammerBox" },
+          { "role": "trigger", "node": "TriggerBox" }
+        ],
+        "hideTemplate": "bound",
+        "colliders": "template"
+      },
+      "vendo": { "description": "A revolver on the Python, its cylinder, hammer, and trigger drawn by shapes. For TubeKit's tests." }
+    }
+  ]
+}

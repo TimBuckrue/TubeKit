@@ -1,0 +1,655 @@
+{
+ "format": "tubekit.items",
+ "version": 2,
+ "minReader": 2,
+ "producer": "tubekit_py 1.0.0",
+ "source": "OldPistol",
+ "definitions": [
+  {
+   "kind": "magazineFit",
+   "id": "MagazineFit39",
+   "name": "OldPistol magazine",
+   "template": "RC_Magazine_GPistol_9mm_FullSize"
+  }
+ ],
+ "materials": [
+  {
+   "id": "Missing",
+   "color": [
+    0.6,
+    0.6,
+    0.6,
+    1
+   ],
+   "base": null,
+   "normal": null,
+   "packed": null,
+   "emissionMap": null
+  }
+ ],
+ "meshes": [],
+ "sounds": [],
+ "items": [
+  {
+   "id": "OldPistol",
+   "kind": "firearm_from_template",
+   "name": "OldPistol",
+   "nodes": [
+    {
+     "name": "OldPistol",
+     "parent": null
+    },
+    {
+     "name": "Frame",
+     "parent": "OldPistol",
+     "primitive": "cube",
+     "materials": [
+      "Missing"
+     ],
+     "castShadows": true,
+     "colliders": [
+      {
+       "shape": "box",
+       "center": [
+        0,
+        0,
+        0
+       ],
+       "size": [
+        0.02,
+        0.02,
+        0.1
+       ],
+       "surface": "MildSteel_10mm"
+      }
+     ]
+    },
+    {
+     "name": "Trigger",
+     "parent": "Frame",
+     "primitive": "cube",
+     "materials": [
+      "Missing"
+     ],
+     "castShadows": true
+    },
+    {
+     "name": "Hammer",
+     "parent": "Frame",
+     "primitive": "cube",
+     "materials": [
+      "Missing"
+     ],
+     "castShadows": true
+    },
+    {
+     "name": "Safety",
+     "parent": "Frame",
+     "primitive": "cube",
+     "materials": [
+      "Missing"
+     ],
+     "castShadows": true
+    },
+    {
+     "name": "Catch",
+     "parent": "Frame",
+     "primitive": "cube",
+     "materials": [
+      "Missing"
+     ],
+     "castShadows": true
+    },
+    {
+     "name": "Release",
+     "parent": "Frame",
+     "primitive": "cube",
+     "materials": [
+      "Missing"
+     ],
+     "castShadows": true
+    },
+    {
+     "name": "_Slide",
+     "parent": "OldPistol",
+     "pos": [
+      0,
+      0.03,
+      0
+     ],
+     "rot": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    },
+    {
+     "name": "SlideMesh",
+     "parent": "_Slide",
+     "primitive": "cube",
+     "materials": [
+      "Missing"
+     ],
+     "castShadows": true
+    },
+    {
+     "name": "Point_Slide_Forward",
+     "parent": "OldPistol",
+     "pos": [
+      0,
+      0.03,
+      0
+     ],
+     "rot": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    },
+    {
+     "name": "Point_Slide_Rear",
+     "parent": "OldPistol",
+     "pos": [
+      0,
+      0.03,
+      -0.05
+     ],
+     "rot": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    },
+    {
+     "name": "_Chamber",
+     "parent": "OldPistol",
+     "pos": [
+      0,
+      0.03,
+      0.05
+     ],
+     "rot": [
+      0,
+      0,
+      -0.707107,
+      0.707107
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    },
+    {
+     "name": "Point_Muzzle",
+     "parent": "OldPistol",
+     "pos": [
+      0,
+      0.03,
+      0.16
+     ],
+     "rot": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    },
+    {
+     "name": "Point_Mag_MountPos",
+     "parent": "OldPistol",
+     "pos": [
+      0,
+      -0.03,
+      -0.01
+     ],
+     "rot": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    },
+    {
+     "name": "PoseOverride",
+     "parent": "OldPistol",
+     "pos": [
+      0,
+      0.02,
+      -0.03
+     ],
+     "rot": [
+      -0.5,
+      0,
+      0,
+      0.866025
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    },
+    {
+     "name": "_ForeGrip",
+     "parent": "OldPistol",
+     "pos": [
+      0,
+      0.02,
+      0.15
+     ],
+     "rot": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    },
+    {
+     "name": "PoseOverride_2",
+     "parent": "_ForeGrip",
+     "pos": [
+      0,
+      0.01,
+      0
+     ],
+     "rot": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    },
+    {
+     "name": "_UnderMount",
+     "parent": "OldPistol",
+     "pos": [
+      0,
+      -0.01,
+      0.08
+     ],
+     "rot": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    },
+    {
+     "name": "Point",
+     "parent": "_UnderMount",
+     "pos": [
+      0,
+      0,
+      0.02
+     ],
+     "rot": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    },
+    {
+     "name": "Point_2",
+     "parent": "_UnderMount",
+     "pos": [
+      0,
+      0,
+      -0.02
+     ],
+     "rot": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    },
+    {
+     "name": "_SuppressorMount",
+     "parent": "OldPistol",
+     "pos": [
+      0,
+      0.03,
+      0.16
+     ],
+     "rot": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    },
+    {
+     "name": "Well",
+     "parent": "OldPistol",
+     "pos": [
+      0,
+      -0.03,
+      -0.01
+     ]
+    },
+    {
+     "name": "Action",
+     "parent": "OldPistol",
+     "pos": [
+      0,
+      0.03,
+      0.038
+     ]
+    },
+    {
+     "name": "MainGrip",
+     "parent": "OldPistol",
+     "pos": [
+      0,
+      -0.03688,
+      0.00171
+     ],
+     "rot": [
+      0.220987,
+      0,
+      0,
+      0.975277
+     ]
+    },
+    {
+     "name": "Rail_RailMount",
+     "parent": "OldPistol",
+     "pos": [
+      0,
+      -0.01,
+      0.08
+     ]
+    }
+   ],
+   "mass": 0.85,
+   "vendo": {
+    "name": "OldPistol",
+    "description": "",
+    "folders": [
+     "item:G17Gen3"
+    ]
+   },
+   "firearm": {
+    "template": "G17Gen3",
+    "parts": [
+     {
+      "role": "slide",
+      "node": "_Slide"
+     },
+     {
+      "role": "trigger",
+      "node": "Trigger",
+      "pivot": true
+     },
+     {
+      "role": "slideStop",
+      "node": "Catch",
+      "pivot": true
+     },
+     {
+      "role": "magazineCatch",
+      "node": "Release",
+      "pivot": true
+     }
+    ],
+    "hideTemplate": "all",
+    "colliders": "nodes",
+    "points": {
+     "muzzle": "Point_Muzzle",
+     "well": "Well",
+     "action": "Action",
+     "mainGrip": "MainGrip",
+     "foreGrip": "MainGrip",
+     "rail:_RailMount": "Rail_RailMount"
+    },
+    "slideTravel": 0.05,
+    "fits": [
+     "own:MagazineFit39"
+    ]
+   }
+  },
+  {
+   "id": "OldPistolMagazine",
+   "kind": "magazine",
+   "name": "OldPistolMagazine",
+   "nodes": [
+    {
+     "name": "OldPistolMagazine",
+     "parent": null
+    },
+    {
+     "name": "Body",
+     "parent": "OldPistolMagazine",
+     "primitive": "cube",
+     "materials": [
+      "Missing"
+     ],
+     "castShadows": true,
+     "colliders": [
+      {
+       "shape": "box",
+       "center": [
+        0,
+        0,
+        0
+       ],
+       "size": [
+        0.02,
+        0.1,
+        0.03
+       ],
+       "surface": "MildSteel_10mm"
+      }
+     ]
+    },
+    {
+     "name": "Follower",
+     "parent": "OldPistolMagazine",
+     "pos": [
+      0,
+      0.05,
+      0
+     ],
+     "rot": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ],
+     "primitive": "cube",
+     "materials": [
+      "Missing"
+     ],
+     "castShadows": true
+    }
+   ],
+   "mass": 0.1,
+   "vendo": {
+    "name": "OldPistolMagazine",
+    "description": "",
+    "folders": [
+     "item:GPistol_9mm_17rd_Magazine"
+    ]
+   },
+   "magazine": {
+    "template": "GPistol_9mm_17rd_Magazine",
+    "fit": "own:MagazineFit39",
+    "capacity": 17,
+    "visibleRounds": 17,
+    "hideTemplate": "all",
+    "follower": "Follower",
+    "spring": false,
+    "colliders": "nodes",
+    "stack": {
+     "top": {
+      "pos": [
+       0,
+       0.055,
+       -0.002
+      ],
+      "rot": [
+       0,
+       0,
+       0,
+       1
+      ]
+     },
+     "spacing": 0.005,
+     "straight": 0,
+     "curveRadius": null
+    }
+   }
+  },
+  {
+   "id": "OldPistolRound",
+   "kind": "round",
+   "name": "OldPistolRound",
+   "nodes": [
+    {
+     "name": "OldPistolRound",
+     "parent": null,
+     "pos": [
+      0,
+      0,
+      0.0095
+     ]
+    },
+    {
+     "name": "Live",
+     "parent": "OldPistolRound",
+     "pos": [
+      0,
+      0,
+      0.005
+     ],
+     "rot": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ],
+     "primitive": "cube",
+     "materials": [
+      "Missing"
+     ],
+     "castShadows": true
+    },
+    {
+     "name": "Spent",
+     "parent": "OldPistolRound",
+     "pos": [
+      0,
+      0,
+      0.005
+     ],
+     "rot": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ],
+     "primitive": "cube",
+     "materials": [
+      "Missing"
+     ],
+     "castShadows": true
+    }
+   ],
+   "vendo": {
+    "name": "OldPistolRound",
+    "description": ""
+   },
+   "round": {
+    "template": "Round_9x19mm_FMJ_115gr",
+    "liveNodes": [
+     "Live"
+    ],
+    "spentNodes": [
+     "Spent"
+    ],
+    "projectiles": 1,
+    "velocity": 790,
+    "projectile": {
+     "mass": 0.0081,
+     "diameter": 0.0066,
+     "length": 0.025
+    }
+   }
+  }
+ ]
+}

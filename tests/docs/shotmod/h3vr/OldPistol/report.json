@@ -1,0 +1,132 @@
+{
+  "recipe": "OldPistol",
+  "producer": "tubekit_py 1.0.0",
+  "items": [
+    {
+      "id": "OldPistol",
+      "kind": "firearm_from_template",
+      "name": "OldPistol",
+      "source": "mod",
+      "nodes": 25,
+      "template": "G17Gen3"
+    },
+    {
+      "id": "OldPistolMagazine",
+      "kind": "magazine",
+      "name": "OldPistolMagazine",
+      "source": "mod",
+      "nodes": 3,
+      "template": "GPistol_9mm_17rd_Magazine"
+    },
+    {
+      "id": "OldPistolRound",
+      "kind": "round",
+      "name": "OldPistolRound",
+      "source": "mod",
+      "nodes": 3,
+      "template": "Round_9x19mm_FMJ_115gr"
+    }
+  ],
+  "skipped": {},
+  "warnings": [],
+  "arms": {
+    "calibers": {
+      "18": {
+        "game": "RoundType_9x19mmParabellum",
+        "own": null,
+        "round": "Round_9x19mm_FMJ_115gr"
+      }
+    },
+    "fits": {
+      "39": {
+        "game": null,
+        "own": {
+          "id": "MagazineFit39",
+          "name": "OldPistol magazine",
+          "template": "RC_Magazine_GPistol_9mm_FullSize"
+        }
+      }
+    },
+    "items": {
+      "mod:OldPistol": {
+        "kind": "gun",
+        "id": "OldPistol",
+        "template": "G17Gen3",
+        "why": "chosen by a part for each of its parts (magazineCatch, slideStop, trigger), its caliber, its magazine fit, a handgun with a slide",
+        "bound": [
+          "slide: _Slide (the first game's Slide)",
+          "trigger: Trigger (the first game's Trigger)",
+          "slideStop: Catch (the first game's SlideRelease)",
+          "magazineCatch: Release (the first game's MagazineReleaseButton)",
+          "turning about your own pivots (pivot): trigger, slideStop, magazineCatch",
+          "well: at the first game's magazine mount (Point_Mag_MountPos), (0.0, -30.0, -10.0) mm, so a magazine goes in along the model's own well",
+          "rail:_RailMount: _UnderMount (a first-game Picatinny mount underneath, the template's rail from the tables)"
+        ],
+        "unbound": [
+          "the first game's fore grip of a handgun: the support hand holds at the main grip"
+        ],
+        "dropped": [
+          "its recoil profile: recoil follows the template",
+          "its sounds: the template's sounds play"
+        ],
+        "check": [
+          "held at its grip: the hand sits on the grip, and the gun points where the hand points. The grip point is the first game's hold point moved by a fixed step measured on guns both games have",
+          "a magazine goes in along the model's well, seats, and feeds: the bolt strips the top round from where the model's magazine holds it",
+          "the slide's drawn travel of 50.0 mm",
+          "each bound part moves with its part of the template: slide, trigger, slideStop, magazineCatch",
+          "it fires, feeds, ejects, and holds open as the template does"
+        ],
+        "caliber": "the first game's a9_19_Parabellum is the game's RoundType_9x19mmParabellum",
+        "fit": "the first game's mGlock_9mm is the game's RC_Magazine_GPistol_9mm_FullSize. Its magazines get a fit of their own, made from it, so their rounds sit where the model holds them (a game fit keeps the template's top round). Choose the game's fit in the choices file to share it"
+      },
+      "mod:OldPistolMagazine": {
+        "kind": "magazine",
+        "id": "OldPistolMagazine",
+        "template": "GPistol_9mm_17rd_Magazine",
+        "why": "a magazine of RC_Magazine_GPistol_9mm_FullSize with the capacity nearest 17",
+        "bound": [],
+        "unbound": [],
+        "dropped": [
+          "its 3 display round meshes: the game draws every round it holds, where it sits"
+        ],
+        "check": [
+          "the rounds drawn sit inside the model, the top one where the model shows it, and the follower rides under them",
+          "the magazine's root is the first game's: it sits on the gun's well point as in the first game"
+        ],
+        "stack": "3 display rounds in the model: visibleRounds 17, the stack's top at the topmost, centered between the columns",
+        "fit": "the first game's mGlock_9mm is the game's RC_Magazine_GPistol_9mm_FullSize. Its magazines get a fit of their own, made from it, so their rounds sit where the model holds them (a game fit keeps the template's top round). Choose the game's fit in the choices file to share it"
+      },
+      "mod:OldPistolRound": {
+        "kind": "round",
+        "id": "OldPistolRound",
+        "template": "Round_9x19mm_FMJ_115gr",
+        "why": "a round of RoundType_9x19mmParabellum",
+        "bound": [],
+        "unbound": [],
+        "dropped": [
+          "its rigid body's mass: the template round's mass is kept",
+          "its tracer, impact sounds, and impact effects: the template's are used"
+        ],
+        "check": [
+          "its size against its caliber's rounds, in a magazine and in a chamber",
+          "the live round and the spent case"
+        ],
+        "caliber": "the first game's a9_19_Parabellum is the game's RoundType_9x19mmParabellum"
+      }
+    },
+    "sheetsWanted": [
+      "G17Gen3",
+      "GPistol_9mm_17rd_Magazine",
+      "Round_9x19mm_FMJ_115gr"
+    ]
+  },
+  "shippable": true,
+  "shippableReason": "Every source is marked as the mod author's own work, so the author may ship it.",
+  "counts": {
+    "items": 3,
+    "materials": 1,
+    "meshes": 0,
+    "sounds": 0,
+    "textures": 0
+  }
+}

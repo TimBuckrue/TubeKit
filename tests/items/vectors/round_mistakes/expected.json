@@ -1,0 +1,39 @@
+{
+  "package": "ok",
+  "items": [
+    "FineRound"
+  ],
+  "skipped": {
+    "RoundMissing": "round",
+    "RoundNotObject": "round",
+    "RoundNoTemplate": "round.template",
+    "RoundEmptyTemplate": "round.template",
+    "BadCaliber": "round.caliber",
+    "OwnCaliberUnknown": "round.caliber",
+    "OwnCaliberIsFit": "round.caliber",
+    "LiveNotList": "round.liveNodes",
+    "LiveNotText": "round.liveNodes[0]",
+    "LiveUnknown": "round.liveNodes[1]",
+    "LiveTwice": "round.liveNodes[1]",
+    "LiveDrawsNothing": "round.liveNodes[1]",
+    "SpentAlsoLive": "round.spentNodes[0]",
+    "ProjectilesNegative": "round.projectiles",
+    "ProjectilesFraction": "round.projectiles",
+    "VelocityZero": "round.velocity",
+    "VelocityAndScale": "round.velocityScale",
+    "VelocityScaleZero": "round.velocityScale",
+    "PressureZero": "round.pressureScale",
+    "RecoilNegative": "round.recoilScale",
+    "SpreadNegative": "round.spread",
+    "InaccuracyText": "round.inaccuracy",
+    "ProjectileNotObject": "round.projectile",
+    "ProjectileMassZero": "round.projectile.mass",
+    "ProjectileDiameter": "round.projectile.diameter",
+    "ProjectileLength": "round.projectile.length",
+    "ProjectileDamage": "round.projectile.damageScale",
+    "ProjectileDrag": "round.projectile.dragScale",
+    "RoundInLootText": "round.inLoot",
+    "NodeTwoSubmeshes": "nodes[0].mesh"
+  },
+  "warnings": 3
+}

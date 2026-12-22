@@ -1,0 +1,82 @@
+{
+ "error": null,
+ "messages": [
+  [
+   "warning",
+   "campaign Pics: banner missing_banner.png was not found. TubeKit's plain banner is used."
+  ],
+  [
+   "warning",
+   "campaign Bmp: banner banner.bmp is not a PNG or JPG file. TubeKit's plain banner is used."
+  ],
+  [
+   "warning",
+   "campaign Up: banner ../banner.png must be a file beside campaigns.json. TubeKit's plain banner is used."
+  ]
+ ],
+ "valid": [
+  "Pics",
+  "Bmp",
+  "Up",
+  "Ok"
+ ],
+ "invalid": [],
+ "stages": [
+  [
+   {
+    "levels": [
+     "FLevel_Bunker1_UpperReach"
+    ],
+    "seed": null,
+    "extract": "container",
+    "next": 0,
+    "doorTo": null,
+    "doorCard": null,
+    "loot": null,
+    "enemies": null
+   }
+  ],
+  [
+   {
+    "levels": [
+     "FLevel_Bunker1_UpperReach"
+    ],
+    "seed": null,
+    "extract": "container",
+    "next": 0,
+    "doorTo": null,
+    "doorCard": null,
+    "loot": null,
+    "enemies": null
+   }
+  ],
+  [
+   {
+    "levels": [
+     "FLevel_Bunker1_UpperReach"
+    ],
+    "seed": null,
+    "extract": "container",
+    "next": 0,
+    "doorTo": null,
+    "doorCard": null,
+    "loot": null,
+    "enemies": null
+   }
+  ],
+  [
+   {
+    "levels": [
+     "FLevel_Bunker1_UpperReach"
+    ],
+    "seed": null,
+    "extract": "container",
+    "next": 0,
+    "doorTo": null,
+    "doorCard": null,
+    "loot": null,
+    "enemies": null
+   }
+  ]
+ ]
+}

@@ -1,0 +1,51 @@
+{
+  "format": "tubekit.items",
+  "version": 1,
+  "items": [
+    {
+      "id": "Plain",
+      "kind": "prop",
+      "name": "Plain",
+      "nodes": [
+        {
+          "name": "Box",
+          "colliders": [
+            {
+              "shape": "box",
+              "size": [
+                0.2,
+                0.2,
+                0.2
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Fixed",
+      "kind": "prop",
+      "name": "Fixed",
+      "grab": null,
+      "kinematic": true,
+      "mass": 2.0,
+      "nodes": [
+        {
+          "name": "Ball",
+          "colliders": [
+            {
+              "shape": "sphere",
+              "radius": 0.1
+            },
+            {
+              "shape": "capsule",
+              "radius": 0.05,
+              "height": 0.3,
+              "axis": 2
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

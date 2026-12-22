@@ -1,0 +1,9 @@
+{
+  "format": "tubekit.sounds",
+  "version": 1,
+  "producer": "written by hand",
+  "note": "Beside the DLL, as a profile's Extra Files put it there. Its sound ID does not exist in the game: the suite checks the reason.",
+  "replace": [
+    { "sound": "{0badc0de-0000-4000-8000-00000000beef}", "mode": "mute" }
+  ]
+}

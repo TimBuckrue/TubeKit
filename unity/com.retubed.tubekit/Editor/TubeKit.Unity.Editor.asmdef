@@ -1,0 +1,9 @@
+{
+  "name": "TubeKit.Unity.Editor",
+  "rootNamespace": "TubeKit.Unity.Editor",
+  "references": ["TubeKit.Unity", "Unity.RenderPipelines.Core.Runtime", "Unity.RenderPipelines.Universal.Runtime"],
+  "includePlatforms": ["Editor"],
+  "excludePlatforms": [],
+  "allowUnsafeCode": true,
+  "autoReferenced": true
+}

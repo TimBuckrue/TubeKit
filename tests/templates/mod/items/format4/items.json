@@ -1,0 +1,96 @@
+{
+  "format": "tubekit.items",
+  "version": 4,
+  "minReader": 1,
+  "producer": "written by hand",
+  "source": "TubeKit's test mod, format 4: the game's pistol magazine with top steps of its own and the same without them, and a pistol on the M1911A1 with two rails of its own, one under the frame and one on the slide, and the same pistol without them, and a pistol on the G17 with a well path of its own",
+  "materials": [
+    { "id": "Orange", "color": [0.95, 0.45, 0.1], "roughness": 0.6 },
+    { "id": "Slate", "color": [0.2, 0.22, 0.26], "roughness": 0.5, "metal": 0.6 },
+    { "id": "Teal", "color": [0.1, 0.55, 0.55], "roughness": 0.5 }
+  ],
+  "items": [
+    {
+      "id": "TestStepsMag",
+      "kind": "magazine",
+      "name": "Test top steps magazine",
+      "nodes": [ { "name": "Body" } ],
+      "magazine": {
+        "template": "GPistol_9mm_17rd_Magazine",
+        "stack": { "topSteps": [0.001725, 0.001725, 0.001725, 0.003848] }
+      },
+      "vendo": { "description": "The game's pistol magazine with the four rounds under its top one drawn closer. For TubeKit's tests." }
+    },
+    {
+      "id": "TestStepsControl",
+      "kind": "magazine",
+      "name": "Test top steps control",
+      "nodes": [ { "name": "Body" } ],
+      "magazine": { "template": "GPistol_9mm_17rd_Magazine" },
+      "vendo": { "description": "The game's pistol magazine as a template item, its stack the game's. For TubeKit's tests." }
+    },
+    {
+      "id": "TestRailPistol",
+      "kind": "firearm_from_template",
+      "name": "Test rail pistol",
+      "nodes": [
+        { "name": "Frame", "primitive": "cube", "materials": ["Slate"], "pos": [0, -0.01, 0.04], "scale": [0.028, 0.03, 0.17] },
+        { "name": "Slide", "pos": [0, 0.03, 0.045] },
+        { "name": "SlideBox", "parent": "Slide", "primitive": "cube", "materials": ["Orange"], "scale": [0.0255, 0.03, 0.19] },
+        { "name": "SlideRail", "parent": "Slide", "pos": [0, 0.015, -0.04] },
+        { "name": "UnderRail", "pos": [0, -0.025, 0.08], "rot": [0, 0, 1, 0] },
+        { "name": "UnderRailBox", "parent": "UnderRail", "primitive": "cube", "materials": ["Teal"], "pos": [0, -0.003, 0], "scale": [0.02, 0.006, 0.045] }
+      ],
+      "firearm": {
+        "template": "M1911A1",
+        "parts": [ { "role": "frame", "node": "Frame" }, { "role": "slide", "node": "Slide" } ],
+        "hideTemplate": "all",
+        "colliders": "template",
+        "rails": [
+          { "node": "UnderRail", "length": 0.04 },
+          { "name": "TopRail", "node": "SlideRail", "length": 0.02, "type": "extref://footlong.base/1913Rail" }
+        ]
+      },
+      "vendo": { "description": "A pistol on the M1911A1, which has no rail, with a rail of its own under the frame and one on the slide. For TubeKit's tests." }
+    },
+    {
+      "id": "TestNoRailPistol",
+      "kind": "firearm_from_template",
+      "name": "Test no-rail pistol",
+      "nodes": [
+        { "name": "Frame", "primitive": "cube", "materials": ["Slate"], "pos": [0, -0.01, 0.04], "scale": [0.028, 0.03, 0.17] },
+        { "name": "Slide", "pos": [0, 0.03, 0.045] },
+        { "name": "SlideBox", "parent": "Slide", "primitive": "cube", "materials": ["Orange"], "scale": [0.0255, 0.03, 0.19] },
+        { "name": "SlideRail", "parent": "Slide", "pos": [0, 0.015, -0.04] },
+        { "name": "UnderRail", "pos": [0, -0.025, 0.08], "rot": [0, 0, 1, 0] },
+        { "name": "UnderRailBox", "parent": "UnderRail", "primitive": "cube", "materials": ["Teal"], "pos": [0, -0.003, 0], "scale": [0.02, 0.006, 0.045] }
+      ],
+      "firearm": {
+        "template": "M1911A1",
+        "parts": [ { "role": "frame", "node": "Frame" }, { "role": "slide", "node": "Slide" } ],
+        "hideTemplate": "all",
+        "colliders": "template"
+      },
+      "vendo": { "description": "The rail pistol without its rails. For TubeKit's tests." }
+    },
+    {
+      "id": "TestEntryPistol",
+      "kind": "firearm_from_template",
+      "name": "Test well path pistol",
+      "nodes": [
+        { "name": "Frame", "primitive": "cube", "materials": ["Slate"], "pos": [0, -0.035, 0.085], "scale": [0.028, 0.03, 0.19] },
+        { "name": "Slide", "primitive": "cube", "materials": ["Orange"], "pos": [0, 0.0082, 0.092], "scale": [0.0255, 0.035, 0.184] },
+        { "name": "Well", "pos": [0, -0.025205, 0.043595], "rot": [0.156435, 0, 0, 0.987688] },
+        { "name": "WellMouth", "pos": [0, -0.123020, 0.022804] }
+      ],
+      "firearm": {
+        "template": "G17Gen3",
+        "parts": [ { "role": "frame", "node": "Frame" }, { "role": "slide", "node": "Slide" } ],
+        "hideTemplate": "all",
+        "colliders": "template",
+        "points": { "well": "Well", "wellEntry": "WellMouth" }
+      },
+      "vendo": { "description": "A pistol on the G17 whose magazine slides in along a path of its own, 100 mm long and 12 degrees from the gun's up. For TubeKit's tests." }
+    }
+  ]
+}

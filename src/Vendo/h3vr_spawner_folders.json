@@ -1,0 +1,723 @@
+{
+ "format": "tubekit.h3vr_spawner_folders",
+ "version": 1,
+ "game_build": "v200596",
+ "about": "Where an item of the first game's item spawner goes in H3VR2's VendO. Look up the item's subcategory (ItemSpawnerID.ESubCategory) first, then its category (ItemSpawnerID.EItemCategory). Each value lists folder references in the item package's form, best first, from the closest folder up to its parents: the first that exists is used. exact is true when the folder holds the same kind of item, false when it is the nearest one. pages maps the pages of the first game's second item spawner (ItemSpawnerV2.PageMode). An entry that names a path of its own, such as OtherLoader's ItemSpawnerEntry, can use path:<names> instead.",
+ "subcategories": {
+  "None": null,
+  "AutomaticPistol": {
+   "folders": [
+    "game:Firearms/Pistol/SemiAutomaticPistol",
+    "game:Firearms/Pistol",
+    "game:Firearms"
+   ],
+   "exact": false
+  },
+  "Revolver": {
+   "folders": [
+    "game:Firearms/Pistol/Revolver",
+    "game:Firearms/Pistol",
+    "game:Firearms"
+   ],
+   "exact": true
+  },
+  "MachinePistol": {
+   "folders": [
+    "game:Firearms/Pistol/MachinePistol",
+    "game:Firearms/Pistol",
+    "game:Firearms"
+   ],
+   "exact": true
+  },
+  "BreakActionShotgun": {
+   "folders": [
+    "game:Firearms/Shotgun/BreakActionShotgun",
+    "game:Firearms/Shotgun",
+    "game:Firearms"
+   ],
+   "exact": true
+  },
+  "TubeFedShotgun": {
+   "folders": [
+    "game:Firearms/Shotgun/PumpActionShotgun",
+    "game:Firearms/Shotgun",
+    "game:Firearms"
+   ],
+   "exact": false
+  },
+  "MagazineFedShotgun": {
+   "folders": [
+    "game:Firearms/Shotgun/SemiAutomaticShotgun",
+    "game:Firearms/Shotgun",
+    "game:Firearms"
+   ],
+   "exact": false
+  },
+  "SMG": {
+   "folders": [
+    "game:Firearms/Rifle/SubmachineGun",
+    "game:Firearms/Rifle",
+    "game:Firearms"
+   ],
+   "exact": true
+  },
+  "PDW": {
+   "folders": [
+    "game:Firearms/Rifle/SubmachineGun",
+    "game:Firearms/Rifle",
+    "game:Firearms"
+   ],
+   "exact": false
+  },
+  "LeverActionRifle": {
+   "folders": [
+    "game:Firearms/Rifle/LeverActionRifle",
+    "game:Firearms/Rifle",
+    "game:Firearms"
+   ],
+   "exact": true
+  },
+  "Carbine": {
+   "folders": [
+    "game:Firearms/Rifle/SemiAutomaticRifle",
+    "game:Firearms/Rifle",
+    "game:Firearms"
+   ],
+   "exact": false
+  },
+  "AssaultRifle": {
+   "folders": [
+    "game:Firearms/Rifle/SelectFireRifle",
+    "game:Firearms/Rifle",
+    "game:Firearms"
+   ],
+   "exact": false
+  },
+  "BattleRifle": {
+   "folders": [
+    "game:Firearms/Rifle/SelectFireRifle",
+    "game:Firearms/Rifle",
+    "game:Firearms"
+   ],
+   "exact": false
+  },
+  "BoltActionRifle": {
+   "folders": [
+    "game:Firearms/Rifle/BoltActionRifle",
+    "game:Firearms/Rifle",
+    "game:Firearms"
+   ],
+   "exact": true
+  },
+  "AntiMaterial": {
+   "folders": [
+    "game:Firearms/Support/AntiMaterielRifle",
+    "game:Firearms/Support",
+    "game:Firearms"
+   ],
+   "exact": true
+  },
+  "Grenade": {
+   "folders": [
+    "game:Explosives/HandGrenade",
+    "game:Explosives"
+   ],
+   "exact": true
+  },
+  "Machinegun": {
+   "folders": [
+    "game:Firearms/Support/LightMachineGun",
+    "game:Firearms/Support",
+    "game:Firearms"
+   ],
+   "exact": false
+  },
+  "Ordnance": {
+   "folders": [
+    "game:Firearms/Ordnance",
+    "game:Firearms"
+   ],
+   "exact": true
+  },
+  "IronSight": {
+   "folders": [
+    "game:Attachments/Sight/IronSight",
+    "game:Attachments/Sight",
+    "game:Attachments"
+   ],
+   "exact": true
+  },
+  "ReflexSight": {
+   "folders": [
+    "game:Attachments/Sight/ReflexSight",
+    "game:Attachments/Sight",
+    "game:Attachments"
+   ],
+   "exact": true
+  },
+  "Magnifier_Scope": {
+   "folders": [
+    "game:Attachments/Sight/Scope",
+    "game:Attachments/Sight",
+    "game:Attachments"
+   ],
+   "exact": false
+  },
+  "Suppressor": {
+   "folders": [
+    "game:Attachments/MuzzleDevice/SoundSuppressor",
+    "game:Attachments/MuzzleDevice",
+    "game:Attachments"
+   ],
+   "exact": true
+  },
+  "Laser_Light": {
+   "folders": [
+    "game:Attachments/LaserAimingDevice",
+    "game:Attachments"
+   ],
+   "exact": false
+  },
+  "RailAdapter": {
+   "folders": [
+    "game:Attachments/RailAdapter",
+    "game:Attachments"
+   ],
+   "exact": true
+  },
+  "Decorative": {
+   "folders": [
+    "game:Attachments/DecorativeAttachments",
+    "game:Attachments"
+   ],
+   "exact": true
+  },
+  "Tactical": {
+   "folders": [
+    "game:MeleeWeapons/Tactical",
+    "game:MeleeWeapons"
+   ],
+   "exact": true
+  },
+  "Improvised": {
+   "folders": [
+    "game:MeleeWeapons/Improvised",
+    "game:MeleeWeapons"
+   ],
+   "exact": true
+  },
+  "Thrown": {
+   "folders": [
+    "game:MeleeWeapons/Thrown",
+    "game:MeleeWeapons"
+   ],
+   "exact": true
+  },
+  "Utility": {
+   "folders": [
+    "game:ToolsAndToys/Gadgets",
+    "game:ToolsAndToys"
+   ],
+   "exact": false
+  },
+  "Target": {
+   "folders": [
+    "game:Props/Target",
+    "game:Props"
+   ],
+   "exact": true
+  },
+  "Horseshoe": {
+   "folders": [
+    "game:ToolsAndToys/Horseshoes",
+    "game:ToolsAndToys"
+   ],
+   "exact": true
+  },
+  "TippyToy": {
+   "folders": [
+    "game:ToolsAndToys/TippyToy",
+    "game:ToolsAndToys"
+   ],
+   "exact": true
+  },
+  "Firework": {
+   "folders": [
+    "game:Explosives/FusedExplosive",
+    "game:Explosives"
+   ],
+   "exact": false
+  },
+  "BreechloadingHandgun": {
+   "folders": [
+    "game:Firearms/Pistol/BreechLoadingPistol",
+    "game:Firearms/Pistol",
+    "game:Firearms"
+   ],
+   "exact": true
+  },
+  "LeverActionHandgun": {
+   "folders": [
+    "game:Firearms/Pistol/LeverActionPistol",
+    "game:Firearms/Pistol",
+    "game:Firearms"
+   ],
+   "exact": true
+  },
+  "LeverActionShotgun": {
+   "folders": [
+    "game:Firearms/Shotgun/LeverActionShotgun",
+    "game:Firearms/Shotgun",
+    "game:Firearms"
+   ],
+   "exact": true
+  },
+  "Garage": {
+   "folders": [
+    "game:MeleeWeapons/Improvised",
+    "game:MeleeWeapons"
+   ],
+   "exact": false
+  },
+  "PowerTools": {
+   "folders": [
+    "game:MeleeWeapons/Improvised",
+    "game:MeleeWeapons"
+   ],
+   "exact": false
+  },
+  "Medieval": {
+   "folders": [
+    "game:MeleeWeapons/Historical",
+    "game:MeleeWeapons"
+   ],
+   "exact": false
+  },
+  "GoofyMelee": {
+   "folders": [
+    "game:MeleeWeapons/Meme",
+    "game:MeleeWeapons"
+   ],
+   "exact": false
+  },
+  "FarmTools": {
+   "folders": [
+    "game:MeleeWeapons/Improvised",
+    "game:MeleeWeapons"
+   ],
+   "exact": false
+  },
+  "Shields": {
+   "folders": [
+    "game:MeleeWeapons"
+   ],
+   "exact": false
+  },
+  "BoltActionPistol": {
+   "folders": [
+    "game:Firearms/Pistol/BoltActionPistol",
+    "game:Firearms/Pistol",
+    "game:Firearms"
+   ],
+   "exact": true
+  },
+  "Foregrip": {
+   "folders": [
+    "game:Attachments/Foregrip",
+    "game:Attachments"
+   ],
+   "exact": true
+  },
+  "Stock": {
+   "folders": [
+    "game:Attachments/ShoulderStock",
+    "game:Attachments"
+   ],
+   "exact": true
+  },
+  "Backpack": {
+   "folders": [
+    "game:Wearables/Torso/Backpack",
+    "game:Wearables/Torso",
+    "game:Wearables"
+   ],
+   "exact": true
+  },
+  "Bayonet": {
+   "folders": [
+    "game:Attachments/Bayonet",
+    "game:Attachments"
+   ],
+   "exact": true
+  },
+  "UnderBarrelWeapon": {
+   "folders": [
+    "game:Attachments/AttachableFirearm",
+    "game:Attachments"
+   ],
+   "exact": true
+  },
+  "BangerJunk": {
+   "folders": [
+    "game:Explosives/ImprovisedExplosive",
+    "game:Explosives"
+   ],
+   "exact": false
+  },
+  "RailHat": {
+   "folders": [
+    "game:Attachments/DecorativeAttachments",
+    "game:Attachments"
+   ],
+   "exact": false
+  },
+  "MuzzleLoadedPistol": {
+   "folders": [
+    "game:Firearms/Pistol",
+    "game:Firearms"
+   ],
+   "exact": false
+  },
+  "Derringer": {
+   "folders": [
+    "game:Firearms/Pistol/BreechLoadingPistol",
+    "game:Firearms/Pistol",
+    "game:Firearms"
+   ],
+   "exact": false
+  },
+  "BreechloadingRifle": {
+   "folders": [
+    "game:Firearms/Rifle/BreechLoadingRifle",
+    "game:Firearms/Rifle",
+    "game:Firearms"
+   ],
+   "exact": true
+  },
+  "MuzzleLoadedRifle": {
+   "folders": [
+    "game:Firearms/Rifle/MuzzleLoadingRifle",
+    "game:Firearms/Rifle",
+    "game:Firearms"
+   ],
+   "exact": true
+  },
+  "Bipods": {
+   "folders": [
+    "game:Attachments/BipodAttachments",
+    "game:Attachments"
+   ],
+   "exact": true
+  },
+  "MuzzleBrakes": {
+   "folders": [
+    "game:Attachments/MuzzleDevice/MuzzleBrake",
+    "game:Attachments/MuzzleDevice",
+    "game:Attachments"
+   ],
+   "exact": true
+  },
+  "MuzzleAdapters": {
+   "folders": [
+    "game:Attachments/MuzzleDevice/MuzzleAdapter",
+    "game:Attachments/MuzzleDevice",
+    "game:Attachments"
+   ],
+   "exact": true
+  },
+  "Sosigguns": {
+   "folders": [
+    "game:Sosig/SosigGun",
+    "game:Sosig"
+   ],
+   "exact": true
+  },
+  "GrenadeLaunchers": {
+   "folders": [
+    "game:Firearms/Ordnance/GrenadeLauncher",
+    "game:Firearms/Ordnance",
+    "game:Firearms"
+   ],
+   "exact": true
+  },
+  "RocketMissileLaunchers": {
+   "folders": [
+    "game:Firearms/Ordnance/RocketLauncher",
+    "game:Firearms/Ordnance",
+    "game:Firearms"
+   ],
+   "exact": false
+  },
+  "LocomotionGuns": {
+   "folders": [
+    "game:ToolsAndToys/Gadgets",
+    "game:ToolsAndToys"
+   ],
+   "exact": false
+  },
+  "RemoteExplosives": {
+   "folders": [
+    "game:Explosives/RemoteExplosive",
+    "game:Explosives"
+   ],
+   "exact": true
+  },
+  "Exotic": {
+   "folders": [
+    "game:Firearms"
+   ],
+   "exact": false
+  },
+  "Barrier": {
+   "folders": [
+    "game:Props/Barrier",
+    "game:Props"
+   ],
+   "exact": true
+  },
+  "SteelTarget": {
+   "folders": [
+    "game:Props/Target/ReactiveTarget",
+    "game:Props/Target",
+    "game:Props"
+   ],
+   "exact": false
+  },
+  "DestructibleTarget": {
+   "folders": [
+    "game:Props/Target/DestructiveTarget",
+    "game:Props/Target",
+    "game:Props"
+   ],
+   "exact": true
+  },
+  "Prop": {
+   "folders": [
+    "game:Props"
+   ],
+   "exact": false
+  },
+  "Furniture": {
+   "folders": [
+    "game:Props/Furniture",
+    "game:Props"
+   ],
+   "exact": true
+  },
+  "Primitive": {
+   "folders": [
+    "game:Props/Primitives",
+    "game:Props"
+   ],
+   "exact": true
+  },
+  "HeadMounted": {
+   "folders": [
+    "game:Wearables/Head",
+    "game:Wearables"
+   ],
+   "exact": false
+  },
+  "Signals": {
+   "folders": [
+    "game:ToolsAndToys/Gadgets",
+    "game:ToolsAndToys"
+   ],
+   "exact": false
+  },
+  "Controls": {
+   "folders": [
+    "game:ToolsAndToys/Controllers",
+    "game:ToolsAndToys"
+   ],
+   "exact": false
+  },
+  "Widgets": {
+   "folders": [
+    "game:ToolsAndToys/Gadgets",
+    "game:ToolsAndToys"
+   ],
+   "exact": false
+  },
+  "Sosiggrenade": {
+   "folders": [
+    "game:Sosig/SosigGrenade",
+    "game:Sosig"
+   ],
+   "exact": true
+  },
+  "Sosigmelee": {
+   "folders": [
+    "game:Sosig/SosigMeleeWeapon",
+    "game:Sosig"
+   ],
+   "exact": true
+  },
+  "MF_Scout": {
+   "folders": [
+    "game:Firearms"
+   ],
+   "exact": false
+  },
+  "MF_Soldier": {
+   "folders": [
+    "game:Firearms"
+   ],
+   "exact": false
+  },
+  "MF_Pyro": {
+   "folders": [
+    "game:Firearms"
+   ],
+   "exact": false
+  },
+  "MF_Demo": {
+   "folders": [
+    "game:Firearms"
+   ],
+   "exact": false
+  },
+  "MF_Heavy": {
+   "folders": [
+    "game:Firearms"
+   ],
+   "exact": false
+  },
+  "MF_Engineer": {
+   "folders": [
+    "game:Firearms"
+   ],
+   "exact": false
+  },
+  "MF_Medic": {
+   "folders": [
+    "game:Firearms"
+   ],
+   "exact": false
+  },
+  "MF_Sniper": {
+   "folders": [
+    "game:Firearms"
+   ],
+   "exact": false
+  },
+  "MF_Spy": {
+   "folders": [
+    "game:Firearms"
+   ],
+   "exact": false
+  },
+  "MF_Generic": {
+   "folders": [
+    "game:Firearms"
+   ],
+   "exact": false
+  }
+ },
+ "categories": {
+  "Pistol": {
+   "folders": [
+    "game:Firearms/Pistol",
+    "game:Firearms"
+   ]
+  },
+  "Shotgun": {
+   "folders": [
+    "game:Firearms/Shotgun",
+    "game:Firearms"
+   ]
+  },
+  "SMG_Rifle": {
+   "folders": [
+    "game:Firearms/Rifle",
+    "game:Firearms"
+   ]
+  },
+  "Support": {
+   "folders": [
+    "game:Firearms/Support",
+    "game:Firearms"
+   ]
+  },
+  "Attachment": {
+   "folders": [
+    "game:Attachments"
+   ]
+  },
+  "Melee": {
+   "folders": [
+    "game:MeleeWeapons"
+   ]
+  },
+  "Misc": {
+   "folders": [
+    "game:ToolsAndToys"
+   ]
+  },
+  "Magazine": {
+   "folders": [
+    "game:RoundContainers/Magazine",
+    "game:RoundContainers"
+   ]
+  },
+  "Clip": {
+   "folders": [
+    "game:RoundContainers/Clip",
+    "game:RoundContainers"
+   ]
+  },
+  "MeatFortress": {
+   "folders": [
+    "game:Firearms"
+   ]
+  },
+  "Speedloader": {
+   "folders": [
+    "game:RoundContainers/Speedloader",
+    "game:RoundContainers"
+   ]
+  },
+  "Cartridge": {
+   "folders": [
+    "game:Rounds"
+   ]
+  },
+  "Props": {
+   "folders": [
+    "game:Props"
+   ]
+  },
+  "Attachment2Temp": {
+   "folders": [
+    "game:Attachments"
+   ]
+  }
+ },
+ "pages": {
+  "Firearms": {
+   "folders": [
+    "game:Firearms"
+   ]
+  },
+  "Ammo": {
+   "folders": [
+    "game:Rounds"
+   ]
+  },
+  "Attachments": {
+   "folders": [
+    "game:Attachments"
+   ]
+  },
+  "Melee": {
+   "folders": [
+    "game:MeleeWeapons"
+   ]
+  },
+  "ToolsToys": {
+   "folders": [
+    "game:ToolsAndToys"
+   ]
+  }
+ }
+}

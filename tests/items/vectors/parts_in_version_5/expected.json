@@ -1,0 +1,11 @@
+{
+  "package": "ok",
+  "items": [
+    "OldLaser",
+    "OldSight",
+    "OldScope",
+    "OldMounts"
+  ],
+  "skipped": {},
+  "warnings": 5
+}

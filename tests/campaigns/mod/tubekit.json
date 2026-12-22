@@ -1,0 +1,17 @@
+{
+  "guid": "tubekit.test.campaigns",
+  "name": "TubeKit Campaigns Test",
+  "version": "0.1.0",
+  "author": "TubeKit_Tests",
+  "namespace": "TubeKit_Tests",
+  "description": "TubeKit's own test mod for custom Facility campaigns. Developer use only.",
+  "retubed": "C:\\RETUBED",
+  "tubekit": "0.4.0",
+  "assembly": "TubeKitCampaignsTest",
+  "package": {"name": "TubeKit_Campaigns_Test", "files": []},
+  "bundles": [],
+  "items": "items",
+  "suites": ["campaigns", "campaigns-run", "campaigns-free", "campaigns-game", "campaigns-stage", "campaigns-saves", "campaigns-quit", "campaigns-quit-restart"],
+  "pairSuites": ["campaigns-saves", "campaigns-quit", "campaigns-quit-restart"],
+  "website": ""
+}

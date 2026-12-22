@@ -1,0 +1,17 @@
+{
+  "guid": "tubekit.test.templates",
+  "name": "TubeKit Templates Test",
+  "version": "0.2.0",
+  "author": "TubeKit_Tests",
+  "namespace": "TubeKit_Tests",
+  "description": "TubeKit's own test mod for rounds, magazines, and guns made from game templates. Developer use only.",
+  "retubed": "C:\\RETUBED",
+  "tubekit": "0.3.0",
+  "assembly": "TubeKitTemplatesTest",
+  "package": {"name": "TubeKit_Templates_Test", "files": []},
+  "bundles": [],
+  "items": "items",
+  "suites": ["templates", "templates-pistol", "templates-rifle", "templates-save", "own", "templates-pivot", "templates-well", "templates-vendo", "templates-steps", "templates-rails", "templates-entry", "templates-player", "templates-player-restart", "templates-pump", "templates-bolt", "templates-break", "templates-rollingblock", "templates-revolver"],
+  "pairSuites": ["templates-player", "templates-player-restart"],
+  "website": ""
+}

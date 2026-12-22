@@ -1,0 +1,26 @@
+{
+  "package": "ok",
+  "items": [
+    "FineSteps",
+    "FineRails"
+  ],
+  "skipped": {
+    "StepsNotList": "magazine.stack.topSteps",
+    "StepsEmpty": "magazine.stack.topSteps",
+    "StepZero": "magazine.stack.topSteps[1]",
+    "StepText": "magazine.stack.topSteps[0]",
+    "StepsPastCapacity": "magazine.stack.topSteps",
+    "RailsNotList": "firearm.rails",
+    "RailNotObject": "firearm.rails[2]",
+    "RailNoNode": "firearm.rails[0].node",
+    "RailUnknownNode": "firearm.rails[0].node",
+    "RailNodeTwice": "firearm.rails[1].node",
+    "RailEmptyName": "firearm.rails[0].name",
+    "RailNameTwice": "firearm.rails[1].name",
+    "RailNoLength": "firearm.rails[0].length",
+    "RailLengthNegative": "firearm.rails[1].length",
+    "RailBadType": "firearm.rails[0].type",
+    "EntryUnknownNode": "firearm.points.wellEntry"
+  },
+  "warnings": 0
+}

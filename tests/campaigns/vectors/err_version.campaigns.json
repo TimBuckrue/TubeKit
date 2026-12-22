@@ -1,0 +1,23 @@
+{
+  "format": "tubekit.campaigns",
+  "version": 0,
+  "minReader": 1,
+  "producer": "written by hand",
+  "campaigns": [
+    {
+      "id": "A",
+      "name": "A name",
+      "loadouts": [
+        {
+          "id": "Kit",
+          "name": "Kit"
+        }
+      ],
+      "stages": [
+        {
+          "level": "FLevel_Bunker1_UpperReach"
+        }
+      ]
+    }
+  ]
+}
