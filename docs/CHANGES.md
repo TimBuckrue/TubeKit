@@ -3,6 +3,23 @@
 What each version of TubeKit added, changed, and fixed. The newest comes first. Each version names its game build and the oldest RETUBED
 it runs on.
 
+## 1.1.1 (not released yet)
+
+## 1.1.1 (2026-12-22)
+
+Made for game build v200599 (Update 2 - Patch 3) and RETUBED 0.2.20, as 1.1.0 is.
+
+New:
+
+- TubeKit for Unity: the TubeKit window's checklist warns when the project is open in a Unity version other than
+  6000.3.3f1: `This is Unity .... TubeKit is made for Unity 6000.3.3f1.` Unity Hub offers 6000.3.31f1 first, whose
+  name looks almost the same, and a newer editor converts the project when it opens it.
+
+Changed:
+
+- The front page, **What you need**, and **Install Unity** say that 6000.3.3f1 is the right number and that
+  6000.3.31f1 is another version. **Unity says something is wrong** lists the new line.
+
 ## 1.1.0 (2026-12-22)
 
 Made for game build v200599 (Update 2 - Patch 3) and RETUBED 0.2.20, as 1.0.0 is.

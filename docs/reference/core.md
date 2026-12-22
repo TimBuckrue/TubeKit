@@ -519,7 +519,7 @@ TubeKit's display name on the Mods page and in the log.
 Field.
 
 ```csharp
-public const string Version = "1.1.0";
+public const string Version = "1.1.1";
 ```
 
 This TubeKit's version, in semantic version form.
@@ -1135,7 +1135,7 @@ Sandbox levels in the Hub's panel.
 Field.
 
 ```csharp
-public const string NotYet = "not implemented yet in TubeKit 1.1.0";
+public const string NotYet = "not implemented yet in TubeKit 1.1.1";
 ```
 
 The reason a module of this build has before it is written.

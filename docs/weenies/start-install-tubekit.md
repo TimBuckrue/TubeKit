@@ -31,7 +31,7 @@ once. Every mod you make, and every mod of others that needs TubeKit, uses this 
    The first time, RETUBED downloads BepInEx, the program that loads mods, and checks the file. Wait until the page
    says nothing more about the download. Mods stay on until you uncheck the box.
 
-4. Download `H3VR2-TubeKit-1.1.0.zip` from the newest release on
+4. Download `H3VR2-TubeKit-1.1.1.zip` from the newest release on
    [TubeKit's release page](https://github.com/TimBuckrue/TubeKit/releases).
 
    The zip is in your Downloads folder. Leave it zipped: the Mods page installs the zip itself.
@@ -41,7 +41,7 @@ once. Every mod you make, and every mod of others that needs TubeKit, uses this 
 
    ![RETUBED's Mods page with TubeKit's row marked 1](img/start-install-tubekit-installed.png)
 
-   TubeKit has a row in the list, with its version, 1.1.0 (1 in the picture). No problem is written in the row.
+   TubeKit has a row in the list, with its version, 1.1.1 (1 in the picture). No problem is written in the row.
 
 6. Look in `C:\RETUBED\recompdata\mods\BepInEx\plugins\H3VR2-TubeKit` with Windows' File Explorer.
 
@@ -56,17 +56,17 @@ once. Every mod you make, and every mod of others that needs TubeKit, uses this 
 
    The console window closes with it.
 
-9. Open `C:\RETUBED\recompdata\mods\BepInEx\LogOutput.log` with Notepad, and find the line with `TubeKit 1.1.0`.
+9. Open `C:\RETUBED\recompdata\mods\BepInEx\LogOutput.log` with Notepad, and find the line with `TubeKit 1.1.1`.
 
    ```text
-   [Info   :   TubeKit] TubeKit 1.1.0 for game build v200599: RETUBED 0.2.20, game build v200599, Unity 6000.3.3f1
+   [Info   :   TubeKit] TubeKit 1.1.1 for game build v200599: RETUBED 0.2.20, game build v200599, Unity 6000.3.3f1
    ```
 
    `LogOutput.log` is BepInEx's log of the last start of the game. Every mod writes its lines there.
 
 ## Check it worked
 
-- The Mods page lists TubeKit 1.1.0, with no problem written in its row.
+- The Mods page lists TubeKit 1.1.1, with no problem written in its row.
 - `C:\RETUBED\recompdata\mods\BepInEx\plugins\H3VR2-TubeKit\tools\tubekit.py` exists.
 - After a start of the game, `LogOutput.log` has the line of step 9.
 
@@ -76,7 +76,7 @@ once. Every mod you make, and every mod of others that needs TubeKit, uses this 
 | --- | --- |
 | No `BepInEx` folder in `C:\RETUBED\recompdata\mods`, or no TubeKit line in `LogOutput.log` | Check **Mods on** on the Mods page, and wait for the download to end. Then press **Play** again. |
 | TubeKit's row has a problem written in it | Do what the row says. A row that asks for a newer RETUBED needs RETUBED updated first. |
-| `LogOutput.log` has `TubeKit 1.1.0 was made for game build ...` with another build after `This is` | Your RETUBED runs another game build than TubeKit 1.1.0 is made for. Update RETUBED, or use the TubeKit made for your game build. |
+| `LogOutput.log` has `TubeKit 1.1.1 was made for game build ...` with another build after `This is` | Your RETUBED runs another game build than TubeKit 1.1.1 is made for. Update RETUBED, or use the TubeKit made for your game build. |
 
 ## Next
 

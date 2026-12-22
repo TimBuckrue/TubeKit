@@ -16,6 +16,9 @@ it you make items, guns, levels, and more for the game, in the Unity editor with
 TubeKit needs RETUBED 0.2.20 or newer. Making mods in the editor needs Unity 6000.3.3f1.
 [What you need](docs/weenies/start-what-you-need.md) has the whole list.
 
+> **Unity 6000.3.3f1 is not a typo.** It is the version H3VR2 is made with. Unity Hub offers 6000.3.31f1 first, which
+> is another version. [Install Unity](docs/weenies/start-install-unity.md) shows where to get the right one.
+
 ## For players
 
 TubeKit does nothing by itself. Install it when a mod you want needs it.

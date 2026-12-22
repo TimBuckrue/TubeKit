@@ -18,6 +18,7 @@ has every line that is fine.
 
 | You see | Do this |
 | --- | --- |
+| `This is Unity .... TubeKit is made for Unity 6000.3.3f1.` | The project is open in another Unity version, such as 6000.3.31f1. Close Unity, install 6000.3.3f1 as [Install Unity](start-install-unity.md) says, and open the project with it in Unity Hub. |
 | `Choose the RETUBED folder, the one with RETUBED.exe.` | Press **Choose...** and pick the folder with `RETUBED.exe`. |
 | `RETUBED.exe is not in .... Choose the RETUBED folder.` | The folder moved or was renamed. Press **Choose...** and pick it again. |
 | `TubeKit is not installed in RETUBED. Install it on the Mods page.` | Install TubeKit's zip on RETUBED's Mods page. See [Turn mods on and install TubeKit](start-install-tubekit.md). |

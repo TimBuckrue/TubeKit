@@ -1,6 +1,6 @@
 {
   "recipe": "OldPistol",
-  "producer": "tubekit_py 1.1.0",
+  "producer": "tubekit_py 1.1.1",
   "items": [
     {
       "id": "OldPistol",

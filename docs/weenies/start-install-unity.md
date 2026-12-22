@@ -41,6 +41,9 @@ Hub shows today. When Unity changes them, look for the closest name.
 6. Find **Unity 6000.3.3f1** in the list and press its **Install** button. Look for exactly `6000.3.3f1`: not
    6000.3.2, not 6000.3.4, and not 6000.4.
 
+   The number is not a typing mistake. Unity Hub and Unity's pages offer a newer version first, `6000.3.31f1`, whose
+   name looks almost the same. It is another version. H3VR2 is made with 6000.3.3f1, so that is the one to install.
+
    Your browser asks to open Unity Hub. Allow it. Unity Hub shows 6000.3.3f1 with a list of modules to add.
 
 7. Uncheck every module in the list.

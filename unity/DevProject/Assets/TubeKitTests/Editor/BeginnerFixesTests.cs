@@ -64,6 +64,15 @@ namespace TubeKit.Unity.DevTests
         }
 
         [TkTest]
+        static void UnityVersionLine()
+        {
+            T.True(TubeKitWindow.UnityLine("6000.3.3f1") == null, "the right Unity has no line");
+            T.Equal("This is Unity 6000.3.31f1. TubeKit is made for Unity 6000.3.3f1.", TubeKitWindow.UnityLine("6000.3.31f1"), "the look-alike version");
+            T.True(TubeKitWindow.UnityLine("6000.3.4f1") != null, "another patch has the line");
+            T.True(TubeKitWindow.UnityLine(Application.unityVersion) == null, "this editor is the right one");
+        }
+
+        [TkTest]
         static void ContentListLine()
         {
             T.Equal("Game content list: 3 items", ContentList.ChecklistLine(3, "v200599", "v200599", out bool a), "the same build");

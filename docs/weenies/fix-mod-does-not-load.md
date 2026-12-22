@@ -32,7 +32,7 @@ lines there. Start the game once, close it, and open the file with Notepad.
 TubeKit's first line says it started, and on which game build:
 
 ```text
-[Info   :   TubeKit] TubeKit 1.1.0 for game build v200599: RETUBED 0.2.20, game build v200599, Unity 6000.3.3f1
+[Info   :   TubeKit] TubeKit 1.1.1 for game build v200599: RETUBED 0.2.20, game build v200599, Unity 6000.3.3f1
 ```
 
 A mod made in Unity writes one line when it is ready, with how many of its items the VendO lists:
@@ -46,7 +46,7 @@ Search the file for your mod's name, then for these lines:
 | A line with | What it means | Do this |
 | --- | --- | --- |
 | `Could not load [Rail Kit 1.0.0] because it has missing dependencies: retubed.tubekit` | TubeKit is missing, off, or older than your mod needs. | As in the table above. |
-| `TubeKit 1.1.0 was made for game build v200599. This is ...` | The game is another build than TubeKit was made for. Features that do not fit turn themselves off. | See [After a game update](fix-after-game-update.md). |
+| `TubeKit 1.1.1 was made for game build v200599. This is ...` | The game is another build than TubeKit was made for. Features that do not fit turn themselves off. | See [After a game update](fix-after-game-update.md). |
 | `Rail Kit cannot read its items:` and a reason, then `Install the mod again.` | The mod's item package is damaged or missing. | Build and install the mod again, or install its zip again. |
 | `Item Crate was left out:` and a reason | The game's reader skipped one item. | Fix what the reason says. **Check** in the TubeKit window shows the same reason before you build. |
 | `TubeKit's ... module failed to start:` | A part of TubeKit could not start on this game build. Mods that use it go without it. | See [After a game update](fix-after-game-update.md), and [Report a bug](fix-report-a-bug.md) when TubeKit is made for this build. |

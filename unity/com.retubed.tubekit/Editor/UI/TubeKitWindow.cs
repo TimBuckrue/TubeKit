@@ -374,8 +374,18 @@ namespace TubeKit.Unity.Editor
         }
 
         // ------------------------------------------------------------------------------------------------ checklist
+        /// <summary>The Unity version TubeKit for Unity is made and tested with: the one the game is made with.</summary>
+        internal const string UnityVersion = "6000.3.3f1";
+
+        /// <summary>The checklist's line in an editor of another version, or null in the right one.</summary>
+        internal static string UnityLine(string running) =>
+            running == UnityVersion ? null : "This is Unity " + running + ". TubeKit is made for Unity " + UnityVersion + ".";
+
         void Checklist()
         {
+            // A newer editor converts the project when it opens it (Unity Hub offers 6000.3.31f1 before 6000.3.3f1)
+            string unity = UnityLine(Application.unityVersion);
+            if (unity != null) Row(Mark.Warning, unity, null, null);
             if (retubedOk)
                 Row(Mark.Ok, "RETUBED at " + retubedFolder, "Change...", ChooseRetubed);
             else
