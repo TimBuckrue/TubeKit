@@ -348,9 +348,14 @@ namespace TubeKit.Unity.Editor
                     var frameMat = Mat(folder, baseName + " Frame", new Color(0.2f, 0.22f, 0.26f), 0f, 0.6f, Color.black);
                     var slideMat = Mat(folder, baseName + " Slide", new Color(0.12f, 0.12f, 0.13f), 1f, 0.4f, Color.black);
                     root.AddComponent<TubeKitFirearm>().template = TemplateOf(kind);
-                    var frame = Shape(root, "Frame", PrimitiveType.Cube, frameMat, new Vector3(0f, -0.035f, 0.085f), Quaternion.identity, new Vector3(0.028f, 0.03f, 0.19f), true);
+                    // one silhouette on the G17's own lines: the frame lies under the slide and overlaps its lower edge, the
+                    // grip's top ends inside the frame, and the trigger guard joins the grip to the frame. Each shape is a
+                    // little narrower than the one it runs into, so no two faces share a plane
+                    var frame = Shape(root, "Frame", PrimitiveType.Cube, frameMat, new Vector3(0f, -0.015f, 0.0855f), Quaternion.identity, new Vector3(0.027f, 0.014f, 0.193f), true);
                     frame.AddComponent<TubeKitPart>().role = PartRole.Frame;
-                    Shape(root, "Grip", PrimitiveType.Cube, frameMat, new Vector3(0f, -0.085f, 0.035f), Quaternion.Euler(18f, 0f, 0f), new Vector3(0.028f, 0.1f, 0.045f), true);
+                    Shape(root, "Grip", PrimitiveType.Cube, frameMat, new Vector3(0f, -0.054f, 0.024f), Quaternion.Euler(20f, 0f, 0f), new Vector3(0.025f, 0.084f, 0.048f), true);
+                    Shape(root, "TriggerGuard", PrimitiveType.Cube, frameMat, new Vector3(0f, -0.051f, 0.0745f), Quaternion.identity, new Vector3(0.012f, 0.004f, 0.059f), false);
+                    Shape(root, "TriggerGuardFront", PrimitiveType.Cube, frameMat, new Vector3(0f, -0.0375f, 0.102f), Quaternion.identity, new Vector3(0.012f, 0.031f, 0.004f), false);
                     var slide = Shape(root, "Slide", PrimitiveType.Cube, slideMat, new Vector3(0f, 0.0082f, 0.092f), Quaternion.identity, new Vector3(0.0255f, 0.035f, 0.184f), true);
                     slide.AddComponent<TubeKitPart>().role = PartRole.Slide;
                     Point(root, "Muzzle", new Vector3(0f, 0.0115f, 0.18f)).AddComponent<TubeKitPoint>().role = PointRole.Muzzle;
@@ -362,12 +367,16 @@ namespace TubeKit.Unity.Editor
                     var furniture = Mat(folder, baseName + " Furniture", new Color(0.32f, 0.29f, 0.22f), 0f, 0.7f, Color.black);
                     var steel = Mat(folder, baseName + " Steel", new Color(0.1f, 0.1f, 0.11f), 1f, 0.35f, Color.black);
                     root.AddComponent<TubeKitFirearm>().template = TemplateOf(kind);
-                    var receiver = Shape(root, "Receiver", PrimitiveType.Cube, body, new Vector3(0f, 0.005f, -0.06f), Quaternion.identity, new Vector3(0.03f, 0.07f, 0.26f), true);
+                    // one silhouette on the M4A1's own lines: the receiver's and the handguard's tops are the template's rails
+                    // (y 0.031), the handguard's bottom and sides are its other rails, the barrel ends at the template's
+                    // muzzle, and the buffer tube joins the receiver to the stock
+                    var receiver = Shape(root, "Receiver", PrimitiveType.Cube, body, new Vector3(0f, -0.007f, -0.0865f), Quaternion.identity, new Vector3(0.032f, 0.076f, 0.207f), true);
                     receiver.AddComponent<TubeKitPart>().role = PartRole.Frame;
-                    Shape(root, "Handguard", PrimitiveType.Cube, furniture, new Vector3(0f, 0f, 0.14f), Quaternion.identity, new Vector3(0.045f, 0.05f, 0.18f), true);
-                    Shape(root, "Barrel", PrimitiveType.Cylinder, steel, new Vector3(0f, 0f, 0.3f), Quaternion.Euler(90f, 0f, 0f), new Vector3(0.016f, 0.09f, 0.016f), false);
-                    Shape(root, "Stock", PrimitiveType.Cube, furniture, new Vector3(0f, -0.02f, -0.3f), Quaternion.identity, new Vector3(0.04f, 0.07f, 0.16f), true);
-                    Shape(root, "Grip", PrimitiveType.Cube, furniture, new Vector3(0f, -0.07f, -0.15f), Quaternion.Euler(20f, 0f, 0f), new Vector3(0.03f, 0.08f, 0.035f), true);
+                    Shape(root, "Handguard", PrimitiveType.Cube, furniture, new Vector3(0f, 0.0017f, 0.1015f), Quaternion.identity, new Vector3(0.055f, 0.0586f, 0.169f), true);
+                    Shape(root, "Barrel", PrimitiveType.Cylinder, steel, new Vector3(0f, 0f, 0.2035f), Quaternion.Euler(90f, 0f, 0f), new Vector3(0.018f, 0.1865f, 0.018f), false);
+                    Shape(root, "BufferTube", PrimitiveType.Cylinder, steel, new Vector3(0f, 0.004f, -0.275f), Quaternion.Euler(90f, 0f, 0f), new Vector3(0.03f, 0.088f, 0.03f), false);
+                    Shape(root, "Stock", PrimitiveType.Cube, furniture, new Vector3(0f, -0.018f, -0.3125f), Quaternion.identity, new Vector3(0.04f, 0.08f, 0.125f), true);
+                    Shape(root, "Grip", PrimitiveType.Cube, furniture, new Vector3(0f, -0.081f, -0.166f), Quaternion.Euler(20f, 0f, 0f), new Vector3(0.03f, 0.095f, 0.045f), true);
                     break;
                 }
                 case StarterKind.Magazine:

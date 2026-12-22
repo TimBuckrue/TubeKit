@@ -232,11 +232,11 @@ namespace TubeKit.Unity.DevTests
             var well = s != null ? s.Get("well") : null;
             if (well != null && well.Kind == JKind.Bool && well.Bool)
             {
-                // the Rail Kit pistol's well, under its grip, turned as the grip (18 degrees), and its entry 32 mm down along it
-                var turn = Quaternion.Euler(18f, 0f, 0f);
+                // the Rail Kit pistol's well, in the middle of its grip, turned as the grip (20 degrees), and its entry 32 mm down along it
+                var turn = Quaternion.Euler(20f, 0f, 0f);
                 var w = new GameObject("Well");
                 w.transform.SetParent(copy.transform, false);
-                w.transform.localPosition = new Vector3(0f, -0.06f, 0.03f);
+                w.transform.localPosition = new Vector3(0f, -0.06f, 0.022f);
                 w.transform.localRotation = turn;
                 w.AddComponent<TubeKitPoint>().role = PointRole.Well;
                 var e = new GameObject("Well Entry");

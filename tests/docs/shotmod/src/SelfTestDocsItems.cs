@@ -41,6 +41,15 @@ namespace TubeKitDocsShots
             spot.y = floor.Value + 1.2f;
             var aim = Aim(spot, outward);
             var pose = Quaternion.LookRotation(aim, Vector3.up);
+            // TUBEKIT_DOCS_ONLY=sights: the reflex sight's and the scope's pictures only, for work on them
+            if (Environment.GetEnvironmentVariable("TUBEKIT_DOCS_ONLY") == "sights")
+            {
+                var side = Vector3.Cross(Vector3.up, aim).normalized;
+                yield return ReflexPicture(run, spot, side);
+                yield return ScopePictures(run, spot, side);
+                run.ClearEverything();
+                yield break;
+            }
             GameObject gun = null, light = null;
             yield return run.Spawn(Rifle, spot, g => gun = g, 60f);
             if (!run.Check("a game M4A1 spawned", gun != null)) yield break;
@@ -106,10 +115,10 @@ namespace TubeKitDocsShots
         //   riser_with_cover         the Riser on the rifle's rear top rail and the Rail Cover on the Riser's own mount
         //   dovetail_block_on_riser  the Dovetail Riser on the rear top rail and the Dovetail Block on its mount; the rifle's own
         //                            rail refuses the block (a check)
-        //   reflex_sight_through     the Reflex Sight on a second rifle turned down the range's longest clear line, seen from 12 cm
-        //                            behind its lens along its line
-        //   scope_1x, scope_6x       the Scope on a second rifle held up to the player's eye, at its lowest and highest zoom, from
-        //                            the head (the game's scope camera draws while the head looks through it)
+        //   reflex_sight_through     the Reflex Sight on a Rail Kit rifle turned down the range's longest clear line, seen from
+        //                            12 cm behind its lens along its line
+        //   scope_1x, scope_6x       the Scope on a Rail Kit rifle held up to an eye at standing height and turned down the range,
+        //                            at its lowest and highest zoom (the game's scope camera draws while the head looks through it)
         // The items are the format 6 package items\parts, read in Awake (LoadParts), built with mod.Items.Build.
         internal static ItemPackage Parts;
 
@@ -272,12 +281,14 @@ namespace TubeKitDocsShots
                 var own = OwnMount(dovetail);
                 if (run.Check("the Dovetail Riser stays on the rear top rail and carries its Dovetail mount", held == null && own != null, held ?? (own == null ? "no mount on it" : own.name)))
                 {
-                    // at the rear end of the dovetail, the other way from the Rail Cover on the Riser, from the right and a little
-                    // ahead, framed wider so the rifle's own rail ahead of it, which refuses the block, is in view too
+                    // at the rear end of the dovetail, the other way from the Rail Cover on the Riser, framed wider so the
+                    // rifle's own rail ahead of it, which refuses the block, is in view too. From the right and a little
+                    // behind, as the laser's picture: the two blocks are dark, and from a little ahead a dark doorway stood
+                    // behind them, out of focus, with nothing to tell them from it
                     yield return PutOn(run, block.Root, own, w => blockHeld = w, -0.02f);
                     if (run.Check("the Dovetail Block goes on the Dovetail mount, at its rear end", blockHeld == null, blockHeld ?? ""))
-                        yield return Docs.Frame(run, "dovetail_block_on_riser", new[] { dovetail.Root, block.Root }, right + gun.transform.forward * 0.3f,
-                                                new Docs.Look { Elevation = 5f, WidthShare = 0.25f, MinShare = 0.12f, MaxShare = 0.5f, Apart = new[] { dovetail.Root, block.Root } });
+                        yield return Docs.Frame(run, "dovetail_block_on_riser", new[] { dovetail.Root, block.Root }, right - gun.transform.forward * 0.4f,
+                                                new Docs.Look { Elevation = 8f, WidthShare = 0.25f, MinShare = 0.12f, MaxShare = 0.5f, Apart = new[] { dovetail.Root, block.Root } });
                     else yield return Failed(run, gun, "dovetail_block");
                     var att = block.Root.GetComponent<Attachment>();
                     if (att != null && att.Attached) try { att.Detach(false); } catch (Exception) { }
@@ -292,34 +303,42 @@ namespace TubeKitDocsShots
             Remove(dovetail);
             yield return null;
 
-            // ---- the reflex sight, on a rifle of its own pointed down the longest clear line of the range
+            // ---- the reflex sight, on a Rail Kit rifle pointed down the longest clear line of the range
             yield return ReflexPicture(run, spot, right);
 
-            // ---- the scope, on a rifle of its own held up to the eye: the first rifle is held where it stands
+            // ---- the scope, on a Rail Kit rifle held up to an eye at standing height: the first rifle is held where it stands
             yield return ScopePictures(run, spot, right);
         }
 
+        /// <summary>the level direction with the longest clear line from a point, of 36 around it, and its length (80 m at most)</summary>
+        static Vector3 LongestLine(Vector3 from, out float longest)
+        {
+            var best = Vector3.forward;
+            longest = -1f;
+            for (int i = 0; i < 36; i++)
+            {
+                var dir = Quaternion.AngleAxis(i * 10f, Vector3.up) * Vector3.forward;
+                float d = Physics.Raycast(from, dir, out var hit, 80f, ~0, QueryTriggerInteraction.Ignore) ? hit.distance : 80f;
+                if (d > longest) { longest = d; best = dir; }
+            }
+            return best;
+        }
+
         /// <summary>
-        /// reflex_sight_through: the Reflex Sight on the rear top rail of a rifle of its own (the first is held still where it
-        /// stands), turned down the longest clear line from where it stands, so the reticle sits on something far. At rail
-        /// height the M4A1's front sight post stands in a reflex sight's line: item-reflex-sight.md says so
+        /// reflex_sight_through: the Reflex Sight on the rear top rail of a Rail Kit rifle (the first rifle is held still
+        /// where it stands), turned down the longest clear line from where it stands, so the reticle sits on something far.
+        /// The Rail Kit rifle and not the game's M4A1: at rail height the M4A1's front sight post stands in a reflex sight's
+        /// line and covers the reticle. The Rail Kit rifle is flat on top from its receiver to the end of its handguard
         /// </summary>
         static IEnumerator ReflexPicture(SelfTestRun run, Vector3 spot, Vector3 right)
         {
             run.Stage("the Reflex Sight", 180f);
             var at = spot + right * 0.7f;
-            Vector3 best = Vector3.forward;
-            float longest = -1f;
-            for (int i = 0; i < 36; i++)
-            {
-                var dir = Quaternion.AngleAxis(i * 10f, Vector3.up) * Vector3.forward;
-                float d = Physics.Raycast(at + Vector3.up * 0.08f, dir, out var hit, 80f, ~0, QueryTriggerInteraction.Ignore) ? hit.distance : 80f;
-                if (d > longest) { longest = d; best = dir; }
-            }
+            var best = LongestLine(at + Vector3.up * 0.08f, out float longest);
             run.Check("a clear line of 10 m or more from the rifle", longest >= 10f, $"{longest:F1} m");
             GameObject gun = null;
-            yield return run.Spawn(Rifle, at, g => gun = g, 60f);
-            if (!run.Check("a game M4A1 spawned for the reflex sight", gun != null)) yield break;
+            yield return run.Spawn(Docs.Id("Rifle"), at, g => gun = g, 60f);
+            if (!run.Check("a Rail Kit rifle spawned for the reflex sight", gun != null)) yield break;
             var pose = Quaternion.LookRotation(best, Vector3.up);
             Pin(gun, at, pose);
             yield return run.WaitGame(0.3f);
@@ -347,6 +366,12 @@ namespace TubeKitDocsShots
             yield return null;
         }
 
+        /// <summary>
+        /// scope_1x, scope_6x: the Scope on the rear top rail of a Rail Kit rifle, held up to an eye at standing height
+        /// (1.6 m over the floor) and turned down the range's longest clear line from there. The player's head is put at
+        /// that eye for the pictures and put back after them: on the desktop it rests at the floor, and the game's scope
+        /// camera draws only while the head looks through the eyepiece
+        /// </summary>
         static IEnumerator ScopePictures(SelfTestRun run, Vector3 spot, Vector3 right)
         {
             run.Stage("the Scope through its eyepiece", 300f);
@@ -354,16 +379,20 @@ namespace TubeKitDocsShots
             var head = player != null ? player.Head : null;
             if (!run.Check("the player's head is there", head != null)) yield break;
             var at = spot + right * 0.7f;
-            var pose = Quaternion.LookRotation(Vector3.ProjectOnPlane(head.forward, Vector3.up).normalized, Vector3.up);
+            float? floor = Docs.FloorUnder(at);
+            var eye = new Vector3(at.x, (floor ?? spot.y - 1.2f) + 1.6f, at.z);
+            var down = LongestLine(eye, out float longest);
+            run.Check("a clear line of 10 m or more from the eye", longest >= 10f, $"{longest:F1} m");
+            var look = Quaternion.LookRotation(down, Vector3.up);
             GameObject gun = null;
-            yield return run.Spawn(Rifle, at, g => gun = g, 60f);
-            if (!run.Check("a second game M4A1 spawned for the scope", gun != null)) yield break;
-            Pin(gun, at, pose);
+            yield return run.Spawn(Docs.Id("Rifle"), eye + down * 0.3f + Vector3.down * 0.1f, g => gun = g, 60f);
+            if (!run.Check("a Rail Kit rifle spawned for the scope", gun != null)) yield break;
+            Pin(gun, eye + down * 0.3f + Vector3.down * 0.1f, look);
             yield return run.WaitGame(0.3f);
-            Pin(gun, at, pose);
+            Pin(gun, eye + down * 0.3f + Vector3.down * 0.1f, look);
             var rear = TopRail(gun, front: false);
-            var scope = BuildPart(run, "Scope", at + Vector3.up * 0.25f, Quaternion.identity);
-            if (scope == null || !run.Check("the second rifle has a rear top rail", rear != null)) { Remove(scope); UnityEngine.Object.Destroy(gun); yield break; }
+            var scope = BuildPart(run, "Scope", eye + Vector3.up * 0.25f, Quaternion.identity);
+            if (scope == null || !run.Check("the rifle has a rear top rail", rear != null)) { Remove(scope); UnityEngine.Object.Destroy(gun); yield break; }
             string held = null;
             yield return PutOn(run, scope.Root, rear, w => held = w);
             var sc = scope.Root.GetComponentInChildren<Footlong.Scope>(true);
@@ -371,30 +400,80 @@ namespace TubeKitDocsShots
             { Remove(scope); UnityEngine.Object.Destroy(gun); yield break; }
             var ocular = sc.lensRendererOcular.transform;
             float relief = sc.GetEyeReliefOcular();
-            // the gun's own parts on the scope's line spoil the picture: the M4A1's front sight stands under a low scope
-            var gunRoot = CompoundRoot(gun);
-            var inLine = Physics.RaycastAll(ocular.position, ocular.forward, 1f, ~0, QueryTriggerInteraction.Ignore)
-                .Where(h => h.collider != null && h.collider.transform.IsChildOf(gunRoot) && !h.collider.transform.IsChildOf(scope.Root.transform))
-                .Select(h => h.collider.name).ToList();
-            run.Check("nothing of the rifle stands in the scope's line", inLine.Count == 0, inLine.Count == 0 ? "" : string.Join(", ", inLine.ToArray()));
+            var headPos = head.localPosition;
+            var headRot = head.localRotation;
+            // the camera the game's scope takes the eye from (Scope_MainCamera): the head's own, or one beside it
+            var mainCam = Scope_MainCamera.instance != null ? Scope_MainCamera.instance.transform : null;
+            bool camApart = mainCam != null && mainCam != head && !mainCam.IsChildOf(head);
+            Vector3 camPos = mainCam != null ? mainCam.localPosition : Vector3.zero;
+            Quaternion camRot = mainCam != null ? mainCam.localRotation : Quaternion.identity;
+            run.Log($"the scope's eye camera: {(mainCam != null ? mainCam.name : "none")}, {(camApart ? "apart from the head" : "the head's own")}, at {(mainCam != null ? mainCam.position.ToString("F2") : "")}, the head {head.name} at {head.position.ToString("F2")}");
             foreach (var (zoom, name) in new[] { (1f, "scope_1x"), (6f, "scope_6x") })
             {
                 bool set = scope.SetZoom(zoom);
                 for (int i = 0; i < 30; i++)
                 {
-                    PlaceGun(gun, ocular, head.position + head.forward * relief, Quaternion.LookRotation(head.forward, head.up));
+                    head.SetPositionAndRotation(eye, look);
+                    if (camApart) mainCam.SetPositionAndRotation(eye, look);
+                    PlaceGun(gun, ocular, eye + down * relief, look);
                     yield return null;
                 }
+                head.SetPositionAndRotation(eye, look);
+                if (camApart) mainCam.SetPositionAndRotation(eye, look);
                 yield return new WaitForEndOfFrame();
+                var sight = Scope_ScopeCamera.instance != null ? Scope_ScopeCamera.instance.transform : null;
+                if (sight != null)
+                {
+                    bool met = Physics.Raycast(sight.position, sight.forward, out var ahead, 80f, ~0, QueryTriggerInteraction.Ignore);
+                    var sightCam = sight.GetComponent<Camera>();
+                    var srt = sightCam != null ? sightCam.targetTexture : null;
+                    string mid = "no target texture";
+                    if (srt != null)
+                    {
+                        var was = RenderTexture.active;
+                        var t2 = new Texture2D(1, 1, TextureFormat.RGBA32, false);
+                        RenderTexture.active = srt;
+                        t2.ReadPixels(new Rect(srt.width / 2, srt.height / 2, 1, 1), 0, 0, false);
+                        RenderTexture.active = was;
+                        mid = $"{srt.name} {srt.width} x {srt.height}, its middle {(Color32)t2.GetPixel(0, 0)}";
+                        UnityEngine.Object.Destroy(t2);
+                    }
+                    run.Log($"{name}: the scope camera draws into {mid}, layers {(sightCam != null ? sightCam.cullingMask : 0):X}, clear {(sightCam != null ? sightCam.clearFlags.ToString() : "")}, far {(sightCam != null ? sightCam.farClipPlane : 0f):F0} m, field of view {(sightCam != null ? sightCam.fieldOfView : 0f):F1}");
+                    run.Log($"{name}: the game's scope camera at {sight.position.ToString("F2")} looking {sight.forward.ToString("F2")}, {(sightCam != null && sightCam.enabled ? "on" : "off")}, near {(sightCam != null ? sightCam.nearClipPlane : 0f):F2} m, "
+                            + (met ? $"{ahead.collider.name} {ahead.distance:F2} m ahead" : "nothing ahead") + $"; the eye camera at {(mainCam != null ? mainCam.position.ToString("F2") : "")}; the eyepiece at {ocular.position.ToString("F2")} facing {ocular.forward.ToString("F2")}");
+                }
+                run.Check($"the game's scope takes its eye from the eye point for {name}", mainCam != null && Vector3.Distance(mainCam.position, eye) < 0.01f,
+                          mainCam == null ? "no Scope_MainCamera" : $"{Vector3.Distance(mainCam.position, eye) * 100f:F1} cm from it");
+                run.Check($"the head is at the eye for {name}", Vector3.Distance(head.position, eye) < 0.01f && Vector3.Angle(head.forward, down) < 1f,
+                          $"{Vector3.Distance(head.position, eye) * 100f:F1} cm from it, {Vector3.Angle(head.forward, down):F1} degrees off the line");
                 run.Check($"the Scope zooms to {zoom:F0}x, and the game's scope camera draws it while the head looks through it",
                           set && scope.Zoom.HasValue && Mathf.Abs(scope.Zoom.Value - zoom) < 0.01f && sc.IsRendering,
                           $"SetZoom {set}, zoom {scope.Zoom}, rendering {sc.IsRendering}, eye relief {relief * 1000f:F0} mm");
-                yield return run.Picture(name, head.position, head.position + head.forward * 5f, 40f);
+                // the game puts the head back where its tracking has it at the start of every frame: held at the eye for the
+                // picture's frames too, or the eyepiece is black in it (the eye has left the scope's line by then)
+                var hold = new[] { true };
+                RailKitPlugin.I.StartCoroutine(HoldAt(head, camApart ? mainCam : null, eye, look, hold));
+                yield return run.Picture(name, eye, eye + down * 5f, 40f);
+                hold[0] = false;
                 Docs.Bright(run, name);
             }
+            head.localPosition = headPos;
+            head.localRotation = headRot;
+            if (camApart) { mainCam.localPosition = camPos; mainCam.localRotation = camRot; }
             Remove(scope);
             UnityEngine.Object.Destroy(gun);
             yield return null;
+        }
+
+        /// <summary>keeps the head (and the scope's eye camera, when it is apart from it) at a pose every frame until hold[0] is false</summary>
+        static IEnumerator HoldAt(Transform head, Transform cam, Vector3 pos, Quaternion rot, bool[] hold)
+        {
+            while (hold[0] && head != null)
+            {
+                head.SetPositionAndRotation(pos, rot);
+                if (cam != null) cam.SetPositionAndRotation(pos, rot);
+                yield return null;
+            }
         }
 
         // ---- holding a gun still by its compound body, as TubeKit's attachments suite does (tests\items\mod\SelfTestAttachments.cs)

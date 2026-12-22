@@ -61,8 +61,8 @@ layout, turn on **Pivot** on its TubeKit Part and put its node's origin on your 
 
 ### Make the block and the hammer
 
-5. Double-click the **BlockRifle** prefab. Select the starter's **Receiver**, **Handguard**, **Barrel**, **Stock**,
-   and **Grip** in the Hierarchy, right-click them, and choose **Delete**.
+5. Double-click the **BlockRifle** prefab. Select the starter's **Receiver**, **Handguard**, **Barrel**,
+   **BufferTube**, **Stock**, and **Grip** in the Hierarchy, right-click them, and choose **Delete**.
 
    Only **BlockRifle** is left. The Scene view draws the rifle as gray wire boxes.
 

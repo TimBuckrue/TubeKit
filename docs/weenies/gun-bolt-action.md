@@ -60,8 +60,8 @@ The other bolt actions work the same way: `M24A2` takes a magazine of its own fi
 
 ### Make the bolt and the trigger
 
-5. Double-click the **BoltRifle** prefab. Select the starter's **Receiver**, **Handguard**, **Barrel**, **Stock**, and
-   **Grip** in the Hierarchy, right-click them, and choose **Delete**.
+5. Double-click the **BoltRifle** prefab. Select the starter's **Receiver**, **Handguard**, **Barrel**, **BufferTube**,
+   **Stock**, and **Grip** in the Hierarchy, right-click them, and choose **Delete**.
 
    Only **BoltRifle** is left. The Scene view draws the M24A1 as gray wire boxes.
 

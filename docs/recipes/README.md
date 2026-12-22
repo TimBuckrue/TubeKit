@@ -4,7 +4,7 @@ One task each. Every code recipe is a complete mod file that builds as it is, wi
 notes that matter. A test compiles each one against TubeKit, so they stay true. The Unity editor's recipes need no
 code.
 
-New to TubeKit? Start with [QUICKSTART.md](../QUICKSTART.md). Working with an LLM? Give it [LLM.md](../LLM.md) first.
+New to TubeKit? Start with [Your first code mod](../weenies/code-first-mod.md). Working with an LLM? Give it [LLM.md](../LLM.md) first.
 
 ## Settings
 

@@ -4,8 +4,9 @@ Step by step guides to making mods for RETUBED with TubeKit, with pictures. You 
 shapes, and levels: you make them in the Unity editor. Code is for settings pages, buttons, campaigns, and anything of
 your own.
 
-New here? Read the first four pages of **Start here** in order. Looking for one thing? Use the
-[I want to...](#i-want-to) table at the bottom, or the [glossary](glossary.md) for a word you do not know.
+New here? Read **Start here** in order, up to [Your first mod, start to finish](start-first-mod.md). Looking for one
+thing? Use the [I want to...](#i-want-to) table at the bottom, or the [glossary](glossary.md) for a word you do not
+know.
 
 The rest of TubeKit's documentation, for when you need every detail, is in
 [docs](../../README.md#documentation).

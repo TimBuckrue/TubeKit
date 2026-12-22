@@ -62,8 +62,8 @@ fires them in turn.
 
 ### Make the barrel
 
-5. Double-click the **BreakShotgun** prefab. Select the starter's **Receiver**, **Handguard**, **Barrel**, **Stock**,
-   and **Grip** in the Hierarchy, right-click them, and choose **Delete**.
+5. Double-click the **BreakShotgun** prefab. Select the starter's **Receiver**, **Handguard**, **Barrel**,
+   **BufferTube**, **Stock**, and **Grip** in the Hierarchy, right-click them, and choose **Delete**.
 
    Only **BreakShotgun** is left. The Scene view draws the shotgun as gray wire boxes.
 

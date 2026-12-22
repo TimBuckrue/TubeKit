@@ -164,7 +164,7 @@ own, and says what to convert. The names below are made up.
 
 ### 3. Convert
 
-Make a new TubeKit mod from the [project template](QUICKSTART.md), then convert into its `items` folder.
+Make a new TubeKit mod from the [project template](weenies/code-first-mod.md), then convert into its `items` folder.
 
 ```powershell
 cd C:\Mods\MyAttachments

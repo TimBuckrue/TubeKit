@@ -4,7 +4,7 @@ Three places to learn from real code: the project template, a small mod, and a l
 
 ## The template
 
-TubeKit's `template` folder is the start of every new mod in C#. [QUICKSTART.md](QUICKSTART.md) walks through it. A mod
+TubeKit's `template` folder is the start of every new mod in C#. [Your first code mod](weenies/code-first-mod.md) walks through it. A mod
 made in the Unity editor starts from `tubekit.py unity-new` instead, and its first mod holds a box, a rail cover, and a
 rail light, each tested in the game by Test in Game. See [UNITY.md](UNITY.md).
 

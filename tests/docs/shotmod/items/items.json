@@ -91,9 +91,11 @@
       "kind": "firearm_from_template",
       "name": "Pistol",
       "nodes": [
-        { "name": "Frame", "primitive": "cube", "materials": ["PistolFrame"], "pos": [0, -0.035, 0.085], "scale": [0.028, 0.03, 0.19] },
-        { "name": "Grip", "primitive": "cube", "materials": ["PistolFrame"], "pos": [0, -0.085, 0.035],
-          "rot": [0.1564345, 0, 0, 0.9876883], "scale": [0.028, 0.1, 0.045] },
+        { "name": "Frame", "primitive": "cube", "materials": ["PistolFrame"], "pos": [0, -0.015, 0.0855], "scale": [0.027, 0.014, 0.193] },
+        { "name": "Grip", "primitive": "cube", "materials": ["PistolFrame"], "pos": [0, -0.054, 0.024],
+          "rot": [0.1736482, 0, 0, 0.9848078], "scale": [0.025, 0.084, 0.048] },
+        { "name": "TriggerGuard", "primitive": "cube", "materials": ["PistolFrame"], "pos": [0, -0.051, 0.0745], "scale": [0.012, 0.004, 0.059] },
+        { "name": "TriggerGuardFront", "primitive": "cube", "materials": ["PistolFrame"], "pos": [0, -0.0375, 0.102], "scale": [0.012, 0.031, 0.004] },
         { "name": "Slide", "primitive": "cube", "materials": ["PistolSlide"], "pos": [0, 0.0082, 0.092], "scale": [0.0255, 0.035, 0.184] },
         { "name": "Muzzle", "pos": [0, 0.0115, 0.18] }
       ],
@@ -136,13 +138,15 @@
       "kind": "firearm_from_template",
       "name": "Rifle",
       "nodes": [
-        { "name": "Receiver", "primitive": "cube", "materials": ["RifleReceiver"], "pos": [0, 0.005, -0.06], "scale": [0.03, 0.07, 0.26] },
-        { "name": "Handguard", "primitive": "cube", "materials": ["RifleFurniture"], "pos": [0, 0, 0.14], "scale": [0.045, 0.05, 0.18] },
-        { "name": "Barrel", "primitive": "cylinder", "materials": ["RifleSteel"], "pos": [0, 0, 0.3],
-          "rot": [0.7071068, 0, 0, 0.7071068], "scale": [0.016, 0.09, 0.016] },
-        { "name": "Stock", "primitive": "cube", "materials": ["RifleFurniture"], "pos": [0, -0.02, -0.3], "scale": [0.04, 0.07, 0.16] },
-        { "name": "Grip", "primitive": "cube", "materials": ["RifleFurniture"], "pos": [0, -0.07, -0.15],
-          "rot": [0.1736482, 0, 0, 0.9848078], "scale": [0.03, 0.08, 0.035] }
+        { "name": "Receiver", "primitive": "cube", "materials": ["RifleReceiver"], "pos": [0, -0.007, -0.0865], "scale": [0.032, 0.076, 0.207] },
+        { "name": "Handguard", "primitive": "cube", "materials": ["RifleFurniture"], "pos": [0, 0.0017, 0.1015], "scale": [0.055, 0.0586, 0.169] },
+        { "name": "Barrel", "primitive": "cylinder", "materials": ["RifleSteel"], "pos": [0, 0, 0.2035],
+          "rot": [0.7071068, 0, 0, 0.7071068], "scale": [0.018, 0.1865, 0.018] },
+        { "name": "BufferTube", "primitive": "cylinder", "materials": ["RifleSteel"], "pos": [0, 0.004, -0.275],
+          "rot": [0.7071068, 0, 0, 0.7071068], "scale": [0.03, 0.088, 0.03] },
+        { "name": "Stock", "primitive": "cube", "materials": ["RifleFurniture"], "pos": [0, -0.018, -0.3125], "scale": [0.04, 0.08, 0.125] },
+        { "name": "Grip", "primitive": "cube", "materials": ["RifleFurniture"], "pos": [0, -0.081, -0.166],
+          "rot": [0.1736482, 0, 0, 0.9848078], "scale": [0.03, 0.095, 0.045] }
       ],
       "firearm": {
         "template": "M4A1",

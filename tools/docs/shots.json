@@ -153,7 +153,7 @@
       "what": "The Scene view on the sample pistol with the G17Gen3's sheet drawn behind it in wire boxes: the frame's and the slide's boxes green (the starter binds both), the G17's other parts gray (Hide Template All hides them), and the points as small named axes. Needs the sheet of G17Gen3.",
       "setup": {"open": "scene", "target": "item:Pistol", "view": [15, -65], "sheets": ["G17Gen3"], "tools": "hidden"},
       "callouts": ["the slide's green box: a part of yours that replaces the template's", "a gray box: a part of the template that is hidden", "the muzzle point's axes"],
-      "annotate": {"units": "pt", "crop": [160, 100, 560, 320], "marks": [{"box": [246, 125, 250, 71], "n": 1, "badge": "tl", "covers": "the G17Gen3's gray wire boxes around the slide, drawn in the Scene view"}, {"arrow": [[380, 222], [448, 178]], "n": 2}, {"arrow": [[588, 118], [534, 144]], "n": 3}]}
+      "annotate": {"units": "pt", "crop": [160, 100, 560, 320], "marks": [{"box": [241.3, 146.7, 257.3, 81.3], "n": 1, "badge": "tl", "covers": "the G17Gen3's gray wire boxes around the slide, drawn in the Scene view"}, {"arrow": [[473.3, 300], [408, 262]], "n": 2}, {"arrow": [[586.7, 120], [536.7, 163.3]], "n": 3}]}
     },
     {
       "id": "gun-hub-facility-group",
@@ -447,7 +447,7 @@
       "id": "item-reflex-sight-through",
       "kind": "game",
       "pages": ["item-reflex-sight.md"],
-      "what": "The view through the Rail Kit's Reflex Sight on the rear top rail of a game M4A1 held level in the Indoor Range and turned down the longest clear line from where it stands, from 12 cm behind its lens along its line: the game's reticle on the aim point far down the range, above the rifle's own front sight post, which stands in a reflex sight's line at rail height.",
+      "what": "The view through the Rail Kit's Reflex Sight on the rear top rail of a Rail Kit rifle held level in the Indoor Range and turned down the longest clear line from where it stands, from 12 cm behind its lens along its line: the game's reticle on the aim point far down the range. The Rail Kit rifle and not the game's M4A1, whose front sight post stands in a reflex sight's line at rail height and covers the reticle.",
       "setup": {"suite": "docs-items", "picture": "reflex_sight_through"},
       "callouts": [],
       "annotate": {}
@@ -456,7 +456,7 @@
       "id": "item-scope-1x",
       "kind": "game",
       "pages": ["item-scope.md"],
-      "what": "The view from the player's head through the Rail Kit's Scope at 1x, on the rear top rail of a game M4A1 held up to the eye at the scope's eye relief: the game's scope camera's picture in the eyepiece.",
+      "what": "The view through the Rail Kit's Scope at 1x, on the rear top rail of a Rail Kit rifle held up to an eye at standing height (1.6 m over the floor) at the scope's eye relief and turned down the range's longest clear line: the game's scope camera's picture in the eyepiece. The player's head is held at that eye for the picture.",
       "setup": {"suite": "docs-items", "picture": "scope_1x"},
       "callouts": [],
       "annotate": {}
@@ -492,10 +492,10 @@
       "id": "item-mount-type-in-game",
       "kind": "game",
       "pages": ["item-mount-type.md"],
-      "what": "The Rail Kit's Dovetail Riser on the rear top rail of a game M4A1 held level in the Indoor Range, with the Dovetail Block on the rear end of the riser's Dovetail rail: from the right and a little ahead, framed wider than riser_with_cover so the rifle's own rail ahead, which refuses the block, is in view too.",
+      "what": "The Rail Kit's Dovetail Riser on the rear top rail of a game M4A1 held level in the Indoor Range, with the Dovetail Block on the rear end of the riser's Dovetail rail: from the right and a little behind, framed wider than riser_with_cover so the rifle's own rail ahead, which refuses the block, is in view too. Not from ahead: the two blocks are dark, and a dark doorway stood behind them there.",
       "setup": {"suite": "docs-items", "picture": "dovetail_block_on_riser"},
       "callouts": ["the Dovetail Riser", "the Dovetail Block"],
-      "annotate": {"units": "frac", "marks": [{"box": [0.451, 0.5, 0.144, 0.089], "n": 1, "badge": "right", "covers": "the rifle's rail around the mount, in the game"}, {"box": [0.4, 0.4, 0.15, 0.105], "n": 2, "badge": "tl"}]}
+      "annotate": {"units": "frac", "marks": [{"box": [0.451, 0.5, 0.144, 0.089], "n": 1, "badge": "right", "covers": "the rifle's rail around the mount, in the game"}, {"box": [0.4, 0.4, 0.15, 0.105], "n": 2, "badge": "tl", "covers": "the Dovetail Riser under the block and the range behind it, in the game"}]}
     },
     {
       "id": "code-wrist-menu-page",
@@ -1080,7 +1080,7 @@
       "what": "The Scene view on a copy of the sample pistol with a Well point under the grip and a Well Entry point 32 mm below it along the well's y axis (setup.well), the Well Entry selected: the path line with its arrow into the well, a tick every 10 mm, and its label 32 mm, 0.0 degrees. Frame on the grip and the two points.",
       "setup": {"open": "scene", "target": "item:Pistol", "select": "item:Pistol/Well Entry", "view": [0, -90], "well": true, "tools": "hidden", "zoom": 0.8},
       "callouts": ["the Well Entry's axes", "the path, its ticks, and its length", "the Well point's axes"],
-      "annotate": {"units": "pt", "crop": [226.7, 80, 546.7, 373.3], "marks": [{"arrow": [[250, 360], [268, 328]], "n": 1}, {"box": [269.3, 257.3, 24, 64.0], "n": 2, "badge": "left", "covers": "the grip's edges in the Scene view, beside the path"}, {"box": [310.7, 184.6, 42.7, 28.7], "n": 3, "badge": "left"}]}
+      "annotate": {"units": "pt", "crop": [160, 100, 626.7, 353.3], "marks": [{"arrow": [[220, 426.7], [241.3, 374.7]], "n": 1}, {"box": [248, 303.3, 26.7, 60], "n": 2, "badge": "left", "covers": "the grip's face in the Scene view, beside the path"}, {"box": [309.3, 223.3, 37.3, 18], "n": 3, "badge": "tr", "covers": "the G17Gen3's gray wire boxes at the well, drawn in the Scene view"}]}
     }
   ]
 }

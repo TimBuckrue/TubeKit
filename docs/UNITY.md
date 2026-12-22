@@ -527,8 +527,8 @@ The starters build in the template's frame with sizes that work in the game:
 
 | Starter | Template | What it makes |
 | --- | --- | --- |
-| Pistol | `G17Gen3` | Frame (a TubeKit Part, Frame), Grip, Slide (a TubeKit Part, Slide), and a Muzzle point |
-| Rifle | `M4A1` | Receiver (a TubeKit Part, Frame), Handguard, Barrel, Stock, and Grip |
+| Pistol | `G17Gen3` | Frame (a TubeKit Part, Frame), Grip, TriggerGuard, TriggerGuardFront, Slide (a TubeKit Part, Slide), and a Muzzle point |
+| Rifle | `M4A1` | Receiver (a TubeKit Part, Frame), Handguard, Barrel, BufferTube, Stock, and Grip |
 | Magazine | `GPistol_9mm_17rd_Magazine` | Body and Base, the root where it meets the well |
 | Round | `Round_9x19mm_FMJ_115gr` | Case and Bullet, the root at the case head |
 

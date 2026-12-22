@@ -3,7 +3,7 @@
 
 A red dot sight for a rail whose reticle stays on the aim point, with a reticle of your own if you want one.
 
-![The view through the Reflex Sight on the rear top rail of the game's M4A1, the reticle on the aim point far down the range, over the rifle's front sight post](img/item-reflex-sight-through.jpg)
+![The view through the Reflex Sight on the rear top rail of the Rail Kit rifle, the reticle on the aim point far down the range](img/item-reflex-sight-through.jpg)
 
 ## What you will make
 
@@ -88,8 +88,8 @@ of your own, or the holographic look.
 11. Build and install the mod, put **Reflex Sight** on a gun's top rail in a headset, and look through it.
 
     The reticle sits on what the gun points at, and stays there as your head moves, as in the picture at the top of
-    this page. On a rifle with a front sight, such as the game's M4A1, the sight's line passes over the front sight
-    post, so you see the post in the sight, with the reticle over it. The game's sight settings menu steps its colors and brightness, and zeroes it.
+    this page, where the sight is on the Rail Kit rifle. On a rifle with a front sight, such as the game's M4A1, the
+    sight's line passes over the front sight post, so you see the post in the sight, with the reticle over it. The game's sight settings menu steps its colors and brightness, and zeroes it.
 
 ## Check it worked
 

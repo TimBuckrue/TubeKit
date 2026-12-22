@@ -3,7 +3,7 @@
 
 A magnified scope for a rail, with a zoom ring the hand twists.
 
-![The view through the Scope at 6x, held up to the eye on the game's M4A1 in the Indoor Range](img/item-scope-6x.jpg)
+![The view through the Scope at 6x, held up to the eye on the Rail Kit rifle and pointed down the Indoor Range](img/item-scope-6x.jpg)
 
 ## What you will make
 
@@ -27,7 +27,7 @@ from one of the game's scopes: the game's scope camera draws the picture and the
 
    | Child | What it is |
    | --- | --- |
-   | **Base** | The high mount on the rail, with its Box Collider. It holds the scope 75 mm over the rail, so the gun's own front sight stays below the middle of the picture. At 1x its tip shows at the bottom, as in the picture below. |
+   | **Base** | The high mount on the rail, with its Box Collider. It holds the scope 75 mm over the rail, so a gun's own front sight stays below the middle of the picture. At 1x the tip of the game's M4A1's front sight shows at the bottom. |
    | **Tube** | The scope's body, with its Capsule Collider. |
    | **Eyepiece** | A Quad with a **TubeKit Scope**: the rear lens, facing the eye. |
    | **Objective** | A Quad: the front lens. |
@@ -90,7 +90,7 @@ from one of the game's scopes: the game's scope camera draws the picture and the
 
 12. Build and install the mod, put **Scope** on a gun's top rail in a headset, and shoulder the gun.
 
-    ![The view through the Scope at 1x](img/item-scope-1x.jpg)
+    ![The view through the Scope at 1x, on the Rail Kit rifle, pointed down the Indoor Range](img/item-scope-1x.jpg)
 
     The eyepiece comes to your eye and shows the range ahead. Take hold of the ring and twist it: the picture zooms from
     1x to 6x, and the ring turns with it.

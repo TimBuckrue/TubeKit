@@ -34,8 +34,8 @@ DATA_FILES = [(os.path.join("src", "Vendo", "h3vr_spawner_folders.json"),
 # every guide an author reads, TubeKit 4 Weenies (weenies, its pages and img) among them. Not the design files and the
 # research notes, which are for TubeKit's own developers. The weenies pages link into docs and to README.md, so those
 # stay beside them as in the repository
-DOCS = ("LLM.md", "QUICKSTART.md", "UNITY.md", "FROM_MEATKIT.md", "ITEM_PACKAGE.md", "LEVEL_PACKAGE.md", "CAMPAIGNS.md", "SOUNDS.md","TEMPLATE_SHEET.md", "HAND_SHEET.md", "PORTING_H3VR.md",
-        "GAMEAPI.md", "EXAMPLES.md", "recipes", "reference", "schemas", "weenies")
+DOCS = ("README.md", "LLM.md", "QUICKSTART.md", "UNITY.md", "FROM_MEATKIT.md", "ITEM_PACKAGE.md", "LEVEL_PACKAGE.md", "CAMPAIGNS.md", "SOUNDS.md","TEMPLATE_SHEET.md", "HAND_SHEET.md", "PORTING_H3VR.md",
+        "GAMEAPI.md", "EXAMPLES.md", "CHANGES.md", "DEVELOPING.md", "recipes", "reference", "schemas", "weenies")
 UNITY_PACKAGE = "com.retubed.tubekit"
 
 

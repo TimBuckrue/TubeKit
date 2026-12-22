@@ -275,6 +275,11 @@ namespace TubeKitDocsShots
             internal bool Lights = true;            // key and fill lights of the picture's own, tuned to the subject
             internal float MinBrightness = 55f;     // the subject's mean brightness on the check render, at least
             internal GameObject[] Apart;            // parts of the subject that must each show with pixels of their own
+            internal bool Lens = true;              // taken through a lens with an open aperture (LensPicture)
+            internal float Sharp = 3f / 900f;       // the widest blur anywhere on the subject, as a share of the frame's height
+            internal float FarBlur = 0.06f;         // the blur of what is far behind the subject, as a share of the frame's height
+            internal float MaxAperture = 0.08f;     // the aperture's diameter in meters, at most
+            internal int Samples = 160;             // the renders one lens picture is the mean of
         }
 
         /// <summary>
@@ -361,7 +366,150 @@ namespace TubeKitDocsShots
                 }
             yield return run.Picture(name, from, target, look.Fov);
             Bright(run, name);
+            if (look.Lens && run.LastPictureBrightness >= 0f) yield return LensPicture(run, name, subject, from, target, look);
             foreach (var l in lights) if (l != null) UnityEngine.Object.Destroy(l.gameObject);
+        }
+
+        // ------------------------------------------------------------------------------------------------ the lens
+        /// <summary>
+        /// the picture run.Picture just took, taken again through a lens with an open aperture and written over its file.
+        /// The subject is sharp and everything else is out of focus by its distance from the subject, as a camera draws
+        /// it: the further behind or in front, the wider its blur. No blur filter is used. The picture is the mean of
+        /// many renders (Look.Samples), each from another point of the aperture's disk, with the frame held still on the
+        /// plane of focus by shifting the view frustum, so the renders agree only where the subject is. The focus
+        /// distance is the one at which the subject's nearest and furthest points blur the same. The aperture is as wide
+        /// as the subject allows (Look.Sharp), and no wider than gives a far background the blur of Look.FarBlur.
+        /// The renders are added in linear light, so a bright spot behind the subject spreads into a disk
+        /// </summary>
+        static IEnumerator LensPicture(SelfTestRun run, string name, GameObject[] subject, Vector3 from, Vector3 target, Look look)
+        {
+            const int w = 1600, h = 900;
+            string file = null;
+            try
+            {
+                string stem = T("SelfTestSession")?.GetMethod("FileStem", Any)?.Invoke(null, new object[] { run.Suite + "_" + name }) as string;
+                if (stem != null) file = Path.Combine(run.OutputFolder ?? "", stem + ".png");
+            }
+            catch (Exception) { }
+            if (file == null || !File.Exists(file)) { run.Check($"picture {name}: taken through the lens", false, "the plain picture's file was not found"); yield break; }
+
+            var fwd = (target - from).normalized;
+            var right = Vector3.Cross(Vector3.up, fwd).normalized;
+            if (right.sqrMagnitude < 0.5f) right = Vector3.right;
+            var up = Vector3.Cross(fwd, right).normalized;
+            float dn = float.MaxValue, df = 0f;
+            foreach (var r in subject.Where(g => g != null).SelectMany(g => g.GetComponentsInChildren<Renderer>(false)))
+            {
+                if (!r.enabled || r is ParticleSystemRenderer || r is LineRenderer || r.bounds.size.sqrMagnitude <= 0f) continue;
+                // the renderer's own box, turned as it is: its box along the world's axes is far deeper for a long part
+                // held at an angle to them (a rifle 0.9 m long measured 0.6 m deep from its side)
+                var lb = r.localBounds;
+                for (int i = 0; i < 8; i++)
+                {
+                    var c = r.transform.TransformPoint(lb.center + Vector3.Scale(lb.extents, new Vector3((i & 1) == 0 ? -1 : 1, (i & 2) == 0 ? -1 : 1, (i & 4) == 0 ? -1 : 1)));
+                    float d = Vector3.Dot(c - from, fwd);
+                    dn = Mathf.Min(dn, d);
+                    df = Mathf.Max(df, d);
+                }
+            }
+            if (df <= 0f) dn = df = Vector3.Distance(from, target);
+            dn = Mathf.Max(dn, 0.1f);
+            df = Mathf.Max(df, dn);
+            float focus = 2f * dn * df / (dn + df);
+            float tv = Mathf.Tan(look.Fov * 0.5f * Mathf.Deg2Rad);
+            float frame = 2f * focus * tv;                         // the frame's height on the plane of focus, in meters
+            float spread = Mathf.Max((focus - dn) / dn, 1e-4f);    // the blur of the subject's ends, per meter of aperture and of frame
+            float aperture = Mathf.Min(look.Sharp * frame / spread, Mathf.Min(look.FarBlur * frame, look.MaxAperture));
+            int n = Mathf.Max(8, look.Samples);
+
+            Camera head = null;
+            try { head = T("SelfTestGame")?.GetMethod("HeadCamera", Any)?.Invoke(null, null) as Camera; } catch (Exception) { }
+            var rt = new RenderTexture(w, h, 24, RenderTextureFormat.ARGB32, RenderTextureReadWrite.sRGB) { name = "TubeKit docs lens " + name, antiAliasing = 2 };
+            rt.Create();
+            var go = new GameObject("TubeKit docs lens camera");
+            var tex = new Texture2D(w, h, TextureFormat.RGBA32, false);
+            var prev = RenderTexture.active;
+            int taken = 0;
+            string failed = null;
+            try
+            {
+                // the camera of run.Picture: the head camera's layers, sky, and post-processing
+                var cam = go.AddComponent<Camera>();
+                cam.stereoTargetEye = StereoTargetEyeMask.None;
+                cam.targetTexture = rt;
+                cam.clearFlags = CameraClearFlags.Skybox;
+                if (head != null)
+                {
+                    cam.backgroundColor = head.backgroundColor;
+                    if (head.clearFlags == CameraClearFlags.SolidColor) cam.clearFlags = CameraClearFlags.SolidColor;
+                }
+                cam.cullingMask = head != null ? head.cullingMask : ~0;
+                cam.nearClipPlane = 0.05f;
+                cam.farClipPlane = head != null ? Mathf.Max(head.farClipPlane, 100f) : 1000f;
+                cam.fieldOfView = look.Fov;
+                cam.allowHDR = true;
+                try { T("SelfTestGame")?.GetMethod("CopyPipelineData", Any)?.Invoke(null, new object[] { cam, head }); } catch (Exception) { }
+                go.transform.rotation = Quaternion.LookRotation(fwd, Vector3.up);
+
+                float near = cam.nearClipPlane, far = cam.farClipPlane, k = near / focus;
+                float hh = focus * tv, hw = hh * w / h;
+                var toLinear = new float[256];
+                for (int i = 0; i < 256; i++) { float c = i / 255f; toLinear[i] = c <= 0.04045f ? c / 12.92f : Mathf.Pow((c + 0.055f) / 1.055f, 2.4f); }
+                var sum = new float[w * h * 3];
+                // -1 is a frame for the camera to settle, not kept. The rest are spread evenly over the aperture's disk
+                for (int i = -1; i < n; i++)
+                {
+                    float rr = i < 0 ? 0f : aperture * 0.5f * Mathf.Sqrt((i + 0.5f) / n), th = i * 2.39996323f;
+                    float ox = rr * Mathf.Cos(th), oy = rr * Mathf.Sin(th);
+                    go.transform.position = from + right * ox + up * oy;
+                    cam.projectionMatrix = Matrix4x4.Frustum((-hw - ox) * k, (hw - ox) * k, (-hh - oy) * k, (hh - oy) * k, near, far);
+                    yield return new WaitForEndOfFrame();
+                    if (i < 0) continue;
+                    RenderTexture.active = rt;
+                    tex.ReadPixels(new Rect(0, 0, w, h), 0, 0, false);
+                    RenderTexture.active = prev;
+                    var px = tex.GetRawTextureData<Color32>();
+                    if (px.Length != w * h) { failed = $"a render of {px.Length} pixels, {w * h} wanted"; break; }
+                    for (int p = 0, j = 0; p < px.Length; p++)
+                    {
+                        var c = px[p];
+                        sum[j++] += toLinear[c.r];
+                        sum[j++] += toLinear[c.g];
+                        sum[j++] += toLinear[c.b];
+                    }
+                    taken++;
+                }
+                if (failed == null && taken > 0)
+                {
+                    var outPx = new Color32[w * h];
+                    float inv = 1f / taken;
+                    for (int p = 0, j = 0; p < outPx.Length; p++)
+                    {
+                        outPx[p] = new Color32(ToSrgb(sum[j++] * inv), ToSrgb(sum[j++] * inv), ToSrgb(sum[j++] * inv), 255);
+                    }
+                    tex.SetPixels32(outPx);
+                    tex.Apply(false);
+                    File.WriteAllBytes(file, tex.EncodeToPNG());
+                }
+            }
+            finally
+            {
+                RenderTexture.active = prev;
+                var cam = go.GetComponent<Camera>();
+                if (cam != null) cam.targetTexture = null;
+                UnityEngine.Object.Destroy(go);
+                rt.Release();
+                UnityEngine.Object.Destroy(rt);
+                UnityEngine.Object.Destroy(tex);
+            }
+            run.Check($"picture {name}: taken through the lens", failed == null && taken == n,
+                      failed ?? $"{taken} of {n} renders, aperture {aperture * 1000f:F0} mm, focus at {focus:F2} m (the subject from {dn:F2} to {df:F2} m), the frame {frame:F2} m high there");
+        }
+
+        static byte ToSrgb(float v)
+        {
+            v = v <= 0.0031308f ? v * 12.92f : 1.055f * Mathf.Pow(v, 1f / 2.4f) - 0.055f;
+            return (byte)Mathf.Clamp(Mathf.RoundToInt(v * 255f), 0, 255);
         }
 
         /// <summary>whether something not of the subject stands between the camera and a point</summary>

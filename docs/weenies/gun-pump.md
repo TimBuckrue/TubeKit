@@ -59,9 +59,9 @@ To the game, a pump gun is a self-loading gun worked by its fore-end, so it has 
 5. Double-click the **Shotgun** prefab.
 
    The prefab opens, with the starter's rifle parts under **Shotgun**: **Receiver**, **Handguard**, **Barrel**,
-   **Stock**, and **Grip**. They are the M4A1's shapes, not the Model37's.
+   **BufferTube**, **Stock**, and **Grip**. They are the M4A1's shapes, not the Model37's.
 
-6. Select those five, right-click them, and choose **Delete**.
+6. Select those six, right-click them, and choose **Delete**.
 
    Only **Shotgun** is left in the Hierarchy. The Scene view draws the Model37 as gray wire boxes.
 

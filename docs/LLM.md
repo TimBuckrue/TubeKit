@@ -66,7 +66,7 @@ commands, and where everything else is. Read it whole before writing code. Then 
 | File | Answers |
 | --- | --- |
 | [LLM.md](LLM.md) | The rules, the pitfalls, the commands. This file. |
-| [QUICKSTART.md](QUICKSTART.md) | How do I make my first mod, step by step? |
+| [Your first code mod](weenies/code-first-mod.md) | How do I make my first mod, step by step? |
 | [recipes/](recipes/README.md) | How do I do one task? Each recipe is one complete mod file that compiles. |
 | [reference/](reference/README.md) | What exactly does a call take, return, and do? Generated from the code. |
 | [UNITY.md](UNITY.md) | How do I make an item mod in the Unity editor, with no code? |

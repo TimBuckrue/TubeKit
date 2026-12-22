@@ -22,14 +22,14 @@ players. You need no other programs for that: RETUBED brings the compiler and th
 
 | With TubeKit you make | Where to read |
 | --- | --- |
-| Items to pick up and throw, made from your own 3D model | Make an item in Unity |
-| Flashlights and other attachments that click onto a gun's rail | Make an item in Unity |
-| Pistols and rifles of your own look that fire in the game, with their magazines and rounds | Make a gun, a magazine, or a round |
-| How the hand holds your item, finger by finger | Shape the hands |
-| Your items from a mod for the first game, H3VR, brought over | Convert a mod from H3VR |
-| Settings pages, buttons, sandbox levels, and anything of your own, written in C# | Write code |
-| Checks that run in the game on your desktop, with pictures, and no headset | Test your mod |
-| A zip that players install on the Mods page | Release your mod |
+| Items to pick up and throw, made from your own 3D model | [Make an item in Unity](README.md#make-an-item-in-unity) |
+| Flashlights and other attachments that click onto a gun's rail | [Make an item in Unity](README.md#make-an-item-in-unity) |
+| Pistols and rifles of your own look that fire in the game, with their magazines and rounds | [Make a gun, a magazine, or a round](README.md#make-a-gun-a-magazine-or-a-round) |
+| How the hand holds your item, finger by finger | [Shape the hands](README.md#shape-the-hands) |
+| Your items from a mod for the first game, H3VR, brought over | [Convert a mod from H3VR](README.md#convert-a-mod-from-h3vr) |
+| Settings pages, buttons, sandbox levels, and anything of your own, written in C# | [Write code](README.md#write-code) |
+| Checks that run in the game on your desktop, with pictures, and no headset | [Test your mod](README.md#test-your-mod) |
+| A zip that players install on the Mods page | [Release your mod](README.md#release-your-mod) |
 
 Each row is a group of pages in the [index](README.md).
 

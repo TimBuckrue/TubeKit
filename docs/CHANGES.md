@@ -152,6 +152,9 @@ Changed:
 
 - Made for game build v200599 (Update 2 - Patch 3) and RETUBED 0.2.20. It runs on RETUBED 0.2.15 or newer.
 - The starters of TubeKit for Unity select the new prefab, so the Inspector edits what the build reads.
+- The Pistol and Rifle starters are whole guns to look at. The pistol's slide lies on its frame, with a trigger guard
+  (`TriggerGuard` and `TriggerGuardFront`) and a grip where the G17's is, so the template's hand holds it. The rifle has
+  a `BufferTube` between its receiver and its stock, and its receiver and handguard end at the M4A1's own rails.
 - A scene copy of an item with changes its prefab does not have is a warning, with **Apply to Prefab** and **Revert**.
 - The game content list's line has **Refresh**, and says when the list is from another game build.
 - Messages name a step as its button does, such as `Build and Install`.

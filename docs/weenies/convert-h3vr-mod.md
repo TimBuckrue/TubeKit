@@ -18,7 +18,7 @@ own mod's folder or zip in its place.
 - [Whose work you may ship](convert-whose-work.md), read. It decides whether you may ship the result.
 - [Make a Unity project for your mod](start-unity-project.md), done once, with the game content list read, so the ID
   fields have their search lists.
-- Your first-game mod: its zip, such as the one you uploaded, its folder of files, or one of its bundle files. The
+- Your first-game mod: its zip, such as the one you shared with players, its folder of files, or one of its bundle files. The
   first game does not need to be installed.
 
 ## Steps

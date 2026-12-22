@@ -65,8 +65,8 @@ the hammer back as on the Python.
 
 ### Make the cylinder, the hammer, and the trigger
 
-5. Double-click the **Revolver** prefab. Select the starter's **Frame**, **Grip**, **Slide**, and **Muzzle** in the
-   Hierarchy, right-click them, and choose **Delete**.
+5. Double-click the **Revolver** prefab. Select the starter's **Frame**, **Grip**, **TriggerGuard**,
+   **TriggerGuardFront**, **Slide**, and **Muzzle** in the Hierarchy, right-click them, and choose **Delete**.
 
    Only **Revolver** is left. A revolver has no slide, and without a Muzzle point the shots leave from the Python's
    own muzzle. The Scene view draws the Python as gray wire boxes.

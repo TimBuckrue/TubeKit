@@ -32,8 +32,8 @@ with a few differences, which this page goes through.
 3. Double-click the **Rifle** prefab in the Project window.
 
    The prefab opens. The Hierarchy shows the starter's parts under **Rifle**: **Receiver**, **Handguard**, **Barrel**,
-   **Stock**, and **Grip**. Only **Receiver** has a TubeKit Part, with **Role** **Frame**. The others stay fixed to the
-   frame, as the M4A1's own handguard, barrel, stock, and grip do.
+   **BufferTube**, **Stock**, and **Grip**. Only **Receiver** has a TubeKit Part, with **Role** **Frame**. The others
+   stay fixed to the frame, as the M4A1's own handguard, barrel, stock, and grip do.
 
    ![The Scene view on the rifle's prefab with the M4A1 drawn behind it: the receiver's green box marked 1, the gray boxes of the M4A1's hidden parts marked 2, and the M4A1's muzzle point marked 3](img/gun-rifle-scene.png)
 
