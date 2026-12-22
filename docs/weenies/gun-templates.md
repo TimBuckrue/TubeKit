@@ -40,8 +40,7 @@ parts of yours can move as its parts, and what **Test in Game** does with it.
 
 A gun on a bolt action, a break action, a rolling block, or a revolver needs TubeKit 1.0.0 or newer, in your project
 and in your players' game: the check asks you to set the profile's **TubeKit Version** to 1.0.0. A pump gun loads in
-an older TubeKit too, and **Test in Game** works it from 1.0.0 on. TubeKit 1.0.0 is not released yet: see
-[Not yet](not-yet.md).
+an older TubeKit too, and **Test in Game** works it from 1.0.0 on.
 
 **What the game does not have.** The game has no lever action and no single-action revolver, so there is no template
 for either.

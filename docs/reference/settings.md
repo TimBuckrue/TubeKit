@@ -31,7 +31,7 @@ When this RETUBED has no page hook ([`TubeFeatures.Settings`](core.md#tubefeatur
 
 Example:
 
-A page with one switch. The ShoulderTweaks example mod's page has two, one for each of its patches. The mod reads `on.Value` where it decides, and `on.SettingChanged` tells it about a change at once:
+A page with one switch. The mod reads `on.Value` where it decides, and `on.SettingChanged` tells it about a change at once:
 
 ```csharp
 var mod = TubeMod.Register(this);

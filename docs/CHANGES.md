@@ -3,7 +3,7 @@
 What each version of TubeKit added, changed, and fixed. The newest comes first. Each version names its game build and the oldest RETUBED
 it runs on.
 
-## 1.0.0 (not released yet)
+## 1.0.0 (2026-12-22)
 
 New:
 

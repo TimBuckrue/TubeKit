@@ -51,7 +51,7 @@ namespace TubeKit
     /// </para>
     /// </remarks>
     /// <example>
-    /// A page with one switch. The ShoulderTweaks example mod's page has two, one for each of its patches. The mod reads <c>on.Value</c> where it decides, and
+    /// A page with one switch. The mod reads <c>on.Value</c> where it decides, and
     /// <c>on.SettingChanged</c> tells it about a change at once:
     /// <code>
     /// var mod = TubeMod.Register(this);

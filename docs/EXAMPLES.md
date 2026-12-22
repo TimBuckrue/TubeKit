@@ -1,6 +1,6 @@
 # Example mods
 
-Three places to learn from real code: the project template, a small mod, and a large one.
+Two places to learn from real code: the project template and a large mod.
 
 ## The template
 
@@ -16,36 +16,7 @@ rail light, each tested in the game by Test in Game. See [UNITY.md](UNITY.md).
 | `src\SelfTestMyMod.cs` | One self-test suite, `main`, left out of the release build. |
 | `MyMod.csproj` | The same build for Visual Studio and the .NET SDK. |
 
-## ShoulderTweaks: the small one
-
-ShoulderTweaks has two switches for a shouldered gun. **No Eye Relief** stops the game from pulling a scope to the eye
-when you look through it. **No Virtual Stock** lets a shouldered gun follow the hands, where the game holds it at a set
-distance from the eye. Each is one switch and one game patch, so the mod shows what almost every small mod needs:
-a setting the player can change in the game, a patch kept small and safe, and a desktop self-test. It is a full
-project made from TubeKit's template, MIT licensed. It will be published in a repository of its own.
-
-| File | Look at |
-| --- | --- |
-| `tubekit.json` | Its GUID, name, version, author, and description. The build writes the author and description into the DLL, so it has no hand-written assembly attributes. |
-| `src\Plugin.cs` | The BepInEx 5 plugin in a few lines: `[BepInPlugin(ModInfo.Guid, ModInfo.Name, ModInfo.Version)]`, the dependency on TubeKit, `TubeMod.Register`, the two patches through `mod.TryPatch`, the settings page, and the self-test under `#if !RELEASE`. It keeps each patch's `Feature` to know whether that patch is in place. |
-| `src\Settings.cs` | Two config entries, `General.NoEyeRelief` and `General.NoVirtualStock`, and a ConfiguR page with a switch bound to each. `SettingChanged` keeps a plain flag in step, so the patch reads a field and not the config every frame. When a patch is not in place, its switch is dimmed (`row.Enabled = false`) and a label under the switches says it is unavailable on this game build. |
-| `src\StockPatch.cs` | The virtual stock patch: a postfix that changes one value the game's method gives back, the gun's position, and leaves the rest of the method's work alone. The method still eases the stock blend the recoil reads, so a gun at the shoulder keeps the game's shouldered recoil. Its target is found by its name and its parameters. |
-| `src\EyeReliefPatch.cs` | The scope patch. With `StockPatch.cs`, the only files of the players' build that know the game's code. Its target is a local function, a method the compiler made inside another method. It finds it by shape: the name parts that both the compiler's name and RETUBED's converter's name share, an instance method that returns nothing, the expected first parameter, and the rest passed by reference, and it requires exactly one match. The types are looked up by name, so the DLL is not bound to them. A prefix returns `!Settings.On`: it skips the game's check only while the switch is on, so a change works both ways at once. |
-| `src\SelfTestShoulderTweaks.cs` | The suite `main` on `mod.SelfTest`. It checks that both patches are in place and that the scope lookup takes both names, then calls the game's scope check for every scope item with the switch off, with it on, and with the eye off the scope's axis. It calls the game's virtual stock method for a stand-in gun with the switch off and on, and checks that the gun stays where the hands put it and that the stock blend rises the same both ways. Then it opens the Hub's ConfiguR app, finds the page and its two switches, presses each both ways, and checks that the setting and the patch follow at once. The player's config file is never written. |
-| `notes\RESEARCH.md` | How the author found the method to patch. Read it as a model for your own research with [gameapi](GAMEAPI.md). |
-| `docs\DEVELOPING.md` | Its parts and commands. |
-
-What to take from it:
-
-- The patch is the part TubeKit cannot carry to another host. It is one small file, so a game update means one small
-  fix.
-- A compiler-made target is found by its shape, never by its exact name. See
-  [Targets the compiler made](recipes/game-patch.md#targets-the-compiler-made).
-- When the game changed and a target is gone, `TryPatch` writes one warning, that switch is dimmed with a line that
-  says why, that part behaves as in the game, the other switch keeps working, and the game runs on.
-- The player's switch takes effect at once, without a restart.
-- The self-test checks the behavior the player sees, through the game's own code, on the desktop.
-## F45-Redux: the large one
+## F45-Redux
 
 [F45-Redux](https://github.com/TimBuckrue/F45-Redux) brings two levels of the first game, a clay thrower, and six
 flashlight attachments to H3VR2's sandbox. It converts them from the player's own copy of H3VR at first start. It is
