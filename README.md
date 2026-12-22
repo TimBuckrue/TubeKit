@@ -37,7 +37,7 @@ A mod that needs TubeKit and does not find it is not loaded, and its row on the 
 
 ## For modders
 
-New to modding? Start with TubeKit 4 Weenies, step by step pages with pictures:
+New to modding? Start with **TubeKit 4 Weenies**, step by step pages with pictures:
 [docs/weenies/README.md](docs/weenies/README.md). TubeKit installs them in its own folder,
 `BepInEx\plugins\H3VR2-TubeKit\docs\weenies`, and **TubeKit > Documentation** in Unity opens them.
 
