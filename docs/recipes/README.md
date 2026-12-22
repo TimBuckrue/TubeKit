@@ -29,12 +29,14 @@ New to TubeKit? Start with [QUICKSTART.md](../QUICKSTART.md). Working with an LL
 | --- | --- |
 | [sandbox-level.md](sandbox-level.md) | A sandbox level in the Hub's panel, built in code |
 | [level-placeholder.md](level-placeholder.md) | A placeholder tile while levels prepare |
+| [Your first level](../weenies/level-first.md) | A sandbox level made as a scene in the Unity editor, with no code |
 
 ## The Facility
 
 | Recipe | Task |
 | --- | --- |
 | [custom-campaign.md](custom-campaign.md) | A campaign of your own on the Hub's Facility panel, with priced loadouts, a fixed floor, a key card door, and a stage with no way home |
+| [campaign-loot-and-enemies.md](campaign-loot-and-enemies.md) | A campaign stage's own loot (more ammunition, a mod pistol in the VendOs) and enemies (bigger packs, no repopulation) |
 
 ## Items
 
@@ -43,6 +45,10 @@ New to TubeKit? Start with [QUICKSTART.md](../QUICKSTART.md). Working with an LL
 | [runtime-item.md](runtime-item.md) | A physical prop built at run time |
 | [rail-attachment.md](rail-attachment.md) | A rail attachment built at run time |
 | [rail-light.md](rail-light.md) | A rail light with a switch, as data only and in code |
+| [laser.md](laser.md) | A rail laser that works as the game's, as data only and in code |
+| [reflex-sight.md](reflex-sight.md) | A reflex sight with a reticle of your own |
+| [scope.md](scope.md) | A scope with a zoom ring |
+| [mount-type.md](mount-type.md) | A mount type of your own, a riser, and an attachment that fits only it |
 | [item-package.md](item-package.md) | Items from an item package |
 | [gun-from-template.md](gun-from-template.md) | A gun, a magazine, and a round on game templates, in a package written by hand |
 | [hand-shapes-by-hand.md](hand-shapes-by-hand.md) | Hand shapes on a prop's grip and a gun's grip and trigger press, in a package written by hand |
@@ -56,21 +62,31 @@ New to TubeKit? Start with [QUICKSTART.md](../QUICKSTART.md). Working with an LL
 
 ## In the Unity editor
 
-No code: items set up on prefabs with TubeKit for Unity. See [UNITY.md](../UNITY.md).
+No code: items set up on prefabs, and levels made as scenes, with TubeKit for Unity. See [UNITY.md](../UNITY.md).
 
 | Recipe | Task |
 | --- | --- |
-| [unity-first-item.md](unity-first-item.md) | A prop from a model to the game |
-| [unity-rail-attachment.md](unity-rail-attachment.md) | A rail attachment |
-| [unity-rail-light.md](unity-rail-light.md) | A rail light with a switch |
-| [unity-first-gun.md](unity-first-gun.md) | A pistol on a game gun as its template |
-| [unity-magazine.md](unity-magazine.md) | A magazine on a game magazine as its template |
-| [unity-round.md](unity-round.md) | A round on a game round as its template |
-| [unity-own-cartridge.md](unity-own-cartridge.md) | A caliber and a magazine fit of your own, with a round, a magazine, and a pistol for them |
-| [unity-hand-shape.md](unity-hand-shape.md) | The hands shaped on a prop's grip, on the game's hand in the Scene view |
-| [unity-gun-hand-shapes.md](unity-gun-hand-shapes.md) | The hands shaped on a gun's grip and its states, such as the trigger pressed |
-| [unity-vendo-picture.md](unity-vendo-picture.md) | A VendO picture taken in the editor |
-| [unity-import-h3vr-mod.md](unity-import-h3vr-mod.md) | An H3VR mod opened as prefabs |
+| [A prop from your own model](../weenies/item-prop-from-model.md) | A prop from a model to the game |
+| [A rail attachment](../weenies/item-rail-attachment.md) | A rail attachment |
+| [A rail light with a switch](../weenies/item-rail-light.md) | A rail light with a switch |
+| [unity-laser.md](unity-laser.md) | A rail laser |
+| [unity-reflex-sight.md](unity-reflex-sight.md) | A reflex sight with a reticle of your own |
+| [unity-scope.md](unity-scope.md) | A scope with a zoom ring |
+| [unity-mount-type.md](unity-mount-type.md) | A mount type of your own |
+| [Your first pistol](../weenies/gun-first-pistol.md) | A pistol on a game gun as its template |
+| [A rifle](../weenies/gun-rifle.md) | A rifle on the game's M4A1 |
+| [A pump shotgun](../weenies/gun-pump.md) | A pump shotgun on a game pump gun |
+| [A bolt-action rifle](../weenies/gun-bolt-action.md) | A bolt-action rifle on a game bolt action |
+| [A break-action shotgun](../weenies/gun-break-action.md) | A break-action shotgun on a game break action |
+| [A rolling-block rifle](../weenies/gun-rolling-block.md) | A rolling-block rifle on a game rolling block |
+| [A revolver](../weenies/gun-revolver.md) | A revolver on a game revolver |
+| [A magazine](../weenies/gun-magazine.md) | A magazine on a game magazine as its template |
+| [A round](../weenies/gun-round.md) | A round on a game round as its template |
+| [A cartridge of your own](../weenies/gun-own-cartridge.md) | A caliber and a magazine fit of your own, with a round, a magazine, and a pistol for them |
+| [Shape the hand on a prop](../weenies/hand-shape-prop.md) | The hands shaped on a prop's grip, on the game's hand in the Scene view |
+| [Shape the hand on a gun](../weenies/hand-shape-gun.md) | The hands shaped on a gun's grip and its states, such as the trigger pressed |
+| [The VendO picture](../weenies/item-vendo-picture.md) | A VendO picture taken in the editor |
+| [Open an H3VR mod in Unity](../weenies/convert-h3vr-mod.md) | An H3VR mod opened as prefabs |
 
 ## Shaders and bundles
 

@@ -6,7 +6,7 @@ Pages and rows in the game's ConfiguR app, bound to BepInEx config entries. Back
 
 | Type | What it is |
 | --- | --- |
-| [`ModSettings`](#modsettings) | A mod's pages in the game's ConfiguR app (the Configure app of the VendO). Reach it as `mod.Settings`. |
+| [`ModSettings`](#modsettings) | A mod's pages in the game's ConfiguR app, the VendO's settings app. Reach it as `mod.Settings`. |
 | [`SettingsPage`](#settingspage) | One page of a mod in ConfiguR. Make it with [`ModSettings.AddPage`](#modsettingsaddpage), then add rows in the order they should show. |
 | [`SettingsRow`](#settingsrow) | One row of a [`SettingsPage`](#settingspage). |
 | [`ChoiceStyle`](#choicestyle) | How a choice row shows its options. |
@@ -21,7 +21,7 @@ Pages and rows in the game's ConfiguR app, bound to BepInEx config entries. Back
 public sealed class ModSettings
 ```
 
-A mod's pages in the game's ConfiguR app (the Configure app of the VendO). Reach it as `mod.Settings`.
+A mod's pages in the game's ConfiguR app, the VendO's settings app. Reach it as `mod.Settings`.
 
 A row shows one entry of the mod's BepInEx config. The value lives in the config file, so the Mods page's Settings shows and edits it too, and a change on either side reaches the other: the page shows a value the mod sets in code, and BepInEx raises the entry's `SettingChanged` when the player changes the row.
 
@@ -31,7 +31,7 @@ When this RETUBED has no page hook ([`TubeFeatures.Settings`](core.md#tubefeatur
 
 Example:
 
-A page with one switch, as the NoEyeRelief example mod has it. The mod reads `on.Value` where it decides, and `on.SettingChanged` tells it about a change at once:
+A page with one switch. The ShoulderTweaks example mod's page has two, one for each of its patches. The mod reads `on.Value` where it decides, and `on.SettingChanged` tells it about a change at once:
 
 ```csharp
 var mod = TubeMod.Register(this);
@@ -192,7 +192,7 @@ page.Label("Changes apply at once.");
 | [`OnWristMenu`](#settingspageonwristmenu) | True when the page is also listed on the wrist menu's MODS tab ([`SettingsPageOptions.OnWristMenu`](#settingspageoptionsonwristmenu)). |
 | [`Order`](#settingspageorder) | The page's place among the mods' pages ([`SettingsPageOptions.Order`](#settingspageoptionsorder)). |
 | [`Rows`](#settingspagerows) | The rows, in the order they were added. |
-| [`ShownIn`](#settingspageshownin) | How many ConfiguR apps show the page now (one per VendO whose Configure app was opened in this scene). Read it on the main thread. Elsewhere it is 0. |
+| [`ShownIn`](#settingspageshownin) | How many ConfiguR apps show the page now (one per VendO whose ConfiguR app was opened in this scene). Read it on the main thread. Elsewhere it is 0. |
 | [`ShownOnWrist`](#settingspageshownonwrist) | How many wrist menus show the page now (one per wrist menu that opened in this scene). Read it on the main thread. Elsewhere it is 0. |
 | [`Status`](#settingspagestatus) | Available while the game can show the page. Unavailable, with the reason, when this RETUBED has no page hook or a row could not be built. Off when the mod was turned off. |
 | [`Title`](#settingspagetitle) | The tab's text. |
@@ -264,7 +264,7 @@ Property.
 public int ShownIn { get; }
 ```
 
-How many ConfiguR apps show the page now (one per VendO whose Configure app was opened in this scene). Read it on the main thread. Elsewhere it is 0.
+How many ConfiguR apps show the page now (one per VendO whose ConfiguR app was opened in this scene). Read it on the main thread. Elsewhere it is 0.
 
 ### SettingsPage.ShownOnWrist
 
@@ -490,7 +490,7 @@ One row of a [`SettingsPage`](#settingspage).
 
 | Member | What it does |
 | --- | --- |
-| [`AllowedIn`](#settingsrowallowedin) | Where the player can change the row. Default [`SettingsPlaces.Everywhere`](#settingsplaces): settings can be tweaked mid-run, on the wrist menu and on a Facility VendO's Configure app. Elsewhere the row shows dimmed and ignores the pointer, and on the wrist menu it says why ("Not during a run"). The value stays as it is. Setting it refreshes the row. |
+| [`AllowedIn`](#settingsrowallowedin) | Where the player can change the row. Default [`SettingsPlaces.Everywhere`](#settingsplaces): settings can be tweaked mid-run, on the wrist menu and on a Facility VendO's ConfiguR app. Elsewhere the row shows dimmed and ignores the pointer, and on the wrist menu it says why ("Not during a run"). The value stays as it is. Setting it refreshes the row. |
 | [`Enabled`](#settingsrowenabled) | False shows the row dimmed and ignores the pointer, as RETUBED's own rows that do not apply. True by default. Setting it refreshes the row. |
 | [`EnabledWhen`](#settingsrowenabledwhen) | When set, the row is enabled only while this returns true. It is read on every refresh, after [`SettingsRow.Enabled`](#settingsrowenabled). An exception counts as false and is logged once. |
 | [`Entry`](#settingsrowentry) | The config entry the row shows, or null for a button or a label. |
@@ -507,7 +507,7 @@ Property.
 public SettingsPlaces AllowedIn { get; set; }
 ```
 
-Where the player can change the row. Default [`SettingsPlaces.Everywhere`](#settingsplaces): settings can be tweaked mid-run, on the wrist menu and on a Facility VendO's Configure app. Elsewhere the row shows dimmed and ignores the pointer, and on the wrist menu it says why ("Not during a run"). The value stays as it is. Setting it refreshes the row.
+Where the player can change the row. Default [`SettingsPlaces.Everywhere`](#settingsplaces): settings can be tweaked mid-run, on the wrist menu and on a Facility VendO's ConfiguR app. Elsewhere the row shows dimmed and ignores the pointer, and on the wrist menu it says why ("Not during a run"). The value stays as it is. Setting it refreshes the row.
 
 Example:
 
@@ -621,7 +621,7 @@ Options for a settings page. All are optional.
 | --- | --- |
 | [`constructor`](#settingspageoptionsconstructor) |  |
 | [`Key`](#settingspageoptionskey) | The page's key in ConfiguR. Null means one made from the mod's GUID and the title. Letters, digits, and underscores: other characters become underscores. Keep it the same between releases. Keys that start with "recomp" are RETUBED's and are refused with one warning, and a made key is used. A key another mod's page has gets a number added, with one warning. |
-| [`OnWristMenu`](#settingspageoptionsonwristmenu) | True, the default: the page is also listed on the wrist menu's MODS tab, so the player can change it mid-run without a VendO. False keeps it on the VendO's Configure app only, for a page that makes no sense away from a VendO. |
+| [`OnWristMenu`](#settingspageoptionsonwristmenu) | True, the default: the page is also listed on the wrist menu's MODS tab, so the player can change it mid-run without a VendO. False keeps it on the VendO's ConfiguR app only, for a page that makes no sense away from a VendO. |
 | [`Order`](#settingspageoptionsorder) | Where the page goes among the mods' pages: lower first, then in the order the pages were added. Every mod page comes after RETUBED's own pages. Default 0. |
 
 ### SettingsPageOptions.constructor
@@ -652,7 +652,7 @@ Property.
 public bool OnWristMenu { get; set; }
 ```
 
-True, the default: the page is also listed on the wrist menu's MODS tab, so the player can change it mid-run without a VendO. False keeps it on the VendO's Configure app only, for a page that makes no sense away from a VendO.
+True, the default: the page is also listed on the wrist menu's MODS tab, so the player can change it mid-run without a VendO. False keeps it on the VendO's ConfiguR app only, for a page that makes no sense away from a VendO.
 
 ### SettingsPageOptions.Order
 

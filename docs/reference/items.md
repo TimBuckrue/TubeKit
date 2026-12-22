@@ -21,11 +21,15 @@ Items built at run time with the game's own components, item packages, materials
 | [`ItemCollider`](#itemcollider) | One collider of an item, in the space of the item or of the node it is on. |
 | [`ItemFeatures`](#itemfeatures) | The Items module's features for the kinds made from a game item as a template, rounds, magazines, and guns, and for hand shapes. Each is available when this game build has everything it needs, and unavailable with the reason otherwise. A package item of an unavailable kind is not built and not listed, with one line in the mod's log. |
 | [`ItemKind`](#itemkind) | What an item of an item package is. More kinds come in later format versions. |
+| [`ItemLaser`](#itemlaser) | A laser on a node of an item, the game's own: its beam leaves the node's origin along the node's z axis, a dot sits where it meets the world, and the hand that holds the item by its first grab point switches it with the game's laser button (B or Y), as the game's lasers. The beam's look, its dot, its reach, what it stops on, and its switch sounds are copied from a game laser. In pockets, quick belt slots, and storage grids it does what the game's lasers do. The item needs a grab point: without one the laser is left out with a warning. |
 | [`ItemLight`](#itemlight) | A light on a node of an item: the game's own lights (Unity's, in the game's pipeline). |
 | [`ItemMode`](#itemmode) | How an item is built. |
+| [`ItemMount`](#itemmount) | A mount on a node of an item, for other attachments: a rail that sits at the node's origin, runs along its z axis, and takes attachments on its +y side, as the game's rails. Its type is a game mount type or one of the mod's own ([`ModItems.AddMountType`](#moditemsaddmounttype)), so an adapter or a riser carries a mount of its own. |
 | [`ItemNode`](#itemnode) | One named node of an item's tree: a child of another node or of the item's root, at a local transform, with an optional mesh, colliders, and role. Node names are kept from the source model, so later kinds can bind parts by name. |
 | [`ItemPackage`](#itempackage) | A folder of items described as data: `items.json` in TubeKit's item package format, and the meshes, textures, and sounds it names, in TubeKit's converted formats. A converter writes it, and a mod lists and builds its items with a few lines. See docs\DESIGN.md, "Item package format". |
+| [`ItemReflexSight`](#itemreflexsight) | A reflex or holographic sight, the game's own: the node draws the sight's lens (its mesh, in the node's x and y plane, with the node's z axis pointing from the eye to the target), the game's lens material draws the reticle on it, far ahead on the sight's line, and the game's sight settings menu sets its reticle, color, brightness, and zero. What the mod does not set is copied from a game sight. An item has at most one sight. |
 | [`ItemRoles`](#itemroles) | The roles a node of an item can have: the points the game's systems use. |
+| [`ItemScope`](#itemscope) | A magnified scope, the game's own: the node draws the eyepiece lens (its mesh in the node's x and y plane, the node's z axis pointing from the eye to the target), the game's scope camera draws the magnified picture in it, and the game's eye relief and sight settings menu work on it as on the game's scopes. A zoom ring the hand twists changes the zoom between [`ItemScope.MinZoom`](#itemscopeminzoom) and [`ItemScope.MaxZoom`](#itemscopemaxzoom). What the mod does not set is copied from a game scope. An item has at most one sight. |
 | [`ItemSounds`](#itemsounds) | The sound names an item plays by itself, as keys of [`ItemSpec.Sounds`](#itemspecsounds). |
 | [`ItemToggle`](#itemtoggle) | A switch of the item that a hand holding it flips with a button, as a flashlight's: a press shorter than [`ItemToggle.MaxPressSeconds`](#itemtogglemaxpressseconds) flips it when the button is let go. It counts the hand that holds the item by its own grab, mounted or not, never a hand holding only the gun it is on. Nodes with [`ItemNode.ShowWhen`](#itemnodeshowwhen) follow it. |
 | [`ItemVisual`](#itemvisual) | One drawn part of an item. |
@@ -33,6 +37,8 @@ Items built at run time with the game's own components, item packages, materials
 | [`MaterialDescription`](#materialdescription) | A material as data: textures and values in the first game's terms or the game's, which TubeKit turns into a material on the game's own standard shader. The converter writes the same record into an item package, so a converter and a mod make the same material from it. |
 | [`MountTypes`](#mounttypes) | The game's mount type IDs. |
 | [`PackageFirearm`](#packagefirearm) | A gun's values as its package gives them (docs\ITEM_PACKAGE.md, "A gun on a template"). A list the package leaves out is empty: the template's holds. Read only. |
+| [`PackageHand`](#packagehand) | One hand of a [`PackageHandShape`](#packagehandshape), as its package gives it. Read only. |
+| [`PackageHandShape`](#packagehandshape) | One hand shape of a package item, as its package gives it (docs\ITEM_PACKAGE.md, "Hand shapes"): how the hands hold one grab point, in its main shape or in one of its states. Read only. |
 | [`PackageItem`](#packageitem) | One item of an item package, as read from its file. |
 | [`PackageMagazine`](#packagemagazine) | A magazine's values as its package gives them (docs\ITEM_PACKAGE.md, "A magazine"). A value the package leaves out is null or empty: the template's holds. Read only. |
 | [`PackageRound`](#packageround) | A round's values as its package gives them (docs\ITEM_PACKAGE.md, "A round"). A value the package leaves out is null: the template's holds. Read only. |
@@ -58,6 +64,7 @@ Every call here is for the main thread.
 | --- | --- |
 | [`Live`](#moditemslive) | The live items the mod built that still exist. |
 | [`Mod`](#moditemsmod) | The mod this belongs to. |
+| [`AddMountType`](#moditemsaddmounttype) | Declares a mount type of the mod's own, a copy of a game mount type's fit: the mod's attachments that name it as `own:<id>` in [`AttachmentSpec.Mounts`](#attachmentspecmounts) fit the mod's mounts of it ([`ItemMount`](#itemmount), and a gun's rails of its own), and nothing else. The game's mounts and attachments never fit it, and another mod's mount type of the same ID is another type. Declare it before building the items that name it, for example in `Awake`. A package declares one in its `definitions` instead. Declaring the same ID again returns the same type. |
 | [`Build`](#moditemsbuild) | Builds an item in the active scene, switched on, at the given place. A copied grab point whose game item is still loading is added as soon as it loads, so build after waiting for [`ModItems.Template`](#moditemstemplate) of each [`GrabPointSpec.CopyFrom`](#grabpointspeccopyfrom) when the hold must be there from the first frame. A grab point whose game item cannot be loaded is left out with a warning: the hand then holds the item where it takes it. Returns null, with one error line, when the item cannot be built: a mistake in the spec, the mod turned off, or the Items module unavailable on this game build. |
 | [`Build`](#moditemsbuild-1) | Builds an item of a package at the given place, switched on: a prop or an attachment from its [`PackageItem.Spec`](#packageitemspec), and a round, a magazine, or a gun made from its game template, as the VendO spawns them. A magazine or a gun loads its template at once, so build it from a coroutine when a short pause matters. Returns null with one line in the mod's log when it cannot be built: the reason names the item, the template, and what is wrong. |
 | [`GameMaterial`](#moditemsgamematerial) | A material on the game's own standard shader from a description, the same conversion TubeKit's converter uses for the first game's materials. A glow ([`MaterialDescription.Blend`](#materialdescriptionblend)) uses the game's particle shader instead. Null when the game's shader is not loaded in this scene. |
@@ -89,6 +96,24 @@ public TubeMod Mod { get; }
 ```
 
 The mod this belongs to.
+
+### ModItems.AddMountType
+
+Method.
+
+```csharp
+public string AddMountType(string id, string name = null, string template = "1913Rail");
+```
+
+Declares a mount type of the mod's own, a copy of a game mount type's fit: the mod's attachments that name it as `own:<id>` in [`AttachmentSpec.Mounts`](#attachmentspecmounts) fit the mod's mounts of it ([`ItemMount`](#itemmount), and a gun's rails of its own), and nothing else. The game's mounts and attachments never fit it, and another mod's mount type of the same ID is another type. Declare it before building the items that name it, for example in `Awake`. A package declares one in its `definitions` instead. Declaring the same ID again returns the same type.
+
+Parameters:
+
+- `id`: Letters, digits, and underscores. Keep it between releases.
+- `name`: Its name in the game's lists. Null means the ID.
+- `template`: The game mount type whose fit it copies, such as "1913Rail" (the default) or a full content ID.
+
+Returns: The mount type's content ID, or null with one error line when the ID is not valid.
 
 ### ModItems.Build
 
@@ -508,15 +533,19 @@ An item TubeKit built. Its [`BuiltItem.Root`](#builtitemroot) is a normal GameOb
 | [`HeldBy`](#builtitemheldby) | The hand that holds it by its own grab: one of its own grab points, or, with none, the item itself. Null when no hand does, or when a hand holds only the gun it is mounted on. |
 | [`IsAttached`](#builtitemisattached) | True while it is mounted on a gun or other mount. |
 | [`IsHeld`](#builtitemisheld) | True while a hand holds it, directly or on a held gun. False for an inert copy. |
+| [`IsLaserOn`](#builtitemislaseron) | True while a laser of the item ([`ItemNode.Laser`](#itemnodelaser)) is on. False when it has none. |
 | [`Mode`](#builtitemmode) | Live or inert. |
 | [`Root`](#builtitemroot) | The item's object. |
 | [`Spec`](#builtitemspec) | What it was built from. |
+| [`Zoom`](#builtitemzoom) | The scope's zoom now ([`ItemNode.Scope`](#itemnodescope)), or null when the item has no scope. |
 | [`Destroy`](#builtitemdestroy) | Takes it off any mount, lets go of it from any hand, and destroys it. Safe to call twice. |
 | [`IsOn`](#builtitemison) | Whether the toggle of this name is on. False for an unknown name. |
 | [`IsPressed`](#builtitemispressed) | True while the hand in [`BuiltItem.HeldBy`](#builtitemheldby) presses the button. False when no hand holds it. |
 | [`Node`](#builtitemnode) | The transform of the node with this name, or null. |
 | [`Point`](#builtitempoint) | The transform of the node with this role, one of [`ItemRoles`](#itemroles), or null. |
+| [`SetLaser`](#builtitemsetlaser) | Turns every laser of the item on or off from code, as the player's button does, without its sound. Returns false when the item has no laser. |
 | [`SetToggle`](#builtitemsettoggle) | Turns a toggle on or off from code, with its nodes, lights, and sound, and raises [`BuiltItem.Toggled`](#builtitemtoggled) when it changed. Returns false for an unknown name. |
+| [`SetZoom`](#builtitemsetzoom) | Sets the scope's zoom from code, kept within its range, and turns its ring to match. Returns false when the item has no scope. |
 | [`WasReleased`](#builtitemwasreleased) | True in the frame the hand in [`BuiltItem.HeldBy`](#builtitemheldby) released the button. Read it in `Update`. |
 | [`Attached`](#builtitemattached) | Raised on the main thread when the item snapped onto a mount, with the mount's object. |
 | [`Detached`](#builtitemdetached) | Raised on the main thread when the item came off a mount. |
@@ -562,6 +591,16 @@ public bool IsHeld { get; }
 
 True while a hand holds it, directly or on a held gun. False for an inert copy.
 
+### BuiltItem.IsLaserOn
+
+Property.
+
+```csharp
+public bool IsLaserOn { get; }
+```
+
+True while a laser of the item ([`ItemNode.Laser`](#itemnodelaser)) is on. False when it has none.
+
 ### BuiltItem.Mode
 
 Property.
@@ -591,6 +630,16 @@ public ItemSpec Spec { get; }
 ```
 
 What it was built from.
+
+### BuiltItem.Zoom
+
+Property.
+
+```csharp
+public float? Zoom { get; }
+```
+
+The scope's zoom now ([`ItemNode.Scope`](#itemnodescope)), or null when the item has no scope.
 
 ### BuiltItem.Destroy
 
@@ -666,6 +715,22 @@ Parameters:
 
 Returns: The node's transform, or null when no node has that role.
 
+### BuiltItem.SetLaser
+
+Method.
+
+```csharp
+public bool SetLaser(bool on);
+```
+
+Turns every laser of the item on or off from code, as the player's button does, without its sound. Returns false when the item has no laser.
+
+Parameters:
+
+- `on`: On or off.
+
+Returns: True when the item has a laser.
+
 ### BuiltItem.SetToggle
 
 Method.
@@ -682,6 +747,22 @@ Parameters:
 - `on`: On or off.
 
 Returns: True when the toggle exists, changed or not.
+
+### BuiltItem.SetZoom
+
+Method.
+
+```csharp
+public bool SetZoom(float zoom);
+```
+
+Sets the scope's zoom from code, kept within its range, and turns its ring to match. Returns false when the item has no scope.
+
+Parameters:
+
+- `zoom`: The magnification.
+
+Returns: True when the item has a scope.
 
 ### BuiltItem.WasReleased
 
@@ -759,7 +840,7 @@ Makes the item an attachment that fits the game's rails or other mounts.
 | [`AllowDirectGrab`](#attachmentspecallowdirectgrab) | Its grab points stay usable while mounted, as a light's. Default true. |
 | [`Kind`](#attachmentspeckind) | The kind. Default [`AttachmentKind.Other`](#attachmentkind). |
 | [`MountTrigger`](#attachmentspecmounttrigger) | The trigger that finds a mount, a box in the item's space. A node with the role [`ItemRoles.MountTrigger`](#itemrolesmounttrigger) replaces it. Null and no such node means one around the colliders' bottom. |
-| [`Mounts`](#attachmentspecmounts) | The mounts it fits, by the game's mount type ID. Default the Picatinny rail, `extref://footlong.base/1913Rail`. A mount type that is not in the game's content is left out with one warning. |
+| [`Mounts`](#attachmentspecmounts) | The mounts it fits, by the game's mount type ID, or `own:<id>` for a mount type of the mod's own ([`ModItems.AddMountType`](#moditemsaddmounttype)). Default the Picatinny rail, `extref://footlong.base/1913Rail`. A mount type that is not in the game's content, or not one of the mod's, is left out with one warning. |
 | [`Point`](#attachmentspecpoint) | The point that sits on the rail, in the item's space, its y axis out of the rail and z along it. Default the origin. A node with the role [`ItemRoles.AttachPoint`](#itemrolesattachpoint) replaces it. |
 | [`PointRotation`](#attachmentspecpointrotation) | The turn of that point. Default none, for an item that sits above its origin. |
 | [`RailFootprint`](#attachmentspecrailfootprint) | The footprint along the rail (z of the attach point), as (from, to) in meters. Null means the item's drawn length, through 0. |
@@ -813,7 +894,7 @@ Property.
 public IList<string> Mounts { get; set; }
 ```
 
-The mounts it fits, by the game's mount type ID. Default the Picatinny rail, `extref://footlong.base/1913Rail`. A mount type that is not in the game's content is left out with one warning.
+The mounts it fits, by the game's mount type ID, or `own:<id>` for a mount type of the mod's own ([`ModItems.AddMountType`](#moditemsaddmounttype)). Default the Picatinny rail, `extref://footlong.base/1913Rail`. A mount type that is not in the game's content, or not one of the mod's, is left out with one warning.
 
 ### AttachmentSpec.Point
 
@@ -1355,9 +1436,14 @@ The Items module's features for the kinds made from a game item as a template, r
 | Member | What it does |
 | --- | --- |
 | [`Firearms`](#itemfeaturesfirearms) | Guns made from a game gun: [`ItemKind.FirearmFromTemplate`](#itemkind). |
+| [`Foregrips`](#itemfeaturesforegrips) | Foregrips: a grab point of an attachment copied from a game foregrip's grip aims the gun with the second hand, as that foregrip does. Unavailable when this game build moved a member it needs: the grab point is then held as a plain grip. |
 | [`Hands`](#itemfeatureshands) | Hand shapes on items' grab points, from an item package's `handShapes`, and blend settings of each built item's own. Unavailable when this game build moved a member they need: items are then built with the game's hands, and a copy of an item shares its grab points' blend settings with the game item it copies. |
+| [`Lasers`](#itemfeatureslasers) | Lasers on items ([`ItemNode.Laser`](#itemnodelaser)), the game's own. Unavailable when this game build moved a member they need: items are then built without their lasers, with one line in the mod's log. |
 | [`Magazines`](#itemfeaturesmagazines) | Magazines made from a game magazine: [`ItemKind.Magazine`](#itemkind). |
+| [`MountTypes`](#itemfeaturesmounttypes) | Mount types of a mod's own ([`ModItems.AddMountType`](#moditemsaddmounttype), an item package's `mountType` definitions), and mounts on items ([`ItemNode.Mount`](#itemnodemount)). Unavailable when this game build moved a member they need: an `own:<id>` mount then fits nothing, with one line in the mod's log. |
 | [`Rounds`](#itemfeaturesrounds) | Rounds made from a game round: [`ItemKind.Round`](#itemkind). |
+| [`Scopes`](#itemfeaturesscopes) | Magnified scopes on items ([`ItemNode.Scope`](#itemnodescope)) with their zoom rings, the game's own. Unavailable when this game build moved a member they need: the lenses then draw the mod's own materials and no picture. |
+| [`Sights`](#itemfeaturessights) | Reflex and holographic sights on items ([`ItemNode.ReflexSight`](#itemnodereflexsight)), the game's own. Unavailable when this game build moved a member they need: the lens then draws the mod's own material and no reticle. |
 
 ### ItemFeatures.Firearms
 
@@ -1369,6 +1455,16 @@ public static readonly Feature Firearms;
 
 Guns made from a game gun: [`ItemKind.FirearmFromTemplate`](#itemkind).
 
+### ItemFeatures.Foregrips
+
+Field.
+
+```csharp
+public static readonly Feature Foregrips;
+```
+
+Foregrips: a grab point of an attachment copied from a game foregrip's grip aims the gun with the second hand, as that foregrip does. Unavailable when this game build moved a member it needs: the grab point is then held as a plain grip.
+
 ### ItemFeatures.Hands
 
 Field.
@@ -1378,6 +1474,16 @@ public static readonly Feature Hands;
 ```
 
 Hand shapes on items' grab points, from an item package's `handShapes`, and blend settings of each built item's own. Unavailable when this game build moved a member they need: items are then built with the game's hands, and a copy of an item shares its grab points' blend settings with the game item it copies.
+
+### ItemFeatures.Lasers
+
+Field.
+
+```csharp
+public static readonly Feature Lasers;
+```
+
+Lasers on items ([`ItemNode.Laser`](#itemnodelaser)), the game's own. Unavailable when this game build moved a member they need: items are then built without their lasers, with one line in the mod's log.
 
 ### ItemFeatures.Magazines
 
@@ -1389,6 +1495,16 @@ public static readonly Feature Magazines;
 
 Magazines made from a game magazine: [`ItemKind.Magazine`](#itemkind).
 
+### ItemFeatures.MountTypes
+
+Field.
+
+```csharp
+public static readonly Feature MountTypes;
+```
+
+Mount types of a mod's own ([`ModItems.AddMountType`](#moditemsaddmounttype), an item package's `mountType` definitions), and mounts on items ([`ItemNode.Mount`](#itemnodemount)). Unavailable when this game build moved a member they need: an `own:<id>` mount then fits nothing, with one line in the mod's log.
+
 ### ItemFeatures.Rounds
 
 Field.
@@ -1398,6 +1514,26 @@ public static readonly Feature Rounds;
 ```
 
 Rounds made from a game round: [`ItemKind.Round`](#itemkind).
+
+### ItemFeatures.Scopes
+
+Field.
+
+```csharp
+public static readonly Feature Scopes;
+```
+
+Magnified scopes on items ([`ItemNode.Scope`](#itemnodescope)) with their zoom rings, the game's own. Unavailable when this game build moved a member they need: the lenses then draw the mod's own materials and no picture.
+
+### ItemFeatures.Sights
+
+Field.
+
+```csharp
+public static readonly Feature Sights;
+```
+
+Reflex and holographic sights on items ([`ItemNode.ReflexSight`](#itemnodereflexsight)), the game's own. Unavailable when this game build moved a member they need: the lens then draws the mod's own material and no reticle.
 
 ## ItemKind
 
@@ -1414,6 +1550,72 @@ What an item of an item package is. More kinds come in later format versions.
 | `FirearmFromTemplate = 2` | A gun made from a game gun of the same action, its template: the package's model bound to the template's parts, which keep their action, fire control, recoil, and sounds. The template must be a self-loading gun. Needs TubeKit 0.2 and [`ItemFeatures.Firearms`](#itemfeaturesfirearms). |
 | `Round = 3` | A round made from a game round, its template: a new load of the template's caliber, or of a caliber of the package's own, drawn with the package's model. Needs TubeKit 0.2 and [`ItemFeatures.Rounds`](#itemfeaturesrounds). |
 | `Magazine = 4` | A magazine made from a game magazine, its template: the template's fit (or one of the package's own), another look, capacity, and stack. Needs TubeKit 0.2 and [`ItemFeatures.Magazines`](#itemfeaturesmagazines). |
+
+## ItemLaser
+
+```csharp
+public sealed class ItemLaser
+```
+
+A laser on a node of an item, the game's own: its beam leaves the node's origin along the node's z axis, a dot sits where it meets the world, and the hand that holds the item by its first grab point switches it with the game's laser button (B or Y), as the game's lasers. The beam's look, its dot, its reach, what it stops on, and its switch sounds are copied from a game laser. In pockets, quick belt slots, and storage grids it does what the game's lasers do. The item needs a grab point: without one the laser is left out with a warning.
+
+| Member | What it does |
+| --- | --- |
+| [`constructor`](#itemlaserconstructor) |  |
+| [`Color`](#itemlasercolor) | The beam's and the dot's color. It may go above 1 for a brighter beam. Null means the game laser's. |
+| [`CopyFrom`](#itemlasercopyfrom) | The game laser copied, by its item ID. Default "Laser_Nstar". |
+| [`On`](#itemlaseron) | Whether it is on when built. Default false. |
+| [`Range`](#itemlaserrange) | How far the beam reaches, in meters. Null means the game laser's. |
+
+### ItemLaser.constructor
+
+Constructor.
+
+```csharp
+public ItemLaser();
+```
+
+Makes one with every property at its default.
+
+### ItemLaser.Color
+
+Property.
+
+```csharp
+public Color? Color { get; set; }
+```
+
+The beam's and the dot's color. It may go above 1 for a brighter beam. Null means the game laser's.
+
+### ItemLaser.CopyFrom
+
+Property.
+
+```csharp
+public string CopyFrom { get; set; }
+```
+
+The game laser copied, by its item ID. Default "Laser_Nstar".
+
+### ItemLaser.On
+
+Property.
+
+```csharp
+public bool On { get; set; }
+```
+
+Whether it is on when built. Default false.
+
+### ItemLaser.Range
+
+Property.
+
+```csharp
+public float? Range { get; set; }
+```
+
+How far the beam reaches, in meters. Null means the game laser's.
 
 ## ItemLight
 
@@ -1527,6 +1729,50 @@ How an item is built.
 | `Live = 0` | A working item in the current scene: physics, grabbing, attaching. It goes with the scene. |
 | `Inert = 1` | A copy that only draws: the nodes and renderers, no physics, no colliders, no behaviour, nothing a hand or a rail reacts to, so nothing in it runs. For VendO pictures and for tools that look at an item. It goes with the scene. |
 
+## ItemMount
+
+```csharp
+public sealed class ItemMount
+```
+
+A mount on a node of an item, for other attachments: a rail that sits at the node's origin, runs along its z axis, and takes attachments on its +y side, as the game's rails. Its type is a game mount type or one of the mod's own ([`ModItems.AddMountType`](#moditemsaddmounttype)), so an adapter or a riser carries a mount of its own.
+
+| Member | What it does |
+| --- | --- |
+| [`constructor`](#itemmountconstructor) |  |
+| [`Length`](#itemmountlength) | Meters along the rail, centered on the node, 0 or more. An attachment snaps every 10 mm. 0 is one place. |
+| [`Type`](#itemmounttype) | The mount type: a game mount type's full content ID, or `own:<id>` for one of the mod's own. Default the Picatinny rail. |
+
+### ItemMount.constructor
+
+Constructor.
+
+```csharp
+public ItemMount();
+```
+
+Makes one with every property at its default.
+
+### ItemMount.Length
+
+Property.
+
+```csharp
+public float Length { get; set; }
+```
+
+Meters along the rail, centered on the node, 0 or more. An attachment snaps every 10 mm. 0 is one place.
+
+### ItemMount.Type
+
+Property.
+
+```csharp
+public string Type { get; set; }
+```
+
+The mount type: a game mount type's full content ID, or `own:<id>` for one of the mod's own. Default the Picatinny rail.
+
 ## ItemNode
 
 ```csharp
@@ -1540,15 +1786,19 @@ One named node of an item's tree: a child of another node or of the item's root,
 | [`constructor`](#itemnodeconstructor) |  |
 | [`CastShadows`](#itemnodecastshadows) | Whether its mesh casts shadows. Default false, as the game's small items. |
 | [`Colliders`](#itemnodecolliders) | Colliders in the node's space. |
+| [`Laser`](#itemnodelaser) | A laser on the node, shining along its z axis, or null. Live items only. See [`ItemLaser`](#itemlaser). |
 | [`Light`](#itemnodelight) | A light on the node, shining along its z axis, or null. Live items only: an inert copy has no light. |
 | [`Materials`](#itemnodematerials) | One material per submesh of [`ItemNode.Mesh`](#itemnodemesh). |
 | [`Mesh`](#itemnodemesh) | The mesh it draws, or null for a node that only places things. |
+| [`Mount`](#itemnodemount) | A mount for other attachments on the node, or null. Live items only. See [`ItemMount`](#itemmount). |
 | [`Name`](#itemnodename) | The node's name, unique in the item. Required. |
 | [`Parent`](#itemnodeparent) | The name of the node it hangs on. Null means the item's root. The parent comes earlier in the list or later: order does not matter, loops are refused. |
 | [`Position`](#itemnodeposition) | The place in the parent's space. |
+| [`ReflexSight`](#itemnodereflexsight) | A reflex or holographic sight whose lens the node draws, or null. Live items only. See [`ItemReflexSight`](#itemreflexsight). |
 | [`Role`](#itemnoderole) | The point the node stands for, one of [`ItemRoles`](#itemroles), or null. At most one node of an item has each role. |
 | [`Rotation`](#itemnoderotation) | The turn in the parent's space. |
 | [`Scale`](#itemnodescale) | The scale. No component may be 0. |
+| [`Scope`](#itemnodescope) | A magnified scope whose eyepiece the node draws, or null. Live items only. See [`ItemScope`](#itemscope). |
 | [`ShowWhen`](#itemnodeshowwhen) | The name of one of the item's [`ItemSpec.Toggles`](#itemspectoggles): the node, with everything under it and its light, is shown only while that toggle is on, as a light's lens glow and beam. Null means always shown. |
 
 ### ItemNode.constructor
@@ -1581,6 +1831,16 @@ public IList<ItemCollider> Colliders { get; set; }
 
 Colliders in the node's space.
 
+### ItemNode.Laser
+
+Property.
+
+```csharp
+public ItemLaser Laser { get; set; }
+```
+
+A laser on the node, shining along its z axis, or null. Live items only. See [`ItemLaser`](#itemlaser).
+
 ### ItemNode.Light
 
 Property.
@@ -1610,6 +1870,16 @@ public Mesh Mesh { get; set; }
 ```
 
 The mesh it draws, or null for a node that only places things.
+
+### ItemNode.Mount
+
+Property.
+
+```csharp
+public ItemMount Mount { get; set; }
+```
+
+A mount for other attachments on the node, or null. Live items only. See [`ItemMount`](#itemmount).
 
 ### ItemNode.Name
 
@@ -1641,6 +1911,16 @@ public Vector3 Position { get; set; }
 
 The place in the parent's space.
 
+### ItemNode.ReflexSight
+
+Property.
+
+```csharp
+public ItemReflexSight ReflexSight { get; set; }
+```
+
+A reflex or holographic sight whose lens the node draws, or null. Live items only. See [`ItemReflexSight`](#itemreflexsight).
+
 ### ItemNode.Role
 
 Property.
@@ -1670,6 +1950,16 @@ public Vector3 Scale { get; set; }
 ```
 
 The scale. No component may be 0.
+
+### ItemNode.Scope
+
+Property.
+
+```csharp
+public ItemScope Scope { get; set; }
+```
+
+A magnified scope whose eyepiece the node draws, or null. Live items only. See [`ItemScope`](#itemscope).
 
 ### ItemNode.ShowWhen
 
@@ -1764,6 +2054,105 @@ Parameters:
 
 Returns: The item, or null when the package has none of that ID or skipped it.
 
+## ItemReflexSight
+
+```csharp
+public sealed class ItemReflexSight
+```
+
+A reflex or holographic sight, the game's own: the node draws the sight's lens (its mesh, in the node's x and y plane, with the node's z axis pointing from the eye to the target), the game's lens material draws the reticle on it, far ahead on the sight's line, and the game's sight settings menu sets its reticle, color, brightness, and zero. What the mod does not set is copied from a game sight. An item has at most one sight.
+
+| Member | What it does |
+| --- | --- |
+| [`constructor`](#itemreflexsightconstructor) |  |
+| [`Brightness`](#itemreflexsightbrightness) | The brightness steps the player picks from, each above 0. The sight starts at the middle one. Null means the game sight's. |
+| [`Colors`](#itemreflexsightcolors) | The reticle colors the player picks from, the first one at the start. Null means the game sight's. |
+| [`CopyFrom`](#itemreflexsightcopyfrom) | The game sight copied, by its item ID. Default "Reflex_MicroT2". |
+| [`Distance`](#itemreflexsightdistance) | How far ahead the reticle is drawn, in meters. Null means the game sight's. |
+| [`Holographic`](#itemreflexsightholographic) | Drawn as a holographic sight. Null means the game sight's. |
+| [`Reticle`](#itemreflexsightreticle) | The mod's own reticle picture: white where the reticle is, black or clear elsewhere, centered on the aim point. Null means the game sight's reticles. |
+| [`ReticleSize`](#itemreflexsightreticlesize) | How wide the whole [`ItemReflexSight.Reticle`](#itemreflexsightreticle) picture is seen, in degrees. Default 1. |
+
+### ItemReflexSight.constructor
+
+Constructor.
+
+```csharp
+public ItemReflexSight();
+```
+
+Makes one with every property at its default.
+
+### ItemReflexSight.Brightness
+
+Property.
+
+```csharp
+public IList<float> Brightness { get; set; }
+```
+
+The brightness steps the player picks from, each above 0. The sight starts at the middle one. Null means the game sight's.
+
+### ItemReflexSight.Colors
+
+Property.
+
+```csharp
+public IList<Color> Colors { get; set; }
+```
+
+The reticle colors the player picks from, the first one at the start. Null means the game sight's.
+
+### ItemReflexSight.CopyFrom
+
+Property.
+
+```csharp
+public string CopyFrom { get; set; }
+```
+
+The game sight copied, by its item ID. Default "Reflex_MicroT2".
+
+### ItemReflexSight.Distance
+
+Property.
+
+```csharp
+public float? Distance { get; set; }
+```
+
+How far ahead the reticle is drawn, in meters. Null means the game sight's.
+
+### ItemReflexSight.Holographic
+
+Property.
+
+```csharp
+public bool? Holographic { get; set; }
+```
+
+Drawn as a holographic sight. Null means the game sight's.
+
+### ItemReflexSight.Reticle
+
+Property.
+
+```csharp
+public Texture2D Reticle { get; set; }
+```
+
+The mod's own reticle picture: white where the reticle is, black or clear elsewhere, centered on the aim point. Null means the game sight's reticles.
+
+### ItemReflexSight.ReticleSize
+
+Property.
+
+```csharp
+public float ReticleSize { get; set; }
+```
+
+How wide the whole [`ItemReflexSight.Reticle`](#itemreflexsightreticle) picture is seen, in degrees. Default 1.
+
 ## ItemRoles
 
 ```csharp
@@ -1829,6 +2218,127 @@ public const string Muzzle = "muzzle";
 ```
 
 Where shots and muzzle effects leave. Kept on the item for later kinds. TubeKit 0.1 uses it for nothing.
+
+## ItemScope
+
+```csharp
+public sealed class ItemScope
+```
+
+A magnified scope, the game's own: the node draws the eyepiece lens (its mesh in the node's x and y plane, the node's z axis pointing from the eye to the target), the game's scope camera draws the magnified picture in it, and the game's eye relief and sight settings menu work on it as on the game's scopes. A zoom ring the hand twists changes the zoom between [`ItemScope.MinZoom`](#itemscopeminzoom) and [`ItemScope.MaxZoom`](#itemscopemaxzoom). What the mod does not set is copied from a game scope. An item has at most one sight.
+
+| Member | What it does |
+| --- | --- |
+| [`constructor`](#itemscopeconstructor) |  |
+| [`CopyFrom`](#itemscopecopyfrom) | The game scope copied, by its item ID. Default "Scope_VRZ_1_6x24mm", whose zoom ring is copied too. |
+| [`FieldOfView`](#itemscopefieldofview) | The width of what is seen through it at the lowest zoom, in degrees, above 0 and below 90. Null means the game scope's eyepiece, so the picture fills the eyepiece as the game scope's does. |
+| [`MaxZoom`](#itemscopemaxzoom) | The highest zoom, at least [`ItemScope.MinZoom`](#itemscopeminzoom). Null means [`ItemScope.MinZoom`](#itemscopeminzoom), a fixed zoom. |
+| [`MinZoom`](#itemscopeminzoom) | The lowest zoom, above 0. Null means the game scope's zoom range. |
+| [`Objective`](#itemscopeobjective) | The node that draws the front lens, or null for none. |
+| [`Reticle`](#itemscopereticle) | The mod's own reticle picture, as [`ItemReflexSight.Reticle`](#itemreflexsightreticle). Null means the game scope's reticles. |
+| [`ReticleSize`](#itemscopereticlesize) | How wide the whole [`ItemScope.Reticle`](#itemscopereticle) picture is seen at the lowest zoom, in degrees. Default 1. |
+| [`Ring`](#itemscopering) | The node that turns about its z axis as the zoom changes, which the hand twists. A grab point copied from the game scope's zoom ring is put on it. Null means no ring: the zoom stays at its lowest unless the mod's code sets it. |
+| [`RingTurn`](#itemscoperingturn) | The degrees the ring turns from the lowest zoom to the highest, not 0. Null means the game scope's. |
+
+### ItemScope.constructor
+
+Constructor.
+
+```csharp
+public ItemScope();
+```
+
+Makes one with every property at its default.
+
+### ItemScope.CopyFrom
+
+Property.
+
+```csharp
+public string CopyFrom { get; set; }
+```
+
+The game scope copied, by its item ID. Default "Scope_VRZ_1_6x24mm", whose zoom ring is copied too.
+
+### ItemScope.FieldOfView
+
+Property.
+
+```csharp
+public float? FieldOfView { get; set; }
+```
+
+The width of what is seen through it at the lowest zoom, in degrees, above 0 and below 90. Null means the game scope's eyepiece, so the picture fills the eyepiece as the game scope's does.
+
+### ItemScope.MaxZoom
+
+Property.
+
+```csharp
+public float? MaxZoom { get; set; }
+```
+
+The highest zoom, at least [`ItemScope.MinZoom`](#itemscopeminzoom). Null means [`ItemScope.MinZoom`](#itemscopeminzoom), a fixed zoom.
+
+### ItemScope.MinZoom
+
+Property.
+
+```csharp
+public float? MinZoom { get; set; }
+```
+
+The lowest zoom, above 0. Null means the game scope's zoom range.
+
+### ItemScope.Objective
+
+Property.
+
+```csharp
+public string Objective { get; set; }
+```
+
+The node that draws the front lens, or null for none.
+
+### ItemScope.Reticle
+
+Property.
+
+```csharp
+public Texture2D Reticle { get; set; }
+```
+
+The mod's own reticle picture, as [`ItemReflexSight.Reticle`](#itemreflexsightreticle). Null means the game scope's reticles.
+
+### ItemScope.ReticleSize
+
+Property.
+
+```csharp
+public float ReticleSize { get; set; }
+```
+
+How wide the whole [`ItemScope.Reticle`](#itemscopereticle) picture is seen at the lowest zoom, in degrees. Default 1.
+
+### ItemScope.Ring
+
+Property.
+
+```csharp
+public string Ring { get; set; }
+```
+
+The node that turns about its z axis as the zoom changes, which the hand twists. A grab point copied from the game scope's zoom ring is put on it. Null means no ring: the zoom stays at its lowest unless the mod's code sets it.
+
+### ItemScope.RingTurn
+
+Property.
+
+```csharp
+public float? RingTurn { get; set; }
+```
+
+The degrees the ring turns from the lowest zoom to the highest, not 0. Null means the game scope's.
 
 ## ItemSounds
 
@@ -2328,6 +2838,127 @@ public IReadOnlyList<string> Fits { get; }
 
 The magazine fits its well takes as written (`template`, `own:<id>`, or a game fit's ID). Empty: the template's.
 
+## PackageHand
+
+```csharp
+public sealed class PackageHand
+```
+
+One hand of a [`PackageHandShape`](#packagehandshape), as its package gives it. Read only.
+
+| Member | What it does |
+| --- | --- |
+| [`Base`](#packagehandbase) | What the changes start from: `game`, the shape the grab point has in the game, or `rest`, the game's open hand. |
+| [`Joints`](#packagehandjoints) | Each changed joint's turn, by TubeKit's joint name (`palm`, `thumb1` to `thumb4`, `index1` to `index5`, and so on). A joint not named keeps its base. The wrist is never here: see [`PackageHand.WristMove`](#packagehandwristmove) and [`PackageHand.WristTurn`](#packagehandwristturn). |
+| [`WristMove`](#packagehandwristmove) | The wrist's move in the grab point's frame, in meters, or null when it does not move. |
+| [`WristTurn`](#packagehandwristturn) | The wrist's turn in the grab point's frame, or null when it does not turn. |
+
+### PackageHand.Base
+
+Property.
+
+```csharp
+public string Base { get; }
+```
+
+What the changes start from: `game`, the shape the grab point has in the game, or `rest`, the game's open hand.
+
+### PackageHand.Joints
+
+Property.
+
+```csharp
+public IReadOnlyDictionary<string, Quaternion> Joints { get; }
+```
+
+Each changed joint's turn, by TubeKit's joint name (`palm`, `thumb1` to `thumb4`, `index1` to `index5`, and so on). A joint not named keeps its base. The wrist is never here: see [`PackageHand.WristMove`](#packagehandwristmove) and [`PackageHand.WristTurn`](#packagehandwristturn).
+
+### PackageHand.WristMove
+
+Property.
+
+```csharp
+public Vector3? WristMove { get; }
+```
+
+The wrist's move in the grab point's frame, in meters, or null when it does not move.
+
+### PackageHand.WristTurn
+
+Property.
+
+```csharp
+public Quaternion? WristTurn { get; }
+```
+
+The wrist's turn in the grab point's frame, or null when it does not turn.
+
+## PackageHandShape
+
+```csharp
+public sealed class PackageHandShape
+```
+
+One hand shape of a package item, as its package gives it (docs\ITEM_PACKAGE.md, "Hand shapes"): how the hands hold one grab point, in its main shape or in one of its states. Read only.
+
+| Member | What it does |
+| --- | --- |
+| [`GrabPoint`](#packagehandshapegrabpoint) | The grab point it shapes: one of the item's own by its name, or a template's by its object's name or path. |
+| [`IsMain`](#packagehandshapeismain) | True for the main shape, the hold itself. |
+| [`Left`](#packagehandshapeleft) | The left hand, or null when the shape leaves it as it is. |
+| [`Right`](#packagehandshaperight) | The right hand, or null when the shape leaves it as it is. |
+| [`Shape`](#packagehandshapeshape) | `main` for the hold itself, or the blend ID of the states it shapes, such as `TRIGGER_PRESS`. |
+
+### PackageHandShape.GrabPoint
+
+Property.
+
+```csharp
+public string GrabPoint { get; }
+```
+
+The grab point it shapes: one of the item's own by its name, or a template's by its object's name or path.
+
+### PackageHandShape.IsMain
+
+Property.
+
+```csharp
+public bool IsMain { get; }
+```
+
+True for the main shape, the hold itself.
+
+### PackageHandShape.Left
+
+Property.
+
+```csharp
+public PackageHand Left { get; }
+```
+
+The left hand, or null when the shape leaves it as it is.
+
+### PackageHandShape.Right
+
+Property.
+
+```csharp
+public PackageHand Right { get; }
+```
+
+The right hand, or null when the shape leaves it as it is.
+
+### PackageHandShape.Shape
+
+Property.
+
+```csharp
+public string Shape { get; }
+```
+
+`main` for the hold itself, or the blend ID of the states it shapes, such as `TRIGGER_PRESS`.
+
 ## PackageItem
 
 ```csharp
@@ -2340,6 +2971,7 @@ One item of an item package, as read from its file.
 | --- | --- |
 | [`ContentId`](#packageitemcontentid) | The item's content ID, which never changes between releases: the package's `contentId`, else `extref://<ContentModule>/Item/<Id>`. The VendO lists the item under it. |
 | [`Firearm`](#packageitemfirearm) | What the package says of a gun made from a template, as it was read. Null for an item of another kind. |
+| [`HandShapes`](#packageitemhandshapes) | The hand shapes the package gives the item's grab points, as they were read (docs\ITEM_PACKAGE.md, "Hand shapes"), for an item of any kind. Empty when the package gives none: the game's hands hold it. A shape whose grab point the item does not have was dropped with a warning when the package was read. |
 | [`Id`](#packageitemid) | The item's ID in the package. |
 | [`Kind`](#packageitemkind) | What it is. |
 | [`Magazine`](#packageitemmagazine) | What the package says of a magazine, as it was read. Null for an item of another kind. |
@@ -2368,6 +3000,16 @@ public PackageFirearm Firearm { get; }
 ```
 
 What the package says of a gun made from a template, as it was read. Null for an item of another kind.
+
+### PackageItem.HandShapes
+
+Property.
+
+```csharp
+public IReadOnlyList<PackageHandShape> HandShapes { get; }
+```
+
+The hand shapes the package gives the item's grab points, as they were read (docs\ITEM_PACKAGE.md, "Hand shapes"), for an item of any kind. Empty when the package gives none: the game's hands hold it. A shape whose grab point the item does not have was dropped with a warning when the package was read.
 
 ### PackageItem.Id
 

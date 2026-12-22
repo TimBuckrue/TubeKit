@@ -3,8 +3,8 @@
 A pistol on the game's G17, a 33-round magazine of the G17's fit, and a 9x19 load 10 % faster than the game's, as an
 item package you write yourself, with a plugin that lists them and a suite that fires them. The game's own G17, its
 magazine, and its round do the work. The package brings the look and the numbers. The same items made in the Unity
-editor are [unity-first-gun.md](unity-first-gun.md), [unity-magazine.md](unity-magazine.md), and
-[unity-round.md](unity-round.md).
+editor are [Your first pistol](../weenies/gun-first-pistol.md), [A magazine](../weenies/gun-magazine.md), and
+[A round](../weenies/gun-round.md).
 
 The format is in [ITEM_PACKAGE.md](../ITEM_PACKAGE.md#items-made-from-a-template). Start with
 [item-package.md](item-package.md) if you have not loaded a package yet, and [firearm-test.md](firearm-test.md) for the
@@ -234,8 +234,9 @@ The numbers are those of your game.
   null, with a line in the log that names the template and what is wrong, when one cannot be built.
 - **Features.** `ItemFeatures.Rounds`, `Magazines`, and `Firearms` say whether this game build lets TubeKit make each
   kind. An item of an unavailable kind is not listed.
-- **Only self-loading guns** have templates: a handgun with a slide, a closed-bolt rifle or submachine gun, or a
-  blowback gun.
+- **Other kinds of action.** A pump gun, a bolt action, a break action, a rolling block, and a revolver are
+  templates too, each with roles of its own, such as `bolt`, `barrel`, `breechBlock`, or `cylinder`. See
+  [ITEM_PACKAGE.md](../ITEM_PACKAGE.md#a-gun-on-a-template).
 - **Sounds** are the template's. `firearm.shotSoundFrom` takes the shot sound of another game gun.
 - **Saves.** These items are not written into saves. A round of yours in a game magazine or chamber is saved as the
   game round it was made from.

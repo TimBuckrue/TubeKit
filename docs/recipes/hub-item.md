@@ -78,8 +78,13 @@ VendO sells it at any level. The RecyclR pays back the game's share of the price
 - **Saves come first.** The Hub and the Facility sell mod items only while the player's TubeKit keeps them in saves:
   `[Saves] ModItemsInVault = true` in `BepInEx\config\retubed.tubekit.cfg`. With it off the item stays sandbox only,
   costs its template's price, and one line in the mod's log says why.
-- **What can be sold.** Rounds, magazines, and guns made from a game item. Props and attachments are not sold yet, and
-  their `Hub` is ignored with one log line.
+- **What can be sold.** Every kind: rounds, magazines, and guns made from a game item, and props and attachments. A
+  prop or an attachment has no template, so its `Hub` needs a `Price` with at least one resource, and each one left
+  null is 0. Without one its `Hub` is ignored with one log line: `Hub.Price: is required for a prop or an attachment,
+  with at least one of Meat, Mustard, and Metal.`
+- **Kept with the player.** A bought prop or attachment is kept in the hands, pockets, quick belt, InVentO, vault, and
+  on a gun's rail, across a level change, a Facility run, and a restart, in TubeKit's own files, as the magazine is.
+  The RecyclR pays the game's share of its price, on a gun too. One the mod builds in its own code is not kept.
 - **The price.** Each resource left null is the template's. 0, 0, 0 is free. Above 500 of a resource needs a capacity
   upgrade before a new player can pay it, and above 5000 is more than a Facility VendO holds. The game's guns cost
   between 60, 0, 150 and 510, 0, 2610, with Metal four to five times the Meat. Magazines are about 50, 0, 50.

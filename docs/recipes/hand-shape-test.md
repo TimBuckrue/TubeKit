@@ -113,13 +113,14 @@ public partial class Grips
 
 The game opens in a window and goes to the Hub, where the suite runs. The right hand appears on the game's pistol, then
 on yours, then pulls your pistol's trigger. The mod's log has one line per check, and the output folder holds two
-pictures of your pistol with the hand on its grip, `grip.png` from its right and `trigger.png` from its left.
+pictures of your pistol with the hand on its grip, `grip_grip.png` from its right and `grip_trigger.png` from its
+left (`<suite>_<name>.png`).
 
 ```text
 stage: the grip (limit 60 s)
 check 04 PASS the ring finger closes 10 degrees more: 10.0 degrees
 check 05 PASS the middle finger is the game's: 0.0 degrees
-self-test yourname.grips:grip: 7 passed, 0 failed
+self-test yourname.grips:grip: 9 passed, 0 failed
 ```
 
 ## Notes

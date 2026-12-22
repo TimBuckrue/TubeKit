@@ -23,7 +23,8 @@
       "type": ["object", "null"],
       "propertyNames": {
         "examples": ["frame", "slide", "bolt", "barrel", "trigger", "hammer", "safety", "selector", "slideStop", "magazineCatch",
-                     "chargingHandle", "dustCover", "stock", "recoilSpring", "extractor"]
+                     "chargingHandle", "dustCover", "stock", "recoilSpring", "extractor", "boltHandle", "latch", "ejector",
+                     "breechBlock", "cylinder", "crane"]
       },
       "additionalProperties": { "type": "string" }
     },
@@ -120,6 +121,7 @@
       "properties": {
         "class": { "type": ["string", "null"] },
         "action": { "type": ["string", "null"] },
+        "kind": { "type": ["string", "null"], "examples": ["selfLoading", "pump", "boltAction", "breakAction", "rollingBlock", "revolver"] },
         "fireModes": { "$ref": "#/$defs/texts" },
         "calibers": { "$ref": "#/$defs/texts" },
         "fits": { "$ref": "#/$defs/texts" },

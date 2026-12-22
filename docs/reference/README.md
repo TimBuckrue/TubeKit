@@ -23,6 +23,7 @@ Every public type and member of TubeKit, with its signature and doc comment. One
 
 | Type | Module | What it is |
 | --- | --- | --- |
+| [`ActionReport`](testing.md#actionreport) | Testing | What came out of a gun and what it holds after [`SelfTestArms.Cycle`](testing.md#selftestarmscycle) or [`SelfTestArms.Unload`](testing.md#selftestarmsunload). Plain values, read on any thread. |
 | [`AttachmentKind`](items.md#attachmentkind) | Items | The kind of attachment, as the game's rules for attachments see it. |
 | [`AttachmentSpec`](items.md#attachmentspec) | Items | Makes the item an attachment that fits the game's rails or other mounts. |
 | [`BaseScene`](levels.md#basescene) | Levels | The game scene a mod level is built in. The level loads it, keeps its player and managers, and builds on it. |
@@ -34,7 +35,7 @@ Every public type and member of TubeKit, with its signature and doc comment. One
 | [`CampaignHandle`](campaigns.md#campaignhandle) | Campaigns | A campaign the mod added: its definition, its content ID, and whether it is on the Hub's panel. |
 | [`CampaignLoadout`](campaigns.md#campaignloadout) | Campaigns | A loadout of a campaign: one of the game's ([`CampaignLoadout.Game`](campaigns.md#campaignloadoutgame)), or the campaign's own with its items. The items come in the first stage's container, as the game's loadouts do. |
 | [`CampaignRun`](campaigns.md#campaignrun) | Campaigns | A run of a campaign, as its hooks see it. |
-| [`CampaignStage`](campaigns.md#campaignstage) | Campaigns | One stage of a campaign: a level, how the player may leave it, and its seed. |
+| [`CampaignStage`](campaigns.md#campaignstage) | Campaigns | One stage of a campaign: a level, how the player may leave it, its seed, and what its floors hold. |
 | [`ChipOptions`](vendo.md#chipoptions) | Vendo | Where the item can turn up on a chip in a VendO of a Facility run. |
 | [`ChoiceStyle`](settings.md#choicestyle) | Settings | How a choice row shows its options. |
 | [`ClearRule`](vendo.md#clearrule) | Vendo | What the wrist menu's Clear Everything does with the mod's spawned items. |
@@ -54,7 +55,7 @@ Every public type and member of TubeKit, with its signature and doc comment. One
 | [`HandReading`](testing.md#handreading) | Testing | A hand as it was drawn on a grab point, from [`SelfTestHands.Read`](testing.md#selftesthandsread). |
 | [`HandSide`](items.md#handside) | Items | Which hand may use a grab point. |
 | [`HeardSound`](sounds.md#heardsound) | Sounds | A game sound heard while [`TubeSounds.Recording`](sounds.md#tubesoundsrecording) was on, with what it played on. |
-| [`HubOptions`](vendo.md#huboptions) | Vendo | A VendO item in the Hub and the Facility: its price, the player level that unlocks it, and the Facility levels whose VendOs can carry it on a chip. Set it as [`VendoItemDefinition.Hub`](vendo.md#vendoitemdefinitionhub). Rounds, magazines, and guns made from a game item are sold. Props and attachments are not sold yet. It works only while TubeKit keeps mod items in saves (`[Saves] ModItemsInVault` in TubeKit's config): with that off, the item stays sandbox only and one log line says why. An item without it is not in the Hub or the Facility. |
+| [`HubOptions`](vendo.md#huboptions) | Vendo | A VendO item in the Hub and the Facility: its price, the player level that unlocks it, and the Facility levels whose VendOs can carry it on a chip. Set it as [`VendoItemDefinition.Hub`](vendo.md#vendoitemdefinitionhub). Every kind is sold: rounds, magazines, and guns made from a game item, and props and attachments TubeKit builds, which need a [`HubOptions.Price`](vendo.md#huboptionsprice). It works only while TubeKit keeps mod items in saves (`[Saves] ModItemsInVault` in TubeKit's config): with that off, the item stays sandbox only and one log line says why. An item without it is not in the Hub or the Facility. |
 | [`IconModelRequest`](vendo.md#iconmodelrequest) | Vendo | TubeKit asks for a model to draw. Given to the routine of [`VendoIcon.Drawn`](vendo.md#vendoicondrawn). |
 | [`IconView`](vendo.md#iconview) | Vendo | The camera of a drawn picture. |
 | [`ImportFormats`](import.md#importformats) | Import | The headers of TubeKit's converted files, read without Unity, for checks on any thread and in offline tests. |
@@ -63,11 +64,15 @@ Every public type and member of TubeKit, with its signature and doc comment. One
 | [`ItemCollider`](items.md#itemcollider) | Items | One collider of an item, in the space of the item or of the node it is on. |
 | [`ItemFeatures`](items.md#itemfeatures) | Items | The Items module's features for the kinds made from a game item as a template, rounds, magazines, and guns, and for hand shapes. Each is available when this game build has everything it needs, and unavailable with the reason otherwise. A package item of an unavailable kind is not built and not listed, with one line in the mod's log. |
 | [`ItemKind`](items.md#itemkind) | Items | What an item of an item package is. More kinds come in later format versions. |
+| [`ItemLaser`](items.md#itemlaser) | Items | A laser on a node of an item, the game's own: its beam leaves the node's origin along the node's z axis, a dot sits where it meets the world, and the hand that holds the item by its first grab point switches it with the game's laser button (B or Y), as the game's lasers. The beam's look, its dot, its reach, what it stops on, and its switch sounds are copied from a game laser. In pockets, quick belt slots, and storage grids it does what the game's lasers do. The item needs a grab point: without one the laser is left out with a warning. |
 | [`ItemLight`](items.md#itemlight) | Items | A light on a node of an item: the game's own lights (Unity's, in the game's pipeline). |
 | [`ItemMode`](items.md#itemmode) | Items | How an item is built. |
+| [`ItemMount`](items.md#itemmount) | Items | A mount on a node of an item, for other attachments: a rail that sits at the node's origin, runs along its z axis, and takes attachments on its +y side, as the game's rails. Its type is a game mount type or one of the mod's own ([`ModItems.AddMountType`](items.md#moditemsaddmounttype)), so an adapter or a riser carries a mount of its own. |
 | [`ItemNode`](items.md#itemnode) | Items | One named node of an item's tree: a child of another node or of the item's root, at a local transform, with an optional mesh, colliders, and role. Node names are kept from the source model, so later kinds can bind parts by name. |
 | [`ItemPackage`](items.md#itempackage) | Items | A folder of items described as data: `items.json` in TubeKit's item package format, and the meshes, textures, and sounds it names, in TubeKit's converted formats. A converter writes it, and a mod lists and builds its items with a few lines. See docs\DESIGN.md, "Item package format". |
+| [`ItemReflexSight`](items.md#itemreflexsight) | Items | A reflex or holographic sight, the game's own: the node draws the sight's lens (its mesh, in the node's x and y plane, with the node's z axis pointing from the eye to the target), the game's lens material draws the reticle on it, far ahead on the sight's line, and the game's sight settings menu sets its reticle, color, brightness, and zero. What the mod does not set is copied from a game sight. An item has at most one sight. |
 | [`ItemRoles`](items.md#itemroles) | Items | The roles a node of an item can have: the points the game's systems use. |
+| [`ItemScope`](items.md#itemscope) | Items | A magnified scope, the game's own: the node draws the eyepiece lens (its mesh in the node's x and y plane, the node's z axis pointing from the eye to the target), the game's scope camera draws the magnified picture in it, and the game's eye relief and sight settings menu work on it as on the game's scopes. A zoom ring the hand twists changes the zoom between [`ItemScope.MinZoom`](items.md#itemscopeminzoom) and [`ItemScope.MaxZoom`](items.md#itemscopemaxzoom). What the mod does not set is copied from a game scope. An item has at most one sight. |
 | [`ItemSounds`](items.md#itemsounds) | Items | The sound names an item plays by itself, as keys of [`ItemSpec.Sounds`](items.md#itemspecsounds). |
 | [`ItemSpec`](items.md#itemspec) | Items | An item to build: its parts, physics, grabbing, and attaching. Pass it to [`ModItems.Build`](items.md#moditemsbuild). |
 | [`ItemToggle`](items.md#itemtoggle) | Items | A switch of the item that a hand holding it flips with a button, as a flashlight's: a press shorter than [`ItemToggle.MaxPressSeconds`](items.md#itemtogglemaxpressseconds) flips it when the button is let go. It counts the hand that holds the item by its own grab, mounted or not, never a hand holding only the gun it is on. Nodes with [`ItemNode.ShowWhen`](items.md#itemnodeshowwhen) follow it. |
@@ -77,8 +82,13 @@ Every public type and member of TubeKit, with its signature and doc comment. One
 | [`LevelBuildContext`](levels.md#levelbuildcontext) | Levels | What a level's [`LevelDefinition.Build`](levels.md#leveldefinitionbuild) routine works with. |
 | [`LevelDefinition`](levels.md#leveldefinition) | Levels | A new sandbox level. Fill it in and pass it to [`ModLevels.Add`](levels.md#modlevelsadd). |
 | [`LevelHandle`](levels.md#levelhandle) | Levels | A level the mod added. |
+| [`LevelPackage`](levels.md#levelpackage) | Levels | The levels of an item package's `levels.json`, added with [`ModLevels.AddPackage`](levels.md#modlevelsaddpackage). A level made in TubeKit for Unity is one of these. |
 | [`LevelSound`](levels.md#levelsound) | Levels | A level's sound: the gunshot tail, the reverb, and the ambience. The names are the game's own classes, such as "OutsideForest", "Forest", and "Forest1". Null leaves the base scene's. |
 | [`LoadoutItem`](campaigns.md#loadoutitem) | Campaigns | An item of a loadout, given [`LoadoutItem.Count`](campaigns.md#loadoutitemcount) times. |
+| [`LootEntry`](campaigns.md#lootentry) | Campaigns | An entry of a stage's loot table: one item ([`LootEntry.Item`](campaigns.md#lootentryitem)), one of a weighted list of items ([`LootEntry.Items`](campaigns.md#lootentryitems)), or a game loot asset ([`LootEntry.Loot`](campaigns.md#lootentryloot)) with an item source of the game's ([`LootEntry.ItemSource`](campaigns.md#lootentryitemsource)) or a list of items ([`LootEntry.Items`](campaigns.md#lootentryitems)). |
+| [`LootPlaces`](campaigns.md#lootplaces) | Campaigns | The place words of a loot entry, as campaigns.json writes them. |
+| [`LootPreset`](campaigns.md#lootpreset) | Campaigns | A change by loot class to the game's entries of a stage's loot table. |
+| [`LootRule`](campaigns.md#lootrule) | Campaigns | Matches entries of the game's loot table: by [`LootRule.Loot`](campaigns.md#lootruleloot), and by [`LootRule.ItemSource`](campaigns.md#lootruleitemsource) and [`LootRule.Places`](campaigns.md#lootruleplaces) when they are set. |
 | [`MaterialBlend`](items.md#materialblend) | Items | How a material blends with what is behind it. |
 | [`MaterialDescription`](items.md#materialdescription) | Items | A material as data: textures and values in the first game's terms or the game's, which TubeKit turns into a material on the game's own standard shader. The converter writes the same record into an item package, so a converter and a mod make the same material from it. |
 | [`MeshLayout`](import.md#meshlayout) | Import | Where a mesh's data sits in a converted mesh file. The converter writes these numbers beside the mesh. |
@@ -92,19 +102,21 @@ Every public type and member of TubeKit, with its signature and doc comment. One
 | [`ModOptions`](core.md#modoptions) | Core | Choices a mod makes once, when it registers with [`TubeMod.Register`](core.md#tubemodregister). All are optional. |
 | [`ModPaths`](core.md#modpaths) | Core | A mod's folders. None is created until the mod asks with [`ModPaths.EnsureCacheFolder`](core.md#modpathsensurecachefolder) or [`ModPaths.EnsureDataFolder`](core.md#modpathsensuredatafolder). |
 | [`ModSelfTest`](testing.md#modselftest) | Testing | A mod's desktop self-test: suites of checks that run in the game without a headset, started from the command line or by TubeKit's test runner. Reach it as `mod.SelfTest`. |
-| [`ModSettings`](settings.md#modsettings) | Settings | A mod's pages in the game's ConfiguR app (the Configure app of the VendO). Reach it as `mod.Settings`. |
+| [`ModSettings`](settings.md#modsettings) | Settings | A mod's pages in the game's ConfiguR app, the VendO's settings app. Reach it as `mod.Settings`. |
 | [`ModSounds`](sounds.md#modsounds) | Sounds | The game's sounds replaced by sound files of the mod's own. Reach it as `mod.Sounds`. |
 | [`ModTasks`](tasks.md#modtasks) | Tasks | Long work in the background with progress the player can follow: first-start conversions, anything slow. Reach it as `mod.Tasks`. |
 | [`ModVendo`](vendo.md#modvendo) | Vendo | A mod's items and folders in the VendO, the game's item spawner, and its buttons on the VendO's main page. Reach it as `mod.Vendo`. |
 | [`ModWristMenu`](wristmenu.md#modwristmenu) | Wrist menu | A mod's buttons on the wrist menu's MODS tab. Reach it as `mod.WristMenu`. |
 | [`MountTypes`](items.md#mounttypes) | Items | The game's mount type IDs. |
 | [`PackageFirearm`](items.md#packagefirearm) | Items | A gun's values as its package gives them (docs\ITEM_PACKAGE.md, "A gun on a template"). A list the package leaves out is empty: the template's holds. Read only. |
+| [`PackageHand`](items.md#packagehand) | Items | One hand of a [`PackageHandShape`](items.md#packagehandshape), as its package gives it. Read only. |
+| [`PackageHandShape`](items.md#packagehandshape) | Items | One hand shape of a package item, as its package gives it (docs\ITEM_PACKAGE.md, "Hand shapes"): how the hands hold one grab point, in its main shape or in one of its states. Read only. |
 | [`PackageItem`](items.md#packageitem) | Items | One item of an item package, as read from its file. |
 | [`PackageMagazine`](items.md#packagemagazine) | Items | A magazine's values as its package gives them (docs\ITEM_PACKAGE.md, "A magazine"). A value the package leaves out is null or empty: the template's holds. Read only. |
 | [`PackageRound`](items.md#packageround) | Items | A round's values as its package gives them (docs\ITEM_PACKAGE.md, "A round"). A value the package leaves out is null: the template's holds. Read only. |
 | [`PreparingTile`](levels.md#preparingtile) | Levels | The placeholder tile in the Hub's sandbox panel while a mod prepares its levels. |
 | [`PythonRun`](tasks.md#pythonrun) | Tasks | A Python script run on RETUBED's own Python, isolated from any Python the player has. TubeKit's `tubekit_py` package is on its path. |
-| [`ResourcePrice`](vendo.md#resourceprice) | Vendo | A price in the game's three resources. Each is 0 to 30,000, and null is the template's. |
+| [`ResourcePrice`](vendo.md#resourceprice) | Vendo | A price in the game's three resources. Each is 0 to 30,000. Null is the template's, or 0 for a prop or an attachment. |
 | [`SceneInfo`](core.md#sceneinfo) | Core | One loaded scene, as TubeKit sees it. |
 | [`SelfTestArms`](testing.md#selftestarms) | Testing | Fires a gun without hands, for a self-test: holds it still, fills and seats a magazine, chambers a round, sets the selector, pulls the trigger, and reports what the gun did. Reach it as `run.Arms`. Every member is for the main thread. |
 | [`SelfTestExit`](testing.md#selftestexit) | Testing | The exit codes of a self-test run. The test runner reads them, and the results file too. |
@@ -119,11 +131,14 @@ Every public type and member of TubeKit, with its signature and doc comment. One
 | [`SettingsRowKind`](settings.md#settingsrowkind-1) | Settings | What kind of row it is. |
 | [`ShotReport`](testing.md#shotreport) | Testing | What a gun did in [`SelfTestArms.Fire`](testing.md#selftestarmsfire) or [`SelfTestArms.FireAutomatic`](testing.md#selftestarmsfireautomatic): the shots, their speed, the cases, the magazine, and the bolt. Plain values, read on any thread. |
 | [`SliderOptions`](settings.md#slideroptions) | Settings | Options for a slider row. All are optional. |
+| [`SosigSwap`](campaigns.md#sosigswap) | Campaigns | A Sosig type a stage spawns as one of others, picked by weight. |
 | [`SoundLoop`](sounds.md#soundloop) | Sounds | Whether a replacement plays once or loops until the game stops it. |
 | [`SoundOptions`](items.md#soundoptions) | Items | How a sound plays. All are optional. |
 | [`SoundReplacement`](sounds.md#soundreplacement) | Sounds | A registered replacement. Its [`SoundReplacement.Status`](sounds.md#soundreplacementstatus) is [`FeatureState.Waiting`](core.md#featurestate-1) until the game's sound system is up and the sound's name is found, then [`FeatureState.Available`](core.md#featurestate-1), or [`FeatureState.Unavailable`](core.md#featurestate-1) with the reason (no such sound in this game build, a file that cannot be played), or [`FeatureState.Off`](core.md#featurestate-1) while it or its mod is switched off. |
 | [`SoundReplacementDefinition`](sounds.md#soundreplacementdefinition) | Sounds | One of the game's sounds replaced by sound files of the mod's own, everywhere or only on some items, in some levels, on some surfaces, or for one voice line. Give it to [`ModSounds.Replace`](sounds.md#modsoundsreplace), or write it in `sounds.json` (docs\SOUNDS.md). |
 | [`SoundReplaceMode`](sounds.md#soundreplacemode) | Sounds | What a replacement does with the game's sound. |
+| [`StageEnemies`](campaigns.md#stageenemies) | Campaigns | Which enemies a stage's floors spawn, each setting starting from the level's own. The game's assets never change: TubeKit hands the level generator groups of its own while the stage generates. The `enemies` block of `campaigns.json` in code (docs\CAMPAIGNS.md, "Enemies"). |
+| [`StageLoot`](campaigns.md#stageloot) | Campaigns | What a stage's floors can hold: the stage's own loot table, made from the game's table for the stage's level ([`StageLoot.FromGame`](campaigns.md#stagelootfromgame)) or from nothing, for the VendOs and the rooms alike. The game's own tables never change: TubeKit hands the level generator a table of its own while the stage generates. The `loot` block of `campaigns.json` in code (docs\CAMPAIGNS.md, "Loot"). |
 | [`TaskDefinition`](tasks.md#taskdefinition) | Tasks | A background task. Fill it in and pass it to [`ModTasks.Start`](tasks.md#modtasksstart). |
 | [`TaskProgress`](tasks.md#taskprogress) | Tasks | What a task's work reports through. Safe to use from any thread. |
 | [`TaskState`](tasks.md#taskstate) | Tasks | Where a task stands. |
@@ -150,6 +165,7 @@ Every public type and member of TubeKit, with its signature and doc comment. One
 | [`VendoPlacement`](vendo.md#vendoplacement) | Vendo | Where a spawned item is put. |
 | [`VendoSpawnRequest`](vendo.md#vendospawnrequest) | Vendo | The VendO asks for one item. Given to [`VendoItemDefinition.Spawn`](vendo.md#vendoitemdefinitionspawn). |
 | [`Versions`](core.md#versions) | Core | Compares version strings such as "0.2.14" and "1.0.0-beta.1". |
+| [`WeightedId`](campaigns.md#weightedid) | Campaigns | An item, encounter, or Sosig profile by name, with a weight. |
 | [`WristButton`](wristmenu.md#wristbutton) | Wrist menu | A button the mod added to the wrist menu's MODS tab. |
 | [`WristButtonAction`](wristmenu.md#wristbuttonaction) | Wrist menu | What a wrist menu button does when it is pressed. Make one with the methods below. |
 | [`WristButtonDefinition`](wristmenu.md#wristbuttondefinition) | Wrist menu | A mod's button on the wrist menu's MODS tab. Fill it in and pass it to [`ModWristMenu.AddButton`](wristmenu.md#modwristmenuaddbutton). |

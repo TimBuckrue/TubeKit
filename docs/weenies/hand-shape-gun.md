@@ -1,0 +1,155 @@
+<!-- kind: tutorial -->
+# Shape the hand on a gun
+
+The grip, the trigger finger, and both hands.
+
+![The Scene view from the sample pistol's left side, with the game's bare right hand closed on its grip](img/hand-shape-gun-scene.png)
+
+## What you will make
+
+The hands on your pistol's main grip: the grip closed tighter around your model, the trigger finger's press shaped
+on your own trigger, and the left hand mirrored from the right. A gun's grip has states, hand shapes the game blends
+in as the player touches the trigger, presses it, or holds the gun with two hands. A state follows your grip by
+itself, so one change to the grip carries through all of them, and you shape a state of its own only where it needs
+it.
+
+## What you need
+
+- [Your first pistol](gun-first-pistol.md), built: the pistol `Pistol` of **Rail Kit**, made
+  from the game's `G17Gen3`. A gun of your own with another template works the same.
+- [Read the hands from your game](hand-read-hands.md), done once.
+- [Shape the hand on a prop](hand-shape-prop.md), for the sliders, **Wrap**, and the handles. This page uses them
+  again.
+- The game closed, for the test at the end.
+
+## Steps
+
+### Add the hand shapes
+
+1. In the Project window, double-click the **Pistol** prefab in `Assets > Rail Kit > Items`, then click **Pistol** at
+   the top of the Hierarchy.
+
+   The Inspector shows the pistol's components, among them **TubeKit Firearm**.
+
+2. Right-click the header of **TubeKit Firearm**, the bar with its name, and choose **Shape Hands** in the menu.
+
+   A new child, **Hands MainGrip**, appears under **Pistol** in the Hierarchy and is selected. It holds a TubeKit
+   Hand Shapes for the template's main grip. Where the child sits does not matter: the hand is drawn where the
+   G17Gen3's grip is, moved with your pistol's TubeKit Points.
+
+3. When the inspector says `No hand sheet of G17Gen3 in this project.`, press **Read Hands**, then **Read Hands** in
+   the box, and wait until the game closes.
+
+   The G17Gen3's grips are read into the hand sheet. The Scene view draws the right hand on your grip as the game
+   holds the G17Gen3: the fingers closed around the grip and the index finger along the frame. Look from the pistol's
+   left side to see the curled fingertips. From the right side, the bare hand's long fingers hide the curl.
+
+   ![The TubeKit Hand Shapes inspector of Hands MainGrip, with Grab Point marked 1, Main marked 2, TRIGGER_PRESS and its slider marked 3, the state's mark marked 4, and the Own or Drop button marked 5](img/hand-shape-gun-shapes.png)
+
+4. Look at **Grab Point** (1 in the picture).
+
+   It says `_MainGrip (main grip)`. Its list holds every grab point of the G17Gen3, the main grip marked. Leave it on
+   the main grip.
+
+### Shape the main grip
+
+5. With **Main** marked (2 in the picture), set **Model** to **Bare Hand**, and press **Wrap** at the end of the
+   **Middle**, **Ring**, and **Little** rows.
+
+   Each of those fingers closes until it touches your grip. A finger that touches your model already stays as it
+   is. On a gun, **Wrap** touches only your own parts: the G17Gen3's model is not in your project.
+
+6. Drag the yellow dot on the thumb's tip to where the thumb rests, and use the blue square on the wrist to move the
+   hand on the grip until it sits right.
+
+   The handles work as on a prop. **Changes**, at the bottom, now names the main shape's right hand.
+
+### The states
+
+7. Look at the lines under **Main**.
+
+   Each state of the grip has a line: its name, such as `TRIGGER_PRESS` (3 in the picture), a slider, and a mark (4 in
+   the picture). The marks say **follows**: each state takes the main shape's changes, so your grip carries through
+   the trigger, the safety, and every other state.
+
+8. Drag the slider of `TRIGGER_PRESS` to the right end.
+
+   The Scene view shows the hand as the game mixes it with the trigger pressed: your grip, with the index finger on
+   the G17Gen3's trigger press. The slider only previews. In the game, the gun sets each state from the controller.
+
+9. Click the name `TRIGGER_PRESS` to mark it.
+
+   A line says `TRIGGER_PRESS moves the index finger.` Only the index finger has handles and sliders now: a state
+   moves only some fingers.
+
+10. Point at the index finger and drag its red rings until the finger lies on your trigger, pressed.
+
+    The mark becomes **own**: the state keeps its own changes, and the main shape's no longer reach it. **Drop** (5 in
+    the picture) takes them away, and the state follows the main shape again. **Own** gives a state that follows
+    changes of its own, starting from the hand drawn.
+
+    A mark **game's** says the state is the game's: the main shape has no changes for it to follow, or its list is on
+    **Open Hand**.
+
+11. Click **Main** to mark it again.
+
+### Both hands, and the other grips
+
+12. Press **Mirror All to Left**.
+
+    Every shape of the grip, the main shape and `TRIGGER_PRESS`, gets its left hand from the right by the game's own
+    mirror rule.
+
+13. Press **Left** at the top, and look at the main shape and `TRIGGER_PRESS` on the left hand.
+
+    Change what needs it: the game's left and right shapes are not always mirrors.
+
+14. For another grip, such as where the support hand holds, right-click **Pistol** in the Hierarchy, choose
+    **Create Empty**, select the new GameObject, and choose **Add Component > TubeKit > TubeKit Hand Shapes** in the
+    Inspector. Choose its **Grab Point** in the list.
+
+    A grab point has one TubeKit Hand Shapes. The list names each grab point the G17Gen3 has.
+
+15. Press the left arrow at the top of the Hierarchy, and press **Check** in the TubeKit window.
+
+    The Output says `Check: no errors or warnings.` A state the grab point does not have is a warning that names the
+    states it has.
+
+16. Close the game, if it runs, and press **Test in Game**.
+
+    In the Hub, the test shows each hand on the main grip from both sides, then with `TRIGGER_PRESS` held at 1. Then
+    it fires the pistol in the Indoor Range, as for every gun.
+
+## Check it worked
+
+The Output has these lines for each hand, with the right hand first:
+
+```text
+PASS Pistol _MainGrip, right hand: the hand is on the grab point at its shape
+PASS Pistol _MainGrip, right hand: TRIGGER_PRESS is held at 1
+```
+
+The pictures under the test's line include `Pistol__MainGrip_right_from_right`, `Pistol__MainGrip_right_from_left`,
+and `Pistol__MainGrip_right_TRIGGER_PRESS`, then the same for the left hand. In the `TRIGGER_PRESS` picture the index
+finger lies where your shape puts it.
+
+**Magazines and rounds.** **Shape Hands** is also in the menu of **TubeKit Magazine** and **TubeKit Round**. A
+round's grab point is on its root, and its list shows it as `(root)`.
+
+## If it did not work
+
+| You see | Do this |
+| --- | --- |
+| **Shape Hands** is not in the menu | Right-click the header of **TubeKit Firearm**, the bar with its name, not a field under it. |
+| `Choose the template's grab point.` | Choose one in **Grab Point**. |
+| `The hand shapes on ... are both for the grab point ...` in **Problems** | Two TubeKit Hand Shapes name the same grab point. Remove one of them. |
+
+[Unity says something is wrong](fix-unity-messages.md#hand-shapes) has every message of the hand tool.
+
+## Next
+
+- [The main shape and the states](../UNITY.md#the-main-shape-and-the-states) in TubeKit for Unity's manual: follows,
+  own, and game's in every detail.
+- [Test in Game from Unity](test-in-game-unity.md): what the test checks and where its pictures are.
+- [Hand shapes written by hand](../recipes/hand-shapes-by-hand.md): the same shapes in an item package, for a mod
+  made in code.

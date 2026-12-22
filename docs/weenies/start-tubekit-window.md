@@ -5,7 +5,7 @@ Every part of the window you build, check, and test from, top to bottom.
 Open it with **TubeKit > TubeKit Window** in Unity's menu. It shows one mod at a time. Its upper part scrolls when it
 holds more than fits. The buttons and the Output stay at the bottom.
 
-![The whole TubeKit window on Rail Kit, with the profile row marked 1, the checklist 2, the Mod fields 3, Items 4, Problems 5, the Build button and its arrow 6, the Check, Test in Game, and Make Sheets buttons 7, and the Output 8](img/start-tubekit-window-overview.png)
+![The whole TubeKit window on Rail Kit, with the profile row marked 1, the checklist 2, the Mod fields 3, Items 4, Problems 5, the Build button and its arrow 6, the Check and Test in Game buttons 7, and the Output 8](img/start-tubekit-window-overview.png)
 
 ## 1. The profile row
 
@@ -52,7 +52,8 @@ again. A message under a field says what is wrong with it and what to do.
 | Code | **Generated**: TubeKit writes your mod's code. Keep it so for a mod with no code. |
 
 The profile has more fields, each for a later page. [The profile](../UNITY.md#the-profile) in TubeKit for Unity's
-manual lists them all. Leave **GitHub** and **RETUBED Version** empty for now: see [Not yet](not-yet.md).
+manual lists them all. **GitHub** and **RETUBED Version** are for updates players get by themselves: see
+[Updates players get by themselves](release-auto-update.md).
 
 ## 4. Items
 
@@ -67,7 +68,7 @@ The items of the mod (4 in the picture), one row each: a mark, the item's ID, an
 ## 5. Problems
 
 What is wrong with the mod and its items (5 in the picture): errors first, then warnings, then notes. It is not there
-when nothing is wrong.
+when nothing is wrong. In the picture, the crate's ID was left empty, and the line says so.
 
 - The heading is **Problems**, or **Notes** when there are only notes. With one item selected under **Items**, it
   names the item, and **Show All** shows every item's problems again.
@@ -125,7 +126,7 @@ Everything the steps and TubeKit's tools print (8 in the picture). The newest li
 
 When you open a mod for the first game, H3VR, with **TubeKit > Import > H3VR Mod...**, a part headed **Converted:**
 shows under the checklist, with a row per converted gun, magazine, and round. **Hide** takes it away.
-[Importing an H3VR mod](../UNITY.md#importing-an-h3vr-mod) explains it.
+[Converted guns](convert-guns.md) explains it.
 
 ## Next
 

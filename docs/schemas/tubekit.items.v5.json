@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://tubekit.local/schemas/tubekit.items.v5.json",
   "title": "TubeKit item package, format 5",
-  "description": "The shape of items.json (docs/ITEM_PACKAGE.md). Format 5 adds the hub block: a round, magazine, or gun in the Hub and the Facility, with its price in Meat, Mustard, and Metal, the player level that unlocks it, and the Facility levels whose VendOs can carry it on a chip. A mistake in the block leaves only the block out. Format 4 added the top steps of a magazine's stack and the rails of a gun's own. Format 3 added hand shapes to an item: the author's changes to the hand on a grab point, the game supplying the hand. Format 2 added the kinds round, magazine, and firearm_from_template, each made from a game item as a template, and the top-level definitions list. Rules a schema cannot say (unique IDs, references, node names, loops, sizes against files, velocity with velocityScale, a grab point a hand shape names) are checked by tubekit_py.itempkg and by TubeKit itself. Unknown fields are allowed: a reader ignores them.",
+  "description": "The shape of items.json (docs/ITEM_PACKAGE.md). Format 5 adds the hub block: an item in the Hub and the Facility, with its price in Meat, Mustard, and Metal, the player level that unlocks it, and the Facility levels whose VendOs can carry it on a chip. A mistake in the block leaves only the block out. Format 4 added the top steps of a magazine's stack and the rails of a gun's own. Format 3 added hand shapes to an item: the author's changes to the hand on a grab point, the game supplying the hand. Format 2 added the kinds round, magazine, and firearm_from_template, each made from a game item as a template, and the top-level definitions list. Rules a schema cannot say (unique IDs, references, node names, loops, sizes against files, velocity with velocityScale, a grab point a hand shape names) are checked by tubekit_py.itempkg and by TubeKit itself. Unknown fields are allowed: a reader ignores them.",
   "type": "object",
   "required": ["format", "version", "items"],
   "properties": {
@@ -117,7 +117,11 @@
               "grab": { "anyOf": [{ "$ref": "#/$defs/grab" }, { "type": "null" }] },
               "attachment": { "anyOf": [{ "$ref": "#/$defs/attachment" }, { "type": "null" }] },
               "sounds": { "type": ["object", "null"], "additionalProperties": { "type": ["string", "null"] } },
-              "vendo": { "anyOf": [{ "$ref": "#/$defs/vendo" }, { "type": "null" }] }
+              "vendo": { "anyOf": [{ "$ref": "#/$defs/vendo" }, { "type": "null" }] },
+              "hub": {
+                "anyOf": [{ "$ref": "#/$defs/hub" }, { "type": "null" }],
+                "description": "Format 5. Needs the vendo part and a price with at least one of meat, mustard, and metal (the others are 0). A package of version 1 to 4 ignores it with a warning."
+              }
             }
           }
         },
@@ -137,7 +141,7 @@
               "handShapes": { "type": ["array", "null"], "items": { "$ref": "#/$defs/handShape" } },
               "hub": {
                 "anyOf": [{ "$ref": "#/$defs/hub" }, { "type": "null" }],
-                "description": "Format 5. Needs the vendo part. A package of version 1 to 4 ignores it with a warning. On a prop or an attachment it is ignored with a warning: they are not sold yet."
+                "description": "Format 5. Needs the vendo part. A package of version 1 to 4 ignores it with a warning."
               }
             },
             "description": "recoilMass, drag, angularDrag, gravity, kinematic, toggles, grab, attachment, and a node's showWhen are ignored with a warning."
@@ -304,7 +308,7 @@
                 "mustard": { "type": ["integer", "null"], "minimum": 0, "maximum": 30000 },
                 "metal": { "type": ["integer", "null"], "minimum": 0, "maximum": 30000 }
               },
-              "description": "Each left out is the template's. 0, 0, 0 is free. The RecyclR pays the game's share of it."
+              "description": "Each left out is the template's, or 0 on a prop or an attachment, which needs at least one. 0, 0, 0 is free. The RecyclR pays the game's share of it."
             },
             { "type": "null" }
           ]
@@ -449,7 +453,7 @@
         "template": {
           "type": "string",
           "minLength": 1,
-          "description": "A game gun's ID, such as G17Gen3. Its class must be SelfLoadingFirearm."
+          "description": "A game gun's ID, such as G17Gen3, M24A1, or PythonRevolver: a self-loading gun, a pump gun, a bolt action, a break action, a rolling block, or a revolver."
         },
         "parts": { "type": ["array", "null"], "items": { "$ref": "#/$defs/part" } },
         "hideTemplate": {
@@ -517,7 +521,13 @@
             "dustCover",
             "stock",
             "recoilSpring",
-            "extractor"
+            "extractor",
+            "boltHandle",
+            "latch",
+            "ejector",
+            "breechBlock",
+            "cylinder",
+            "crane"
           ]
         },
         "node": { "$ref": "#/$defs/nodeName" },

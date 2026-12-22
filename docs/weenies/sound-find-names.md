@@ -11,7 +11,7 @@ stays on your PC: players never see it.
 
 ## What you need
 
-- [Turn mods on and install TubeKit](start-install-tubekit.md), done once, with a TubeKit that replaces sounds (0.5.0
+- [Turn mods on and install TubeKit](start-install-tubekit.md), done once, with a TubeKit that replaces sounds (1.0.0
   or newer).
 - The game started once with that TubeKit, so its settings file has the `[Sounds]` section.
 - The game closed.
@@ -68,8 +68,8 @@ lines that start `sound event:/` with the sounds you heard.
 
 | You see | Do this |
 | --- | --- |
-| No `[Sounds]` section in `retubed.tubekit.cfg` | Your TubeKit is older than 0.5.0, or the game has not started with it yet. Install the newest TubeKit, start the game once, close it, and look again. |
-| No line starts with `sound event:/` | Check that the line says `true` and that you saved the file before starting the game. Then check that TubeKit's line `TubeKit 0.5.0` is in the log. |
+| No `[Sounds]` section in `retubed.tubekit.cfg` | Your TubeKit is older than 1.0.0, or the game has not started with it yet. Install the newest TubeKit, start the game once, close it, and look again. |
+| No line starts with `sound event:/` | Check that the line says `true` and that you saved the file before starting the game. Then check that TubeKit's line `TubeKit 1.0.0` is in the log. |
 | The line names a sound in braces, such as `sound {0123...}` | This game build does not name its sounds. Copy the whole ID with its braces: a replacement takes it in place of the name. |
 
 ## Next

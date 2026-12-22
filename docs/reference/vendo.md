@@ -16,10 +16,10 @@ Items, folders, and pictures in the VendO. Back to the [reference index](README.
 | [`ClearRule`](#clearrule) | What the wrist menu's Clear Everything does with the mod's spawned items. |
 | [`DrawnIconOptions`](#drawniconoptions) | How a drawn picture is framed and lit. All are optional. |
 | [`FacilityLevels`](#facilitylevels) | The campaign's Facility levels by asset name, for [`ChipOptions.Levels`](#chipoptionslevels). |
-| [`HubOptions`](#huboptions) | A VendO item in the Hub and the Facility: its price, the player level that unlocks it, and the Facility levels whose VendOs can carry it on a chip. Set it as [`VendoItemDefinition.Hub`](#vendoitemdefinitionhub). Rounds, magazines, and guns made from a game item are sold. Props and attachments are not sold yet. It works only while TubeKit keeps mod items in saves (`[Saves] ModItemsInVault` in TubeKit's config): with that off, the item stays sandbox only and one log line says why. An item without it is not in the Hub or the Facility. |
+| [`HubOptions`](#huboptions) | A VendO item in the Hub and the Facility: its price, the player level that unlocks it, and the Facility levels whose VendOs can carry it on a chip. Set it as [`VendoItemDefinition.Hub`](#vendoitemdefinitionhub). Every kind is sold: rounds, magazines, and guns made from a game item, and props and attachments TubeKit builds, which need a [`HubOptions.Price`](#huboptionsprice). It works only while TubeKit keeps mod items in saves (`[Saves] ModItemsInVault` in TubeKit's config): with that off, the item stays sandbox only and one log line says why. An item without it is not in the Hub or the Facility. |
 | [`IconModelRequest`](#iconmodelrequest) | TubeKit asks for a model to draw. Given to the routine of [`VendoIcon.Drawn`](#vendoicondrawn). |
 | [`IconView`](#iconview) | The camera of a drawn picture. |
-| [`ResourcePrice`](#resourceprice) | A price in the game's three resources. Each is 0 to 30,000, and null is the template's. |
+| [`ResourcePrice`](#resourceprice) | A price in the game's three resources. Each is 0 to 30,000. Null is the template's, or 0 for a prop or an attachment. |
 | [`VendoButton`](#vendobutton) | A button the mod added to the VendO's main page. |
 | [`VendoButtonAction`](#vendobuttonaction) | What a VendO main page button does when it is pressed. Make one with the methods below. |
 | [`VendoButtonDefinition`](#vendobuttondefinition-1) | A new button on the VendO's main page. Fill it in and pass it to [`ModVendo.AddButton`](#modvendoaddbutton). |
@@ -217,7 +217,7 @@ A new VendO item. Fill it in and pass it to [`ModVendo.Add`](#modvendoadd).
 | [`ContentId`](#vendoitemdefinitioncontentid) | A full content ID to use instead of the one made from the mod's content module. Keep it between releases. |
 | [`Description`](#vendoitemdefinitiondescription) | The text on the item's page in the VendO. |
 | [`Folders`](#vendoitemdefinitionfolders) | The folders the item is listed in. Empty means the game's Tools and Toys folder. |
-| [`Hub`](#vendoitemdefinitionhub) | The item in the Hub and the Facility: its price, its unlock level, and its chip. Null: sandbox only, as every item without it. Rounds, magazines, and guns made from a game item are sold. On other items it is ignored with one log line. An item package's hub block sets it. |
+| [`Hub`](#vendoitemdefinitionhub) | The item in the Hub and the Facility: its price, its unlock level, and its chip. Null: sandbox only, as every item without it. Every kind is sold. An item TubeKit builds (a prop or an attachment) needs a [`HubOptions.Price`](#huboptionsprice), else its Hub is ignored with one log line. An item package's hub block sets it. |
 | [`Icon`](#vendoitemdefinitionicon) | The picture. Null means the VendO's own blank picture. |
 | [`Id`](#vendoitemdefinitionid) | The mod's own ID for the item, such as "ThingFlinger". Letters, digits, and underscores. |
 | [`MassKg`](#vendoitemdefinitionmasskg) | The mass the VendO and the game's recoil read, in kilograms. Default 1. |
@@ -305,7 +305,7 @@ Property.
 public HubOptions Hub { get; set; }
 ```
 
-The item in the Hub and the Facility: its price, its unlock level, and its chip. Null: sandbox only, as every item without it. Rounds, magazines, and guns made from a game item are sold. On other items it is ignored with one log line. An item package's hub block sets it.
+The item in the Hub and the Facility: its price, its unlock level, and its chip. Null: sandbox only, as every item without it. Every kind is sold. An item TubeKit builds (a prop or an attachment) needs a [`HubOptions.Price`](#huboptionsprice), else its Hub is ignored with one log line. An item package's hub block sets it.
 
 ### VendoItemDefinition.Icon
 
@@ -1101,13 +1101,13 @@ Warehouses, stage 3. Two or three VendOs in each of its two parts.
 public sealed class HubOptions
 ```
 
-A VendO item in the Hub and the Facility: its price, the player level that unlocks it, and the Facility levels whose VendOs can carry it on a chip. Set it as [`VendoItemDefinition.Hub`](#vendoitemdefinitionhub). Rounds, magazines, and guns made from a game item are sold. Props and attachments are not sold yet. It works only while TubeKit keeps mod items in saves (`[Saves] ModItemsInVault` in TubeKit's config): with that off, the item stays sandbox only and one log line says why. An item without it is not in the Hub or the Facility.
+A VendO item in the Hub and the Facility: its price, the player level that unlocks it, and the Facility levels whose VendOs can carry it on a chip. Set it as [`VendoItemDefinition.Hub`](#vendoitemdefinitionhub). Every kind is sold: rounds, magazines, and guns made from a game item, and props and attachments TubeKit builds, which need a [`HubOptions.Price`](#huboptionsprice). It works only while TubeKit keeps mod items in saves (`[Saves] ModItemsInVault` in TubeKit's config): with that off, the item stays sandbox only and one log line says why. An item without it is not in the Hub or the Facility.
 
 | Member | What it does |
 | --- | --- |
 | [`constructor`](#huboptionsconstructor) |  |
 | [`Chip`](#huboptionschip) | The Facility levels whose VendOs can carry the item on a chip. Null: no chip. |
-| [`Price`](#huboptionsprice) | The price in Meat, Mustard, and Metal. Null, or a resource left null, is the template's. 0, 0, 0 is free. The RecyclR pays back the game's share of it, so there is no recycle value to set. |
+| [`Price`](#huboptionsprice) | The price in Meat, Mustard, and Metal. For an item made from a game item, null, or a resource left null, is the template's. A prop or an attachment needs a price with at least one resource, and a resource left null is 0. 0, 0, 0 is free. The RecyclR pays back the game's share of it, so there is no recycle value to set. |
 | [`UnlockLevel`](#huboptionsunlocklevel) | The player level, 1 to 30, from which the Hub's VendO and the Facility's VendOs list the item. 1 lists it from the start. Null: no level unlock. |
 
 ### HubOptions.constructor
@@ -1138,7 +1138,7 @@ Property.
 public ResourcePrice Price { get; set; }
 ```
 
-The price in Meat, Mustard, and Metal. Null, or a resource left null, is the template's. 0, 0, 0 is free. The RecyclR pays back the game's share of it, so there is no recycle value to set.
+The price in Meat, Mustard, and Metal. For an item made from a game item, null, or a resource left null, is the template's. A prop or an attachment needs a price with at least one resource, and a resource left null is 0. 0, 0, 0 is free. The RecyclR pays back the game's share of it, so there is no recycle value to set.
 
 ### HubOptions.UnlockLevel
 
@@ -1255,14 +1255,14 @@ The camera of a drawn picture.
 public sealed class ResourcePrice
 ```
 
-A price in the game's three resources. Each is 0 to 30,000, and null is the template's.
+A price in the game's three resources. Each is 0 to 30,000. Null is the template's, or 0 for a prop or an attachment.
 
 | Member | What it does |
 | --- | --- |
 | [`constructor`](#resourcepriceconstructor) |  |
-| [`Meat`](#resourcepricemeat) | The Meat the VendO charges, 0 to 30,000. Null: the template's. |
-| [`Metal`](#resourcepricemetal) | The Metal the VendO charges, 0 to 30,000. Null: the template's. |
-| [`Mustard`](#resourcepricemustard) | The Mustard the VendO charges, 0 to 30,000. Null: the template's. |
+| [`Meat`](#resourcepricemeat) | The Meat the VendO charges, 0 to 30,000. Null: the template's, or 0 for a prop or an attachment. |
+| [`Metal`](#resourcepricemetal) | The Metal the VendO charges, 0 to 30,000. Null: the template's, or 0 for a prop or an attachment. |
+| [`Mustard`](#resourcepricemustard) | The Mustard the VendO charges, 0 to 30,000. Null: the template's, or 0 for a prop or an attachment. |
 
 ### ResourcePrice.constructor
 
@@ -1282,7 +1282,7 @@ Property.
 public int? Meat { get; set; }
 ```
 
-The Meat the VendO charges, 0 to 30,000. Null: the template's.
+The Meat the VendO charges, 0 to 30,000. Null: the template's, or 0 for a prop or an attachment.
 
 ### ResourcePrice.Metal
 
@@ -1292,7 +1292,7 @@ Property.
 public int? Metal { get; set; }
 ```
 
-The Metal the VendO charges, 0 to 30,000. Null: the template's.
+The Metal the VendO charges, 0 to 30,000. Null: the template's, or 0 for a prop or an attachment.
 
 ### ResourcePrice.Mustard
 
@@ -1302,7 +1302,7 @@ Property.
 public int? Mustard { get; set; }
 ```
 
-The Mustard the VendO charges, 0 to 30,000. Null: the template's.
+The Mustard the VendO charges, 0 to 30,000. Null: the template's, or 0 for a prop or an attachment.
 
 ## VendoButton
 
@@ -1406,7 +1406,7 @@ What a VendO main page button does when it is pressed. Make one with the methods
 | --- | --- |
 | [`OpenFolder`](#vendobuttonactionopenfolder) | Opens the item spawner at a folder, such as the mod's own folder. |
 | [`OpenItem`](#vendobuttonactionopenitem) | Opens the item spawner on one of the mod's items, at its page. |
-| [`OpenSettings`](#vendobuttonactionopensettings) | Opens a settings page in the Configure app of the VendO that was pressed. |
+| [`OpenSettings`](#vendobuttonactionopensettings) | Opens a settings page in the ConfiguR app of the VendO that was pressed. |
 | [`Run`](#vendobuttonactionrun) | Runs the mod's code. The VendO stays on its main page. An exception is one line in the mod's log. |
 
 ### VendoButtonAction.OpenFolder
@@ -1449,7 +1449,7 @@ Method, static.
 public static VendoButtonAction OpenSettings(SettingsPage page);
 ```
 
-Opens a settings page in the Configure app of the VendO that was pressed.
+Opens a settings page in the ConfiguR app of the VendO that was pressed.
 
 Parameters:
 
@@ -1643,7 +1643,7 @@ One press of a mod's VendO button. Given to [`VendoButtonAction.Run`](#vendobutt
 | [`GoHome`](#vendobuttonpressgohome) | Goes back to this VendO's main page. |
 | [`OpenFolder`](#vendobuttonpressopenfolder) | Opens this VendO's item spawner at a folder. |
 | [`OpenItem`](#vendobuttonpressopenitem) | Opens this VendO's item spawner on one of the mod's items. |
-| [`OpenSettings`](#vendobuttonpressopensettings) | Opens a settings page in this VendO's Configure app. |
+| [`OpenSettings`](#vendobuttonpressopensettings) | Opens a settings page in this VendO's ConfiguR app. |
 
 ### VendoButtonPress.Button
 
@@ -1751,7 +1751,7 @@ Method.
 public void OpenSettings(SettingsPage page);
 ```
 
-Opens a settings page in this VendO's Configure app.
+Opens a settings page in this VendO's ConfiguR app.
 
 Parameters:
 
@@ -1813,7 +1813,7 @@ A new VendO folder. Fill it in and pass it to [`ModVendo.AddFolder`](#modvendoad
 | --- | --- |
 | [`constructor`](#vendofolderdefinitionconstructor) |  |
 | [`ContentId`](#vendofolderdefinitioncontentid) | A full content ID to use instead of the one made from the mod's content module. Keep it between releases. |
-| [`Id`](#vendofolderdefinitionid) | The mod's own ID for the folder, such as "Friendly45". Letters, digits, and underscores. |
+| [`Id`](#vendofolderdefinitionid) | The mod's own ID for the folder, such as "RailKit". Letters, digits, and underscores. |
 | [`Name`](#vendofolderdefinitionname) | The name the VendO shows. |
 | [`Parent`](#vendofolderdefinitionparent) | The folder it sits in. Use [`VendoFolderRef.FirstOf`](#vendofolderreffirstof) to have a fallback. |
 
@@ -1845,7 +1845,7 @@ Property.
 public string Id { get; set; }
 ```
 
-The mod's own ID for the folder, such as "Friendly45". Letters, digits, and underscores.
+The mod's own ID for the folder, such as "RailKit". Letters, digits, and underscores.
 
 ### VendoFolderDefinition.Name
 

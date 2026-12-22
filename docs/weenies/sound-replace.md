@@ -95,4 +95,4 @@ is in `C:\MySounds\dist`.
 - [A sound for one gun only](sound-one-gun.md): the same, kept to one item.
 - [Replacing the game's sounds](../SOUNDS.md): every field, several files at random, volume and pitch, mute, and what
   cannot be replaced.
-- [Make the players' zip](README.md#release-your-mod): when your mod is ready.
+- [Make the players' zip](release-make-zip.md): when your mod is ready.

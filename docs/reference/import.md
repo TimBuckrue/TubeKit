@@ -34,7 +34,7 @@ Every call that returns a Unity object is for the main thread. Read the bytes on
 | [`Mesh`](#modimportmesh) | A mesh from a converted mesh blob. Null with one warning when the blob does not match the layout. |
 | [`Picture`](#modimportpicture) | A picture file (PNG or JPG) as a sprite, such as a level's thumbnail. Null with one warning when it cannot be read. |
 | [`Sound`](#modimportsound) | A clip from a converted WAV file. Null with one warning when it cannot be read. |
-| [`Texture`](#modimporttexture) | A texture from a converted texture file (TubeKit's texture format, or F45-Redux's, which is the same). Its mips are kept as converted. Null with one warning when the file cannot be read. |
+| [`Texture`](#modimporttexture) | A texture from a converted texture file (TubeKit's texture format). Its mips are kept as converted. Null with one warning when the file cannot be read. |
 
 ### ModImport.Mod
 
@@ -123,7 +123,7 @@ Method.
 public Texture2D Texture(byte[] file, string name, TextureImportOptions options = null);
 ```
 
-A texture from a converted texture file (TubeKit's texture format, or F45-Redux's, which is the same). Its mips are kept as converted. Null with one warning when the file cannot be read.
+A texture from a converted texture file (TubeKit's texture format). Its mips are kept as converted. Null with one warning when the file cannot be read.
 
 Parameters:
 

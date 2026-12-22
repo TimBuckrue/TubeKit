@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://tubekit.local/schemas/tubekit.campaigns.v1.json",
   "title": "TubeKit campaign file, format 1",
-  "description": "The shape of campaigns.json (docs/CAMPAIGNS.md): custom Facility campaigns on the Hub's Facility panel, after the game's own. Rules a schema cannot say (unique IDs, later stages, the way home from every stage, the Bridge last, key card doors only on levels that have one, levels and items of the game, pictures beside the file) are checked by tubekit_py.campaignpkg and by TubeKit itself. Unknown fields are left out with a warning. The loot and enemies blocks of a stage are kept for a later TubeKit: read, and left out for now.",
+  "description": "The shape of campaigns.json (docs/CAMPAIGNS.md): custom Facility campaigns on the Hub's Facility panel, after the game's own. Rules a schema cannot say (unique IDs, later stages, the way home from every stage, the Bridge last, key card doors only on levels that have one, levels and items of the game, pictures beside the file) are checked by tubekit_py.campaignpkg and by TubeKit itself. Unknown fields are left out with a warning. A stage's loot and enemies blocks name the game's assets by name, which TubeKit checks in the game, and tubekit.py campaigns --content against a content listing.",
   "type": "object",
   "required": ["format", "version", "campaigns"],
   "properties": {
@@ -107,8 +107,124 @@
             "card": { "enum": ["L0", "L1", "L2", "L3", "L4", "L5", "L6", "L7", "WRH"] }
           }
         },
-        "loot": { "type": "object", "description": "Kept for a later TubeKit." },
-        "enemies": { "type": "object", "description": "Kept for a later TubeKit." }
+        "loot": { "$ref": "#/$defs/loot" },
+        "enemies": { "$ref": "#/$defs/enemies" }
+      }
+    },
+    "name": {
+      "type": "string", "minLength": 1, "pattern": "^(extref://[a-z0-9._-]+/)?[A-Za-z0-9_./-]+$",
+      "description": "A game asset by its asset name, content path, or content ID."
+    },
+    "item": { "type": "string", "minLength": 1, "description": "A game item by its content path or content ID, or own:<id> for the mod's own item." },
+    "weight": { "type": "number", "exclusiveMinimum": 0, "maximum": 1000, "default": 1 },
+    "times": { "type": "number", "exclusiveMinimum": 0, "maximum": 100 },
+    "place": {
+      "anyOf": [
+        { "$ref": "#/$defs/placeWord" },
+        { "type": "array", "minItems": 1, "maxItems": 17, "items": { "$ref": "#/$defs/placeWord" } }
+      ],
+      "description": "Where a loot entry rolls, or which game entries a rule matches: a word or a list of words."
+    },
+    "placeWord": {
+      "enum": ["any", "vendo", "firearm", "melee", "ammunition", "attachment", "explosive", "powerup", "tool", "resource", "security",
+               "wearable", "belt", "chestRig", "backpack", "helmet", "cosmetic"]
+    },
+    "items": {
+      "type": "array", "minItems": 1, "maxItems": 64,
+      "items": { "type": "object", "required": ["id"], "properties": { "id": { "$ref": "#/$defs/item" }, "weight": { "$ref": "#/$defs/weight" } } }
+    },
+    "names": {
+      "type": "array", "minItems": 1, "maxItems": 32,
+      "items": { "type": "object", "required": ["id"], "properties": { "id": { "$ref": "#/$defs/name" }, "weight": { "$ref": "#/$defs/weight" } } }
+    },
+    "loot": {
+      "type": "object",
+      "description": "What the stage's VendOs and rooms can hold (docs/CAMPAIGNS.md, Loot).",
+      "properties": {
+        "base": { "enum": ["game", "none"], "default": "game" },
+        "budget": {
+          "type": "object",
+          "properties": {
+            "total": { "type": "integer", "minimum": 0, "maximum": 1000000 },
+            "perRoll": { "type": "integer", "minimum": 1, "maximum": 1000000 },
+            "totalTimes": { "$ref": "#/$defs/times" },
+            "perRollTimes": { "$ref": "#/$defs/times" }
+          },
+          "not": { "anyOf": [{ "required": ["total", "totalTimes"] }, { "required": ["perRoll", "perRollTimes"] }] }
+        },
+        "weather": { "type": "boolean", "default": true },
+        "presets": { "type": "array", "items": { "enum": ["moreAmmo", "fewerGuns", "noExplosives", "noPowerups", "meleeOnly", "rich", "lean"] } },
+        "remove": {
+          "type": "array", "maxItems": 256,
+          "items": {
+            "type": "object", "required": ["loot"],
+            "properties": { "place": { "$ref": "#/$defs/place" }, "loot": { "$ref": "#/$defs/name" }, "items": { "$ref": "#/$defs/name" } }
+          }
+        },
+        "weights": {
+          "type": "array", "maxItems": 256,
+          "items": {
+            "type": "object", "required": ["loot", "weight"],
+            "properties": {
+              "place": { "$ref": "#/$defs/place" }, "loot": { "$ref": "#/$defs/name" }, "items": { "$ref": "#/$defs/name" },
+              "weight": { "$ref": "#/$defs/weight" }
+            }
+          }
+        },
+        "add": {
+          "type": "array", "maxItems": 256,
+          "items": {
+            "type": "object", "required": ["place"],
+            "description": "An entry of the stage's own: item, items (a list), or loot with items beside it (a list, or a game item source).",
+            "properties": {
+              "place": { "$ref": "#/$defs/place" },
+              "weight": { "$ref": "#/$defs/weight" },
+              "budgetTimes": { "$ref": "#/$defs/times", "default": 1 },
+              "item": { "$ref": "#/$defs/item" },
+              "loot": { "$ref": "#/$defs/name" },
+              "items": { "anyOf": [{ "$ref": "#/$defs/name" }, { "$ref": "#/$defs/items" }] }
+            },
+            "oneOf": [
+              { "required": ["item"], "not": { "anyOf": [{ "required": ["loot"] }, { "required": ["items"] }] } },
+              { "required": ["items"], "not": { "anyOf": [{ "required": ["item"] }, { "required": ["loot"] }] }, "properties": { "items": { "$ref": "#/$defs/items" } } },
+              { "required": ["loot"], "not": { "required": ["item"] } }
+            ]
+          }
+        }
+      }
+    },
+    "enemies": {
+      "type": "object",
+      "description": "Which enemies the stage spawns (docs/CAMPAIGNS.md, Enemies).",
+      "properties": {
+        "rooms": {
+          "type": "object",
+          "properties": { "chance": { "type": "number", "minimum": 0, "maximum": 1 }, "encounters": { "$ref": "#/$defs/names" } }
+        },
+        "halls": {
+          "type": "object",
+          "properties": {
+            "density": { "type": "number", "minimum": 0, "maximum": 10 },
+            "min": { "type": "integer", "minimum": 0, "maximum": 20 },
+            "max": { "type": "integer", "minimum": 0, "maximum": 20 },
+            "encounters": { "$ref": "#/$defs/names" }
+          }
+        },
+        "countTimes": { "type": "number", "minimum": 0, "maximum": 10 },
+        "replace": {
+          "type": "array", "maxItems": 32,
+          "items": {
+            "type": "object", "required": ["from", "to"],
+            "properties": {
+              "from": { "$ref": "#/$defs/name" },
+              "to": { "type": "array", "minItems": 1, "maxItems": 16, "items": { "type": "object", "required": ["id"], "properties": { "id": { "$ref": "#/$defs/name" }, "weight": { "$ref": "#/$defs/weight" } } } }
+            }
+          }
+        },
+        "civilians": { "type": "boolean" },
+        "boss": { "type": "boolean" },
+        "alert": { "type": "object", "properties": { "pool": { "$ref": "#/$defs/name" }, "first": { "type": "integer", "minimum": 0, "maximum": 10 } } },
+        "repopulate": { "type": "boolean" }
       }
     }
   }

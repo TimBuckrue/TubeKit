@@ -26,7 +26,7 @@ C:\RETUBED\
 | Folder or file | What it is for you |
 | --- | --- |
 | `LogOutput.log` | The first place to look when a mod does not load. Every mod writes its lines here. The game writes it again at each start, so it holds the last start only. |
-| `plugins\RailKit` and `plugins\yourname-Rail_Kit` | The same mod, installed two ways. Keep only one: BepInEx would load both, and **Build and Install** refuses while the other is there. Remove a copy on the Mods page. |
+| `plugins\RailKit` and `plugins\yourname-Rail_Kit` | The same mod, installed two ways. Keep only one: BepInEx would load both, and **Build and Install** refuses while the other is there. To remove a copy, select it on the Mods page and press **Uninstall**. |
 | `config\yourname.railkit.cfg` | Your mod's settings, for a mod that has any. A player changes them on the Mods page with **Settings**. |
 
 ## TubeKit's own folder
@@ -105,7 +105,7 @@ C:\MyMod\
 TubeKit's tools `tubekit.py content`, run by hand, and `tubekit.py templates` and `tubekit.py hands`, run outside a
 Unity project, write into your user folder:
 `%USERPROFILE%\TubeKit\content`, `templates`, and `hands`, one folder per RETUBED version and game build, such as
-`0.2.17_v200599`. Like the files in `UserSettings`, they describe your own game and stay on your PC.
+`0.2.20_v200599`. Like the files in `UserSettings`, they describe your own game and stay on your PC.
 
 ## Next
 

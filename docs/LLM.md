@@ -56,7 +56,7 @@ commands, and where everything else is. Read it whole before writing code. Then 
 | A VendO main page button shows its picture but no name, or a squashed picture. The game's buttons have the app's name drawn into a 1024 x 256 picture on a clear background, and write no text of their own. | Draw the name into the picture as the game does, or give no `Picture` and no `PictureFile`, and TubeKit writes `Name` on the button. |
 | A test finds the wrong settings app. The Hub has two VendOs, a main one and an onboarding one. | Use `run.OpenSettings(page)` and `run.PressSetting`, `SetSetting`, `SettingShown`, and `SettingDimmed` on the page's rows, not the first ConfiguR app found. |
 | A test of a mod level stops early. `run.LoadLevel` ends at once, with no check of its own, when the level's build fails. | Check `level.IsBuilt` and `level.FailReason` after it. |
-| Two copies of the mod in `BepInEx\plugins`, such as a hand install and a Mods page install. BepInEx would load both. | Keep one copy. `tubekit.py build --install` refuses while another copy is installed: remove it on the Mods page. The log line `<Name> <version> registered` names the version that runs. |
+| Two copies of the mod in `BepInEx\plugins`, such as a hand install and a Mods page install. BepInEx would load both. | Keep one copy. `tubekit.py build --install` refuses while another copy is installed: uninstall it on the Mods page. The log line `<Name> <version> registered` names the version that runs. |
 | A content ID, scene ID, config section, or cache folder renamed in an update. Saves, settings, and caches no longer match. | Pick them once. `ContentModule`, `FolderName`, `SettingsPageOptions.Key`, `LevelDefinition.SceneGuid`, and `ContentId` keep old values when a mod is renamed. `mod.Settings.AdoptConfigFile` and `MoveSection` carry settings over. |
 | A Unity 5.6 bundle from the first game does not load, and its shaders cannot draw under URP and Vulkan. | Convert it to an item package with `tubekit_py`. See [PORTING_H3VR.md](PORTING_H3VR.md). |
 | A spawn routine waits a frame when the game asked for the item at once. | Check `request.MustFinishNow`. When true, build and call `Done` without yielding a wait. |
@@ -72,7 +72,7 @@ commands, and where everything else is. Read it whole before writing code. Then 
 | [UNITY.md](UNITY.md) | How do I make an item mod in the Unity editor, with no code? |
 | [FROM_MEATKIT.md](FROM_MEATKIT.md) | Where is what I knew from MeatKit and OtherLoader? |
 | [ITEM_PACKAGE.md](ITEM_PACKAGE.md) | What is in an item package's `items.json`? Rounds, magazines, and guns on a template too. |
-| [CAMPAIGNS.md](CAMPAIGNS.md) | What is in a `campaigns.json`? Custom Facility campaigns: loadouts, prices, stages, exits, and seeds. |
+| [CAMPAIGNS.md](CAMPAIGNS.md) | What is in a `campaigns.json`? Custom Facility campaigns: loadouts, prices, stages, exits, seeds, and each stage's loot and enemies. |
 | [SOUNDS.md](SOUNDS.md) | What is in a `sounds.json`? The game's sounds replaced, everywhere or on one item, and how to find a sound's name. |
 | [TEMPLATE_SHEET.md](TEMPLATE_SHEET.md) | Where are a template's parts and points, to build a model around them? |
 | [PORTING_H3VR.md](PORTING_H3VR.md) | How do I bring a mod from the first game, H3VR? |
@@ -115,8 +115,9 @@ public class MyMod : BaseUnityPlugin
 | A VendO item with a drawn picture | `Icon = VendoIcon.Drawn(() => mod.Items.MakeInert(...))` | [vendo-picture.md](recipes/vendo-picture.md) |
 | A VendO folder, or a game folder renamed | `mod.Vendo.AddFolder(...)`, `VendoFolderRef.Path(names)`, `VendoFolderRef.Parse(text)`, `mod.Vendo.RenameFolder(...)` | [vendo-folders.md](recipes/vendo-folders.md) |
 | A button on the VendO's main page | `mod.Vendo.AddButton(new VendoButtonDefinition { Id, Name, Press = VendoButtonAction.Run(...) })`, or `OpenSettings(page)`, `OpenFolder(folder)`, `OpenItem(item)`. `SandboxOnly` is true by default: sandbox levels only. False: every VendO. Test it with `run.PressVendoButton(button)` | [vendo-button.md](recipes/vendo-button.md) |
-| A round, magazine, or gun sold in the Hub and the Facility | The package item's `hub` part (format 5), or `pack.Item(id).Vendo.Hub = new HubOptions { Price = new ResourcePrice { Meat, Mustard, Metal }, UnlockLevel, Chip = new ChipOptions { Levels = { FacilityLevels.Offices }, Chance } }` before `mod.Vendo.AddPackage(pack)`. Needs the player's `[Saves] ModItemsInVault` on. No recycle value: the game's rule on the price | [hub-item.md](recipes/hub-item.md) |
-| A custom Facility campaign on the Hub's panel | `mod.Campaigns.LoadFile("items/campaigns.json")` ([CAMPAIGNS.md](CAMPAIGNS.md)), or `mod.Campaigns.Add(new CampaignDefinition { ... })` with `CampaignLoadout`, `CampaignStage { Level, Seed, Extract, Next, KeycardDoor }`. Check a file with `python tubekit.py campaigns <file>`. The game's own campaign never changes | [custom-campaign.md](recipes/custom-campaign.md) |
+| An item sold in the Hub and the Facility | The package item's `hub` part (format 5), or `pack.Item(id).Vendo.Hub = new HubOptions { Price = new ResourcePrice { Meat, Mustard, Metal }, UnlockLevel, Chip = new ChipOptions { Levels = { FacilityLevels.Offices }, Chance } }` before `mod.Vendo.AddPackage(pack)`. A prop or an attachment needs `Price` (a resource left out is 0), a round, magazine, or gun takes its template's. Needs the player's `[Saves] ModItemsInVault` on. No recycle value: the game's rule on the price | [hub-item.md](recipes/hub-item.md) |
+| A custom Facility campaign on the Hub's panel | `mod.Campaigns.LoadFile("items/campaigns.json")` ([CAMPAIGNS.md](CAMPAIGNS.md)), or `mod.Campaigns.Add(new CampaignDefinition { ... })` with `CampaignLoadout`, `CampaignStage { Level, Seed, Extract, Next, KeycardDoor, Loot, Enemies }`. Check a file with `python tubekit.py campaigns <file>`. The game's own campaign never changes | [custom-campaign.md](recipes/custom-campaign.md) |
+| A campaign stage's own loot table or enemies | A stage's `loot` block (`base`, `budget`, `presets`, `remove`, `weights`, `add`) and `enemies` block (`rooms`, `halls`, `countTimes`, `replace`, `civilians`, `boss`, `alert`, `repopulate`), or `StageLoot` and `StageEnemies` in code. Names come from `python tubekit.py content`, and `tubekit.py campaigns <file> --content <listing>` checks them | [campaign-loot-and-enemies.md](recipes/campaign-loot-and-enemies.md) |
 | A game sound replaced, everywhere or on one item | In Unity, the profile's **Sound Replacements**. Else `sounds.json` beside the DLL or in `items` ([SOUNDS.md](SOUNDS.md)), read by TubeKit with no code (`tubekit.py new <folder> --sounds` makes a project for it), or `mod.Sounds.Replace(new SoundReplacementDefinition { Sound = "event:/...", Files, Items = { "own:MyPistol" } })`. Find the name with `[Sounds] LogSoundNames = true` in TubeKit's config, `TubeSounds.Heard`, or `tubekit.py content --sounds`. Check a file with `tubekit.py sounds <file>`. Music and ambience cannot be replaced | [sound-replacement.md](recipes/sound-replacement.md) |
 | A sandbox level | `mod.Levels.Add(new LevelDefinition { ..., Build = ... })` | [sandbox-level.md](recipes/sandbox-level.md) |
 | A placeholder tile while levels prepare | `mod.Levels.ShowPreparingTile(text)`, or `TaskDefinition.HubTileText` | [level-placeholder.md](recipes/level-placeholder.md) |
@@ -153,7 +154,7 @@ the physics. The mod brings the look and the numbers.
 1. They are item package kinds, not code: `round`, `magazine`, and `firearm_from_template`, in a package of
    `"version": 2`. Each names its template by the game's ID, such as `G17Gen3`, `GPistol_9mm_17rd_Magazine`, or
    `Round_9x19mm_FMJ_115gr`. Write them by hand ([gun-from-template.md](recipes/gun-from-template.md)) or in Unity
-   ([unity-first-gun.md](recipes/unity-first-gun.md)). The fields are in
+   ([Your first pistol](weenies/gun-first-pistol.md)). The fields are in
    [ITEM_PACKAGE.md](ITEM_PACKAGE.md#items-made-from-a-template).
 2. A gun's model is built in its template's frame. Its moving parts are bound to the template's parts by role
    (`frame`, `slide`, `bolt`, and so on) or by object name, and its points (`muzzle`, `action`, grips, `stock`, rails)
@@ -173,8 +174,10 @@ the physics. The mod brings the look and the numbers.
    package)` (the package's own items first, then the game's), and read `HasMode`, `Capacity`, and `BaseVelocity`. The
    package's own numbers are `PackageItem.Round`, `Magazine`, and `Firearm`. See [firearm-test.md](recipes/firearm-test.md)
    and [reference/testing.md](reference/testing.md).
-7. Not in this version: guns that do not load themselves (bolt, break, pump, and lever actions, revolvers), and these
-   items in saves. A mod round in a game magazine or chamber is saved as the game round it was made from. A gun's own
+7. Not in this version: lever actions and single-action revolvers (the game has none), falling blocks, trapdoor
+   rifles, air guns, and the sliding-barrel derringer, and these items in the game's own saves. With `[Saves]
+   ModItemsInVault` on, TubeKit keeps them in files of its own. With it off, a mod round in a game magazine or chamber
+   is saved as the game round it was made from. A gun's own
    sounds: `shotSoundFrom` takes another game gun's shot, and `sounds.json` with `"items": ["own:<id>"]` replaces any of
    its template's sounds on the mod's gun only ([SOUNDS.md](SOUNDS.md)).
 
@@ -217,7 +220,7 @@ tools with the RETUBED folder from `tubekit.json`.
 ```
 
 - `new <folder> --name "My Mod" --author yourname` copies the template into a new folder and fills in the names. It
-  needs TubeKit's `template` folder beside its `tools` folder, as in TubeKit's repository.
+  uses TubeKit's `template` folder beside its `tools` folder, as TubeKit installs it in `plugins\H3VR2-TubeKit`.
 - `build` writes `obj\ModInfo.cs` (`Guid`, `Name`, `Version`, `Author`, `TubeKit`, `Release`) and
   `obj\AssemblyInfo.cs` from `tubekit.json`, then compiles every `.cs` in `src`. `--release` defines `RELEASE` and
   leaves out `SelfTest*.cs`. `--install` copies the DLL, bundles, and item package into `BepInEx\plugins\<assembly>`,
@@ -354,7 +357,7 @@ Display Name, Content ID, Default Surface, and the VendO group. The profile's Tu
 | Extra Files | Files shipped beside the DLL |
 | Definitions | Calibers and magazine fits of the mod's own: Kind, ID, Display Name, Template, Content ID. Items name one as `own:<ID>` |
 | VendO Buttons | Buttons on the VendO's main page, Generated code only: Id, Name, Color, Picture (PNG or JPG, 1024 x 256), Opens (Item or Folder), Item (one of the profile's listed items), Folder (as an item's VendO folders), Sandbox Only (checked by default: sandbox levels only. Unchecked: every VendO) |
-| Sound Replacements | The game's sounds replaced: Sound (`event:/...` or an ID in braces, with a search list from the content list), Clips (one at random), Items (comma list: `own:<ID>`, a game item, a content ID), Mode (Replace, Layer, Mute), Loop (Auto, Loop, Once), Volume and Pitch (lowest, highest), Levels, Surfaces, Line, Priority. Written to `items\sounds.json`. A mod of sound replacements alone needs no item. TubeKit Version 0.5.0 or newer |
+| Sound Replacements | The game's sounds replaced: Sound (`event:/...` or an ID in braces, with a search list from the content list), Clips (one at random), Items (comma list: `own:<ID>`, a game item, a content ID), Mode (Replace, Layer, Mute), Loop (Auto, Loop, Once), Volume and Pitch (lowest, highest), Levels, Surfaces, Line, Priority. Written to `items\sounds.json`. A mod of sound replacements alone needs no item. TubeKit Version 1.0.0 or newer |
 | Converted Items Are Mine | On only when converted items are the author's own work |
 
 Rules the checks hold:
@@ -372,7 +375,8 @@ Rules the checks hold:
 9. An Icon is 1024 x 512, or empty for a drawn one.
 10. Rigidbody, layers, audio sources, animators, particle systems, and other scripts are left out with a note.
 11. A round, a magazine, or a gun has one kind's component on the root and a Template. A gun's template is a
-    `SelfLoadingFirearm`. A TubeKit Part is on a gun's child, not on the root or under another part. Each point Role
+    self-loading gun, a pump gun, a bolt action, a break action, a rolling block, or a revolver, each with roles of its
+    own. A TubeKit Part is on a gun's child, not on the root or under another part. Each point Role
     is on one child. An `own:<ID>` is in the profile's Definitions.
 
 What to tell an author:

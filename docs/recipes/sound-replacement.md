@@ -51,7 +51,7 @@ using BepInEx;
 using TubeKit;
 
 [BepInPlugin("yourname.mymod", "My Mod", "1.0.0")]
-[BepInDependency(TubeKitInfo.Guid, "0.5.0")]
+[BepInDependency(TubeKitInfo.Guid, "1.0.0")]
 public class MyMod : BaseUnityPlugin
 {
     void Awake()

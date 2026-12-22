@@ -8,6 +8,7 @@ The desktop self-test: suites, checks, stages, and pictures. Back to the [refere
 | --- | --- |
 | [`ModSelfTest`](#modselftest) | A mod's desktop self-test: suites of checks that run in the game without a headset, started from the command line or by TubeKit's test runner. Reach it as `mod.SelfTest`. |
 | [`SelfTestRun`](#selftestrun) | One run of a suite: stages, checks, waits, and pictures. Given to the suite's routine. Every member is for the main thread. |
+| [`ActionReport`](#actionreport) | What came out of a gun and what it holds after [`SelfTestArms.Cycle`](#selftestarmscycle) or [`SelfTestArms.Unload`](#selftestarmsunload). Plain values, read on any thread. |
 | [`FeedReport`](#feedreport) | How a gun takes the top round of its seated magazine, from [`SelfTestArms.Feed`](#selftestarmsfeed): where the slide or bolt picks the round up, and whether a closed slide takes one by itself when the gun is moved. Plain values, read on any thread. |
 | [`HandReading`](#handreading) | A hand as it was drawn on a grab point, from [`SelfTestHands.Read`](#selftesthandsread). |
 | [`SelfTestArms`](#selftestarms) | Fires a gun without hands, for a self-test: holds it still, fills and seats a magazine, chambers a round, sets the selector, pulls the trigger, and reports what the gun did. Reach it as `run.Arms`. Every member is for the main thread. |
@@ -110,16 +111,16 @@ The waits record a failed check when they run out of time ("the Hub came up with
 | [`Check`](#selftestruncheck) | Records one check. |
 | [`ClearEverything`](#selftestruncleareverything) | Runs the wrist menu's Clear Everything: every item no hand holds is removed. |
 | [`CloseWristMenu`](#selftestrunclosewristmenu) | Lets go of the wrist menu: the game's own wrist menu logic is back. |
-| [`Guard`](#selftestrunguard) | Runs a part of the suite so that an exception in it, or in a coroutine it yields, is one failed check ("name ran to the end"), and the suite goes on. |
+| [`Guard`](#selftestrunguard) | Runs a part of the suite so that an exception in it, or in a coroutine it yields, is one failed check ("name ran to the end"), and the suite goes on. A finally block in the part runs however the part ends: at its end, on an exception, and when the run ends early, such as on a stage's time limit. |
 | [`LoadLevel`](#selftestrunloadlevel) | Loads a level by its content ID, the game's or a mod's, as the sandbox panel does, and waits until it settled. Records the check "level <ID> loaded", passed or failed. |
 | [`Log`](#selftestrunlog) | A line in the mod's log and in the results text. |
-| [`OpenSettings`](#selftestrunopensettings) | Opens one of the mod's settings pages in the Hub's Configure app, as the player does on the VendO, and records the check "the settings page <title> is shown". Call it in the Hub. |
+| [`OpenSettings`](#selftestrunopensettings) | Opens one of the mod's settings pages in the Hub's ConfiguR app, as the player does on the VendO, and records the check "the settings page <title> is shown". Call it in the Hub. |
 | [`OpenWristMenu`](#selftestrunopenwristmenu) | Holds the scene's wrist menu open on the desktop, at full scale 0.45 m in front of the head camera and facing it, and records the check "the wrist menu is open". The hold skips the game's own wrist menu logic for that menu until the next [`SelfTestRun.Stage`](#selftestrunstage), [`SelfTestRun.CloseWristMenu`](#selftestrunclosewristmenu), or the suite's end. The players' build has no hold: the check then fails with the reason. |
 | [`OpenWristSettings`](#selftestrunopenwristsettings) | Opens one of the mods' settings pages on the wrist menu as the player does (the MODS tab, Next or Previous to its entry, the entry), holding the menu open first, and records the check "the settings page <title> is shown on the wrist". |
-| [`Picture`](#selftestrunpicture) | Draws a picture from a point toward another and saves it as `<suite>_<name>.png` in the output folder: 1600 x 900, with the head camera's layers and post-processing. Its mean brightness is in [`SelfTestRun.LastPictureBrightness`](#selftestrunlastpicturebrightness). |
+| [`Picture`](#selftestrunpicture) | Draws a picture from a point toward another and saves it as `<suite>_<name>.png` in the output folder: 1600 x 900, with the head camera's layers, background color, and post-processing, so a level's sky is the level's own. Its mean brightness is in [`SelfTestRun.LastPictureBrightness`](#selftestrunlastpicturebrightness). |
 | [`PixelsIn`](#selftestrunpixelsin) | Counts the pixels of the last picture inside a UI element's rect as the picture's camera saw it, so a check can tell that something is really drawn there (a component check passes while nothing is drawn). One log line gives the count and the area on the picture. |
 | [`PressSetting`](#selftestrunpresssetting) | Presses a settings row's widget as the player does: a button's click, a toggle's other side. A row that looks dimmed is not touched. Records no check. Open the page first with [`SelfTestRun.OpenSettings`](#selftestrunopensettings). |
-| [`PressVendoButton`](#selftestrunpressvendobutton) | Presses one of the mod's buttons on the main page of the scene's VendO, as the player does, and records the check "the VendO button <name> did what it says". The VendO is switched on when it is off and goes to its main page, the page scrolls to the button, and the button's own click runs. The check passes when the press's code ran without an exception, or the VendO shows what the press opens: the settings page's tab in the Configure app, the folder, or the item in the item spawner. [`VendoButtonPress.FromSelfTest`](vendo.md#vendobuttonpressfromselftest) is true for the press. |
+| [`PressVendoButton`](#selftestrunpressvendobutton) | Presses one of the mod's buttons on the main page of the scene's VendO, as the player does, and records the check "the VendO button <name> did what it says". The VendO is switched on when it is off and goes to its main page, the page scrolls to the button, and the button's own click runs. The check passes when the press's code ran without an exception, or the VendO shows what the press opens: the settings page's tab in the ConfiguR app, the folder, or the item in the item spawner. [`VendoButtonPress.FromSelfTest`](vendo.md#vendobuttonpressfromselftest) is true for the press. |
 | [`PressWristButton`](#selftestrunpresswristbutton) | Presses one of the mod's wrist buttons as the player does (the MODS tab, its list, Next or Previous to the button) and records the check "the wrist button <name> did what it says": its code ran without an exception, or the settings page it opens is shown. [`WristButtonPress.FromSelfTest`](wristmenu.md#wristbuttonpressfromselftest) is true. |
 | [`PressWristControl`](#selftestrunpresswristcontrol) | Presses a control of the MODS page that is shown, by its text: a page's or a button's entry, "Back", "Previous", or "Next". A dimmed control is not pressed. Records no check. |
 | [`PressWristSetting`](#selftestrunpresswristsetting) | Presses a settings row on the wrist menu as the player does: a button's click, a toggle's other side. A row that looks dimmed is not touched. Records no check. |
@@ -128,10 +129,10 @@ The waits record a failed check when they run out of time ("the Hub came up with
 | [`SetPlaceForTest`](#selftestrunsetplacefortest) | For the self-test only: TubeKit's settings rows ([`SettingsRow.AllowedIn`](settings.md#settingsrowallowedin)) and wrist buttons read the scene as this place, so a suite checks a Facility run's rules in a sandbox level. Null goes back to the real place. The suite's end goes back too. |
 | [`SetSetting`](#selftestrunsetsetting) | Sets a settings row to the value it shows as `shown` through its widget, as the player does: the toggle's side is pressed, or the slider is moved, and the widget's own change event writes the entry (SettingChanged and the row's Changed follow, and a slider saves once it is still). A row that looks dimmed is not touched, as the player cannot. Records no check: the return value and the entry say what happened. Open the page first with [`SelfTestRun.OpenSettings`](#selftestrunopensettings). |
 | [`SetWristSetting`](#selftestrunsetwristsetting) | Sets a settings row on the wrist menu to the value it shows as `shown`, through its field as the player's drag does: the field's own change event writes the entry. A row that looks dimmed is not touched. Records no check. Open the page first with [`SelfTestRun.OpenWristSettings`](#selftestrunopenwristsettings). |
-| [`SettingDimmed`](#selftestrunsettingdimmed) | Whether a settings row's widget looks dimmed in the Configure app: faded, not interactable, and not taking the pointer, as a row whose [`SettingsRow.Enabled`](settings.md#settingsrowenabled) or [`SettingsRow.EnabledWhen`](settings.md#settingsrowenabledwhen) says no. |
-| [`SettingShown`](#selftestrunsettingshown) | What a settings row's widget shows now in the Configure app, as the player reads it: the toggle's side, the slider's value as written on it, the choice's label, a button's or label's text. Read from the widget itself, so a widget that did not follow its entry shows. Open the page first with [`SelfTestRun.OpenSettings`](#selftestrunopensettings). |
-| [`SettingsRowCount`](#selftestrunsettingsrowcount) | How many of a settings page's rows the Configure app built: [`SettingsPage.Rows`](settings.md#settingspagerows)' count when every row could be built. -1 when no app shows the page. |
-| [`SettingsTabText`](#selftestrunsettingstabtext) | The text on a settings page's tab in the Configure app, or null when no app shows the page (one log line). |
+| [`SettingDimmed`](#selftestrunsettingdimmed) | Whether a settings row's widget looks dimmed in the ConfiguR app: faded, not interactable, and not taking the pointer, as a row whose [`SettingsRow.Enabled`](settings.md#settingsrowenabled) or [`SettingsRow.EnabledWhen`](settings.md#settingsrowenabledwhen) says no. |
+| [`SettingShown`](#selftestrunsettingshown) | What a settings row's widget shows now in the ConfiguR app, as the player reads it: the toggle's side, the slider's value as written on it, the choice's label, a button's or label's text. Read from the widget itself, so a widget that did not follow its entry shows. Open the page first with [`SelfTestRun.OpenSettings`](#selftestrunopensettings). |
+| [`SettingsRowCount`](#selftestrunsettingsrowcount) | How many of a settings page's rows the ConfiguR app built: [`SettingsPage.Rows`](settings.md#settingspagerows)' count when every row could be built. -1 when no app shows the page. |
+| [`SettingsTabText`](#selftestrunsettingstabtext) | The text on a settings page's tab in the ConfiguR app, or null when no app shows the page (one log line). |
 | [`Spawn`](#selftestrunspawn) | Spawns an item through the game's own spawning, as the VendO does, and waits until it exists. |
 | [`Stage`](#selftestrunstage) | Starts a stage with a time limit. |
 | [`VendoButtonShown`](#selftestrunvendobuttonshown) | Whether the main page of the scene's VendO has the button now, not hidden. A button the page shows only after a scroll counts as shown. Records no check. |
@@ -282,7 +283,7 @@ Method.
 public IEnumerator Guard(string name, IEnumerator part);
 ```
 
-Runs a part of the suite so that an exception in it, or in a coroutine it yields, is one failed check ("name ran to the end"), and the suite goes on.
+Runs a part of the suite so that an exception in it, or in a coroutine it yields, is one failed check ("name ran to the end"), and the suite goes on. A finally block in the part runs however the part ends: at its end, on an exception, and when the run ends early, such as on a stage's time limit.
 
 Parameters:
 
@@ -328,7 +329,7 @@ Method.
 public IEnumerator OpenSettings(SettingsPage page, float seconds = 60);
 ```
 
-Opens one of the mod's settings pages in the Hub's Configure app, as the player does on the VendO, and records the check "the settings page <title> is shown". Call it in the Hub.
+Opens one of the mod's settings pages in the Hub's ConfiguR app, as the player does on the VendO, and records the check "the settings page <title> is shown". Call it in the Hub.
 
 Parameters:
 
@@ -380,7 +381,7 @@ Method.
 public IEnumerator Picture(string name, Vector3 from, Vector3 lookAt, float fieldOfView = 60);
 ```
 
-Draws a picture from a point toward another and saves it as `<suite>_<name>.png` in the output folder: 1600 x 900, with the head camera's layers and post-processing. Its mean brightness is in [`SelfTestRun.LastPictureBrightness`](#selftestrunlastpicturebrightness).
+Draws a picture from a point toward another and saves it as `<suite>_<name>.png` in the output folder: 1600 x 900, with the head camera's layers, background color, and post-processing, so a level's sky is the level's own. Its mean brightness is in [`SelfTestRun.LastPictureBrightness`](#selftestrunlastpicturebrightness).
 
 Parameters:
 
@@ -437,7 +438,7 @@ Method.
 public IEnumerator PressVendoButton(VendoButton button, float seconds = 60);
 ```
 
-Presses one of the mod's buttons on the main page of the scene's VendO, as the player does, and records the check "the VendO button <name> did what it says". The VendO is switched on when it is off and goes to its main page, the page scrolls to the button, and the button's own click runs. The check passes when the press's code ran without an exception, or the VendO shows what the press opens: the settings page's tab in the Configure app, the folder, or the item in the item spawner. [`VendoButtonPress.FromSelfTest`](vendo.md#vendobuttonpressfromselftest) is true for the press.
+Presses one of the mod's buttons on the main page of the scene's VendO, as the player does, and records the check "the VendO button <name> did what it says". The VendO is switched on when it is off and goes to its main page, the page scrolls to the button, and the button's own click runs. The check passes when the press's code ran without an exception, or the VendO shows what the press opens: the settings page's tab in the ConfiguR app, the folder, or the item in the item spawner. [`VendoButtonPress.FromSelfTest`](vendo.md#vendobuttonpressfromselftest) is true for the press.
 
 Parameters:
 
@@ -584,7 +585,7 @@ Method.
 public bool SettingDimmed(SettingsRow row);
 ```
 
-Whether a settings row's widget looks dimmed in the Configure app: faded, not interactable, and not taking the pointer, as a row whose [`SettingsRow.Enabled`](settings.md#settingsrowenabled) or [`SettingsRow.EnabledWhen`](settings.md#settingsrowenabledwhen) says no.
+Whether a settings row's widget looks dimmed in the ConfiguR app: faded, not interactable, and not taking the pointer, as a row whose [`SettingsRow.Enabled`](settings.md#settingsrowenabled) or [`SettingsRow.EnabledWhen`](settings.md#settingsrowenabledwhen) says no.
 
 Parameters:
 
@@ -600,7 +601,7 @@ Method.
 public string SettingShown(SettingsRow row);
 ```
 
-What a settings row's widget shows now in the Configure app, as the player reads it: the toggle's side, the slider's value as written on it, the choice's label, a button's or label's text. Read from the widget itself, so a widget that did not follow its entry shows. Open the page first with [`SelfTestRun.OpenSettings`](#selftestrunopensettings).
+What a settings row's widget shows now in the ConfiguR app, as the player reads it: the toggle's side, the slider's value as written on it, the choice's label, a button's or label's text. Read from the widget itself, so a widget that did not follow its entry shows. Open the page first with [`SelfTestRun.OpenSettings`](#selftestrunopensettings).
 
 Parameters:
 
@@ -616,7 +617,7 @@ Method.
 public int SettingsRowCount(SettingsPage page);
 ```
 
-How many of a settings page's rows the Configure app built: [`SettingsPage.Rows`](settings.md#settingspagerows)' count when every row could be built. -1 when no app shows the page.
+How many of a settings page's rows the ConfiguR app built: [`SettingsPage.Rows`](settings.md#settingspagerows)' count when every row could be built. -1 when no app shows the page.
 
 Parameters:
 
@@ -632,7 +633,7 @@ Method.
 public string SettingsTabText(SettingsPage page);
 ```
 
-The text on a settings page's tab in the Configure app, or null when no app shows the page (one log line).
+The text on a settings page's tab in the ConfiguR app, or null when no app shows the page (one log line).
 
 Parameters:
 
@@ -824,6 +825,94 @@ public string WristTab();
 The text on the wrist menu's current tab, such as "MODS", or null when there is none.
 
 Returns: The text, or null.
+
+## ActionReport
+
+```csharp
+public sealed class ActionReport
+```
+
+What came out of a gun and what it holds after [`SelfTestArms.Cycle`](#selftestarmscycle) or [`SelfTestArms.Unload`](#selftestarmsunload). Plain values, read on any thread.
+
+| Member | What it does |
+| --- | --- |
+| [`CasesOut`](#actionreportcasesout) | The spent cases that left the gun during the call. |
+| [`Chambered`](#actionreportchambered) | True when the chamber the hammer strikes next holds a live round at the end: barrel 0's chamber, or a revolver's chamber in line with its barrel. |
+| [`LiveRoundsLeft`](#actionreportliveroundsleft) | The live rounds the gun holds at the end, as [`SelfTestArms.LiveRounds`](#selftestarmsliverounds) counts them. -1 when not known. |
+| [`LiveRoundsOut`](#actionreportliveroundsout) | The live rounds that left the gun during the call, such as a round a bolt drew out unfired. |
+| [`Open`](#actionreportopen) | True when the action is open at the end. |
+| [`Problem`](#actionreportproblem) | Null when the call did what it was asked. Otherwise what went wrong, in sentences. |
+| [`ToString`](#actionreporttostring) | The numbers on one line, for a check's detail. |
+
+### ActionReport.CasesOut
+
+Property.
+
+```csharp
+public int CasesOut { get; }
+```
+
+The spent cases that left the gun during the call.
+
+### ActionReport.Chambered
+
+Property.
+
+```csharp
+public bool Chambered { get; }
+```
+
+True when the chamber the hammer strikes next holds a live round at the end: barrel 0's chamber, or a revolver's chamber in line with its barrel.
+
+### ActionReport.LiveRoundsLeft
+
+Property.
+
+```csharp
+public int LiveRoundsLeft { get; }
+```
+
+The live rounds the gun holds at the end, as [`SelfTestArms.LiveRounds`](#selftestarmsliverounds) counts them. -1 when not known.
+
+### ActionReport.LiveRoundsOut
+
+Property.
+
+```csharp
+public int LiveRoundsOut { get; }
+```
+
+The live rounds that left the gun during the call, such as a round a bolt drew out unfired.
+
+### ActionReport.Open
+
+Property.
+
+```csharp
+public bool Open { get; }
+```
+
+True when the action is open at the end.
+
+### ActionReport.Problem
+
+Property.
+
+```csharp
+public string Problem { get; }
+```
+
+Null when the call did what it was asked. Otherwise what went wrong, in sentences.
+
+### ActionReport.ToString
+
+Method.
+
+```csharp
+public override string ToString();
+```
+
+The numbers on one line, for a check's detail.
 
 ## FeedReport
 
@@ -1022,9 +1111,11 @@ public sealed class SelfTestArms
 
 Fires a gun without hands, for a self-test: holds it still, fills and seats a magazine, chambers a round, sets the selector, pulls the trigger, and reports what the gun did. Reach it as `run.Arms`. Every member is for the main thread.
 
-It works on the game's own guns and on mods' guns alike: each call takes the item's `GameObject`, as [`SelfTestRun.Spawn`](#selftestrunspawn) gives it. Item IDs are content IDs (`extref://...`) or the game's item names (`Round_9x19mm_FMJ_115gr`), as [`SelfTestRun.Spawn`](#selftestrunspawn) takes them. Only self-loading guns can be fired: handguns with a slide, closed-bolt rifles and submachine guns, and blowback guns.
+It works on the game's own guns and on mods' guns alike: each call takes the item's `GameObject`, as [`SelfTestRun.Spawn`](#selftestrunspawn) gives it. Item IDs are content IDs (`extref://...`) or the game's item names (`Round_9x19mm_FMJ_115gr`), as [`SelfTestRun.Spawn`](#selftestrunspawn) takes them. It fires self-loading guns (handguns with a slide, closed-bolt rifles and submachine guns, blowback guns), pump guns, bolt actions, break actions, rolling blocks, and revolvers. [`SelfTestArms.ActionKind`](#selftestarmsactionkind) says which a gun is.
 
-The trigger is pulled through the gun's own fire control, so the sear, the hammer, the bolt, the feed, and the ejection all run as in a hand. TubeKit adds four hooks to the game on the first [`SelfTestArms.Fire`](#selftestarmsfire), each a feature of its own ([`SelfTestArms.Hooks`](#selftestarmshooks)): the trigger, the shot counter, the muzzle velocity, and the case counter. They act only on a gun under test, and only in a self-test run. A hook this game build does not allow makes the report's [`ShotReport.Problem`](#shotreportproblem) say so, and nothing throws.
+A gun that does not load itself is worked as a hand works it: [`SelfTestArms.LoadRounds`](#selftestarmsloadrounds) puts loose rounds in, [`SelfTestArms.OpenAction`](#selftestarmsopenaction), [`SelfTestArms.CloseAction`](#selftestarmscloseaction), and [`SelfTestArms.Cycle`](#selftestarmscycle) work the bolt, the pump, the barrels, the block, or the cylinder, [`SelfTestArms.Cock`](#selftestarmscock) thumbs a hammer back, and [`SelfTestArms.Unload`](#selftestarmsunload) takes what is in the open chambers out. [`SelfTestArms.Fire`](#selftestarmsfire) pulls the trigger. [`SelfTestArms.Chamber`](#selftestarmschamber) and [`SelfTestArms.Feed`](#selftestarmsfeed) are for self-loading guns only.
+
+The trigger is pulled through the gun's own fire control, so the sear, the hammer, the bolt, the feed, and the ejection all run as in a hand. TubeKit adds eight hooks to the game on the first call that needs them, each a feature of its own ([`SelfTestArms.Hooks`](#selftestarmshooks)): the trigger of a self-loading gun, of a bolt action, break action, or rolling block, and of a revolver, the hand on a bolt handle, the thumb on a break action's top lever, the shot counter, the muzzle velocity, and the case counter. They act only on a gun under test, and only in a self-test run. A hook this game build does not allow makes the report's [`ShotReport.Problem`](#shotreportproblem) say so, and nothing throws.
 
 [`SelfTestArms.MagazineFor`](#selftestarmsmagazinefor), [`SelfTestArms.RoundFor`](#selftestarmsroundfor), and [`SelfTestArms.GunFor`](#selftestarmsgunfor) find what goes with what by the game's item definitions, read once per run: a package's own items first, then the game's. [`SelfTestArms.HasMode`](#selftestarmshasmode), [`SelfTestArms.Capacity`](#selftestarmscapacity), and [`SelfTestArms.BaseVelocity`](#selftestarmsbasevelocity) read a gun's firing modes, a magazine's capacity, and a round's base velocity from them. Each returns null, false, -1, or 0 with one log line when it has no answer.
 
@@ -1047,11 +1138,17 @@ run.Check("five shots", shots.ShotsFired == 5, shots.ToString());
 
 | Member | What it does |
 | --- | --- |
-| [`Hooks`](#selftestarmshooks) | The four hooks' features, `Testing.Arms.Trigger`, `Testing.Arms.Shots`, `Testing.Arms.Velocity`, and `Testing.Arms.Cases`. Each waits until the first [`SelfTestArms.Fire`](#selftestarmsfire) or [`SelfTestArms.FireAutomatic`](#selftestarmsfireautomatic) of a self-test run, then is available or unavailable with the reason. |
-| [`AttachToMuzzle`](#selftestarmsattachtomuzzle) | Puts a muzzle device, such as a suppressor, on the gun's muzzle through the game's own attaching, and screws a threaded one all the way on, as a hand does. It first checks what a hand meets: that the gun's muzzle mount is on, that a device held to it finds it, and that the mount takes the device. |
+| [`Hooks`](#selftestarmshooks) | The hooks' features, `Testing.Arms.Trigger`, `Testing.Arms.Shots`, `Testing.Arms.Velocity`, `Testing.Arms.Cases`, `Testing.Arms.ManualTrigger` (bolt actions, break actions, and rolling blocks), `Testing.Arms.RevolverTrigger`, `Testing.Arms.Handle` (a hand on a pump's fore-end or a bolt handle), and `Testing.Arms.Latch` (a thumb on a break action's top lever). Each waits until the first [`SelfTestArms.Fire`](#selftestarmsfire), [`SelfTestArms.FireAutomatic`](#selftestarmsfireautomatic), [`SelfTestArms.OpenAction`](#selftestarmsopenaction), [`SelfTestArms.CloseAction`](#selftestarmscloseaction), or [`SelfTestArms.Cycle`](#selftestarmscycle) of a self-test run, then is available or unavailable with the reason. |
+| [`ActionKind`](#selftestarmsactionkind) | The kind of the gun's action: `selfLoading`, `pump`, `boltAction`, `breakAction`, `rollingBlock`, or `revolver`. A gun of a kind TubeKit cannot fire gets the game's own word for it, such as `fallingBlock`. |
+| [`ActionPosition`](#selftestarmsactionposition) | How far the gun's action is open, from 0 (closed) to 1 (all the way open): a bolt action's bolt (turned up is the first tenth), a self-loading or pump gun's bolt, a break action's barrels, a rolling block's block, or a revolver's crane. For a check's detail, as a measure of what [`SelfTestArms.OpenAction`](#selftestarmsopenaction) and [`SelfTestArms.CloseAction`](#selftestarmscloseaction) did. |
+| [`AttachToMuzzle`](#selftestarmsattachtomuzzle) | Puts a muzzle device, such as a suppressor, on the gun's muzzle through the game's own attaching, and screws a threaded one all the way on, as a hand does. It first checks what a hand meets: that the gun's muzzle mount is on, that its triggers reach the muzzle, where a hand holds the device (the mount itself may sit behind the muzzle, as the M4A1's does), and that the mount takes the device. |
 | [`BaseVelocity`](#selftestarmsbasevelocity) | A round's base muzzle velocity in meters a second, as its item definition says, before a gun's barrel changes it. A mod's round says its own: the package's velocity, or the template's times its velocity scale. |
 | [`Capacity`](#selftestarmscapacity) | The rounds a magazine holds, as its item definition says. A mod's magazine says its package's capacity. |
 | [`Chamber`](#selftestarmschamber) | Chambers the top round of the gun's magazine and cocks the hammer, as racking the slide does. A gun whose chamber is loaded already is left as it is. |
+| [`CloseAction`](#selftestarmscloseaction) | Closes the gun's action as a hand does and waits until it is closed and locked: a bolt pushed forward (it feeds the next round) and turned down, a pump's fore-end or a charging handle let forward, the barrels shut and latched, the block rolled forward, or the cylinder pushed in. A hand on a handle lets go. |
+| [`Cock`](#selftestarmscock) | Cocks the gun's hammer, as a thumb draws it back: a rolling block's or a break action's. A gun whose hammer is cocked already is left as it is. A revolver's hammer stays back only under a thumb on it, which a test on the desktop does not have: for a revolver the call says so and gives false. Fire a revolver double action. |
+| [`Cycle`](#selftestarmscycle) | Works the action once, as a hand does between shots: [`SelfTestArms.OpenAction`](#selftestarmsopenaction), then [`SelfTestArms.CloseAction`](#selftestarmscloseaction). A bolt action and a pump gun throw the case out and feed the next round. A break action, a rolling block, and a revolver open and close again: what their opening throws out is counted, and a round goes in only with [`SelfTestArms.LoadRounds`](#selftestarmsloadrounds) between the two. |
+| [`DrawnRounds`](#selftestarmsdrawnrounds) | The rounds the game draws in a magazine or a gun now (a magazine's stack, a chambered round, a round on a pump's carrier), each as the box around what is drawn of it in the round's own frame: the origin at its case head and +z toward the bullet, as a round's model is built. A round drawn as its template's round is drawn has the template's box. Compare a mod round's with its template round's, loaded the same way, to see that it sits where the game puts a round of its caliber. |
 | [`Feed`](#selftestarmsfeed) | Measures how the gun takes the top round of its seated magazine, before [`SelfTestArms.Chamber`](#selftestarmschamber): where the slide or bolt picks the round up as it goes forward, and whether the closed slide takes a round by itself while a hand moves the gun. Call it with a magazine seated by [`SelfTestArms.Insert`](#selftestarmsinsert), the chamber empty, and the slide closed. |
 | [`Fill`](#selftestarmsfill) | Fills a magazine with rounds of one item, in place of what it held. |
 | [`Fire`](#selftestarmsfire) | Pulls the trigger a number of times through the gun's own fire control, waiting for the action between pulls, and reports what the gun did. Each pull holds the trigger until the gun fires (at most 0.8 game seconds), then lets go for the reset. |
@@ -1059,12 +1156,18 @@ run.Check("five shots", shots.ShotsFired == 5, shots.ToString());
 | [`GunFor`](#selftestarmsgunfor) | A self-loading gun for a magazine (it takes the magazine's fit and chambers a round the magazine holds) or for a round (it chambers the round and takes a magazine that holds it). The package's own guns come first, then the game's: for a round, those whose default rounds hold it, then the plainest. |
 | [`HasMode`](#selftestarmshasmode) | Whether the gun's item definition lists the firing mode: Semi, Burst, or Auto. The definitions do not say whether a gun has a safety, so Safe is always false. To set a mode on a spawned gun, call [`SelfTestArms.Selector`](#selftestarmsselector). |
 | [`Insert`](#selftestarmsinsert) | Seats a magazine in the gun's well and waits until it is locked, as the game does for a gun it spawns loaded. |
+| [`IsChambered`](#selftestarmsischambered) | Whether the chamber the hammer strikes next holds a live round: barrel 0's chamber, or a revolver's chamber in line with its barrel. A round on a pump's carrier or in a bolt's breech is not chambered yet. |
+| [`IsCocked`](#selftestarmsiscocked) | Whether the gun reads its hammer or striker cocked, ready to fall when the trigger is pulled. |
+| [`LiveRounds`](#selftestarmsliverounds) | The live rounds in the gun: in its chambers (a revolver's cylinder), its internal magazine, and its seated magazine. Spent cases do not count. |
+| [`LoadRounds`](#selftestarmsloadrounds) | Puts loose rounds into the gun one at a time, as a hand does, through the game's own loading: into its internal magazine (a pump gun's tube, a bolt action's magazine) when it has one, else straight into its chambers (a break action, a rolling block, a revolver's cylinder). Each round waits for the last one's insert, so the game draws each going in. |
 | [`MagazineFor`](#selftestarmsmagazinefor) | A magazine the gun takes, as the game's item definitions say: a magazine of a fit its well takes that holds a round it chambers. The package's own magazines come first, in its order. Then the game's: the capacity the gun is listed with first, then the plainest (the shortest ID). |
 | [`MuzzleDevicesFor`](#selftestarmsmuzzledevicesfor) | The muzzle devices, such as suppressors, that the VendO lists as related to a gun: the attachments of its muzzle thread or adapter that its bore passes. Each should go on the gun's muzzle ([`SelfTestArms.AttachToMuzzle`](#selftestarmsattachtomuzzle)). |
+| [`OpenAction`](#selftestarmsopenaction) | Opens the gun's action as a hand does and waits until it is open: a bolt turned up and drawn back, a pump's fore-end or a charging handle pulled back and held, the barrels broken open, the block rolled back (the hammer cocked first), or the cylinder swung out and held. Opening extracts and throws out what the action throws out in the game. |
 | [`Release`](#selftestarmsrelease) | Takes the magazine out of the gun, as its release does, and waits until it is out. |
-| [`RoundFor`](#selftestarmsroundfor) | A round for a gun, held by the magazine [`SelfTestArms.MagazineFor`](#selftestarmsmagazinefor) gives it, or a round a magazine holds. The package's own rounds come first, then the gun's own default rounds, the magazine's default round, and the plainest of the calibers they share. A blank is never picked. |
+| [`RoundFor`](#selftestarmsroundfor) | A round for a gun, held by the magazine [`SelfTestArms.MagazineFor`](#selftestarmsmagazinefor) gives it, or a round a magazine holds. The package's own rounds come first, then the gun's own default rounds, the magazine's default round, and the plainest of the calibers they share. A gun that takes no box magazine (a pump gun's tube, a break action, a revolver fed by speedloaders, a bolt action fed by stripper clips) gets a round it chambers, by the same order. A blank is never picked. |
 | [`Selector`](#selftestarmsselector) | Sets the safety and the fire selector, where the gun has them, and waits until the gun reads the mode back. A gun with no selector keeps its one firing mode, which counts as [`SelfTestFireMode.Semi`](#selftestfiremode), and so does the one firing place of a selector that has Safe and one other place (a thumb safety). A grip safety is pressed, as the hand holding the grip would, for the rest of the suite. |
 | [`Steady`](#selftestarmssteady) | Holds an item still where it is, so the recoil of a magazine's worth of shots does not throw it. The gun still fires, cycles, and ejects as in a hand. Undone when the suite ends. |
+| [`Unload`](#selftestarmsunload) | Takes every round and case out of the gun's chambers, as a hand plucks them out of open barrels or pushes a revolver's ejector rod. The action must be open ([`SelfTestArms.OpenAction`](#selftestarmsopenaction)). |
 
 ### SelfTestArms.Hooks
 
@@ -1074,7 +1177,39 @@ Property.
 public IReadOnlyList<Feature> Hooks { get; }
 ```
 
-The four hooks' features, `Testing.Arms.Trigger`, `Testing.Arms.Shots`, `Testing.Arms.Velocity`, and `Testing.Arms.Cases`. Each waits until the first [`SelfTestArms.Fire`](#selftestarmsfire) or [`SelfTestArms.FireAutomatic`](#selftestarmsfireautomatic) of a self-test run, then is available or unavailable with the reason.
+The hooks' features, `Testing.Arms.Trigger`, `Testing.Arms.Shots`, `Testing.Arms.Velocity`, `Testing.Arms.Cases`, `Testing.Arms.ManualTrigger` (bolt actions, break actions, and rolling blocks), `Testing.Arms.RevolverTrigger`, `Testing.Arms.Handle` (a hand on a pump's fore-end or a bolt handle), and `Testing.Arms.Latch` (a thumb on a break action's top lever). Each waits until the first [`SelfTestArms.Fire`](#selftestarmsfire), [`SelfTestArms.FireAutomatic`](#selftestarmsfireautomatic), [`SelfTestArms.OpenAction`](#selftestarmsopenaction), [`SelfTestArms.CloseAction`](#selftestarmscloseaction), or [`SelfTestArms.Cycle`](#selftestarmscycle) of a self-test run, then is available or unavailable with the reason.
+
+### SelfTestArms.ActionKind
+
+Method.
+
+```csharp
+public string ActionKind(GameObject gun);
+```
+
+The kind of the gun's action: `selfLoading`, `pump`, `boltAction`, `breakAction`, `rollingBlock`, or `revolver`. A gun of a kind TubeKit cannot fire gets the game's own word for it, such as `fallingBlock`.
+
+Parameters:
+
+- `gun`: The gun.
+
+Returns: The kind, or null when the object is not a gun or outside a self-test run (one log line says why).
+
+### SelfTestArms.ActionPosition
+
+Method.
+
+```csharp
+public float ActionPosition(GameObject gun);
+```
+
+How far the gun's action is open, from 0 (closed) to 1 (all the way open): a bolt action's bolt (turned up is the first tenth), a self-loading or pump gun's bolt, a break action's barrels, a rolling block's block, or a revolver's crane. For a check's detail, as a measure of what [`SelfTestArms.OpenAction`](#selftestarmsopenaction) and [`SelfTestArms.CloseAction`](#selftestarmscloseaction) did.
+
+Parameters:
+
+- `gun`: The gun.
+
+Returns: The position. -1 when the gun has no action TubeKit reads, or outside a self-test run (one log line says why).
 
 ### SelfTestArms.AttachToMuzzle
 
@@ -1088,7 +1223,7 @@ public IEnumerator AttachToMuzzle(
     float seconds = 5);
 ```
 
-Puts a muzzle device, such as a suppressor, on the gun's muzzle through the game's own attaching, and screws a threaded one all the way on, as a hand does. It first checks what a hand meets: that the gun's muzzle mount is on, that a device held to it finds it, and that the mount takes the device.
+Puts a muzzle device, such as a suppressor, on the gun's muzzle through the game's own attaching, and screws a threaded one all the way on, as a hand does. It first checks what a hand meets: that the gun's muzzle mount is on, that its triggers reach the muzzle, where a hand holds the device (the mount itself may sit behind the muzzle, as the M4A1's does), and that the mount takes the device.
 
 Parameters:
 
@@ -1145,6 +1280,70 @@ Parameters:
 - `done`: Gets true when a round is in the chamber (else one log line says why). May be null.
 - `seconds`: The longest wait in real seconds.
 
+### SelfTestArms.CloseAction
+
+Method.
+
+```csharp
+public IEnumerator CloseAction(GameObject gun, Action<bool> done = null, float seconds = 10);
+```
+
+Closes the gun's action as a hand does and waits until it is closed and locked: a bolt pushed forward (it feeds the next round) and turned down, a pump's fore-end or a charging handle let forward, the barrels shut and latched, the block rolled forward, or the cylinder pushed in. A hand on a handle lets go.
+
+Parameters:
+
+- `gun`: The gun.
+- `done`: Gets true when the action is closed (else one log line says why). May be null.
+- `seconds`: The longest wait in seconds of game time, as the game moves the action by it: a busy PC's slow frames are not held against the gun. A game that stops altogether ends the wait after four times as long in real time.
+
+### SelfTestArms.Cock
+
+Method.
+
+```csharp
+public IEnumerator Cock(GameObject gun, Action<bool> done = null, float seconds = 5);
+```
+
+Cocks the gun's hammer, as a thumb draws it back: a rolling block's or a break action's. A gun whose hammer is cocked already is left as it is. A revolver's hammer stays back only under a thumb on it, which a test on the desktop does not have: for a revolver the call says so and gives false. Fire a revolver double action.
+
+Parameters:
+
+- `gun`: The gun.
+- `done`: Gets true when the gun reads its hammer cocked (else one log line says why). May be null.
+- `seconds`: The longest wait in real seconds.
+
+### SelfTestArms.Cycle
+
+Method.
+
+```csharp
+public IEnumerator Cycle(GameObject gun, Action<ActionReport> done, float seconds = 10);
+```
+
+Works the action once, as a hand does between shots: [`SelfTestArms.OpenAction`](#selftestarmsopenaction), then [`SelfTestArms.CloseAction`](#selftestarmscloseaction). A bolt action and a pump gun throw the case out and feed the next round. A break action, a rolling block, and a revolver open and close again: what their opening throws out is counted, and a round goes in only with [`SelfTestArms.LoadRounds`](#selftestarmsloadrounds) between the two.
+
+Parameters:
+
+- `gun`: The gun.
+- `done`: Gets the report, never null.
+- `seconds`: The longest each half of the stroke may take, in seconds of game time, as for [`SelfTestArms.OpenAction`](#selftestarmsopenaction).
+
+### SelfTestArms.DrawnRounds
+
+Method.
+
+```csharp
+public IList<Bounds> DrawnRounds(GameObject holder);
+```
+
+The rounds the game draws in a magazine or a gun now (a magazine's stack, a chambered round, a round on a pump's carrier), each as the box around what is drawn of it in the round's own frame: the origin at its case head and +z toward the bullet, as a round's model is built. A round drawn as its template's round is drawn has the template's box. Compare a mod round's with its template round's, loaded the same way, to see that it sits where the game puts a round of its caliber.
+
+Parameters:
+
+- `holder`: The magazine or the gun.
+
+Returns: One box a round, in the holder's order. Empty when it draws none, or outside a self-test run.
+
 ### SelfTestArms.Feed
 
 Method.
@@ -1193,7 +1392,7 @@ Pulls the trigger a number of times through the gun's own fire control, waiting 
 
 Parameters:
 
-- `gun`: A self-loading gun with its safety off. See [`SelfTestArms.Selector`](#selftestarmsselector).
+- `gun`: A gun with its safety off. See [`SelfTestArms.Selector`](#selftestarmsselector). A gun that does not load itself fires once a pull on a closed action (a double-barreled gun once a barrel), and then dry until its action is worked.
 - `shots`: The pulls, from 1 to 1000. Ask for more than the gun holds to fire it empty.
 - `done`: Gets the report, never null.
 - `seconds`: The longest the whole call may take, in real seconds. Past it, the report says so.
@@ -1270,6 +1469,79 @@ Parameters:
 - `done`: Gets true when the magazine is seated and locked (else one log line says why). May be null.
 - `seconds`: The longest wait in real seconds.
 
+### SelfTestArms.IsChambered
+
+Method.
+
+```csharp
+public bool IsChambered(GameObject gun);
+```
+
+Whether the chamber the hammer strikes next holds a live round: barrel 0's chamber, or a revolver's chamber in line with its barrel. A round on a pump's carrier or in a bolt's breech is not chambered yet.
+
+Parameters:
+
+- `gun`: The gun.
+
+Returns: True when a live round is chambered. False when not, or outside a self-test run (one log line says why).
+
+### SelfTestArms.IsCocked
+
+Method.
+
+```csharp
+public bool IsCocked(GameObject gun);
+```
+
+Whether the gun reads its hammer or striker cocked, ready to fall when the trigger is pulled.
+
+Parameters:
+
+- `gun`: The gun.
+
+Returns: True when it is cocked. False when it is not, or the object is not a gun, or outside a self-test run (one log line says why).
+
+### SelfTestArms.LiveRounds
+
+Method.
+
+```csharp
+public int LiveRounds(GameObject gun);
+```
+
+The live rounds in the gun: in its chambers (a revolver's cylinder), its internal magazine, and its seated magazine. Spent cases do not count.
+
+Parameters:
+
+- `gun`: The gun.
+
+Returns: The count. -1 when the object is not a gun or outside a self-test run (one log line says why).
+
+### SelfTestArms.LoadRounds
+
+Method.
+
+```csharp
+public IEnumerator LoadRounds(
+    GameObject gun,
+    string roundId,
+    int count,
+    Action<int> done = null,
+    float seconds = 30);
+```
+
+Puts loose rounds into the gun one at a time, as a hand does, through the game's own loading: into its internal magazine (a pump gun's tube, a bolt action's magazine) when it has one, else straight into its chambers (a break action, a rolling block, a revolver's cylinder). Each round waits for the last one's insert, so the game draws each going in.
+
+Parameters:
+
+- `gun`: The gun.
+- `roundId`: The round's content ID or the game's item name.
+- `count`: How many, 1 or more. More than the gun takes stops when it is full.
+- `done`: Gets the rounds that went in (else one log line says why fewer did). May be null.
+- `seconds`: The longest wait in real seconds.
+
+The action must be open where a hand needs it open: a bolt back, the barrels or the block open, the cylinder out ([`SelfTestArms.OpenAction`](#selftestarmsopenaction)). A pump gun's tube and a magazine of a closed bolt action take rounds as the game lets them. For a detachable magazine use [`SelfTestArms.Fill`](#selftestarmsfill) and [`SelfTestArms.Insert`](#selftestarmsinsert).
+
 ### SelfTestArms.MagazineFor
 
 Method.
@@ -1304,6 +1576,22 @@ Parameters:
 
 Returns: Their content IDs, empty when the VendO lists none. Null when the gun is not known (one log line says why).
 
+### SelfTestArms.OpenAction
+
+Method.
+
+```csharp
+public IEnumerator OpenAction(GameObject gun, Action<bool> done = null, float seconds = 10);
+```
+
+Opens the gun's action as a hand does and waits until it is open: a bolt turned up and drawn back, a pump's fore-end or a charging handle pulled back and held, the barrels broken open, the block rolled back (the hammer cocked first), or the cylinder swung out and held. Opening extracts and throws out what the action throws out in the game.
+
+Parameters:
+
+- `gun`: The gun.
+- `done`: Gets true when the action is open (else one log line says why). May be null.
+- `seconds`: The longest wait in seconds of game time, as the game moves the action by it: a busy PC's slow frames are not held against the gun. A game that stops altogether ends the wait after four times as long in real time.
+
 ### SelfTestArms.Release
 
 Method.
@@ -1328,7 +1616,7 @@ Method.
 public string RoundFor(string itemId, ItemPackage preferred = null);
 ```
 
-A round for a gun, held by the magazine [`SelfTestArms.MagazineFor`](#selftestarmsmagazinefor) gives it, or a round a magazine holds. The package's own rounds come first, then the gun's own default rounds, the magazine's default round, and the plainest of the calibers they share. A blank is never picked.
+A round for a gun, held by the magazine [`SelfTestArms.MagazineFor`](#selftestarmsmagazinefor) gives it, or a round a magazine holds. The package's own rounds come first, then the gun's own default rounds, the magazine's default round, and the plainest of the calibers they share. A gun that takes no box magazine (a pump gun's tube, a break action, a revolver fed by speedloaders, a bolt action fed by stripper clips) gets a round it chambers, by the same order. A blank is never picked.
 
 Parameters:
 
@@ -1375,6 +1663,21 @@ Parameters:
 Returns: True when it is held. False when it has no body, or outside a self-test run (one log line says why).
 
 It sets the game's own kinematic switch on the item's body, so the recoil impulse moves nothing. A gun and its seated magazine move as one body, which stays held while any of its parts is held, so steady the gun before or after inserting. The bolt's own motion does not depend on the body's. A watch on the item puts it back when it is ever off by more than half a millimeter, and [`ShotReport.MaxDriftMeters`](#shotreportmaxdriftmeters) says how far it went.
+
+### SelfTestArms.Unload
+
+Method.
+
+```csharp
+public IEnumerator Unload(GameObject gun, Action<ActionReport> done);
+```
+
+Takes every round and case out of the gun's chambers, as a hand plucks them out of open barrels or pushes a revolver's ejector rod. The action must be open ([`SelfTestArms.OpenAction`](#selftestarmsopenaction)).
+
+Parameters:
+
+- `gun`: The gun, its action open.
+- `done`: Gets the report, never null: what came out, and what is left.
 
 ## SelfTestExit
 
@@ -1585,6 +1888,7 @@ Options for a self-test suite. All are optional.
 | Member | What it does |
 | --- | --- |
 | [`constructor`](#selftestoptionsconstructor) |  |
+| [`FrameRate`](#selftestoptionsframerate) | The frames a second the game runs at for the whole suite, as a headset paces it, such as 90. Default 0: as the game runs, which on the desktop can be a thousand frames a second. Set it for a suite that works guns by hand: their strikers, hammers, and triggers were made for a headset's pace. The runner turns VSync off and sets the target frame rate when the suite starts, puts both back when it ends, and checks the pace a second in: the suite's first check fails when it is more than 10 % off. |
 | [`StartInHub`](#selftestoptionsstartinhub) | Waits until the player is in the Hub and it settled before the suite starts. Default true. The wait does not count toward [`SelfTestOptions.TimeLimitSeconds`](#selftestoptionstimelimitseconds). |
 | [`TimeLimitSeconds`](#selftestoptionstimelimitseconds) | The longest the whole suite may take, in real seconds. Default 1800. The clock starts when the suite starts: the wait for the Hub before it ([`SelfTestOptions.StartInHub`](#selftestoptionsstartinhub)) does not count. That wait has a limit of its own, 900 seconds, for the Hub and the suite to appear. |
 
@@ -1597,6 +1901,16 @@ public SelfTestOptions();
 ```
 
 Makes one with every property at its default.
+
+### SelfTestOptions.FrameRate
+
+Property.
+
+```csharp
+public int FrameRate { get; set; }
+```
+
+The frames a second the game runs at for the whole suite, as a headset paces it, such as 90. Default 0: as the game runs, which on the desktop can be a thousand frames a second. Set it for a suite that works guns by hand: their strikers, hammers, and triggers were made for a headset's pace. The runner turns VSync off and sets the target frame rate when the suite starts, puts both back when it ends, and checks the pace a second in: the suite's first check fails when it is more than 10 % off.
 
 ### SelfTestOptions.StartInHub
 

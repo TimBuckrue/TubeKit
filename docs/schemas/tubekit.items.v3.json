@@ -398,7 +398,7 @@
         "template": {
           "type": "string",
           "minLength": 1,
-          "description": "A game gun's ID, such as G17Gen3. Its class must be SelfLoadingFirearm."
+          "description": "A game gun's ID, such as G17Gen3, M24A1, or PythonRevolver: a self-loading gun, a pump gun, a bolt action, a break action, a rolling block, or a revolver."
         },
         "parts": { "type": ["array", "null"], "items": { "$ref": "#/$defs/part" } },
         "hideTemplate": {
@@ -454,7 +454,13 @@
             "dustCover",
             "stock",
             "recoilSpring",
-            "extractor"
+            "extractor",
+            "boltHandle",
+            "latch",
+            "ejector",
+            "breechBlock",
+            "cylinder",
+            "crane"
           ]
         },
         "node": { "$ref": "#/$defs/nodeName" },

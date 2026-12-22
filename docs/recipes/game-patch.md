@@ -170,7 +170,7 @@ static class SprinklerPatch
   `TargetMethod: AccessTools.FirstMethod(typeof(...), m => m.Name.Contains("Spin") && m.Name.Contains("g__Helper") &&
   ...)`. An iterator or async method gets a second target after `| MoveNext:` for its real body.
 
-NoEyeRelief patches a local function this way. See [EXAMPLES.md](../EXAMPLES.md).
+ShoulderTweaks patches a local function this way. See [EXAMPLES.md](../EXAMPLES.md).
 
 ## Notes
 
@@ -179,7 +179,7 @@ NoEyeRelief patches a local function this way. See [EXAMPLES.md](../EXAMPLES.md)
 - **Look it up by name, not by type.** `typeof(SomeGameClass)` in a patch class binds the DLL to that class. A string
   name and `AccessTools` keep the check in your hands.
 - **A prefix that skips the game's code** returns `false`. Return `!setting.Value` to skip only while the setting is on.
-  NoEyeRelief does this. See [EXAMPLES.md](../EXAMPLES.md).
+  ShoulderTweaks does this. See [EXAMPLES.md](../EXAMPLES.md).
 - **`TryPatchAll(feature, typeof(PatchClass))`** applies a `[HarmonyPatch]` class the same way, when the target can be
   named in an attribute.
 - **Each feature its own `TryPatch`.** One missing method then turns off one feature, not the whole mod.

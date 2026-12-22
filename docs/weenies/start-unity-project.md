@@ -66,7 +66,7 @@ several mods.
    Unity sets the project up the way the game draws, and makes the sample mod. The TubeKit window opens on
    **Rail Kit**.
 
-   ![The top of the TubeKit window: the profile row marked 1, the line with the RETUBED folder and its Change button marked 2, and the line of the game content list marked 3](img/start-unity-project-checklist.png)
+   ![The top of the TubeKit window: the profile row marked 1, the line RETUBED at C:\RETUBED marked 2, and the line of the game content list marked 3](img/start-unity-project-checklist.png)
 
    The picture shows the window at the end of this page. The profile row (1 in the picture) shows **Rail Kit**. A
    profile is the file that holds one mod: its name, author, version, and its items.

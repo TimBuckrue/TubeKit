@@ -49,6 +49,7 @@ What is the same as making mods for the first game, H3VR, with MeatKit and Other
 | The first game's shader and its packed metal map | URP Lit with ordinary textures. The build converts them. |
 | `FVRFireArm`, `ClosedBoltWeapon`, `Handgun` | **TubeKit Firearm** with a game gun as its **Template** |
 | `FVRFireArmMagazine`, `FVRFireArmRound` | **TubeKit Magazine** and **TubeKit Round**, each with a game item as its **Template** |
+| The hand's place and its pose override on an item | **Shape Hands** on a grab point: the game's own hand, shaped in the Scene view. See [Shape the hand on a prop](hand-shape-prop.md). |
 | Ripping a game gun to line your model up | **Make Sheets**: the Scene view draws the template's parts behind your model |
 | New calibers and magazine types | The profile's **Definitions**, named as `own:<ID>` |
 | The play mode helper | **Test in Game** |
@@ -65,11 +66,17 @@ What is the same as making mods for the first game, H3VR, with MeatKit and Other
 ## Your mods from the first game
 
 **TubeKit > Import > H3VR Mod...** converts a first-game mod into prefabs you can change and ship: props,
-attachments, rounds, magazines, and guns that load themselves. Ship only your own work, or work you have permission
-to share. [Importing an H3VR mod](../UNITY.md#importing-an-h3vr-mod) in TubeKit for Unity's manual explains it.
+attachments, rounds, magazines, and guns, all but lever actions, falling blocks, air guns, and launchers. Ship only
+your own work, or work you have permission
+to share.
+
+1. [Whose work you may ship](convert-whose-work.md): what you may put in a zip, and what TubeKit refuses.
+2. [Open an H3VR mod in Unity](convert-h3vr-mod.md): the import, step by step.
+3. [Converted guns](convert-guns.md): the templates of converted rounds, magazines, and guns.
 
 ## Next
 
 - [Make a Unity project for your mod](start-unity-project.md): your first TubeKit project.
 - [Your first mod, start to finish](start-first-mod.md): one item from Unity to the game.
+- [Open an H3VR mod in Unity](convert-h3vr-mod.md): your first-game mod in your new project.
 - [FROM_MEATKIT.md](../FROM_MEATKIT.md): the full list, with a prop, a rail attachment, and a gun step by step.

@@ -94,6 +94,59 @@ public partial class Range
 }
 ```
 
+A gun that does not load itself is worked as a hand works it. This suite, in the same class, loads the game's M24A1
+bolt action, fires it, and works its bolt after the shot. Add `Mod.SelfTest.Suite("bolt", Bolt);` to `AddSelfTests`
+to run it.
+
+```csharp
+// compile: file range
+using System.Collections;
+using TubeKit;
+using UnityEngine;
+
+public partial class Range
+{
+    IEnumerator Bolt(SelfTestRun run)
+    {
+        run.Stage("loading the Indoor Range", 300);
+        yield return run.LoadLevel(IndoorRange);
+        var arms = run.Arms;
+        string roundId = arms.RoundFor("M24A1");
+        var head = Camera.main != null ? Camera.main.transform : null;
+        Vector3 ahead = head != null ? Vector3.ProjectOnPlane(head.forward, Vector3.up).normalized : Vector3.forward;
+        Vector3 spot = (head != null ? head.position : new Vector3(0f, 1.5f, 0f)) + ahead * 1.0f + Vector3.down * 0.25f;
+        GameObject gun = null;
+        yield return run.Spawn("M24A1", spot, g => gun = g);
+        if (!run.Check("the rifle spawned", gun != null && roundId != null, roundId)) yield break;
+        gun.transform.rotation = Quaternion.LookRotation(ahead, Vector3.up);
+        arms.Steady(gun);
+        run.Check("it is a bolt action", arms.ActionKind(gun) == "boltAction", arms.ActionKind(gun));
+
+        // the bolt up and back, five rounds into its magazine, the bolt forward and down: it feeds the first
+        bool open = false, closed = false, safeOff = false;
+        int loaded = 0;
+        yield return arms.OpenAction(gun, ok => open = ok);
+        yield return arms.LoadRounds(gun, roundId, 5, n => loaded = n);
+        yield return arms.CloseAction(gun, ok => closed = ok);
+        yield return arms.Selector(gun, SelfTestFireMode.Semi, ok => safeOff = ok);
+        run.Check("loaded and closed", open && closed && safeOff && loaded == 5, loaded + " rounds");
+
+        ShotReport shot = null;
+        yield return arms.Fire(gun, 1, r => shot = r);
+        run.Check("one shot", shot.ShotsFired == 1 && shot.MeanVelocity > 0f, shot.ToString());
+        ActionReport worked = null;
+        yield return arms.Cycle(gun, r => worked = r);
+        run.Check("the case leaves and the next round feeds", worked.CasesOut == 1 && worked.Chambered, worked.ToString());
+    }
+}
+```
+
+`LoadRounds` puts loose rounds in one at a time through the game's own loading: into a tube or a bolt action's
+magazine, else into the chambers. `OpenAction`, `CloseAction`, and `Cycle` work the bolt, a pump's fore-end, a break
+action's barrels, a rolling block's block, or a revolver's cylinder. `Cock` thumbs a hammer back, and `Unload` takes
+what is in the open chambers out, as a hand plucks a case from a break action or pushes a revolver's ejector rod.
+`ActionReport` says how many cases and live rounds left the gun, and whether a round is chambered.
+
 ## What you see
 
 The game opens in a window, goes to the Hub, loads the Indoor Range, and fires five shots at the far wall. The mod's
@@ -134,4 +187,13 @@ self-test yourname.range:fire: 14 passed, 0 failed
   is not there on a game build, `Problem` says which, and `run.Arms.Hooks` lists each hook's feature.
 - **A magazine back in.** A magazine just taken out is refused by every well for a moment, as in the game. `Insert`
   waits that out, so `Release`, `Fill`, and `Insert` again tops a gun up to a full magazine and one in the chamber.
+- **Guns that do not load themselves.** A pump gun, a bolt action, a break action, a rolling block, and a revolver
+  fire one shot a pull on a closed action, and then dry until the action is worked with `Cycle`. `Chamber` and `Feed`
+  are for self-loading guns. A pump gun's fore-end is locked while its hammer is cocked: pull the trigger once on the
+  empty chamber first, as a hand presses the release. A revolver fires double action: its hammer stays back only under
+  a thumb, so `Cock` says so for a revolver. `ActionPosition` says how far an action is open, `IsCocked` whether the
+  hammer is back, and `IsChambered` whether a live round is in the chamber, for a check's detail.
+- **A headset's pace.** On the desktop the game can run at a thousand frames a second, and a gun worked by hand was
+  made for a headset's 72 to 120. Give its suite `new SelfTestOptions { FrameRate = 90 }`: the run holds that pace for
+  the suite, puts it back after, and fails the first check when the pace is more than 10 % off.
 - **Only in a self-test.** Outside a self-test run each call does nothing and logs one line.

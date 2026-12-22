@@ -12,9 +12,10 @@ game under them.
 - Its **content** can be carried over: meshes, textures, materials, colliders, mass, names, VendO entries, and
   pictures. TubeKit's converter, `tubekit_py`, reads your mod's bundles as data and writes an **item package**. A short
   TubeKit plugin lists and builds the items.
-- Props and simple rail attachments convert. Rounds, magazines, and self-loading guns convert too, each made from a game
-  item of the same kind, its template: it looks like your mod and works like the template. Sights come later. Code,
-  maps, and Take and Hold content do not convert.
+- Props and simple rail attachments convert. Rounds, magazines, and guns convert too, each made from a game
+  item of the same kind, its template: it looks like your mod and works like the template. A laser, a sight, a scope,
+  or a mount is added by hand with TubeKit's part for it: the converter says which. Code, maps, and Take and Hold
+  content do not convert.
 - You convert **your own mod**, once, on your own PC, and ship the result as a TubeKit mod.
 
 ## In the Unity editor
@@ -46,17 +47,18 @@ does the same from the command line.
 - **Item registration.** Loaders such as OtherLoader write into the first game's item tables. H3VR2 keeps its items in
   another way.
 
-The dependable route is to read the bundles as data and rebuild the content with H3VR2's own parts. F45-Redux does this
-with the first game's levels and flashlights.
+The dependable route is to read the bundles as data and rebuild the content with H3VR2's own parts. TubeKit's
+converter does this.
 
 ## What ports, and when
 
 | | What | In TubeKit |
 | --- | --- | --- |
-| **Converts now** | Meshes, textures, materials (on the game's standard shader), colliders with surfaces, mass, names, VendO entries and pictures, static props, rail attachments without behavior (mounts, covers, dummy parts), foregrips, suppressors as attachments | 0.1: item kinds `prop` and `attachment` |
-| **On a template** | Rounds, magazines, calibers and magazine families of your own, and guns with a self-loading action (handguns with a slide, closed-bolt and open-bolt rifles and submachine guns). See [Rounds, magazines, and guns](#rounds-magazines-and-guns) | 0.2: item kinds `round`, `magazine`, and `firearm_from_template` |
-| **Later** | Bolt actions, break actions, revolvers, pump and lever guns, lights and lasers, reflex sights and scopes, grenades, and melee weapons, each on a game item of the same kind | Planned |
-| **Does not port** | Code mods and Harmony patches, behavior from script libraries and a mod's own scripts, first-game-only actions (launchers, flamethrowers, novelty guns), maps, Take and Hold characters, sosig loadouts tied to Take and Hold, texture replacers, music packs for first-game modes | No |
+| **Converts now** | Meshes, textures, materials (on the game's standard shader), colliders with surfaces, mass, names, VendO entries and pictures, static props, rail attachments without behavior (mounts, covers, dummy parts), rail lights that switch with B or Y, foregrips, suppressors as attachments | 0.1: item kinds `prop` and `attachment` |
+| **On a template** | Rounds, magazines, calibers and magazine families of your own, and guns with a self-loading action (handguns with a slide, closed-bolt and open-bolt rifles and submachine guns). Pump guns, bolt actions, break actions, derringers, rolling blocks, and revolvers too, with their moving parts bound by hand. See [Rounds, magazines, and guns](#rounds-magazines-and-guns) | 0.2: item kinds `round`, `magazine`, and `firearm_from_template` |
+| **By hand** | Lasers, reflex and holographic sights, scopes, and mounts for other attachments: the converter names the TubeKit part to add, and you add it in Unity or in the recipe | 1.0.0: the `laser`, `reflex`, `scope`, and `mount` parts |
+| **Later** | Grenades and melee weapons, each on a game item of the same kind | Planned |
+| **Does not port** | Lever actions, falling blocks, air guns, and other actions the game has no gun of that TubeKit builds on, code mods and Harmony patches, behavior from script libraries and a mod's own scripts, first-game-only actions (launchers, flamethrowers, novelty guns), maps, Take and Hold characters, sosig loadouts tied to Take and Hold, texture replacers, music packs for first-game modes | No |
 
 Code that does not port can be written again for H3VR2. See [Porting code](#porting-code).
 
@@ -218,9 +220,15 @@ action, the fire control, recoil, the sounds, and the effects.
 | A round (`FVRFireArmRound`) | Its caliber (`RoundType`), the live and the spent renderer, the number of projectiles, the spread, and the projectile's mass, size, and base muzzle velocity |
 | A magazine (`FVRFireArmMagazine`) | Its family (`MagazineType`), its caliber, its capacity, its follower, and its display rounds |
 | A gun (`Handgun`, `ClosedBoltWeapon`, `OpenBoltReceiver`) | Its class, its size and fire modes, its caliber and family, the parts its own fields name, its chamber, muzzle, hold point, fore grip, stock point, and rails, and the slide's or bolt's forward and rear stops |
+| A gun that does not load itself (`TubeFedShotgun`, `BoltActionRifle`, `BreakActionWeapon`, `Derringer`, `RollingBlock`, `Revolver`, `SingleActionRevolver`) | Its class, its size, its caliber, its chamber, muzzle, hold point, fore grip, stock point, and rails. Not its moving parts |
 
-Any other gun class, such as a bolt action, a break action, a revolver, or a pump or lever gun, is listed as not
-converted, with the reason. The game has templates only for self-loading guns in this version.
+A pump gun (`TubeFedShotgun`), a bolt action (`BoltActionRifle`), a break action (`BreakActionWeapon`, `Derringer`), a
+rolling block (`RollingBlock`), and a revolver (`Revolver`, `SingleActionRevolver`) convert on a game gun of the same
+action, chosen by its caliber and size. Their look, chamber, muzzle, hold point, stock point, rails, and caliber come
+across. Their moving parts do not: the gun's notes say which to bind, such as the bolt and its handle, and you bind them
+in the recipe's `parts` or with TubeKit Part in Unity. A template that takes no magazine gets no well point. Any other
+gun class, such as a lever action or a falling block, is listed as not converted, with the reason: the game has no gun
+of that action that TubeKit builds on.
 
 ### What it chooses
 
@@ -238,8 +246,8 @@ The converter's tables hold only IDs and plain numbers. They are in `tubekit_py\
 - **Your game's listing.** Give the converter your content listing (`tubekit.py content`) with
   `--content <its folder>`, and it chooses from the guns, magazines, and rounds your game has, so a game update needs
   no new table. A gun the tables do not know is used when you name it.
-- **Guns.** The template is the game's self-loading gun of the same kind (handgun, rifle, submachine gun, or open
-  bolt) that has a drawn part for each of your gun's parts (a hammer, a safety, a selector), then the one that best
+- **Guns.** The template is the game's gun of the same kind (handgun, rifle, submachine gun, open bolt, pump, bolt
+  action, break action, rolling block, or revolver) that has a drawn part for each of your gun's parts (a hammer, a safety, a selector), then the one that best
   matches the caliber, the fit, the fire modes, and the size. A gun of a caliber or a fit other than
   its template's lists its own in `firearm.calibers` and `firearm.fits`.
 

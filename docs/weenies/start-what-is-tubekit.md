@@ -47,7 +47,7 @@ You can use both in one mod.
 
 ## What TubeKit does not do
 
-Some things are not possible yet, such as guns with a bolt you work by hand, and campaigns of your own are built but
+Some things are not possible yet, such as stocks and bipods of your own, and campaigns of your own are built but
 not released. [Not yet](not-yet.md) lists each one, and what to do meanwhile.
 
 ## Next

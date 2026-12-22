@@ -87,7 +87,8 @@ public class FlatRange : BaseUnityPlugin
 }
 ```
 
-Ship `flat_range.png` beside the DLL. List it in `tubekit.json` under `package.files` so the zip has it.
+Ship `flat_range.png` beside the DLL: list it in `tubekit.json` under `bundles`, so `build --install` installs it
+beside the DLL and the zip has it there.
 
 ## What you see
 

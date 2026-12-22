@@ -56,7 +56,7 @@ A made-up pistol, cut down to a few objects:
   "kind": "firearm",
   "name": "Sample Pistol",
   "tubekit": "0.4.0",
-  "retubed": "0.2.15",
+  "retubed": "0.2.20",
   "game": "v000000",
   "unity": "6000.3.3f1",
   "written": "2026-12-16T00:00:00Z",
@@ -76,6 +76,7 @@ A made-up pistol, cut down to a few objects:
   "firearm": {
     "class": "SelfLoadingFirearm",
     "action": "ShortRecoil",
+    "kind": "selfLoading",
     "fireModes": ["SemiAuto", "Safe"],
     "calibers": ["extref://footlong.base/RoundType_Sample9"],
     "fits": ["extref://footlong.base/RC_Magazine_Sample"]
@@ -145,7 +146,9 @@ Fields a reader does not know are ignored, and so are the objects of the other k
 
 `roles` names the object each role of `firearm.parts[].role` finds: `frame`, `slide`, `bolt`, `barrel`, `trigger`,
 `hammer`, `safety`, `selector`, `slideStop`, `magazineCatch`, `chargingHandle`, `dustCover`, `stock`, `recoilSpring`,
-and `extractor`. A role the template does not have is left out. One object may have two roles.
+`extractor`, `boltHandle`, `latch`, `ejector`, `breechBlock`, `cylinder`, and `crane`. Each kind of action has its own
+(see [ITEM_PACKAGE.md](ITEM_PACKAGE.md#a-gun-on-a-template)). A role the template does not have is left out. One object
+may have two roles.
 
 A point:
 
@@ -157,7 +160,9 @@ A point:
 
 A gun's points are `muzzle`, `action` (the chamber), `mainGrip`, `foreGrip`, `stock`, and `rail:<name>` for each
 attachment mount, all bindable, and `well`, the magazine well, which moves with `action` and cannot be bound itself. A
-magazine's and a round's sheets have no points: a magazine's top round is in `magazine.topRound`.
+revolver's `action` is its cylinder's chamber in line with the barrel. A gun of a kind TubeKit does not build on gets
+its objects, no roles or points, and a line in `problems` that says so. A magazine's and a round's sheets have no
+points: a magazine's top round is in `magazine.topRound`.
 
 ### Values
 
@@ -177,11 +182,12 @@ A field that is a factor, such as `round.pressureScale`, multiplies a number of 
 
 | Field | Rule |
 | --- | --- |
-| `class` | The gun's class. A template must be a `SelfLoadingFirearm`. |
-| `action` | The gun's action, or null. |
-| `fireModes` | The gun's firing modes, then its selector's other positions, such as `SemiAuto`, `FullAuto`, and `Safe`. |
+| `class` | The gun's class: `SelfLoadingFirearm`, `BoltActionFirearm`, `BreachLoadingFirearm`, or `Revolver` for a template. |
+| `action` | The gun's action as its definition tags it, such as `ShortRecoil` or `BoltAction`, or null. |
+| `kind` | TubeKit's kind of the gun's action, or null: `selfLoading`, `pump`, `boltAction`, `breakAction`, `rollingBlock`, or `revolver`, which a gun can be built on, or the word for one it cannot, such as `fallingBlock`, `trapdoor`, or `airgun`. A sheet of an older TubeKit has none. |
+| `fireModes` | The gun's firing modes, then its selector's other positions, such as `SemiAuto`, `FullAuto`, and `Safe`. A gun with no selector lists its definition's modes only. |
 | `calibers`, `fits` | The calibers its chamber takes and the magazine fits its well takes, as full content IDs. |
-| `actionMoves` | The paths the `action` point moves by its offset, each with all below it: the chamber, the slide or bolt, the moving barrels, every magazine well with its triggers and releases, and the muzzle with its mount. Only the topmost of them are listed. When the package also has a `muzzle` point, the muzzle and its mount go to that point instead. Default empty. |
+| `actionMoves` | The paths the `action` point moves by its offset, each with all below it: the chamber, the slide or bolt, the moving barrels, every magazine well with its triggers and releases, and the muzzle with its mount. On the other kinds, what [ITEM_PACKAGE.md](ITEM_PACKAGE.md#a-gun-on-a-template) says `action` moves. Only the topmost of them are listed. When the package also has a `muzzle` point, the muzzle and its mount go to that point instead. Default empty. |
 | `muzzleMoves` | The paths the `muzzle` point moves: the muzzle, then its mount. A mount below the muzzle goes with it, and one elsewhere keeps its place against the muzzle. Default empty. |
 
 ### `magazine`

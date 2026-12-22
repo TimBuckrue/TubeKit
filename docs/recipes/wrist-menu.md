@@ -25,7 +25,7 @@ public class Drills : BaseUnityPlugin
         var par = Config.Bind("Drills", "Par", 3f, new ConfigDescription("The par time, in seconds.", new AcceptableValueRange<float>(1f, 10f)));
         var ammo = Config.Bind("Drills", "Free Ammo", false, "Refills the magazine after each drill.");
 
-        // The page is on the VendO's Configure app and on the wrist menu's MODS tab.
+        // The page is on the VendO's ConfiguR app and on the wrist menu's MODS tab.
         var page = mod.Settings.AddPage("Drills");
         page.Toggle(timer, "Shot Timer");
         page.Slider(par, "Par", new SliderOptions { Step = 0.5f, Format = v => v.ToString("0.0") + " s" });
@@ -73,7 +73,7 @@ during a run**. **Drill Setup** is on the VendO only.
   both show the same value.
 - **Pin the menu to drag.** The wrist menu closes when the wrist turns away. Press the menu hand's Primary button to
   pin it in place, then drag a slider. A toggle or a choice is a short slider of its options.
-- **Runs.** Settings show in Facility runs too, since the Configure app on any Facility VendO already allows them.
+- **Runs.** Settings show in Facility runs too, since the ConfiguR app on any Facility VendO already allows them.
   `AllowedIn` locks a row where it does not belong, on the wrist and on the VendO. The value stays as it is.
 - **Sandbox Only.** A wrist button's `SandboxOnly` is true by default, as on the VendO, since a button can spawn or
   change things. `ShowIn` names the places one by one, such as `WristButtonPlaces.Hub` alone.

@@ -4,7 +4,8 @@ How the hands sit and close on an item's grab points, written into an item packa
 hold of the game's N-Star laser, with its fingers closed tighter, and a pistol on the G17 whose grip and trigger press
 are shaped. Every number in `handShapes` is a change, a turn or a move you add to the game's own shape, never a shape.
 The game supplies the hand. The same done in the Unity editor, on the game's hand in the Scene view, is
-[unity-hand-shape.md](unity-hand-shape.md) and [unity-gun-hand-shapes.md](unity-gun-hand-shapes.md).
+[Shape the hand on a prop](../weenies/hand-shape-prop.md) and
+[Shape the hand on a gun](../weenies/hand-shape-gun.md).
 
 The format is in [ITEM_PACKAGE.md](../ITEM_PACKAGE.md#hand-shapes). Start with [item-package.md](item-package.md) if you
 have not loaded a package yet, and [gun-from-template.md](gun-from-template.md) for a gun on a template.

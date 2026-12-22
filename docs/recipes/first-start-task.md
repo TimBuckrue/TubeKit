@@ -5,7 +5,8 @@ writes progress lines to the log, shows a tile in the Hub's sandbox panel, and k
 survives updates. A second copy of the game waits for the first one. A cache that is complete loads at once at the next
 start.
 
-The work here is a Python script run on RETUBED's own Python, the way F45-Redux converts its levels.
+The work here is a Python script run on RETUBED's own Python, the way a mod converts first-game levels on the
+player's PC.
 
 ## The code
 
@@ -117,7 +118,8 @@ if __name__ == "__main__":
 ```
 
 In `tubekit.json`, list the script so the zip has it: `"package": {"name": "Slow_Bake", "files": ["README.md",
-"LICENSE", "tools/bake.py"]}`.
+"LICENSE", "tools/bake.py"]}`. `package.files` go into the zip only: to try the mod with `build --install`, copy the
+folder `tools` beside the installed DLL by hand.
 
 ## What you see
 

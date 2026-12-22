@@ -63,8 +63,8 @@ Different:
 | Secondary objects, spawn-with objects | **Related** |
 | The entry's icon sprite, the Icon Camera | **Icon** in the VendO group, taken with **TubeKit > VendO Picture**. Empty, TubeKit draws one in the game. |
 | The enum picker | The search button beside each ID field |
-| The attachment's mount type enum, Picatinny | **Mounts**: mount type content IDs. Empty means the Picatinny rail. |
-| An enum editor for new mount types | No counterpart. A mount type of your own fits nothing yet. |
+| The attachment's mount type enum, Picatinny | **Mounts**: mount type content IDs, or `own:<ID>` for one of the profile's Mount Types. Empty means the Picatinny rail. |
+| An enum editor for new mount types | The profile's **Mount Types**: each is named `own:<ID>` in Mounts, a **TubeKit Mount**, or a gun's Own Rail. |
 | An enum editor for new calibers and magazine types | The profile's **Definitions**: a caliber or a magazine fit of the mod's own, copied from one of the game's. Items name it as `own:<ID>`. |
 | `FVRFireArm` and its subclass, `ClosedBoltWeapon` or `Handgun` | A **TubeKit Firearm** on the root, with a game gun as its **Template**. The game gun's action, fire control, and feed run as they are. |
 | The gun's moving parts, its slide and bolt transforms, and their points | A **TubeKit Part** on each part of yours that moves, with the **Role** of the template's part it moves with |
@@ -75,7 +75,7 @@ Different:
 | `FVRFirearmAudioSet`, a recoil profile | The template's. **Shot Sound From** takes another game gun's shot, and **Recoil Factor** scales the recoil. |
 | The attachment's root on the mount | A **TubeKit Attach Point** on a child: y out of the rail, z along it, drawn in the Scene view |
 | `FVRFireArmAttachmentSensor` and its trigger | A **TubeKit Mount Sensor** on a child, with a Box Collider |
-| Attachment interface: flashlight, laser, grip, sight | **Kind** in the Attachment settings. A light is a Unity Light with a **TubeKit Toggle** and **TubeKit Show When**. Lasers and sights have no counterpart yet. |
+| Attachment interface: flashlight, laser, grip, sight | **Kind** in the Attachment settings. A light is a Unity Light with a **TubeKit Toggle** and **TubeKit Show When**. A laser is a **TubeKit Laser**, a reflex or holographic sight a **TubeKit Reflex Sight**, and a magnified scope a **TubeKit Scope**. A foregrip's grip copies a game foregrip's. |
 | `AudClipAttach`, `AudClipDettach` | **Attach Sound** and **Detach Sound** on TubeKit Item |
 | `CollisionSound` | **Impact Sound** on TubeKit Item |
 | `AudioEvent` | One audio clip per sound |
@@ -104,7 +104,7 @@ Different:
 | Make an OtherLoader Item with the prefab, the `FVRObject`, and the entry, under an OtherLoader Root on the profile. | Nothing. The prefab is in the profile's Items already. |
 | Set Copy To Profile, press the build button, start the game through the mod manager, find the item. | Press **Test in Game** for the checks and the pictures, then **Build and Install** and **Play** in RETUBED to hold it. |
 
-The [first item recipe](recipes/unity-first-item.md) has the details.
+The beginner's page [A prop from your own model](weenies/item-prop-from-model.md) has the details.
 
 ## A rail attachment, step by step
 
@@ -118,7 +118,7 @@ The [first item recipe](recipes/unity-first-item.md) has the details.
 | Copy a game attachment's hand setup. | The **Grip** child copies the hold of the game's `Laser_Nstar`. Choose another item in **Copy From**. |
 | Build, start, find a gun, try the rail. | **Test in Game** puts it on a rail of a game M4A1, takes a picture of it there, and takes it off again. |
 
-The [rail attachment recipe](recipes/unity-rail-attachment.md) has the details.
+The beginner's page [A rail attachment](weenies/item-rail-attachment.md) has the details.
 
 ## A gun, step by step
 
@@ -139,11 +139,12 @@ template does, because the game's own code runs it. You bring the look and the n
 | Set up the audio set. | The template's sounds. **Shot Sound From** takes another game gun's shot. |
 | Build and fire it in the game to see whether it cycles. | **Test in Game** fires it without hands: three shots out of the muzzle, three cases out, a held pull in automatic, and a picture after the shots. |
 
-What this version does not do: only self-loading guns have templates (no bolt, break, pump, or lever actions, and no
-revolvers), a gun's sounds are the template's or another game gun's, and the game's own saves never hold these items. With
-`[Saves] ModItemsInVault` on, off by default, TubeKit keeps them in files of its own beside the saves. The
-[first gun recipe](recipes/unity-first-gun.md) has the details, and [unity-magazine.md](recipes/unity-magazine.md) and
-[unity-round.md](recipes/unity-round.md) do the same for a magazine and a round.
+What this version does not do: the game has no lever action and no single-action revolver to build on, its falling
+block and trapdoor rifle are refused with a reason, and the game's own saves never hold these items. A gun's own sounds
+come from the profile's **Sound Replacements**, kept to the gun with `own:<ID>`. With
+`[Saves] ModItemsInVault` on, off by default, TubeKit keeps them in files of its own beside the saves.
+[Your first pistol](weenies/gun-first-pistol.md) has the details, and [A magazine](weenies/gun-magazine.md) and
+[A round](weenies/gun-round.md) do the same for a magazine and a round.
 
 ## The hand
 
@@ -173,7 +174,7 @@ item gets.
 
 What comes across: meshes, textures, materials, colliders and their surfaces, mass, names, the VendO entry and its
 picture, and for an attachment its mount type, its sensor, an attach point at the root's origin, its rail footprint,
-and its attach and detach sounds. Your rounds, magazines, and self-loading guns become items on a game template, with
+and its attach and detach sounds. Your rounds, magazines, and guns become items on a game template, with
 your mod's own calibers and fits in the profile's Definitions. A gun's moving parts are bound with **Pivot** on: your
 parts were built about their own pivots, so the template's parts are moved to them. The TubeKit window shows a row per
 converted item, where you choose another template, read the **Hand Work** notes, and **Convert Again**. See
@@ -184,14 +185,14 @@ guns that do not load themselves. The converter's lines in the TubeKit window's 
 
 What to check afterwards: the grab points (add them when Grab Points Copy was empty), Rail Sounds From where it was
 empty, each attach point's gizmo on the rail, the surfaces, the VendO folders, and the Icon, then **Test in Game**. The
-[import recipe](recipes/unity-import-h3vr-mod.md) goes through it, and [PORTING_H3VR.md](PORTING_H3VR.md) has what
+[import tutorial](weenies/convert-h3vr-mod.md) goes through it, and [PORTING_H3VR.md](PORTING_H3VR.md) has what
 ports and when.
 
 ## No counterpart yet
 
-- Guns that do not load themselves: bolt actions, break actions, revolvers, and pump and lever guns.
+- Lever actions, falling blocks, and trapdoor rifles.
 - Sounds of your own on a gun's events.
-- Lasers, sights, and other attachment behavior beyond a light with a switch.
+- Muzzle devices and suppressors of your own, stocks, and bipods.
 - Mount types of your own.
 - Maps and Take and Hold content.
 - Code compiled inside Unity, and script libraries. Your own code is C# built by TubeKit's tools, see

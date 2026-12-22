@@ -108,14 +108,15 @@ public class Targets : BaseUnityPlugin
 }
 ```
 
-Ship `targets_button.png` beside the DLL and list it in `tubekit.json` under `package.files`. A mod made in Unity
+Ship `targets_button.png` beside the DLL: list it in `tubekit.json` under `bundles`, which `build --install` and the
+zip both put beside the DLL. A mod made in Unity
 defines its buttons in the profile instead: see [UNITY.md](../UNITY.md).
 
 ## What you see
 
 In the Hub, the VendO's main page has a **TARGETS** button after the game's own buttons, in orange, with the picture.
 Press it, and a steel plate lands two meters in front of the VendO. In a sandbox level the page also has **TARGET
-SETUP**, which opens the Targets page in the Configure app, **TARGET SHOP**, which opens the Targets folder in the item
+SETUP**, which opens the Targets page in the ConfiguR app, **TARGET SHOP**, which opens the Targets folder in the item
 spawner, and **PLATE**, which opens the plate's page there. Back and Home in the VendO's header return to the main page.
 
 ## Notes

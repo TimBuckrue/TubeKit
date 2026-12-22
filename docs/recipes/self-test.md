@@ -233,5 +233,5 @@ self-test yourname.crates:main: 6 passed, 0 failed
   finds may get the wrong one. Use `run.OpenSettings` and the setting calls above, and check a page through its own
   handle (`page.Status`, `page.ShownIn`).
 
-See [reference/testing.md](../reference/testing.md), and `tools\README.md` in TubeKit's repository for every option of
+See [reference/testing.md](../reference/testing.md), and `tools\README.md` in TubeKit's folder for every option of
 the runner and the results file's fields.

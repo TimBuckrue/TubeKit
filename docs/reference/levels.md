@@ -11,6 +11,7 @@ Sandbox levels in the Hub's panel, built at run time on a game scene. Back to th
 | [`LevelHandle`](#levelhandle) | A level the mod added. |
 | [`LevelBuildContext`](#levelbuildcontext) | What a level's [`LevelDefinition.Build`](#leveldefinitionbuild) routine works with. |
 | [`BaseScene`](#basescene) | The game scene a mod level is built in. The level loads it, keeps its player and managers, and builds on it. |
+| [`LevelPackage`](#levelpackage) | The levels of an item package's `levels.json`, added with [`ModLevels.AddPackage`](#modlevelsaddpackage). A level made in TubeKit for Unity is one of these. |
 | [`LevelSound`](#levelsound) | A level's sound: the gunshot tail, the reverb, and the ambience. The names are the game's own classes, such as "OutsideForest", "Forest", and "Forest1". Null leaves the base scene's. |
 | [`PreparingTile`](#preparingtile) | The placeholder tile in the Hub's sandbox panel while a mod prepares its levels. |
 
@@ -57,6 +58,7 @@ IEnumerator BuildQuarry(LevelBuildContext ctx)
 | [`Current`](#modlevelscurrent) | The mod's level the player is in, or null. |
 | [`Mod`](#modlevelsmod) | The mod this belongs to. |
 | [`Add`](#modlevelsadd) | Adds a level. Adding one with an ID already used by this mod returns that level. Any thread may call this: from another thread, the level is listed at the next frame. |
+| [`AddPackage`](#modlevelsaddpackage) | Adds the levels of an item package: its `levels.json`, as TubeKit for Unity exports a level made in the editor. Each level goes through [`ModLevels.Add`](#modlevelsadd) with a build routine of TubeKit's own, so it is listed, loaded, and left as any level is. Call it on the main thread, after [`ModItems.LoadPackage`](items.md#moditemsloadpackage). |
 | [`ShowPreparingTile`](#modlevelsshowpreparingtile) | Shows one placeholder tile in the Hub's sandbox panel, last in its grid, in the panel's own style, until [`PreparingTile.Remove`](#preparingtileremove). It cannot be selected. Every panel the game builds meanwhile gets one too. Use it while the mod prepares its levels in the background. Any thread may call this. |
 
 ### ModLevels.All
@@ -107,6 +109,34 @@ Returns: The level. Never null.
 
 A definition that is incomplete, or whose content ID or scene ID another level holds, is not listed: its [`LevelHandle.Status`](#levelhandlestatus) is [`FeatureState.Unavailable`](core.md#featurestate-1) with the reason, and one error line in the mod's log says it. TubeKit reads the definition's content ID and scene ID once, here. Name, description, and picture are read again each time the level is listed.
 
+### ModLevels.AddPackage
+
+Method.
+
+```csharp
+public LevelPackage AddPackage(ItemPackage package);
+```
+
+Adds the levels of an item package: its `levels.json`, as TubeKit for Unity exports a level made in the editor. Each level goes through [`ModLevels.Add`](#modlevelsadd) with a build routine of TubeKit's own, so it is listed, loaded, and left as any level is. Call it on the main thread, after [`ModItems.LoadPackage`](items.md#moditemsloadpackage).
+
+Parameters:
+
+- `package`: The item package, with `levels.json` beside its `items.json`.
+
+Returns: The levels read. Never null.
+
+The routine draws the level's nodes with the package's meshes and materials on the game's standard shader, puts every node on the layer the player walks on, gives each collider its surface, and sets the level's sun, sky, ambient light, and fog. It places the player at the level's start and the VendO at the level's VendO place, and widens the area where bullets fly to the level's size. When the player leaves, the sky and that area go back, and every mesh, texture, and material the level made is destroyed with the level.
+
+A file the reader cannot use makes the result unavailable with the reason and one error line. A level with a mistake is left out with one warning line, in [`LevelPackage.Skipped`](#levelpackageskipped). See docs\LEVEL_PACKAGE.md.
+
+Example:
+
+```csharp
+var items = mod.Items.LoadPackage("items");
+var levels = mod.Levels.AddPackage(items);
+if (!levels.Status.IsAvailable) mod.Log.Error("No levels: " + levels.Status.Reason);
+```
+
 ### ModLevels.ShowPreparingTile
 
 Method.
@@ -140,7 +170,7 @@ A new sandbox level. Fill it in and pass it to [`ModLevels.Add`](#modlevelsadd).
 | [`Description`](#leveldefinitiondescription) | The text on the level's own page in the panel. |
 | [`DrawDistance`](#leveldefinitiondrawdistance) | The head camera's far clip in meters. 0 leaves the base scene's. |
 | [`GridDescription`](#leveldefinitiongriddescription) | The short text under the name in the panel's grid. Default "Sandbox Scene", as the game's levels. Null shows [`LevelDefinition.Description`](#leveldefinitiondescription). |
-| [`Id`](#leveldefinitionid) | The mod's own ID for the level, such as "Friendly45_Day". Letters, digits, and underscores. |
+| [`Id`](#leveldefinitionid) | The mod's own ID for the level, such as "RailKit_Range". Letters, digits, and underscores. |
 | [`Name`](#leveldefinitionname) | The level's name in the Hub's panel. |
 | [`OnLeaving`](#leveldefinitiononleaving) | Runs before the player leaves the level, while it still stands. Put back anything global the level changed that outlasts the scene. The scene's lighting is not such a thing: the next scene brings its own. Then TubeKit switches off [`LevelBuildContext.Root`](#levelbuildcontextroot). |
 | [`OnPicked`](#leveldefinitiononpicked) | Runs when the player picks the level, before the scene loads. Start reading files here, on a worker thread. |
@@ -233,7 +263,7 @@ Property.
 public string Id { get; set; }
 ```
 
-The mod's own ID for the level, such as "Friendly45_Day". Letters, digits, and underscores.
+The mod's own ID for the level, such as "RailKit_Range". Letters, digits, and underscores.
 
 ### LevelDefinition.Name
 
@@ -622,6 +652,89 @@ The game scene a mod level is built in. The level loads it, keeps its player and
 | Value | What it means |
 | --- | --- |
 | `IndoorRange = 0` | The game's Indoor Range: a sandbox scene with the player, the VendO, and the sandbox rules. |
+
+## LevelPackage
+
+```csharp
+public sealed class LevelPackage
+```
+
+The levels of an item package's `levels.json`, added with [`ModLevels.AddPackage`](#modlevelsaddpackage). A level made in TubeKit for Unity is one of these.
+
+| Member | What it does |
+| --- | --- |
+| [`Folder`](#levelpackagefolder) | The package's folder. |
+| [`FormatVersion`](#levelpackageformatversion) | The level file format of `levels.json`, or 0 when it was not read. |
+| [`Levels`](#levelpackagelevels) | The levels added, in the file's order. Each one's own [`LevelHandle.Status`](#levelhandlestatus) says whether the Hub lists it. |
+| [`Skipped`](#levelpackageskipped) | The levels left out, each with the reason. The key is the level's ID, or `levels[N]` when it has no usable ID. |
+| [`Status`](#levelpackagestatus) | Available when `levels.json` was read. Otherwise the reason: the item package was not read, the file is missing, it needs a newer TubeKit, or a mistake in its top level. |
+| [`Level`](#levelpackagelevel) | The level with this ID in the file, or null. |
+
+### LevelPackage.Folder
+
+Property.
+
+```csharp
+public string Folder { get; }
+```
+
+The package's folder.
+
+### LevelPackage.FormatVersion
+
+Property.
+
+```csharp
+public int FormatVersion { get; }
+```
+
+The level file format of `levels.json`, or 0 when it was not read.
+
+### LevelPackage.Levels
+
+Property.
+
+```csharp
+public IReadOnlyList<LevelHandle> Levels { get; }
+```
+
+The levels added, in the file's order. Each one's own [`LevelHandle.Status`](#levelhandlestatus) says whether the Hub lists it.
+
+### LevelPackage.Skipped
+
+Property.
+
+```csharp
+public IReadOnlyDictionary<string, string> Skipped { get; }
+```
+
+The levels left out, each with the reason. The key is the level's ID, or `levels[N]` when it has no usable ID.
+
+### LevelPackage.Status
+
+Property.
+
+```csharp
+public Feature Status { get; }
+```
+
+Available when `levels.json` was read. Otherwise the reason: the item package was not read, the file is missing, it needs a newer TubeKit, or a mistake in its top level.
+
+### LevelPackage.Level
+
+Method.
+
+```csharp
+public LevelHandle Level(string id);
+```
+
+The level with this ID in the file, or null.
+
+Parameters:
+
+- `id`: The level's ID, as [`LevelDefinition.Id`](#leveldefinitionid).
+
+Returns: The level, or null when the file has none of that ID or left it out.
 
 ## LevelSound
 

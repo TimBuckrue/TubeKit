@@ -7,7 +7,10 @@ carry. Two loadouts: one of the mod's own with a price in Money, and the game's 
 
 ## The file
 
-`items\campaigns.json`, beside the item package's `items.json` and the pictures:
+`items\campaigns.json`, beside the item package's `items.json` and the pictures. This mod has an item package, for
+its own magazine `Hot9Mag`. A mod without one keeps the same layout, an `items` folder named in `tubekit.json` that
+holds only `campaigns.json` and the pictures, and `tubekit.py package` ships it: see
+[CAMPAIGNS.md, The file](../CAMPAIGNS.md#the-file).
 
 ```json
 {
@@ -61,7 +64,7 @@ using BepInEx;
 using TubeKit;
 
 [BepInPlugin("yourname.habsgauntlet", "Habs Gauntlet", "1.0.0")]
-[BepInDependency(TubeKitInfo.Guid, "0.4.0")]
+[BepInDependency(TubeKitInfo.Guid, "1.0.0")]
 public class HabsGauntlet : BaseUnityPlugin
 {
     void Awake()
@@ -84,7 +87,7 @@ using BepInEx;
 using TubeKit;
 
 [BepInPlugin("yourname.habsgauntletcode", "Habs Gauntlet in Code", "1.0.0")]
-[BepInDependency(TubeKitInfo.Guid, "0.4.0")]
+[BepInDependency(TubeKitInfo.Guid, "1.0.0")]
 public class HabsGauntletCode : BaseUnityPlugin
 {
     void Awake()
@@ -138,6 +141,9 @@ seed box shows that seed and cannot be changed. The Habs stages take the player'
 
 ## Notes
 
+- **TubeKit version.** Campaigns need TubeKit 1.0.0 or newer, so the mod depends on 1.0.0. A stage's `loot` and
+  `enemies` blocks need the release that added them, as [CHANGES.md](../CHANGES.md) lists: depend on that one when the
+  file uses them.
 - **Seeds.** A stage without `seed` is random every run. To fix every stage at once, bake a campaign seed into the
   stages: `python tubekit.py campaigns bake items\campaigns.json --campaign HabsGauntlet --seed random --write`. In
   code, `gauntlet.BakeSeeds(1234)`. A fixed floor holds for one game build, so keep `gameBuild` with the file.
@@ -149,4 +155,5 @@ seed box shows that seed and cannot be changed. The Habs stages take the player'
   statistics or run history, and cannot be saved and quit.
 - **Pictures.** The banner shows whole at 1024 x 228. Without one, the row gets TubeKit's plain banner. A loadout's
   picture is square, 512 x 512.
-- **Loot and enemies** per stage are for a later TubeKit. `loot` and `enemies` blocks are read and left out for now.
+- **Loot and enemies.** A stage's `loot` and `enemies` blocks change what its VendOs and rooms hold and which enemies
+  it spawns: [campaign-loot-and-enemies.md](campaign-loot-and-enemies.md).

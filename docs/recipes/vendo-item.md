@@ -17,7 +17,8 @@ its pictures, or let TubeKit draw one: see [vendo-picture.md](vendo-picture.md).
 
 ## The code
 
-`src\SteelPlate.cs`. Ship `steel_plate.png` beside the DLL and list it in `tubekit.json` under `package.files`.
+`src\SteelPlate.cs`. Ship `steel_plate.png` beside the DLL: list it in `tubekit.json` under `bundles`, which
+`build --install` and the zip both put beside the DLL.
 
 ```csharp
 // compile: file

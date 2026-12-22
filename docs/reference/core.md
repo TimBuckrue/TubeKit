@@ -519,7 +519,7 @@ TubeKit's display name on the Mods page and in the log.
 Field.
 
 ```csharp
-public const string Version = "0.5.0";
+public const string Version = "1.0.0";
 ```
 
 This TubeKit's version, in semantic version form.
@@ -1135,7 +1135,7 @@ Sandbox levels in the Hub's panel.
 Field.
 
 ```csharp
-public const string NotYet = "not implemented yet in TubeKit 0.5.0";
+public const string NotYet = "not implemented yet in TubeKit 1.0.0";
 ```
 
 The reason a module of this build has before it is written.
@@ -1410,7 +1410,7 @@ On RETUBED the values come from `app\release.json` beside the game. Under anothe
 | [`IsRetubed`](#gameinfoisretubed) | True when the game runs under RETUBED (its `app\release.json` was found). |
 | [`PythonPath`](#gameinfopythonpath) | RETUBED's own Python (`app\python\python.exe`). Null when it is not there. |
 | [`RetubedFolder`](#gameinforetubedfolder) | The RETUBED folder, the one with `RETUBED.exe` in it. Null when not under RETUBED. |
-| [`RetubedVersion`](#gameinforetubedversion) | RETUBED's version, such as "0.2.17". Null when not under RETUBED. |
+| [`RetubedVersion`](#gameinforetubedversion) | RETUBED's version, such as "0.2.20". Null when not under RETUBED. |
 | [`Summary`](#gameinfosummary) | One line for the log: RETUBED, the game build, and Unity. |
 | [`UnityVersion`](#gameinfounityversion) | The Unity version the game runs on, such as "6000.3.3f1". |
 | [`RetubedAtLeast`](#gameinforetubedatleast) | True when RETUBED's version is the given one or newer. False when not under RETUBED. |
@@ -1494,7 +1494,7 @@ Property.
 public string RetubedVersion { get; }
 ```
 
-RETUBED's version, such as "0.2.17". Null when not under RETUBED.
+RETUBED's version, such as "0.2.20". Null when not under RETUBED.
 
 ### GameInfo.Summary
 

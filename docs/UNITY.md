@@ -3,7 +3,8 @@
 TubeKit for Unity is a package for the Unity editor that makes RETUBED item mods from prefabs. You set an item up with
 TubeKit's components, and the package checks it, exports it as an [item package](ITEM_PACKAGE.md), and builds,
 installs, tests, and zips the mod with TubeKit's own tools. It also opens an item package, or an H3VR mod through
-TubeKit's converter, as prefabs you can change and ship.
+TubeKit's converter, as prefabs you can change and ship. It also makes sandbox levels from scenes: see
+[Levels](#levels).
 
 Made mods for the first game with MeatKit? Read [FROM_MEATKIT.md](FROM_MEATKIT.md) first. One task at a time is in the
 [recipes](recipes/README.md) whose names start with `unity-`.
@@ -16,7 +17,7 @@ try.
 ## What you need
 
 - Unity 6000.3.3f1. URP 17.3 comes with the project's package list.
-- RETUBED 0.2.15 or newer, set up once, with **Mods on** checked on the Mods page.
+- RETUBED 0.2.20 or newer, set up once, with **Mods on** checked on the Mods page.
 - TubeKit installed on RETUBED's Mods page. Its tools, this package, and this guide come with it, in
   `<RETUBED>\recompdata\mods\BepInEx\plugins\H3VR2-TubeKit`.
 
@@ -109,11 +110,12 @@ TubeKit > Mod Profile**. Its inspector shows the same fields and **Open in TubeK
 | GitHub | Optional. Your repository as `owner/repo`. RETUBED then offers players each newer release there. See [Release your mod so it updates itself](recipes/release.md#release-your-mod-so-it-updates-itself). |
 | Zip Namespace | The zip's first part, such as a team's name. Empty: the author. |
 | Assembly Name | The DLL's name. Empty: the mod's name, in letters and digits. It is also the build folder's name and the install folder of Build and Install. |
-| TubeKit Version | The oldest TubeKit the mod runs on. |
-| RETUBED Version | Optional. The oldest RETUBED the mod runs on, such as `0.2.17`. RETUBED installs no update of the mod that needs a newer one. |
+| TubeKit Version | The oldest TubeKit the mod runs on. When the mod's items need a newer one, the check warns, with a button that sets it. |
+| RETUBED Version | Optional. The oldest RETUBED the mod runs on, such as `0.2.20`. RETUBED installs no update of the mod that needs a newer one. |
 | README | A text asset shipped as `README.md`. Empty: a short one with the name, the description, and the items. |
 | License | A text asset shipped as `LICENSE`. Empty: none is shipped. |
-| Items | The item prefabs. The TubeKit window shows them as its Items list. A mod with sound replacements may have none. |
+| Items | The item prefabs. The TubeKit window shows them as its Items list. A mod with sound replacements or levels may have none. |
+| Levels | The level scenes, each with one TubeKit Level. **Add Scene** adds a line, **New Level** makes one. See [Levels](#levels). |
 | Definitions | Calibers and magazine fits of the mod's own. See [A cartridge of your own](#a-cartridge-of-your-own). |
 | VendO Buttons | Buttons on the VendO's main page, with **Sandbox Only** on each. See [Buttons on the main page](#buttons-on-the-main-page). |
 | Sound Replacements | The game's sounds replaced by yours, everywhere or on some items. See [Sounds of the game replaced](#sounds-of-the-game-replaced). |
@@ -142,10 +144,13 @@ An item is a prefab whose root has a **TubeKit Item**. Everything under the root
 | TubeKit Item on the root | The item: its ID, name, kind, mass, grabbing, attachment settings, sounds, and VendO entry |
 | Each active child GameObject | A part of the item, with its name, position, rotation, and scale |
 | A Mesh Filter and a Mesh Renderer | What the part draws: the mesh, one material per submesh, and Cast Shadows from the renderer |
-| One of Unity's built-in meshes: Cube, Sphere, Capsule, Cylinder, or Quad | The same shape, drawn by the game, with one material and no mesh data in the package |
+| One of the built-in shapes **GameObject > 3D Object** makes: Cube, Sphere, Capsule, Cylinder, or Quad | The same shape, drawn by the game at the editor's size, with one material and no mesh data in the package. Unity's older built-in shapes of other sizes (`Sphere.fbx`, `Capsule.fbx`, `Cylinder.fbx`, reached only from code or an old project) and the Plane are written as the meshes they are |
 | A Box, Sphere, or Capsule Collider, or a convex Mesh Collider | The part's colliders |
 | TubeKit Surface, or the item's Default Surface | The game surface those colliders hit as |
 | A Light of type Spot or Point | A light on the part, shining along its z axis |
+| TubeKit Laser | A laser, the game's own, shining along the part's z axis. See [Lasers](#lasers) |
+| TubeKit Reflex Sight or TubeKit Scope | A sight whose lens the part draws, the game's own. See [Sights and scopes](#sights-and-scopes) |
+| TubeKit Mount | A mount other attachments go on. See [Mounts and mount types](#mounts-and-mount-types) |
 | TubeKit Attach Point | The point that sits on a mount |
 | TubeKit Mount Sensor | The trigger that finds a mount, made of its Box Colliders |
 | TubeKit Toggle on the root | A switch the holding hand flips with a button |
@@ -177,7 +182,8 @@ Rules:
   animators, particle systems, and scripts that are not TubeKit's.
 - **Shared assets are written once.** A mesh, material, or sound used by two parts or two items is in the package once.
 
-A new item starts from **GameObject > TubeKit > Prop**, **Rail Attachment**, or **Rail Light** (also in the Hierarchy's
+A new item starts from **GameObject > TubeKit > Prop**, **Rail Attachment**, **Rail Light**, **Rail Laser**, **Reflex Sight**,
+or **Scope** (also in the Hierarchy's
 right-click menu and under **TubeKit > Create**). With a model selected in the scene, the item is made around it: the
 model goes under a new root with a TubeKit Item, gets a Box Collider when it has no collider, and the mass is guessed
 from its size. For an attachment the root goes to the bottom of the model, where it meets the rail. With nothing
@@ -202,7 +208,7 @@ The inspector shows the fields in groups, only those that apply, and the item's 
 | Sounds | **Impact Sound**. For an attachment also **Attach Sound** and **Detach Sound**. |
 | Attachment | Attachments only. See [Attachments](#attachments). |
 | VendO | See [The VendO](#the-vendo). |
-| Hub and Facility | Rounds, magazines, and guns. See [The Hub and the Facility](#the-hub-and-the-facility). |
+| Hub and Facility | Sells the item in the Hub and the Facility, any kind. See [The Hub and the Facility](#the-hub-and-the-facility). |
 
 The buttons: **Check** runs the item's checks with the game's reader. **Take Picture** opens the VendO picture
 camera. **Add Attach Point** and **Add Mount Sensor** (attachments), **Add Grab Point**, and **Add Toggle** add the part
@@ -316,13 +322,15 @@ Without a mount sensor, the game puts a trigger box at the bottom of the collide
 | Field | What it is |
 | --- | --- |
 | Kind | Other, Laser Light, Optic, Grip, or Muzzle. The game sorts attachments by it. |
-| Mounts | The mount types it fits, as content IDs, such as `extref://footlong.base/1913Rail`. Empty means the Picatinny rail. The search button lists the game's mount types. |
+| Mounts | The mount types it fits, as content IDs, such as `extref://footlong.base/1913Rail`, or `own:<ID>` for one of the profile's Mount Types. Empty means the Picatinny rail. The search button lists the profile's mount types first, then the game's. |
 | Auto Rail Footprint | On: the length it takes on the rail is its drawn length. Off: **Rail From** and **Rail To** set it, in meters along the attach point's z axis. The Scene view draws them as a red line on the rail. |
 | Allow Direct Grab | Its grab points stay usable while it is mounted. |
 | Rail Sounds From | A game item whose rail clicks it uses, such as `Laser_Nstar`. Empty: no clicks. |
 
-A mount of the form `own:<id>` fits nothing yet, as no mod can add a mount type, and the check warns. **Add Attach Point** and **Add Mount
-Sensor** on the item's inspector add both parts. The [rail attachment recipe](recipes/unity-rail-attachment.md) goes
+A mount of the form `own:<ID>` is one of the profile's Mount Types (see [Mounts and mount types](#mounts-and-mount-types)).
+A grab point that copies a game foregrip's grip, such as `Foregrip_KVertForegrip`, makes the attachment a foregrip that
+aims the gun with the second hand, as the game's foregrips do. **Add Attach Point** and **Add Mount
+Sensor** on the item's inspector add both parts. The beginner's page [A rail attachment](weenies/item-rail-attachment.md) goes
 through it.
 
 ## Lights and switches
@@ -347,8 +355,96 @@ and letting go within Max Press flips it.
 on. Its **Toggle Name** field lists the root's toggles. Put it on the beam's part and on a glowing lens. Not on the
 root.
 
-The [rail light recipe](recipes/unity-rail-light.md) puts the three together. The VendO picture shows each toggle in
+The beginner's page [A rail light with a switch](weenies/item-rail-light.md) puts the three together. The VendO picture shows each toggle in
 its starting state, with the item's lights off.
+
+## Lasers
+
+**TubeKit Laser** goes on a part of a prop or an attachment, not on the root. The beam leaves the part's origin along
+its z axis. In the game it is the game's own laser, copied from a game laser: the hand that holds the item by its first
+grab point switches it with B or Y, a dot sits where the beam meets the world, and in pockets and storage it does what
+the game's lasers do. **Add Laser** on the item's inspector adds one at the front of what the item draws. Turn Allow
+Direct Grab off in the Attachment settings, as the Rail Laser starter does: on the game's lasers, a hand on the grip
+of a mounted laser holds the gun and switches the laser, and does not take it off.
+
+| Field | What it is |
+| --- | --- |
+| Copy From | The game laser it copies, such as `Laser_Nstar`: its beam, dot, what the beam stops on, and switch sounds. |
+| Color | Off: the game laser's. On: the beam's and the dot's color. Above 1 is brighter. |
+| Range | Off: the game laser's. On: how far the beam reaches, in meters. |
+| Starts On | The laser is on when the item is built. |
+
+The item needs a grab point, or the laser is left out: the check warns, and **Add Grab Point** adds one. A laser whose
+z axis is more than 5 degrees off the attach point's warns, and **Align With Rail** turns it to the attach point's. A
+toggle on Secondary in the same item flips with the laser, and the check says so. The Scene view draws the beam's
+direction. See the [laser recipe](recipes/unity-laser.md).
+
+## Sights and scopes
+
+A sight is the game's own, copied from a game sight, on a part that draws the lens: a Quad, or a disc of your own, in
+the part's x and y plane, with the part's z axis pointing from the eye to the target. In the game the copied sight's
+lens material replaces the part's. An item has one sight. The Scene view draws the sight's line along the lens's z.
+
+**TubeKit Reflex Sight**, for a reflex or holographic sight: the reticle is drawn far ahead on the sight's line, so it
+stays on the aim point, and the game's sight settings menu sets its color, brightness, and zero.
+
+| Field | What it is |
+| --- | --- |
+| Copy From | The game sight it copies, such as `Reflex_MicroT2`. |
+| Holographic | Game's, On (drawn as a holographic sight), or Off (drawn as a reflex sight). |
+| Distance | Off: the game sight's. On: how far away the reticle is seen, in meters. |
+| Reticle | A picture of the reticle: white where it shows, black or clear elsewhere, the aim point in the middle. Empty: the game sight's reticles. The export writes the mark into both the color and the alpha. |
+| Reticle Size | How wide the whole picture is seen, in degrees. |
+| Colors | The colors the player steps through, the first at the start. Empty: the game sight's. |
+| Brightness | The brightness steps, each above 0. The sight starts at the middle one. Empty: the game sight's. |
+
+**TubeKit Scope**, on the eyepiece: the game's scope camera draws the magnified picture in it, the gun's eye relief
+brings it to the eye, and a hand that twists the ring zooms it. Keep the scope's line high over the rail: the **Scope**
+starter's high mount holds it 75 mm over, clear of a carbine's front sight.
+
+| Field | What it is |
+| --- | --- |
+| Copy From | The game scope it copies, such as `Scope_VRZ_1_6x24mm`, with its zoom ring's hold. |
+| Objective | A part of the item that draws the front lens. Empty: none. |
+| Zoom | Off: the game scope's. On: the Lowest and Highest zoom. |
+| Field Of View | Off: the picture fills the eyepiece as the game scope's. On: what is seen at the lowest zoom, in degrees. |
+| Ring | A part of the item a hand twists to zoom. It turns about its own z axis, and gets a grab point copied from the game scope's ring. Empty: none. |
+| Ring Turn | Off: the game scope's. On: the degrees the ring turns from the lowest zoom to the highest. |
+| Reticle, Reticle Size | As for a reflex sight. Empty: the game scope's reticles. |
+
+The checks name a sight part that draws no mesh, two sights, an Objective or Ring that is not another part of the item,
+a zoom whose lowest is above its highest, a Ring on a scope whose zoom does not change (a note), a reticle picture
+that is not square or not marked Read/Write (a note), and a sight that is turned off the attach point's z axis, with
+**Align With Rail**. See the [reflex sight recipe](recipes/unity-reflex-sight.md) and the
+[scope recipe](recipes/unity-scope.md).
+
+## Mounts and mount types
+
+**TubeKit Mount** goes on a part of a prop or an attachment: a rail other attachments go on, at the part's origin, along
+its z axis, with attachments on its y side, as a gun's rail. An adapter or a riser carries one. **Add Mount** on the
+item's inspector adds one on top of what the item draws.
+
+| Field | What it is |
+| --- | --- |
+| Mount Type | A game mount type's full content ID, or `own:<ID>` for one of the profile's Mount Types. Empty: the Picatinny rail. The search button lists the profile's first. |
+| Length | Meters along z, centered on the part, 0 or more. 0 is one place. |
+
+**Mount Types** on the profile, under Definitions, are mount types of the mod's own, each made from a game mount type's
+fit. The mod's attachments that list one as `own:<ID>` in Mounts fit its mounts of it, its TubeKit Mounts and its guns'
+Own Rails, and nothing else. Another mod's mount type of the same ID is another type.
+
+| Field | What it is |
+| --- | --- |
+| ID | Letters, digits, and underscores, unique among the profile's definitions. Items name it as `own:<ID>`. Keep it between releases. |
+| Name | The name the game shows. |
+| Template | The game mount type it is made from, such as `1913Rail`, which slides and snaps as a Picatinny rail. |
+| Content ID | Only to keep the content ID of an earlier release. Empty: the default. |
+
+An `own:<ID>` the profile does not declare is an error, and **Declare Mount Type** adds it with the Template `1913Rail`.
+A mount type nothing uses is a warning. See the [mount type recipe](recipes/unity-mount-type.md).
+
+A mod with lasers, sights, scopes, mounts, or mount types of its own needs TubeKit 1.0.0 or newer, and the check asks
+for that TubeKit Version on the profile.
 
 ## Grab points
 
@@ -403,7 +499,7 @@ format, and what can and cannot be replaced, are in [SOUNDS.md](SOUNDS.md).
 | Priority | Which of two replacements of the same sound wins when both fit the same way: the higher number. |
 
 The checks name each replacement as `Sound replacement 1 (event:/...)`, under the list. A build reads the written
-`sounds.json` back with TubeKit's own reader. Sound replacements need **TubeKit Version** 0.5.0 or newer, and the check
+`sounds.json` back with TubeKit's own reader. Sound replacements need **TubeKit Version** 1.0.0 or newer, and the check
 warns until it is.
 
 ## Rounds, magazines, and guns
@@ -417,14 +513,15 @@ hold, and the physics. You bring the look and the numbers. A value you leave off
 | --- | --- | --- | --- |
 | A round | TubeKit Round | A game round, such as `Round_9x19mm_FMJ_115gr` | **GameObject > TubeKit > Round** |
 | A magazine | TubeKit Magazine | A game magazine, such as `GPistol_9mm_17rd_Magazine` | **GameObject > TubeKit > Magazine** |
-| A gun | TubeKit Firearm | A game gun of class `SelfLoadingFirearm`, such as `G17Gen3` or `M4A1` | **GameObject > TubeKit > Pistol**, **Rifle** |
+| A gun | TubeKit Firearm | A game gun: a self-loading gun such as `G17Gen3` or `M4A1`, a pump gun (`Model37`), a bolt action (`M24A1`), a break action (`ThrowbackSingleShotgun_12Gauge`), a rolling block (`RollingBlockRifle8x50`), or a revolver (`PythonRevolver`) | **GameObject > TubeKit > Pistol**, **Rifle** |
 
 The component goes beside TubeKit Item and decides the kind: TubeKit Item's Kind is not used. TubeKit Item keeps
 **ID**, **Display Name**, **Content ID**, **Default Surface**, and the VendO group. The mass is on the kind's component.
 Drag, gravity, grabbing, toggles, grab points, and attach points are the template's, and the check warns about any of
 yours that is left out. The profile's **TubeKit Version** must be 0.2.0 or newer: the check warns, and a starter or an
 item added to the profile raises it. Top Steps, Own Rail, and Well Entry need 0.3.0 or newer, and the check warns
-about those too.
+about those too. A gun on a kind of action that does not load itself needs 1.0.0 or newer: the check warns, with
+**Set TubeKit Version to 1.0.0**.
 
 The starters build in the template's frame with sizes that work in the game:
 
@@ -485,7 +582,7 @@ submesh, or one of Unity's built-in meshes, and one material.
 | Own Projectile | On: a projectile of its own, with Mass, Diameter, Length, Damage Scale, and Drag Scale. Off: the template's. |
 | In Loot | The round may turn up as loot. |
 
-The [round recipe](recipes/unity-round.md) goes through it.
+[A round](weenies/gun-round.md) goes through it, step by step.
 
 ### A magazine
 
@@ -508,13 +605,25 @@ template's top round, feed, and grab points are used.
 | Calibers | The calibers it takes: `template`, `own:<ID>`, or a game caliber's ID. Empty: the template's. |
 | In Loot | The magazine may turn up as loot. |
 
-The [magazine recipe](recipes/unity-magazine.md) goes through it.
+[A magazine](weenies/gun-magazine.md) goes through it, step by step.
 
 ### A gun
 
 TubeKit Firearm. The root is the template's root: build the model in the template's frame, so the grip, the well, and
-the chamber line up with the template's. The template must be a `SelfLoadingFirearm`: a handgun with a slide, a
-closed-bolt rifle or submachine gun, or a blowback gun. It takes the template's magazines and rounds.
+the chamber line up with the template's. It takes the template's magazines and rounds. The template is a game gun of
+one of these kinds of action, and the template's sheet says which (its `kind`):
+
+| Kind | Game guns | How a hand works it |
+| --- | --- | --- |
+| Self-loading | `G17Gen3`, `M1911A1`, `M4A1`, `AKM`, `SCARL`, `P90_USG`, `SterlingMk4`, and the other `SelfLoadingFirearm`s | It loads itself from its magazine as it fires |
+| Pump | `Model37`, `Model37_Extended`, `Model37_Stakeout` | The fore-end back and forward between shots. Shells go into its tube |
+| Bolt action | `M24A1` (its own magazine), `M24A2` (a magazine of its own fit), `Mosin9130` (stripper clips) | The bolt up, back, forward, and down between shots |
+| Break action | `ThrowbackSingleShotgun_12Gauge`, `CoachGun12g` (two barrels), `ContenderG2`, the derringers | The barrels broken open to load and to take the cases out |
+| Rolling block | `RollingBlockRifle8x50`, `RollingBlockCreedmoor`, `RollingBlock1867Pistol` | The hammer cocked, the block rolled back to load, and forward again |
+| Revolver | `PythonRevolver`, `Model442Revolver` | The cylinder swung out to load and to push the cases out |
+
+The game has no lever action and no single-action revolver to build on. Its falling block (`MartiniHenry`) and trapdoor
+rifle (`Trapdoor1884`) are not templates in this version: the check warns about them.
 
 | Field | What it is |
 | --- | --- |
@@ -522,7 +631,7 @@ closed-bolt rifle or submachine gun, or a blowback gun. It takes the template's 
 | Mass | The gun's mass in kilograms. |
 | Hide Template | All (every renderer of the template), Bound (only the parts a part of yours is bound to), or Listed, with **Hide Template Names**. |
 | Colliders | Auto, Nodes, or Template, as for a magazine. Your colliders move with the part they are bound to. |
-| Slide Travel | Meters: how far the slide or carrier is drawn to move. The simulated travel stays the template's. |
+| Slide Travel | Meters: how far the slide or carrier is drawn to move. The simulated travel stays the template's. Only for a self-loading or pump gun: on another kind the check warns, with **Turn Slide Travel off**. |
 | Recoil Factor | A factor on the template's recoil. |
 | Inaccuracy MOA | The gun's inaccuracy. |
 | Shot Sound From | A game gun whose shot sound it uses. Empty: the template's. |
@@ -535,20 +644,34 @@ the frame.
 
 | Field | What it is |
 | --- | --- |
-| Role | Frame, Slide, Bolt, Barrel, Trigger, Hammer, Safety, Selector, Slide Stop, Magazine Catch, Charging Handle, Dust Cover, Stock, Recoil Spring, or Extractor: TubeKit finds the template's object for it. A role the template does not have is skipped with a warning. Object Name: the template's object named below. |
+| Role | The part of the template it is drawn as, from the roles of the template's kind in the table below: TubeKit finds the template's object for it. A role the template does not have is skipped with a warning, and with a sheet the check names it. Object Name: the template's object named below. |
 | Object Name | For Object Name: the template's object, such as `G17Gen3_Slide`. With a sheet, the search button lists them. |
-| Pivot | Off: the part turns about the template's own pivot. Leave it off for a model built on the template's layout. On: the template's part is first moved to this node's origin, so it turns where your model has it. Turn it on for a trigger, a hammer, or a lever of a layout of your own. Not shown for Slide, Bolt, and Barrel, which the Action point places. With a sheet, a line says how far the template's pivot is from the node while Pivot is off. |
+| Pivot | Off: the part turns about the template's own pivot. Leave it off for a model built on the template's layout. On: the template's part is first moved to this node's origin, so it turns where your model has it. Turn it on for a trigger, a hammer, or a lever of a layout of your own. Not shown for Slide, Bolt, Barrel, Breech Block, Cylinder, and Crane, which the Action point places or which hold the action's parts. The check warns when it is on for one of them, with **Turn Pivot off**. With a sheet, a line says how far the template's pivot is from the node while Pivot is off. |
+
+The roles of each kind:
+
+| Kind | Roles |
+| --- | --- |
+| Self-loading, pump | Frame, Slide (a pump's fore-end and carrier), Bolt, Barrel, Trigger, Hammer, Safety, Selector, Slide Stop, Magazine Catch, Charging Handle, Dust Cover, Stock, Recoil Spring, Extractor |
+| Bolt action | Frame, Bolt (it slides), Bolt Handle (when it turns apart from the bolt), Trigger, Hammer (the cocking piece), Safety, Magazine Catch, Stock |
+| Break action | Frame, Barrel (the barrels on their hinge), Latch (the top lever), Ejector, Trigger, Hammer (the first hammer), Safety, Stock |
+| Rolling block | Frame, Breech Block, Ejector, Trigger, Hammer, Safety, Stock |
+| Revolver | Frame, Cylinder (it turns with every shot), Crane (it swings the cylinder out), Latch, Ejector (the rod), Trigger, Hammer, Stock |
+
+A part of yours bound to a moving part keeps its place against that part as it moves: under the barrels it breaks open
+with them, under the cylinder it turns and swings out with it. A part with no role, such as a second hammer, is bound by
+Object Name.
 
 **TubeKit Point** on an empty child moves a point of the template there: its position and axes are the point.
 
 | Role | What moves to it |
 | --- | --- |
-| Muzzle | The muzzle and its mount, +z along the bore. |
-| Action | The chamber. The slide or bolt, the barrel, and the well move with it by the same offset, so the template's magazines still feed. |
+| Muzzle | The muzzle and its mount, +z along the bore. The mount keeps its place against the muzzle as the template has it, so a flash hider or a suppressor ends at the point as on the game's gun. |
+| Action | The chamber. The slide or bolt, the barrel, and the well move with it by the same offset, so the template's magazines still feed. On a bolt action the bolt, its magazine, and its clip guide move with it. On a break action the chambers move in the barrels. On a rolling block the block and its ejector move with it. On a revolver it is the chamber in line with the barrel, and the cylinder with its crane and its speedloader place moves with it. |
 | Main Grip, Fore Grip | The template's grab point of that meaning. |
 | Stock | The template's stock point. |
 | Rail | The template's attachment mount named in **Rail Name**. With **Own Rail** on, a rail of the gun's own instead, which the template does not have. |
-| Well | The magazine well: where the magazine's root sits when it is in, turned as this point. |
+| Well | The magazine well: where the magazine's root sits when it is in, turned as this point. Only on a gun that takes a magazine, such as `M24A2`. |
 | Well Entry | Where the magazine's root is as it starts into the well. It slides from here to the Well point, turned as the well, so the line between them is the well's path and its length. The Scene view draws the path, with a tick every 10 mm, its length, and its angle from the well's y axis, while either point is selected. A converted gun gets it from the first game's magazine eject point. |
 
 **Own Rail** makes the point a rail the game builds on the gun: its middle at the point, along its z axis, attachments on
@@ -562,7 +685,10 @@ See [ITEM_PACKAGE.md](ITEM_PACKAGE.md#rails-of-a-guns-own).
 One child may hold several points. TubeKit Firearm's inspector lists the parts and points under **Parts and Points**,
 each a line that selects it, and **Add Point** adds a Muzzle point, at the template's muzzle when there is a sheet.
 
-The [first gun recipe](recipes/unity-first-gun.md) goes through it.
+[Your first pistol](weenies/gun-first-pistol.md) goes through it, step by step, and a page for each other kind:
+[a rifle](weenies/gun-rifle.md), [a pump shotgun](weenies/gun-pump.md), [a bolt-action rifle](weenies/gun-bolt-action.md),
+[a break-action shotgun](weenies/gun-break-action.md), [a rolling-block rifle](weenies/gun-rolling-block.md), and
+[a revolver](weenies/gun-revolver.md). [Parts and points](weenies/gun-parts-and-points.md) lists every role and point.
 
 ### A cartridge of your own
 
@@ -578,12 +704,16 @@ guns refuse them, and the mod's gun refuses the game's. Add one to the profile's
 | Content ID | Only to keep the content ID of an earlier release. |
 
 Then the round's **Caliber**, the magazine's **Fit** and **Calibers**, and the gun's **Calibers** and **Fits** name it.
-A definition nothing in the mod uses is a warning. The [own cartridge recipe](recipes/unity-own-cartridge.md) goes
+A definition nothing in the mod uses is a warning. [A cartridge of your own](weenies/gun-own-cartridge.md) goes
 through it.
 
 ### What this version does not do
 
-- Only self-loading guns have templates. Bolt actions, break actions, revolvers, and pump and lever guns do not.
+- The game has no lever action and no single-action revolver, so neither has a template. Its falling block
+  (`MartiniHenry`) and trapdoor rifle (`Trapdoor1884`) are not templates in this version.
+- A gun of another kind than self-loading or pump has no drawn slide travel, and its action moves as the template's: a
+  bolt's throw, a hinge's angle, a cylinder's turn, and a crane's swing are the template's. The hinge of a break action
+  stays where the template has it.
 - A gun's sounds are the template's, or the shot sound of another game gun. Sounds of your own on the gun come from
   the profile's **Sound Replacements**, kept to the gun with `own:<ID>`, not from a field of the gun. See
   [Sounds of the game replaced](#sounds-of-the-game-replaced).
@@ -600,9 +730,10 @@ hand model, in the Scene view. The package holds only what you changed. The game
 
 It works on every grab point TubeKit builds: a TubeKit Grab Point on a prop or an attachment, and the template's grab
 points of a round, a magazine, or a gun. Hand shapes need TubeKit 0.2.0 or newer, so set the profile's **TubeKit
-Version** to 0.2.0. An older TubeKit builds the items with the game's hands.
+Version** to 0.2.0. An older TubeKit builds the items with the game's hands. The build warns while it is older.
 
-The [prop recipe](recipes/unity-hand-shape.md) and the [gun recipe](recipes/unity-gun-hand-shapes.md) go through it.
+The tutorials [Shape the hand on a prop](weenies/hand-shape-prop.md) and
+[Shape the hand on a gun](weenies/hand-shape-gun.md) go through it.
 
 ### Read the hands from your game
 
@@ -734,8 +865,8 @@ The VendO group of TubeKit Item:
 
 Game folders and items have search buttons. The line under the list says where the item will be listed, such as
 "Listed in Tools and Toys in sandbox levels.", and names a folder the game does not have. An empty list means Tools and
-Toys. The VendOs of sandbox levels list every listed item. The Hub's VendO and the Facility's list only a round, a
-magazine, or a gun the Hub and Facility group sells, and the line then adds where, such as ", and in the Hub and the
+Toys. The VendOs of sandbox levels list every listed item. The Hub's VendO and the Facility's list only an item the
+Hub and Facility group sells, and the line then adds where, such as ", and in the Hub and the
 Facility from level 2". The forms are the ones
 [vendo-folders.md](recipes/vendo-folders.md) explains.
 
@@ -769,27 +900,154 @@ Buttons need the profile's **TubeKit Version** at 0.3.0 or newer, and the check 
 lists only unlocked items, so an item or a folder of mod items opens empty there. Keep Sandbox Only
 checked for those. No button ever shows on the Hub's onboarding VendO. The buttons are made by generated code only.
 With Own Source, add them in your code with `mod.Vendo.AddButton`, as [vendo-button.md](recipes/vendo-button.md)
-shows. A button that runs code of its own needs Own Source too.
+shows. A button that runs code of its own needs Own Source too. **Test in Game** looks for the buttons in the Hub and
+in the Indoor Range, and presses each, as [Test in Game](#test-in-game) says.
 
 ### The Hub and the Facility
 
-The Hub and Facility group of TubeKit Item sells a round, a magazine, or a gun in the Hub's VendO and in the VendOs of
-Facility runs. It writes the item's `hub` part and makes the package format 5 (see
+The Hub and Facility group of TubeKit Item sells the item in the Hub's VendO and in the VendOs of Facility runs: a
+prop, an attachment, a round, a magazine, or a gun. It writes the item's `hub` part and makes the package format 5 (see
 [ITEM_PACKAGE.md](ITEM_PACKAGE.md#the-hub-and-the-facility)).
 
 | Field | What it is |
 | --- | --- |
 | In The Hub And Facility | Off, the default: the item is in the sandbox VendOs only. On: sold in the Hub and the Facility. It needs Listed in the VendO group. |
-| Meat, Mustard, Metal | The price, 0 to 30000 each. A box left off is the template's. All three on at 0 is free. |
+| Meat, Mustard, Metal | The price, 0 to 30000 each. A box left off says `template's` on a round, a magazine, or a gun, and `0` on a prop or an attachment, which needs one on at least. All three on at 0 is free. |
 | Unlock By Level, Unlock Level | The player level, 1 to 30, from which every VendO that charges lists the item. 1 is from the start. Off: no level unlock. |
 | Chip Levels | The campaign's Facility levels whose VendOs can carry the item on a chip. All six is written as `all`. Nothing: no chip. |
 | Chip Chance | The chance that one VendO of those levels carries it, 0.01 to 1. |
 
 Under the price a line says what the RecyclR pays back, by the game's rule: "Recycles for 8, 2, 9 at the start and 30,
-7, 35 at the last upgrade" for a price of 60, 15, 70. There is no recycle value to set. With a box left off the line
-says the template's price applies. Props and attachments are not sold yet: the check warns and leaves the part out. The
-player's TubeKit sells the item only with `[Saves] ModItemsInVault` on. The profile's **TubeKit Version** must be
-0.4.0 or newer, and the check warns until it is.
+7, 35 at the last upgrade" for a price of 60, 15, 70. There is no recycle value to set. On a round, a magazine, or a
+gun with a box left off the line says the template's price applies. A prop or an attachment with all three off is an
+error, with the fix **Turn on the three prices**, and In The Hub And Facility with Listed off is an error, with the fix
+**Turn on Listed**. A price below 0 or above 30000 is an error with a fix that sets it to the nearest it may be. The
+profile's **TubeKit Version** must be 0.4.0 or newer, and 1.0.0 or newer for a prop or an attachment, which older
+TubeKits keep sandbox only. The check warns until it is, with **Set TubeKit Version to 1.0.0** for a prop or an
+attachment.
+
+What a player keeps depends on `[Saves] ModItemsInVault` in their `BepInEx\config\retubed.tubekit.cfg`, off by
+default. Off: the item is sandbox only, nothing of it is sold, and nothing of it is kept after a level change or a
+restart. On: it is sold as set here, and TubeKit keeps every mod item the player has, props and attachments included,
+in its own files beside the game's saves: in the hands, the pockets and quick belt, the InVentO, the vault, and on a
+gun's rail, across a level change, a Facility run, and a restart.
+
+## Levels
+
+A level is a scene: a new level in the Hub's sandbox panel, made of your models or Unity's shapes, with no code. The
+game loads the Indoor Range for it, switches the Indoor Range's walls, lights, and decoration off, and builds your
+scene there, while the view is black. The player, the VendO, and the game's systems stay. One project holds items and
+levels, and one profile ships both.
+
+**TubeKit > Create > Level** makes a level to start from: a scene in the `Levels` folder beside the profile open in the
+TubeKit window, added to that profile's **Levels** list and opened. It holds a floor, a concrete wall, a steel wall, a
+pillar, a sun, the player's start, and the VendO's place, of Unity's shapes with URP Lit materials saved beside the
+scene. With no profile open, you choose a folder. **New Level** under the profile's Levels list does the same.
+
+| In the scene | In the game |
+| --- | --- |
+| TubeKit Level, on any GameObject, one per scene | The level: its name, picture, sky, light, fog, sound, and default surface |
+| TubeKit Player Start | Where the player stands when the level loads, facing its blue arrow, and where the game's reset puts them |
+| TubeKit VendO Place | Where the VendO stands, its screen facing the blue arrow |
+| Each active GameObject with a mesh, a collider, or a light, and the GameObjects above it | A part of the level, with its name, position, rotation, and scale |
+| A Mesh Filter and a Mesh Renderer | What the part draws: the mesh and one material per submesh, by the rules of [Materials and textures](#materials-and-textures). Unity's built-in shapes are drawn by the game's own |
+| A Box, Sphere, Capsule, or Mesh Collider | A collider the player stands on and bullets hit. A Mesh Collider may be convex or not |
+| TubeKit Surface, or the level's Default Surface | The game surface those colliders hit as: bullet impacts, holes, and their sounds |
+| A Light of type Directional | The level's sun. One per level |
+| A Light of type Point or Spot | A light of the level |
+
+**GameObject > TubeKit > Player Start** and **VendO Place** add the two markers. The Scene view draws the player at 1.8
+m and the VendO at its size, each with its arrow.
+
+Rules:
+
+- **Every part is on the layer the player walks on.** The export puts each part on the game's Environment layer, so
+  Unity's layers in the scene do not matter.
+- **Inactive GameObjects and GameObjects tagged `EditorOnly` are left out**, with everything under them. So are
+  GameObjects with nothing to draw, collide, or shine below them.
+- **Shared assets are written once.** A mesh or material used by a level and by an item is in the package once.
+- **Left out, with one note per level:** rigidbodies, cameras, audio sources, animators, particle systems, light probe
+  groups, reflection probes, and scripts that are not TubeKit's.
+
+### TubeKit Level
+
+The inspector shows the fields in groups, the level's buttons, and its problems at the bottom. A change shows the
+level's ambient light and fog in the Scene view.
+
+| Group | Fields |
+| --- | --- |
+| Identity | **ID**: letters, digits, and underscores, unique in the mod. Keep it between releases: vault scenes saved in the level name it. **Display Name**: the name in the Hub's panel. **Description**: the level's own page in the panel. **Grid Description**: the short text under the name, `Sandbox Scene` as the game's levels. **Picture**: a PNG or JPG, about twice as wide as high. **Content ID** and **Scene ID**: only to keep those of an earlier release. |
+| Sky and Light | **Sky**: Base Scene (the Indoor Range's) or Color, with **Sky Color**. **Ambient**: Base Scene or Color, with its **Color** and **Intensity** (0 to 8): the light from every side, on the level, the player's hands, and every item. **Fog**: Base Scene, None, or Fog, with its **Color** and **Density** (0.005 hides things about 250 m away). |
+| Surfaces | **Default Surface**: the game surface of every collider without a TubeKit Surface, such as `Concrete_Solid`. Its search button lists the game's surfaces, as a TubeKit Surface's does. |
+| Game | **Draw Distance** in meters (0 leaves the Indoor Range's). **Return To Hub** in the pause menu. **Gunshot Tail**, **Reverb**, and **Ambience**: the game's sound class names, such as `OutsideForest`, `Forest`, and `Forest1`, or `None` for no ambience. Empty leaves the Indoor Range's. |
+
+The buttons: **Check** runs the level's checks again. **Take Picture** makes the picture from the Scene view as it looks
+now, 512 x 256, with the level's sky behind, saves it beside the scene as `<scene> Picture.png`, and sets it.
+
+### The level's checks
+
+They run in the TubeKit Level's inspector while the scene is open, and with every **Check**, **Build**, and **Test in
+Game** for each scene of the profile's Levels list. A scene that is not open is opened beside the others for the
+export and closed again. A scene with changes that are not saved is exported as it is, with a warning and **Save the
+scene**.
+
+| The check | Level | Fix |
+| --- | --- | --- |
+| No TubeKit Level in the scene, or more than one | Error | **Add a TubeKit Level** |
+| No ID, an ID with other characters, no name | Error | **Make an ID from the name**, **Fix the ID**, **Use the scene's name** |
+| A content ID or scene ID that is not valid, or the Indoor Range's scene ID | Error | |
+| No TubeKit Player Start, or more than one | Error | **Add a player start** |
+| No collider of the level below the start, from 3 m above it to 20 m below | Error | **Add a floor under the start** |
+| The start more than 0.5 m above the floor | Warning | |
+| No TubeKit VendO Place: the VendO stands where the Indoor Range has it | Warning | **Add a VendO place** |
+| More than one VendO place, or a tilted one | Error, Warning | |
+| A material on a shader the export does not know | Error | |
+| A Skinned Mesh Renderer, a Terrain, a Wheel or Terrain Collider | Error | |
+| A collider marked Is Trigger | Warning | |
+| Colliders with no surface: bullets hit them as the game's default | Warning | **Use Concrete_Solid as the default** |
+| More than one directional light | Error | |
+| An area light, or a light set to Baked | Error | **Set to Realtime** for a Baked light |
+| A Mixed light: the game uses its real-time part only | Warning | **Set to Realtime** |
+| More than 24 point and spot lights: the game draws at most 32 at once, and keeps 8 for its own (muzzle flashes, lights on carried items, the VendO) | Warning | |
+| A light with shadows: the game draws none of a level's lights | Note | |
+| Objects with baked lightmaps: the game does not load them | Warning | |
+| No sun and little ambient light: the level is dark | Warning | |
+| More than 3,000,000 triangles, or more than 256 MB of meshes | Warning | |
+| More than 2 GB of meshes, the most an item package holds | Error | |
+| A collider more than 5 km from the scene's middle | Warning | |
+| No picture | Warning | **Take Picture** |
+| A picture that is not a PNG or JPG file | Error | |
+| Two levels of the profile with one ID | Error | |
+| The profile's TubeKit Version below 1.0.0 | Warning | |
+
+Then TubeKit's own level reader reads what the export wrote, as the game does, and its messages start with `The game
+cannot read the levels.`, `The game leaves this level out.`, or `The game's check:`.
+
+### How a level is shipped
+
+The export writes the level into the mod's item package, beside the items: its meshes into `meshes.bin`, its materials
+and textures into `items.json` and `tex`, its picture into `levels\<ID>.png`, and the level itself into `levels.json`.
+[LEVEL_PACKAGE.md](LEVEL_PACKAGE.md) describes the file. There is no asset bundle: the game draws a level with its own
+shaders, as it draws an item, so a level never draws pink and does not depend on the Unity version that built it. A mod
+of levels alone has an `items.json` with no item in it.
+
+The generated plugin adds the levels with `mod.Levels.AddPackage`. With Own Source, call it yourself after
+`mod.Items.LoadPackage("items")`. Levels need TubeKit 1.0.0 or newer: set the profile's **TubeKit Version** to 1.0.0.
+
+In the game, the level's sky is one color behind everything, and its ambient light also lights the items, the player's
+hands, and the VendO. A collider on a surface the game does not have is one warning in the log, and hits as the game's
+default. Bullets fly over the whole level and 50 m around it. When the player leaves, everything the level made is
+destroyed after the Hub has loaded.
+
+### What a level cannot have yet
+
+- Baked lighting: lightmaps, light probes, and reflection probes. The level is lit in real time by its lights and its
+  ambient light. Shiny metal reflects nothing of the level and looks darker than in Unity.
+- Shadows of its lights. The game's shaders have no shadow pass for them.
+- Enemies, navigation for them, targets, and spawners.
+- Scripted events, moving or animated parts, triggers, doors, and sounds of its own.
+- Water, decals, terrain, particle systems, and skinned meshes.
+- A sky other than one color, and a base scene other than the Indoor Range.
 
 ## Checks
 
@@ -830,8 +1088,18 @@ upside down.
 starts in a window, without sound, with a new save folder and only TubeKit and this mod. Your own mods, settings, and
 saves stay as they are. It goes to the Hub, runs the test, and quits.
 
-With Generated code, the build holds a test suite named `items`. It starts in the Hub with the hand shapes, then runs
-in the Indoor Range. It checks that:
+With Generated code, the build holds a test suite named `items`. It starts in the Hub with the levels and the hand
+shapes, then runs in the Indoor Range. When the mod has [levels](#levels), first, for each level:
+
+- TubeKit's levels work on this game build, the levels were read, and no level was left out
+- the level is listed, and the Hub's sandbox panel shows it with its name, and its picture when it has one
+- it loads and is built. When it is not, the check names the reason, such as no ground under the start
+- the player stands on the level's ground, and still stands there a second later
+- the VendO stands on the level
+- its picture from the player's head is not black, and one more looks at the sky
+- leaving goes back to the Hub, the level is taken down, and nothing of it is left
+
+Then it checks that:
 
 - TubeKit's items work on this game build, and the item package was read with no item left out
 - TubeKit makes rounds, magazines, and guns on this game build, when the mod has them (the features `Items.Rounds`,
@@ -848,7 +1116,11 @@ When the mod has [hand shapes](#hand-shapes), in the Hub:
 - each state that hand has changes of its own in is held at 1, and one more picture from the hand's side shows the
   hand
 
-Then, in the Indoor Range, for every item the VendO lists:
+When the profile has [VendO buttons](#buttons-on-the-main-page), in the Hub: a button with Sandbox Only unchecked is on
+the VendO's main page, and one with it checked is not.
+
+Then, in the Indoor Range, every button is on the VendO's main page, and a press, as a hand presses it, does what the
+button says and shows the item spawner. Then, for every item the VendO lists:
 
 - the item is in the VendO's list
 - it spawns as the VendO spawns it, and a prop or an attachment is a TubeKit item in the level
@@ -864,9 +1136,18 @@ the player:
 - **A gun** gets a magazine it takes and a round that magazine holds: the mod's own first, else the game's. Filled,
   seated, and chambered, three pulls must fire three shots out of the muzzle, eject three cases, and leave the gun where
   it was. A gun with an automatic mode then fires one short held pull, which must fire more than one shot.
+- **A gun that does not load itself** (a pump gun, a bolt action, a break action, a rolling block, or a revolver) is
+  worked as a hand works it. It gets a round it chambers, and a box magazine when it takes one. Loose rounds go in with
+  its action open, the action is closed, a break action's or a rolling block's hammer is cocked by the test (a bolt or a
+  pump cocks its own, and a revolver fires double action), and one pull must fire one shot. Then the action is worked: the
+  spent case must leave the gun, thrown out or taken out as a hand does, and a bolt or a pump must feed the next round.
+  This part runs at 90 frames a second at most, as a headset does: such a hammer fires only when one frame carries it
+  the last of its fall, which a desktop's faster frames can miss. A slower PC is left at its own pace.
 - **A magazine**, filled, must hold its capacity, seat and lock in a gun that takes it (the mod's own first), feed two
   shots, and come out again.
-- **A round** is fired from a gun of its caliber, the mod's own first. A projectile must leave faster than 0 m/s. With
+- **A round** is loaded into a magazine of a gun of its caliber, the mod's own first, and the box of what the magazine
+  draws of it must be within 1.5 mm of its template round's in a magazine of the same gun (`Arms.DrawnRounds`). It is
+  fired from that gun. A projectile must leave faster than 0 m/s. With
   Velocity or Velocity Scale on, the template round is fired from the same gun as the base, and the round's muzzle
   velocity must be within 5 % of the base times Velocity Scale, or times Velocity over the template's base velocity.
 - A gun with a magazine fit of the mod's own is fired with the mod's own magazine, and a gun with a caliber of the mod's own with the mod's own round.
@@ -887,6 +1168,8 @@ picture that cannot be taken is a line in the log, not a failed check. A hand's 
 | `items_<ID>_mounted.png` | An attachment on the rail |
 | `items_<ID>_<toggle>_on.png` | While that toggle is on |
 | `items_<ID>_fired.png` | A gun after its shots, from its right side |
+| `items_levels_<level ID>_view.png` | A level, from the player's head at its start |
+| `items_levels_<level ID>_sky.png` | A level's sky, from the start |
 
 In a hand's picture name, every character of the grab point and the state but letters, digits, and `-` is `_`, so the
 G17's main grip of a gun `Pistol` gives `items_Pistol__MainGrip_right_from_right.png`.
@@ -898,9 +1181,11 @@ The test shows that each item is built, draws, lies still, fits a rail, switches
 sit on it. How it feels in the hand needs a headset: **Build and Install**, then press **Play** in RETUBED.
 
 The test's code is in the build folder's `src`: `SelfTestItems.cs`, `SelfTestGuns.cs` for rounds, magazines, and guns,
-and `SelfTestHands.cs` for hand shapes, with the list of the mod's shaped grips at its top. Read it to learn the test
-calls, as [firearm-test.md](recipes/firearm-test.md) and [hand-shape-test.md](recipes/hand-shape-test.md) explain them.
-It is written again at every build.
+`SelfTestLevels.cs` for levels, and `SelfTestHands.cs` for hand shapes, with the list of the mod's shaped grips at its
+top, each written only for a mod that has those. Read it to learn the test calls, as
+[firearm-test.md](recipes/firearm-test.md) and [hand-shape-test.md](recipes/hand-shape-test.md) explain them. It is written
+again at every build. The plugin, `Plugin.cs`, names levels and sound replacements only for a mod that has them, so a mod
+without them loads on an older TubeKit, down to the profile's **TubeKit Version**.
 
 ## Your own code
 
@@ -1013,8 +1298,10 @@ What to add or check by hand afterwards:
 - **The VendO folders**, the description, and the Icon. Take a new picture when the first game's one looks wrong.
 - **Lights and switches.** A first-game flashlight comes across as a plain attachment. Add the light, the toggle, and
   Show When yourself.
+- **Lasers, sights, and mounts.** A first-game laser, sight, or mount for other attachments comes across as a plain
+  part, and the converter's line names it. Add a TubeKit Laser, TubeKit Reflex Sight, TubeKit Scope, or TubeKit Mount.
 
-The [import recipe](recipes/unity-import-h3vr-mod.md) goes through it.
+The tutorial [Open an H3VR mod in Unity](weenies/convert-h3vr-mod.md) goes through it.
 
 ## Several mods in one project
 
@@ -1046,13 +1333,17 @@ set up with `-tubekitSetup`, and tested this way passes with its three sample it
 
 ## What is not supported yet
 
-- Guns that do not load themselves. See [What this version does not do](#what-this-version-does-not-do).
-- Lasers, sights, and other working parts of an attachment beyond a light and its switch.
-- Mount types of your own. `own:<id>` mounts fit nothing yet.
-- Levels made in the editor. Levels are built in code, see [sandbox-level.md](recipes/sandbox-level.md).
+- Lever actions, single-action revolvers, falling blocks, and trapdoor rifles. See [What this version does not do](#what-this-version-does-not-do).
+- Muzzle devices and suppressors of your own, stocks, and bipods. Lasers, sights, scopes, foregrips, and mounts are
+  supported: see [Lasers](#lasers), [Sights and scopes](#sights-and-scopes), and
+  [Mounts and mount types](#mounts-and-mount-types).
+- Baked lighting, enemies, scripted events, and moving parts in a level. See [What a level cannot have yet](#what-a-level-cannot-have-yet).
+- A campaign editor. A campaign of your own is written in `campaigns.json` or in code: see
+  [CAMPAIGNS.md](CAMPAIGNS.md).
 - Mod code compiled inside Unity. Own Source is compiled by TubeKit's tools.
 - Trying an item in Unity's play mode. Use **Test in Game**.
 - Skinned meshes, animations, particle systems, and audio sources on an item.
+- A toggle's state in saves. A kept light comes back with its switch as the item starts.
 - New hand states and finger tracking. See [Hand shapes](#what-this-version-does-not-do-1).
 - Shaders other than URP Lit, Simple Lit, Unlit, and TubeKit/Item Preview.
 
@@ -1070,7 +1361,7 @@ set up with `-tubekitSetup`, and tested this way passes with its three sample it
 | `Build stopped: N errors. Fix them and try again.`, or the same with `Build and Install`, `Make Zip`, or `Test in Game` | Fix the errors in the Problems list. A click selects the object. |
 | `The scene copy of <prefab> has changes its prefab does not have. Only the prefab goes into the mod.` | Press **Apply to Prefab** to keep the changes, or **Revert** to drop them. |
 | `The game from <RETUBED> is running (process N). Close it, then ... again.` | Close the game. |
-| `Another copy of this mod is installed (...). BepInEx would load both.` | Remove the other copy on the Mods page. See the two install folders under [The TubeKit window](#the-tubekit-window). |
+| `Another copy of this mod is installed (...). BepInEx would load both.` | On the Mods page, select the other copy and press **Uninstall** beside it. See the two install folders under [The TubeKit window](#the-tubekit-window). |
 | `BepInEx is not in <RETUBED> ...` | Check **Mods on** on the Mods page. |
 | `No zip can be made with the name "...".` | Use only the letters A to Z, digits, and spaces in the profile's Mod Name. |
 | `The description is empty.` | Write one sentence in Description. Make Zip needs it. |

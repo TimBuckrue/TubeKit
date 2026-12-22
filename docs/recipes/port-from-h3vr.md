@@ -2,7 +2,7 @@
 
 Some content may not be shared: the first game's own levels and items belong to its makers. A mod then ships no
 content at all. It ships a conversion script, and at first start TubeKit runs it in the background on the player's own
-copy of H3VR. The result is an item package in the mod's cache, which the mod lists in the VendO. F45-Redux brings the
+copy of H3VR. The result is an item package in the mod's cache, which the mod lists in the VendO. A mod can bring the
 first game's levels and flashlights this way.
 
 For your own first-game mod, convert on your own PC and ship the result instead. See

@@ -29,12 +29,13 @@ Set the version in `tubekit.json`. It is the one place the version lives: the bu
 - `namespace`, when given, is the zip name's first part and the start of its plugins folder, such as a team's name:
   `"namespace": "H3VR2"` makes `H3VR2-My_Mod-1.1.0.zip`. Without it, `author` is used. The Mods page still shows
   `author` as the mod's author.
-- `package.files` lists extra files to ship, such as scripts and pictures. `bundles` lists asset bundles. `items` names
-  an item package folder.
+- `package.files` lists extra files for the zip, such as scripts and the README, kept in their folders. `build
+  --install` does not install them. `bundles` lists files that go beside the DLL, in the zip and at `build --install`,
+  such as asset bundles and pictures the code reads. `items` names an item package folder, shipped whole in both.
 - `github`, when given, is your GitHub repository as `owner/repo`, such as `"github": "yourname/MyMod"`. It goes into
   the zip's manifest, and RETUBED then offers players each newer release there. See
   [Release your mod so it updates itself](#release-your-mod-so-it-updates-itself).
-- `retubedVersion`, when given, is the oldest RETUBED the mod works with, such as `"retubedVersion": "0.2.17"`. It
+- `retubedVersion`, when given, is the oldest RETUBED the mod works with, such as `"retubedVersion": "0.2.20"`. It
   goes into the manifest as `retubed`. RETUBED then installs no update from GitHub that needs a newer RETUBED, and a
   hand install says that RETUBED needs updating.
 
@@ -101,10 +102,24 @@ name, and GUID from release to release. A prerelease is never offered, so use on
 guide, [Updates from GitHub](https://github.com/TimBuckrue/RETUBED/blob/main/docs/MODDING.md#updates-from-github),
 has every check.
 
+## List it in the Mod browser
+
+RETUBED 0.2.20 and newer have a **Mod browser** on the Mods page: a list of mods that installs one with a click. The
+list is [RETUBED-Mods](https://github.com/TimBuckrue/RETUBED-Mods). It names your own GitHub release and pins its zip,
+and never holds the zip itself.
+
+1. Release the mod on your own GitHub repository, as above.
+2. Submit it as RETUBED-Mods' front page says: a pull request that adds one file, `mods/<your guid>.json`, or an issue.
+3. A person reviews it. Once it is added, players find it in the **Mod browser**.
+
+The Mod browser installs what a mod needs first only when that is in the list too. While TubeKit is not in the list, a
+player who has not installed TubeKit is told that your mod needs it, and installs TubeKit from its zip first.
+
 ## What players do
 
 1. Install TubeKit on the Mods page, once.
-2. Drop your zip on the Mods page. It installs into `BepInEx\plugins\yourname-My_Mod`.
+2. Drop your zip on the Mods page, or press **Install from PC** and choose it. A listed mod installs from the **Mod
+   browser** instead. It installs into `BepInEx\plugins\yourname-My_Mod`.
 3. Press **Play**.
 
 A zip installed over an older version with the same GUID replaces it. Settings in `BepInEx\config` stay.

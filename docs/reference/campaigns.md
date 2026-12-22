@@ -10,13 +10,21 @@ Custom Facility campaigns on the Hub's Facility panel, after the game's own. Bac
 | [`CampaignDefinition`](#campaigndefinition) | A custom Facility campaign: a row on the Hub's Facility panel after the game's own, its loadouts with an entry price, and its stages in order. Add it with [`ModCampaigns.Add`](#modcampaignsadd), or write it in `campaigns.json` and read that with [`ModCampaigns.LoadFile`](#modcampaignsloadfile). |
 | [`CampaignHandle`](#campaignhandle) | A campaign the mod added: its definition, its content ID, and whether it is on the Hub's panel. |
 | [`CampaignLoadout`](#campaignloadout) | A loadout of a campaign: one of the game's ([`CampaignLoadout.Game`](#campaignloadoutgame)), or the campaign's own with its items. The items come in the first stage's container, as the game's loadouts do. |
-| [`CampaignStage`](#campaignstage) | One stage of a campaign: a level, how the player may leave it, and its seed. |
+| [`CampaignStage`](#campaignstage) | One stage of a campaign: a level, how the player may leave it, its seed, and what its floors hold. |
+| [`StageLoot`](#stageloot) | What a stage's floors can hold: the stage's own loot table, made from the game's table for the stage's level ([`StageLoot.FromGame`](#stagelootfromgame)) or from nothing, for the VendOs and the rooms alike. The game's own tables never change: TubeKit hands the level generator a table of its own while the stage generates. The `loot` block of `campaigns.json` in code (docs\CAMPAIGNS.md, "Loot"). |
+| [`StageEnemies`](#stageenemies) | Which enemies a stage's floors spawn, each setting starting from the level's own. The game's assets never change: TubeKit hands the level generator groups of its own while the stage generates. The `enemies` block of `campaigns.json` in code (docs\CAMPAIGNS.md, "Enemies"). |
 | [`CampaignRun`](#campaignrun) | A run of a campaign, as its hooks see it. |
 | [`CampaignDifficulty`](#campaigndifficulty) | The damage settings of a campaign's runs: the game's three presets. |
 | [`ExtractRule`](#extractrule) | What a stage's extraction room lets the player take home. |
 | [`Keycard`](#keycard) | The game's key cards. |
 | [`KeycardDoor`](#keycarddoor) | A stage's key card door: the stage it leads to, and the card that opens it. |
 | [`LoadoutItem`](#loadoutitem) | An item of a loadout, given [`LoadoutItem.Count`](#loadoutitemcount) times. |
+| [`LootEntry`](#lootentry) | An entry of a stage's loot table: one item ([`LootEntry.Item`](#lootentryitem)), one of a weighted list of items ([`LootEntry.Items`](#lootentryitems)), or a game loot asset ([`LootEntry.Loot`](#lootentryloot)) with an item source of the game's ([`LootEntry.ItemSource`](#lootentryitemsource)) or a list of items ([`LootEntry.Items`](#lootentryitems)). |
+| [`LootPlaces`](#lootplaces) | The place words of a loot entry, as campaigns.json writes them. |
+| [`LootPreset`](#lootpreset) | A change by loot class to the game's entries of a stage's loot table. |
+| [`LootRule`](#lootrule) | Matches entries of the game's loot table: by [`LootRule.Loot`](#lootruleloot), and by [`LootRule.ItemSource`](#lootruleitemsource) and [`LootRule.Places`](#lootruleplaces) when they are set. |
+| [`SosigSwap`](#sosigswap) | A Sosig type a stage spawns as one of others, picked by weight. |
+| [`WeightedId`](#weightedid) | An item, encounter, or Sosig profile by name, with a weight. |
 
 ## ModCampaigns
 
@@ -499,16 +507,18 @@ Returns: The loadout.
 public sealed class CampaignStage
 ```
 
-One stage of a campaign: a level, how the player may leave it, and its seed.
+One stage of a campaign: a level, how the player may leave it, its seed, and what its floors hold.
 
 | Member | What it does |
 | --- | --- |
 | [`constructor`](#campaignstageconstructor) |  |
+| [`Enemies`](#campaignstageenemies) | Which enemies the stage spawns. Null: the game's enemies for the level. |
 | [`Extract`](#campaignstageextract) | What the extraction room lets the player take home. |
 | [`KeycardDoor`](#campaignstagekeycarddoor) | The key card door's destination and card, on the five levels whose extraction room has one. Null: no door. |
 | [`Label`](#campaignstagelabel) | The label on the title card and on the exit signs. Null: the campaign's name and the stage number. |
 | [`Level`](#campaignstagelevel) | The stage's one level. Setting it replaces [`CampaignStage.Levels`](#campaignstagelevels). |
 | [`Levels`](#campaignstagelevels) | The stage's level by asset name ([`FacilityLevels`](vendo.md#facilitylevels)), or several for a random pick each run, with equal chances. |
+| [`Loot`](#campaignstageloot) | What the stage's VendOs and rooms can hold. Null: the game's loot for the level. |
 | [`Next`](#campaignstagenext) | The stage the next level exit leads to: a later stage number, or [`CampaignStage.End`](#campaignstageend). Null: the following stage, and the end for the last. |
 | [`Seed`](#campaignstageseed) | The stage's seed, 0 to 2147483646: the same floor, loot, enemies, and weather every run, for one game build. Null: random every run. |
 | [`End`](#campaignstageend) | The value of [`CampaignStage.Next`](#campaignstagenext) that ends the run there. |
@@ -522,6 +532,16 @@ public CampaignStage();
 ```
 
 Makes one with every property at its default.
+
+### CampaignStage.Enemies
+
+Property.
+
+```csharp
+public StageEnemies Enemies { get; set; }
+```
+
+Which enemies the stage spawns. Null: the game's enemies for the level.
 
 ### CampaignStage.Extract
 
@@ -573,6 +593,16 @@ public IList<string> Levels { get; }
 
 The stage's level by asset name ([`FacilityLevels`](vendo.md#facilitylevels)), or several for a random pick each run, with equal chances.
 
+### CampaignStage.Loot
+
+Property.
+
+```csharp
+public StageLoot Loot { get; set; }
+```
+
+What the stage's VendOs and rooms can hold. Null: the game's loot for the level.
+
 ### CampaignStage.Next
 
 Property.
@@ -602,6 +632,332 @@ public const int End = 0;
 ```
 
 The value of [`CampaignStage.Next`](#campaignstagenext) that ends the run there.
+
+## StageLoot
+
+```csharp
+public sealed class StageLoot
+```
+
+What a stage's floors can hold: the stage's own loot table, made from the game's table for the stage's level ([`StageLoot.FromGame`](#stagelootfromgame)) or from nothing, for the VendOs and the rooms alike. The game's own tables never change: TubeKit hands the level generator a table of its own while the stage generates. The `loot` block of `campaigns.json` in code (docs\CAMPAIGNS.md, "Loot").
+
+The steps run in this order: the game's entries (or none), the weather's own loot, [`StageLoot.Presets`](#stagelootpresets), [`StageLoot.Remove`](#stagelootremove), [`StageLoot.Weights`](#stagelootweights), then [`StageLoot.Add`](#stagelootadd). Game assets are named by asset name, content path, or content ID. A mod item is `own:<id>` or another mod's content ID, and needs `[Saves] ModItemsInVault`, as every mod item in the Facility does.
+
+Example:
+
+```csharp
+var loot = new StageLoot { FromGame = true, TotalBudgetTimes = 1.2 };
+loot.Presets.Add(LootPreset.MoreAmmo);
+loot.Remove.Add(new LootRule { Loot = "LP_FIrearmBase_2-6_Sparse", ItemSource = "LF_Revolvers" });
+var hot9 = new LootEntry { Loot = "LP_FIrearmBase_2-6_Sparse", Weight = 1.5 };
+hot9.Places.Add(LootPlaces.VendO);
+hot9.Items.Add(WeightedId.Of("own:Hot9", 2));
+hot9.Items.Add(WeightedId.Of("G17Gen3"));
+loot.Add.Add(hot9);
+stage.Loot = loot;
+```
+
+| Member | What it does |
+| --- | --- |
+| [`constructor`](#stagelootconstructor) |  |
+| [`Add`](#stagelootadd) | The entries of the stage's own. |
+| [`FromGame`](#stagelootfromgame) | True (the default): start from the game's loot table for the stage's level. False: from no entry. |
+| [`PerRollBudget`](#stagelootperrollbudget) | The budget of one roll, 1 to 1000000. Null: the game table's, times [`StageLoot.PerRollBudgetTimes`](#stagelootperrollbudgettimes). |
+| [`PerRollBudgetTimes`](#stagelootperrollbudgettimes) | A multiplier on the game table's budget of one roll, above 0 and up to 100. Not with [`StageLoot.PerRollBudget`](#stagelootperrollbudget). |
+| [`Presets`](#stagelootpresets) | Changes by loot class, applied to the game's entries before [`StageLoot.Remove`](#stagelootremove). |
+| [`Remove`](#stagelootremove) | The game's entries to take out. Each rule takes out every entry it matches. |
+| [`TotalBudget`](#stageloottotalbudget) | The level's whole budget, 0 to 1000000. Null: the game table's, times [`StageLoot.TotalBudgetTimes`](#stageloottotalbudgettimes). |
+| [`TotalBudgetTimes`](#stageloottotalbudgettimes) | A multiplier on the game table's whole budget, above 0 and up to 100. Not with [`StageLoot.TotalBudget`](#stageloottotalbudget). |
+| [`WeatherLoot`](#stagelootweatherloot) | True (the default): the run's weather adds its own loot, as the game's does (cryo grenades, gas masks). |
+| [`Weights`](#stagelootweights) | The game's entries to give a new weight. Each rule sets [`LootRule.Weight`](#lootruleweight) on every entry it matches. |
+
+### StageLoot.constructor
+
+Constructor.
+
+```csharp
+public StageLoot();
+```
+
+Makes one with every property at its default.
+
+### StageLoot.Add
+
+Property.
+
+```csharp
+public IList<LootEntry> Add { get; }
+```
+
+The entries of the stage's own.
+
+### StageLoot.FromGame
+
+Property.
+
+```csharp
+public bool FromGame { get; set; }
+```
+
+True (the default): start from the game's loot table for the stage's level. False: from no entry.
+
+### StageLoot.PerRollBudget
+
+Property.
+
+```csharp
+public int? PerRollBudget { get; set; }
+```
+
+The budget of one roll, 1 to 1000000. Null: the game table's, times [`StageLoot.PerRollBudgetTimes`](#stagelootperrollbudgettimes).
+
+### StageLoot.PerRollBudgetTimes
+
+Property.
+
+```csharp
+public double? PerRollBudgetTimes { get; set; }
+```
+
+A multiplier on the game table's budget of one roll, above 0 and up to 100. Not with [`StageLoot.PerRollBudget`](#stagelootperrollbudget).
+
+### StageLoot.Presets
+
+Property.
+
+```csharp
+public IList<LootPreset> Presets { get; }
+```
+
+Changes by loot class, applied to the game's entries before [`StageLoot.Remove`](#stagelootremove).
+
+### StageLoot.Remove
+
+Property.
+
+```csharp
+public IList<LootRule> Remove { get; }
+```
+
+The game's entries to take out. Each rule takes out every entry it matches.
+
+### StageLoot.TotalBudget
+
+Property.
+
+```csharp
+public int? TotalBudget { get; set; }
+```
+
+The level's whole budget, 0 to 1000000. Null: the game table's, times [`StageLoot.TotalBudgetTimes`](#stageloottotalbudgettimes).
+
+### StageLoot.TotalBudgetTimes
+
+Property.
+
+```csharp
+public double? TotalBudgetTimes { get; set; }
+```
+
+A multiplier on the game table's whole budget, above 0 and up to 100. Not with [`StageLoot.TotalBudget`](#stageloottotalbudget).
+
+### StageLoot.WeatherLoot
+
+Property.
+
+```csharp
+public bool WeatherLoot { get; set; }
+```
+
+True (the default): the run's weather adds its own loot, as the game's does (cryo grenades, gas masks).
+
+### StageLoot.Weights
+
+Property.
+
+```csharp
+public IList<LootRule> Weights { get; }
+```
+
+The game's entries to give a new weight. Each rule sets [`LootRule.Weight`](#lootruleweight) on every entry it matches.
+
+## StageEnemies
+
+```csharp
+public sealed class StageEnemies
+```
+
+Which enemies a stage's floors spawn, each setting starting from the level's own. The game's assets never change: TubeKit hands the level generator groups of its own while the stage generates. The `enemies` block of `campaigns.json` in code (docs\CAMPAIGNS.md, "Enemies").
+
+Rooms and halls are the level's own encounter groups (Habs has two of each, and a setting applies to both). Encounters, Sosig profiles, and profile pools are the game's, by asset name, content path, or content ID.
+
+Example:
+
+```csharp
+var enemies = new StageEnemies { CountTimes = 1.25, Repopulate = false };
+enemies.RoomEncounters.Add(WeightedId.Of("EE_Bunker_GreyDogLargeMix"));
+var swap = new SosigSwap { From = "SProfile_Greydog_Basic_Melee" };
+swap.To.Add(WeightedId.Of("SProfile_Greydog_Fast"));
+enemies.Replace.Add(swap);
+stage.Enemies = enemies;
+```
+
+| Member | What it does |
+| --- | --- |
+| [`constructor`](#stageenemiesconstructor) |  |
+| [`AlertFirst`](#stageenemiesalertfirst) | How many Sosigs the first alert calls in, 0 to 10. Null: the level's. |
+| [`AlertPool`](#stageenemiesalertpool) | The game's Sosig profile pool that alerts call in. Null: the level's. |
+| [`Boss`](#stageenemiesboss) | False: no boss squad (Warehouses only, whose boss carries the WRH key card). Null or true: the level's. |
+| [`Civilians`](#stageenemiescivilians) | False: no civilians. Null or true: the level's. |
+| [`CountTimes`](#stageenemiescounttimes) | A multiplier, 0 to 10, on the room chance (at most 1) and the hall density. Null: 1. |
+| [`HallDensity`](#stageenemieshalldensity) | Hall patrols per hall tile, 0 to 10. Null: the level's. |
+| [`HallEncounters`](#stageenemieshallencounters) | The hall patrols' encounters with weights (1 to 32), in place of the level's. Empty: the level's. |
+| [`HallMax`](#stageenemieshallmax) | The most patrols in a patrol hall, 0 to 20. Null: the level's. |
+| [`HallMin`](#stageenemieshallmin) | The fewest patrols in a patrol hall, 0 to 20. Null: the level's. |
+| [`Replace`](#stageenemiesreplace) | Sosig types the rooms and halls spawn as others, and those repopulation brings back. |
+| [`Repopulate`](#stageenemiesrepopulate) | False: repopulation is off. Null or true: the level's. |
+| [`RoomChance`](#stageenemiesroomchance) | The chance that a room spawns an encounter, 0 to 1. Null: the level's. |
+| [`RoomEncounters`](#stageenemiesroomencounters) | The rooms' encounters with weights (1 to 32), in place of the level's. Empty: the level's. |
+
+### StageEnemies.constructor
+
+Constructor.
+
+```csharp
+public StageEnemies();
+```
+
+Makes one with every property at its default.
+
+### StageEnemies.AlertFirst
+
+Property.
+
+```csharp
+public int? AlertFirst { get; set; }
+```
+
+How many Sosigs the first alert calls in, 0 to 10. Null: the level's.
+
+### StageEnemies.AlertPool
+
+Property.
+
+```csharp
+public string AlertPool { get; set; }
+```
+
+The game's Sosig profile pool that alerts call in. Null: the level's.
+
+### StageEnemies.Boss
+
+Property.
+
+```csharp
+public bool? Boss { get; set; }
+```
+
+False: no boss squad (Warehouses only, whose boss carries the WRH key card). Null or true: the level's.
+
+### StageEnemies.Civilians
+
+Property.
+
+```csharp
+public bool? Civilians { get; set; }
+```
+
+False: no civilians. Null or true: the level's.
+
+### StageEnemies.CountTimes
+
+Property.
+
+```csharp
+public double? CountTimes { get; set; }
+```
+
+A multiplier, 0 to 10, on the room chance (at most 1) and the hall density. Null: 1.
+
+### StageEnemies.HallDensity
+
+Property.
+
+```csharp
+public double? HallDensity { get; set; }
+```
+
+Hall patrols per hall tile, 0 to 10. Null: the level's.
+
+### StageEnemies.HallEncounters
+
+Property.
+
+```csharp
+public IList<WeightedId> HallEncounters { get; }
+```
+
+The hall patrols' encounters with weights (1 to 32), in place of the level's. Empty: the level's.
+
+### StageEnemies.HallMax
+
+Property.
+
+```csharp
+public int? HallMax { get; set; }
+```
+
+The most patrols in a patrol hall, 0 to 20. Null: the level's.
+
+### StageEnemies.HallMin
+
+Property.
+
+```csharp
+public int? HallMin { get; set; }
+```
+
+The fewest patrols in a patrol hall, 0 to 20. Null: the level's.
+
+### StageEnemies.Replace
+
+Property.
+
+```csharp
+public IList<SosigSwap> Replace { get; }
+```
+
+Sosig types the rooms and halls spawn as others, and those repopulation brings back.
+
+### StageEnemies.Repopulate
+
+Property.
+
+```csharp
+public bool? Repopulate { get; set; }
+```
+
+False: repopulation is off. Null or true: the level's.
+
+### StageEnemies.RoomChance
+
+Property.
+
+```csharp
+public double? RoomChance { get; set; }
+```
+
+The chance that a room spawns an encounter, 0 to 1. Null: the level's.
+
+### StageEnemies.RoomEncounters
+
+Property.
+
+```csharp
+public IList<WeightedId> RoomEncounters { get; }
+```
+
+The rooms' encounters with weights (1 to 32), in place of the level's. Empty: the level's.
 
 ## CampaignRun
 
@@ -873,3 +1229,490 @@ Parameters:
 - `count`: How many, 1 to 99.
 
 Returns: The item.
+
+## LootEntry
+
+```csharp
+public sealed class LootEntry
+```
+
+An entry of a stage's loot table: one item ([`LootEntry.Item`](#lootentryitem)), one of a weighted list of items ([`LootEntry.Items`](#lootentryitems)), or a game loot asset ([`LootEntry.Loot`](#lootentryloot)) with an item source of the game's ([`LootEntry.ItemSource`](#lootentryitemsource)) or a list of items ([`LootEntry.Items`](#lootentryitems)).
+
+| Member | What it does |
+| --- | --- |
+| [`constructor`](#lootentryconstructor) |  |
+| [`BudgetTimes`](#lootentrybudgettimes) | The roll's budget times this, above 0 and up to 100. A costly item needs more. |
+| [`Item`](#lootentryitem) | One item: a game item, `own:<id>`, or another mod's content ID. Not with [`LootEntry.Loot`](#lootentryloot) or [`LootEntry.Items`](#lootentryitems). |
+| [`ItemSource`](#lootentryitemsource) | A game item source for [`LootEntry.Loot`](#lootentryloot), such as "LF_Revolvers". Not with [`LootEntry.Items`](#lootentryitems). |
+| [`Items`](#lootentryitems) | Items with weights (1 to 64): one is picked, alone, or by the pattern of [`LootEntry.Loot`](#lootentryloot). |
+| [`Loot`](#lootentryloot) | A game loot asset: a pattern such as "LP_FIrearmBase_2-6_Sparse" (a gun and its magazines), a loot table, a loot group, or money. |
+| [`Places`](#lootentryplaces) | Where it can roll ([`LootPlaces`](#lootplaces)): a VendO, rooms of a loot class, or any. One at least. |
+| [`Weight`](#lootentryweight) | The weight among the entries that can roll there, above 0 and up to 1000. |
+
+### LootEntry.constructor
+
+Constructor.
+
+```csharp
+public LootEntry();
+```
+
+Makes one with every property at its default.
+
+### LootEntry.BudgetTimes
+
+Property.
+
+```csharp
+public double BudgetTimes { get; set; }
+```
+
+The roll's budget times this, above 0 and up to 100. A costly item needs more.
+
+### LootEntry.Item
+
+Property.
+
+```csharp
+public string Item { get; set; }
+```
+
+One item: a game item, `own:<id>`, or another mod's content ID. Not with [`LootEntry.Loot`](#lootentryloot) or [`LootEntry.Items`](#lootentryitems).
+
+### LootEntry.ItemSource
+
+Property.
+
+```csharp
+public string ItemSource { get; set; }
+```
+
+A game item source for [`LootEntry.Loot`](#lootentryloot), such as "LF_Revolvers". Not with [`LootEntry.Items`](#lootentryitems).
+
+### LootEntry.Items
+
+Property.
+
+```csharp
+public IList<WeightedId> Items { get; }
+```
+
+Items with weights (1 to 64): one is picked, alone, or by the pattern of [`LootEntry.Loot`](#lootentryloot).
+
+### LootEntry.Loot
+
+Property.
+
+```csharp
+public string Loot { get; set; }
+```
+
+A game loot asset: a pattern such as "LP_FIrearmBase_2-6_Sparse" (a gun and its magazines), a loot table, a loot group, or money.
+
+### LootEntry.Places
+
+Property.
+
+```csharp
+public IList<string> Places { get; }
+```
+
+Where it can roll ([`LootPlaces`](#lootplaces)): a VendO, rooms of a loot class, or any. One at least.
+
+### LootEntry.Weight
+
+Property.
+
+```csharp
+public double Weight { get; set; }
+```
+
+The weight among the entries that can roll there, above 0 and up to 1000.
+
+## LootPlaces
+
+```csharp
+public static class LootPlaces
+```
+
+The place words of a loot entry, as campaigns.json writes them.
+
+| Member | What it does |
+| --- | --- |
+| [`Ammunition`](#lootplacesammunition) | Rooms that take ammunition. |
+| [`Any`](#lootplacesany) | Every place: VendOs and every room. |
+| [`Attachment`](#lootplacesattachment) | Rooms that take attachments. |
+| [`Backpack`](#lootplacesbackpack) | Rooms that take backpacks. |
+| [`Belt`](#lootplacesbelt) | Rooms that take belts. |
+| [`ChestRig`](#lootplaceschestrig) | Rooms that take chest rigs. |
+| [`Cosmetic`](#lootplacescosmetic) | Rooms that take cosmetics. |
+| [`Explosive`](#lootplacesexplosive) | Rooms that take explosives. |
+| [`Firearm`](#lootplacesfirearm) | Rooms that take firearms. |
+| [`Helmet`](#lootplaceshelmet) | Rooms that take helmets. |
+| [`Melee`](#lootplacesmelee) | Rooms that take melee weapons. |
+| [`Powerup`](#lootplacespowerup) | Rooms that take powerups. |
+| [`Resource`](#lootplacesresource) | Rooms that take resources and money. |
+| [`Security`](#lootplacessecurity) | Rooms that take key cards. |
+| [`Tool`](#lootplacestool) | Rooms that take tools. |
+| [`VendO`](#lootplacesvendo) | The VendOs' chips. |
+| [`Wearable`](#lootplaceswearable) | Rooms that take wearables. |
+
+### LootPlaces.Ammunition
+
+Field.
+
+```csharp
+public const string Ammunition = "ammunition";
+```
+
+Rooms that take ammunition.
+
+### LootPlaces.Any
+
+Field.
+
+```csharp
+public const string Any = "any";
+```
+
+Every place: VendOs and every room.
+
+### LootPlaces.Attachment
+
+Field.
+
+```csharp
+public const string Attachment = "attachment";
+```
+
+Rooms that take attachments.
+
+### LootPlaces.Backpack
+
+Field.
+
+```csharp
+public const string Backpack = "backpack";
+```
+
+Rooms that take backpacks.
+
+### LootPlaces.Belt
+
+Field.
+
+```csharp
+public const string Belt = "belt";
+```
+
+Rooms that take belts.
+
+### LootPlaces.ChestRig
+
+Field.
+
+```csharp
+public const string ChestRig = "chestRig";
+```
+
+Rooms that take chest rigs.
+
+### LootPlaces.Cosmetic
+
+Field.
+
+```csharp
+public const string Cosmetic = "cosmetic";
+```
+
+Rooms that take cosmetics.
+
+### LootPlaces.Explosive
+
+Field.
+
+```csharp
+public const string Explosive = "explosive";
+```
+
+Rooms that take explosives.
+
+### LootPlaces.Firearm
+
+Field.
+
+```csharp
+public const string Firearm = "firearm";
+```
+
+Rooms that take firearms.
+
+### LootPlaces.Helmet
+
+Field.
+
+```csharp
+public const string Helmet = "helmet";
+```
+
+Rooms that take helmets.
+
+### LootPlaces.Melee
+
+Field.
+
+```csharp
+public const string Melee = "melee";
+```
+
+Rooms that take melee weapons.
+
+### LootPlaces.Powerup
+
+Field.
+
+```csharp
+public const string Powerup = "powerup";
+```
+
+Rooms that take powerups.
+
+### LootPlaces.Resource
+
+Field.
+
+```csharp
+public const string Resource = "resource";
+```
+
+Rooms that take resources and money.
+
+### LootPlaces.Security
+
+Field.
+
+```csharp
+public const string Security = "security";
+```
+
+Rooms that take key cards.
+
+### LootPlaces.Tool
+
+Field.
+
+```csharp
+public const string Tool = "tool";
+```
+
+Rooms that take tools.
+
+### LootPlaces.VendO
+
+Field.
+
+```csharp
+public const string VendO = "vendo";
+```
+
+The VendOs' chips.
+
+### LootPlaces.Wearable
+
+Field.
+
+```csharp
+public const string Wearable = "wearable";
+```
+
+Rooms that take wearables.
+
+## LootPreset
+
+```csharp
+public enum LootPreset
+```
+
+A change by loot class to the game's entries of a stage's loot table.
+
+| Value | What it means |
+| --- | --- |
+| `MoreAmmo = 0` | The weights of ammunition entries times 2. |
+| `FewerGuns = 1` | The weights of firearm entries times 0.5. |
+| `NoExplosives = 2` | No explosive entry. |
+| `NoPowerups = 3` | No powerup entry. |
+| `MeleeOnly = 4` | No firearm entry, and the weights of melee entries times 2. |
+| `Rich = 5` | Both budgets times 1.5. |
+| `Lean = 6` | Both budgets times 0.7. |
+
+## LootRule
+
+```csharp
+public sealed class LootRule
+```
+
+Matches entries of the game's loot table: by [`LootRule.Loot`](#lootruleloot), and by [`LootRule.ItemSource`](#lootruleitemsource) and [`LootRule.Places`](#lootruleplaces) when they are set.
+
+| Member | What it does |
+| --- | --- |
+| [`constructor`](#lootruleconstructor) |  |
+| [`ItemSource`](#lootruleitemsource) | The entry's game item source, such as "LF_Revolvers". Null: any. |
+| [`Loot`](#lootruleloot) | The entry's game loot asset, such as "LP_FIrearmBase_2-6_Sparse". Required. |
+| [`Places`](#lootruleplaces) | The places ([`LootPlaces`](#lootplaces)) whose entries it matches. Empty: every entry. |
+| [`Weight`](#lootruleweight) | For [`StageLoot.Weights`](#stagelootweights): the new weight, above 0 and up to 1000. |
+
+### LootRule.constructor
+
+Constructor.
+
+```csharp
+public LootRule();
+```
+
+Makes one with every property at its default.
+
+### LootRule.ItemSource
+
+Property.
+
+```csharp
+public string ItemSource { get; set; }
+```
+
+The entry's game item source, such as "LF_Revolvers". Null: any.
+
+### LootRule.Loot
+
+Property.
+
+```csharp
+public string Loot { get; set; }
+```
+
+The entry's game loot asset, such as "LP_FIrearmBase_2-6_Sparse". Required.
+
+### LootRule.Places
+
+Property.
+
+```csharp
+public IList<string> Places { get; }
+```
+
+The places ([`LootPlaces`](#lootplaces)) whose entries it matches. Empty: every entry.
+
+### LootRule.Weight
+
+Property.
+
+```csharp
+public double? Weight { get; set; }
+```
+
+For [`StageLoot.Weights`](#stagelootweights): the new weight, above 0 and up to 1000.
+
+## SosigSwap
+
+```csharp
+public sealed class SosigSwap
+```
+
+A Sosig type a stage spawns as one of others, picked by weight.
+
+| Member | What it does |
+| --- | --- |
+| [`constructor`](#sosigswapconstructor) |  |
+| [`From`](#sosigswapfrom) | The game's Sosig profile to replace, such as "SProfile_SoSecGuard_T0". |
+| [`To`](#sosigswapto) | The profiles it becomes, with weights (1 to 16). It may name [`SosigSwap.From`](#sosigswapfrom) itself to keep some. |
+
+### SosigSwap.constructor
+
+Constructor.
+
+```csharp
+public SosigSwap();
+```
+
+Makes one with every property at its default.
+
+### SosigSwap.From
+
+Property.
+
+```csharp
+public string From { get; set; }
+```
+
+The game's Sosig profile to replace, such as "SProfile_SoSecGuard_T0".
+
+### SosigSwap.To
+
+Property.
+
+```csharp
+public IList<WeightedId> To { get; }
+```
+
+The profiles it becomes, with weights (1 to 16). It may name [`SosigSwap.From`](#sosigswapfrom) itself to keep some.
+
+## WeightedId
+
+```csharp
+public sealed class WeightedId
+```
+
+An item, encounter, or Sosig profile by name, with a weight.
+
+| Member | What it does |
+| --- | --- |
+| [`constructor`](#weightedidconstructor) |  |
+| [`Id`](#weightedidid) | The name: a game asset's name, content path, or content ID, or `own:<id>` for an item of the mod. |
+| [`Weight`](#weightedidweight) | The weight, above 0 and up to 1000. |
+| [`Of`](#weightedidof) | A name with a weight. |
+
+### WeightedId.constructor
+
+Constructor.
+
+```csharp
+public WeightedId();
+```
+
+Makes one with every property at its default.
+
+### WeightedId.Id
+
+Property.
+
+```csharp
+public string Id { get; set; }
+```
+
+The name: a game asset's name, content path, or content ID, or `own:<id>` for an item of the mod.
+
+### WeightedId.Weight
+
+Property.
+
+```csharp
+public double Weight { get; set; }
+```
+
+The weight, above 0 and up to 1000.
+
+### WeightedId.Of
+
+Method, static.
+
+```csharp
+public static WeightedId Of(string id, double weight = 1);
+```
+
+A name with a weight.
+
+Parameters:
+
+- `id`: The name.
+- `weight`: The weight, above 0 and up to 1000.
+
+Returns: The pair.

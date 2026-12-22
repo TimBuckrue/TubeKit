@@ -1,4 +1,4 @@
-# The item package format, version 5
+# The item package format, version 6
 
 An item package is a folder that describes items as data: `items.json`, and the converted meshes, textures, sounds,
 and pictures it names. TubeKit's converter writes one from a first-game mod. A mod ships it beside its DLL, or makes it
@@ -17,12 +17,18 @@ under the top one at steps of the package's own, so a model's witness holes read
 own that its template does not have, and a gun's `points.wellEntry`, the start of the path a magazine slides in along.
 Everything of formats 1 to 3 is unchanged.
 
-Format 5 adds an item's `hub` part: a round, a magazine, or a gun sold in the Hub and the Facility, with its price in
+Format 5 adds an item's `hub` part: an item of any kind sold in the Hub and the Facility, with its price in
 Meat, Mustard, and Metal, the player level that unlocks it, and the Facility levels whose VendOs can carry it on a chip.
 See [The Hub and the Facility](#the-hub-and-the-facility). Everything of formats 1 to 4 is unchanged.
 
+Format 6 adds working parts on the nodes of props and attachments, each the game's own copied from a game item: a
+[laser](#a-laser), a [reflex or holographic sight](#a-reflex-sight), a [scope](#a-scope) with its zoom ring, and a
+[mount](#a-mount) other attachments go on. It adds mount types of the package's own, a mountType in
+[Definitions](#definitions). Everything of formats 1 to 5 is unchanged.
+
 This page is for converter authors and mod authors who write or check a package. The JSON schema is
-[schemas/tubekit.items.v5.json](schemas/tubekit.items.v5.json). Format 4's is
+[schemas/tubekit.items.v6.json](schemas/tubekit.items.v6.json). Format 5's is
+[schemas/tubekit.items.v5.json](schemas/tubekit.items.v5.json), format 4's is
 [schemas/tubekit.items.v4.json](schemas/tubekit.items.v4.json), format 3's is
 [schemas/tubekit.items.v3.json](schemas/tubekit.items.v3.json), format 2's is
 [schemas/tubekit.items.v2.json](schemas/tubekit.items.v2.json), and format 1's is
@@ -55,6 +61,9 @@ Paths in `items.json` are relative to the folder, with forward slashes, and neve
 - Meters, kilograms, and degrees.
 - Vectors are `[x, y, z]`. Rotations are quaternions `[x, y, z, w]` in Unity's space.
 - Colors are `[r, g, b]` or `[r, g, b, a]`, from 0 to 1. Emission may go above 1.
+- Numbers are JSON numbers. TubeKit's writers (TubeKit for Unity and the converter) write them as people do, `80`,
+  `1500`, `0.025`, with the fewest digits that read back as the same value, and use an exponent only below 1e-7 or from
+  1e15 in size. A reader takes any JSON number.
 
 ## A complete example
 
@@ -154,6 +163,13 @@ nothing of format 2, so it keeps `"version": 1`. The kinds made from a template 
 - A package with a `hub` part sets `"version": 5` and keeps its `minReader`. A reader of format 4 ignores the field, so
   the item stays sandbox only. A package of version 1 to 4 with `hub` is read, and each item's `hub` is ignored with a
   warning. A package with no `hub` part writes the lowest version its other fields need, as before.
+- A package with a node's `laser`, `reflex`, `scope`, or `mount` sets `"version": 6` and keeps its `minReader`. A reader
+  of format 5 ignores them: the item is built with no working part. A package of version 1 to 5 with them is read,
+  and each is ignored with a warning.
+- A package with a `mountType` definition sets `minReader` 6. A reader of format 5 refuses it whole with "This package
+  needs a newer TubeKit (item package format 6)." From version 6, every `own:<id>` mount type names a `mountType`
+  definition of the package. In an older version `own:<id>` is kept and fits nothing, as before.
+- TubeKit 1.0.0 reads formats 1 to 6.
 
 ## Every field
 
@@ -234,7 +250,7 @@ uv1 (8), colors (4), then the indices (2 or 4 bytes each). Each section starts a
 | `vendo` | An object, or null for an item the VendO does not list. The mod's code can still build it. |
 | `round`, `magazine`, `firearm` | The object of a kind made from a template, required for that kind: `round` for a round, `magazine` for a magazine, `firearm` for a `firearm_from_template`. |
 | `handShapes` | A list of hand shapes on the item's grab points, any kind. Needs `"version": 3`. Default empty: the game's hands. See [Hand shapes](#hand-shapes). |
-| `hub` | The item in the Hub and the Facility: a round, a magazine, or a `firearm_from_template` with a `vendo` part. Needs `"version": 5`. Default none: sandbox only. See [The Hub and the Facility](#the-hub-and-the-facility). |
+| `hub` | The item in the Hub and the Facility: an item of any kind with a `vendo` part. A prop or an attachment needs a price. Needs `"version": 5`. Default none: sandbox only. See [The Hub and the Facility](#the-hub-and-the-facility). |
 
 A kind made from a template ignores `recoilMass`, `drag`, `angularDrag`, `gravity`, `kinematic`, `toggles`, `grab`,
 and `attachment` with a warning each. See [Items made from a template](#items-made-from-a-template).
@@ -250,12 +266,13 @@ role. Node names come from the source model, so later kinds can bind parts by na
 | `parent` | The name of another node of the item, or null for the item's root. No loops. |
 | `pos`, `rot`, `scale` | The local transform. Defaults `[0, 0, 0]`, `[0, 0, 0, 1]`, `[1, 1, 1]`. `rot` has length 1, within 0.01. `scale` has no 0. |
 | `mesh` | A mesh's `id`, or null. |
-| `primitive` | Instead of `mesh`: one of Unity's built-in shapes, `sphere`, `cube`, `cylinder`, `quad`, or `capsule`, a unit shape sized by `scale`. A node has a mesh or a primitive, not both. |
+| `primitive` | Instead of `mesh`: one of Unity's built-in shapes, `sphere`, `cube`, `cylinder`, `quad`, or `capsule`, a unit shape sized by `scale`, at the sizes the Unity editor gives them: a cube and a sphere 1 across, a cylinder and a capsule 1 across and 2 long along y, a quad 1 by 1. A node has a mesh or a primitive, not both. |
 | `materials` | With a mesh, required: one material `id` per submesh of the mesh. With a primitive, exactly one. |
 | `castShadows` | True or false. Default false. |
 | `colliders` | A list, in the node's space. Default empty. |
 | `light` | A light on the node, shining along its z axis, or null. Live items only. See [A light](#a-light). |
 | `showWhen` | The name of a toggle of the item. The node and everything under it are shown only while it is on. Default null, always shown. |
+| `laser`, `reflex`, `scope`, `mount` | Format 6, props and attachments only: a [laser](#a-laser), a [reflex sight](#a-reflex-sight), a [scope](#a-scope), or a [mount](#a-mount) on the node. At most one of the four per node, and one sight (`reflex` or `scope`) per item. Live items only. |
 | `role` | `attachPoint`, `mountTrigger`, `muzzle`, `magazine`, `ejection`, or null. At most one node per role. |
 
 Roles:
@@ -277,6 +294,64 @@ Roles:
 | `spotAngle` | A spot's full angle in degrees, above 0, at most 179. Default 30. |
 | `innerAngle` | A spot's inner angle, from 0 to `spotAngle`, or null for 0.6 of `spotAngle`. |
 | `shadows` | True or false. Default false. |
+
+### A laser
+
+Format 6. The game's own laser, copied from a game laser: its beam leaves the node's origin along the node's +z, a dot
+sits where it meets the world, and the hand that holds the item by its first grab point switches it with B or Y, as
+the game's lasers. The item needs a grab point: without one the laser is ignored with a warning. See
+[laser.md](recipes/laser.md).
+
+| Field | Rule |
+| --- | --- |
+| `copyFrom` | A game laser's item ID, whose beam, dot, what the beam stops on, and switch sounds are copied. Default `"Laser_Nstar"`. |
+| `color` | 3 or 4 numbers, 0 or more, above 1 for a brighter beam. Default null, the game laser's. |
+| `range` | Meters, above 0. Default null, the game laser's. |
+| `on` | True or false: on when built. Default false. |
+
+### A reflex sight
+
+Format 6. The game's own reflex or holographic sight, copied from a game sight. The node draws the lens (it needs a
+mesh or a primitive), in its x and y plane, with its z axis pointing from the eye to the target. The game's lens
+material replaces the node's in the game, and draws the reticle far ahead on that line. See
+[reflex-sight.md](recipes/reflex-sight.md).
+
+| Field | Rule |
+| --- | --- |
+| `copyFrom` | A game reflex or holographic sight's item ID. Default `"Reflex_MicroT2"`. |
+| `holographic` | True, false, or null for the game sight's. |
+| `distance` | Meters ahead the reticle is drawn, above 0. Default null, the game sight's. |
+| `reticle` | A path to a `.f45t` picture of the package's own reticle: white where the reticle is, black or clear elsewhere, the aim point in its middle. Default null, the game sight's reticles. A missing file is a mistake. |
+| `reticleSize` | The picture's width as seen, in degrees, above 0. Default 1. |
+| `colors` | A list of at least one color (3 or 4 numbers from 0 to 1) the player picks from, the first at the start. Default null, the game sight's. |
+| `brightness` | A list of at least one brightness step above 0. The sight starts at the middle one. Default null, the game sight's. |
+
+### A scope
+
+Format 6. The game's own magnified scope, copied from a game scope. The node draws the eyepiece (it needs a mesh or a
+primitive) in its x and y plane, facing the eye, with its z axis toward the target. The game's scope camera draws the
+magnified picture in it, and the gun's eye relief and the game's sight settings menu work on it. See
+[scope.md](recipes/scope.md).
+
+| Field | Rule |
+| --- | --- |
+| `copyFrom` | A game scope's item ID. Default `"Scope_VRZ_1_6x24mm"`. |
+| `objective` | Another node of the item that draws the front lens, or null. |
+| `zoom` | `[lowest, highest]`, the lowest above 0 and the highest at least the lowest. Default null, the game scope's. |
+| `fieldOfView` | What is seen at the lowest zoom, in degrees, above 0 and below 90. Default null: the picture fills the eyepiece as the game scope's does. |
+| `ring` | Another node of the item, the zoom ring the hand twists, turning about its z axis. Default null, no ring. On an item no hand can take, it is ignored with a warning. |
+| `ringTurn` | Degrees the ring turns from the lowest zoom to the highest, not 0. Default null, the game scope's. |
+| `reticle`, `reticleSize` | As for a reflex sight. Default null and 1: the game scope's reticles. |
+
+### A mount
+
+Format 6. A mount other attachments go on, such as an adapter's or a riser's: a rail at the node's origin that runs
+along its +z, with attachments on its +y side, as a gun's rail.
+
+| Field | Rule |
+| --- | --- |
+| `type` | The mount type: a full content ID, such as `"extref://footlong.base/1913Rail"`, or `own:<id>` for a `mountType` of the package's definitions. Default the Picatinny rail. |
+| `length` | Required. Meters along the rail, 0 or more, centered on the node. An attachment snaps every 10 mm. 0 is one place. |
 
 ### A toggle
 
@@ -336,8 +411,17 @@ A grab point copies the hold of a game item:
 
 The item goes into pockets, quick belt slots, and storage grids as the game item its first grab point copies: a light
 that copies `Laser_Nstar` fits where the game's laser fits and is taken out by its grip. An item with no grab point, or
-one that copies a game item the game does not store, is not stored. A stored item is not saved: it is gone after the
-level is left or reloaded, as a loose one is, and it cannot be spawn locked on its own.
+one that copies a game item the game does not store, is not stored. It cannot be spawn locked on its own. A stored
+item, and one in the hands, is kept across a level change and a restart only while the player's TubeKit keeps mod items
+in saves, as the next paragraph says. Otherwise it is gone after the level is left or reloaded, as a loose one is.
+
+**Saves.** An item the VendO spawns carries the game's save component, switched off: the game's own save files leave
+it out as before, and the RecyclR reads it. With `[Saves] ModItemsInVault = true` in the player's
+`BepInEx\config\retubed.tubekit.cfg`, TubeKit keeps it in files of its own beside the game's saves: in the hands, in
+pockets and quick belt slots, in the InVentO, in the vault, and on a gun's rail, across a level change, a Facility run,
+and a restart. With it off, the default, none of that is kept, and the item is sandbox only. An item a mod builds in
+its own code (`mod.Items.Build`) is never kept. A toggle, such as a light's switch, is not kept: it comes back as the
+item starts.
 
 ### An attachment
 
@@ -350,8 +434,11 @@ level is left or reloaded, as a loose one is, and it cannot be spawn locked on i
 | `railSoundsFrom` | A game item's ID whose rail clicks it uses, or null for none. |
 
 A mount that is not in the game's content is left out with one warning, and the item fits the mounts that exist. An
-`own:<id>` mount matches nothing until the mod registers that mount type, which no TubeKit can do yet. One warning says
-so.
+`own:<id>` mount is a mount type of the package's own, a `mountType` in [Definitions](#definitions): the item fits
+the package's mounts of it, and nothing else does. See [mount-type.md](recipes/mount-type.md).
+
+A grab point that copies a game foregrip's grip (such as `Foregrip_KVertForegrip`) makes the attachment a foregrip: on
+a gun, the second hand on it aims the gun as the game's foregrips do.
 
 ### The VendO part
 
@@ -376,8 +463,9 @@ values the package changes and an item definition of its own, and lists it in th
 - **The package changes** the look (its nodes), the mass, and the fields of the kind's own object below.
 - **The package names the template by ID and carries nothing of the game:** no mesh, texture, sound, or value copied
   from it. A template that is missing from the game, or is of another class, makes the item unavailable with a reason.
-- **Mod items are not kept in saves** in this version. A game magazine or chamber that holds the mod's rounds saves
-  them as the template's round, and a save made with the mod loads the same without it.
+- **Saves.** The game's own save files never hold these items. A game magazine or chamber that holds the mod's
+  rounds saves them as the template's round, and a save made with the mod loads the same without it. With the
+  player's `[Saves] ModItemsInVault` on, TubeKit keeps the items in files of its own beside the saves.
 - **Fields that do not apply** are ignored with a warning: `recoilMass`, `drag`, `angularDrag`, `gravity`,
   `kinematic`, `toggles`, `grab`, `attachment`, and a node's `showWhen`. The common fields keep their meaning: `id`,
   `contentId`, `kind`, `name`, `mass`, `nodes`, `sounds`, and `vendo`, and in format 3 `handShapes`, which shapes the
@@ -388,8 +476,8 @@ The examples name meshes and materials of a package. A number left out keeps the
 
 ### A round
 
-A new load of a caliber the game has. `mass` is the live round's mass. `vendo.type` defaults to `round`, and the
-VendO folder to the template's.
+A new load of a caliber the game has. `mass` is the live round's mass. `vendo.type` defaults to `round`. With no
+`vendo.folders`, the VendO lists it in Tools and Toys, as any item: name the caliber's folder to list it there.
 
 | Field | Rule |
 | --- | --- |
@@ -526,36 +614,65 @@ A magazine of 18 whose four rounds under the top one are drawn at a model's step
 
 ### A gun on a template
 
-A gun of kind `firearm_from_template`, made from a game gun of class `SelfLoadingFirearm`: a handgun with a slide, a
-closed-bolt rifle or submachine gun, or a blowback gun. It takes the template's magazines and calibers. The item's
+A gun of kind `firearm_from_template`, made from a game gun. It takes the template's magazines and calibers. The item's
 root is the template's root: the model is built in the template's frame, so the grip, the magazine well, and the
 chamber line up with the template's. `mass` is the gun's mass. `vendo.type` defaults to `firearm`.
 
+The template is a gun of one of these kinds of action. A template sheet says its kind in `firearm.kind`.
+
+| Kind | The game's class | Game guns |
+| --- | --- | --- |
+| `selfLoading` | `SelfLoadingFirearm` | A handgun with a slide, a closed-bolt rifle or submachine gun, or a blowback gun, such as `G17Gen3` and `M4A1` |
+| `pump` | `SelfLoadingFirearm` worked by its fore-end | `Model37`, `Model37_Extended`, `Model37_Stakeout` |
+| `boltAction` | `BoltActionFirearm` | `M24A1`, `M24A2`, `Mosin9130` |
+| `breakAction` | `BreachLoadingFirearm`, a break action or a derringer | `ThrowbackSingleShotgun_12Gauge`, `CoachGun12g`, `ContenderG2`, the derringers |
+| `rollingBlock` | `BreachLoadingFirearm`, a rolling block | `RollingBlockRifle8x50`, `RollingBlockCreedmoor`, `RollingBlock1867Pistol` |
+| `revolver` | `Revolver` | `PythonRevolver`, `Model442Revolver` |
+
+Any other gun is left out with a reason: the game's falling block (`MartiniHenry`), its trapdoor rifle
+(`Trapdoor1884`), and its air guns. The game has no lever action. A reader before TubeKit 1.0.0 takes only a
+`selfLoading` or `pump` template and leaves a gun on another out with its reason, and ignores the roles of the other
+kinds with a warning.
+
 | Field | Rule |
 | --- | --- |
-| `firearm.template` | Required. A game gun's ID, such as `"G17Gen3"`. Its class must be `SelfLoadingFirearm`. |
+| `firearm.template` | Required. A game gun's ID, such as `"G17Gen3"`, `"M24A1"`, or `"PythonRevolver"`, of a kind of the table above. |
 | `firearm.parts` | A list of bindings: which node is drawn as which part of the template. |
 | `firearm.parts[].part` | The name of the template's object, such as `"G17Gen3_Slide"`. Give `part` or `role`, not both. |
-| `firearm.parts[].role` | `frame`, `slide`, `bolt`, `barrel`, `trigger`, `hammer`, `safety`, `selector`, `slideStop`, `magazineCatch`, `chargingHandle`, `dustCover`, `stock`, `recoilSpring`, or `extractor`: TubeKit finds the object the template's own data names for it. An unknown role is ignored with a warning, and so is a role the template does not have. |
+| `firearm.parts[].role` | A role of the template's kind (the table below): TubeKit finds the object the template's own data names for it. An unknown role is ignored with a warning, and so is a role the template does not have. |
 | `firearm.parts[].node` | Required. The mod's node, bound once at most. It is moved under the part, keeps where it was put in the gun's frame, and from then on moves with the part. Its children go with it. |
-| `firearm.parts[].pivot` | True or false. Default false: the part turns and slides about the template's own pivot. True: the template's part is first moved to the node's origin, keeping its own direction, so it turns about the node's origin. A `slide`, `bolt`, or `barrel` role ignores it with a warning, since the `action` point places those. |
+| `firearm.parts[].pivot` | True or false. Default false: the part turns and slides about the template's own pivot. True: the template's part is first moved to the node's origin, keeping its own direction, so it turns about the node's origin. A `slide`, `bolt`, `barrel`, `breechBlock`, `cylinder`, or `crane` role ignores it with a warning, since the `action` point places those or they hold the action's parts. |
 | `firearm.hideTemplate` | `all` (every renderer of the template), `bound` (only the parts that have a binding), or a list of the template's object names. Default `all`. |
 | `firearm.colliders` | `nodes` (the nodes' colliders replace the template's solid ones, each moving with the part its node is bound to) or `template`. Default `nodes` when a node has a collider. |
 | `firearm.points` | An object from a point's name to a node's name. The template's point moves to the node. An unknown point is ignored with a warning. |
-| `firearm.points.muzzle` | The muzzle and its mount, +z along the bore. |
-| `firearm.points.action` | The chamber: where the case head of a chambered round sits. The slide or bolt, the barrel, and the magazine well move with it by the same offset, so the template's magazines still feed. With a `well` point the magazine stays at the model's well, so its top round must sit inside the slide's travel behind this point, or the slide takes the round only as it closes. |
-| `firearm.points.well` | The magazine well: the node's place and direction become the well's, so a magazine goes in along the model's own well. Use it for a model whose well is not where the template's is. Without it the well moves with `action` and keeps the template's direction. |
+| `firearm.points.muzzle` | The muzzle and its mount, +z along the bore. The mount, where muzzle devices thread on, keeps its place against the muzzle as the template has it: on the M4A1 it sits 38 mm behind the muzzle, under the flash hider, so a device ends at the node as on the game's gun. |
+| `firearm.points.action` | The chamber: where the case head of a chambered round sits. The slide or bolt, the barrel, and the magazine well move with it by the same offset, so the template's magazines still feed. With a `well` point the magazine stays at the model's well, so its top round must sit inside the slide's travel behind this point, or the slide takes the round only as it closes. On a bolt action the bolt, its frame of motion, its own magazine, and its clip guide move with it. On a break action the chambers move inside the barrels, whose hinge stays the template's. On a rolling block the block, its ejector, and its handle move with it. On a revolver the point is the cylinder's chamber in line with the barrel, and the crane (or the cylinder), the speedloader place, and the ejector's triggers move with it. On every kind the round load triggers, where a hand puts a loose round in, move with it too. |
+| `firearm.points.well` | The magazine well: the node's place and direction become the well's, so a magazine goes in along the model's own well. Use it for a model whose well is not where the template's is. Without it the well moves with `action` and keeps the template's direction. A template with no well, such as a revolver, ignores it with a warning. |
 | `firearm.points.wellEntry` | Format 4. Where the magazine's root is as it starts into the well: a magazine slides from it to the well, turned as the well all the way, so the line between the two is the well's path and their distance its length. The well's triggers, which catch a magazine at the mouth, turn and move with the path. For a template whose well puts a magazine in along a path, as the game's self-loading guns do. Without it the path is the template's. In a package of version 3 or less it is ignored with a warning. |
 | `firearm.points.mainGrip`, `.foreGrip`, `.stock` | The template's grab point or stock point of that meaning. |
 | `firearm.points["rail:<name>"]` | The template's attachment mount of that object name. |
 | `firearm.rails` | Format 4. A list of rails of the gun's own, which the template does not have. See [Rails of a gun's own](#rails-of-a-guns-own). Default empty. |
-| `firearm.slideTravel` | Meters, 0 or more: the drawn travel of the slide or carrier. The simulated travel stays the template's. |
+| `firearm.slideTravel` | Meters, 0 or more: the drawn travel of the slide or carrier. The simulated travel stays the template's. A `selfLoading` or `pump` template only: another kind ignores it with a warning. |
 | `firearm.recoilFactor` | A number above 0. |
 | `firearm.inaccuracyMOA` | A number, 0 or more. |
 | `firearm.shotSoundFrom` | A game gun's ID whose shot sound is used. For sound files of your own on any of the gun's sounds, its shot included, write a `sounds.json` with `"items": ["own:<id>"]` beside `items.json`: see [SOUNDS.md](SOUNDS.md). |
 | `firearm.keepTags` | True copies the template's classification tags, so goals that ask for its action count this gun. Default false. |
 | `firearm.calibers` | The calibers its chamber takes, a list of at least one: `template`, `own:<id>` for a caliber of the package's [definitions](#definitions), or a game caliber's ID or full content ID. Null for the template's. |
-| `firearm.fits` | The magazine fits its well takes, a list of at least one: `template`, `own:<id>` for a fit of the package's definitions, or a game fit's ID or full content ID. Null for the template's. |
+| `firearm.fits` | The magazine fits its well takes, a list of at least one: `template`, `own:<id>` for a fit of the package's definitions, or a game fit's ID or full content ID. Null for the template's. A bolt action's clip guide and a revolver's speedloader place take the same list. |
+
+The roles of each kind:
+
+| Kind | Roles |
+| --- | --- |
+| `selfLoading`, `pump` | `frame`, `slide` (a pump's fore-end and carrier), `bolt`, `barrel`, `trigger`, `hammer`, `safety`, `selector`, `slideStop`, `magazineCatch`, `chargingHandle`, `dustCover`, `stock`, `recoilSpring`, `extractor` |
+| `boltAction` | `frame`, `bolt` (the part that slides), `boltHandle` (the handle, when it turns apart from the bolt), `trigger`, `hammer` (the cocking piece), `safety`, `magazineCatch`, `stock` |
+| `breakAction` | `frame`, `barrel` (the barrels on their hinge), `latch` (the top lever), `ejector`, `trigger`, `hammer` (the first), `safety`, `stock` |
+| `rollingBlock` | `frame`, `breechBlock`, `ejector`, `trigger`, `hammer`, `safety`, `stock` |
+| `revolver` | `frame`, `cylinder` (it turns with every shot), `crane` (it swings the cylinder out), `latch`, `ejector` (the rod), `trigger`, `hammer`, `stock` |
+
+A node bound to a moving part keeps its place against that part as it moves: under the barrels it breaks open with
+them, under the cylinder it turns and swings out with it. A part of the template with no role, such as a coach gun's
+second hammer, is bound by its object name with `part`.
 
 Leave `pivot` off for a model built on the template's layout, and turn it on for a part of a model with a layout of its own, such as a converted gun, so a trigger or hammer turns where the model has it. Nodes that no binding names are drawn fixed to the frame. The gun's magazines and rounds in the VendO are the
 template's, and the package's own magazines and rounds of the same fit and caliber.
@@ -583,6 +700,34 @@ A pistol on G17Gen3 with a frame, a slide, and a muzzle point:
   "vendo": { "related": ["Mag33", "Hot9"] }
 }
 ```
+
+A revolver on the Python, its cylinder, crane, and hammer drawn by nodes of the mod's own:
+
+```json
+{
+  "id": "Revolver",
+  "kind": "firearm_from_template",
+  "name": "Revolver",
+  "nodes": [
+    { "name": "Frame", "mesh": 10, "materials": ["Steel"] },
+    { "name": "Crane", "mesh": 11, "materials": ["Steel"] },
+    { "name": "Cylinder", "mesh": 12, "materials": ["Steel"] },
+    { "name": "Hammer", "mesh": 13, "materials": ["Steel"] }
+  ],
+  "firearm": {
+    "template": "PythonRevolver",
+    "parts": [
+      { "role": "frame", "node": "Frame" },
+      { "role": "crane", "node": "Crane" },
+      { "role": "cylinder", "node": "Cylinder" },
+      { "role": "hammer", "node": "Hammer" }
+    ]
+  }
+}
+```
+
+The cylinder's node turns with the cylinder and swings out with the crane: bind the crane and the cylinder each to a node
+of its own, the cylinder's not under the crane's.
 
 #### Rails of a gun's own
 
@@ -627,18 +772,22 @@ A pistol on the M1911A1 with a rail under its frame and a short one on its slide
 A top-level list of calibers and magazine fits of the package's own, each a copy of one of the game's. A round has a
 caliber of the package with `own:<id>` in `round.caliber`, and a magazine has a fit of the package with `own:<id>` in
 `magazine.fit`. A magazine takes the caliber when `magazine.calibers` lists it, and a gun takes the caliber and the fit
-when `firearm.calibers` and `firearm.fits` list them. A package with definitions sets `minReader` 2.
+when `firearm.calibers` and `firearm.fits` list them. Format 6 adds mount types of the package's own: an
+attachment fits one with `own:<id>` in `attachment.mounts`, and a node's `mount` or a gun's `rails` has one with
+`own:<id>` in its `type` (see [mount-type.md](recipes/mount-type.md)). A package with definitions sets `minReader` 2, and one
+with a `mountType` sets it 6.
 
 | Field | Rule |
 | --- | --- |
-| `kind` | Required. `caliber` or `magazineFit`. |
+| `kind` | Required. `caliber`, `magazineFit`, or `mountType` (format 6). |
 | `id` | Required. Letters, digits, and underscores, unique among definitions. |
 | `name` | Required. Text that is not empty. |
-| `template` | Required. The game's caliber or magazine fit that is copied, by its ID, such as `"RoundType_9x19mmParabellum"` for a caliber or `"RC_Magazine_GPistol_9mm_FullSize"` for a fit, or by its full content ID. |
+| `template` | Required. The game's caliber, magazine fit, or mount type that is copied, by its ID, such as `"RoundType_9x19mmParabellum"` for a caliber, `"RC_Magazine_GPistol_9mm_FullSize"` for a fit, or `"1913Rail"` for a mount type (its fit, a rail that slides and snaps, is copied), or by its full content ID. |
 | `contentId` | A full content ID (`extref://...`) to keep from an earlier release. |
 
 A definition that nothing in the package could use is named in a warning: a caliber that no round has or no gun lists
-in `firearm.calibers`, and a magazine fit that no magazine has or no gun lists in `firearm.fits`.
+in `firearm.calibers`, a magazine fit that no magazine has or no gun lists in `firearm.fits`, and a mount type that no
+attachment, mount, or rail of the package has.
 
 A mod with its own cartridge: a caliber and a fit copied from the game's 9 mm, a round of the caliber, a magazine of
 the fit that takes it, and a pistol that takes both and nothing else. It draws only Unity's built-in shapes, so it
@@ -844,17 +993,20 @@ An item without a `hub` part is in the sandbox VendOs only, free there as every 
 the Hub's VendO and in the VendOs of Facility runs, at its price, from its unlock level, and on a chip in the Facility
 levels it names. In the sandbox it stays free.
 
-What can be sold now: rounds, magazines, and guns made from a game item (`round`, `magazine`, and
-`firearm_from_template`), which TubeKit keeps in saves. Props and attachments are not sold yet: their `hub` part is
-ignored with a warning until saving keeps them. The item needs its `vendo` part, since the VendO lists it from there.
+Every kind can be sold: rounds, magazines, and guns made from a game item, and props and attachments. A prop or an
+attachment has no template to take a price from, so its `hub` part needs `price` with at least one of `meat`,
+`mustard`, and `metal`, and each one it leaves out is 0. The item needs its `vendo` part, since the VendO lists it from
+there. TubeKit 0.4.0 sold rounds, magazines, and guns only: it leaves a prop's or an attachment's `hub` part out with
+a warning, and the item stays sandbox only. A mod that sells one needs TubeKit 1.0.0 or newer.
 
 The `hub` part works only while the player's TubeKit keeps mod items in saves (`[Saves] ModItemsInVault = true` in
-`BepInEx\config\retubed.tubekit.cfg`). With that off the item stays sandbox only, costs its template's price, and one
-line in the mod's log says why. Without the setting a player could pay for an item a restart takes away.
+`BepInEx\config\retubed.tubekit.cfg`). With that off the item stays sandbox only, a round, magazine, or gun costs
+its template's price, a prop or an attachment has no price, and one line in the mod's log says why. Without the
+setting a player could pay for an item a restart takes away.
 
 | Field | Rule |
 | --- | --- |
-| `hub.price.meat`, `hub.price.mustard`, `hub.price.metal` | Whole numbers from 0 to 30000. Each one left out is the template's. 0, 0, 0 is free. Above 5000 is more than a Facility VendO holds: a warning, and the item can be bought only in the Hub. |
+| `hub.price.meat`, `hub.price.mustard`, `hub.price.metal` | Whole numbers from 0 to 30000. Each one left out is the template's, or 0 on a prop or an attachment, which needs at least one. 0, 0, 0 is free. Above 5000 is more than a Facility VendO holds: a warning, and the item can be bought only in the Hub. |
 | `hub.unlockLevel` | A whole number from 1 to 30: the player level from which the Hub's VendO and the Facility's VendOs list and sell the item. 1 is from the start, for every player. Left out: no level unlock. |
 | `hub.chip.levels` | A list of Facility levels by asset name, such as `"FLevel_Bunker2_Offices"`, or by full content ID, or `["all"]` for every campaign level with a VendO. Left out or empty: no chip. |
 | `hub.chip.chance` | A number above 0 and at most 1: the chance that one VendO of a named level carries the item. Default 0.25. |
@@ -883,6 +1035,31 @@ stages:
 }
 ```
 
+A rail light at 90 Meat, 150 Mustard, and 60 Metal from level 5, and on a chip in half the VendOs of Offices. The
+fields the example leaves out are those of [An attachment](#an-attachment):
+
+```json
+{
+  "id": "WorkLight",
+  "kind": "attachment",
+  "name": "Work Light",
+  "mass": 0.12,
+  "nodes": [
+    { "name": "Hull", "colliders": [ { "shape": "box", "center": [0, 0.016, 0], "size": [0.032, 0.032, 0.11] } ] },
+    { "name": "Body", "primitive": "cylinder", "materials": ["Gray"], "pos": [0, 0.016, 0], "rot": [0.70711, 0, 0, 0.70711], "scale": [0.03, 0.05, 0.03] },
+    { "name": "RailPoint", "role": "attachPoint" }
+  ],
+  "grab": { "points": [ { "node": "Hull", "copyFrom": "Laser_Nstar" } ] },
+  "attachment": { "kind": "laserlight", "railFootprint": [-0.04, 0.04] },
+  "vendo": { "type": "attachment", "folders": ["item:Laser_Nstar"] },
+  "hub": {
+    "price": { "meat": 90, "mustard": 150, "metal": 60 },
+    "unlockLevel": 5,
+    "chip": { "levels": ["FLevel_Bunker2_Offices"], "chance": 0.5 }
+  }
+}
+```
+
 ### How the game uses it
 
 - **The price** is the game's own price of the item, `ItemVendableDef`. The VendO shows it and charges it, from the
@@ -891,19 +1068,26 @@ stages:
   unfired round loaded in the item, each resource times the recycler efficiency (13.5 % before any upgrade, 50 % at the
   last) and cut down to a whole number. A magazine at 60, 15, 70 with 10 rounds of 0, 1, 1 recycles for 8, 3, 10 at
   the start. There is no recycle value to set. An item made from a template with no price keeps recycling at its
-  template's price, as before.
+  template's price, as before. A prop or an attachment with no `hub` part has no price: the RecyclR takes it for
+  nothing, as it takes the game's unpriced items. On a gun, an attachment is paid on its own beside the gun, each cut
+  down to a whole number apart. An item a mod built in its own code is taken for nothing too, and never left in the
+  chute.
 - **The unlock level** adds the item to the game's own level rewards from that level on, so every VendO that charges
-  lists it as it lists the game's rewards. The game's level-up panel shows it at exactly that level. Nothing is saved:
-  it follows from the player's experience.
+  lists it as it lists the game's rewards. The game's level-up panel shows it at exactly that level, and hands one
+  over in its box, as it does the game's rewards. A prop or an attachment the game would not store (its first grab
+  point copies a game item the game does not store) is left off the panel, with one line in the mod's log, and the
+  VendOs list it all the same. Nothing is saved: it follows from the player's experience.
 - **The chip** is a roll of TubeKit's own, once per item and VendO, on top of the game's loot. The game's chips, their
   odds, and its loot budget are the same with and without it, and the same run seed gives the same chips. The items that
   win go onto one chip of the game's own item in a free socket, or onto the VendO's last chip when every socket is taken.
   With chance 0.25, Upper Reach (one VendO) carries the item in a quarter of runs, and Offices (two or three) in about
   half. In free play there is no roll. A chip's items can be bought in that VendO, and uploaded with the ChipR in the
   Hub, from where the Hub's VendO sells them.
-- **Saves.** The game's own save files never name a mod item: not on a chip, and not in the uploads. An uploaded mod
-  item is kept in TubeKit's own record of the profile's uploads, even while its mod is missing, so it comes back with
-  the mod. The game without TubeKit loads every save with no error.
+- **Saves.** The game's own save files never name a mod item: not on a chip, not in the uploads, and not in the
+  player's hands, pockets, or InVentO. A bought item, a prop or an attachment too, is kept in TubeKit's own files
+  beside them, and comes back after a level change, a Facility run, and a restart. An uploaded mod item is kept in
+  TubeKit's own record of the profile's uploads, even while its mod is missing, so it comes back with the mod. The game
+  without TubeKit loads every save with no error.
 
 ### Mistakes in the hub part
 
@@ -911,7 +1095,9 @@ A mistake leaves only the `hub` part out, with a warning, and the item is read a
 `hub.price.meat: must be a whole number, 0 or more.`, `hub.price.metal: is above 30000, more than a player can ever
 hold, so the item could never be bought.`, `hub.unlockLevel: must be a whole number from 1 to 30.`,
 `hub.chip.levels[0]: must be a Facility level's asset name, its full content ID, or all.`, and
-`hub.chip.chance: must be above 0 and at most 1.`, each followed by `The item stays out of the Hub and the Facility.`
+`hub.chip.chance: must be above 0 and at most 1.`, and on a prop or an attachment with no price `hub.price: is
+required for a prop or an attachment, with at least one of meat, mustard, and metal.`, each followed by `The item stays
+out of the Hub and the Facility.`
 
 Warnings that keep the part: a price above 5000, and `hub: it has no unlockLevel and no chip.levels, so the item can
 never be bought.` When the game's content is up, each level of `chip.levels` is checked against the game's Facility

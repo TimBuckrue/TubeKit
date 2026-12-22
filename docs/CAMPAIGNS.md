@@ -21,13 +21,29 @@ In code, the same campaign is a `CampaignDefinition` (see [the reference](refere
 
 ## The file
 
-`campaigns.json` sits in the mod's item package folder, beside `items.json`, with its pictures beside it. The mod reads
-it with one line:
+`campaigns.json` ships with the mod, with its pictures beside it, and the mod reads it with one line. Where it goes
+depends on whether the mod has an item package:
 
-```csharp
-// compile: page
-mod.Campaigns.LoadFile("items/campaigns.json");
-```
+- **A mod with an item package** puts it in the package's folder, beside `items.json`, and reads `items/campaigns.json`:
+
+  ```csharp
+  // compile: page
+  mod.Campaigns.LoadFile("items/campaigns.json");
+  ```
+
+- **A mod without one**, such as a code mod of campaigns alone, does the same with a folder that holds only the file
+  and its pictures: `tubekit.json`'s `"items": "items"` ships the folder whole, and the mod reads
+  `items/campaigns.json` as above. `tubekit.py package` checks the file as TubeKit reads it and refuses the zip when a
+  campaign would be left out. A single file can go beside `tubekit.json` instead, listed with its pictures in
+  `tubekit.json`'s `bundles`, which copies each file beside the DLL by its name alone. The mod then reads it beside
+  the DLL:
+
+  ```csharp
+  // compile: page
+  mod.Campaigns.LoadFile("campaigns.json");
+  ```
+
+  A folder named in `items` that holds neither `items.json` nor `campaigns.json` is refused by `package`.
 
 ```json
 {
@@ -117,7 +133,8 @@ in the Hub and the Facility does. Without it the item is left out with one log l
 | `extract` | `container` (default, the game's rule: the gate on the way home destroys what the player carries, and the container's contents come home), `everything` (the gate is off: everything the player carries comes home), or `none` (no Hub exit: go on or die) |
 | `next` | The stage the next level exit leads to: a later stage number, or `"end"`. Default: the following stage, and the end for the last |
 | `keycardDoor` | `to`, a later stage number, and `card`, `L0` to `L7` or `WRH`. A numbered card opens its level and every lower one |
-| `loot`, `enemies` | Kept for a later TubeKit: read, and left out for now with one log line |
+| `loot` | What the stage's VendOs and rooms can hold. See [Loot](#loot). Default: the game's |
+| `enemies` | Which enemies the stage spawns. See [Enemies](#enemies). Default: the game's |
 
 The levels:
 
@@ -135,10 +152,134 @@ The game's test levels are read with a warning. A key card door on Stilts or the
 since their extraction rooms have no such door. The door leads to a stage, never to a room. There is no going back to an
 earlier stage.
 
+## Loot
+
+A stage's `loot` block decides what its VendOs and rooms can hold. The game decides loot from one table per level: a
+VendO picks an entry of class VendO, and a room picks an entry its loot class takes, by weight, until the level's budget
+is spent. A stage's block makes a table of the stage's own from the game's table for its level, or from nothing, and
+TubeKit hands it to the level generator while that stage generates. The game's own tables never change, so the game's
+campaign, free play, and daily run keep their loot exactly. Without a `loot` block a stage has the game's loot.
+
+```json
+{
+  "level": "FLevel_Bunker2_Offices",
+  "loot": {
+    "base": "game",
+    "budget": { "totalTimes": 1.2 },
+    "presets": ["moreAmmo"],
+    "remove": [ { "place": "firearm", "loot": "LP_FIrearmBase_2-6_Sparse", "items": "LF_Revolvers" } ],
+    "weights": [ { "place": "vendo", "loot": "LP_SoloItem", "items": "LF_GrenadeOffensiveStandard", "weight": 0.5 } ],
+    "add": [
+      { "place": "vendo", "loot": "LP_FIrearmBase_2-6_Sparse", "weight": 1.5,
+        "items": [ { "id": "own:Hot9", "weight": 2 }, { "id": "G17Gen3" } ] },
+      { "place": "ammunition", "item": "own:Hot9Mag" },
+      { "place": "powerup", "item": "PowerupCapsule_Health", "weight": 0.5 }
+    ]
+  }
+}
+```
+
+| Field | Rule and default |
+| --- | --- |
+| `base` | `game` (default): the game's table for the stage's level. `none`: no entry of the game's |
+| `budget` | `total` or `totalTimes`, and `perRoll` or `perRollTimes`. `total` is the level's whole budget, 0 to 1000000. `perRoll` is one roll's, 1 to 1000000. The `Times` fields multiply the game table's numbers, above 0 and up to 100. Default: the game table's |
+| `weather` | `true` (default): the run's weather adds its own loot, as the game does (cryo grenades in the cold, gas masks in a radiation leak). `false`: it adds none |
+| `presets` | Changes by loot class to the game's entries: `moreAmmo` (ammunition weights times 2), `fewerGuns` (firearm weights times 0.5), `noExplosives`, `noPowerups`, `meleeOnly` (no firearm entry, melee weights times 2), `rich` (both budgets times 1.5), and `lean` (both budgets times 0.7). They act on the entries' classes, so a VendO entry, whose class is VendO, keeps its weight. Use `remove` for those |
+| `remove` | Up to 256 rules. Each takes out every game entry it matches |
+| `weights` | Up to 256 rules, each with `weight`, above 0 and up to 1000. Each gives every game entry it matches the weight |
+| `add` | Up to 256 entries of the stage's own |
+
+The steps run in this order: the game's entries, the weather's, `presets`, `remove`, `weights`, `add`. A rule of
+`remove` or `weights` matches by `loot`, the entry's loot asset (required), by `items`, its item source (when given),
+and by `place` (when given). `tubekit.py content` lists every level's table with its entries (see
+[Checking a file](#checking-a-file)).
+
+An entry of `add`:
+
+| Field | Rule and default |
+| --- | --- |
+| `place` | Where it can roll, required. A word or a list of words, below |
+| `weight` | Its weight among the entries that can roll there, above 0 and up to 1000. Default 1 |
+| `budgetTimes` | The roll's budget times this, above 0 and up to 100. Default 1. A costly item needs more |
+| `item` | One item: a game item by its content path, such as `G17Gen3`, a content ID, or `own:<id>` |
+| `items` | A list of 1 to 64 items, each `id` and `weight` (default 1): one is picked by weight |
+| `loot` | A game loot asset: a pattern such as `LP_FIrearmBase_2-6_Sparse` (a gun with its magazines and rounds), a loot table, a loot group, or money. With `items`, the pattern picks from the list, or from a game item source named as text, such as `"items": "LF_Revolvers"` |
+
+An entry has `item`, `items`, or `loot`, with `items` beside `loot`. A pattern gives a mod gun its own mod magazines, as
+it does a game gun. A pattern takes only items of its item levels: `tubekit.py content` shows them.
+
+The place words, and the game's loot classes they stand for:
+
+| Word | Rolls in | Word | Rolls in |
+| --- | --- | --- | --- |
+| `any` | VendOs and every room | `resource` | Rooms that take resources and money |
+| `vendo` | VendOs | `security` | Rooms that take key cards |
+| `firearm` | Rooms that take firearms (Weapon and Firearm) | `wearable` | Rooms that take wearables |
+| `melee` | Rooms that take melee weapons | `belt` | Rooms that take belts (Wearable and BeltPouch) |
+| `ammunition` | Rooms that take ammunition | `chestRig` | Rooms that take chest rigs |
+| `attachment` | Rooms that take attachments | `backpack` | Rooms that take backpacks |
+| `explosive` | Rooms that take explosives | `helmet` | Rooms that take helmets |
+| `powerup` | Rooms that take powerups | `cosmetic` | Rooms that take cosmetics |
+| `tool` | Rooms that take tools | | |
+
+As in the game, a room of class Any rolls every entry, VendO entries too. Most storage rooms take no firearm: guns on
+the floor come from security offices, gunsmiths, and microranges.
+
+- **Budgets.** Each roll may spend its entry's `budgetTimes` times the roll budget, or what is left of the level's,
+  whichever is less. A plain item needs a budget above its price, and a pattern's item one of its price at least. VendOs
+  spend first, from the same budget. In the game, TubeKit warns about an item that can never fit a roll.
+- **Mod items.** An `own:` item, or another mod's by its content ID, needs `[Saves] ModItemsInVault = true`, as every
+  mod item in the Facility does. Without it, or without the other mod, the item is left out with one log line.
+- **Treasure.** An item the game marks as treasure is taken out of loot in free play, as the game does.
+- **Mod chips.** An item's chip on a VendO (`hub.chip.levels`) follows the stage's level, as in the game's own campaign.
+
+## Enemies
+
+A stage's `enemies` block decides which enemies its floors spawn. Each field starts from the level's own, and TubeKit
+hands the level generator groups of the stage's own while that stage generates, so the game's own levels never change.
+Without an `enemies` block a stage has the game's enemies. The difficulty never changes which enemies spawn, in the
+game or here.
+
+```json
+{
+  "level": "FLevel_Bunker4_Habs",
+  "enemies": {
+    "rooms": { "encounters": [ { "id": "EE_Bunker_GreyDogLargeMix", "weight": 1 }, { "id": "EE_Bunker_SoSecHighLevelA", "weight": 0.5 } ] },
+    "countTimes": 1.25,
+    "replace": [ { "from": "SProfile_Greydog_Basic_Melee", "to": [ { "id": "SProfile_Greydog_Fast", "weight": 1 } ] } ],
+    "repopulate": false
+  }
+}
+```
+
+| Field | Rule and default |
+| --- | --- |
+| `rooms` | `chance`, 0 to 1: how likely a room spawns an encounter. `encounters`: 1 to 32 of the game's encounters, each `id` and `weight`, in place of the level's own. A few rooms the game always fills, or never, keep their rule |
+| `halls` | `density`, 0 to 10: patrols per hall tile. `min` and `max`, 0 to 20: patrols in a patrol hall. `encounters`: 1 to 32, as for rooms |
+| `countTimes` | 0 to 10: the room chance (at most 1) and the hall density times this |
+| `replace` | Up to 32 swaps: `from`, a Sosig profile, and `to`, 1 to 16 profiles with weights. Each Sosig of the type the rooms and halls spawn, or repopulation brings back, is one of `to`, picked by weight. `to` may name `from` itself to keep some |
+| `civilians` | `false`: no civilians. Default: the level's |
+| `boss` | `false`: no boss squad. Only Warehouses has one, and its boss carries the WRH key card of the end room |
+| `alert` | `pool`: the game's Sosig profile pool that an alarm calls in. `first`: how many the first alarm calls, 0 to 10 |
+| `repopulate` | `false`: no repopulation. `true` keeps the level's own: a level without repopulation gets none |
+
+Habs has two room groups and two hall groups, upper and lower. A setting applies to both. Turrets, hazards, and the
+enemies of scripted rooms are the level's own.
+
+- **Room fit.** A room spawns an encounter that fits its spawn points: one with weenies in a room without weenie points
+  is weighed down or left out, and enemies beyond the points are dropped. Habs rooms are made for Greydog groups.
+- **Teams.** Greydogs are infected. SoSec guards leave the player alone until an alarm. Mixing them makes them fight
+  each other.
+- **Key cards.** Without the Warehouses boss, nobody carries the WRH card. Give the card another way, such as a
+  `security` loot entry of `SecCard_WRH`.
+- **Work orders.** An order that names an enemy kind cannot be finished in a stage without those enemies.
+- **The same every run.** With a fixed seed, a stage spawns the same enemies where they spawn, swaps included.
+
 ## Seeds
 
 - **Fixed or random.** A stage with a seed plays the same floor every run: the same rooms, the same level when `level`
-  is a list, the same weather, loot, and enemies where they spawn, and the same starting kit for a randomized loadout.
+  is a list, the same weather, loot, and enemies where they spawn (its `loot` and `enemies` blocks included), and the
+  same starting kit for a randomized loadout.
   A random stage is new every run. AI, physics, the player, and late spawns are never fixed.
 - **One game build.** A fixed floor holds for the game build it was set on. A game update that changes a level's rooms
   or its generation changes the floor a seed makes. Record the build in `gameBuild`, and TubeKit says when it differs.
@@ -167,11 +308,26 @@ python tubekit.py campaigns items\campaigns.json
 
 `python` is RETUBED's own, as for every TubeKit tool ([tools](../tools/README.md)). The checker also looks for
 `items.json` beside the file and warns about an `own:` item it does not hold. In the game, TubeKit also checks the
-levels, game loadouts, and items against the game's own content.
+levels, game loadouts, and items against the game's own content, and the names, prices, and item levels of the loot and
+enemies blocks.
+
+With your content listing, the checker also checks the names in the stages' `loot` and `enemies` blocks against your
+game, as TubeKit does in the game:
+
+```text
+python tubekit.py content
+python tubekit.py campaigns items\campaigns.json --content %USERPROFILE%\TubeKit\content\<the folder it wrote>
+```
+
+The listing's pages show every level's loot table with its entries, its encounters, and its boss, every loot asset with
+its item levels, every encounter with its Sosig types, and every profile and pool. They describe your own game: keep them
+on your PC.
 
 A mistake in the top of the file leaves every campaign out. A mistake in a campaign or a stage leaves that campaign off
 the panel, with its `CampaignHandle.Status` and one line in the mod's log. A mistake in a loadout leaves that loadout
-out. Warnings keep what they name. Some of the messages:
+out. A mistake in a field of a `loot` or `enemies` block leaves that block out, and the stage keeps the game's. A
+mistake in one entry of `remove`, `weights`, `add`, or `replace` leaves that entry out. Warnings keep what they name.
+Some of the messages:
 
 ```text
 campaign HabsGauntlet: stages is empty.
@@ -185,6 +341,16 @@ campaign HabsGauntlet: stage 4 can never be reached.
 campaign HabsGauntlet, loadout Breacher: price is Money only, like the game's own loadouts, so Meat, Mustard, and Metal cannot be part of it. Write the Money alone, such as "price": 1500. The loadout is left out.
 campaign HabsGauntlet, loadout Breacher: own:Hot9Mag is not an item of this mod, so it is left out.
 campaign HabsGauntlet: its fixed floors were set on game build v200599. This is build v200700, so they may look different.
+campaign HabsGauntlet, stage 2, loot: add[0] has item and loot. Write one of them. The entry is left out.
+campaign HabsGauntlet, stage 2, loot: budget has total and totalTimes. Write one of them. The loot block is left out, so the stage keeps the game's loot.
+campaign HabsGauntlet, stage 2, loot: base none and no vendo entry, so the stage's VendOs stand empty.
+campaign HabsGauntlet, stage 2, loot: add[1].loot LP_Nope is not a loot asset of this game, so the entry is left out.
+campaign HabsGauntlet, stage 2, loot: remove[0] matches no entry of the loot table of Habs, so it does nothing.
+campaign HabsGauntlet, stage 2, loot: own:BigGun costs 4200, more than a roll's budget of 3200 in Habs, so it never spawns. A budgetTimes of 1.4 lets it.
+campaign HabsGauntlet, stage 2, loot: own:Hot9 has item level 9, outside the pattern's 2 to 6, so it never spawns.
+campaign HabsGauntlet, stage 3, enemies: rooms.chance must be a number from 0 to 1. The enemies block is left out, so the stage keeps the game's enemies.
+campaign HabsGauntlet, stage 3, enemies: replace[0].to SProfile_Nope is not a Sosig profile of this game, so it is left out.
+campaign HabsGauntlet, stage 3, enemies: boss false takes out the Warehouses boss and the WRH key card it carries. Give the card another way, or the Warehouses end room stays locked.
 ```
 
 The schema is [schemas/tubekit.campaigns.v1.json](schemas/tubekit.campaigns.v1.json).
@@ -199,6 +365,7 @@ removes its campaigns from the panel, and the game's own campaign is picked agai
 
 ## When the game changes
 
-TubeKit's campaigns use a few of the game's own methods. When a game update breaks one, every custom campaign is off
-with one warning in the log (`TubeFeatures.Campaigns`), and the rest of TubeKit and the game's own campaign work as
-before.
+TubeKit's campaigns use a few of the game's own methods, the level generator's among them for loot and enemies. When a
+game update breaks one, every custom campaign is off with one warning in the log (`TubeFeatures.Campaigns`), and the
+rest of TubeKit and the game's own campaign work as before. A game update that changes a level's table or encounters
+changes a stage built on them: a `remove` or `weights` rule that no longer matches is a warning at load.

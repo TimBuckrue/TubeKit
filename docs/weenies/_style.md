@@ -14,7 +14,7 @@ written for that reader, and every page keeps these rules. `python tools\docs\ch
   own names keep their spelling: MonoBehaviour.
 - The title is the only playful part. The pages are plain.
 - Second person, present tense: "Press **Build**. The output says `Build: ok`."
-- One name for one thing, the name the screen shows. The [glossary](README.md#reference) explains the game's words
+- One name for one thing, the name the screen shows. The [glossary](glossary.md) explains the game's words
   once: VendO, ConfiguR, the Hub, the Facility, a template.
 - Never name a third-party product the project keeps out of its text. `tests\docs\test_docs.py` lists them, and fails
   a page that names one, in code too.
@@ -50,7 +50,7 @@ written for that reader, and every page keeps these rules. `python tools\docs\ch
 
 - Every picture is a shot in `tools\docs\shots.json`. The shot's ID is the file name: `img/<id>.png` for the
   editor and the launcher, `img/<id>.jpg` for the game. Pages live in this folder, pictures in `img`.
-- Shot IDs start with the page's group: `start-`, `item-`, `gun-`, `hand-`, `convert-`, `code-`, `test-`,
+- Shot IDs start with the page's group: `start-`, `item-`, `gun-`, `hand-`, `level-`, `convert-`, `code-`, `test-`,
   `release-`, `campaign-`, `fix-`, `ref-`. Then what the picture shows: `item-rail-light-add-toggle`.
 - Never taken by hand. `python tools\docs\shots.py` takes the shot, and `annotate` draws its callouts, so a picture
   is taken again the same way after TubeKit changes.

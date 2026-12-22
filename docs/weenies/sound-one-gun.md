@@ -12,9 +12,9 @@ magazine.
 
 ## What you need
 
-- [Your first pistol](README.md#make-a-gun-a-magazine-or-a-round), built and installed: the pistol `Pistol` of
+- [Your first pistol](gun-first-pistol.md), built and installed: the pistol `Pistol` of
   **Rail Kit** in `C:\RailKit`. A gun of your own with another ID works the same: use its ID.
-- TubeKit 0.5.0 or newer, installed on the Mods page, and the profile's **TubeKit Version** set to `0.5.0`.
+- TubeKit 1.0.0 or newer, installed on the Mods page, and the profile's **TubeKit Version** set to `1.0.0`.
 - Your shot as a WAV file: 16-bit, 44100 or 48000 Hz, one channel (mono).
 - The game closed.
 
@@ -68,7 +68,7 @@ registered.` under `Rail Kit`, and no warning that names your sound.
 
 | You see | Do this |
 | --- | --- |
-| The search button beside **Sound** is gray | The game content list has no sounds. Refresh it as in step 1, with TubeKit 0.5.0 or newer installed. |
+| The search button beside **Sound** is gray | The game content list has no sounds. Refresh it as in step 1, with TubeKit 1.0.0 or newer installed. |
 | Every gun plays your shot | **Items** is empty. Choose `own:Pistol` as in step 6. |
 | A warning `the sound event:/... is not replaced` in the log | The name is not the game's. Choose it again from the search list, or copy it from your log as [Find a sound's name](sound-find-names.md) shows. |
 
