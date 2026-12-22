@@ -14,7 +14,7 @@ using TubeKit;
 using UnityEngine;
 
 [BepInPlugin("tubekit.tests.testing", "TubeKit test: testing", "0.1.0")]
-[BepInDependency(TubeKitInfo.Guid, "0.1.0")]
+[BepInDependency(TubeKitInfo.Guid, "1.0.0")]
 public class TestingTestMod : BaseUnityPlugin
 {
     const string IndoorRange = "extref://footlong.base/Scene/Sandbox_IndoorRange";

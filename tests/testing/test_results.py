@@ -113,7 +113,7 @@ class WriterTest(unittest.TestCase):
         self.assertTrue(res.complete)
         self.assertEqual((res["exit"], res["end"], res["passed"], res["failed"]), (1, "finished", 2, 1))
         self.assertEqual(res["mod"], {"guid": "tester.mod:x", "name": 'Test "Mod"', "version": "1.2.3", "suites": ["main", "other"]})
-        self.assertEqual((res["tubekit"], res["retubed"], res["game"], res["unity"]), ("0.1.0", "0.2.14", "v200596", "6000.3.3f1"))
+        self.assertEqual((res["tubekit"], res["retubed"], res["game"], res["unity"]), ("1.0.0", "0.2.14", "v200596", "6000.3.3f1"))
         self.assertEqual(res["focus_unpauses"], 2)
         self.assertEqual(res["stages"], ["first stage", "second stage"])
         self.assertEqual([c["what"] for c in res.checks], ["a passing check", "a failing check", "a third check"])

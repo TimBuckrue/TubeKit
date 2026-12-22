@@ -1,11 +1,11 @@
-// The kinds made from a template: a round, a magazine, and a gun, each from its
+// The kinds made from a template: a round, a magazine, a gun, and a glove, each from its
 // component on the item's root, with the parts (TubeKit Part) and points (TubeKit Point) of a gun. The other half of
 // ItemPass: the same walk, the same messages' style, and every mistake the reader would refuse found here first, with
 // the object to select.
 //
-// The kind: a TubeKit Round, TubeKit Magazine, or TubeKit Firearm on the root makes the item that kind, whatever
-// TubeKit Item's Kind says. Two of them on one root are an error, and the first of round, magazine, and gun is used for
-// the rest of the checks. Without one, TubeKit Item's Kind decides (Prop or Attachment).
+// The kind: a TubeKit Round, TubeKit Magazine, TubeKit Firearm, or TubeKit Gloves on the root makes the item that kind,
+// whatever TubeKit Item's Kind says. Two of them on one root are an error, and the first of round, magazine, gun, and
+// glove is used for the rest of the checks. Without one, TubeKit Item's Kind decides (Prop or Attachment).
 using System;
 using System.Collections.Generic;
 using System.Globalization;
@@ -25,6 +25,8 @@ namespace TubeKit.Unity.Editor
         TubeKitRound round;
         TubeKitMagazine magazine;
         TubeKitFirearm gun;
+        /// <summary>format 7: a glove skin</summary>
+        TubeKitGloves gloves;
         /// <summary>The kind's component on the root, or null for a prop or an attachment.</summary>
         internal MonoBehaviour KindComponent;
         readonly List<KeyValuePair<Node, TubeKitPoint>> gunPoints = new List<KeyValuePair<Node, TubeKitPoint>>();
@@ -35,9 +37,9 @@ namespace TubeKit.Unity.Editor
         readonly Dictionary<string, TubeKitPoint> writtenRails = new Dictionary<string, TubeKitPoint>(StringComparer.Ordinal);
 
         /// <summary>The kind for messages: prop, attachment, round, magazine, or gun.</summary>
-        internal string KindLabel => round != null ? "round" : magazine != null ? "magazine" : gun != null ? "gun" : attachment ? "attachment" : "prop";
+        internal string KindLabel => round != null ? "round" : magazine != null ? "magazine" : gun != null ? "gun" : gloves != null ? "glove" : attachment ? "attachment" : "prop";
 
-        OptionalFloat TemplateMass => round != null ? round.mass : magazine != null ? magazine.mass : gun != null ? gun.mass : default;
+        OptionalFloat TemplateMass => round != null ? round.mass : magazine != null ? magazine.mass : gun != null ? gun.mass : gloves != null ? gloves.mass : default;
 
         DefinitionSet Defs => shared.Definitions ?? new DefinitionSet(null, null);
 
@@ -51,10 +53,12 @@ namespace TubeKit.Unity.Editor
             var r = Root.GetComponent<TubeKitRound>();
             var m = Root.GetComponent<TubeKitMagazine>();
             var g = Root.GetComponent<TubeKitFirearm>();
+            var gl = Root.GetComponent<TubeKitGloves>();
             var present = new List<MonoBehaviour>();
             if (r != null) present.Add(r);
             if (m != null) present.Add(m);
             if (g != null) present.Add(g);
+            if (gl != null) present.Add(gl);
             if (present.Count > 1)
             {
                 var names = new List<string>();
@@ -67,19 +71,21 @@ namespace TubeKit.Unity.Editor
             KindComponent = present[0];
             if (r != null) round = r;
             else if (m != null) magazine = m;
-            else { gun = g; firearm = true; }
+            else if (g != null) { gun = g; firearm = true; }
+            else gloves = gl;
             if (Item.kind == ItemKind.Attachment)
                 Warn("The item is a " + KindLabel + ", as it has a " + ComponentTitle(KindComponent) + ", so its Kind, Attachment, is not used. Set Kind to Prop.", Item);
-            return round != null ? "round" : magazine != null ? "magazine" : TemplateModel.FirearmKind;
+            return round != null ? "round" : magazine != null ? "magazine" : gloves != null ? PackageReader.GlovesKind : TemplateModel.FirearmKind;
         }
 
         static string ComponentTitle(Component c) =>
-            c is TubeKitRound ? "TubeKit Round" : c is TubeKitMagazine ? "TubeKit Magazine" : c is TubeKitFirearm ? "TubeKit Firearm" : c is TubeKitPart ? "TubeKit Part" : c.GetType().Name;
+            c is TubeKitRound ? "TubeKit Round" : c is TubeKitMagazine ? "TubeKit Magazine" : c is TubeKitFirearm ? "TubeKit Firearm" : c is TubeKitGloves ? "TubeKit Gloves"
+            : c is TubeKitPart ? "TubeKit Part" : c.GetType().Name;
 
         /// <summary>A kind's component below the root: an error, it works only on the root.</summary>
         void KindOnChild(GameObject go)
         {
-            foreach (var c in new MonoBehaviour[] { go.GetComponent<TubeKitRound>(), go.GetComponent<TubeKitMagazine>(), go.GetComponent<TubeKitFirearm>() })
+            foreach (var c in new MonoBehaviour[] { go.GetComponent<TubeKitRound>(), go.GetComponent<TubeKitMagazine>(), go.GetComponent<TubeKitFirearm>(), go.GetComponent<TubeKitGloves>() })
                 if (c != null)
                     Error(Who(go) + " has a " + ComponentTitle(c) + ", which works only on the item's root. Move it to the root.", c);
         }
@@ -121,6 +127,7 @@ namespace TubeKit.Unity.Editor
             if (round != null) DoRound();
             else if (magazine != null) DoMagazine();
             else if (gun != null) DoFirearm();
+            else if (gloves != null) DoGloves();
         }
 
         // ------------------------------------------------------------------------------------------ shared

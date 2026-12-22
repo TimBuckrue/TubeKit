@@ -16,6 +16,10 @@
 // the IDs they hold (the private ExternalReference fields), never resolved through the game, so a missing one is a note
 // in "problems", not a logged error. A magazine's own container kind comes from its definition.
 //
+// Gloves: each item whose ItemWearableDef is of the glove slot is "kind": "gloves", and "template" says whether a glove
+// skin can be made from it by its definition (GloveTemplates.NotAGlove). The worn prefab's shader is checked when a mod
+// builds the glove, not here (no prefab of a glove is loaded).
+//
 // Which items can be templates: each round, magazine, and gun is checked by the run time's own code. The definition by
 // TemplateDefs.NotATemplate while the tables are read, then (unless -tubekit-content-no-prefabs) the prefab of every gun
 // and of every item whose definition passed, loaded through the content system a few at a time and released, by
@@ -369,10 +373,12 @@ namespace TubeKit.Backend
             readonly FieldInfo loadedObject;
             readonly IDictionary byGuid;
             readonly List<Check> checks;
+            readonly ContentListFile file;
 
             internal Readers(ContentListFile file, List<Check> checks)
             {
                 this.checks = checks;
+                this.file = file;
                 var missing = new List<string>();
                 if (roundCaliber == null) missing.Add("ItemRoundDef._parentType");
                 if (magFit == null) missing.Add("ItemRoundContainerDef._type");
@@ -418,6 +424,13 @@ namespace TubeKit.Backend
                         gunFits != null ? Refs<RoundContainerTypeDef>(gunFits, gun) : AssetIds(gun.CompatibleContainers));
                 }
                 CheckDefinition(arms, checks, item, id);
+                if (item.TryGetProperty(typeof(ItemWearableDef), out var wp) && wp is ItemWearableDef wear && wear.slot == ItemWearableDef.Slot.Gloves
+                    && file.Field("items", id, "kind", "gloves"))
+                {
+                    string why = GloveTemplates.NotAGlove(item, VendoMath.Tail(id));
+                    file.Field("items", id, "template", why == null);
+                    if (why != null) file.Field("items", id, "templateWhy", why);
+                }
             }
 
             static string Ref<T>(FieldInfo f, object owner) where T : class, IReferencableAsset =>

@@ -7,13 +7,14 @@
 The places (PLACES below): the plugin (TubeKitInfo.Version and the assembly's version), the tools' and the converter's
 VERSION, the converter's producer in origin.py's example, the Unity package's package.json and its exporter's producer,
 the API listing and the reference page that print TubeKitInfo.Version and TubeFeatures.NotYet, DESIGN.md's copy of
-TubeKitInfo, the results file's example in results.py, the newest heading of docs\\CHANGES.md, and in every doc the
+TubeKitInfo, the results file's example in results.py, the converter's producer in the docs' first-game mod
+(tests\\docs\\shotmod\\h3vr\\OldPistol), the newest heading of docs\\CHANGES.md, and in every doc the
 sentences that name the TubeKit being installed: its log line ("TubeKit 1.0.0 for game build ..."), its zip
 (H3VR2-TubeKit-1.0.0.zip), its row on the Mods page, and "TubeKit 1.0.0 is made for" and "was made for".
 
 A version that never shipped is replaced everywhere. When docs\\CHANGES.md's newest heading is the current version with
 "(not released yet)", no player has seen that version, so every other mention of it moves too: the oldest TubeKit a
-feature needs (such as SoundExport.SoundsVersion and "needs TubeKit 0.5.0 or newer"), the test mods' minimums, and the
+feature needs (such as SoundExport.SoundsVersion and "needs TubeKit 1.2.0 or newer"), the test mods' minimums, and the
 docs. The heading keeps "(not released yet)" with the new version. When the current version is released, its mentions
 stay (they name the release that added something), and a new heading "## <version> (not released yet)" is added above
 it.
@@ -25,7 +26,7 @@ is skipped with one line that says so.
 code, such as ItemExporter.ActionsVersion) that is newer than TubeKitInfo.Version: a feature of the version under way
 is named by the current number, never by a guess at the next release's.
 
-What it does not touch: a mod's own minimum such as "tubekit": "0.1.0" in the template, the version of each feature
+What it does not touch: a mod's own minimum such as "tubekit": "1.0.0" in the template, the version of each feature
 that shipped, docs\\research, and the game build and RETUBED version (see TubeKitInfo.BuiltForGameBuild).
 
 After a change: rebuild TubeKit (tools\\build.py), and run tests\\test_api.py and tests\\docs\\test_docs.py.
@@ -62,6 +63,10 @@ PLACES = [
     (os.path.join("docs", "reference", "core.md"), r'not implemented yet in TubeKit (' + V + r')"', 1),
     (os.path.join("docs", "DESIGN.md"), r'Name = "TubeKit", Version = "(' + V + r')";', 1),
     (os.path.join("tools", "tk", "results.py"), r'"tubekit": "(' + V + r')", "retubed"', 1),
+] + [
+    # the docs' first-game mod as the converter writes it (tests\docs\test_oldpistol.py compares it byte for byte)
+    (os.path.join("tests", "docs", "shotmod", "h3vr", "OldPistol", f), r'"producer": "tubekit_py (' + V + r')"', 1)
+    for f in ("items.json", "report.json", "tubekit.origin.json")
 ]
 
 # sentences of any doc that name the TubeKit being installed (README.md, docs, the Unity package's and the template's
@@ -219,7 +224,7 @@ def check(root, version=None):
 
 
 def mention(old):
-    """the old version as a word of its own: not inside 10.5.0, 0.5.0.0, or 0.5.0-beta"""
+    """the old version as a word of its own: for 1.2.0, not inside 11.2.0, 1.2.0.0, or 1.2.0-beta"""
     return re.compile(r"(?<![\w.])" + re.escape(old) + r"(?![\w-]|\.\d)")
 
 

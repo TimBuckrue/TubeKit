@@ -55,6 +55,17 @@ namespace TubeKit.Unity.Editor
         }
 
         /// <summary>
+        /// format 7: a glove's map, converted as its kind (a color, normal, or packed map) and added to build once, or
+        /// byte for byte when it is an imported .f45t file. Its path in the package, or null without a build or with an
+        /// error in build.Issues that names context. label names the map's owner in a message, such as "the glove".
+        /// </summary>
+        internal static string ExportMap(Texture texture, F45T.Kind kind, PackageBuild build, UnityEngine.Object context, string label)
+        {
+            if (texture == null || build == null) return null;
+            return new ExportJob(null, build, context) { Label = label }.Map(texture, kind);
+        }
+
+        /// <summary>
         /// A new material on the preview shader from a description. textureAt gives the texture of a path the
         /// description names (such as "tex/canvas.f45t"), or null. The material is not saved as an asset here.
         /// </summary>
@@ -125,7 +136,28 @@ namespace TubeKit.Unity.Editor
                 cache = written.GetOrCreateValue(build);
             }
 
-            string Name => material.name;
+            string Name => material != null ? material.name : Label;
+            /// <summary>Who a texture belongs to, in a message: "the material (name)", or the label of a glove's map.</summary>
+            string Of => material != null ? "the material " + material.name : Label;
+            /// <summary>format 7: the owner of a map that is not on a material, such as "the glove".</summary>
+            internal string Label = "the item";
+
+            /// <summary>format 7: a glove's map, as its kind.</summary>
+            internal string Map(Texture texture, F45T.Kind kind)
+            {
+                if (IsF45T(texture)) return Shipped(texture);
+                switch (kind)
+                {
+                    case F45T.Kind.Normal:
+                        return Converted(texture, null, F45T.Kind.Normal, "normal", null,
+                            () => { var p = TextureConvert.Normal(texture, out string w); return (p, w); });
+                    case F45T.Kind.Packed:
+                        return Converted(texture, null, F45T.Kind.Packed, "copy", null,
+                            () => { var p = TextureConvert.Copy(texture, false, out string w); return (p, w); });
+                    default:
+                        return ColorTexture(texture, F45T.Kind.Color);
+                }
+            }
 
             internal void Error(string message) { build.Issues.Error(message, context); }
             void Warning(string message) { build.Issues.Warning(message, context); }
@@ -345,7 +377,7 @@ namespace TubeKit.Unity.Editor
                 }
                 catch (Exception e) when (e is IOException || e is UnauthorizedAccessException)
                 {
-                    Error($"The texture file {path} of the material {Name} could not be read ({e.Message}). Reimport it.");
+                    Error($"The texture file {path} of {Of} could not be read ({e.Message}). Reimport it.");
                 }
                 cache[key] = result;
                 return result;
@@ -362,14 +394,14 @@ namespace TubeKit.Unity.Editor
                 string result = null;
                 var (pixels, why) = read();
                 if (pixels == null)
-                    Error($"The texture {shown} on the material {Name} could not be read ({why}).");
+                    Error($"The texture {shown} on {Of} could not be read ({why}).");
                 else
                 {
                     if (kind == F45T.Kind.Color)
                         for (int i = 0; i < pixels.Data.Length; i++) pixels.Data[i].a = 255;
                     byte[] file = F45T.FromPixels(pixels.Data, pixels.Width, pixels.Height, kind, out string fail);
                     if (file == null)
-                        Error($"The texture {shown} on the material {Name} could not be converted ({fail}).");
+                        Error($"The texture {shown} on {Of} could not be converted ({fail}).");
                     else
                         result = build.AddTextureFile(name, file);
                 }

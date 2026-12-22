@@ -21,6 +21,8 @@ namespace TubeKit.Unity.Editor
         /// <summary>The fourth part of the suite: the levels made in the editor.</summary>
         internal const string LevelsTemplate = "SelfTestLevels.cs.txt", LevelsFile = "SelfTestLevels.cs";
         internal const string ButtonsTemplate = "SelfTestButtons.cs.txt", ButtonsFile = "SelfTestButtons.cs";
+        /// <summary>The sixth part of the suite: each glove worn on the player's hands.</summary>
+        internal const string GlovesTemplate = "SelfTestGloves.cs.txt", GlovesFile = "SelfTestGloves.cs";
         /// <summary>The placeholder of SelfTestHands.cs.txt that the shaped grab points replace, a line of its own.</summary>
         internal const string ShapedGripsMark = "{{SHAPED_GRIPS}}";
         /// <summary>The placeholder of Plugin.cs.txt that the profile's VendO buttons replace, a line of its own.</summary>
@@ -103,17 +105,18 @@ namespace TubeKit.Unity.Editor
         /// levels, //!levels only for one without. Each part names TubeKit types and calls an older TubeKit lacks, so the
         /// generated code names them only when the mod has the part, and the profile's checks then ask for the TubeKit that
         /// has them.</summary>
-        internal const string Levels = "levels", Sounds = "sounds", Guns = "guns", Hands = "hands", Buttons = "buttons";
-        internal static readonly string[] Parts = { Levels, Sounds, Guns, Hands, Buttons };
+        internal const string Levels = "levels", Sounds = "sounds", Guns = "guns", Hands = "hands", Buttons = "buttons", Gloves = "gloves";
+        internal static readonly string[] Parts = { Levels, Sounds, Guns, Hands, Buttons, Gloves };
 
         /// <summary>The parts a profile's mod has: levels in the profile, sound replacements, a round, a magazine, or a gun
-        /// in the package, a shaped grab point, and VendO buttons the generated plugin makes.</summary>
+        /// in the package, a shaped grab point, VendO buttons the generated plugin makes, and a glove in the package.</summary>
         internal static HashSet<string> PartsOf(TubeKitModProfile p, PkgDoc doc, bool shapedGrips)
         {
             var parts = new HashSet<string>(StringComparer.Ordinal);
             if (p != null && LevelList.Any(p)) parts.Add(Levels);
             if (p != null && p.soundReplacements != null && p.soundReplacements.Count > 0) parts.Add(Sounds);
-            if (doc != null && doc.Items.Exists(it => it != null && TemplateModel.IsTemplateKind(it.Kind))) parts.Add(Guns);
+            if (doc != null && doc.Items.Exists(it => it != null && TemplateModel.IsTemplateKind(it.Kind) && it.Kind != PackageReader.GlovesKind)) parts.Add(Guns);
+            if (doc != null && doc.Items.Exists(it => it != null && it.Kind == PackageReader.GlovesKind)) parts.Add(Gloves);
             if (shapedGrips) parts.Add(Hands);
             if (p != null && p.code == ModCodeMode.Generated && p.vendoButtons != null && p.vendoButtons.Exists(b => b != null)) parts.Add(Buttons);
             return parts;

@@ -49,6 +49,7 @@ Every word these pages use that you may not know, in one plain sentence each.
 | Game build | The version of the game itself, such as v200599. A mod made for one game build may need an update after the next. |
 | Game content list | The IDs of the game's items, folders, surfaces, and mount types, read from your own game into your Unity project. |
 | GameObject | One object in Unity: a model, a light, an empty point, or a group of them. |
+| Glove skin | Gloves of a mod's own look: a game glove's mesh drawn with the mod's texture. See [A glove skin](item-glove-skin.md). |
 | Grab point | A place a hand holds an item. |
 | GUID | A mod's ID for BepInEx, such as `yourname.railkit`. It never changes once the mod is released. |
 | H3VR | The first game, Hot Dogs, Horseshoes and Hand Grenades, on PC. Its mods do not run in H3VR2. |
@@ -126,7 +127,7 @@ Every word these pages use that you may not know, in one plain sentence each.
 | Suite | One named set of a self-test's checks. A mod made in Unity has the suite `items`. |
 | Sun | A level's one Light of type Directional: light from one direction over the whole level. |
 | Surface | What a collider is made of for the game, such as steel, which decides how bullets and impacts treat it. |
-| Template | The game's own gun, magazine, or round that yours is made from. The game's code runs it with your look and numbers. |
+| Template | The game's own gun, magazine, round, or glove that yours is made from. The game's code runs it with your look and numbers. |
 | Template sheet | Where a template's parts and points are, read from your own game by **Make Sheets**. |
 | Template's | What a value left off says. The item keeps the template's number for it. |
 | Texture | A picture a material uses, such as a color map or a normal map. |
@@ -141,6 +142,7 @@ Every word these pages use that you may not know, in one plain sentence each.
 | Unity Hub | The program that installs Unity's versions and opens your projects. |
 | Unlock level | The player level from which the VendOs of the Hub and the Facility sell an item. |
 | URP | Unity's Universal Render Pipeline: the way of drawing the game uses. **Set Up Project** sets it in your project. |
+| UV layout | Where each part of a texture lands on a model. A glove's is drawn as lines by **Write UV Layout**, to paint over. |
 | VendO | The game's vending machine. Its screen starts on VENDOS, a page of app buttons: SPAWNR, HIFIVR, CONFIGUR, WIENRPEDIA, and RECYCLR. |
 | VendO Place | The marker of where a level's VendO stands. |
 | WAV, OGG | Two kinds of sound file a mod can ship. WAV is plain and large, OGG is smaller. |

@@ -1,6 +1,7 @@
-// A round, a magazine, or a gun of a package, read backwards into its components:
-// TubeKit Round, TubeKit Magazine, or TubeKit Firearm on the root, and for a gun a TubeKit Part on each bound node and a
-// TubeKit Point for each point. A value the package leaves out stays off, so an export writes the item again.
+// A round, a magazine, a gun, or a glove of a package, read backwards into its components:
+// TubeKit Round, TubeKit Magazine, TubeKit Firearm, or TubeKit Gloves on the root, and for a gun a TubeKit Part on each
+// bound node and a TubeKit Point for each point. A value the package leaves out stays off, so an export writes the item
+// again.
 using System.Collections.Generic;
 using TubeKit.Backend;
 using UnityEngine;
@@ -159,6 +160,21 @@ namespace TubeKit.Unity.Editor
                     pt.mountType = r.Type == PackageReader.Picatinny ? "" : r.Type;
                 }
             }
+        }
+
+        /// <summary>format 7: TubeKit Gloves on the root of a glove, its maps the .f45t textures the import made</summary>
+        static void Gloves(GameObject root, PkgItem it, ImportRun run)
+        {
+            var pg = it.Gloves;
+            if (pg == null) return;
+            var c = root.AddComponent<TubeKitGloves>();
+            c.template = pg.Template ?? "";
+            c.baseMap = run.TextureOf(pg.Base);
+            c.normalMap = run.TextureOf(pg.Normal);
+            c.packedMap = run.TextureOf(pg.Packed);
+            if (pg.Color != null) c.tint = new OptionalColor(new Color(pg.Color[0], pg.Color[1], pg.Color[2], pg.Color[3]));
+            if (pg.NormalScale.HasValue) c.normalStrength = new OptionalFloat(pg.NormalScale.Value);
+            if (it.HasMass) c.mass = new OptionalFloat(it.Mass);
         }
 
         static List<GameObject> NodeList(List<string> names, System.Func<string, GameObject> node)

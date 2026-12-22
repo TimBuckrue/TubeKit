@@ -20,7 +20,7 @@ using BepInEx;
 using TubeKit;
 
 [BepInPlugin("yourname.slowbake", "Slow Bake", "1.0.0")]
-[BepInDependency(TubeKitInfo.Guid, "0.1.0")]
+[BepInDependency(TubeKitInfo.Guid, "1.0.0")]
 public class SlowBake : BaseUnityPlugin
 {
     TubeMod mod;

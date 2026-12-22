@@ -60,7 +60,7 @@ namespace TubeKit.Unity.DevTests
             p.author = Author;
             p.zipNamespace = Author;
             p.version = "1.0.0";
-            p.tubeKitVersion = "0.1.0";
+            p.tubeKitVersion = "1.0.0";
             p.code = ModCodeMode.Generated;
             p.items.Clear();
             set(p);
@@ -386,7 +386,7 @@ namespace TubeKit.Unity.DevTests
                 p.guid = "tubekit.test.sidearm";
                 p.modName = "Sidearm";
                 p.assemblyName = "TubeKitTestSidearm";
-                p.tubeKitVersion = "0.2.0";
+                p.tubeKitVersion = "1.0.0";
                 p.description = "A pistol, a 33-round magazine, and a hot 9x19 load on game templates, for TubeKit's tests.";
                 p.source = "Sidearm by " + Author;
                 p.definitions.Clear();
@@ -427,7 +427,7 @@ namespace TubeKit.Unity.DevTests
                 p.guid = "tubekit.test.carbine";
                 p.modName = "Carbine";
                 p.assemblyName = "TubeKitTestCarbine";
-                p.tubeKitVersion = "0.2.0";
+                p.tubeKitVersion = "1.0.0";
                 p.description = "A rifle on the game's M4A1 with a handguard and a stock of its own, for TubeKit's tests.";
                 p.source = "Carbine by " + Author;
                 p.definitions.Clear();
@@ -475,7 +475,7 @@ namespace TubeKit.Unity.DevTests
                 p.guid = "tubekit.test.owncartridge";
                 p.modName = "Own Cartridge";
                 p.assemblyName = "TubeKitTestOwnCartridge";
-                p.tubeKitVersion = "0.2.0";
+                p.tubeKitVersion = "1.0.0";
                 p.description = "A caliber and a magazine fit of its own, with a round, a magazine, and a pistol for them, for TubeKit's tests.";
                 p.source = "Own Cartridge by " + Author;
                 p.definitions.Clear();
@@ -540,7 +540,7 @@ namespace TubeKit.Unity.DevTests
                 p.guid = "tubekit.test.shapedsidearm";
                 p.modName = "Shaped Sidearm";
                 p.assemblyName = "TubeKitTestShapedSidearm";
-                p.tubeKitVersion = "0.2.0";
+                p.tubeKitVersion = "1.0.0";
                 p.description = "The Sidearm pistol and a block with the hands shaped on their grips, for TubeKit's tests.";
                 p.source = "Shaped Sidearm by " + Author;
                 p.definitions.Clear();
@@ -646,11 +646,11 @@ namespace TubeKit.Unity.DevTests
             }
         }
 
-        /// <summary>The oldest TubeKit the items need: 0.2.0 with a round, a magazine, a gun, or definitions, else 0.1.0.</summary>
+        /// <summary>The oldest TubeKit the items need: ItemExporter.TemplateKindsVersion with a round, a magazine, a gun, or definitions, else 1.0.0, the first release.</summary>
         internal static string NeededVersion(IEnumerable<GameObject> items, bool definitions)
         {
             bool kinds = definitions || items.Any(g => g != null && (g.GetComponent<TubeKitRound>() || g.GetComponent<TubeKitMagazine>() || g.GetComponent<TubeKitFirearm>()));
-            return kinds ? ItemExporter.TemplateKindsVersion : "0.1.0";
+            return kinds ? ItemExporter.TemplateKindsVersion : "1.0.0";
         }
 
         // ------------------------------------------------------------------------------------------ finding a profile

@@ -9,7 +9,7 @@
 // spawned through the VendO, a mod round the game itself let out live from a chamber, the rail pistol with a laser on a
 // rail its template does not have, and the top-steps magazine with rounds. Each is saved as a vault object, as the
 // vault page saves it. For each:
-//   - the game's file holds no content ID of the mod, and is byte for byte what TubeKit 0.2.0 writes for the same object
+//   - the game's file holds no content ID of the mod, and is byte for byte what the game's pass alone writes for the same object
 //     (the same save made again with the full pass off);
 //   - TubeKit's file beside it is there, its stamp matches the game's file, and it names the mod;
 //   - the vault reads the full form, and loading it gives the mod items back (the pistol, the magazine's mod rounds,
@@ -178,7 +178,7 @@ namespace TubeKitTemplatesTest
                 run.Check("save: " + label + ": the game's file holds no content ID of the mod", go != null && text != null && mods.Count == 0,
                           text == null ? note : mods.Count > 0 ? "it holds " + string.Join(", ", mods) : "it holds " + Holds(text));
                 if (text == null) continue;
-                run.Check("save: " + label + ": the game's file is byte for byte TubeKit 0.2.0's save of the same object", text == before,
+                run.Check("save: " + label + ": the game's file is byte for byte the game pass's save of the same object", text == before,
                           before == null ? "no save with the full pass off" : $"{text.Length} and {before.Length} characters" + (text == before ? "" : ", first difference at " + FirstDiff(text, before)));
                 string full = Companion("Objects", name, out string cwhy);
                 run.Check("save: " + label + ": TubeKit's file is there, matches the game's file, and names the mod", full != null && ModIds(full).Count > 0, cwhy ?? "it names " + string.Join(", ", ModIds(full)));
@@ -199,7 +199,7 @@ namespace TubeKitTemplatesTest
             run.Check("save: the vault scene's game file holds no content ID of the mod", sceneText != null && sceneMods.Count == 0,
                       sceneText == null ? "no scene save" : sceneMods.Count > 0 ? "it holds " + string.Join(", ", sceneMods) + Lines(sceneText) : "it holds " + Holds(sceneText));
             if (sceneText == null) yield break;
-            run.Check("save: the vault scene's game file holds TubeKit 0.2.0's save of the same scene (its groups, in any order)",
+            run.Check("save: the vault scene's game file holds the game pass's save of the same scene (its groups, in any order)",
                       sceneBefore != null && SameGroups(sceneText, sceneBefore), sceneBefore == null ? "no save with the full pass off" : $"{sceneText.Length} and {sceneBefore.Length} characters");
             int groups = JObject.Parse(sceneText)["ObjectsInScene"].Count();
             run.Check("save: the vault scene holds the level's objects (saved before the level was cleared)", groups > 0, groups + " group(s)");
@@ -338,7 +338,7 @@ namespace TubeKitTemplatesTest
 
         /// <summary>
         /// a vault object saved as the vault page saves it (TubeKit's vault flag on), the game's file read back as text;
-        /// before: the same object's save with the full pass off, as TubeKit 0.2.0 makes it
+        /// before: the same object's save with the full pass off, the game's pass alone
         /// </summary>
         static string SaveObject(GameObject go, string name, out string note, out string before)
         {
@@ -523,7 +523,7 @@ namespace TubeKitTemplatesTest
 
         /// <summary>
         /// the switch off (TubeKit's default): no patch of the vault part is installed, the JSON wrapper is not in place,
-        /// and a vault save of an object with a mod round writes the game's file only, naming no mod ID (TubeKit 0.2.0)
+        /// and a vault save of an object with a mod round writes the game's file only, naming no mod ID
         /// </summary>
         static IEnumerator SwitchOff(SelfTestRun run, GameObject go)
         {

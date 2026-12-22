@@ -51,25 +51,27 @@ namespace TubeKit.Unity.Editor
     internal static class ItemExporter
     {
         /// <summary>items.json "producer".</summary>
-        internal const string Producer = "TubeKit for Unity 1.0.0";
+        internal const string Producer = "TubeKit for Unity 1.1.0";
         /// <summary>The oldest TubeKit that reads rounds, magazines, guns, and definitions.</summary>
-        internal const string TemplateKindsVersion = "0.2.0";
+        internal const string TemplateKindsVersion = "1.0.0";
         /// <summary>The oldest TubeKit that reads hand shapes: package format 3.</summary>
-        internal const string HandShapesVersion = "0.2.0";
+        internal const string HandShapesVersion = "1.0.0";
         /// <summary>The oldest TubeKit that reads package format 4: top steps, a gun's own rails, and the well's entry.</summary>
-        internal const string FormatFourVersion = "0.3.0";
+        internal const string FormatFourVersion = "1.0.0";
         /// <summary>The oldest TubeKit that reads package format 5: items in the Hub and the Facility.</summary>
-        internal const string FormatFiveVersion = "0.4.0";
+        internal const string FormatFiveVersion = "1.0.0";
         /// <summary>The oldest TubeKit that reads package format 6: lasers, sights, scopes, mounts, and mount types of a mod's own.</summary>
         internal const string FormatSixVersion = "1.0.0";
         /// <summary>The TubeKit that builds guns on bolt actions, break actions, rolling blocks, and revolvers.</summary>
         internal const string ActionsVersion = "1.0.0";
+        /// <summary>The oldest TubeKit that reads package format 7: glove skins (TubeKit Gloves).</summary>
+        internal const string GlovesVersion = "1.1.0";
         /// <summary>The oldest TubeKit that sells props and attachments in the Hub and the Facility (format 5's hub part on them).</summary>
         internal const string HubPartsVersion = "1.0.0";
         /// <summary>The part roles of those kinds, which older TubeKits do not know.</summary>
         static readonly string[] ActionRoleNames = { "boltHandle", "latch", "ejector", "breechBlock", "cylinder", "crane" };
         /// <summary>The oldest TubeKit that has VendO main page buttons with Sandbox Only.</summary>
-        internal const string VendoButtonsVersion = "0.3.0";
+        internal const string VendoButtonsVersion = "1.0.0";
 
         /// <summary>
         /// The warning for a package of format 2 or 3 when the profile's TubeKit Version is older than both need: what the
@@ -200,9 +202,13 @@ namespace TubeKit.Unity.Editor
                 // the newest need first: one warning, its fix sets the version that covers everything older too
                 string manual = ManualGun(doc);
                 bool soldPart = SellsPropOrAttachment(doc);
+                string glove = FirstGlove(doc);
                 if (profile != null)
                 {
-                    if (manual != null && OlderThan(profile.tubeKitVersion, ActionsVersion))
+                    if (glove != null && OlderThan(profile.tubeKitVersion, GlovesVersion))
+                        VersionWarning(r.Issues, profile, GlovesVersion, "The glove " + glove + " needs TubeKit " + GlovesVersion
+                                       + " or newer. Set TubeKit Version to " + GlovesVersion + ", or an older TubeKit skips it.");
+                    else if (manual != null && OlderThan(profile.tubeKitVersion, ActionsVersion))
                         VersionWarning(r.Issues, profile, ActionsVersion, "The gun " + manual + " is built on a gun that does not load itself, which needs TubeKit " + ActionsVersion
                                        + " or newer. Set TubeKit Version to " + ActionsVersion + ", or an older TubeKit leaves the gun out.");
                     else if (doc.Version >= PackageReader.PartsVersion && OlderThan(profile.tubeKitVersion, FormatSixVersion))
@@ -241,6 +247,13 @@ namespace TubeKit.Unity.Editor
                 Debug.LogException(e);
             }
             return r;
+        }
+
+        /// <summary>format 7: the ID of the package's first glove, or null.</summary>
+        internal static string FirstGlove(PkgDoc doc)
+        {
+            foreach (var it in doc.Items) if (it.Kind == PackageReader.GlovesKind) return it.Id;
+            return null;
         }
 
         /// <summary>A warning on the profile's TubeKit Version, with the button that sets it to version.</summary>

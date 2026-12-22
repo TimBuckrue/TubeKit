@@ -27,6 +27,7 @@ named by ID. The package reads the IDs from your own game when you ask it to.
 ## Make a project
 
 1. Make the project with TubeKit's tools. `<project>` is a new or empty folder, and `--name` is your mod's name.
+   **New Unity Project.cmd** in TubeKit's folder asks for both and runs the same command: double-click it.
 
    ```powershell
    $R = '<RETUBED>'
@@ -194,7 +195,8 @@ the scene to look at. Edits made on that copy are not in the mod until they are 
 
 **GameObject > TubeKit > Pistol**, **Rifle**, **Magazine**, and **Round** (also under **TubeKit > Create**) start the
 kinds made from a template, always of Unity's shapes, whatever is selected. See
-[Rounds, magazines, and guns](#rounds-magazines-and-guns).
+[Rounds, magazines, and guns](#rounds-magazines-and-guns). **GameObject > TubeKit > Gloves** starts a glove skin: see
+[Gloves](#gloves).
 
 ### TubeKit Item
 
@@ -241,6 +243,10 @@ A toggle goes on the root. Show When goes on the part it shows and hides. See
 
 See [Rounds, magazines, and guns](#rounds-magazines-and-guns). On an item that is not a gun, a TubeKit Point of Role
 Muzzle, Magazine, or Ejection is kept in the package and used for nothing.
+
+### TubeKit Gloves
+
+See [Gloves](#gloves).
 
 ## Materials and textures
 
@@ -518,10 +524,8 @@ hold, and the physics. You bring the look and the numbers. A value you leave off
 The component goes beside TubeKit Item and decides the kind: TubeKit Item's Kind is not used. TubeKit Item keeps
 **ID**, **Display Name**, **Content ID**, **Default Surface**, and the VendO group. The mass is on the kind's component.
 Drag, gravity, grabbing, toggles, grab points, and attach points are the template's, and the check warns about any of
-yours that is left out. The profile's **TubeKit Version** must be 0.2.0 or newer: the check warns, and a starter or an
-item added to the profile raises it. Top Steps, Own Rail, and Well Entry need 0.3.0 or newer, and the check warns
-about those too. A gun on a kind of action that does not load itself needs 1.0.0 or newer: the check warns, with
-**Set TubeKit Version to 1.0.0**.
+yours that is left out. The profile's **TubeKit Version** must be 1.0.0 or newer: the check warns, with **Set
+TubeKit Version to 1.0.0**, and a starter or an item added to the profile raises it.
 
 The starters build in the template's frame with sizes that work in the game:
 
@@ -722,6 +726,81 @@ through it.
   hands, the pockets, and the quick belt, and in the InVentO. The setting is off by default. Off, a round of yours in a
   game magazine or chamber is saved as the game round it was made from, so a save loads the same without the mod.
 
+## Gloves
+
+A glove skin is a glove of your own look that the player wears on both hands. It is made from a game glove, its
+**template**: the game's hand mesh, drawn with your maps. The player wears it as the game's gloves, from the glove slots
+of the wrist menu, and the hands, the Hub's mirror, and the wrist menu's glove all show it. Gloves need TubeKit 1.1.0 or
+newer: the check warns, with **Set TubeKit Version to 1.1.0**, and the starter or an item added to the profile raises it.
+
+**GameObject > TubeKit > Gloves** (also under **TubeKit > Create**) makes one on `Gloves_Tactical_1`, with a base map of
+colored squares saved beside the prefab for you to paint over. TubeKit Gloves goes on the root beside TubeKit Item and
+makes the item a glove. TubeKit Item keeps **ID**, **Display Name**, **Content ID**, and the VendO and Hub groups. The
+VendO lists a glove in the game's Gloves folder unless you name another.
+
+| Field | What it is |
+| --- | --- |
+| Template | The game glove it is made from, such as `Gloves_Tactical_1`. Its material must be on the game's standard shader. |
+| Base Map | Required. The color map, one texture for both hands, on the template's UV layout. |
+| Normal Map | Optional. Imported as a normal map. Empty: the template's. |
+| Packed Map | Optional. Occlusion in red, roughness in green, and metal in blue, imported with sRGB off. Empty: the template's. |
+| Tint | On: the base map is multiplied by this color, from 0 to 1. Off: the template's tint, white on every game glove but Shooting Gloves. |
+| Normal Strength | On: the normal map's strength. Off: the template's. |
+| Mass | The pickup object's mass in kilograms. Off: the template's. |
+
+**Template** has a search button that lists the game's gloves from the game content list, only those that can be a
+template, and the gloves of your hand sheet. A warning names a template the list says is not a glove, or cannot be one,
+with the reason.
+
+**The pickup object.** The glove lies in the VendO tray and in the hand as the template's pickup object. A child of the
+root with a mesh gives it a look of your own, as the parts of a magazine do, and a child's colliders replace the
+template's. With none, a note says so: `The pickup object is the template's. Add a child with a mesh to give it a look
+of your own.`
+
+**Both hands share one texture.** The left hand is the right hand mirrored, on the same UV layout, so a picture lands
+on both, and text reads mirrored on one hand. Paint nothing that must read the same way on both.
+
+**Your base map is the whole color.** The game's colorway gloves, such as `Gloves_Tactical_1` and `Gloves_Camo_1`,
+take their colors from a tint map over a blank base map. A skin turns that off, so your base map replaces their colors
+entirely. **Tint** multiplies your base map, as on any material.
+
+### See it on the hand, and its UV layout
+
+The inspector's **Hand Sheet** group draws both hands of the template with your maps when your hand sheet has that
+glove. Drag in it to turn the hands. The hands are drawn as the mesh holds them, not as the game bends them. Without it,
+the group says how to read the glove from your game:
+
+```text
+The hand sheet has no model of Gloves_Tactical_1. Read it with: python tubekit.py hands --gloves Gloves_Tactical_1
+```
+
+See [HAND_SHEET.md](HAND_SHEET.md). The game must be closed while the tool reads it.
+
+**Write UV Layout** writes a picture of where each part of the hands is on the texture, wire lines only, from the
+mesh in your hand sheet: `UserSettings\TubeKit\UV Layout <template>.png`, 2048 x 2048, and opens its folder. Paint
+your base map over it in an image editor. The picture stays on your PC and never goes into the mod. It holds no
+texture of the game.
+
+A texture painted over the game's own glove texture may not be shipped: it is the game's art. Paint your own on the UV
+layout.
+
+### The checks
+
+- No template, or a template the game content list says is not a glove or cannot be a template: an error.
+- No base map: an error.
+- A normal map that is not imported as a normal map: a warning, with **Import as a normal map**.
+- A packed map imported as sRGB: a warning, with **Turn off sRGB**. A base map imported with sRGB off: a warning.
+- A Tint above 1 in a channel: an error.
+- The profile's TubeKit Version below 1.1.0: a warning, with **Set TubeKit Version to 1.1.0**. An older TubeKit skips
+  the glove, and its other items are read as before.
+
+### What a glove cannot have yet
+
+- A glove's own mesh. A glove is the game's hand mesh with your maps.
+- A texture for each hand. Both hands share one.
+- Emission, transparency, or a cutout on the hands. The material keeps the template's settings, and only the maps and
+  values above are yours.
+
 ## Hand shapes
 
 The game draws the player's hand on a grab point in the shape the grab point gives it, and blends in other shapes as
@@ -729,8 +808,8 @@ the item's scripts set its states, such as the trigger pressed. You can shape th
 hand model, in the Scene view. The package holds only what you changed. The game supplies the hand.
 
 It works on every grab point TubeKit builds: a TubeKit Grab Point on a prop or an attachment, and the template's grab
-points of a round, a magazine, or a gun. Hand shapes need TubeKit 0.2.0 or newer, so set the profile's **TubeKit
-Version** to 0.2.0. An older TubeKit builds the items with the game's hands. The build warns while it is older.
+points of a round, a magazine, or a gun. Hand shapes need the profile's **TubeKit Version** at 1.0.0 or newer. The
+build warns while it is older.
 
 The tutorials [Shape the hand on a prop](weenies/hand-shape-prop.md) and
 [Shape the hand on a gun](weenies/hand-shape-gun.md) go through it.
@@ -896,7 +975,7 @@ list's order. A press opens one of the mod's items or a folder in the item spawn
 | Folder | For Folder: a folder in one of the four forms above, such as `game:ToolsAndToys`. |
 | Sandbox Only | Checked, the default: the button shows only on the VendOs of sandbox levels. Unchecked: it shows on every VendO, the Hub's and Facility runs' included. |
 
-Buttons need the profile's **TubeKit Version** at 0.3.0 or newer, and the check warns until it is. The Hub's VendO
+Buttons need the profile's **TubeKit Version** at 1.0.0 or newer, and the check warns until it is. The Hub's VendO
 lists only unlocked items, so an item or a folder of mod items opens empty there. Keep Sandbox Only
 checked for those. No button ever shows on the Hub's onboarding VendO. The buttons are made by generated code only.
 With Own Source, add them in your code with `mod.Vendo.AddButton`, as [vendo-button.md](recipes/vendo-button.md)
@@ -922,9 +1001,7 @@ Under the price a line says what the RecyclR pays back, by the game's rule: "Rec
 gun with a box left off the line says the template's price applies. A prop or an attachment with all three off is an
 error, with the fix **Turn on the three prices**, and In The Hub And Facility with Listed off is an error, with the fix
 **Turn on Listed**. A price below 0 or above 30000 is an error with a fix that sets it to the nearest it may be. The
-profile's **TubeKit Version** must be 0.4.0 or newer, and 1.0.0 or newer for a prop or an attachment, which older
-TubeKits keep sandbox only. The check warns until it is, with **Set TubeKit Version to 1.0.0** for a prop or an
-attachment.
+profile's **TubeKit Version** must be 1.0.0 or newer. The check warns until it is, with **Set TubeKit Version to 1.0.0**.
 
 What a player keeps depends on `[Saves] ModItemsInVault` in their `BepInEx\config\retubed.tubekit.cfg`, off by
 default. Off: the item is sandbox only, nothing of it is sold, and nothing of it is kept after a level change or a
@@ -1152,6 +1229,14 @@ the player:
   velocity must be within 5 % of the base times Velocity Scale, or times Velocity over the template's base velocity.
 - A gun with a magazine fit of the mod's own is fired with the mod's own magazine, and a gun with a caliber of the mod's own with the mod's own round.
 
+Then, when the mod has [gloves](#gloves), each glove is worn:
+
+- TubeKit makes gloves on this game build (the feature `Items.Gloves`)
+- its pickup object spawns and is a wearable of the game
+- put in the player's right glove slot as the wrist menu puts it, it dresses both hands: every material of each hand's
+  mesh draws the glove's own base map
+- taken off the slot, both hands are the game's again
+
 At the end it clears every spawned item with Clear Everything and checks that none is left. Items with Listed off are
 not tested. Nothing of the test is saved.
 
@@ -1168,6 +1253,7 @@ picture that cannot be taken is a line in the log, not a failed check. A hand's 
 | `items_<ID>_mounted.png` | An attachment on the rail |
 | `items_<ID>_<toggle>_on.png` | While that toggle is on |
 | `items_<ID>_fired.png` | A gun after its shots, from its right side |
+| `items_<ID>_worn.png` | Both hands wearing a glove, from in front of them |
 | `items_levels_<level ID>_view.png` | A level, from the player's head at its start |
 | `items_levels_<level ID>_sky.png` | A level's sky, from the start |
 
@@ -1181,7 +1267,7 @@ The test shows that each item is built, draws, lies still, fits a rail, switches
 sit on it. How it feels in the hand needs a headset: **Build and Install**, then press **Play** in RETUBED.
 
 The test's code is in the build folder's `src`: `SelfTestItems.cs`, `SelfTestGuns.cs` for rounds, magazines, and guns,
-`SelfTestLevels.cs` for levels, and `SelfTestHands.cs` for hand shapes, with the list of the mod's shaped grips at its
+`SelfTestGloves.cs` for gloves, `SelfTestLevels.cs` for levels, and `SelfTestHands.cs` for hand shapes, with the list of the mod's shaped grips at its
 top, each written only for a mod that has those. Read it to learn the test calls, as
 [firearm-test.md](recipes/firearm-test.md) and [hand-shape-test.md](recipes/hand-shape-test.md) explain them. It is written
 again at every build. The plugin, `Plugin.cs`, names levels and sound replacements only for a mod that has them, so a mod
@@ -1343,6 +1429,7 @@ set up with `-tubekitSetup`, and tested this way passes with its three sample it
 - Mod code compiled inside Unity. Own Source is compiled by TubeKit's tools.
 - Trying an item in Unity's play mode. Use **Test in Game**.
 - Skinned meshes, animations, particle systems, and audio sources on an item.
+- A glove with a mesh of its own. See [What a glove cannot have yet](#what-a-glove-cannot-have-yet).
 - A toggle's state in saves. A kept light comes back with its switch as the item starts.
 - New hand states and finger tracking. See [Hand shapes](#what-this-version-does-not-do-1).
 - Shaders other than URP Lit, Simple Lit, Unlit, and TubeKit/Item Preview.

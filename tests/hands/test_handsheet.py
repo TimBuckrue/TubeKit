@@ -150,7 +150,7 @@ def made_sheet():
     left_entry["rootScale"] = [1, 1, -1]
     left_entry["jointScales"] = [[1, 1, 1]] * 7 + [[1, 1, 1.25]] + [[1, 1, 1]] * 18
     return {
-        "format": "tubekit.hand", "version": 1, "tubekit": "0.3.0", "retubed": "0.2.15", "game": "v000000",
+        "format": "tubekit.hand", "version": 1, "tubekit": "1.0.0", "retubed": "0.2.15", "game": "v000000",
         "unity": "6000.3.3f1", "written": "2026-12-16T00:00:00Z", "asked": {"gloves": ["SampleGlove"], "items": ["SamplePistol", "Nope"]},
         "skeleton": {
             "joints": [{"name": H.JOINTS[i], "game": H.GAME_JOINTS[i], "parent": H.JOINTS[H.PARENTS[i]] if H.PARENTS[i] >= 0 else None,
@@ -186,7 +186,7 @@ def made_item():
              "smoothing": 0, "holdPoseInfluence": 0, "holdPoseSmoothing": 0}
     return {
         "format": "tubekit.handitem", "version": 1, "id": "SamplePistol", "contentId": "extref://footlong.base/SamplePistol",
-        "name": "Sample Pistol", "tubekit": "0.3.0", "retubed": "0.2.15", "game": "v000000", "unity": "6000.3.3f1",
+        "name": "Sample Pistol", "tubekit": "1.0.0", "retubed": "0.2.15", "game": "v000000", "unity": "6000.3.3f1",
         "written": "2026-12-16T00:00:00Z",
         "grabPoints": [
             {"name": "_MainGrip", "path": "_MainGrip", "pos": [0, -0.02, -0.03], "rot": [0.130526, 0, 0, 0.991445],

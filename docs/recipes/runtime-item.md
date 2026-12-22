@@ -17,7 +17,7 @@ using TubeKit;
 using UnityEngine;
 
 [BepInPlugin("yourname.crate", "Crate", "1.0.0")]
-[BepInDependency(TubeKitInfo.Guid, "0.1.0")]
+[BepInDependency(TubeKitInfo.Guid, "1.0.0")]
 public class Crate : BaseUnityPlugin
 {
     TubeMod mod;

@@ -20,21 +20,16 @@ several mods.
 
 ### Make the project
 
-1. Press the Windows key, type `PowerShell`, and press Enter.
+1. In File Explorer, open TubeKit's folder in your RETUBED folder:
+   `C:\RETUBED\recompdata\mods\BepInEx\plugins\H3VR2-TubeKit`. Double-click **New Unity Project**.
 
-   A PowerShell window opens. PowerShell is Windows' own window for typing commands. Its line starts with `PS`.
+   A black window opens and asks for the project's folder. The file's full name is `New Unity Project.cmd`. It runs
+   TubeKit's tool `unity-new` with RETUBED's own Python, and installs nothing.
 
-2. Copy the two lines below. Change `C:\RETUBED` in the first line if your RETUBED folder is somewhere else. Right-click
-   in the PowerShell window to paste them, and press Enter.
+2. Type `C:\RailKit` and press Enter. Then type `Rail Kit` and press Enter.
 
-   ```powershell
-   $R = 'C:\RETUBED'
-   & "$R\app\python\python.exe" "$R\recompdata\mods\BepInEx\plugins\H3VR2-TubeKit\tools\tubekit.py" unity-new C:\RailKit --name "Rail Kit"
-   ```
-
-   The first line remembers your RETUBED folder as `$R`. The second runs TubeKit's tool `unity-new` with RETUBED's own
-   Python. `C:\RailKit` is the project's folder: a new folder, or an empty one. `Rail Kit` is your mod's name.
-   PowerShell shows:
+   `C:\RailKit` is the project's folder: a new folder, or an empty one. `Rail Kit` is your mod's name. The window
+   shows:
 
    ```text
    New Unity project in C:\RailKit.
@@ -42,7 +37,7 @@ several mods.
    When it first opens, a TubeKit box offers Set Up Project. Press Set Up Project.
    ```
 
-   The box is step 6.
+   The box is step 6. Press any key to close the window.
 
 ### Open it in Unity
 
@@ -131,7 +126,8 @@ mark, then the item's ID and its name: `Box`, `RailCover`, and `RailLight`.
 | You see | Do this |
 | --- | --- |
 | `C:\RailKit is not empty. Give a new folder.` | The folder exists and holds files. Use another folder in step 2, such as `C:\RailKit2`. |
-| PowerShell says it cannot find `python.exe` or `tubekit.py` | The first line names the wrong folder, or TubeKit is not installed. Check the folder, and do [Turn mods on and install TubeKit](start-install-tubekit.md). |
+| There is no folder `H3VR2-TubeKit`, or no **New Unity Project** in it | TubeKit is not installed, or it is older than 1.1.0. Do [Turn mods on and install TubeKit](start-install-tubekit.md). |
+| The window says `RETUBED was not found from this folder.` | Type your RETUBED folder, the one with `RETUBED.exe` in it, and press Enter. |
 | No **TubeKit** box in step 6 | Choose **TubeKit > Set Up Project** in Unity's menu. It does the same. |
 | The checklist says `TubeKit is not installed in RETUBED. Install it on the Mods page.` | The chosen RETUBED has no TubeKit. Install it, or press **Change...** and choose the RETUBED you installed it in. |
 | A box named **Packages with Errors** when the project opens | Unity 6000.3 shows it on some PCs, also in projects without TubeKit. Press **Dismiss**. |

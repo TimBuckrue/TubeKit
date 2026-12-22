@@ -101,7 +101,7 @@ static class SheetHarness
         Directory.CreateDirectory(folder);
         var files = new List<string>();
 
-        var gun = new TemplateSheetFile("0.2.0", "0.2.15", "v000000", "6000.3.3f1")
+        var gun = new TemplateSheetFile("1.0.0", "0.2.15", "v000000", "6000.3.3f1")
         { Id = "WrittenGun", ContentId = "extref://footlong.base/WrittenGun", Kind = "firearm", Name = "A \"quoted\" gun\nwith a line break", Written = "2026-12-16T00:00:00Z" };
         gun.Objects.Add(new SheetObject { Name = "WrittenGun", Path = "", Parent = null });
         var slide = new SheetObject { Name = "Slide", Path = "Slide", Parent = "", Pos = new[] { 0f, 0.03f, 0.0125f }, Drawn = true, Box = new SheetBox { Center = new[] { 0f, 0f, 0f }, Size = new[] { 0.026f, 0.03f, 0.19f } } };
@@ -130,7 +130,7 @@ static class SheetHarness
         gun.Problem("the role hammer could not be read (a test: \\ and \u2028)");
         files.Add(Put(folder, gun));
 
-        var mag = new TemplateSheetFile("0.2.0", "0.2.15", "v000000", "6000.3.3f1")
+        var mag = new TemplateSheetFile("1.0.0", "0.2.15", "v000000", "6000.3.3f1")
         { Id = "WrittenMag", ContentId = "extref://footlong.base/WrittenMag", Kind = "magazine", Name = "", Written = "2026-12-16T00:00:00Z" };
         mag.Objects.Add(new SheetObject { Name = "WrittenMag", Path = "", Parent = null });
         mag.Objects.Add(new SheetObject { Name = "Follower", Path = "Follower", Parent = "", Pos = new[] { 0f, 0.02f, 0f }, Drawn = true });
@@ -155,7 +155,7 @@ static class SheetHarness
         round.Round.Live.Add("Live");
         files.Add(Put(folder, round));
 
-        var run = new TemplateSheetRun("0.2.0", "0.2.15", "v000000", "6000.3.3f1");
+        var run = new TemplateSheetRun("1.0.0", "0.2.15", "v000000", "6000.3.3f1");
         run.Asked.AddRange(new[] { "WrittenGun", "WrittenMag", "WrittenRound", "Nope" });
         run.Sheet("WrittenGun", "firearm", "WrittenGun.template.json");
         run.Sheet("WrittenMag", "magazine", "WrittenMag.template.json");

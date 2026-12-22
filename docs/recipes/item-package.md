@@ -17,7 +17,7 @@ using TubeKit;
 using UnityEngine;
 
 [BepInPlugin("yourname.attachments", "My Attachments", "1.0.0")]
-[BepInDependency(TubeKitInfo.Guid, "0.1.0")]
+[BepInDependency(TubeKitInfo.Guid, "1.0.0")]
 public class Attachments : BaseUnityPlugin
 {
     void Awake()
@@ -67,9 +67,9 @@ names the package and how many items were read and skipped, and one line per ski
   says where. A broken item is skipped alone, with the JSON path in `Skipped`.
 - **Lights and switches.** A package can give nodes lights and switch them with toggles, as
   [rail-light.md](rail-light.md) shows.
-- **Kinds.** TubeKit builds `prop` and `attachment`, and from 0.2 also `round`, `magazine`, and
+- **Kinds.** TubeKit builds `prop` and `attachment`, and also `round`, `magazine`, and
   `firearm_from_template`, each made from a game item as its template. See
-  [gun-from-template.md](gun-from-template.md). TubeKit 0.1 skips those three with a reason.
+  [gun-from-template.md](gun-from-template.md).
 - **Loading.** `LoadPackage` reads `items.json` at once. Meshes and textures are read the first time an item's spec is
   asked for.
 - **Content IDs** are `extref://<ContentModule>/Item/<id>`, or the item's `contentId`. Keep item IDs between releases.

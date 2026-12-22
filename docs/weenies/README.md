@@ -45,6 +45,7 @@ The rest of TubeKit's documentation, for when you need every detail, is in
 | [A foregrip](item-foregrip.md) <!-- page: item-foregrip.md --> | A grip under the barrel that the second hand holds to aim the gun. |
 | [A mount on an item](item-mount-on-item.md) <!-- page: item-mount-on-item.md --> | A riser that carries a rail of its own for other attachments. |
 | [A mount type of your own](item-mount-type.md) <!-- page: item-mount-type.md --> | A rail only your own attachments fit, such as a dovetail. |
+| [A glove skin](item-glove-skin.md) <!-- page: item-glove-skin.md --> | Gloves of your own look on a game glove, worn on both hands. |
 | [Checks and how to fix them](item-checks.md) <!-- page: item-checks.md --> | What the Problems list says, and the buttons that fix it for you. |
 
 ## Change the game's sounds
@@ -192,6 +193,7 @@ The rest of TubeKit's documentation, for when you need every detail, is in
 | make a foregrip | [A foregrip](item-foregrip.md) <!-- find: item-foregrip.md --> |
 | make a rail only my attachments fit | [A mount type of your own](item-mount-type.md) <!-- find: item-mount-type.md --> |
 | give my item a texture or make it glow | [Materials and textures](item-materials.md) <!-- find: item-materials.md --> |
+| make gloves of my own look | [A glove skin](item-glove-skin.md) <!-- find: item-glove-skin.md --> |
 | change how the hand holds my item | [Shape the hand on a prop](hand-shape-prop.md) <!-- find: hand-shape-prop.md --> |
 | change a sound of the game | [Replace a game sound](sound-replace.md) <!-- find: sound-replace.md --> |
 | give my gun a shot of its own | [A sound for one gun only](sound-one-gun.md) <!-- find: sound-one-gun.md --> |

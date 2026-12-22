@@ -55,7 +55,7 @@ A made-up pistol, cut down to a few objects:
   "contentId": "extref://footlong.base/SamplePistol",
   "kind": "firearm",
   "name": "Sample Pistol",
-  "tubekit": "0.4.0",
+  "tubekit": "1.0.0",
   "retubed": "0.2.20",
   "game": "v000000",
   "unity": "6000.3.3f1",

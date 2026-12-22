@@ -18,7 +18,7 @@ using TubeKit;
 using UnityEngine;
 
 [BepInPlugin("tubekit.test.tasks", "TubeKit Tasks Test", "0.1.0")]
-[BepInDependency(TubeKitInfo.Guid, "0.1.0")]
+[BepInDependency(TubeKitInfo.Guid, "1.0.0")]
 public class TasksTestMod : BaseUnityPlugin
 {
     const string TaskName = "TubeKit test conversion";

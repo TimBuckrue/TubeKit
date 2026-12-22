@@ -15,7 +15,7 @@ using BepInEx;
 using TubeKit;
 
 [BepInPlugin("yourname.range", "Range", "1.0.0")]
-[BepInDependency(TubeKitInfo.Guid, "0.2.0")]
+[BepInDependency(TubeKitInfo.Guid, "1.0.0")]
 public partial class Range : BaseUnityPlugin
 {
     internal TubeMod Mod;

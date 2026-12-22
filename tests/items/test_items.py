@@ -8,7 +8,7 @@
   files, compiled with tests\\items\\Harness.cs on RETUBED's .NET) on the same vectors, against the expectations and
   against the Python validator: the same items, the same skips with the same text, the same warnings, the same values.
 - The material rules in Python (itempkg.material_plan) against tests\\items\\vectors\\materials.json.
-- The JSON schemas (docs\\schemas\\tubekit.items.v1.json to v6) are valid JSON and name the same choices as the validator.
+- The JSON schemas (docs\\schemas\\tubekit.items.v1.json to v7) are valid JSON and name the same choices as the validator.
 - Format 3's rule of a hand shape's change (HandChange.cs and itempkg's hand_joint and hand_wrist) on
   tests\\items\\vectors\\hands.json: the same numbers from both, and each change found again from what it drew.
 - The vectors are what make_vectors.py writes (run it after changing a rule or a vector).
@@ -292,6 +292,22 @@ class PythonValidator(unittest.TestCase):
                         self.assertIsNotNone(d["itemData"][0]["hub"])
         self.assertEqual(kinds, ["magazine", "attachment"])
 
+    def test_glove_example_in_the_docs(self):
+        """docs\\ITEM_PACKAGE.md's glove is read with no skip and no warning in a package of version 7, and is skipped
+        with the format's reason in a package of version 6"""
+        with open(os.path.join(ROOT, "docs", "ITEM_PACKAGE.md"), encoding="utf-8") as f:
+            text = f.read()
+        section = text[text.index("## Gloves"):text.index("### Mistakes in a glove")]
+        examples = re.findall(r"```json\n(.*?)```", section, re.S)
+        self.assertEqual(len(examples), 1)
+        obj = json.loads(examples[0])
+        self.assertEqual(obj["kind"], itempkg.GLOVES_KIND)
+        d = itempkg.read(json.dumps({"format": "tubekit.items", "version": 7, "items": [obj]}))
+        self.assertIsNone(d["error"])
+        self.assertEqual((d["items"], d["skipped"], d["warnings"]), ([obj["id"]], [], []))
+        d = itempkg.read(json.dumps({"format": "tubekit.items", "version": 6, "items": [obj]}))
+        self.assertEqual(d["skipped"], [[obj["id"], 'kind: the kind gloves needs "version": 7 or more.']])
+
     def test_hand_shape_examples_in_the_docs(self):
         """each example of docs\\ITEM_PACKAGE.md's hand shapes section is read with no skip and no warning, in a package
         of version 3 with made-up meshes and materials of the IDs it names"""
@@ -340,7 +356,7 @@ class PythonValidator(unittest.TestCase):
             return json.load(f)
 
     def test_schema_matches_validator(self):
-        """format 1's schema keeps format 1's kinds, format 2's to 6's name every choice of the validator, and each later
+        """format 1's schema keeps format 1's kinds, format 2's to 7's name every choice of the validator, and each later
         format's is the one before with its own fields and nothing else"""
         v1 = self.schema(1)
         self.assertEqual(v1["$defs"]["item"]["if"]["properties"]["kind"]["enum"], ["prop", "attachment"])
@@ -408,14 +424,32 @@ class PythonValidator(unittest.TestCase):
         s5d = json.loads(json.dumps(s5["$defs"]))
         s5d["definition"]["properties"]["template"].pop("description")
         self.assertEqual(v6, s5d)
+        # format 7's schema is format 6's with the kind gloves, nothing else
+        s7 = self.schema(7)
+        c7 = json.loads(json.dumps(s7))
+        c7["$defs"]["firearm"]["properties"]["points"]["properties"].pop(itempkg.WELL_ENTRY_POINT)
+        self.check_format2_choices(c7, itempkg.DEFINITION_KINDS, gloves=True)
+        v7 = json.loads(json.dumps(s7["$defs"]))
+        self.assertEqual(v7["gloves"]["required"], ["template", "material"])
+        self.assertEqual(list(v7.pop("gloveMaterial")["properties"]), itempkg.GLOVE_MATERIAL_FIELDS)
+        v7.pop("gloves")
+        cond = v7["item"]["allOf"].pop()
+        self.assertEqual(cond["then"]["required"], ["gloves"])
+        self.assertNotIn("minItems", cond["then"]["properties"]["nodes"])
+        self.assertIn("gloves", v7["item"]["properties"]["kind"].pop("description"))
+        s6d = json.loads(json.dumps(s6["$defs"]))
+        s6d["item"]["properties"]["kind"].pop("description")
+        self.assertEqual(v7, s6d)
 
-    def check_format2_choices(self, s, definition_kinds=("caliber", "magazineFit")):
+    def check_format2_choices(self, s, definition_kinds=("caliber", "magazineFit"), gloves=False):
+        """format 2's kinds made from a template share one condition. Format 7's glove has its own (its nodes are optional)"""
         d = s["$defs"]
         self.check_format1_choices(s)
         conds = d["item"]["allOf"]
+        format2 = [k for k in itempkg.TEMPLATE_KINDS if k != itempkg.GLOVES_KIND]
         self.assertEqual(conds[0]["if"]["properties"]["kind"]["enum"], [k for k in itempkg.KINDS if k not in itempkg.TEMPLATE_KINDS])
-        self.assertEqual(conds[1]["if"]["properties"]["kind"]["enum"], itempkg.TEMPLATE_KINDS)
-        self.assertEqual([c["if"]["properties"]["kind"]["const"] for c in conds[2:]], itempkg.TEMPLATE_KINDS)
+        self.assertEqual(conds[1]["if"]["properties"]["kind"]["enum"], format2)
+        self.assertEqual([c["if"]["properties"]["kind"]["const"] for c in conds[2:]], itempkg.TEMPLATE_KINDS if gloves else format2)
         self.assertEqual(d["definition"]["properties"]["kind"]["enum"], list(definition_kinds))
         self.assertEqual(d["part"]["properties"]["role"]["examples"], itempkg.PART_ROLES)
         self.assertEqual(list(d["firearm"]["properties"]["points"]["properties"]), itempkg.POINT_NAMES)

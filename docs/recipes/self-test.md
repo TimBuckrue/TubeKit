@@ -16,7 +16,7 @@ using TubeKit;
 using UnityEngine;
 
 [BepInPlugin("yourname.crates", "Crates", "1.0.0")]
-[BepInDependency(TubeKitInfo.Guid, "0.1.0")]
+[BepInDependency(TubeKitInfo.Guid, "1.0.0")]
 public partial class Crates : BaseUnityPlugin
 {
     internal TubeMod Mod;
@@ -118,7 +118,7 @@ using BepInEx.Configuration;
 using TubeKit;
 
 [BepInPlugin("yourname.lampswitch", "Lamp Switch", "1.0.0")]
-[BepInDependency(TubeKitInfo.Guid, "0.1.0")]
+[BepInDependency(TubeKitInfo.Guid, "1.0.0")]
 public class LampSwitch : BaseUnityPlugin
 {
     ConfigEntry<bool> lamp;
@@ -228,7 +228,7 @@ self-test yourname.crates:main: 6 passed, 0 failed
   `SetWristSetting`, `PressWristSetting`, `WristSettingDimmed`, `PressWristTab`, `PressWristControl`, and
   `PressWristButton` work it as the player does. `run.WristMenuPicture(name)` draws it, and `run.PixelsIn(text)` counts
   what is drawn inside a UI element, so a check sees that it is really drawn. `run.SetPlaceForTest` checks the rules of a
-  Facility run in another level. The players' build has no hold. These calls need TubeKit 0.4.0 or newer.
+  Facility run in another level. The players' build has no hold.
 - **Two VendOs in the Hub.** The Hub has a main VendO and an onboarding one. A test that takes the first settings app it
   finds may get the wrong one. Use `run.OpenSettings` and the setting calls above, and check a page through its own
   handle (`page.Status`, `page.ShownIn`).

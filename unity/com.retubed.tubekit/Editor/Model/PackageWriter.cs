@@ -133,6 +133,7 @@ namespace TubeKit.Unity.Editor
             if (it.Round != null) o.Add("round", Round(it.Round));
             if (it.Magazine != null) o.Add("magazine", Magazine(it.Magazine));
             if (it.Firearm != null) o.Add("firearm", Firearm(it.Firearm));
+            if (it.Gloves != null) o.Add("gloves", Gloves(it.Gloves));
             if (it.HandShapes.Count > 0)
             {
                 var hl = new JsonOut.Arr();
@@ -424,6 +425,21 @@ namespace TubeKit.Unity.Editor
             o.Add("name", JsonOut.Text(d.Name));
             o.Add("template", JsonOut.Text(d.Template));
             if (d.ContentId != null) o.Add("contentId", JsonOut.Text(d.ContentId));
+            return o;
+        }
+
+        /// <summary>format 7: a glove's template and the maps and values that replace the template's. One left out is the template's</summary>
+        static JsonOut.Node Gloves(PkgGloves g)
+        {
+            var m = new JsonOut.Obj();
+            m.Add("base", JsonOut.Text(g.Base ?? ""));
+            if (g.Normal != null) m.Add("normal", JsonOut.Text(g.Normal));
+            if (g.Packed != null) m.Add("packed", JsonOut.Text(g.Packed));
+            if (g.Color != null) m.Add("color", Color(g.Color));
+            Opt(m, "normalScale", g.NormalScale);
+            var o = new JsonOut.Obj();
+            o.Add("template", JsonOut.Text(g.Template));
+            o.Add("material", m);
             return o;
         }
 

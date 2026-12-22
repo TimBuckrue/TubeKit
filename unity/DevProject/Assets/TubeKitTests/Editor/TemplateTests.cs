@@ -382,12 +382,12 @@ namespace TubeKit.Unity.DevTests
             T.Near(new[] { 0.002f, 0.002f, 0.0035f }, m.Stack.TopSteps, 1e-7f, "the top steps");
             T.Equal(4, rm.Checked.Version, "with top steps, version 4");
             var stepsProfile = ScriptableObject.CreateInstance<TubeKitModProfile>();
-            stepsProfile.tubeKitVersion = ItemExporter.TemplateKindsVersion;
+            stepsProfile.tubeKitVersion = "0.9.0";
             var r4 = Exp.Build(new ExportOptions { Profile = stepsProfile }, mag);
-            var old4 = Issues.Expect(r4.Issues, IssueLevel.Warning, "format 4 with TubeKit Version 0.2.0", "TubeKit 0.3.0");
+            var old4 = Issues.Expect(r4.Issues, IssueLevel.Warning, "format 4 with TubeKit Version 0.9.0", "Top Steps, rails of a gun's own, or a well entry, which need TubeKit " + ItemExporter.FormatFourVersion);
             T.Equal("tubeKitVersion", old4?.Path, "it is about the profile's TubeKit Version");
             stepsProfile.tubeKitVersion = ItemExporter.FormatFourVersion;
-            T.Equal(null, Issues.Find(Exp.Build(new ExportOptions { Profile = stepsProfile }, mag).Issues, IssueLevel.Warning, "TubeKit Version"), "no warning at 0.3.0");
+            T.Equal(null, Issues.Find(Exp.Build(new ExportOptions { Profile = stepsProfile }, mag).Issues, IssueLevel.Warning, "TubeKit Version"), "no warning at " + ItemExporter.FormatFourVersion);
             UnityEngine.Object.DestroyImmediate(stepsProfile);
             c.stack.topSteps = new List<float> { 0.002f, 0f };
             ExpectError(mag, "a top step of 0", "Top Steps line 2");
@@ -403,8 +403,8 @@ namespace TubeKit.Unity.DevTests
             T.Equal(0, fe.Rails.Count, "no rail of its own");
             T.Equal(4, re.Checked.Version, "with a well entry alone, version 4");
             var entryProfile = ScriptableObject.CreateInstance<TubeKitModProfile>();
-            entryProfile.tubeKitVersion = ItemExporter.TemplateKindsVersion;
-            Issues.Expect(Exp.Build(new ExportOptions { Profile = entryProfile }, entryGun).Issues, IssueLevel.Warning, "a well entry with TubeKit Version 0.2.0", "TubeKit 0.3.0");
+            entryProfile.tubeKitVersion = "0.9.0";
+            Issues.Expect(Exp.Build(new ExportOptions { Profile = entryProfile }, entryGun).Issues, IssueLevel.Warning, "a well entry with TubeKit Version 0.9.0", "Top Steps, rails of a gun's own, or a well entry, which need TubeKit " + ItemExporter.FormatFourVersion);
             UnityEngine.Object.DestroyImmediate(entryProfile);
         }
 
@@ -613,7 +613,7 @@ namespace TubeKit.Unity.DevTests
             string folder = Ctx.Assets("ManualMod");
             var gun = Items.SavePrefab(ManualGun("OldTkRevolver", "PythonRevolver", PartRole.Cylinder), folder);
             var profile = ScriptableObject.CreateInstance<TubeKitModProfile>();
-            profile.tubeKitVersion = "0.4.0";
+            profile.tubeKitVersion = "0.9.0";
             profile.items.Add(gun);
             AssetDatabase.CreateAsset(profile, folder + "/Profile.asset");
             AssetDatabase.SaveAssets();
@@ -629,7 +629,7 @@ namespace TubeKit.Unity.DevTests
 
             // a self-loading gun with the roles it always had: no warning
             var pistol = Items.SavePrefab(Pistol("NewTkPistol"), folder);
-            profile.tubeKitVersion = "0.4.0";
+            profile.tubeKitVersion = "0.9.0";
             profile.items.Clear();
             profile.items.Add(pistol);
             var p = Exp.Build(new ExportOptions { Profile = profile }, pistol);
@@ -649,7 +649,7 @@ namespace TubeKit.Unity.DevTests
             gun.GetComponent<TubeKitFirearm>().calibers = new List<string> { "own:Long9" };
             gun.GetComponent<TubeKitFirearm>().fits = new List<string> { "own:Long9Fit" };
             var profile = ScriptableObject.CreateInstance<TubeKitModProfile>();
-            profile.tubeKitVersion = "0.2.0";
+            profile.tubeKitVersion = "1.0.0";
             profile.definitions.Add(new TubeKitDefinition { kind = DefinitionKind.Caliber, id = "Long9", displayName = "9x21 Test", template = "RoundType_9x19mmParabellum" });
             profile.definitions.Add(new TubeKitDefinition { kind = DefinitionKind.MagazineFit, id = "Long9Fit", displayName = "9x21 Test Magazine", template = "RC_Magazine_GPistol_9mm_FullSize", contentId = "extref://tubekit.tests/Fit/Long9Fit" });
             round = Items.SavePrefab(round, folder);
@@ -713,9 +713,9 @@ namespace TubeKit.Unity.DevTests
 
             // an older TubeKit than the kinds need
             profile.definitions.RemoveRange(2, profile.definitions.Count - 2);
-            profile.tubeKitVersion = "0.1.0";
+            profile.tubeKitVersion = "0.9.0";
             var ro = Exp.Build(new ExportOptions { Profile = profile }, round);
-            var old = Issues.Expect(ro.Issues, IssueLevel.Warning, "TubeKit Version below 0.2.0", "TubeKit Version");
+            var old = Issues.Expect(ro.Issues, IssueLevel.Warning, "TubeKit Version below " + ItemExporter.TemplateKindsVersion, "TubeKit Version");
             T.Equal("tubeKitVersion", old?.Path, "it is about the profile's TubeKit Version");
         }
 

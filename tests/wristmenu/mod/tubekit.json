@@ -6,7 +6,7 @@
   "namespace": "TubeKit_Tests",
   "description": "TubeKit's own test mod for the wrist menu's MODS tab, its settings pages, and its buttons. Developer use only.",
   "retubed": "C:\\RETUBED",
-  "tubekit": "0.4.0",
+  "tubekit": "1.0.0",
   "assembly": "TubeKitWristTest",
   "package": {"name": "TubeKit_Wrist_Test", "files": []},
   "bundles": [],

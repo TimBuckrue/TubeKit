@@ -192,10 +192,10 @@ namespace TubeKit.Unity.Editor
             ContentIdField.Layout(defaultSurface, new GUIContent("Default Surface", defaultSurface.tooltip), IdKind.Surface);
         }
 
-        /// <summary>A round's, a magazine's, or a gun's physics: the template's, but for the mass on the kind's component.</summary>
+        /// <summary>A round's, a magazine's, a gun's, or a glove's physics: the template's, but for the mass on the kind's component.</summary>
         void TemplatePhysics(Component tpl)
         {
-            string title = tpl is TubeKitRound ? "TubeKit Round" : tpl is TubeKitMagazine ? "TubeKit Magazine" : "TubeKit Firearm";
+            string title = tpl is TubeKitRound ? "TubeKit Round" : tpl is TubeKitMagazine ? "TubeKit Magazine" : tpl is TubeKitGloves ? "TubeKit Gloves" : "TubeKit Firearm";
             PartGui.Help("The mass is on " + title + ". Drag, gravity, and grabbing are the template's.");
             ContentIdField.Layout(defaultSurface, new GUIContent("Default Surface", defaultSurface.tooltip), IdKind.Surface);
         }
@@ -268,7 +268,9 @@ namespace TubeKit.Unity.Editor
             {
                 var values = new List<string>();
                 for (int i = 0; i < folders.arraySize; i++) values.Add(folders.GetArrayElementAtIndex(i).stringValue);
-                EditorGUILayout.LabelField(ListFields.WhereListed(values, HubPlaces()), Ui.Mini);
+                // a glove with no folder is listed in the game's Gloves folder (the run time's default for the kind)
+                bool glove = targets.Length == 1 && target is Component c && c.GetComponent<TubeKitGloves>() != null;
+                EditorGUILayout.LabelField(ListFields.WhereListed(values, HubPlaces(), glove ? "the game's Gloves folder" : null), Ui.Mini);
             }
             var related = vendo.FindPropertyRelative("related");
             lists.IdList(related, new GUIContent("Related", related.tooltip), IdKind.GameItemFull);

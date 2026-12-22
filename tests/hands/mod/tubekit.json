@@ -6,7 +6,7 @@
   "namespace": "TubeKit_Tests",
   "description": "TubeKit's own test mod for hand shapes on a prop's grip and on a pistol made from a game template. Developer use only.",
   "retubed": "C:\\RETUBED",
-  "tubekit": "0.3.0",
+  "tubekit": "1.0.0",
   "assembly": "TubeKitHandsTest",
   "package": {"name": "TubeKit_Hands_Test", "files": []},
   "bundles": [],

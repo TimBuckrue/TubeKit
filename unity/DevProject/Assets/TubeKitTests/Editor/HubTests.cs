@@ -241,18 +241,16 @@ namespace TubeKit.Unity.DevTests
             var mag = Magazine("HubVersion");
             On(mag).unlockLevel = 3;
             var profile = ScriptableObject.CreateInstance<TubeKitModProfile>();
-            profile.tubeKitVersion = ItemExporter.TemplateKindsVersion;
-            var old = Issues.Expect(Exp.Build(new ExportOptions { Profile = profile }, mag).Issues, IssueLevel.Warning, "format 5 with TubeKit Version 0.2.0", "the Hub and the Facility");
+            profile.tubeKitVersion = "0.9.0";
+            var old = Issues.Expect(Exp.Build(new ExportOptions { Profile = profile }, mag).Issues, IssueLevel.Warning, "format 5 with TubeKit Version 0.9.0", "the Hub and the Facility");
             T.Equal("tubeKitVersion", old?.Path, "it is about the profile's TubeKit Version");
-            // TubeKit 0.3.0 reads format 4 only: a profile there still gets the warning
-            profile.tubeKitVersion = ItemExporter.FormatFourVersion;
-            Issues.Expect(Exp.Build(new ExportOptions { Profile = profile }, mag).Issues, IssueLevel.Warning, "format 5 with TubeKit Version 0.3.0", "TubeKit " + ItemExporter.FormatFiveVersion);
+            T.True(old != null && old.Message.Contains("TubeKit " + ItemExporter.FormatFiveVersion), "it names the version format 5 needs: " + old?.Message);
             profile.tubeKitVersion = ItemExporter.FormatFiveVersion;
             T.Equal(null, Issues.Find(Exp.Build(new ExportOptions { Profile = profile }, mag).Issues, IssueLevel.Warning, "TubeKit Version"), "no warning at " + ItemExporter.FormatFiveVersion);
             Object.DestroyImmediate(profile);
         }
 
-        /// <summary>A prop or an attachment in the Hub needs the TubeKit that sells them, newer than format 5's: a warning with its button</summary>
+        /// <summary>A prop or an attachment in the Hub needs the TubeKit that sells them: a warning with its button</summary>
         [TkTest]
         static void PropProfileVersion()
         {
@@ -262,14 +260,13 @@ namespace TubeKit.Unity.DevTests
                 h.meat = new OptionalInt(40);
                 h.unlockLevel = 3;
                 var profile = ScriptableObject.CreateInstance<TubeKitModProfile>();
-                profile.tubeKitVersion = ItemExporter.FormatFiveVersion;
+                profile.tubeKitVersion = "0.9.0";
                 var r = Exp.Build(new ExportOptions { Profile = profile }, root);
                 Issues.NoErrors(r.Issues, root.name + " builds");
                 T.Equal(PackageReader.HubVersion, r.Checked?.Version ?? 0, root.name + ": still format 5");
-                var w = Issues.Expect(r.Issues, IssueLevel.Warning, root.name + " at TubeKit " + ItemExporter.FormatFiveVersion, "props or attachments in the Hub");
+                var w = Issues.Expect(r.Issues, IssueLevel.Warning, root.name + " at TubeKit 0.9.0", "props or attachments in the Hub");
                 T.Equal("tubeKitVersion", w?.Path, root.name + ": it is about the profile's TubeKit Version");
                 T.Equal("Set TubeKit Version to " + ItemExporter.HubPartsVersion, w?.FixLabel, root.name + ": the fix's button");
-                T.True(ItemExporter.OlderThan(ItemExporter.FormatFiveVersion, ItemExporter.HubPartsVersion), "props and attachments in the Hub came after format 5");
                 w.Fix();
                 T.Equal(ItemExporter.HubPartsVersion, profile.tubeKitVersion, root.name + ": the fix sets the version");
                 T.Equal(null, Issues.Find(Exp.Build(new ExportOptions { Profile = profile }, root).Issues, IssueLevel.Warning, "TubeKit Version"),

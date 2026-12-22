@@ -1,0 +1,17 @@
+{
+  "guid": "tubekit.test.gloves",
+  "name": "TubeKit Gloves Test",
+  "version": "0.1.0",
+  "author": "TubeKit_Tests",
+  "namespace": "TubeKit_Tests",
+  "description": "TubeKit's own test mod for glove skins made from game gloves. Developer use only.",
+  "retubed": "C:\\RETUBED",
+  "tubekit": "1.1.0",
+  "assembly": "TubeKitGlovesTest",
+  "package": {"name": "TubeKit_Gloves_Test", "files": []},
+  "bundles": [],
+  "items": "items",
+  "suites": ["gloves-probe", "gloves", "gloves-control", "gloves-restart", "gloves-missing"],
+  "pairSuites": ["gloves-restart", "gloves-missing"],
+  "website": ""
+}

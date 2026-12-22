@@ -7,7 +7,7 @@ from any source that is not the author's own may not be shipped: it is converted
 The converter writes the marker file tubekit.origin.json into every folder it writes:
 
     {
-      "format": "tubekit.origin", "version": 1, "producer": "tubekit_py 1.0.0",
+      "format": "tubekit.origin", "version": 1, "producer": "tubekit_py 1.1.0",
       "shippable": false,
       "sources": [ { "id": "game", "kind": "h3vr", "own": false, "what": "H3VR, StreamingAssets/<bundle>" } ],
       "reason": "One sentence for the person who packages the mod."

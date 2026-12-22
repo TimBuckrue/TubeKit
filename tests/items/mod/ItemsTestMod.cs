@@ -9,7 +9,7 @@ using TubeKit;
 namespace TubeKitItemsTest
 {
     [BepInPlugin(Guid, "TubeKit Items Test", "0.1.0")]
-    [BepInDependency(TubeKitInfo.Guid, "0.1.0")]
+    [BepInDependency(TubeKitInfo.Guid, "1.0.0")]
     public partial class ItemsTestMod : BaseUnityPlugin
     {
         public const string Guid = "tubekit.tests.items";

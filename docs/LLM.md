@@ -17,7 +17,7 @@ commands, and where everything else is. Read it whole before writing code. Then 
 ## Hard rules
 
 1. Write a BepInEx 5 plugin: `[BepInPlugin]`, `BaseUnityPlugin`, `Awake`. Not BepInEx 6, not IL2CPP, not .NET 3.5.
-2. Declare the dependency with a minimum version: `[BepInDependency(TubeKitInfo.Guid, "0.1.0")]`. Use the oldest
+2. Declare the dependency with a minimum version: `[BepInDependency(TubeKitInfo.Guid, "1.0.0")]`. Use the oldest
    TubeKit that has every call the mod makes.
 3. Call `TubeMod.Register(this)` first in `Awake`, and keep the result.
 4. For anything TubeKit covers, call TubeKit's public API (namespace `TubeKit`). Never reach into `TubeKit.Backend`, and
@@ -89,7 +89,7 @@ using BepInEx;
 using TubeKit;
 
 [BepInPlugin("yourname.mymod", "My Mod", "1.0.0")]
-[BepInDependency(TubeKitInfo.Guid, "0.1.0")]
+[BepInDependency(TubeKitInfo.Guid, "1.0.0")]
 public class MyMod : BaseUnityPlugin
 {
     TubeMod mod;
@@ -126,6 +126,7 @@ public class MyMod : BaseUnityPlugin
 | A simple shape for an item | `mod.Items.PrimitiveMesh(PrimitiveType.Cube)` with a `GameMaterial` | [runtime-item.md](recipes/runtime-item.md) |
 | Items from an item package | `mod.Vendo.AddPackage(mod.Items.LoadPackage("items"))` | [item-package.md](recipes/item-package.md) |
 | A round, a magazine, or a gun made from a game item | Package kinds `round`, `magazine`, `firearm_from_template`, listed by `AddPackage`, built by `mod.Items.Build(packageItem, position, rotation)` | [gun-from-template.md](recipes/gun-from-template.md) |
+| A glove skin | Package kind `gloves` (format 7): `gloves.template`, a game glove's ID such as `Gloves_Tactical_1`, and `gloves.material` with `base` (and `normal`, `packed`, `color`, `normalScale`), listed by `AddPackage`. One texture for both hands, on the template's UV layout. Worn from the wrist menu's glove slots, put on again at every level change and restart by TubeKit. Check `ItemFeatures.Gloves` | [ITEM_PACKAGE.md](ITEM_PACKAGE.md#gloves) |
 | Fire a gun in a self-test | `run.Arms`: `Steady`, `Fill`, `Insert`, `Chamber`, `Selector`, `Fire`, `FireAutomatic`, `Release`, and the `ShotReport`. `MagazineFor`, `RoundFor`, `GunFor`, `HasMode`, `Capacity`, `BaseVelocity` find what goes with what | [firearm-test.md](recipes/firearm-test.md) |
 | Hand shapes on an item's grips | Package field `handShapes` (format 3): per grab point and state, the changed joints and the wrist, each a change against the game's shape. Check `ItemFeatures.Hands` | [hand-shapes-by-hand.md](recipes/hand-shapes-by-hand.md) |
 | Check a hand shape in a self-test | `run.Hands`: `Show`, `Blend`, `Read`, `Picture`, `Clear`, and the `HandReading` | [hand-shape-test.md](recipes/hand-shape-test.md) |
@@ -136,7 +137,7 @@ public class MyMod : BaseUnityPlugin
 | First-game content converted on the player's PC | `TaskDefinition.Python` with a `tubekit_py` script, then `LoadPackage` from the cache | [port-from-h3vr.md](recipes/port-from-h3vr.md) |
 | A desktop self-test | `mod.SelfTest.Suite(name, routine)` | [self-test.md](recipes/self-test.md) |
 | A release zip | `tubekit.py package` | [release.md](recipes/release.md) |
-| Saying the mod needs TubeKit | `[BepInDependency(TubeKitInfo.Guid, "0.1.0")]` | [needs-tubekit.md](recipes/needs-tubekit.md) |
+| Saying the mod needs TubeKit | `[BepInDependency(TubeKitInfo.Guid, "1.0.0")]` | [needs-tubekit.md](recipes/needs-tubekit.md) |
 | A game patch where TubeKit has no call | `mod.TryPatch(feature, harmony => ...)` | [game-patch.md](recipes/game-patch.md) |
 | Finding a game class or method | `gameapi.py find`, `gameapi.py show` | [find-game-api.md](recipes/find-game-api.md) |
 | Your own work after each content initialization | `mod.WhenContentReady(action)`, `TubeGame.ContentInitialized` | [reference/core.md](reference/core.md#tubemodwhencontentready) |
@@ -145,7 +146,7 @@ public class MyMod : BaseUnityPlugin
 
 ## Rounds, magazines, and guns
 
-TubeKit 0.2 makes each of them from a game item of the same kind, the **template**. In the game it copies the template,
+TubeKit makes each of them from a game item of the same kind, the **template**. In the game it copies the template,
 draws the copy with the package's nodes, changes the values the package sets, and lists it as an item of its own. The
 template does the work: the action, the fire control, the feed, recoil, the sounds, the effects, the hands' hold, and
 the physics. The mod brings the look and the numbers.
@@ -326,6 +327,7 @@ thread.
 | TubeKit > Documentation, Unity Manual | Open `docs\weenies\README.md` (TubeKit 4 Weenies) and `docs\UNITY.md` |
 | GameObject > TubeKit > Prop, Rail Attachment, Rail Light | A working item around the selected model, or of Unity's shapes |
 | GameObject > TubeKit > Pistol, Rifle, Magazine, Round (also TubeKit > Create) | A gun on `G17Gen3` or `M4A1`, a magazine on `GPistol_9mm_17rd_Magazine`, or a round on `Round_9x19mm_FMJ_115gr`, of Unity's shapes in the template's frame |
+| GameObject > TubeKit > Gloves (also TubeKit > Create) | A glove skin on `Gloves_Tactical_1`, with a base map of colored squares beside the prefab to paint over |
 | Make Sheets, in the TubeKit window and the kind's inspector | `tubekit.py templates` for the templates the mod's items name. The Scene view then draws each template behind the model |
 | Assets > Create > TubeKit > Mod Profile | A profile: one mod, one DLL, one zip |
 
@@ -341,12 +343,13 @@ thread.
 | TubeKit Round, on the root | Template, Caliber, Mass, Live Nodes, Spent Nodes, Projectiles, Velocity, Velocity Scale, Pressure Scale, Recoil Scale, Spread, Inaccuracy, Own Projectile (Mass, Diameter, Length, Damage Scale, Drag Scale), In Loot |
 | TubeKit Magazine, on the root | Template, Fit, Mass, Capacity, Visible Rounds, Hide Template (Auto, Body, All, None, Listed), Hide Template Names, Follower, Spring, Own Stack (Spacing, Straight, Curve, Curve Radius, Per Round Position, Per Round Rotation, Top Steps), Colliders (Auto, Nodes, Template), Calibers, In Loot |
 | TubeKit Firearm, on the root | Template, Mass, Hide Template (All, Bound, Listed), Hide Template Names, Colliders, Slide Travel, Recoil Factor, Inaccuracy MOA, Shot Sound From, Keep Tags, Calibers, Fits |
+| TubeKit Gloves, on the root | Template (a game glove), Base Map, Normal Map, Packed Map, Tint, Normal Strength, Mass (the pickup object's). The Hand Sheet group draws the skin on the template's hands and has Write UV Layout. Children with meshes draw the pickup object. Needs TubeKit Version 1.1.0 |
 | TubeKit Part, on a gun's part | Role (Frame, Slide, Bolt, Barrel, Trigger, Hammer, Safety, Selector, Slide Stop, Magazine Catch, Charging Handle, Dust Cover, Stock, Recoil Spring, Extractor, Object Name), Object Name, Pivot (on: the template's part turns about the node's origin, for a model of its own layout or a converted gun. Not for Slide, Bolt, Barrel) |
 | TubeKit Point, on an empty child of a gun | Role (Muzzle, Action, Main Grip, Fore Grip, Stock, Rail, Well, Well Entry), Rail Name. Rail with Own Rail: a rail the template does not have, with Rail Length and Mount Type. On other items, Muzzle, Magazine, and Ejection are kept and unused |
 | TubeKit Hand Shapes, on a grab point's GameObject or a child of a round, magazine, or gun | Grab Point (empty on a prop or an attachment, else the template's grab point), then the tool: Read Hands, Right, Left, Both, Model (Gloves Worn, Bare Hand, a glove read), See Through, Joint Limits, Sliders Change, Shapes (Main with Game or Open Hand and Clear, each state with a preview slider, follows, own, or game's, Own, Drop), Fingers (Curl, Spread, Wrap per finger and for the Hand), Mirror to Left or Right, Mirror All, Changes. Added by Shape Hands on a grab point's inspector or the kind component's menu |
 
 A value of these kinds that the template supplies has a switch: off, the template's value holds. TubeKit Item keeps ID,
-Display Name, Content ID, Default Surface, and the VendO group. The profile's TubeKit Version must be 0.2.0 or newer.
+Display Name, Content ID, Default Surface, and the VendO group. The profile's TubeKit Version must be 1.0.0 or newer.
 
 | Profile field | Rule |
 | --- | --- |
@@ -396,7 +399,7 @@ What to tell an author:
 - For hand shapes, press **Shape Hands** on the grab point (a prop or an attachment) or in the menu of the kind's
   component (a round, a magazine, or a gun), then **Read Hands**, then shape with the sliders, rings, fingertip dots,
   the wrist square, and Wrap, and **Mirror All to Left**. A state marked follows takes the main shape's changes. The
-  profile's TubeKit Version must be 0.2.0. The `items` suite then shows each hand with changes on each shaped grip in
+  profile's TubeKit Version must be 1.0.0. The `items` suite then shows each hand with changes on each shaped grip in
   the Hub, checks it is on the grip, and pictures it from both sides and in each state of its own
   (`items_<ID>_<grab point>_<hand>_from_right.png`, `_from_left`, `_<state>`), before the other checks. Its code is
   `src\SelfTestHands.cs`. No new states, no finger tracking, and nothing of the game's hand ships: the hand sheet stays

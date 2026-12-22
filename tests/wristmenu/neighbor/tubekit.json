@@ -6,7 +6,7 @@
   "namespace": "TubeKit_Tests",
   "description": "A test mod that adds a wrist menu tab and a Game page button the way a mod without TubeKit would. Developer use only.",
   "retubed": "C:\\RETUBED",
-  "tubekit": "0.3.0",
+  "tubekit": "1.0.0",
   "assembly": "TubeKitWristNeighbor",
   "package": {"name": "TubeKit_Wrist_Neighbor", "files": []},
   "bundles": [],

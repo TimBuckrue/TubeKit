@@ -788,7 +788,7 @@ namespace TubeKit.Unity.DevTests
         ///   "vendo"        the target item's VendO group as item-vendo-entry leaves it: Folders game:ToolsAndToys, Related Box,
         ///                  Description "A wooden crate to carry and throw."
         ///   "hub"          the target item is sold in the Hub and the Facility: 60 Meat, 15 Mustard, 70 Metal, Unlock Level 2,
-        ///                  Chip Levels Offices and Warehouses, Chip Chance 0.25, TubeKit Version 0.4.0 or newer (item-hub-facility)
+        ///                  Chip Levels Offices and Warehouses, Chip Chance 0.25, TubeKit Version 1.0.0 or newer (item-hub-facility)
         /// The target's group is put back as it was after the shot.
         /// </summary>
         static void ItemFixture(string state, string target)
@@ -905,7 +905,7 @@ namespace TubeKit.Unity.DevTests
                         };
                         EditorUtility.SetDirty(item);
                         AssetDatabase.SaveAssetIfDirty(item);
-                        if (ItemExporter.OlderThan(p.tubeKitVersion, "0.4.0")) p.tubeKitVersion = "0.4.0";
+                        if (ItemExporter.OlderThan(p.tubeKitVersion, ItemExporter.FormatFiveVersion)) p.tubeKitVersion = ItemExporter.FormatFiveVersion;
                         SessionState.SetString(StateTarget, target);
                         break;
                     }
@@ -1070,6 +1070,8 @@ namespace TubeKit.Unity.DevTests
                 // the gun pages' items: made beside the mod, not in it, so the start pages' window lists four items
                 (StarterKind.Pistol, "Pistol", "Pistol", false), (StarterKind.Magazine, "Magazine", "Magazine", false),
                 (StarterKind.Round, "Round", "Round", false),
+                // the glove page's gloves, beside the mod too (item-glove-skin.md)
+                (StarterKind.Gloves, "Gloves", "Gloves", false),
             };
             foreach (var (kind, name, id, inMod) in made)
             {

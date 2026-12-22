@@ -6,7 +6,7 @@
   "namespace": "TubeKit_Tests",
   "description": "A developer-only prototype that copies game guns, magazines, and rounds at run time and measures them.",
   "retubed": "C:\\RETUBED",
-  "tubekit": "0.1.0",
+  "tubekit": "1.0.0",
   "assembly": "TubeKitTemplateProto",
   "package": {"name": "TubeKit_Template_Prototype", "files": []},
   "bundles": [],

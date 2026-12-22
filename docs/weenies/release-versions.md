@@ -16,7 +16,7 @@ The examples are **Rail Kit** in Unity, whose fields are on its profile, and **M
 | The author | **Author** | `author` | `yourname` | Keep it: it is the zip name's first part. |
 | The zip name's first part | **Zip Namespace** | `namespace` | empty: the author | Keep it. |
 | The version | **Version** | `version` | `1.0.0` | Raised at every release. |
-| The oldest TubeKit | **TubeKit Version** | `tubekit` | `0.2.0` | Raise it only when you must. |
+| The oldest TubeKit | **TubeKit Version** | `tubekit` | `1.0.0` | Raise it only when you must. |
 
 **The GUID** is your mod's ID: BepInEx, RETUBED's Mods page, other mods, players' settings files, and TubeKit's
 records of your items in players' saves know your mod by it. A new GUID makes a new mod: the players' settings and saved items of the old
@@ -54,8 +54,8 @@ Three numbers, such as `1.0.0`. Raise one at every release, and set the others a
 
 | Raise | When | Example |
 | --- | --- | --- |
-| The last | A fix, with nothing new to learn. | `1.0.0` to `1.0.1` |
-| The middle | Something new: an item, a setting, a page. | `1.0.1` to `1.1.0` |
+| The last | A fix, with nothing new to learn. | `1.0.0` to `1.1.0` |
+| The middle | Something new: an item, a setting, a page. | `1.1.0` to `1.1.0` |
 | The first | Players must do something when they update, such as a setting that works another way. | `1.1.0` to `2.0.0` |
 
 The version lives in one place. In Unity, **Version** on the profile. In code, `version` in `tubekit.json`: the build
@@ -67,8 +67,8 @@ same version, and the packager checks it.
 **TubeKit Version**, or `tubekit` in `tubekit.json`, is the oldest TubeKit your mod runs on. Players with an older
 TubeKit are told on the Mods page that your mod needs a newer one, and BepInEx does not load it.
 
-- Raise it only when your mod needs something a newer TubeKit brought, such as hand shapes (0.2.0) or items sold in
-  the Hub (0.4.0). The TubeKit window warns when an item needs a newer TubeKit than the field says.
+- Raise it only when your mod needs something a newer TubeKit brought. TubeKit's release notes say what each version
+  added. The TubeKit window warns when an item needs a newer TubeKit than the field says.
 - Never raise it past the TubeKit you build with: the packager refuses a mod that asks for a TubeKit newer than the
   one it was built against.
 

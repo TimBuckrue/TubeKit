@@ -1,0 +1,163 @@
+//# TubeKit for Unity fills this template into src\SelfTestGloves.cs of a mod's build folder (ModSource.cs), only for a
+//# mod whose package has a glove. Lines that start with //# are left out. Placeholders, each in double braces:
+//# NAMESPACE the mod's namespace, CLASS the plugin's class. Nothing else.
+// The mod's desktop self-test for its gloves: a part of the suite "items" (SelfTestItems.cs), written by TubeKit for Unity
+// at every build. Files named SelfTest*.cs are left out of the players' build, so nothing here ships.
+//
+// For every glove of the package, in the Indoor Range after the items:
+//   - the feature Items.Gloves is available on this game build
+//   - its pickup object spawns as the VendO spawns it, and is a wearable of the game
+//   - put in the player's right glove slot as the wrist menu puts it (WearableSlot.Store), it dresses both hands: each
+//     hand's glove draws the glove's own base map (the texture named as the package's base map file) on every material
+//     of its hand mesh
+//   - picture: <id>_worn, both hands from in front of them
+//   - taken off the slot, both hands go back to the game's own
+// The slot is put back as it was. Nothing here saves the game.
+using System.Collections;
+using System.Linq;
+using Footlong;
+using TubeKit;
+using UnityEngine;
+
+namespace {{NAMESPACE}}
+{
+    public partial class {{CLASS}}
+    {
+        sealed partial class ItemsSuite
+        {
+            /// <summary>The time the gloves may take: a minute each.</summary>
+            internal static float GlovesSeconds({{CLASS}} owner) =>
+                owner.Package != null && owner.Package.Status.IsAvailable ? 60f * owner.Package.Items.Count(i => i.Kind == ItemKind.Gloves) : 0f;
+
+            /// <summary>The longest wait for the hands to wear a glove, in real seconds.</summary>
+            const float WearWait = 10f;
+
+            IEnumerator GlovesEverything(System.Collections.Generic.List<PackageItem> items)
+            {
+                var gloves = items.Where(i => i.Kind == ItemKind.Gloves).ToList();
+                if (gloves.Count == 0) yield break;
+                run.Check("the feature " + ItemFeatures.Gloves.Name + " is available for the package's gloves", ItemFeatures.Gloves.IsAvailable, ItemFeatures.Gloves.ToString());
+                if (!ItemFeatures.Gloves.IsAvailable) yield break;
+                foreach (var it in gloves)
+                {
+                    run.Stage(it.Id + ": worn", 120f);
+                    yield return run.Guard(it.Id + ": wearing", Glove(it));
+                }
+            }
+
+            IEnumerator Glove(PackageItem item)
+            {
+                string id = item.Id;
+                var p = Singleton<Player>.I;
+                if (!run.Check(id + ": the player's glove slots are there", p != null && p.wearableSlots != null && p.wearableSlots.gloveRight != null)) yield break;
+                var slot = p.wearableSlots.gloveRight;
+                string baseName = BaseName(item);
+                // a glove the slot already holds is taken off and put back after
+                Wearable before = slot.Occupied ? slot.RemoveFromSlot(null) : null;
+                GameObject go = null;
+                yield return run.Spawn(item.ContentId, front + Vector3.up * 0.3f, g => go = g, 60f);
+                var w = go != null ? go.GetComponent<Wearable>() : null;
+                if (!run.Check(id + ": its pickup object spawns and is a wearable of the game", w != null && w.storable != null, go == null ? "nothing was made (see the log)" : go.name))
+                {
+                    if (go != null) Object.Destroy(go);
+                    yield return PutBack(slot, before);
+                    yield break;
+                }
+                slot.Store(w.storable, false, true);
+                yield return Until(() => Dressed(p, Footlong.Input.XRHand.Left, baseName, out _) && Dressed(p, Footlong.Input.XRHand.Right, baseName, out _), WearWait);
+                run.Check(id + ": in the right glove slot", slot.Occupied, slot.Occupied ? "worn" : "the slot did not take it");
+                foreach (var h in new[] { Footlong.Input.XRHand.Left, Footlong.Input.XRHand.Right })
+                {
+                    bool ok = Dressed(p, h, baseName, out string what);
+                    run.Check($"{id}: the {(h == Footlong.Input.XRHand.Left ? "left" : "right")} hand wears its skin", ok, what);
+                }
+                yield return HandsPicture(id + "_worn", p);
+
+                // taken off: both hands are the game's again
+                if (slot.Occupied)
+                {
+                    var off = slot.RemoveFromSlot(null);
+                    if (off != null) Object.Destroy(off.gameObject);
+                }
+                else Object.Destroy(go);
+                yield return run.WaitGame(0.5f);
+                bool bare = !Dressed(p, Footlong.Input.XRHand.Left, baseName, out _) && !Dressed(p, Footlong.Input.XRHand.Right, baseName, out _);
+                run.Check(id + ": taken off, both hands are the game's again", bare);
+                yield return PutBack(slot, before);
+            }
+
+            /// <summary>The name of the glove's base map as TubeKit loads it: its file's name without the folder and the extension.</summary>
+            static string BaseName(PackageItem item)
+            {
+                string f = item.Gloves != null ? item.Gloves.BaseMap ?? "" : "";
+                f = f.Substring(f.LastIndexOf('/') + 1);
+                return f.EndsWith(".f45t") ? f.Substring(0, f.Length - 5) : f;
+            }
+
+            /// <summary>True when every material of the hand's glove mesh draws the base map. what says what it found.</summary>
+            static bool Dressed(Player p, Footlong.Input.XRHand hand, string baseName, out string what)
+            {
+                var ih = p != null ? p.GetInteractionHand(hand) : null;
+                var gl = ih != null && ih.animator != null ? ih.animator.WearingGloves : null;
+                var root = gl != null ? gl.GetRoot(hand) : null;
+                if (root == null) { what = "the hand wears no gloves"; return false; }
+                int all = 0, mine = 0;
+                foreach (var smr in root.GetComponentsInChildren<SkinnedMeshRenderer>(true))
+                    foreach (var m in smr.sharedMaterials)
+                    {
+                        all++;
+                        var t = m != null && m.HasProperty("_BaseMap") ? m.GetTexture("_BaseMap") : null;
+                        if (t != null && t.name == baseName) mine++;
+                    }
+                what = $"{gl.name}: {mine} of {all} materials draw {baseName}";
+                return all > 0 && mine == all;
+            }
+
+            /// <summary>Both hands from in front of them, a little above, framed on what they draw.</summary>
+            IEnumerator HandsPicture(string name, Player p)
+            {
+                Bounds b = default;
+                bool any = false;
+                foreach (var h in new[] { Footlong.Input.XRHand.Left, Footlong.Input.XRHand.Right })
+                {
+                    var ih = p.GetInteractionHand(h);
+                    var gl = ih != null && ih.animator != null ? ih.animator.WearingGloves : null;
+                    var root = gl != null ? gl.GetRoot(h) : null;
+                    if (root == null) continue;
+                    foreach (var r in root.GetComponentsInChildren<Renderer>())
+                    {
+                        if (r == null || !r.enabled) continue;
+                        if (!any) { b = r.bounds; any = true; } else b.Encapsulate(r.bounds);
+                    }
+                }
+                if (!any) { run.Log($"picture {name}: the hands draw nothing, so no picture was taken."); yield break; }
+                float size = Mathf.Max(b.size.x, Mathf.Max(b.size.y, b.size.z));
+                var from = b.center + (fwd + Vector3.up * 0.3f).normalized * Mathf.Max(0.35f, 1.6f * size);
+                var part = run.Picture(name, from, b.center);
+                while (true)
+                {
+                    object step;
+                    try
+                    {
+                        if (!part.MoveNext()) break;
+                        step = part.Current;
+                    }
+                    catch (System.Exception e)
+                    {
+                        run.Log($"picture {name} failed: {e.Message}");
+                        yield break;
+                    }
+                    yield return step;
+                }
+            }
+
+            /// <summary>The glove the slot held before the test, put back.</summary>
+            IEnumerator PutBack(WearableSlot slot, Wearable before)
+            {
+                if (before == null || before.storable == null) yield break;
+                if (!slot.Occupied) slot.Store(before.storable, false, true);
+                yield return run.WaitGame(0.3f);
+            }
+        }
+    }
+}

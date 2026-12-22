@@ -17,7 +17,7 @@ template has it in its plugin file, with the version from `tubekit` in `tubekit.
 
 It means: load TubeKit first, and load this mod only when TubeKit is there, on, and at least that version. The zip's
 `manifest.json` names TubeKit too, as `H3VR2-TubeKit-<version>`, and the `README.md` that Unity writes into the zip says
-`A mod for RETUBED. It needs TubeKit 0.2.0 or later, installed on RETUBED's Mods page.`, with your **TubeKit Version**.
+`A mod for RETUBED. It needs TubeKit 1.0.0 or later, installed on RETUBED's Mods page.`, with your **TubeKit Version**.
 
 ## What players see
 
@@ -27,7 +27,7 @@ It means: load TubeKit first, and load this mod only when TubeKit is there, on, 
 | --- | --- | --- |
 | TubeKit, new enough, on | Nothing to fix. TubeKit's row says how many mods use it. | Nothing about TubeKit. |
 | No TubeKit | `needs retubed.tubekit` | `Needs retubed.tubekit. It is not installed.` |
-| An older TubeKit | `needs TubeKit 1.0.0`, with your minimum | `Needs TubeKit 1.0.0 or newer. Version 0.4.0 is installed.`, with the player's version |
+| An older TubeKit | `needs TubeKit 1.1.0`, with your minimum | `Needs TubeKit 1.1.0 or newer. Version 1.0.0 is installed.`, with the player's version |
 | TubeKit turned off | `needs TubeKit turned on` | `Needs TubeKit. It is turned off.` |
 
 `retubed.tubekit` is TubeKit's GUID. The page shows it while TubeKit is not installed, as it cannot know TubeKit's name.

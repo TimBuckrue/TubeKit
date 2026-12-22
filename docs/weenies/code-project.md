@@ -43,7 +43,7 @@ never in the code.
   "author": "yourname",
   "description": "What the mod does, in one sentence. The Mods page shows it.",
   "retubed": "C:\\RETUBED",
-  "tubekit": "0.1.0",
+  "tubekit": "1.0.0",
   "assembly": "MyMod",
   "package": {
     "name": "My_Mod",
@@ -67,7 +67,7 @@ never in the code.
 | `namespace` | Not in the template. The zip's first part when it should not be the author, such as a team's name. Letters, digits, and underscores. |
 | `description` | One sentence on what the mod does. The Mods page shows it, and `package` refuses a mod without one. |
 | `retubed` | Your RETUBED folder, with each backslash written twice, such as `"C:\\RETUBED"`. The tools build against it and install into it. |
-| `tubekit` | The oldest TubeKit the mod works with. The mod asks BepInEx for it, so a player with an older TubeKit gets a clear line in the log instead of a broken mod. Raise it when you use something newer: the wrist menu needs `0.4.0`, VendO buttons `0.3.0`. |
+| `tubekit` | The oldest TubeKit the mod works with. The mod asks BepInEx for it, so a player with an older TubeKit gets a clear line in the log instead of a broken mod. Raise it when your mod uses something a newer TubeKit added: its release notes say what. |
 | `assembly` | The DLL's name, and the name of its folder in `BepInEx\plugins` when `build.cmd` installs it. |
 | `package.name` | The name part of the zip: letters, digits, and underscores. The Mods page shows an underscore as a space. |
 | `package.files` | Files that go into the players' zip beside the DLL, from this folder. `build.cmd` does not install them. |

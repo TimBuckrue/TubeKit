@@ -93,6 +93,7 @@ namespace TubeKit.Unity.Editor
             Component c = item.GetComponent<TubeKitRound>();
             if (c == null) c = item.GetComponent<TubeKitMagazine>();
             if (c == null) c = item.GetComponent<TubeKitFirearm>();
+            if (c == null) c = item.GetComponent<TubeKitGloves>();
             return c;
         }
 

@@ -62,7 +62,7 @@ Every public type and member of TubeKit, with its signature and doc comment. One
 | [`ImportFormats.TextureHeader`](import.md#importformatstextureheader) | Import | A texture file's header. |
 | [`ItemButton`](items.md#itembutton) | Items | The buttons a held item can read. |
 | [`ItemCollider`](items.md#itemcollider) | Items | One collider of an item, in the space of the item or of the node it is on. |
-| [`ItemFeatures`](items.md#itemfeatures) | Items | The Items module's features for the kinds made from a game item as a template, rounds, magazines, and guns, and for hand shapes. Each is available when this game build has everything it needs, and unavailable with the reason otherwise. A package item of an unavailable kind is not built and not listed, with one line in the mod's log. |
+| [`ItemFeatures`](items.md#itemfeatures) | Items | The Items module's features for the kinds made from a game item as a template, rounds, magazines, guns, and gloves, and for hand shapes. Each is available when this game build has everything it needs, and unavailable with the reason otherwise. A package item of an unavailable kind is not built and not listed, with one line in the mod's log. |
 | [`ItemKind`](items.md#itemkind) | Items | What an item of an item package is. More kinds come in later format versions. |
 | [`ItemLaser`](items.md#itemlaser) | Items | A laser on a node of an item, the game's own: its beam leaves the node's origin along the node's z axis, a dot sits where it meets the world, and the hand that holds the item by its first grab point switches it with the game's laser button (B or Y), as the game's lasers. The beam's look, its dot, its reach, what it stops on, and its switch sounds are copied from a game laser. In pockets, quick belt slots, and storage grids it does what the game's lasers do. The item needs a grab point: without one the laser is left out with a warning. |
 | [`ItemLight`](items.md#itemlight) | Items | A light on a node of an item: the game's own lights (Unity's, in the game's pipeline). |
@@ -109,6 +109,7 @@ Every public type and member of TubeKit, with its signature and doc comment. One
 | [`ModWristMenu`](wristmenu.md#modwristmenu) | Wrist menu | A mod's buttons on the wrist menu's MODS tab. Reach it as `mod.WristMenu`. |
 | [`MountTypes`](items.md#mounttypes) | Items | The game's mount type IDs. |
 | [`PackageFirearm`](items.md#packagefirearm) | Items | A gun's values as its package gives them (docs\ITEM_PACKAGE.md, "A gun on a template"). A list the package leaves out is empty: the template's holds. Read only. |
+| [`PackageGloves`](items.md#packagegloves) | Items | A glove's skin as its package gives it (docs\ITEM_PACKAGE.md, "Gloves"). A map or value the package leaves out is null: the template's holds. Read only. |
 | [`PackageHand`](items.md#packagehand) | Items | One hand of a [`PackageHandShape`](items.md#packagehandshape), as its package gives it. Read only. |
 | [`PackageHandShape`](items.md#packagehandshape) | Items | One hand shape of a package item, as its package gives it (docs\ITEM_PACKAGE.md, "Hand shapes"): how the hands hold one grab point, in its main shape or in one of its states. Read only. |
 | [`PackageItem`](items.md#packageitem) | Items | One item of an item package, as read from its file. |

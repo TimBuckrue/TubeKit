@@ -12,7 +12,7 @@ Run them in your mod's folder, the one with `tubekit.json`.
 | Command | What it does |
 | --- | --- |
 | `python tubekit.py new <folder> --name "My Mod" --author yourname` | Copies the template into a new folder and fills in the names. |
-| `python tubekit.py unity-new <folder> [--name "My Mod"] [--embed]` | Makes a Unity project for TubeKit for Unity. See below. |
+| `python tubekit.py unity-new <folder> [--name "My Mod"] [--embed]` | Makes a Unity project for TubeKit for Unity. See below. **New Unity Project.cmd** in TubeKit's folder asks for the folder and the name and runs it. |
 | `python tubekit.py build [--release] [--install]` | Compiles the mod with RETUBED's compiler. `--release` is the players' build. `--install` copies it into RETUBED. |
 | `python tubekit.py install [--release]` | Copies the last build into `BepInEx\plugins\<assembly>`. The game must be closed. |
 | `python tubekit.py package [--out <folder>]` | Builds the release, makes `dist\<namespace>-<name>-<version>.zip`, and checks it. |

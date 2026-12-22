@@ -5,7 +5,7 @@
   "contentId": "extref://footlong.base/SamplePistol",
   "kind": "firearm",
   "name": "Sample Pistol",
-  "tubekit": "0.2.0",
+  "tubekit": "1.0.0",
   "retubed": "0.2.15",
   "game": "v000000",
   "unity": "6000.3.3f1",

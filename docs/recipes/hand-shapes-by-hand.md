@@ -132,7 +132,7 @@ using BepInEx;
 using TubeKit;
 
 [BepInPlugin("yourname.shapedgrips", "Shaped Grips", "1.0.0")]
-[BepInDependency(TubeKitInfo.Guid, "0.2.0")]
+[BepInDependency(TubeKitInfo.Guid, "1.0.0")]
 public class ShapedGrips : BaseUnityPlugin
 {
     void Awake()

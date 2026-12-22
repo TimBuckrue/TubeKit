@@ -1,5 +1,5 @@
 // COPY of src\Items\Backend\PackageReader.cs (TubeKit). Do not edit here: edit the original and run tools\sync_unity_shared.py.
-// Reads and checks items.json, formats 1 to 6 (docs\ITEM_PACKAGE.md). Unity-free, with Hands\HandJoints.cs for the
+// Reads and checks items.json, formats 1 to 7 (docs\ITEM_PACKAGE.md). Unity-free, with Hands\HandJoints.cs for the
 // joints' names:
 // the offline test compiles it on .NET, and the Python reference validator (python\tubekit_py\itempkg.py) follows the
 // same rules and passes the same vectors (tests\items\vectors\). Keep the two in step: a rule changed here is changed
@@ -19,13 +19,21 @@ namespace TubeKit.Backend
     {
         internal const string FormatName = "tubekit.items";
         /// <summary>the newest format this reader knows</summary>
-        internal const int ReaderVersion = 6;
+        internal const int ReaderVersion = 7;
         internal const string MeshFile = "meshes.bin";
         internal const string NotSupported = "This kind is not supported by this TubeKit version.";
 
-        internal static readonly string[] Kinds = { "prop", "attachment", "round", "magazine", "firearm_from_template" };
-        /// <summary>format 2: items made from a game item of the same kind</summary>
-        internal static readonly string[] TemplateKinds = { "round", "magazine", "firearm_from_template" };
+        internal static readonly string[] Kinds = { "prop", "attachment", "round", "magazine", "firearm_from_template", "gloves" };
+        /// <summary>format 2: items made from a game item of the same kind (format 7 adds gloves)</summary>
+        internal static readonly string[] TemplateKinds = { "round", "magazine", "firearm_from_template", "gloves" };
+        /// <summary>format 7: a glove skin, made from a game glove</summary>
+        internal const string GlovesKind = "gloves";
+        /// <summary>format 7: the version a package with a glove needs</summary>
+        internal const int GlovesVersion = 7;
+        /// <summary>format 7: the material fields of a glove's own, in this order</summary>
+        internal static readonly string[] GloveMaterialFields = { "base", "normal", "packed", "color", "normalScale" };
+        /// <summary>format 7: the fields of a format 1 material a glove keeps its template's for: ignored with a warning</summary>
+        internal static readonly string[] GloveMaterialIgnored = { "emissionMap", "roughness", "metal", "emission", "cutout", "twoSided", "blend", "tiling", "offset" };
         /// <summary>kinds named for a later format: none now</summary>
         internal static readonly string[] ReservedKinds = { };
         internal static readonly string[] DefinitionKinds = { "caliber", "magazineFit", "mountType" };
@@ -314,6 +322,8 @@ namespace TubeKit.Backend
             }
             bool attachment = it.Kind == "attachment";
             bool template = Array.IndexOf(TemplateKinds, it.Kind) >= 0;
+            bool gloves = it.Kind == GlovesKind;
+            if (gloves && doc.Version < GlovesVersion) throw new Mistake("kind", "the kind gloves needs \"version\": " + GlovesVersion + " or more.");
             if (template && doc.Version < 2) throw new Mistake("kind", "the kind " + it.Kind + " needs \"version\": 2 or more.");
             it.ContentId = OptContentId(v, "contentId", "contentId");
             it.Name = ReqText(v, "name", "name");
@@ -357,9 +367,9 @@ namespace TubeKit.Backend
                 it.Toggles.Add(t);
             }
 
-            // nodes
-            var nodes = ReqList(v, "nodes", "nodes");
-            if (nodes.Count == 0) throw new Mistake("nodes", "must have at least one node.");
+            // nodes: a glove may have none (the template's pickup object as it is)
+            var nodes = gloves ? OptList(v, "nodes", "nodes") : ReqList(v, "nodes", "nodes");
+            if (nodes.Count == 0 && !gloves) throw new Mistake("nodes", "must have at least one node.");
             var names = new HashSet<string>(StringComparer.Ordinal);
             for (int n = 0; n < nodes.Count; n++)
             {
@@ -463,6 +473,7 @@ namespace TubeKit.Backend
             if (it.Kind == "round") it.Round = Round(doc, v, it);
             else if (it.Kind == "magazine") it.Magazine = Magazine(doc, v, it, names);
             else if (it.Kind == "firearm_from_template") it.Firearm = Firearm(doc, v, it, names);
+            else if (gloves) it.Gloves = Gloves(doc, v, it, fileSize);
 
             // hand shapes (format 3)
             var hv = v.Get("handShapes");
@@ -643,7 +654,38 @@ namespace TubeKit.Backend
         }
 
         /// <summary>the warning's text for a field a template kind does not use</summary>
-        static string Unused(string kind) => "format 2 does not use it on a " + kind + ", so it was ignored.";
+        static string Unused(string kind) => kind == GlovesKind ? "a glove does not use it, so it was ignored." : "format 2 does not use it on a " + kind + ", so it was ignored.";
+
+        // ------------------------------------------------------------------------------------------ format 7: gloves
+        /// <summary>
+        /// a glove skin: the template, a game glove by its ID, and the material's maps and values that replace the
+        /// template's. A value left out is the template's. A map's file that is missing skips the item
+        /// </summary>
+        static PkgGloves Gloves(PkgDoc doc, JValue v, PkgItem it, Func<string, long> fileSize)
+        {
+            var gv = v.Get("gloves");
+            if (gv == null || gv.IsNull) throw new Mistake("gloves", "is required for a glove.");
+            Obj(gv, "gloves");
+            var g = new PkgGloves { Template = ReqText(gv, "template", "gloves.template") };
+            var mv = Need(gv, "material", "gloves.material");
+            Obj(mv, "gloves.material");
+            g.Base = OptPath(mv, "base", "gloves.material.base", ".f45t");
+            if (g.Base == null) throw new Mistake("gloves.material.base", "is required.");
+            g.Normal = OptPath(mv, "normal", "gloves.material.normal", ".f45t");
+            g.Packed = OptPath(mv, "packed", "gloves.material.packed", ".f45t");
+            var cv = mv.Get("color");
+            if (cv != null && !cv.IsNull) g.Color = ColorValue(cv, "gloves.material.color", 1f);
+            g.NormalScale = OptNumN(mv, "normalScale", "gloves.material.normalScale", float.MinValue, float.MaxValue, false);
+            if (fileSize != null)
+                foreach (var kv in new[] { new KeyValuePair<string, string>("base", g.Base), new KeyValuePair<string, string>("normal", g.Normal), new KeyValuePair<string, string>("packed", g.Packed) })
+                    if (kv.Value != null && fileSize(kv.Value) < 0) throw new Mistake("gloves.material." + kv.Key, "the file " + kv.Value + " is missing.");
+            foreach (var key in GloveMaterialIgnored)
+            {
+                var fv = mv.Get(key);
+                if (fv != null && !fv.IsNull) doc.Warnings.Add(it.Id + ": gloves.material." + key + ": a glove keeps its template's, so it was ignored.");
+            }
+            return g;
+        }
 
         // ------------------------------------------------------------------------------------------ format 2: rounds
         static PkgRound Round(PkgDoc doc, JValue v, PkgItem it)

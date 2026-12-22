@@ -15,7 +15,7 @@ using BepInEx.Configuration;
 using TubeKit;
 
 [BepInPlugin("yourname.drills", "Drills", "1.0.0")]
-[BepInDependency(TubeKitInfo.Guid, "0.4.0")]
+[BepInDependency(TubeKitInfo.Guid, "1.0.0")]
 public class Drills : BaseUnityPlugin
 {
     void Awake()

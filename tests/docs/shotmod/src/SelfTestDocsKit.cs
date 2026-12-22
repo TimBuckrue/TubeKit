@@ -38,6 +38,8 @@ namespace TubeKitDocsShots
             Mod.SelfTest.Suite("docs-guns", DocsGuns.Run, new SelfTestOptions { TimeLimitSeconds = 1800f, FrameRate = 90 });
             // Rail Kit's level made in Unity, for the level suites only (SelfTestDocsLevelsUnity.cs)
             DocsLevelsUnity.Register(Mod);
+            // Rail Kit's gloves, read for docs-gloves only (SelfTestDocsGloves.cs)
+            DocsGloves.Register(this);
         }
     }
 
@@ -403,10 +405,14 @@ namespace TubeKitDocsShots
                 if (!r.enabled || r is ParticleSystemRenderer || r is LineRenderer || r.bounds.size.sqrMagnitude <= 0f) continue;
                 // the renderer's own box, turned as it is: its box along the world's axes is far deeper for a long part
                 // held at an angle to them (a rifle 0.9 m long measured 0.6 m deep from its side)
-                var lb = r.localBounds;
+                // A skinned mesh's own box is in its root bone's space and is set by hand in the game (a glove's read
+                // 7 m deep): its box in the world is what it draws in
+                bool skinned = r is SkinnedMeshRenderer;
+                var lb = skinned ? r.bounds : r.localBounds;
                 for (int i = 0; i < 8; i++)
                 {
-                    var c = r.transform.TransformPoint(lb.center + Vector3.Scale(lb.extents, new Vector3((i & 1) == 0 ? -1 : 1, (i & 2) == 0 ? -1 : 1, (i & 4) == 0 ? -1 : 1)));
+                    var corner = lb.center + Vector3.Scale(lb.extents, new Vector3((i & 1) == 0 ? -1 : 1, (i & 2) == 0 ? -1 : 1, (i & 4) == 0 ? -1 : 1));
+                    var c = skinned ? corner : r.transform.TransformPoint(corner);
                     float d = Vector3.Dot(c - from, fwd);
                     dn = Mathf.Min(dn, d);
                     df = Mathf.Max(df, d);

@@ -16,7 +16,7 @@ Set the version in `tubekit.json`. It is the one place the version lives: the bu
   "author": "yourname",
   "description": "Adds a page to the ConfiguR app.",
   "retubed": "C:\\RETUBED",
-  "tubekit": "0.1.0",
+  "tubekit": "1.0.0",
   "package": {"name": "My_Mod", "files": ["README.md", "LICENSE"]},
   "bundles": [],
   "items": null

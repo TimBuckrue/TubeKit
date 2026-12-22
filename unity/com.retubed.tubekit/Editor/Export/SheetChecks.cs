@@ -177,7 +177,7 @@ namespace TubeKit.Unity.Editor
 
         /// <summary>The template a kind's component names.</summary>
         internal static string TemplateOf(Component c) =>
-            c is TubeKitRound r ? r.template : c is TubeKitMagazine m ? m.template : c is TubeKitFirearm f ? f.template : null;
+            c is TubeKitRound r ? r.template : c is TubeKitMagazine m ? m.template : c is TubeKitFirearm f ? f.template : c is TubeKitGloves g ? g.template : null;
     }
 
     /// <summary>A sheet's numbers as Unity's types, and what a sheet says about a binding.</summary>

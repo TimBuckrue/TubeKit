@@ -2,7 +2,8 @@
 // shapes with URP Lit materials saved beside the prefab, or wrapped around the selected mesh. Values follow the recipes
 // docs\recipes\rail-attachment.md and rail-light.md.
 // Pistol, Rifle, Magazine, and Round: the kinds made from a template, always from shapes, built in the template's frame
-// with the sizes of TubeKit's own test mod (tests\templates\mod), which ran in the game.
+// with the sizes of TubeKit's own test mod (tests\templates\mod), which ran in the game. Gloves: a glove skin on the
+// game's tactical gloves, with a base map of colored squares made here and saved beside the prefab, to paint over.
 // Each saves the prefab, leaves a copy in the scene to look at, and selects the prefab, so the Inspector edits what the
 // build reads.
 using System;
@@ -14,7 +15,7 @@ using Object = UnityEngine.Object;
 
 namespace TubeKit.Unity.Editor
 {
-    internal enum StarterKind { Prop = 0, RailAttachment = 1, RailLight = 2, Pistol = 3, Rifle = 4, Magazine = 5, Round = 6, RailLaser = 20, ReflexSight = 21, Scope = 22 }
+    internal enum StarterKind { Prop = 0, RailAttachment = 1, RailLight = 2, Pistol = 3, Rifle = 4, Magazine = 5, Round = 6, Gloves = 7, RailLaser = 20, ReflexSight = 21, Scope = 22 }
 
     internal static partial class Starters
     {
@@ -40,6 +41,12 @@ namespace TubeKit.Unity.Editor
 
         [MenuItem("GameObject/TubeKit/Round", false, 33)]
         static void RoundMenu(MenuCommand c) { FromMenu(StarterKind.Round, c); }
+
+        [MenuItem("GameObject/TubeKit/Gloves", false, 34)]
+        static void GlovesMenu(MenuCommand c) { FromMenu(StarterKind.Gloves, c); }
+
+        [MenuItem("TubeKit/Create/Gloves", false, 104)]
+        static void GlovesMenu2() { FromMenu(StarterKind.Gloves, null); }
 
         [MenuItem("TubeKit/Create/Pistol", false, 100)]
         static void PistolMenu2() { FromMenu(StarterKind.Pistol, null); }
@@ -75,8 +82,11 @@ namespace TubeKit.Unity.Editor
             }
         }
 
-        /// <summary>A round, a magazine, or a gun: made from a template, always from shapes.</summary>
+        /// <summary>A round, a magazine, a gun, or a glove: made from a template, always from shapes (a glove from a texture).</summary>
         internal static bool IsTemplateKind(StarterKind kind) => kind >= StarterKind.Pistol && kind < StarterKind.RailLaser;
+
+        /// <summary>The game glove the Gloves starter is made from.</summary>
+        internal const string GloveTemplate = "Gloves_Tactical_1";
 
         /// <summary>The game item each template starter is made from.</summary>
         internal static string TemplateOf(StarterKind kind)
@@ -87,6 +97,7 @@ namespace TubeKit.Unity.Editor
                 case StarterKind.Rifle: return "M4A1";
                 case StarterKind.Magazine: return "GPistol_9mm_17rd_Magazine";
                 case StarterKind.Round: return "Round_9x19mm_FMJ_115gr";
+                case StarterKind.Gloves: return GloveTemplate;
                 default: return null;
             }
         }
@@ -155,9 +166,11 @@ namespace TubeKit.Unity.Editor
             if (profile.items.Contains(asset)) return;
             Undo.RecordObject(profile, "Add Item");
             profile.items.Add(asset);
-            // a round, a magazine, or a gun needs the TubeKit that reads them
+            // a round, a magazine, or a gun needs the TubeKit that reads them, and a glove the one that reads format 7
             if (TemplateGhost.KindOf(asset.GetComponent<TubeKitItem>()) != null && ItemExporter.OlderThan(profile.tubeKitVersion, ItemExporter.TemplateKindsVersion))
                 profile.tubeKitVersion = ItemExporter.TemplateKindsVersion;
+            if (asset.GetComponent<TubeKitGloves>() != null && ItemExporter.OlderThan(profile.tubeKitVersion, ItemExporter.GlovesVersion))
+                profile.tubeKitVersion = ItemExporter.GlovesVersion;
             // format 6: a laser, a sight, a scope, or a mount needs the TubeKit that reads them (StartersParts.cs)
             if (HasParts(asset) && ItemExporter.OlderThan(profile.tubeKitVersion, ItemExporter.FormatSixVersion))
                 profile.tubeKitVersion = ItemExporter.FormatSixVersion;
@@ -379,6 +392,14 @@ namespace TubeKit.Unity.Editor
                     Shape(root, "Grip", PrimitiveType.Cube, furniture, new Vector3(0f, -0.081f, -0.166f), Quaternion.Euler(20f, 0f, 0f), new Vector3(0.03f, 0.095f, 0.045f), true);
                     break;
                 }
+                case StarterKind.Gloves:
+                {
+                    // no node: the pickup object is the template's. The base map is the author's to paint
+                    var gl = root.AddComponent<TubeKitGloves>();
+                    gl.template = TemplateOf(kind);
+                    gl.baseMap = GridTexture(folder, baseName + " Base");
+                    break;
+                }
                 case StarterKind.Magazine:
                 {
                     var polymer = Mat(folder, baseName + " Body", new Color(0.1f, 0.1f, 0.1f), 0f, 0.65f, Color.black);
@@ -503,6 +524,37 @@ namespace TubeKit.Unity.Editor
             t.toggleName = "Light";
             t.button = ToggleButton.Secondary;
             t.startsOn = false;
+        }
+
+        /// <summary>
+        /// A 512 x 512 color map saved at folder/name.png, or the one already there: an 8 by 8 grid of colored squares with
+        /// dark lines between them, each quarter of the texture in its own hue, so where each part of a hand falls on the
+        /// texture reads off the game's picture. Made here, nothing of the game's.
+        /// </summary>
+        internal static Texture2D GridTexture(string folder, string name)
+        {
+            var path = folder + "/" + name + ".png";
+            var existing = AssetDatabase.LoadAssetAtPath<Texture2D>(path);
+            if (existing != null) return existing;
+            const int size = 512, cells = 8;
+            var hues = new[] { new Color(0.85f, 0.25f, 0.2f), new Color(0.2f, 0.6f, 0.85f), new Color(0.3f, 0.75f, 0.3f), new Color(0.9f, 0.75f, 0.2f) };
+            var px = new Color32[size * size];
+            for (int y = 0; y < size; y++)
+                for (int x = 0; x < size; x++)
+                {
+                    int cx = x * cells / size, cy = y * cells / size;
+                    var c = hues[(cx >= cells / 2 ? 1 : 0) + (cy >= cells / 2 ? 2 : 0)];
+                    float shade = (cx + cy) % 2 == 0 ? 1f : 0.7f;
+                    bool line = x % (size / cells) < 3 || y % (size / cells) < 3;
+                    px[y * size + x] = line ? new Color32(30, 30, 30, 255) : (Color32)new Color(c.r * shade, c.g * shade, c.b * shade, 1f);
+                }
+            var t = new Texture2D(size, size, TextureFormat.RGBA32, false);
+            t.SetPixels32(px);
+            t.Apply(false);
+            File.WriteAllBytes(Path.GetFullPath(path), t.EncodeToPNG());
+            Object.DestroyImmediate(t);
+            AssetDatabase.ImportAsset(path);
+            return AssetDatabase.LoadAssetAtPath<Texture2D>(path);
         }
 
         /// <summary>A URP Lit material saved at folder/name.mat, or the one already there.</summary>

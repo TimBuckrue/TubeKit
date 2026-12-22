@@ -5,7 +5,7 @@
   "contentId": "extref://footlong.base/SampleMagazine",
   "kind": "magazine",
   "name": "Sample Magazine \"17\"",
-  "tubekit": "0.2.0",
+  "tubekit": "1.0.0",
   "retubed": "0.2.15",
   "game": "v000000",
   "unity": "6000.3.3f1",

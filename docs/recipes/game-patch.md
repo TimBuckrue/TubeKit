@@ -32,7 +32,7 @@ using BepInEx.Configuration;
 using TubeKit;
 
 [BepInPlugin("yourname.hubhello", "Hub Hello", "1.0.0")]
-[BepInDependency(TubeKitInfo.Guid, "0.1.0")]
+[BepInDependency(TubeKitInfo.Guid, "1.0.0")]
 public class HubHello : BaseUnityPlugin
 {
     internal static TubeMod Mod;

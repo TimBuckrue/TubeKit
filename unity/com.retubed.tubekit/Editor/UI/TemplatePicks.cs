@@ -35,8 +35,8 @@ namespace TubeKit.Unity.Editor
         }
 
         /// <summary>
-        /// True when the listing says of its items of the kind whether each can be a template (a listing of TubeKit 0.2.0's
-        /// content command, or newer). An older one does not, and the pickers fall back on the class and the sheet.
+        /// True when the listing says of its items of the kind whether each can be a template (a listing that has the field
+        /// "template"). One without it says nothing, and the pickers fall back on the class and the sheet.
         /// </summary>
         internal static bool ListingKnowsTemplates(string kind)
         {

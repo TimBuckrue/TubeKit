@@ -35,7 +35,7 @@ namespace TubeKit.Unity.DevTests
             T.Equal(2, profile.items.Count, "the two items: " + string.Join(" | ", log));
             T.Equal("magazineFit:MadeUpFit", string.Join(",", profile.definitions.Select(d => (d.kind == DefinitionKind.Caliber ? "caliber" : "magazineFit") + ":" + d.id)),
                     "the package's definition is the profile's");
-            T.Equal("0.2.0", profile.tubeKitVersion, "the TubeKit version the items need");
+            T.Equal(ItemExporter.TemplateKindsVersion, profile.tubeKitVersion, "the TubeKit version the items need");
             T.True(log.Any(l => l.Contains("definition magazine fit MadeUpFit")), "the log names the definition: " + string.Join(" | ", log));
             Issues.NoErrors(ModBuild.Check(profile), "the profile's checks");
 
@@ -56,11 +56,11 @@ namespace TubeKit.Unity.DevTests
         static void NeededVersion()
         {
             var prop = Items.SimpleProp("VersionProp");
-            T.Equal("0.1.0", TestMods.NeededVersion(new[] { prop }, false), "props only");
-            T.Equal("0.2.0", TestMods.NeededVersion(new[] { prop }, true), "props with definitions");
+            T.Equal("1.0.0", TestMods.NeededVersion(new[] { prop }, false), "props only");
+            T.Equal(ItemExporter.TemplateKindsVersion, TestMods.NeededVersion(new[] { prop }, true), "props with definitions");
             var gun = Items.Root("VersionGun");
             gun.AddComponent<TubeKitFirearm>().template = "G17Gen3";
-            T.Equal("0.2.0", TestMods.NeededVersion(new[] { prop, gun }, false), "with a gun");
+            T.Equal(ItemExporter.TemplateKindsVersion, TestMods.NeededVersion(new[] { prop, gun }, false), "with a gun");
         }
     }
 }

@@ -1,8 +1,8 @@
 namespace TubeKit
 {
     /// <summary>
-    /// The Items module's features for the kinds made from a game item as a template, rounds, magazines, and guns, and
-    /// for hand shapes. Each is available when this game build has everything it needs, and unavailable with the reason
+    /// The Items module's features for the kinds made from a game item as a template, rounds, magazines, guns, and
+    /// gloves, and for hand shapes. Each is available when this game build has everything it needs, and unavailable with the reason
     /// otherwise. A package item of an unavailable kind is not built and not listed, with one line in the mod's log.
     /// </summary>
     public static class ItemFeatures
@@ -15,6 +15,13 @@ namespace TubeKit
 
         /// <summary>Guns made from a game gun: <see cref="ItemKind.FirearmFromTemplate"/>.</summary>
         public static readonly Feature Firearms = new Feature("Items.Firearms", FeatureState.NotImplemented, TubeFeatures.NotYet);
+
+        /// <summary>
+        /// Glove skins made from a game glove: <see cref="ItemKind.Gloves"/>. Unavailable when this game build moved a
+        /// member they need: the package's gloves are then not built or listed, with one line in the log, and the game's
+        /// gloves are as they are.
+        /// </summary>
+        public static readonly Feature Gloves = new Feature("Items.Gloves", FeatureState.NotImplemented, TubeFeatures.NotYet);
 
         /// <summary>
         /// Hand shapes on items' grab points, from an item package's <c>handShapes</c>, and blend settings of each built

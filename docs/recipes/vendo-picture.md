@@ -15,7 +15,7 @@ using TubeKit;
 using UnityEngine;
 
 [BepInPlugin("yourname.lantern", "Lantern", "1.0.0")]
-[BepInDependency(TubeKitInfo.Guid, "0.1.0")]
+[BepInDependency(TubeKitInfo.Guid, "1.0.0")]
 public class Lantern : BaseUnityPlugin
 {
     TubeMod mod;

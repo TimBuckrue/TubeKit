@@ -28,7 +28,7 @@ namespace TubeKit.Backend
             {
                 TubeFeatures.Items.SetUnavailable("this game build has no " + missing + ", which TubeKit's items need");
                 KitLog.Warning("TubeKit's items are off: " + TubeFeatures.Items.Reason + ". Mods' items, attachments, and item packages are not built.");
-                foreach (var f in new[] { ItemFeatures.Rounds, ItemFeatures.Magazines, ItemFeatures.Firearms, ItemFeatures.Hands }) f.SetUnavailable(TubeFeatures.Items.Reason);
+                foreach (var f in new[] { ItemFeatures.Rounds, ItemFeatures.Magazines, ItemFeatures.Firearms, ItemFeatures.Gloves, ItemFeatures.Hands }) f.SetUnavailable(TubeFeatures.Items.Reason);
                 AttachmentParts.Off(TubeFeatures.Items.Reason);
                 return;
             }
@@ -62,7 +62,8 @@ namespace TubeKit.Backend
                 ItemFeatures.Rounds.SetUnavailable(why);
                 ItemFeatures.Magazines.SetUnavailable(why);
                 ItemFeatures.Firearms.SetUnavailable(why);
-                KitLog.Warning("TubeKit's rounds, magazines, and guns made from game items are off: " + why + ".");
+                ItemFeatures.Gloves.SetUnavailable(why);
+                KitLog.Warning("TubeKit's rounds, magazines, guns, and gloves made from game items are off: " + why + ".");
                 return;
             }
             try { TemplateGuards.Install(); }
@@ -71,7 +72,25 @@ namespace TubeKit.Backend
             else ItemFeatures.Rounds.SetUnavailable("a save could hold a mod round's ID, because " + TemplateGuards.RoundSaves.Name + " is off: " + TemplateGuards.RoundSaves.Reason);
             ItemFeatures.Magazines.SetAvailable();
             ItemFeatures.Firearms.SetAvailable();
+            BootGloves();
             TemplateDefs.Hook();
+        }
+
+        /// <summary>glove skins: their game members probed, then the hook that wears a mod glove again after a scene load</summary>
+        static void BootGloves()
+        {
+            string missing;
+            try { missing = GloveTemplates.Probe(); }
+            catch (Exception e) { missing = e.GetType().Name + ": " + e.Message; }
+            if (missing != null)
+            {
+                ItemFeatures.Gloves.SetUnavailable("this game build has no " + missing + ", which TubeKit's gloves need");
+                KitLog.Warning("TubeKit's gloves are off: " + ItemFeatures.Gloves.Reason + ". Mods' gloves are not built, and the game's gloves are as they are.");
+                return;
+            }
+            ItemFeatures.Gloves.SetAvailable();
+            try { GloveSaves.Boot(); }
+            catch (Exception e) { GloveSaves.Off(e.GetType().Name + ": " + e.Message); }
         }
     }
 

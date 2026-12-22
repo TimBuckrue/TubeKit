@@ -191,7 +191,7 @@ static class HandSheetHarness
     {
         Directory.CreateDirectory(folder);
         var files = new List<string>();
-        var run = new HandSheetRun("0.3.0", "0.2.15", "v000000", "6000.3.3f1");
+        var run = new HandSheetRun("1.0.0", "0.2.15", "v000000", "6000.3.3f1");
         run.AskedGloves.Add("WrittenGlove");
         run.AskedItems.AddRange(new[] { "WrittenGun", "Nope" });
         run.RestRight = MadeSide(0.01f);
@@ -222,7 +222,7 @@ static class HandSheetHarness
             files.Add(p);
         }
 
-        var item = new HandItemFile("0.3.0", "0.2.15", "v000000", "6000.3.3f1")
+        var item = new HandItemFile("1.0.0", "0.2.15", "v000000", "6000.3.3f1")
         { Id = "WrittenGun", ContentId = "extref://footlong.base/WrittenGun", Name = "A gun\twith a tab", Written = "2026-12-16T00:00:00Z" };
         var gp = new HandGrabPointData { Name = "_MainGrip", Path = "_MainGrip", Pos = new[] { 0f, -0.02f, -0.03f }, Rot = new[] { 0.1305262f, 0f, 0f, 0.9914449f }, MainGrip = true };
         gp.Settings = new HandGrabSettings

@@ -151,7 +151,7 @@ PAGE_USINGS = ["System", "System.Collections", "System.Collections.Generic", "Sy
                "BepInEx.Configuration", "HarmonyLib", "TubeKit", "UnityEngine"]
 MODINFO = ('internal static class ModInfo\n{\n    public const string Guid = "yourname.docexample";\n'
            '    public const string Name = "Doc Example";\n    public const string Version = "1.0.0";\n'
-           '    public const string Author = "yourname";\n    public const string TubeKit = "0.1.0";\n'
+           '    public const string Author = "yourname";\n    public const string TubeKit = "1.0.0";\n'
            '#if RELEASE\n    public const bool Release = true;\n#else\n    public const bool Release = false;\n#endif\n}\n')
 # the same members as obj\ModInfo.cs, which tools\tk\modbuild.py writes from tubekit.json
 TEMPLATE_SELFTEST = os.path.join(ROOT, "template", "src", "SelfTestMyMod.cs")
@@ -183,7 +183,7 @@ def compile_units():
             if kind == "page":
                 code = "".join(f"using {u};\n" for u in PAGE_USINGS)
                 code += (f'[BepInPlugin("docs.snippet{n}", "Snippet {n}", "1.0.0")]\n'
-                         f'[BepInDependency(TubeKitInfo.Guid, "0.1.0")]\n'
+                         f'[BepInDependency(TubeKitInfo.Guid, "1.0.0")]\n'
                          f"public class DocSnippet{n} : BaseUnityPlugin\n{{\n    void Awake()\n    {{\n"
                          "        var mod = TubeMod.Register(this);\n"
                          f'#line {line} "{src_path}"\n' + "\n".join(body) + "\n#line default\n    }\n}\n")

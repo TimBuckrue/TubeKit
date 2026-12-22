@@ -27,7 +27,7 @@ RECOMP = _env.use_recomp()
 
 def project(tmp, **kw):
     data = {"guid": "tester.good", "name": "Good Mod", "version": "1.2.0", "author": "tester", "description": "Good.",
-            "tubekit": "0.4.0", "package": {"name": "Good_Mod", "files": []}}
+            "tubekit": "1.0.0", "package": {"name": "Good_Mod", "files": []}}
     data.update(kw)
     os.makedirs(tmp, exist_ok=True)
     with open(os.path.join(tmp, "tubekit.json"), "w", encoding="utf-8") as f:

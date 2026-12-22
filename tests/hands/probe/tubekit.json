@@ -6,7 +6,7 @@
   "namespace": "TubeKit_Tests",
   "description": "A developer-only probe that reads how the game draws and shapes the player's hands, for the design of TubeKit's hand shaping.",
   "retubed": "C:\\RETUBED",
-  "tubekit": "0.3.0",
+  "tubekit": "1.0.0",
   "assembly": "TubeKitHandProbe",
   "package": {"name": "TubeKit_Hand_Probe", "files": []},
   "bundles": [],

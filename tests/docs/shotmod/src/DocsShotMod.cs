@@ -43,7 +43,7 @@ namespace TubeKitDocsShots
     }
 
     [BepInPlugin(Guid, "My Mod", "1.0.0")]
-    [BepInDependency(TubeKitInfo.Guid, "0.4.0")]
+    [BepInDependency(TubeKitInfo.Guid, "1.0.0")]
     public class MyModPlugin : BaseUnityPlugin
     {
         public const string Guid = "yourname.mymod";

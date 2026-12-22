@@ -136,6 +136,8 @@ namespace TubeKit.Unity.Editor
 
             // a round, a magazine, or a gun: its component on the root, a gun's parts and points on the nodes
             TemplateKind(root, it, gos);
+            // format 7: a glove's component, its maps the textures this import made
+            Gloves(root, it, run);
 
             // hand shapes: on their grab points, or a child of their own for a template's grab point (ItemPrefabHands.cs)
             HandShapes(root, it, issues);
@@ -145,7 +147,7 @@ namespace TubeKit.Unity.Editor
         {
             item.id = it.Id;
             item.displayName = it.Name;
-            // a round, a magazine, or a gun is told by its own component (TemplateKind): its Kind stays Prop
+            // a round, a magazine, a gun, or a glove is told by its own component (TemplateKind, Gloves): its Kind stays Prop
             bool template = TemplateModel.IsTemplateKind(it.Kind);
             item.kind = it.Kind == "attachment" ? ItemKind.Attachment : ItemKind.Prop;
             item.contentId = it.ContentId ?? "";

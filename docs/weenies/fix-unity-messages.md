@@ -42,7 +42,7 @@ Under the profile's fields, in the TubeKit window's **Mod** and in the profile's
 | `List at least one item prefab, or a sound replacement.` | Drag an item prefab onto **Items** in the TubeKit window. |
 | `... is listed twice. Remove one line.` | Remove one of the two rows. |
 | `... and ... both use the ID .... Give each its own ID.` | Change one item's **ID**. |
-| `The mod has hand shapes, which need TubeKit 0.2.0 or newer. Set TubeKit Version to 0.2.0, ...` | Set **TubeKit Version** as it says. The same for VendO buttons and sound replacements, with their own versions. |
+| `The mod has hand shapes, which need TubeKit 1.0.0 or newer. Set TubeKit Version to 1.0.0, ...` | Set **TubeKit Version** as it says. The same for VendO buttons, sound replacements, and levels. |
 
 ## An item
 
@@ -73,6 +73,22 @@ one of these:
 | `The game's check:` | A warning the game would write in its log. |
 
 [Checks](../UNITY.md#checks) in TubeKit for Unity's manual lists every kind.
+
+## A glove
+
+In **Problems**, with the glove's ID before each line, and at the bottom of its inspector. See
+[A glove skin](item-glove-skin.md).
+
+| You see | Do this |
+| --- | --- |
+| `The glove has no template. Set Template to a game glove's ID, such as Gloves_Tactical_1.` | Press the search button beside **Template** and choose a glove. |
+| `The template ... is not a glove item. Choose a game glove, such as Gloves_Tactical_1.` | Choose a glove as the **Template**. |
+| `The template ... cannot be a glove's template: ...` | The rest of the line says why. Choose another glove. Wireframe Hands cannot be a template. |
+| `The glove has no Base Map. Set the color map it draws on both hands.` | Drag your texture onto **Base Map**. |
+| `The Normal Map ... is not imported as a normal map, so the hands are lit wrongly. ...` | Press **Import as a normal map**. |
+| `The Packed Map ... holds linear data but is imported as sRGB. ...` | Press **Turn off sRGB**. |
+| `The glove ... needs TubeKit 1.1.0 or newer. ...` | Press **Set TubeKit Version to 1.1.0**. |
+| `The hand sheet has no model of .... Read it with: python tubekit.py hands --gloves ...` | Run that command in your project's folder, with the game closed. See [Read the hands from your game](hand-read-hands.md). |
 
 ## Hand shapes
 

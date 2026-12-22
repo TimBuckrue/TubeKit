@@ -16,21 +16,27 @@ namespace TubeKit
         /// <summary>
         /// A gun made from a game gun of the same action, its template: the package's model bound to the template's parts,
         /// which keep their action, fire control, recoil, and sounds. The template must be a self-loading gun. Needs
-        /// TubeKit 0.2 and <see cref="ItemFeatures.Firearms"/>.
+        /// <see cref="ItemFeatures.Firearms"/>.
         /// </summary>
         FirearmFromTemplate,
 
         /// <summary>
         /// A round made from a game round, its template: a new load of the template's caliber, or of a caliber of the
-        /// package's own, drawn with the package's model. Needs TubeKit 0.2 and <see cref="ItemFeatures.Rounds"/>.
+        /// package's own, drawn with the package's model. Needs <see cref="ItemFeatures.Rounds"/>.
         /// </summary>
         Round,
 
         /// <summary>
         /// A magazine made from a game magazine, its template: the template's fit (or one of the package's own), another
-        /// look, capacity, and stack. Needs TubeKit 0.2 and <see cref="ItemFeatures.Magazines"/>.
+        /// look, capacity, and stack. Needs <see cref="ItemFeatures.Magazines"/>.
         /// </summary>
         Magazine,
+
+        /// <summary>
+        /// A glove skin made from a game glove, its template: the game's hand mesh drawn with the package's own maps on
+        /// both hands, worn from the wrist menu's glove slots. Item package format 7. Needs <see cref="ItemFeatures.Gloves"/>.
+        /// </summary>
+        Gloves,
     }
 
     /// <summary>How a material blends with what is behind it.</summary>
@@ -126,8 +132,8 @@ namespace TubeKit
         public VendoItemDefinition Vendo { get; internal set; }
 
         /// <summary>
-        /// The game item this item is made from, as the package names it (such as "G17Gen3"), for a round, a magazine, or
-        /// a gun made from a template. Null for a prop or an attachment.
+        /// The game item this item is made from, as the package names it (such as "G17Gen3"), for a round, a magazine, a
+        /// gun made from a template, or a glove. Null for a prop or an attachment.
         /// </summary>
         public string TemplateId { get; internal set; }
 
@@ -140,9 +146,13 @@ namespace TubeKit
         /// <summary>What the package says of a gun made from a template, as it was read. Null for an item of another kind.</summary>
         public PackageFirearm Firearm => Data != null && Data.Firearm != null ? firearm ?? (firearm = new PackageFirearm(Data.Firearm)) : null;
 
+        /// <summary>What the package says of a glove, as it was read. Null for an item of another kind.</summary>
+        public PackageGloves Gloves => Data != null && Data.Gloves != null ? gloves ?? (gloves = new PackageGloves(Data.Gloves)) : null;
+
         PackageRound round;
         PackageMagazine magazine;
         PackageFirearm firearm;
+        PackageGloves gloves;
 
         internal PackageState Package;
         internal PkgItem Data;
@@ -253,6 +263,41 @@ namespace TubeKit
 
         /// <summary>The magazine fits its well takes as written (<c>template</c>, <c>own:&lt;id&gt;</c>, or a game fit's ID). Empty: the template's.</summary>
         public IReadOnlyList<string> Fits { get; }
+    }
+
+    /// <summary>
+    /// A glove's skin as its package gives it (docs\ITEM_PACKAGE.md, "Gloves"). A map or value the package leaves out is
+    /// null: the template's holds. Read only.
+    /// </summary>
+    public sealed class PackageGloves
+    {
+        internal PackageGloves(PkgGloves g)
+        {
+            Template = g.Template;
+            BaseMap = g.Base;
+            NormalMap = g.Normal;
+            PackedMap = g.Packed;
+            Color = g.Color != null ? new Color(g.Color[0], g.Color[1], g.Color[2], g.Color[3]) : (Color?)null;
+            NormalScale = g.NormalScale;
+        }
+
+        /// <summary>The game glove it is made from, as the package names it, such as "Gloves_Tactical_1".</summary>
+        public string Template { get; }
+
+        /// <summary>The color map's path in the package. Never null.</summary>
+        public string BaseMap { get; }
+
+        /// <summary>The normal map's path in the package, or null.</summary>
+        public string NormalMap { get; }
+
+        /// <summary>The packed map's path in the package (occlusion, roughness, metal), or null.</summary>
+        public string PackedMap { get; }
+
+        /// <summary>The tint, or null.</summary>
+        public Color? Color { get; }
+
+        /// <summary>The normal map's strength, or null.</summary>
+        public float? NormalScale { get; }
     }
 
     /// <summary>

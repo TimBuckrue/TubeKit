@@ -108,8 +108,8 @@ namespace TubeKit.Backend
             ContentTables.SetField(rd, "_projectileDef", ExternalReference<ProjectileDefinition>.Create(t.ProjectileId));
         }
 
-        /// <summary>an internal reference to a prefab entry (its constructor refuses at run time)</summary>
-        static InternalReference<GameObject> PrefabRef(string guid)
+        /// <summary>an internal reference to a prefab entry (its constructor refuses at run time). A glove's worn prefab uses it too</summary>
+        internal static InternalReference<GameObject> PrefabRef(string guid)
         {
             var r = (InternalReference<GameObject>)FormatterServices.GetUninitializedObject(typeof(InternalReference<GameObject>));
             ContentTables.SetField(r, "_assetGuid", guid);
@@ -132,15 +132,8 @@ namespace TubeKit.Backend
                 TemplateCopy.Release(handle);
                 throw new TemplateDefs.TemplateException("the template " + t.Asked + " has no round on its prefab");
             }
-            t.RoundHandle = handle;   // kept for the session: the copy shares the template's meshes until it is drawn as the mod's
-            if (holder == null)
-            {
-                holder = new GameObject("TubeKit round prefabs");
-                holder.SetActive(false);
-                UnityEngine.Object.DontDestroyOnLoad(holder);
-            }
-            var copy = UnityEngine.Object.Instantiate(handle.Object, holder.transform, false);
-            copy.name = handle.Object.name + " (" + t.Pi.Id + ")";
+            t.PrefabHandle = handle;   // kept for the session: the copy shares the template's meshes until it is drawn as the mod's
+            var copy = SessionCopy(t, handle.Object);
             var round = copy.GetComponent<Round>();
             round.itemDef = ExternalReference<ItemDef>.Create(t.ContentId);
             var sor = copy.GetComponent<SerializableObjectRoot>();
@@ -148,20 +141,38 @@ namespace TubeKit.Backend
             TemplateCopy.Repoint(copy, t);
             // the prefab's grab points shaped once: each spawn is a copy of the prefab, with blend settings of its own
             HandShapes.Template(t.Mod, t.What, copy, t.Data.HandShapes);
-            t.RoundPrefab = copy;
+        }
+
+        /// <summary>
+        /// the prefab of the session: a copy of a loaded prefab under an inactive holder that never wakes, kept as the
+        /// item's SessionPrefab with the load data of its content entry (t.Guid). A round's prefab and a glove's worn prefab
+        /// </summary>
+        [MethodImpl(MethodImplOptions.NoInlining)]
+        internal static GameObject SessionCopy(TemplateItem t, GameObject source)
+        {
+            if (holder == null)
+            {
+                holder = new GameObject("TubeKit session prefabs");
+                holder.SetActive(false);
+                UnityEngine.Object.DontDestroyOnLoad(holder);
+            }
+            var copy = UnityEngine.Object.Instantiate(source, holder.transform, false);
+            copy.name = source.name + " (" + t.Pi.Id + ")";
+            t.SessionPrefab = copy;
             var d = Activator.CreateInstance(loadDataType, true);
             ContentTables.SetField(d, "AssetName", copy.name);
             ContentTables.SetField(d, "RefCount", 1 << 24);
             ContentTables.SetField(d, "LoadedObject", copy);
             t.LoadData = d;
+            return copy;
         }
 
-        /// <summary>the prefab entry, again at every content initialization (the table is cleared then)</summary>
+        /// <summary>the prefab entry, again at every content initialization (the table is cleared then). A round's or a glove's</summary>
         [MethodImpl(MethodImplOptions.NoInlining)]
         internal static void PutEntry(TemplateItem t)
         {
-            if (t.LoadData == null || t.RoundPrefab == null) return;
-            ContentTables.SetField(t.LoadData, "LoadedObject", t.RoundPrefab);
+            if (t.LoadData == null || t.SessionPrefab == null) return;
+            ContentTables.SetField(t.LoadData, "LoadedObject", t.SessionPrefab);
             if (TemplateFields.Get(t.LoadData, "RefCount", 0) < 1 << 20) ContentTables.SetField(t.LoadData, "RefCount", 1 << 24);
             ContentTables.ByGuid[t.Guid] = t.LoadData;
         }
@@ -181,7 +192,7 @@ namespace TubeKit.Backend
         internal static void SkinAll()
         {
             foreach (var t in TemplateDefs.All())
-                if (t.Kind == ItemKind.Round && !t.Skinned && t.RoundPrefab != null && t.Why == null) Skin(t);
+                if (t.Kind == ItemKind.Round && !t.Skinned && t.SessionPrefab != null && t.Why == null) Skin(t);
         }
 
         /// <summary>
@@ -193,7 +204,7 @@ namespace TubeKit.Backend
         internal static bool Skin(TemplateItem t)
         {
             if (t.Skinned) return true;
-            if (t.RoundPrefab == null) return false;
+            if (t.SessionPrefab == null) return false;
             var r = t.Data.Round;
             var spent = r.SpentNodes;
             var live = r.LiveNodes;
@@ -212,9 +223,9 @@ namespace TubeKit.Backend
                 if (fatal) { TemplateDefs.Fail(t, why); TemplateDefs.RequestApply(); }
                 return false;
             }
-            var round = t.RoundPrefab.GetComponent<Round>();
-            Replace(t.RoundPrefab, round.unfiredState, liveParts);
-            if (spentParts != null) Replace(t.RoundPrefab, round.firedState, spentParts);
+            var round = t.SessionPrefab.GetComponent<Round>();
+            Replace(t.SessionPrefab, round.unfiredState, liveParts);
+            if (spentParts != null) Replace(t.SessionPrefab, round.firedState, spentParts);
             t.Skinned = true;
             t.SkinWhy = null;
             ForgetCached(t);
@@ -260,18 +271,18 @@ namespace TubeKit.Backend
         internal static GameObject Inert(TemplateItem t)
         {
             Skin(t);
-            if (t.RoundPrefab == null) return null;
-            var round = t.RoundPrefab.GetComponent<Round>();
+            if (t.SessionPrefab == null) return null;
+            var round = t.SessionPrefab.GetComponent<Round>();
             var shown = new List<string>();
-            foreach (var go in round.firedState?.gameObjects ?? new GameObject[0]) if (go != null) shown.Add(Path(go.transform, t.RoundPrefab.transform));
-            var copy = ItemBuilder.MakeInert(t.RoundPrefab);
+            foreach (var go in round.firedState?.gameObjects ?? new GameObject[0]) if (go != null) shown.Add(Path(go.transform, t.SessionPrefab.transform));
+            var copy = ItemBuilder.MakeInert(t.SessionPrefab);
             foreach (var p in shown)
             {
                 var x = copy.transform.Find(p);
                 if (x != null) x.gameObject.SetActive(false);
             }
             foreach (var go in round.unfiredState?.gameObjects ?? new GameObject[0])
-                if (go != null) { var x = copy.transform.Find(Path(go.transform, t.RoundPrefab.transform)); if (x != null) x.gameObject.SetActive(true); }
+                if (go != null) { var x = copy.transform.Find(Path(go.transform, t.SessionPrefab.transform)); if (x != null) x.gameObject.SetActive(true); }
             copy.transform.position = new Vector3(0f, -6000f, 0f);
             return copy;
         }

@@ -34,7 +34,7 @@ static class ContentDriver
 {
     static int Main(string[] args)
     {
-        var f = new TubeKit.Backend.ContentListFile("0.1.0", "0.2.14", "v200596", "6000.3.3f1");
+        var f = new TubeKit.Backend.ContentListFile("1.0.0", "0.2.14", "v200596", "6000.3.3f1");
         f.Add("items", "extref://footlong.base/Item/Laser_Nstar", "Laser_Nstar", "game");
         f.Add("items", "extref://yourname.mymod/Item/Light", "A \\"quoted\\" light\\nwith a line break", "mod: My Mod");
         f.Add("vendo-folders", "extref://footlong.base/Folder/Tools", "Tools", "game", "");
@@ -56,7 +56,7 @@ static class ArmsDriver
     const string G = "extref://footlong.base/";
     static int Main(string[] args)
     {
-        var f = new ContentListFile("0.1.0", "0.2.14", "v200596", "6000.3.3f1");
+        var f = new ContentListFile("1.0.0", "0.2.14", "v200596", "6000.3.3f1");
         foreach (var n in new[] { "Round_9x19mm_FMJ_115gr", "Round_9x19mm_Old", "Round_Lost", "GPistol_9mm_17rd_Magazine",
                                   "Tube", "G17Gen3", "Laser_Nstar" })
             f.Add("items", G + n, n, "game");
@@ -114,7 +114,7 @@ class PagesTest(unittest.TestCase):
     def test_pages(self):
         tmp, cleanup = _env.temp("tk_content_")
         self.addCleanup(cleanup)
-        data = {"format": 1, "kind": "tubekit-content", "retubed": "0.2.14", "game": "v200596", "tubekit": "0.1.0",
+        data = {"format": 1, "kind": "tubekit-content", "retubed": "0.2.14", "game": "v200596", "tubekit": "1.0.0",
                 "written": "now", "complete": True,
                 "kinds": {"items": [{"id": "extref://a/Item/X", "name": "X | Y", "source": "game"},
                                     {"id": "extref://m/Item/Z", "name": "Z", "source": "mod: M"}],

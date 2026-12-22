@@ -19,7 +19,7 @@ namespace TubeKitWristTest
     public enum TestMode { First, Second, Third }
 
     [BepInPlugin(Guid, "TubeKit Wrist Menu Test", "0.1.0")]
-    [BepInDependency(TubeKitInfo.Guid, "0.4.0")]
+    [BepInDependency(TubeKitInfo.Guid, "1.0.0")]
     public sealed partial class WristTestMod : BaseUnityPlugin
     {
         public const string Guid = "tubekit.test.wristmenu";
@@ -107,7 +107,7 @@ namespace TubeKitWristTest
     }
 
     [BepInPlugin(Guid, "TubeKit Wrist Menu Test Two", "0.1.0")]
-    [BepInDependency(TubeKitInfo.Guid, "0.4.0")]
+    [BepInDependency(TubeKitInfo.Guid, "1.0.0")]
     public sealed class WristTestModTwo : BaseUnityPlugin
     {
         public const string Guid = "tubekit.test.wristmenu2";

@@ -10,6 +10,7 @@ Add a component with **Add Component** in the Inspector, under **TubeKit**. Most
 | --- | --- | --- |
 | [TubeKit Attach Point](#tubekit-attach-point) | **Add Component > TubeKit > TubeKit Attach Point** | The point of an attachment that sits on a mount: y out of the mount, z along it. |
 | [TubeKit Firearm](#tubekit-firearm) | **Add Component > TubeKit > TubeKit Firearm** | Makes the item a gun on a game gun: a self-loading gun, a pump gun, a bolt action, a break action, a rolling block, or a revolver. Put it on the root beside TubeKit Item. The root is the template's root: build the model in the template's frame, so the grip, the well, and the chamber line up. Every value left off keeps the template's. |
+| [TubeKit Gloves](#tubekit-gloves) | **Add Component > TubeKit > TubeKit Gloves** | Makes the item a glove skin: the game glove's hand mesh drawn with the maps below, on both hands, worn from the wrist menu's glove slots. Put it on the root beside TubeKit Item. A map or value left off keeps the template's. The item's children draw the pickup object. With none that draws, the pickup object is the template's. |
 | [TubeKit Grab Point](#tubekit-grab-point) | **Add Component > TubeKit > TubeKit Grab Point** | A place a hand holds the item. It copies the hold of a game item. Put it on an empty child of the node it hangs on. Its own position and rotation place it. It is not a node: it has no mesh, collider, or children. |
 | [TubeKit Hand Shapes](#tubekit-hand-shapes) | **Add Component > TubeKit > TubeKit Hand Shapes** | How the hands sit and close on one grab point, in the main shape and in each state the item's scripts blend in. Holds only the author's changes: the game supplies the hand. On a prop or an attachment, put it on the node of the TubeKit Grab Point and leave Grab Point empty. On a round, a magazine, or a gun made from a template, put it on a child node of its own and name the template's grab point. |
 | [TubeKit Item](#tubekit-item) | **Add Component > TubeKit > TubeKit Item** | The root of an item prefab. |
@@ -53,6 +54,20 @@ Makes the item a gun on a game gun: a self-loading gun, a pump gun, a bolt actio
 | **Keep Tags** | On: the template's classification tags are copied, so goals that ask for its action count this gun. |
 | **Calibers** | The calibers its chamber takes: template, `own:<ID>`, or a game caliber's ID. Empty: the template's. |
 | **Fits** | The magazine fits its well takes: template, `own:<ID>`, or a game fit's ID. Empty: the template's. |
+
+## TubeKit Gloves
+
+Makes the item a glove skin: the game glove's hand mesh drawn with the maps below, on both hands, worn from the wrist menu's glove slots. Put it on the root beside TubeKit Item. A map or value left off keeps the template's. The item's children draw the pickup object. With none that draws, the pickup object is the template's.
+
+| Field | What it is |
+| --- | --- |
+| **Template** | The game glove it is made from, such as Gloves_Tactical_1. Its material must be on the game's standard shader. |
+| **Base Map** | The color map, one texture for both hands, on the template's UV layout, and the whole of their color: a colorway glove's own colors are not drawn under it. Write UV Layout shows where each part goes. |
+| **Normal Map** | Optional. Imported as a normal map. Empty: the template's. |
+| **Packed Map** | Optional. Occlusion in red, roughness in green, metal in blue, imported with sRGB off. Empty: the template's. |
+| **Tint** | On: the base map is multiplied by this color. Off: the template's tint. |
+| **Normal Strength** | On: the normal map's strength. Off: the template's. |
+| **Mass** | The pickup object's mass in kilograms. Off: the template's. |
 
 ## TubeKit Grab Point
 

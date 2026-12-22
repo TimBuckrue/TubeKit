@@ -16,8 +16,8 @@ everything they carry. It has two loadouts: **Breacher**, your own, for 1,500 Mo
 - [Your first code mod](code-first-mod.md), done: `C:\MyMod`.
 - TubeKit 1.0.0 or newer installed in RETUBED.
 - [What a custom campaign is](campaign-about.md), read once.
-- The game closed, for step 7.
-- For steps 8 to 13: your headset and its VR app running, as for playing.
+- The game closed, for step 6.
+- For steps 7 to 12: your headset and its VR app running, as for playing.
 
 ## Steps
 
@@ -90,7 +90,7 @@ everything they carry. It has two loadouts: **Breacher**, your own, for 1,500 Mo
 
 ### Ship it with the mod
 
-4. Open `C:\MyMod\tubekit.json` with Notepad. Change the line `"bundles": [],` to this:
+4. Open `C:\MyMod\tubekit.json` with Notepad. Change the line `"bundles": [],` to this, and save:
 
    ```json
    "bundles": ["campaigns.json"],
@@ -98,12 +98,7 @@ everything they carry. It has two loadouts: **Breacher**, your own, for 1,500 Mo
 
    `bundles` lists files that go beside the DLL, when `build.cmd` installs the mod and in the players' zip.
 
-5. In the same file, change `"tubekit": "0.1.0",` to `"tubekit": "1.0.0",` and save.
-
-   This is the oldest TubeKit your mod runs on. Campaigns, and their loot and enemies, need TubeKit 1.0.0. With an
-   older TubeKit, BepInEx does not load your mod, and its log says why.
-
-6. Open `src\MyMod.cs` with Notepad. In `Awake`, under the line `Mod = TubeMod.Register(this);`, add this line, and
+5. Open `src\MyMod.cs` with Notepad. In `Awake`, under the line `Mod = TubeMod.Register(this);`, add this line, and
    save:
 
    ```csharp
@@ -114,40 +109,40 @@ everything they carry. It has two loadouts: **Breacher**, your own, for 1,500 Mo
    It reads the file beside your DLL and puts each campaign in it on the Facility panel. A mistake in the file is one
    line in the log under **My Mod**, and the game runs on.
 
-7. Close the game, if it runs, and double-click `build.cmd` in `C:\MyMod`.
+6. Close the game, if it runs, and double-click `build.cmd` in `C:\MyMod`.
 
    The window ends with `installed in C:\RETUBED\recompdata\mods\BepInEx\plugins\MyMod`. `campaigns.json` is there
    beside `MyMod.dll`.
 
 ### Play it
 
-8. In RETUBED, press **Play**, put on your headset, and wait for the Hub.
+7. In RETUBED, press **Play**, put on your headset, and wait for the Hub.
 
-9. Go to the Hub's Facility panel, the panel you start the game's campaign from, and open its campaign screen.
+8. Go to the Hub's Facility panel, the panel you start the game's campaign from, and open its campaign screen.
 
    The screen is titled **Campaign**, with **Select Campaign** over the list. The game's campaign, **Facility**, is first and picked, as always.
    **Deep Shift** is under it (1 in the picture at the top of this page), with its description, on TubeKit's plain
    banner.
 
-10. Pick **Deep Shift**, then press the loadout under **Select Loadout**, as for the game's campaign.
+9. Pick **Deep Shift**, then press the loadout under **Select Loadout**, as for the game's campaign.
 
-    ![The loadout tiles of Deep Shift, with Breacher and its price 1,500 marked 1, and the game's Scavenger marked 2](img/campaign-first-loadouts.jpg)
+   ![The loadout tiles of Deep Shift, with Breacher and its price 1,500 marked 1, and the game's Scavenger marked 2](img/campaign-first-loadouts.jpg)
 
-    **Breacher** shows **Cost 1,500** in the game's own cost line (1 in the picture). The game's **Scavenger** (2 in
-    the picture) shows no cost: it is free, as in the game's campaign. **Your Money** at the top shows what you have. Breacher's tile shows the game's sign
-    for a missing picture, as it has none of its own: see [Next](#next) for one.
+   **Breacher** shows **Cost 1,500** in the game's own cost line (1 in the picture). The game's **Scavenger** (2 in
+   the picture) shows no cost: it is free, as in the game's campaign. **Your Money** at the top shows what you have. Breacher's tile shows the game's sign
+   for a missing picture, as it has none of its own: see [Next](#next) for one.
 
-11. Pick **Breacher**.
+10. Pick **Breacher**.
 
     The panel says **Pull Lever To Begin**. The lever stays back until you have 1,500 Money, as for the game's own
     loadouts.
 
-12. Pull the lever.
+11. Pull the lever.
 
     The game takes 1,500 Money and starts the run. You bring your Hub kit, as in the game's campaign, and find the
     belt and a shotgun in the container. Upper Reach is the same floor every time you play Deep Shift.
 
-13. Play to Upper Reach's extraction room.
+12. Play to Upper Reach's extraction room.
 
     It has the game's exit to the Hub with its gate, the next level exit to the Offices, and the key card door
     straight to the third stage, which an L2 card or higher opens. In the Offices, there is no exit to the Hub. The

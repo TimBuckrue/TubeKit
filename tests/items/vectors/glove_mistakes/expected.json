@@ -1,0 +1,27 @@
+{
+  "package": "ok",
+  "items": [
+    "FineGlove"
+  ],
+  "skipped": {
+    "NoGloves": "gloves",
+    "GlovesNotObject": "gloves",
+    "NoTemplate": "gloves.template",
+    "TemplateEmpty": "gloves.template",
+    "TemplateNumber": "gloves.template",
+    "NoMaterial": "gloves.material",
+    "MaterialNotObject": "gloves.material",
+    "NoBase": "gloves.material.base",
+    "BasePng": "gloves.material.base",
+    "BaseOutside": "gloves.material.base",
+    "BaseMissing": "gloves.material.base",
+    "NormalMissing": "gloves.material.normal",
+    "PackedNotText": "gloves.material.packed",
+    "ColorShort": "gloves.material.color",
+    "ColorOverOne": "gloves.material.color",
+    "NormalScaleText": "gloves.material.normalScale",
+    "NodesNotList": "nodes",
+    "NoName": "name"
+  },
+  "warnings": 0
+}

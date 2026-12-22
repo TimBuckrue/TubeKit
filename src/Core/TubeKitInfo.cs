@@ -5,7 +5,7 @@ namespace TubeKit
     /// </summary>
     /// <remarks>
     /// A mod states the TubeKit it needs with
-    /// <c>[BepInDependency(TubeKitInfo.Guid, "0.1.0")]</c>. BepInEx then refuses to load the mod when TubeKit is missing
+    /// <c>[BepInDependency(TubeKitInfo.Guid, "1.0.0")]</c>. BepInEx then refuses to load the mod when TubeKit is missing
     /// or older, and the Mods page shows why.
     /// </remarks>
     public static class TubeKitInfo
@@ -17,7 +17,7 @@ namespace TubeKit
         public const string Name = "TubeKit";
 
         /// <summary>This TubeKit's version, in semantic version form.</summary>
-        public const string Version = "1.0.0";
+        public const string Version = "1.1.0";
 
         /// <summary>The game build this TubeKit was made and tested for, as RETUBED names it.</summary>
         public const string BuiltForGameBuild = "v200599";

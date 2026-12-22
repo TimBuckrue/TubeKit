@@ -98,7 +98,7 @@ namespace TubeKit.Backend
             {
                 var kind = KindOf(it.Kind);
                 var pi = new PackageItem(it.Id, kind, it.Name) { ContentId = it.ContentId ?? mod.ContentId("Item", it.Id) };
-                pi.TemplateId = it.Round?.Template ?? it.Magazine?.Template ?? it.Firearm?.Template;
+                pi.TemplateId = it.Round?.Template ?? it.Magazine?.Template ?? it.Firearm?.Template ?? it.Gloves?.Template;
                 pi.Package = st;
                 pi.Data = it;
                 pkg.ItemList.Add(pi);
@@ -117,6 +117,9 @@ namespace TubeKit.Backend
             foreach (var it in doc.Items)
                 foreach (var n in it.Nodes)
                     foreach (var f in new[] { n.Reflex?.Reticle, n.Scope?.Reticle }) if (f != null && !names.Contains(f)) names.Add(f);
+            foreach (var it in doc.Items)
+                if (it.Gloves != null)
+                    foreach (var f in new[] { it.Gloves.Base, it.Gloves.Normal, it.Gloves.Packed }) if (f != null && !names.Contains(f)) names.Add(f);
             st.Files = Task.Run(() =>
             {
                 var d = new Dictionary<string, byte[]>(StringComparer.Ordinal);
@@ -156,6 +159,7 @@ namespace TubeKit.Backend
                 case "round": return ItemKind.Round;
                 case "magazine": return ItemKind.Magazine;
                 case "firearm_from_template": return ItemKind.FirearmFromTemplate;
+                case "gloves": return ItemKind.Gloves;
                 default: return ItemKind.Prop;
             }
         }
@@ -525,6 +529,45 @@ namespace TubeKit.Backend
             return outp;
         }
 
+        /// <summary>
+        /// the package's textures by path, made once and kept for the session (not tracked by a scene), for a glove's worn
+        /// prefab. A null path gives a null texture. linear[i]: the file's header says it is a linear map (a normal or
+        /// packed map). Null with the reason while the files are being read (wait: up to that many milliseconds for them).
+        /// fatal: the reason will not go away (a file that is missing or cannot be read)
+        /// </summary>
+        internal static Texture2D[] SessionTextures(PackageItem pi, IList<string> paths, int wait, out bool[] linear, out string why, out bool fatal)
+        {
+            why = null;
+            fatal = false;
+            linear = new bool[paths.Count];
+            var st = pi.Package;
+            if (st == null || st.Doc == null) { why = "the package was not read"; fatal = true; return null; }
+            if (!TubeGame.IsMainThread) { why = "it was asked off the main thread"; return null; }
+            if (st.Files == null) { why = "its files are not being read"; fatal = true; return null; }
+            if (!st.Files.IsCompleted && wait > 0) { try { st.Files.Wait(wait); } catch (Exception) { } }
+            if (!st.Files.IsCompleted) { why = "its files are still being read"; return null; }
+            Dictionary<string, byte[]> files;
+            try { files = st.Files.Result; }
+            catch (Exception e) { why = "its files could not be read (" + (e.InnerException ?? e).Message + ")"; fatal = true; return null; }
+            var outp = new Texture2D[paths.Count];
+            using (SceneAssets.Untracked())
+            {
+                try
+                {
+                    for (int i = 0; i < paths.Count; i++)
+                    {
+                        if (paths[i] == null) continue;
+                        if (files.TryGetValue(paths[i], out var bytes) && bytes != null && bytes.Length >= 8) linear[i] = (bytes[6] & 1) != 0;
+                        var tex = TextureOf(st.Mod, st, st.Session, paths[i], files);
+                        tex.hideFlags |= HideFlags.DontUnloadUnusedAsset;
+                        outp[i] = tex;
+                    }
+                }
+                catch (SpecFailure f) { why = f.Message; fatal = true; return null; }
+            }
+            return outp;
+        }
+
         /// <summary>the node's transform in the item's frame: its own and its parents'</summary>
         static Matrix4x4 NodeMatrix(PkgItem it, PkgNode n)
         {
@@ -585,6 +628,9 @@ namespace TubeKit.Backend
         }
 
         // ------------------------------------------------------------------------------------------ the VendO part
+        /// <summary>the game's VendO folder of gloves, a glove's folder when the package names none</summary>
+        internal const string GloveFolder = "Wearables/Gloves";
+
         static VendoItemDefinition VendoDefinition(TubeMod mod, PackageState st, PackageItem pi)
         {
             var it = pi.Data;
@@ -595,6 +641,8 @@ namespace TubeKit.Backend
                 var r = VendoFolderRef.Parse(f);
                 if (r != null) refs.Add(r);
             }
+            // a glove: the game's Gloves folder, else Tools and Toys
+            if (refs.Count == 0 && pi.Kind == ItemKind.Gloves) refs.Add(VendoFolderRef.FirstOf(VendoFolderRef.Game(GloveFolder), VendoFolderRef.Game("ToolsAndToys")));
             bool template = pi.TemplateId != null;
             VendoIcon icon;
             if (v.Icon != null && !v.IconMissing) icon = VendoIcon.FromFile(FullPath(st.Folder, v.Icon));

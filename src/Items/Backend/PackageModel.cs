@@ -1,4 +1,4 @@
-// items.json, formats 1 to 6, as plain data after the checks (docs\ITEM_PACKAGE.md). Unity-free:
+// items.json, formats 1 to 7, as plain data after the checks (docs\ITEM_PACKAGE.md). Unity-free:
 // the offline test compiles it on .NET. Arrays of floats stand for vectors: 3 for a position or scale, 4 for a
 // quaternion (x, y, z, w) or a color (r, g, b, a), 6 for bounds.
 using System.Collections.Generic;
@@ -83,6 +83,8 @@ namespace TubeKit.Backend
         internal PkgRound Round;
         internal PkgMagazine Magazine;
         internal PkgFirearm Firearm;
+        /// <summary>format 7: set for a glove, else null</summary>
+        internal PkgGloves Gloves;
         /// <summary>format 3: the hand shapes of the item's grab points, in file order</summary>
         internal readonly List<PkgHandShape> HandShapes = new List<PkgHandShape>();
     }
@@ -132,6 +134,19 @@ namespace TubeKit.Backend
         /// <summary>null: the template's projectile is shared</summary>
         internal PkgProjectile Projectile;
         internal bool InLoot;
+    }
+
+    /// <summary>format 7: a glove skin. A null map or value is the template's</summary>
+    internal sealed class PkgGloves
+    {
+        /// <summary>the game glove it is made from, by its ID as the package names it</summary>
+        internal string Template;
+        /// <summary>the .f45t paths of the maps; Base is always given</summary>
+        internal string Base, Normal, Packed;
+        /// <summary>4 numbers from 0 to 1, or null: the template's tint</summary>
+        internal float[] Color;
+        /// <summary>null: the template's</summary>
+        internal float? NormalScale;
     }
 
     internal sealed class PkgProjectile

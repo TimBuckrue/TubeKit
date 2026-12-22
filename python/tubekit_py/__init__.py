@@ -26,5 +26,5 @@ Parts:
     inspect_files what a mod or Unity files hold
     cli           the command line: python -m tubekit_py inspect | find-h3vr | convert | verify
 """
-VERSION = "1.0.0"
+VERSION = "1.1.0"
 PRODUCER = "tubekit_py " + VERSION

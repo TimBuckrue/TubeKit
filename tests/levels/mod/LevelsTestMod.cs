@@ -21,7 +21,7 @@ using UnityEngine;
 namespace TubeKitLevelsTest
 {
     [BepInPlugin(Guid, "TubeKit Levels Test", "0.1.0")]
-    [BepInDependency(TubeKitInfo.Guid, "0.1.0")]
+    [BepInDependency(TubeKitInfo.Guid, "1.0.0")]
     public partial class LevelsTestMod : BaseUnityPlugin
     {
         public const string Guid = "tubekit.test.levels";

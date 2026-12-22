@@ -56,7 +56,7 @@ using TubeKit;
 using UnityEngine;
 
 [BepInPlugin("yourname.greenlaser", "Green Laser", "1.0.0")]
-[BepInDependency(TubeKitInfo.Guid, "0.1.0")]
+[BepInDependency(TubeKitInfo.Guid, "1.0.0")]
 public class GreenLaser : BaseUnityPlugin
 {
     const string Donor = "Laser_Nstar";

@@ -12,7 +12,7 @@ using TubeKit;
 using UnityEngine;
 
 [BepInPlugin("tubekit.test.bundles", "TubeKit Bundles Test", "0.1.0")]
-[BepInDependency(TubeKitInfo.Guid, "0.1.0")]
+[BepInDependency(TubeKitInfo.Guid, "1.0.0")]
 public class BundlesTestMod : BaseUnityPlugin
 {
     const string Glow = "Hidden/MyMod/Glow";

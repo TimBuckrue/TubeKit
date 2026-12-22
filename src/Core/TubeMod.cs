@@ -18,7 +18,7 @@ namespace TubeKit
     /// <example>
     /// <code>
     /// [BepInPlugin("yourname.mymod", "My Mod", "1.0.0")]
-    /// [BepInDependency(TubeKitInfo.Guid, "0.1.0")]
+    /// [BepInDependency(TubeKitInfo.Guid, "1.0.0")]
     /// public class MyMod : BaseUnityPlugin
     /// {
     ///     void Awake()

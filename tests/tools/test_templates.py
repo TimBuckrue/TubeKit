@@ -266,7 +266,7 @@ class Packagers(unittest.TestCase):
 
     def test_kit_layout_leaves_sheets_out(self):
         repo = os.path.join(self.tmp, "repo")
-        write(os.path.join(repo, "src", "Core", "TubeKitInfo.cs"), 'Version = "0.2.0"')
+        write(os.path.join(repo, "src", "Core", "TubeKitInfo.cs"), 'Version = "1.0.0"')
         write(os.path.join(repo, "python", "tubekit_py", "__init__.py"), "")
         write(os.path.join(repo, "python", "tubekit_py", "G17Gen3.template.json"), "{}")
         write(os.path.join(repo, "python", "tubekit_py", "G17Gen3.md"), "# x\n")

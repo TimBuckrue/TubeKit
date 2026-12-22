@@ -13,7 +13,7 @@ using BepInEx;
 using TubeKit;
 
 [BepInPlugin("yourname.needy", "Needy", "1.0.0")]
-[BepInDependency(TubeKitInfo.Guid, "0.1.0")]   // TubeKit 0.1.0 or newer, or the mod does not load
+[BepInDependency(TubeKitInfo.Guid, "1.0.0")]   // TubeKit 1.0.0 or newer, or the mod does not load
 public class Needy : BaseUnityPlugin
 {
     void Awake()
@@ -43,8 +43,8 @@ when TubeKit is not installed.
 
 | The player has | BepInEx | RETUBED's Mods page |
 | --- | --- | --- |
-| TubeKit 0.1.0 or newer, on | Loads TubeKit, then the mod. | Nothing to fix. TubeKit's row counts the mods that use it. |
-| No TubeKit | Does not load the mod. The log has a line like `Could not load [Needy 1.0.0] because it has missing dependencies: retubed.tubekit (v0.1.0 or newer)`. | The mod's row says what it needs. |
+| TubeKit 1.0.0 or newer, on | Loads TubeKit, then the mod. | Nothing to fix. TubeKit's row counts the mods that use it. |
+| No TubeKit | Does not load the mod. The log has a line like `Could not load [Needy 1.0.0] because it has missing dependencies: retubed.tubekit (v1.0.0 or newer)`. | The mod's row says what it needs. |
 | An older TubeKit | The same. | The mod's row says it needs a newer TubeKit. |
 | TubeKit turned off | The same. | The mod's row says what it needs. The page asks before TubeKit is turned off or uninstalled while mods need it. |
 

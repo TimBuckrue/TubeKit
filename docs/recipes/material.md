@@ -16,7 +16,7 @@ using TubeKit;
 using UnityEngine;
 
 [BepInPlugin("yourname.paint", "Paint", "1.0.0")]
-[BepInDependency(TubeKitInfo.Guid, "0.1.0")]
+[BepInDependency(TubeKitInfo.Guid, "1.0.0")]
 public class Paint : BaseUnityPlugin
 {
     TubeMod mod;

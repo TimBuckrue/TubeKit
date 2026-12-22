@@ -184,13 +184,13 @@ namespace TubeKit
         /// <summary>The box colliders of this node are the trigger that finds a mount. For an attachment, it replaces <see cref="AttachmentSpec.MountTrigger"/>.</summary>
         public const string MountTrigger = "mountTrigger";
 
-        /// <summary>Where shots and muzzle effects leave. Kept on the item for later kinds. TubeKit 0.1 uses it for nothing.</summary>
+        /// <summary>Where shots and muzzle effects leave. Kept on the item for later kinds. TubeKit uses it for nothing.</summary>
         public const string Muzzle = "muzzle";
 
-        /// <summary>Where a magazine sits. Kept on the item for later kinds. TubeKit 0.1 uses it for nothing.</summary>
+        /// <summary>Where a magazine sits. Kept on the item for later kinds. TubeKit uses it for nothing.</summary>
         public const string MagazinePoint = "magazine";
 
-        /// <summary>Where cases leave. Kept on the item for later kinds. TubeKit 0.1 uses it for nothing.</summary>
+        /// <summary>Where cases leave. Kept on the item for later kinds. TubeKit uses it for nothing.</summary>
         public const string EjectionPoint = "ejection";
     }
 

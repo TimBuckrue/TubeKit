@@ -6,7 +6,7 @@
   "namespace": "TubeKit_Tests",
   "description": "TubeKit's own test mod for custom Facility campaigns. Developer use only.",
   "retubed": "C:\\RETUBED",
-  "tubekit": "0.4.0",
+  "tubekit": "1.0.0",
   "assembly": "TubeKitCampaignsTest",
   "package": {"name": "TubeKit_Campaigns_Test", "files": []},
   "bundles": [],

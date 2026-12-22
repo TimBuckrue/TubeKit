@@ -109,8 +109,8 @@ grab point.
 
 14. Select the **Rail Kit** profile in `Assets > Rail Kit`, and look at **TubeKit Version** in the Inspector.
 
-    Hand shapes need TubeKit 0.2.0 or newer. When it is lower, set it to `0.2.0`. Otherwise a warning in the TubeKit
-    window's **Problems** says `The mod has hand shapes, which need TubeKit 0.2.0 or newer.`
+    Hand shapes need TubeKit 1.0.0 or newer. When it is lower, set it to `1.0.0`. Otherwise a warning in the TubeKit
+    window's **Problems** says `The mod has hand shapes, which need TubeKit 1.0.0 or newer.`
 
 15. Close the game, if it runs, and press **Test in Game** in the TubeKit window.
 
@@ -138,7 +138,7 @@ and look for a finger inside the light or off it. They are in
 | --- | --- |
 | No hand in the Scene view, and the inspector says `No hand sheet of Laser_Nstar in this project.` | Press **Read Hands** in the inspector, with the game closed. See [Read the hands from your game](hand-read-hands.md). |
 | The sliders are gray, and the line says `Open the prefab, or put it in a scene, to shape the hands.` | Double-click the prefab in the Project window, then select **Grip** in the Hierarchy, as in step 1. |
-| The test's pictures show the game's laser hold, not yours | **TubeKit Version** on the profile is lower than 0.2.0. Set it as in step 14, and test again. |
+| The test's pictures show the game's laser hold, not yours | **TubeKit Version** on the profile is lower than 1.0.0. Set it as in step 14, and test again. |
 
 [The test failed](fix-test-failed.md) explains a FAIL line, and
 [Unity says something is wrong](fix-unity-messages.md#hand-shapes) every message of the hand tool.

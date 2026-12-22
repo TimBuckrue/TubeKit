@@ -1,0 +1,23 @@
+{
+  "format": "tubekit.items",
+  "version": 7,
+  "minReader": 1,
+  "producer": "make_package.py",
+  "source": "the sample gloves of TubeKit 4 Weenies, drawn in code",
+  "items": [
+    {
+      "id": "Gloves",
+      "kind": "gloves",
+      "name": "Gloves",
+      "gloves": {
+        "template": "Gloves_Tactical_1",
+        "material": {
+          "base": "tex/grid.f45t"
+        }
+      },
+      "vendo": {
+        "description": "Work gloves for the Rail Kit."
+      }
+    }
+  ]
+}

@@ -141,7 +141,7 @@ namespace TubeKit.Unity
         public string assemblyName = "";
 
         [Tooltip("The oldest TubeKit the mod runs on.")]
-        public string tubeKitVersion = "0.1.0";
+        public string tubeKitVersion = "1.0.0";
 
         [Tooltip("Shipped as README.md. Empty: a short one is written.")]
         public TextAsset readme;

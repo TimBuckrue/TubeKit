@@ -16,7 +16,7 @@ using TubeKit;
 using UnityEngine;
 
 [BepInPlugin("yourname.railblock", "Rail Block", "1.0.0")]
-[BepInDependency(TubeKitInfo.Guid, "0.1.0")]
+[BepInDependency(TubeKitInfo.Guid, "1.0.0")]
 public class RailBlock : BaseUnityPlugin
 {
     const string Donor = "Laser_Nstar";   // the game item whose hold and rail clicks the block copies

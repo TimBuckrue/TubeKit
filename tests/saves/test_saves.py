@@ -64,7 +64,7 @@ class Reader(unittest.TestCase):
         doc = {"format": 1, "kind": kind,
                "game": game_rel,
                "versions": [{"stamp": stamp(raw) if raw is not None else None, "written": "2026-12-17T01:00:00Z",
-                             "tubekit": "0.3.0", "mods": [{"key": "tubekit.test.sidearm", "name": "Sidearm"}],
+                             "tubekit": "1.0.0", "mods": [{"key": "tubekit.test.sidearm", "name": "Sidearm"}],
                              "full": {"Objects": []}}]}
         if kind == "component":
             doc["type"] = "Footlong.InventoryManager+InventorySaveData"
@@ -233,7 +233,7 @@ class Reader(unittest.TestCase):
             "Affixments": [], "Version": 0}
 
     def record(self, profile, ids, **over):
-        doc = {"format": 1, "kind": "uploads", "tubekit": "0.3.0", "items": ids}
+        doc = {"format": 1, "kind": "uploads", "tubekit": "1.0.0", "items": ids}
         doc.update(over)
         write_gz(self.p("TubeKit", "Saves", "SaveData", profile, "tubekit", "Uploads.json.gz"), doc)
 
@@ -284,7 +284,7 @@ class Reader(unittest.TestCase):
 
     # ---------------------------------------------------------------------------------------- custom campaigns
     def campaigns(self, profile, **over):
-        doc = {"format": 1, "kind": "campaigns", "tubekit": "0.4.0",
+        doc = {"format": 1, "kind": "campaigns", "tubekit": "1.0.0",
                "choice": {"campaign": "extref://tubekit.test.campaigns/FacilityCampaign/Gauntlet",
                           "loadout": "extref://tubekit.test.campaigns/FacilityLoadout/Gauntlet.Breacher",
                           "freePlayCampaign": "extref://tubekit.test.campaigns/FacilityCampaign/Gauntlet", "freePlayStage": 1},

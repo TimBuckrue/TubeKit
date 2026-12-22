@@ -200,6 +200,7 @@ namespace TubeKit.Unity.Editor
                 if (Both(p + ".round", x.Round, y.Round)) Round(p + ".round", x.Round, y.Round);
                 if (Both(p + ".magazine", x.Magazine, y.Magazine)) Magazine(p + ".magazine", x.Magazine, y.Magazine);
                 if (Both(p + ".firearm", x.Firearm, y.Firearm)) Firearm(p + ".firearm", x.Firearm, y.Firearm);
+                if (Both(p + ".gloves", x.Gloves, y.Gloves)) Gloves(p + ".gloves", x.Gloves, y.Gloves);
                 Each(p + ".handShapes", x.HandShapes, y.HandShapes, HandShape);
             }
 
@@ -246,6 +247,17 @@ namespace TubeKit.Unity.Editor
             void NamesOpt(string p, List<string> x, List<string> y)
             {
                 if (Both(p, x, y)) Strings(p, x, y);
+            }
+
+            /// <summary>format 7: a glove's template and material</summary>
+            void Gloves(string p, PkgGloves x, PkgGloves y)
+            {
+                Text(p + ".template", x.Template, y.Template);
+                Text(p + ".material.base", x.Base, y.Base);
+                Text(p + ".material.normal", x.Normal, y.Normal);
+                Text(p + ".material.packed", x.Packed, y.Packed);
+                Vec(p + ".material.color", x.Color, y.Color);
+                NumOpt(p + ".material.normalScale", x.NormalScale, y.NormalScale);
             }
 
             void Round(string p, PkgRound x, PkgRound y)

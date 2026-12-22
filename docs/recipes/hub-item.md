@@ -38,7 +38,7 @@ using BepInEx;
 using TubeKit;
 
 [BepInPlugin("yourname.hotnine", "Hot Nine", "1.0.0")]
-[BepInDependency(TubeKitInfo.Guid, "0.4.0")]
+[BepInDependency(TubeKitInfo.Guid, "1.0.0")]
 public class HotNine : BaseUnityPlugin
 {
     void Awake()

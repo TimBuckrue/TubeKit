@@ -3,6 +3,36 @@
 What each version of TubeKit added, changed, and fixed. The newest comes first. Each version names its game build and the oldest RETUBED
 it runs on.
 
+## 1.1.0 (2026-12-22)
+
+Made for game build v200599 (Update 2 - Patch 3) and RETUBED 0.2.20, as 1.0.0 is.
+
+New:
+
+- Glove skins: a glove of a mod's own look, made from a game glove as its template. The game's hand mesh is drawn with
+  the mod's base map, and its normal map, packed map, tint, and normal strength when it gives them. One texture paints
+  both hands, and replaces a colorway glove's own colors. Item package format 7, kind `gloves`
+  (`docs\ITEM_PACKAGE.md`, "Gloves"). A TubeKit that reads format 6 skips a glove and reads the rest.
+- A mod glove is worn from the wrist menu's glove slots as the game's gloves are, in either hand or two different ones,
+  and the Hub's mirror and the wrist menu show it. The VendO lists it in the game's Gloves folder.
+- A worn mod glove is put on again after every level change and after a restart, from a file of TubeKit's own per
+  profile. The game's Cosmetics save never names it, and a glove whose mod is gone leaves the hand bare.
+- TubeKit for Unity: **TubeKit Gloves**, **GameObject > TubeKit > Gloves**, a preview of the skin on the hand sheet's
+  glove, **Write UV Layout**, and Test in Game wears the glove and pictures both hands. A glove needs TubeKit Version
+  1.1.0.
+- `ItemFeatures.Gloves`, `ItemKind.Gloves`, and `PackageItem.Gloves`. The content listing marks the game's gloves.
+- **New Unity Project.cmd** in TubeKit's folder makes a Unity project for a mod. Double-click it, type the folder and
+  the mod's name, and it runs `unity-new`. The guide's first project no longer needs a typed command.
+
+Changed:
+
+- New mods start at TubeKit 1.0.0, the first release: the template, TubeKit for Unity's TubeKit Version, and every
+  example. No message or page names an older version.
+- TubeKit for Unity names 1.0.0 in every warning that a feature needs a newer TubeKit Version, with **Set TubeKit
+  Version to 1.0.0**. A profile from TubeKit 1.0.0 whose TubeKit Version is still older gets that warning for a
+  feature it uses: press the button.
+- `tubekit.py new --sounds` asks for TubeKit 1.0.0, as every new project does, not for the TubeKit that made it.
+
 ## 1.0.0 (2026-12-22)
 
 New:
@@ -159,7 +189,7 @@ Changed:
 - The game content list's line has **Refresh**, and says when the list is from another game build.
 - Messages name a step as its button does, such as `Build and Install`.
 - A mod with hand shapes and no round, magazine, or gun gets its own warning when the profile's **TubeKit Version** is
-  older than 0.2.0. It named rounds, magazines, and guns before.
+  too old. It named rounds, magazines, and guns before.
 - The template's muzzle mount is named so in a Rail point's list and in the Scene view, and a Rail point on it warns
   that a Muzzle point moves it with the muzzle.
 - **TubeKit > Documentation** opens TubeKit 4 Weenies, which is in TubeKit's zip. **TubeKit > Unity Manual** opens the
@@ -223,12 +253,44 @@ Fixed:
   counted with the items that are not recyclable and destroyed at the recycle.
 - A mod attachment on a gun put in the RecyclR no longer stays behind in the chute.
 
-## 0.4.0 (2026-12-17)
+## Before 1.0.0
 
-For game build v200596 on RETUBED 0.2.14 or newer.
+1.0.0 is the first release, and what the development builds before it added is part of it:
 
-New:
-
+- Core, Settings, Vendo, Levels, Items with item package format 1, Bundles, Tasks, Import, and Testing.
+- The converter for first-game mods, the tools that build, package, and test a mod, and the mod template.
+- Lights, toggles, and primitive meshes in item packages, settings test calls, and the content ID listing.
+- The guide for language models, the quick start, recipes, the porting guide, and the generated reference.
+- Rounds, magazines, and guns made from a game item, the template, in item package format 2, with calibers and
+  magazine fits of the mod's own.
+- Hand shapes on an item's grab points, in format 3, with `tubekit.py hands` and a hand tool in Unity.
+- TubeKit for Unity: items made, checked, exported, built, and tested in the game from one window, and first-game mods
+  imported as prefabs.
+- The converter turns first-game rounds, magazines, and guns into template items.
+- `tubekit.py templates` writes where a game item's parts and points are, for lining a model up.
+- Test calls that fire a gun without hands (`run.Arms`) and show a hand (`run.Hands`).
+- No save holds a mod's content ID.
+- Buttons on the VendO's main page: `mod.Vendo.AddButton` with a name, a color, a picture, and what a press does.
+- A button is Sandbox Only by default and shows in sandbox levels alone. With `SandboxOnly = false` it shows on every
+  VendO.
+- In Unity, the mod profile's VendO Buttons list makes buttons, each with a Sandbox Only box.
+- Item packages are format 4. A package that uses one of the next three fields writes `"version": 4`.
+- `magazine.stack.topSteps` draws the rounds just under the top one at the steps you give, so a model's witness holes
+  read right. In Unity: Own Stack, Top Steps.
+- `firearm.rails` gives a gun a rail of its own where its template has none. In Unity: a Rail point with Own Rail.
+- `firearm.points.wellEntry` says where a magazine starts into the well. In Unity: the Well Entry point, and the Scene
+  view draws the path.
+- The converter fills all three from a first-game mod, and `HANDWORK.md` says what it set.
+- Built items go into pockets, quick belt slots, and storage grids, like the game item their grab point copies.
+- A vault entry with mod items keeps them, in files of TubeKit's own beside the game's saves. The game's own save files
+  stay as the game writes them.
+- A vault entry shows `Missing mods: ...` in red when a mod it needs is not installed.
+- A save that names a missing mod loads everything else, and TubeKit keeps a backup of the save before it is written
+  again.
+- Test calls that do what a hand does: `Arms.Feed` with its `FeedReport`, `Arms.MuzzleDevicesFor`, and
+  `Arms.AttachToMuzzle`.
+- Test calls for the buttons: `run.PressVendoButton`, `run.VendoButtonShown`, and `run.VendoCurrentApp`.
+- `tubekit.py unity-new` starts a project on Direct3D 11.
 - Mod items in the hands, the pockets, the quick belt, and the InVentO stay there across a level change and a restart.
   They are kept in files of TubeKit's own beside the game's saves, and the game's own save files stay as the game
   writes them.
@@ -246,87 +308,8 @@ New:
 - Item packages are format 5. An item's `hub` part sells a round, a magazine, or a gun in the Hub and the Facility: a
   price in Meat, Mustard, and Metal, the player level that unlocks it, and the Facility levels whose VendOs can carry it
   on a chip. In code: `VendoItemDefinition.Hub`. In Unity: TubeKit Item's Hub and Facility settings.
-- An older TubeKit reads a format 5 package but keeps its items sandbox only, so their players need TubeKit 0.4.0.
 - A price of 0, 0, 0 is free, and unlock level 1 lists the item from the start.
 - The RecyclR pays the game's share of the price, as for the game's own items. There is no recycle value to set.
 - The chip is a roll of TubeKit's own on top of the game's loot: the game's chips and odds stay the same.
-- The `hub` part works while `[Saves] ModItemsInVault` is on. Props and attachments are not sold yet.
+- The `hub` part works while `[Saves] ModItemsInVault` is on.
 - An uploaded mod item is kept in TubeKit's own record, also while its mod is missing, and comes back with the mod.
-
-Changed:
-
-- TubeKit for Unity warns when the profile's TubeKit Version is below 0.4.0 and an item is in the Hub and the Facility.
-- `tubekit.py test-kit` leaves out the suites that run only in a pair, and says where they run.
-
-Fixed:
-
-- A mod round or magazine with `inLoot` that lands on a game chip no longer puts its ID into the game's save, on the
-  chip or in the uploads.
-
-## 0.3.0
-
-For game build v200596 on RETUBED 0.2.14 or newer.
-
-New:
-
-- Buttons on the VendO's main page: `mod.Vendo.AddButton` with a name, a color, a picture, and what a press does.
-- A button is Sandbox Only by default and shows in sandbox levels alone. With `SandboxOnly = false` it shows on every
-  VendO.
-- In Unity, the mod profile's VendO Buttons list makes buttons, each with a Sandbox Only box.
-- Item packages are format 4. A package that uses one of the next three fields writes `"version": 4`. An older
-  TubeKit reads it but ignores those fields, so its players need TubeKit 0.3.0.
-- `magazine.stack.topSteps` draws the rounds just under the top one at the steps you give, so a model's witness holes
-  read right. In Unity: Own Stack, Top Steps.
-- `firearm.rails` gives a gun a rail of its own where its template has none. In Unity: a Rail point with Own Rail.
-- `firearm.points.wellEntry` says where a magazine starts into the well. In Unity: the Well Entry point, and the Scene
-  view draws the path.
-- The converter fills all three from a first-game mod, and `HANDWORK.md` says what it set.
-- Built items go into pockets, quick belt slots, and storage grids, like the game item their grab point copies.
-- A vault entry with mod items keeps them, in files of TubeKit's own beside the game's saves. The game's own save files
-  stay as the game writes them.
-- A vault entry shows `Missing mods: ...` in red when a mod it needs is not installed.
-- A save that names a missing mod loads everything else, and TubeKit keeps a backup of the save before it is written
-  again.
-- Test calls that do what a hand does: `Arms.Feed` with its `FeedReport`, `Arms.MuzzleDevicesFor`, and
-  `Arms.AttachToMuzzle`.
-- Test calls for the buttons: `run.PressVendoButton`, `run.VendoButtonShown`, and `run.VendoCurrentApp`.
-- `tubekit.py unity-new` starts a project on Direct3D 11.
-
-Changed:
-
-- A level is left without touching the old scene's lighting, and what it made is destroyed after the next scene has
-  loaded.
-- TubeKit for Unity warns when the profile's TubeKit Version is below 0.3.0 and the mod has VendO buttons or a field of
-  format 4.
-
-Fixed, after headset checks of a converted pistol:
-
-- A converted magazine goes in along the model's own well, and draws every round it holds with its follower under them.
-- A converted gun's chamber point sits where a closed slide feeds the top round.
-- A converted gun takes the template that has a part for each of its own parts.
-- VendO pictures are drawn again when a package changes, and the related items show a mod item's picture.
-- A muzzle mount on a moving barrel stays at the muzzle.
-
-## 0.2.0
-
-For game build v200596 on RETUBED 0.2.14 or newer.
-
-- Rounds, magazines, and guns made from a game item, the template, in item package format 2, with calibers and
-  magazine fits of the mod's own.
-- Hand shapes on an item's grab points, in format 3, with `tubekit.py hands` and a hand tool in Unity.
-- TubeKit for Unity: items made, checked, exported, built, and tested in the game from one window, and first-game mods
-  imported as prefabs.
-- The converter turns first-game rounds, magazines, and guns into template items.
-- `tubekit.py templates` writes where a game item's parts and points are, for lining a model up.
-- Test calls that fire a gun without hands (`run.Arms`) and show a hand (`run.Hands`).
-- No save holds a mod's content ID.
-
-## 0.1.0
-
-For game build v200596 on RETUBED 0.2.14 or newer.
-
-- The first release: Core, Settings, Vendo, Levels, Items with item package format 1, Bundles, Tasks, Import, and
-  Testing.
-- The converter for first-game mods, the tools that build, package, and test a mod, and the mod template.
-- Lights, toggles, and primitive meshes in item packages, settings test calls, and the content ID listing.
-- The guide for language models, the quick start, recipes, the porting guide, and the generated reference.

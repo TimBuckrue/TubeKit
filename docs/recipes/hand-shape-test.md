@@ -28,7 +28,7 @@ using BepInEx;
 using TubeKit;
 
 [BepInPlugin("yourname.grips", "Grips", "1.0.0")]
-[BepInDependency(TubeKitInfo.Guid, "0.2.0")]
+[BepInDependency(TubeKitInfo.Guid, "1.0.0")]
 public partial class Grips : BaseUnityPlugin
 {
     internal TubeMod Mod;

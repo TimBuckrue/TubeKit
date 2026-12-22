@@ -57,7 +57,7 @@ class TemplateTest(unittest.TestCase):
     def test_new_fills_in_the_names(self):
         p = self.p
         self.assertEqual((p.guid, p.name, p.author, p.assembly, p.package_name, p.version, p.tubekit),
-                         ("tester.coollights", "Cool Lights", "tester", "CoolLights", "Cool_Lights", "1.0.0", "0.1.0"))
+                         ("tester.coollights", "Cool Lights", "tester", "CoolLights", "Cool_Lights", "1.0.0", "1.0.0"))
         self.assertEqual(os.path.normcase(p.retubed), os.path.normcase(self.r.root))
         for f in ("src/CoolLights.cs", "src/SelfTestCoolLights.cs", "CoolLights.csproj", "build.cmd", "tools.cmd",
                   "package.cmd", "test.cmd", "README.md", "LICENSE", ".gitignore"):
@@ -71,13 +71,13 @@ class TemplateTest(unittest.TestCase):
         self.assertEqual(tubekit.main(["new", self.folder]), 2)          # not empty: refused
 
     def test_new_sound_mod(self):
-        """--sounds: items shipped, the TubeKit that reads sounds.json asked for, and a sounds.json TubeKit's checker takes"""
+        """--sounds: items shipped, the template's TubeKit 1.0.0 (which reads sounds.json), and a sounds.json TubeKit's
+        checker takes"""
         import json
-        from tk import VERSION
         folder = os.path.join(self.tmp, "Loud Shots")
         self.assertEqual(tubekit.main(["new", folder, "--author", "tester", "--sounds"]), 0)
         p = Project.load(folder)
-        self.assertEqual((p.items, p.tubekit), ("items", VERSION))
+        self.assertEqual((p.items, p.tubekit), ("items", "1.0.0"))
         self.assertTrue(os.path.isdir(os.path.join(folder, "items", "sounds")))
         with open(os.path.join(folder, "items", "sounds.json"), encoding="utf-8") as f:
             data = json.load(f)
@@ -98,7 +98,7 @@ class TemplateTest(unittest.TestCase):
         self.assertFalse([t for t in rel["types"] if t[1].startswith("SelfTest")], rel["types"])
         pl = rel["plugins"][0]
         self.assertEqual((pl["guid"], pl["name"], pl["version"]), ("tester.coollights", "Cool Lights", "1.0.0"))
-        self.assertIn(["retubed.tubekit", "0.1.0"], pl["deps"])
+        self.assertIn(["retubed.tubekit", "1.0.0"], pl["deps"])
         self.assertEqual(rel["company"], "tester")
         self.assertTrue(rel["description"])
         self.assertIn("TubeKit", [n for n, _ in rel["references"]])
@@ -115,7 +115,7 @@ class TemplateTest(unittest.TestCase):
             dates = {i.date_time for i in z.infolist()}
         self.assertEqual(names, ["manifest.json", "CoolLights.dll", "README.md", "LICENSE"])
         self.assertEqual(man, {"name": "Cool_Lights", "version_number": "1.0.0", "description": self.p.description,
-                               "website_url": "", "dependencies": ["H3VR2-TubeKit-0.1.0"]})
+                               "website_url": "", "dependencies": ["H3VR2-TubeKit-1.0.0"]})
         self.assertEqual(dates, {package.STAMP})
         if self.r.modman():
             self.assertTrue(any("listed as Cool Lights 1.0.0 by tester" in ln for ln in lines), lines)

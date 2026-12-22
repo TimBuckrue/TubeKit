@@ -1,5 +1,5 @@
 // The two passes of a save. The game's pass is the game's own save
-// call as TubeKit 0.2.0 makes it: template items' save components off, mod rounds written as their base rounds. When a
+// call in the form the game can read: template items' save components off, mod rounds written as their base rounds. When a
 // mod item took part in it, the full pass runs the same call again at once, with every switched-off save component of a
 // template item switched on (SerializableObjectRoot has no Unity message, so no game code runs) and the round rewrite
 // held off, then puts both back. The full result is the twin of the game's result, kept in memory only
@@ -43,10 +43,10 @@ namespace TubeKit.Backend
         internal static int Passes;
         /// <summary>twins made this session for the player's saves and for storage grid cells: for the tests</summary>
         internal static int PlayerTwins, CellTwins;
-        /// <summary>tests only: above 0, no full pass runs (TubeKit 0.2.0's saving)</summary>
+        /// <summary>tests only: above 0, no full pass runs (the game's pass alone)</summary>
         [ThreadStatic] static int Off;
 
-        /// <summary>tests only: saves on this thread as TubeKit 0.2.0 made them (on), or with the full pass again (off)</summary>
+        /// <summary>tests only: saves on this thread with the game's pass alone (on), or with the full pass again (off)</summary>
         internal static void SetOff(bool on) => Off = on ? Off + 1 : System.Math.Max(0, Off - 1);
         [ThreadStatic] static int depth, full, vault, rewrites0;
         [ThreadStatic] static bool touched;

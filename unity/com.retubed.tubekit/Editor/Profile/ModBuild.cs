@@ -488,6 +488,8 @@ namespace TubeKit.Unity.Editor
         internal const string Sounds = "sounds", SoundSurfaces = "sound-surfaces";
         /// <summary>The values of an item's kind field.</summary>
         internal const string Round = "round", Magazine = "magazine", Firearm = "firearm";
+        /// <summary>format 7: the kind field of a game glove (its template field says whether a glove skin can be made from it).</summary>
+        internal const string Gloves = "gloves";
 
         static readonly IReadOnlyList<string> None = new string[0];
         static Dictionary<string, List<string>> ids;
@@ -533,7 +535,7 @@ namespace TubeKit.Unity.Editor
         }
 
         /// <summary>
-        /// The items of a kind (Round, Magazine, or Firearm), sorted, in the form an item field takes (a game item by the
+        /// The items of a kind (Round, Magazine, Firearm, or Gloves), sorted, in the form an item field takes (a game item by the
         /// last part of its ID). Empty when there is no listing or it is older than these fields.
         /// </summary>
         internal static IReadOnlyList<string> ItemsOfKind(string kind)
@@ -813,7 +815,7 @@ namespace TubeKit.Unity.Editor
                 else Add(E, "zipNamespace", "The namespace must be letters, digits, and underscores, such as yourname. It is the first part of the zip's name.");
             }
             if (!ModSource.VersionRx.IsMatch((p.tubeKitVersion ?? "").Trim()))
-                Add(E, "tubeKitVersion", "The oldest TubeKit must be three numbers, such as 0.1.0.");
+                Add(E, "tubeKitVersion", "The oldest TubeKit must be three numbers, such as 1.0.0.");
             string asmField = string.IsNullOrWhiteSpace(p.assemblyName) ? "modName" : "assemblyName";
             if (!ModSource.AssemblyRx.IsMatch(asm))
                 Add(E, asmField, $"The DLL's name \"{asm}\" must start with a letter or an underscore and hold only letters, digits, dots, and underscores.");
@@ -1024,8 +1026,9 @@ namespace TubeKit.Unity.Editor
                 {
                     string plugin = ModSource.Template(ModSource.PluginTemplate), suite = ModSource.Template(ModSource.SuiteTemplate),
                            guns = ModSource.Template(ModSource.GunsTemplate), hands = ModSource.Template(ModSource.HandsTemplate),
-                           levelsPart = ModSource.Template(ModSource.LevelsTemplate), buttonsPart = ModSource.Template(ModSource.ButtonsTemplate);
-                    if (plugin == null || suite == null || guns == null || hands == null || levelsPart == null || buttonsPart == null)
+                           levelsPart = ModSource.Template(ModSource.LevelsTemplate), buttonsPart = ModSource.Template(ModSource.ButtonsTemplate),
+                           glovesPart = ModSource.Template(ModSource.GlovesTemplate);
+                    if (plugin == null || suite == null || guns == null || hands == null || levelsPart == null || buttonsPart == null || glovesPart == null)
                     {
                         res.Issues.Error("The package's code templates are missing (Editor\\Profile\\Templates). Install TubeKit for Unity again.", p);
                         return res;
@@ -1049,6 +1052,9 @@ namespace TubeKit.Unity.Editor
                     // the fifth: the profile's VendO buttons, looked for in the Hub and pressed in the Indoor Range
                     if (parts.Contains(ModSource.Buttons))
                         ModSource.WriteText(Path.Combine(srcFolder, ModSource.ButtonsFile), ModSource.Fill(buttonsPart, code, null, null, parts));
+                    // the sixth: each glove worn on the player's hands, its skin checked on both, and pictured
+                    if (parts.Contains(ModSource.Gloves))
+                        ModSource.WriteText(Path.Combine(srcFolder, ModSource.GlovesFile), ModSource.Fill(glovesPart, code, null, null, parts));
                 }
                 else
                 {

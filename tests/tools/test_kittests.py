@@ -20,7 +20,7 @@ using System.Collections;
 using TubeKit;
 
 [BepInPlugin("tubekit.tests.alpha", "TubeKit test: alpha", "0.1.0")]
-[BepInDependency(TubeKitInfo.Guid, "0.1.0")]
+[BepInDependency(TubeKitInfo.Guid, "1.0.0")]
 public class AlphaTest : BaseUnityPlugin
 {
     void Awake()
@@ -131,7 +131,7 @@ class KitTests(unittest.TestCase):
             f.write(LOOSE.replace("tubekit.tests.alpha", "tubekit.tests.gamma").replace("AlphaTest", "GammaTest"))
         with open(os.path.join(mod, "tubekit.json"), "w") as f:
             json.dump({"guid": "tubekit.tests.gamma", "name": "Gamma", "version": "0.1.0", "author": "TubeKit_Tests",
-                       "tubekit": "0.1.0", "assembly": "TubeKitTestGamma", "suites": ["alpha", "alpha-more"],
+                       "tubekit": "1.0.0", "assembly": "TubeKitTestGamma", "suites": ["alpha", "alpha-more"],
                        "companions": ["..\\other"], "suiteArgs": {"alpha-more": ["-gamma-variant", "late"]},
                        "suiteConfig": {"alpha": ["config"]}, "suiteSound": ["alpha-more"]}, f)
         os.makedirs(os.path.join(mod, "config"))

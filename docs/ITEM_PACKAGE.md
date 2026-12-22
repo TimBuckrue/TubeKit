@@ -1,4 +1,4 @@
-# The item package format, version 6
+# The item package format, version 7
 
 An item package is a folder that describes items as data: `items.json`, and the converted meshes, textures, sounds,
 and pictures it names. TubeKit's converter writes one from a first-game mod. A mod ships it beside its DLL, or makes it
@@ -26,8 +26,13 @@ Format 6 adds working parts on the nodes of props and attachments, each the game
 [mount](#a-mount) other attachments go on. It adds mount types of the package's own, a mountType in
 [Definitions](#definitions). Everything of formats 1 to 5 is unchanged.
 
+Format 7 adds the kind `gloves`: a glove skin made from a game glove as its template, the game's hand mesh drawn with
+the package's own maps, which the player wears on both hands. See [Gloves](#gloves). Everything of formats 1 to 6 is
+unchanged.
+
 This page is for converter authors and mod authors who write or check a package. The JSON schema is
-[schemas/tubekit.items.v6.json](schemas/tubekit.items.v6.json). Format 5's is
+[schemas/tubekit.items.v7.json](schemas/tubekit.items.v7.json). Format 6's is
+[schemas/tubekit.items.v6.json](schemas/tubekit.items.v6.json), format 5's is
 [schemas/tubekit.items.v5.json](schemas/tubekit.items.v5.json), format 4's is
 [schemas/tubekit.items.v4.json](schemas/tubekit.items.v4.json), format 3's is
 [schemas/tubekit.items.v3.json](schemas/tubekit.items.v3.json), format 2's is
@@ -74,7 +79,7 @@ A made-up package with two items: a canteen to pick up, and a cover for a Picati
   "format": "tubekit.items",
   "version": 1,
   "minReader": 1,
-  "producer": "tubekit_py 0.1.0",
+  "producer": "tubekit_py 1.0.0",
   "source": "Field Kit 2.0 by yourname",
   "materials": [
     { "id": "Canvas", "base": "tex/canvas.f45t", "normal": "tex/canvas_n.f45t", "packed": null, "emissionMap": null,
@@ -143,15 +148,15 @@ nothing of format 2, so it keeps `"version": 1`. The kinds made from a template 
 
 ## Versions
 
-- `version` is the format version the writer used. TubeKit 0.1 reads format 1. TubeKit 0.2 reads formats 1 to 3. TubeKit 0.3 reads formats 1 to 4. TubeKit 0.4 reads formats 1 to 5.
+- `version` is the format version the writer used.
 - `minReader` (default 1) is the oldest reader that may read the file. A writer raises it only when an older reader
   would build items wrongly. A reader refuses a file whose `minReader` is above its own version: "This package needs a
   newer TubeKit (item package format N)." Any other file is read, newer or not.
 - Fields a reader does not know are ignored. Items of kinds it does not know are skipped.
-- A package with a round, a magazine, or a `firearm_from_template` sets `"version": 2` and keeps `minReader` 1. TubeKit
-  0.1 reads it: it skips each of those items with "Kind round is reserved. This kind is not supported by this TubeKit
+- A package with a round, a magazine, or a `firearm_from_template` sets `"version": 2` and keeps `minReader` 1. A reader
+  of format 1 reads it: it skips each of those items with "Kind round is reserved. This kind is not supported by this TubeKit
   version." and reads the props and attachments as before.
-- A package with `definitions` sets `minReader` 2. TubeKit 0.1 refuses it whole with "This package needs a newer
+- A package with `definitions` sets `minReader` 2. A reader of format 1 refuses it whole with "This package needs a newer
   TubeKit (item package format 2)."
 - A package with `handShapes` sets `"version": 3` and keeps its `minReader`. A reader of format 2 ignores the field and
   builds the items with the game's hands. A package of version 1 or 2 with `handShapes` is read, and each item's hand
@@ -169,7 +174,10 @@ nothing of format 2, so it keeps `"version": 1`. The kinds made from a template 
 - A package with a `mountType` definition sets `minReader` 6. A reader of format 5 refuses it whole with "This package
   needs a newer TubeKit (item package format 6)." From version 6, every `own:<id>` mount type names a `mountType`
   definition of the package. In an older version `own:<id>` is kept and fits nothing, as before.
-- TubeKit 1.0.0 reads formats 1 to 6.
+- A package with a glove sets `"version": 7` and keeps its `minReader`. A reader of format 6 skips each glove with
+  "Kind 'gloves' is unknown. This kind is not supported by this TubeKit version." and reads the other items as before.
+  A glove in a package of version 6 or less is skipped with `kind: the kind gloves needs "version": 7 or more.`
+- TubeKit 1.0.0 reads formats 1 to 6. TubeKit 1.1.0 reads formats 1 to 7.
 
 ## Every field
 
@@ -236,19 +244,19 @@ uv1 (8), colors (4), then the indices (2 or 4 bytes each). Each section starts a
 | --- | --- |
 | `id` | Required. Letters, digits, and underscores, unique among items. Keep it between releases. |
 | `contentId` | A full content ID (`extref://...`) to keep from an earlier release. Default `extref://<the mod's ContentModule>/Item/<id>`. |
-| `kind` | Required. `prop`, `attachment`, `round`, `magazine`, or `firearm_from_template`. The last three need `"version": 2`. |
+| `kind` | Required. `prop`, `attachment`, `round`, `magazine`, `firearm_from_template`, or `gloves`. `round`, `magazine`, and `firearm_from_template` need `"version": 2`, and `gloves` needs `"version": 7`. |
 | `name` | Required. Text that is not empty. |
 | `mass` | A number above 0. Default 1, or the template's for a kind made from a template. |
 | `recoilMass` | A number above 0: the mass a gun feels when the item is mounted. Null means `mass`. |
 | `drag`, `angularDrag` | Numbers, 0 or more. Defaults 0 and 0.05. |
 | `gravity`, `kinematic` | True or false. Defaults true and false. |
-| `nodes` | Required. A list with at least one node. |
+| `nodes` | Required. A list with at least one node. A glove may leave it out or give an empty list. |
 | `toggles` | A list of switches the holding hand flips with a button. Default empty. See [A toggle](#a-toggle). |
 | `grab` | An object, or null for an item no hand can take. Missing means an object with the defaults. |
 | `attachment` | Required for an attachment. Ignored with a warning on a prop. |
 | `sounds` | An object from event names to sound `id`s. Format 1 knows `attach`, `detach`, and `impact`. Other names are ignored with a warning. |
 | `vendo` | An object, or null for an item the VendO does not list. The mod's code can still build it. |
-| `round`, `magazine`, `firearm` | The object of a kind made from a template, required for that kind: `round` for a round, `magazine` for a magazine, `firearm` for a `firearm_from_template`. |
+| `round`, `magazine`, `firearm`, `gloves` | The object of a kind made from a template, required for that kind: `round` for a round, `magazine` for a magazine, `firearm` for a `firearm_from_template`, `gloves` for a glove. |
 | `handShapes` | A list of hand shapes on the item's grab points, any kind. Needs `"version": 3`. Default empty: the game's hands. See [Hand shapes](#hand-shapes). |
 | `hub` | The item in the Hub and the Facility: an item of any kind with a `vendo` part. A prop or an attachment needs a price. Needs `"version": 5`. Default none: sandbox only. See [The Hub and the Facility](#the-hub-and-the-facility). |
 
@@ -445,11 +453,11 @@ a gun, the second hand on it aims the gun as the game's foregrips do.
 | Field | Rule |
 | --- | --- |
 | `name` | Text. Default the item's `name`. |
-| `type` | `firearm`, `magazine`, `round`, `attachment`, `explosive`, `melee`, `tool`, or `misc`. Default the kind's: `attachment`, `round`, `magazine`, or `firearm` for a `firearm_from_template`, else `misc`. |
-| `folders` | A list of `game:<id>`, `item:<game item id>`, `own:<mod folder id>`, or `path:<names>` (such as `path:Tools and Toys/My Mod`, made where missing), as `VendoFolderRef.Parse` reads them, one folder each. They are tried in order, and the item is listed in the first that exists. Default the game's Tools and Toys folder. |
+| `type` | `firearm`, `magazine`, `round`, `attachment`, `explosive`, `melee`, `tool`, or `misc`. Default the kind's: `attachment`, `round`, `magazine`, or `firearm` for a `firearm_from_template`, else `misc`, a glove's too. |
+| `folders` | A list of `game:<id>`, `item:<game item id>`, `own:<mod folder id>`, or `path:<names>` (such as `path:Tools and Toys/My Mod`, made where missing), as `VendoFolderRef.Parse` reads them, one folder each. They are tried in order, and the item is listed in the first that exists. Default the game's Tools and Toys folder, and for a glove the game's Gloves folder (`game:Wearables/Gloves`). |
 | `related` | A list of item IDs or full content IDs the VendO shows beside the item, such as a gun's magazines and rounds, as `VendoItemDefinition.RelatedItems`. Default empty. |
 | `description` | Text. Default empty. |
-| `icon` | A path to a `.png` file, or null for a picture TubeKit draws from the item (the side view for an attachment). |
+| `icon` | A path to a `.png` file, or null for a picture TubeKit draws from the item (the side view for an attachment, the worn gloves with their skin for a glove). |
 
 ## Items made from a template
 
@@ -987,6 +995,78 @@ A mistake in a hand shape skips the item, as any mistake in an item does, such a
 middle5, ring1 to ring5, or little1 to little5.` A shape for a grab point the item does not have is ignored with a
 warning, and the item is read.
 
+## Gloves
+
+A glove is a skin: a game glove, its **template**, drawn with the package's own maps. The hand mesh, its bones, its
+grip sounds, and how it is worn are the template's. The package brings the look.
+
+- **Worn** from the wrist menu's glove slots, as the game's gloves are. One glove in either slot dresses both hands.
+  Two gloves, one in each slot, dress each hand with its own. The Hub's mirror and the wrist menu show it too.
+- **One texture for both hands.** The left and the right hand are mirror images on one UV layout, so text in the
+  texture reads mirrored on one hand.
+- **The base map is the whole color.** The game's colorway gloves (`Gloves_Camo_1` to `Gloves_Utility_8`) take their
+  colors from a tint map of their own over a blank base map. A skin turns that tint map off, so on a colorway glove the
+  skin replaces its colors entirely, as on the named gloves (`Tactical Gloves` and the others), which have none.
+- **The UV layout** is the template's. `tubekit.py hands --gloves <ID>` reads the glove's mesh from the author's own
+  game into the hand sheet, and TubeKit for Unity draws its layout as wire lines (see [UNITY.md](UNITY.md)). Paint the
+  texture on that layout. A texture painted over the game's own glove texture is the game's art, and may not be shipped.
+- **The pickup object**, which the VendO spawns and the player puts on the wrist, is the template's as it is. Nodes
+  that draw replace its look, and nodes with colliders its colliders.
+- **The VendO** lists a glove in the game's Gloves folder unless `vendo.folders` names another, and draws its picture
+  from the worn gloves with their skin.
+- **Saves.** The game's own save files never hold a mod glove. A worn mod glove is put on again at every level change
+  and after a restart, from a file of TubeKit's own per profile, `TubeKit\Saves\SaveData\Profile<N>\tubekit\Gloves.json`
+  in the game's data folder. A glove whose mod is gone leaves the hand bare, with no error, and comes back with its mod.
+- **A glove needs `"version": 7`.** In a package of version 6 or less it is skipped.
+
+| Field | Rule |
+| --- | --- |
+| `gloves.template` | Required. A game glove's ID, such as `"Gloves_Tactical_1"`. Its material must be on the game's standard shader, `Shader Graphs/Footlong Standard`, as every glove's is but Wireframe Hands'. |
+| `gloves.material` | Required. An object: the maps and values that replace the template's. |
+| `gloves.material.base` | Required. The color map, a `.f45t` file of the package, drawn on the template's UV layout. |
+| `gloves.material.normal` | A normal map in the game's layout (y in RGB, x in alpha), a linear `.f45t`. Default the template's. |
+| `gloves.material.packed` | A packed map, occlusion in red, roughness in green, and metal in blue, a linear `.f45t`. Default the template's. |
+| `gloves.material.color` | The tint, 3 or 4 numbers from 0 to 1: the base map is multiplied by it. Default the template's, which is white on every game glove but `Shooting Gloves` (0.906 gray). |
+| `gloves.material.normalScale` | The normal map's strength. Default the template's. |
+
+The other fields of a format 1 material, `emissionMap`, `roughness`, `metal`, `emission`, `cutout`, `twoSided`,
+`blend`, `tiling`, and `offset`, are ignored with a warning: a glove keeps its template's. Of an item's own fields a
+glove uses `id`, `contentId`, `kind`, `name`, `mass` (the pickup object's), `nodes`, `sounds`, `vendo`, `hub`, and
+`handShapes` (the pickup object's grab points), and ignores the rest with a warning, as every kind made from a template.
+
+Work gloves of a grid texture of the package's own, with a softer normal map:
+
+```json
+{
+  "id": "GridGloves",
+  "kind": "gloves",
+  "name": "Grid Gloves",
+  "gloves": {
+    "template": "Gloves_Tactical_1",
+    "material": { "base": "tex/grid_gloves.f45t", "normal": "tex/grid_gloves_n.f45t", "normalScale": 0.8 }
+  },
+  "vendo": { "description": "Work gloves with a grid of four colors." }
+}
+```
+
+### Mistakes in a glove
+
+A mistake skips the glove, as any mistake in an item does, such as `gloves.material.base: is required.`,
+`gloves.material.normal: the file tex/grid_gloves_n.f45t is missing.`, `gloves.material.base: must be a .f45t file.`,
+or `gloves.material.color: must be numbers from 0 to 1.`
+
+When the game's content is up, the template is checked, and a glove that cannot be made is unavailable, with one line
+in the mod's log, `<id> (gloves on <template>) is unavailable: <why>.`, where the reason is one of:
+
+- `the game has no item <template>. Name a game item's ID as the template`
+- `<template> is not a glove item. Choose a game glove, such as Gloves_Tactical_1, as the template`
+- `the material of <template> is on the shader <shader>, not the game's standard shader (Shader Graphs/Footlong
+  Standard), so a skin cannot replace its maps. Choose another game glove as the template`
+
+A map of the wrong kind is drawn as it is, with one warning that says what to fix, such as `gloves.material.base:
+tex/grid_gloves.f45t is a linear map, such as a normal or packed map, and the base map is a color map. Export it as a
+color texture.`
+
 ## The Hub and the Facility
 
 An item without a `hub` part is in the sandbox VendOs only, free there as every item is. With one, it is also sold in
@@ -995,9 +1075,8 @@ levels it names. In the sandbox it stays free.
 
 Every kind can be sold: rounds, magazines, and guns made from a game item, and props and attachments. A prop or an
 attachment has no template to take a price from, so its `hub` part needs `price` with at least one of `meat`,
-`mustard`, and `metal`, and each one it leaves out is 0. The item needs its `vendo` part, since the VendO lists it from
-there. TubeKit 0.4.0 sold rounds, magazines, and guns only: it leaves a prop's or an attachment's `hub` part out with
-a warning, and the item stays sandbox only. A mod that sells one needs TubeKit 1.0.0 or newer.
+`mustard`, and `metal`, and each one it leaves out is 0. The item needs its `vendo` part, since the VendO lists it
+from there.
 
 The `hub` part works only while the player's TubeKit keeps mod items in saves (`[Saves] ModItemsInVault = true` in
 `BepInEx\config\retubed.tubekit.cfg`). With that off the item stays sandbox only, a round, magazine, or gun costs
@@ -1116,7 +1195,8 @@ warning in the mod's log.
 - A file that is missing is found when the package is loaded. The items that use it are skipped, with the file's name.
 - An unknown kind is skipped with `Kind '<kind>' is unknown. This kind is not supported by this TubeKit version.` A
   round, a magazine, or a `firearm_from_template` in a package of version 1 is skipped with `kind: the kind round
-  needs "version": 2 or more.`
+  needs "version": 2 or more.`, and a glove in a package of version 6 or less with `kind: the kind gloves needs
+  "version": 7 or more.`
 - A field a kind does not use, an unknown role or point of a gun, and an unknown node role are ignored with a warning
   that names the item and the field. A definition nothing in the package could use gives a warning that names it.
 - A file that is not valid JSON, or has a key twice in one object, is a mistake of the top level.

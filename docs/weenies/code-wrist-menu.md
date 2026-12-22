@@ -41,16 +41,7 @@ takes one small file.
 
 ### Add a button of your own
 
-5. Open `tubekit.json` in `C:\MyMod` with Notepad. Change the line `"tubekit": "0.1.0",` to this, and save.
-
-   ```json
-   "tubekit": "0.4.0",
-   ```
-
-   Buttons on the wrist menu came in TubeKit 0.4.0. With this line, a player whose TubeKit is older gets a clear line
-   in the log instead of a mod that breaks.
-
-6. Make a new file in `C:\MyMod\src` named `MyWristMenu.cs`: in File Explorer, right-click the folder `src`, choose
+5. Make a new file in `C:\MyMod\src` named `MyWristMenu.cs`: in File Explorer, right-click the folder `src`, choose
    **New > Text Document**, and name it `MyWristMenu.cs`, with no `.txt` at the end. Open it with Notepad, put this
    in it, and save.
 
@@ -82,30 +73,30 @@ takes one small file.
    `Id` is the button's own name for TubeKit: letters, digits, and underscores, and never changed later. `Name` is
    what the button says.
 
-7. Open `src\MyMod.cs`. In `Awake`, under the line `Mod = TubeMod.Register(this);`, add this line, and save.
+6. Open `src\MyMod.cs`. In `Awake`, under the line `Mod = TubeMod.Register(this);`, add this line, and save.
 
    ```csharp
    // compile: no
    MyWristMenu.Add(Mod);
    ```
 
-8. Double-click `build.cmd`.
+7. Double-click `build.cmd`.
 
    The window says `0 errors` and `installed in C:\RETUBED\recompdata\mods\BepInEx\plugins\MyMod`.
 
-9. Press **Play**, wait for the Hub, turn your wrist, and press **MODS**.
+8. Press **Play**, wait for the Hub, turn your wrist, and press **MODS**.
 
    ![The wrist menu's MODS tab, marked 1, listing My Mod's page, marked 2, under the button Say Hello, marked 3](img/code-wrist-menu-mods-tab.jpg)
 
    **MODS** (1 in the picture) shows its list. It starts with the mods' buttons, then their pages: **Say Hello** (3 in the picture), then **My Mod** (2 in
    the picture).
 
-10. Press **Say Hello**.
+9. Press **Say Hello**.
 
-    Nothing shows in the game: this button writes a line in the log. Your own button can spawn, change, or open
-    anything your code can.
+   Nothing shows in the game: this button writes a line in the log. Your own button can spawn, change, or open
+   anything your code can.
 
-11. Close the game. Open `C:\RETUBED\recompdata\mods\BepInEx\LogOutput.log` with Notepad and search for `Hello`.
+10. Close the game. Open `C:\RETUBED\recompdata\mods\BepInEx\LogOutput.log` with Notepad and search for `Hello`.
 
     ```text
     [Info   :    My Mod] Hello from My Mod.

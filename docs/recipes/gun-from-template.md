@@ -112,7 +112,7 @@ using BepInEx;
 using TubeKit;
 
 [BepInPlugin("yourname.sidearm", "Sidearm", "1.0.0")]
-[BepInDependency(TubeKitInfo.Guid, "0.2.0")]
+[BepInDependency(TubeKitInfo.Guid, "1.0.0")]
 public partial class Sidearm : BaseUnityPlugin
 {
     internal TubeMod Mod;

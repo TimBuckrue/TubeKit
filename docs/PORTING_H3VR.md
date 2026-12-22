@@ -82,14 +82,14 @@ Code that does not port can be written again for H3VR2. See [Porting code](#port
 
 | In the first game | In TubeKit |
 | --- | --- |
-| A BepInEx 5 plugin | A BepInEx 5 plugin with `[BepInDependency(TubeKitInfo.Guid, "0.1.0")]` and `TubeMod.Register(this)` |
+| A BepInEx 5 plugin | A BepInEx 5 plugin with `[BepInDependency(TubeKitInfo.Guid, "1.0.0")]` and `TubeMod.Register(this)` |
 | Registering items and spawner entries from bundles (OtherLoader) | The Vendo module: `mod.Vendo.AddPackage`, `mod.Vendo.Add`, folders, and pictures |
 | An item spawner category or subcategory | A VendO folder: `VendoFolderRef.Game`, `OfGameItem`, or a folder of your own |
 | An item's prefab with its physical-object components | An `ItemSpec`, or an item in an item package, built with the game's own components |
 | An attachment and its mount sensor | `AttachmentSpec` with mounts by ID, and a mount trigger |
 | A wrist-menu panel or a mod settings panel (Sodalite) | A Settings page in the game's ConfiguR app: `mod.Settings.AddPage` |
 | Staged asset loading (Stratum, Deli) | `mod.Bundles.Load` for bundles built for H3VR2, and `mod.Tasks` for slow first-start work |
-| A custom sandbox map (Atlas) | The Levels module, for levels built in code. Converted first-game maps are not in 0.1 |
+| A custom sandbox map (Atlas) | The Levels module, for levels built in code. Converted first-game maps are not supported |
 | A MeatKit build of bundles and a plugin | TubeKit for Unity's TubeKit window, or TubeKit's project template with `tubekit.py build` and `tubekit.py package`. See [FROM_MEATKIT.md](FROM_MEATKIT.md) |
 | A Thunderstore package | The same zip layout, installed on RETUBED's Mods page |
 | Config entries in the first game's mod panel | The same `Config.Bind` entries. The Mods page edits them, and a Settings page shows them in the game |

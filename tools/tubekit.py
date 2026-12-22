@@ -101,10 +101,9 @@ def cmd_new(a):
     if a.retubed:
         data["retubed"] = os.path.abspath(a.retubed)
     if getattr(a, "sounds", False):
-        # a sound mod: items\sounds.json, read by TubeKit by itself, beside a folder for the sound files, shipped whole
-        from tk import VERSION as TK_VERSION
+        # a sound mod: items\sounds.json, read by TubeKit by itself, beside a folder for the sound files, shipped whole.
+        # The template's "tubekit", 1.0.0, already reads sounds.json
         data["items"] = "items"
-        data["tubekit"] = TK_VERSION
         os.makedirs(os.path.join(dest, "items", "sounds"), exist_ok=True)
         with open(os.path.join(dest, "items", "sounds.json"), "w", encoding="utf-8", newline="\n") as f:
             f.write('{\n  "format": "tubekit.sounds",\n  "version": 1,\n  "replace": [\n  ]\n}\n')

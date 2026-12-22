@@ -123,7 +123,7 @@ class PackageRefusals(unittest.TestCase):
         d = self.copy()
         p = Project.load(d)
         modbuild.build(p, self.r, release=True, tubekit=self.tk, say=lambda s: None)
-        self.edit_json(d, version="1.0.1")
+        self.edit_json(d, version="1.1.0")
         self.refused(d, "version 1.0.0", build=False)
 
     def test_no_tubekit_dependency(self):
@@ -138,8 +138,8 @@ class PackageRefusals(unittest.TestCase):
 
     def test_dependency_other_minimum(self):
         d = self.copy()
-        self.edit_source(d, "[BepInDependency(TubeKitInfo.Guid, ModInfo.TubeKit)]", '[BepInDependency(TubeKitInfo.Guid, "0.0.9")]')
-        self.refused(d, "asks for TubeKit 0.0.9")
+        self.edit_source(d, "[BepInDependency(TubeKitInfo.Guid, ModInfo.TubeKit)]", '[BepInDependency(TubeKitInfo.Guid, "0.9.0")]')
+        self.refused(d, "asks for TubeKit 0.9.0, tubekit.json says 1.0.0")
 
     def test_newer_than_built_against(self):
         d = self.copy()

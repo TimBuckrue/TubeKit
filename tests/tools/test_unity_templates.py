@@ -8,8 +8,8 @@ a rail light with a toggle) and two VendO buttons, one Sandbox Only and one show
 --release`, and `package` on it, with RETUBED's own compiler against TubeKit.dll and the game's assemblies. A second
 project has one item of each kind made from a template (tests\\templates\\mod\\items\\own: a round, a magazine, and a
 pistol, with a caliber and a magazine fit of the mod's own), and a third TubeKit's hand shapes test package
-(tests\\hands\\mod\\items: a shaped prop and a shaped pistol with a state of its own): their developer and release
-builds. This is the proof that the generated code compiles before it runs in the game, and that the release holds none
+(tests\\hands\\mod\\items: a shaped prop and a shaped pistol with a state of its own), and a fourth the glove test
+package (tests\\gloves\\mod\\items: three glove skins): their developer and release builds. This is the proof that the generated code compiles before it runs in the game, and that the release holds none
 of the test.
 
     set TUBEKIT_RETUBED=<RETUBED folder>    (see _env.py)
@@ -37,12 +37,14 @@ ITEMS = os.path.join(_env.ROOT, "tests", "items", "mod", "items")
 TEMPLATE_ITEMS = os.path.join(_env.ROOT, "tests", "templates", "mod", "items", "own")
 # a shaped prop and a shaped pistol on G17Gen3 with a TRIGGER_PRESS change of its own
 HAND_ITEMS = os.path.join(_env.ROOT, "tests", "hands", "mod", "items")
+# three glove skins on game gloves, with textures drawn in code
+GLOVE_ITEMS = os.path.join(_env.ROOT, "tests", "gloves", "mod", "items")
 # a package with one level made of Unity's shapes and no item, as TubeKit for Unity exports a scene (levels.json)
 LEVEL_ITEMS = os.path.join(_env.ROOT, "tests", "levels", "mod", "package")
 # ModSource: the templates and the files they are written to in src
 SOURCES = {"Plugin.cs.txt": "Plugin.cs", "SelfTestItems.cs.txt": "SelfTestItems.cs", "SelfTestGuns.cs.txt": "SelfTestGuns.cs",
            "SelfTestHands.cs.txt": "SelfTestHands.cs", "SelfTestLevels.cs.txt": "SelfTestLevels.cs",
-           "SelfTestButtons.cs.txt": "SelfTestButtons.cs"}
+           "SelfTestButtons.cs.txt": "SelfTestButtons.cs", "SelfTestGloves.cs.txt": "SelfTestGloves.cs"}
 SHAPED_GRIPS = "{{SHAPED_GRIPS}}"
 # TubeKit types of the parts new in 1.0.0: a generated plugin names them only for a mod with the part
 NEW_PART_TYPES = ("LevelPackage", "ModSounds", "SoundReplacement")
@@ -155,6 +157,8 @@ def parts_of(folder, grips, buttons=None):
         parts.add("levels")
     if any(it.get("kind") in ("round", "magazine", "firearm_from_template") for it in doc.get("items", [])):
         parts.add("guns")
+    if any(it.get("kind") == "gloves" for it in doc.get("items", [])):
+        parts.add("gloves")
     if grips:
         parts.add("hands")
     if buttons:
@@ -164,14 +168,14 @@ def parts_of(folder, grips, buttons=None):
 
 # the part each file of the suite is written for (ModBuild: only for a mod with the part)
 PART_FILES = {"SelfTestGuns.cs.txt": "guns", "SelfTestHands.cs.txt": "hands", "SelfTestLevels.cs.txt": "levels",
-              "SelfTestButtons.cs.txt": "buttons"}
+              "SelfTestButtons.cs.txt": "buttons", "SelfTestGloves.cs.txt": "gloves"}
 
 
 def sources_for(parts):
     return sorted(target for template, target in SOURCES.items() if PART_FILES.get(template, None) in (None, *parts))
 
 
-def write_project(folder, name, retubed, assembly=None, items=ITEMS, tubekit="0.1.0", buttons=None):
+def write_project(folder, name, retubed, assembly=None, items=ITEMS, tubekit="1.0.0", buttons=None):
     """what ModBuild.Prepare writes for a profile with generated code, items exported into items"""
     asm = assembly or plain_name(name)
     ns = code_name(asm)
@@ -204,7 +208,7 @@ class FillTest(unittest.TestCase):
                 + (["VENDO_BUTTONS"] if t == "Plugin.cs.txt" else [])
             self.assertEqual(sorted(set(re.findall(r"\{\{([A-Z_]+)\}\}", text))), want, t)
             for grips, buttons, parts in ((None, None, ()), (['new ShapedGrip("A", "B", HandSide.Right),'], BUTTONS,
-                                                             ("levels", "sounds", "guns", "hands", "buttons"))):
+                                                             ("levels", "sounds", "guns", "hands", "buttons", "gloves"))):
                 filled = fill(t, "RailKit", grips, buttons, parts)
                 self.assertNotIn("{{", filled)
                 self.assertNotIn("//#", filled)
@@ -259,6 +263,17 @@ class FillTest(unittest.TestCase):
         for call in ("Arms.MagazineFor", "Arms.RoundFor", "Arms.GunFor", "Arms.HasMode", "Arms.Capacity", "Arms.BaseVelocity",
                      "item.Round", "item.Magazine", "gun.Firearm"):
             self.assertIn(call, text)
+
+    def test_gloves_wear_and_check_both_hands(self):
+        """the gloves' test wears each glove in the right glove slot, checks the skin on both drawn hands, pictures them,
+        and reads no items.json. The items' suite calls it only for a mod with a glove"""
+        text = fill("SelfTestGloves.cs.txt", "RailKit", parts=("gloves",))
+        for word in ("JsonUtility", "items.json", "System.IO"):
+            self.assertNotIn(word, text)
+        for call in ("ItemFeatures.Gloves", "wearableSlots.gloveRight", "WearingGloves", "_BaseMap", "run.Picture("):
+            self.assertIn(call, text)
+        self.assertIn("GlovesEverything(items)", fill("SelfTestItems.cs.txt", "RailKit", parts=("gloves",)))
+        self.assertNotIn("GlovesEverything", fill("SelfTestItems.cs.txt", "RailKit", parts=("guns", "hands")))
 
     def test_levels_use_only_tubekit(self):
         """the levels' test calls TubeKit's API, and names the game only for the player and the VendO: no reading of levels.json"""
@@ -356,7 +371,7 @@ class GeneratedProjectTest(unittest.TestCase):
         self.assertEqual(info["configuration"], "Development")
         pl = info["plugins"][0]
         self.assertEqual((pl["guid"], pl["name"], pl["version"]), ("tester.railkit", "Rail Kit", "1.2.3"))
-        self.assertIn(["retubed.tubekit", "0.1.0"], pl["deps"])
+        self.assertIn(["retubed.tubekit", "1.0.0"], pl["deps"])
         self.assertIn(("RailKit", "RailKitPlugin"), info["types"])
         self.assertEqual(sorted(os.listdir(os.path.join(self.folder, "src"))), sources_for(("buttons",)))
         # a mod without levels or sounds names none of their types: it loads on a TubeKit without them
@@ -408,7 +423,7 @@ class GeneratedTemplateKindsTest(unittest.TestCase):
         os.environ["TUBEKIT_DLL"] = _env.tubekit_dll()
         _env.use_recomp()
         cls.folder = os.path.join(cls.tmp, "TubeKitBuild", "OwnCartridge")
-        write_project(cls.folder, "Own Cartridge", cls.r.root, items=TEMPLATE_ITEMS, tubekit="0.2.0")
+        write_project(cls.folder, "Own Cartridge", cls.r.root, items=TEMPLATE_ITEMS, tubekit="1.0.0")
         cls.p = Project.load(cls.folder)
 
     @classmethod
@@ -464,7 +479,7 @@ class GeneratedHandShapesTest(unittest.TestCase):
         os.environ["TUBEKIT_DLL"] = _env.tubekit_dll()
         _env.use_recomp()
         cls.folder = os.path.join(cls.tmp, "TubeKitBuild", "ShapedGrips")
-        write_project(cls.folder, "Shaped Grips", cls.r.root, items=HAND_ITEMS, tubekit="0.2.0")
+        write_project(cls.folder, "Shaped Grips", cls.r.root, items=HAND_ITEMS, tubekit="1.0.0")
         cls.p = Project.load(cls.folder)
 
     @classmethod
@@ -502,6 +517,56 @@ class GeneratedHandShapesTest(unittest.TestCase):
         self.assertEqual([t for t in info["types"] if t[1].split("/")[-1] in self.TEST_TYPES or "SelfTest" in t[1]], [], info["types"])
         self.assertEqual([t for t in info["typerefs"] if t[1].startswith("SelfTest") or t[1] in ("HandSide", "ItemFeatures")], [],
                          info["typerefs"])
+        self.assertEqual([n for n, _ in info["references"] if n.startswith("Footlong")], [], info["references"])
+
+
+@unittest.skipUnless(_env.READY, _env.WHY)
+class GeneratedGlovesTest(unittest.TestCase):
+    """a profile with three glove skins: the generated test wears each and checks both hands"""
+    TEST_TYPES = ("ItemsSuite",)
+
+    @classmethod
+    def setUpClass(cls):
+        cls.tmp, cls.cleanup = _env.temp("tk_unity_gen_gloves_")
+        cls.r = _env.retubed()
+        os.environ["TUBEKIT_DLL"] = _env.tubekit_dll()
+        _env.use_recomp()
+        cls.folder = os.path.join(cls.tmp, "TubeKitBuild", "GridGloves")
+        write_project(cls.folder, "Grid Gloves", cls.r.root, items=GLOVE_ITEMS, tubekit="1.1.0")
+        cls.p = Project.load(cls.folder)
+
+    @classmethod
+    def tearDownClass(cls):
+        cls.cleanup()
+
+    tool = GeneratedProjectTest.tool
+
+    def test_0_gloves_only(self):
+        with open(os.path.join(self.folder, "items", "items.json"), encoding="utf-8") as f:
+            doc = json.load(f)
+        self.assertEqual(sorted(i["kind"] for i in doc["items"]), ["gloves", "gloves", "gloves"])
+        self.assertEqual(sorted(os.listdir(os.path.join(self.folder, "src"))), sources_for(("gloves",)))
+
+    def test_1_developer_build(self):
+        self.assertEqual(self.p.problems(), [])
+        self.assertEqual(self.p.suites(), ["items"])
+        code, text = self.tool("build")
+        self.assertEqual(code, 0, text)
+        self.assertIn("(0 errors, 0 warnings", text)
+        info = dllmeta.read(self.p.dll(), self.r)
+        self.assertEqual(info["configuration"], "Development")
+        names = {t[1].split("/")[-1] for t in info["types"]}
+        for t in self.TEST_TYPES:
+            self.assertIn(t, names, info["types"])
+        self.assertTrue([t for t in info["typerefs"] if t[1] == "ItemFeatures"], info["typerefs"])
+
+    def test_2_release_build_holds_no_test(self):
+        code, text = self.tool("build", "--release")
+        self.assertEqual(code, 0, text)
+        self.assertIn("(0 errors, 0 warnings", text)
+        info = dllmeta.read(self.p.dll(release=True), self.r)
+        self.assertEqual(info["configuration"], "Release")
+        self.assertEqual([t for t in info["types"] if t[1].split("/")[-1] in self.TEST_TYPES or "SelfTest" in t[1]], [], info["types"])
         self.assertEqual([n for n, _ in info["references"] if n.startswith("Footlong")], [], info["references"])
 
 

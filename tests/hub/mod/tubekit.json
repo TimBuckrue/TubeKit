@@ -6,7 +6,7 @@
   "namespace": "TubeKit_Tests",
   "description": "TubeKit's own test mod for items in the Hub and the Facility. Developer use only.",
   "retubed": "C:\\RETUBED",
-  "tubekit": "0.4.0",
+  "tubekit": "1.0.0",
   "assembly": "TubeKitHubTest",
   "package": {"name": "TubeKit_Hub_Test", "files": []},
   "bundles": [],

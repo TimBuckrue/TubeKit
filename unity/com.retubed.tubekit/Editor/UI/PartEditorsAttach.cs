@@ -8,12 +8,12 @@ namespace TubeKit.Unity.Editor
 {
     internal static class AttachPartGui
     {
-        /// <summary>A message when the part's item is a round, a magazine, or a gun, which leave the part out.</summary>
+        /// <summary>A message when the part's item is a round, a magazine, a gun, or a glove, which leave the part out.</summary>
         internal static TubeKitItem RootOrMessage(Component part)
         {
             var root = PartGui.RootOrMessage(part);
             if (root != null && TemplateGhost.KindOf(root) != null)
-                EditorGUILayout.HelpBox("A round, a magazine, or a gun leaves this out. Lasers, sights, scopes, and mounts are for props and attachments.", MessageType.Warning);
+                EditorGUILayout.HelpBox("A round, a magazine, a gun, or a glove leaves this out. Lasers, sights, scopes, and mounts are for props and attachments.", MessageType.Warning);
             else if (root != null && root.gameObject == part.gameObject)
                 EditorGUILayout.HelpBox("This goes on a child node of the item, not on its root. Move it to a child.", MessageType.Error);
             return root;

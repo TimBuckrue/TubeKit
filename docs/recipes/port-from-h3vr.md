@@ -20,7 +20,7 @@ using BepInEx.Configuration;
 using TubeKit;
 
 [BepInPlugin("yourname.oldcrates", "Old Crates", "1.0.0")]
-[BepInDependency(TubeKitInfo.Guid, "0.1.0")]
+[BepInDependency(TubeKitInfo.Guid, "1.0.0")]
 public class OldCrates : BaseUnityPlugin
 {
     TubeMod mod;

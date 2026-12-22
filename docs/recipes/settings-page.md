@@ -16,7 +16,7 @@ using TubeKit;
 public enum LampColor { Warm, Neutral, Cold }
 
 [BepInPlugin("yourname.lampsettings", "Lamp Settings", "1.0.0")]
-[BepInDependency(TubeKitInfo.Guid, "0.1.0")]
+[BepInDependency(TubeKitInfo.Guid, "1.0.0")]
 public class LampSettings : BaseUnityPlugin
 {
     ConfigEntry<bool> lampOn;
@@ -87,8 +87,7 @@ after the game is closed.
 - **The wrist menu.** The page is also on the wrist menu's MODS tab, so the player changes it mid-run without a VendO.
   `SettingsPageOptions.OnWristMenu = false` keeps it off. See [wrist-menu.md](wrist-menu.md).
 - **Runs.** Rows work in Facility runs too. `row.AllowedIn = SettingsPlaces.Hub | SettingsPlaces.Sandbox` dims a row
-  there, on the VendO and on the wrist, where it says "Not during a run". `OnWristMenu` and `AllowedIn` need TubeKit
-  0.4.0 or newer, so a mod that sets them asks for 0.4.0 in `[BepInDependency]`.
+  there, on the VendO and on the wrist, where it says "Not during a run".
 - **Config upkeep.** `mod.Settings.MoveSection`, `RemoveOrphanedEntries`, `AdoptConfigFile`, and `RawValue` carry
   settings over when a mod renames its sections or its GUID.
 

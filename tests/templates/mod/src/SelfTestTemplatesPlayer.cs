@@ -8,7 +8,7 @@
 //                 G17 holding the mod magazine of mod rounds in the left, the mod magazine and a game magazine of mod
 //                 rounds in pockets of the worn belt (the quick belt), and the mod rifle in the player's own pocket
 //                 when it takes one
-//   game's part   the player's save names no mod ID and is byte for byte TubeKit 0.2.0's save of the same player, and
+//   game's part   the player's save names no mod ID and is byte for byte the game pass's save of the same player, and
 //                 its full form names the mod's items
 //   level change  to the Hub, keeping the player: everything is back where it was
 //   profile       the Hub's own write of the player: the game's file names no mod ID, TubeKit's file beside it applies
@@ -375,7 +375,7 @@ namespace TubeKitTemplatesTest
             now = player.SaveState(false);
             string a = now != null ? Json(now) : null, b = old != null ? Json(old) : null;
             R.Check("the player's save names no mod ID", a != null && ModIds(a).Count == 0, a == null ? "no save" : string.Join(", ", ModIds(a)));
-            R.Check("the player's save is byte for byte TubeKit 0.2.0's save of the same player", a != null && a == b, $"{a?.Length} and {b?.Length} characters");
+            R.Check("the player's save is byte for byte the game pass's save of the same player", a != null && a == b, $"{a?.Length} and {b?.Length} characters");
             var twin = TwinOf(now);
             string full = twin != null ? Json(twin) : null;
             var named = ModIds(full);

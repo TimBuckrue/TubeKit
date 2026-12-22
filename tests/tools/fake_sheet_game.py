@@ -41,7 +41,7 @@ def main():
         with open(src, encoding="utf-8") as f:
             kind = json.load(f)["kind"]
         sheets.append({"id": i, "kind": kind, "file": i + ".template.json"})
-    data = {"format": 1, "kind": "tubekit-template-sheets", "tubekit": "0.2.0", "retubed": "0.2.14", "game": "v200596",
+    data = {"format": 1, "kind": "tubekit-template-sheets", "tubekit": "1.0.0", "retubed": "0.2.14", "game": "v200596",
             "unity": "6000.3.3f1", "written": "2026-12-16T00:00:00Z", "asked": ids, "sheets": sheets,
             "problems": problems, "complete": mode != "cut"}
     with open(os.path.join(out, "templates.json"), "w", encoding="utf-8") as f:

@@ -151,17 +151,17 @@ namespace TubeKit.Unity.DevTests
         [TkTest]
         static void OlderTubeKitVersionWarned()
         {
-            // a prop with hand shapes is format 3, which TubeKit 0.2.0 reads first: an older TubeKit Version is warned about,
+            // a prop with hand shapes is format 3: a TubeKit Version older than hand shapes need is warned about,
             // and named for the hand shapes, not for rounds, magazines, or guns the mod does not have
             var root = Prop("ShapedOldProp", out var grip);
             grip.gameObject.AddComponent<TubeKitHandShapes>().FindOrAdd(HandShape.Main).right.SetJoint("index2", Bend(12f));
             var profile = ScriptableObject.CreateInstance<TubeKitModProfile>();
             try
             {
-                profile.tubeKitVersion = "0.1.0";
+                profile.tubeKitVersion = "0.9.0";
                 var r = Exp.Build(new ExportOptions { Profile = profile }, root);
                 T.Equal(3, r.Checked.Version, "version 3");
-                var w = Issues.Expect(r.Issues, IssueLevel.Warning, "hand shapes with TubeKit Version 0.1.0",
+                var w = Issues.Expect(r.Issues, IssueLevel.Warning, "hand shapes with TubeKit Version 0.9.0",
                                       "The mod has hand shapes, which need TubeKit " + ItemExporter.HandShapesVersion + " or newer.");
                 T.Equal("tubeKitVersion", w?.Path, "it is about the profile's TubeKit Version");
                 T.True(w != null && w.Message.Contains("Set TubeKit Version to " + ItemExporter.HandShapesVersion)
@@ -170,11 +170,11 @@ namespace TubeKit.Unity.DevTests
                 T.Equal(null, Issues.Find(Exp.Build(new ExportOptions { Profile = profile }, root).Issues, IssueLevel.Warning, "TubeKit Version"),
                         "no warning at " + ItemExporter.HandShapesVersion);
 
-                // a gun with hand shapes at 0.1.0: one warning that names both
+                // a gun with hand shapes at 0.9.0: one warning that names both
                 var gun = Pistol("ShapedOldGun");
                 Holder(gun, "_MainGrip").SetJoint(HandShape.Main, false, "ring2", Bend(10f));
-                profile.tubeKitVersion = "0.1.0";
-                Issues.Expect(Exp.Build(new ExportOptions { Profile = profile }, gun).Issues, IssueLevel.Warning, "a gun with hand shapes at 0.1.0",
+                profile.tubeKitVersion = "0.9.0";
+                Issues.Expect(Exp.Build(new ExportOptions { Profile = profile }, gun).Issues, IssueLevel.Warning, "a gun with hand shapes at 0.9.0",
                               "rounds, magazines, guns, or definitions, and hand shapes, which need TubeKit " + ItemExporter.TemplateKindsVersion);
             }
             finally

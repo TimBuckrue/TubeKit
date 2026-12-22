@@ -107,7 +107,9 @@ static class ModelHarness
         // format 6, a node's laser, sight, scope, or mount, or a mountType definition, which also needs minReader 6
         bool mountTypes = a.Definitions.Any(d => d.Kind == "mountType");
         bool v6 = mountTypes || a.Items.Any(i => i.Nodes.Any(n => n.Laser != null || n.Reflex != null || n.Scope != null || n.Mount != null));
-        int least = v6 ? 6 : v5 ? 5 : v4 ? 4 : a.Items.Any(i => i.HandShapes.Count > 0) ? 3 : v2 ? 2 : 1;
+        // format 7, a glove
+        bool v7 = a.Items.Any(i => i.Kind == "gloves");
+        int least = v7 ? 7 : v6 ? 6 : v5 ? 5 : v4 ? 4 : a.Items.Any(i => i.HandShapes.Count > 0) ? 3 : v2 ? 2 : 1;
         int minReader = mountTypes ? 6 : a.Definitions.Count > 0 ? 2 : 1;
         o.Append(",\"versionRight\":").Append(b.Version == least && b.MinReader == minReader ? "true" : "false");
         var c = PackageReader.Read(PackageWriter.ToJson(b), null);

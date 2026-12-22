@@ -17,7 +17,7 @@ their own. [Sell a prop or an attachment in the Hub](item-hub-facility.md) cover
 ## What you need
 
 - [A magazine](gun-magazine.md), done: the Rail Kit's **Magazine**, listed in the VendO.
-- TubeKit 0.4.0 or newer, installed on RETUBED's Mods page.
+- TubeKit 1.0.0 or newer, installed on RETUBED's Mods page.
 - The game closed.
 
 ## Steps
@@ -62,7 +62,7 @@ their own. [Sell a prop or an attachment in the Hub](item-hub-facility.md) cover
 7. Press **Check** in the TubeKit window.
 
    The Output says `Check: no errors or warnings.` When it warns `The mod has items in the Hub and the Facility, which
-   need TubeKit 0.4.0 or newer. ...`, set **TubeKit Version** in the window's **Mod** group to `0.4.0`, and press
+   need TubeKit 1.0.0 or newer. ...`, set **TubeKit Version** in the window's **Mod** group to `1.0.0`, and press
    **Check** again.
 
 ### Turn it on in your game, and buy it

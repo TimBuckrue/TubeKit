@@ -6,7 +6,7 @@
   "namespace": "TubeKit_Tests",
   "description": "TubeKit's own test mod for saves that name items that are not installed. Developer use only.",
   "retubed": "C:\\RETUBED",
-  "tubekit": "0.3.0",
+  "tubekit": "1.0.0",
   "assembly": "TubeKitSavesTest",
   "package": {"name": "TubeKit_Saves_Test", "files": []},
   "bundles": [],

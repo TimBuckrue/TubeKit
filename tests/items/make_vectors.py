@@ -220,7 +220,7 @@ def make_vectors():
     # a newer format: unknown kinds skipped, unknown fields ignored (the caliber no item uses: 2 warnings)
     newer = doc([cube_item("Box1", vendo=False),
                  {"id": "Thing", "kind": "hologram_v9", "name": "Thing"}],
-                mats, meshes, version=7, minReader=2, definitions=[{"kind": "caliber", "id": "x", "name": "X", "template": "RoundType_9x19mmParabellum",
+                mats, meshes, version=8, minReader=2, definitions=[{"kind": "caliber", "id": "x", "name": "X", "template": "RoundType_9x19mmParabellum",
                                                                     "futureDefinitionField": True}], futureField={"a": 1})
     newer["items"][0]["futureItemField"] = [1, 2, 3]
     vector("ok_newer_version", newer, ok(["Box1"], {"Thing": "kind"}, warnings=2), files)
@@ -251,7 +251,7 @@ def make_vectors():
     del nov["version"]
     vector("err_version_missing", nov, err("version"), files)
     vector("err_version_fraction", dict(base, version=1.5), err("version"), files)
-    vector("err_min_reader", dict(base, version=7, minReader=7), err("minReader"), files)
+    vector("err_min_reader", dict(base, version=8, minReader=8), err("minReader"), files)
     vector("err_items_not_list", dict(base, items={"a": 1}), err("items"), files)
     noitems = dict(base)
     del noitems["items"]
@@ -401,6 +401,7 @@ def make_vectors():
     make_step_rail_vectors()
     make_hub_vectors()
     make_part_vectors()
+    make_glove_vectors()
 
 
 # ---------------------------------------------------------------------------------------------- format 2: template items
@@ -1290,6 +1291,108 @@ def make_part_vectors():
         items.append(make(key))
         skipped[key] = path
     v6("part_mistakes", items, ok(["FineParts"], skipped), definitions=MOUNT_TYPES)
+
+
+# ---------------------------------------------------------------------------------------------- format 7: gloves
+GLOVE_TEMPLATE = "Gloves_Tactical_1"
+GLOVE_BASE, GLOVE_NORMAL, GLOVE_PACKED = "tex/glove.f45t", "tex/glove_n.f45t", "tex/glove_orm.f45t"
+
+
+def glove_files():
+    """the template files, and three made-up maps of a glove: a color map and two linear ones"""
+    files, meshes, mats = template_files()
+    return dict(files, **{GLOVE_BASE: texture([200, 40, 40, 255], size=8), GLOVE_NORMAL: texture([128, 128, 128, 128], linear=True, size=8),
+                          GLOVE_PACKED: texture([255, 120, 0, 255], linear=True, size=8)}), meshes, mats
+
+
+def glove_item(iid="TestGlove"):
+    """every field of a glove: its own maps, a tint, the normal map's strength, a pickup of its own, the VendO, and the Hub"""
+    return {"id": iid, "kind": "gloves", "name": "Test Grid Gloves", "mass": 0.2,
+            "nodes": [{"name": "Pickup", "mesh": 0, "materials": ["Gray"], "scale": [0.6, 0.3, 0.9],
+                       "colliders": [{"shape": "box", "size": [0.06, 0.03, 0.09]}]}],
+            "gloves": {"template": GLOVE_TEMPLATE,
+                       "material": {"base": GLOVE_BASE, "normal": GLOVE_NORMAL, "packed": GLOVE_PACKED, "color": [1, 0.9, 0.9], "normalScale": 0.8}},
+            "vendo": {"name": "Test Grid Gloves", "description": "Made-up gloves for TubeKit's tests."},
+            "hub": {"price": {"meat": 20}, "unlockLevel": 2}}
+
+
+def make_glove_vectors():
+    files, meshes, mats = glove_files()
+
+    def v7(name, items, expected, version=7):
+        vector(name, doc(items, mats, meshes, version=version), expected, files)
+
+    least = {"id": "PlainGlove", "kind": "gloves", "name": "Plain Gloves", "gloves": {"template": GLOVE_TEMPLATE, "material": {"base": GLOVE_BASE}}}
+    no_nodes = {"id": "EmptyNodes", "kind": "gloves", "name": "Empty Nodes", "nodes": [],
+                "gloves": {"template": "Tactical Gloves", "material": {"base": GLOVE_BASE, "color": [0.5, 0.5, 0.5, 1]}}}
+    v7("ok_gloves", [glove_item(), least, no_nodes], ok(["TestGlove", "PlainGlove", "EmptyNodes"]))
+    # in a package of version 6: skipped, the other kinds read
+    v7("gloves_in_version_6", [least, cube_item()], ok(["TestCube"], {"PlainGlove": "kind"}), version=6)
+    # each ignored with a warning, the item read: fields of format 1 a glove does not use, and material values it keeps
+    # its template's for
+    loud = glove_item("LoudGlove")
+    loud.update({"drag": 0.1, "grab": None, "toggles": [{"name": "T"}]})
+    loud["nodes"][0]["showWhen"] = "T"
+    loud["gloves"]["material"].update({"roughness": 0.2, "tiling": [2, 2], "emissionMap": GLOVE_BASE, "blend": "opaque"})
+    v7("glove_warnings", [loud], ok(["LoudGlove"], warnings=7))
+
+    def g(**c):
+        def f(iid):
+            it = glove_item(iid)
+            for k, val in c.items():
+                if val is _REMOVE:
+                    it["gloves"].pop(k)
+                else:
+                    it["gloves"][k] = val
+            return it
+        return f
+
+    def m(**c):
+        def f(iid):
+            it = glove_item(iid)
+            for k, val in c.items():
+                if val is _REMOVE:
+                    it["gloves"]["material"].pop(k)
+                else:
+                    it["gloves"]["material"][k] = val
+            return it
+        return f
+
+    def top(**c):
+        def f(iid):
+            it = glove_item(iid)
+            for k, val in c.items():
+                if val is _REMOVE:
+                    it.pop(k)
+                else:
+                    it[k] = val
+            return it
+        return f
+    cases = [
+        ("NoGloves", top(gloves=_REMOVE), "gloves"),
+        ("GlovesNotObject", top(gloves="Gloves_Tactical_1"), "gloves"),
+        ("NoTemplate", g(template=_REMOVE), "gloves.template"),
+        ("TemplateEmpty", g(template=""), "gloves.template"),
+        ("TemplateNumber", g(template=7), "gloves.template"),
+        ("NoMaterial", g(material=_REMOVE), "gloves.material"),
+        ("MaterialNotObject", g(material="Gray"), "gloves.material"),
+        ("NoBase", m(base=_REMOVE), "gloves.material.base"),
+        ("BasePng", m(base="tex/glove.png"), "gloves.material.base"),
+        ("BaseOutside", m(base="../glove.f45t"), "gloves.material.base"),
+        ("BaseMissing", m(base="tex/none.f45t"), "gloves.material.base"),
+        ("NormalMissing", m(normal="tex/none_n.f45t"), "gloves.material.normal"),
+        ("PackedNotText", m(packed=5), "gloves.material.packed"),
+        ("ColorShort", m(color=[1, 1]), "gloves.material.color"),
+        ("ColorOverOne", m(color=[1, 2, 1]), "gloves.material.color"),
+        ("NormalScaleText", m(normalScale="strong"), "gloves.material.normalScale"),
+        ("NodesNotList", top(nodes={"name": "Pickup"}), "nodes"),
+        ("NoName", top(name=_REMOVE), "name"),
+    ]
+    items, skipped = [glove_item("FineGlove")], {}
+    for key, make, path in cases:
+        items.append(make(key))
+        skipped[key] = path
+    v7("glove_mistakes", items, ok(["FineGlove"], skipped))
 
 
 # ---------------------------------------------------------------------------------------------- materials and sounds

@@ -32,7 +32,7 @@ Example:
 
 ```csharp
 [BepInPlugin("yourname.mymod", "My Mod", "1.0.0")]
-[BepInDependency(TubeKitInfo.Guid, "0.1.0")]
+[BepInDependency(TubeKitInfo.Guid, "1.0.0")]
 public class MyMod : BaseUnityPlugin
 {
     void Awake()
@@ -464,7 +464,7 @@ public static class TubeKitInfo
 
 The identity of this TubeKit build: its plugin ID, its version, and the game and RETUBED builds it was made for.
 
-A mod states the TubeKit it needs with `[BepInDependency(TubeKitInfo.Guid, "0.1.0")]`. BepInEx then refuses to load the mod when TubeKit is missing or older, and the Mods page shows why.
+A mod states the TubeKit it needs with `[BepInDependency(TubeKitInfo.Guid, "1.0.0")]`. BepInEx then refuses to load the mod when TubeKit is missing or older, and the Mods page shows why.
 
 | Member | What it does |
 | --- | --- |
@@ -519,7 +519,7 @@ TubeKit's display name on the Mods page and in the log.
 Field.
 
 ```csharp
-public const string Version = "1.0.0";
+public const string Version = "1.1.0";
 ```
 
 This TubeKit's version, in semantic version form.
@@ -1135,7 +1135,7 @@ Sandbox levels in the Hub's panel.
 Field.
 
 ```csharp
-public const string NotYet = "not implemented yet in TubeKit 1.0.0";
+public const string NotYet = "not implemented yet in TubeKit 1.1.0";
 ```
 
 The reason a module of this build has before it is written.

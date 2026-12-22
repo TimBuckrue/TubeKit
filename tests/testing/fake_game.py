@@ -33,7 +33,7 @@ def results(request, checks, complete=True, end="finished"):
     return {
         "format": 1, "kind": "tubekit-selftest", "request": request,
         "mod": {"guid": guid, "name": "Fake", "version": "1.0.0", "suites": [suite]}, "suite": suite,
-        "tubekit": "0.1.0", "retubed": "0.2.14", "game": "v200596", "unity": "6000.3.3f1",
+        "tubekit": "1.0.0", "retubed": "0.2.14", "game": "v200596", "unity": "6000.3.3f1",
         "started": "2026-12-15T00:00:00Z", "ended": "2026-12-15T00:01:00Z" if complete else None,
         "seconds": 60.0, "suite_seconds": 50.0, "passed": len(checks) - failed, "failed": failed,
         "exit": (1 if failed else 0) if complete else -1, "end": end if complete else "running",
@@ -71,11 +71,11 @@ def main():
         os.replace(path + ".tmp", path)
 
     if mode != "early":
-        log("[Info   :   BepInEx] Loading [TubeKit 0.1.0]" if mode != "no-tubekit" else "[Info   :   BepInEx] Chainloader ready")
+        log("[Info   :   BepInEx] Loading [TubeKit 1.0.0]" if mode != "no-tubekit" else "[Info   :   BepInEx] Chainloader ready")
         if mode != "no-tubekit":
             log(f"[Info   :   TubeKit] self-test armed: {request}")
     if listing:
-        data = {"format": 1, "kind": "tubekit-content", "tubekit": "0.1.0", "retubed": "0.2.14", "game": "v200596",
+        data = {"format": 1, "kind": "tubekit-content", "tubekit": "1.0.0", "retubed": "0.2.14", "game": "v200596",
                 "unity": "6000.3.3f1", "written": "2026-12-16T00:00:00Z",
                 "kinds": {"items": [{"id": "extref://footlong.base/Item/Laser_Nstar", "name": "Laser_Nstar", "source": "game"},
                                     {"id": "extref://yourname.mymod/Item/Light", "name": "Light", "source": "mod: My Mod"}],

@@ -322,6 +322,11 @@ namespace TubeKit.Unity.Editor
                     foreach (var p in Reticles(n))
                         if (!texAsset.ContainsKey(p))
                             texAsset[p] = Sub("Textures") + "/" + Unique(SafeName(Path.GetFileNameWithoutExtension(p)), names) + ".f45t";
+            // format 7: a glove's maps
+            foreach (var it in items)
+                foreach (var p in GloveMaps(it))
+                    if (!texAsset.ContainsKey(p))
+                        texAsset[p] = Sub("Textures") + "/" + Unique(SafeName(Path.GetFileNameWithoutExtension(p)), names) + ".f45t";
             names.Clear();
             foreach (var m in doc.Materials)
             {
@@ -348,6 +353,15 @@ namespace TubeKit.Unity.Editor
         }
 
         internal static string[] Slots(PkgMaterial m) => new[] { m.Base, m.Normal, m.Packed, m.EmissionMap };
+
+        /// <summary>format 7: the map files a glove names, in the order base, normal, packed</summary>
+        internal static List<string> GloveMaps(PkgItem it)
+        {
+            var list = new List<string>();
+            if (it?.Gloves == null) return list;
+            foreach (var p in new[] { it.Gloves.Base, it.Gloves.Normal, it.Gloves.Packed }) if (!string.IsNullOrEmpty(p)) list.Add(p);
+            return list;
+        }
 
         /// <summary>format 6: the reticle files a node's sight or scope names</summary>
         internal static List<string> Reticles(PkgNode n)
@@ -594,6 +608,9 @@ namespace TubeKit.Unity.Editor
                 foreach (var r in Reticles(node))
                     if (texBroken.TryGetValue(r, out var rw)) return p + "." + (node.Reflex != null ? "reflex" : "scope") + ".reticle: " + rw + ".";
             }
+            if (it.Gloves != null)
+                foreach (var kv in new[] { new KeyValuePair<string, string>("base", it.Gloves.Base), new KeyValuePair<string, string>("normal", it.Gloves.Normal), new KeyValuePair<string, string>("packed", it.Gloves.Packed) })
+                    if (kv.Value != null && texBroken.TryGetValue(kv.Value, out var gw)) return "gloves.material." + kv.Key + ": " + gw + ".";
             foreach (var kv in it.Sounds)
                 if (soundBroken.TryGetValue(kv.Value, out var sw)) return "sounds." + kv.Key + ": " + sw + ".";
             for (int k = 0; k < it.Toggles.Count; k++)

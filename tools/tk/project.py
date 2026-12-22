@@ -10,7 +10,7 @@
                                          author
       "description": "What it does.",
       "retubed": "C:\\RETUBED",          the RETUBED folder to build against and install into
-      "tubekit": "0.1.0",                the oldest TubeKit the mod works with
+      "tubekit": "1.0.0",                the oldest TubeKit the mod works with
       "assembly": "MyMod",               the DLL's name (default: the name without spaces)
       "package": {"name": "My_Mod", "files": ["README.md", "LICENSE"]},   files for the zip only, in their folders:
                                          build --install does not install them
@@ -202,7 +202,7 @@ class Project:
             out.append('tubekit.json: "namespace" (by default the author) must be letters, digits, and underscores, '
                        'such as "yourname". It is the first part of the zip\'s name.')
         if not self.tubekit or not VERSION_RX.match(str(self.tubekit)):
-            out.append('tubekit.json: "tubekit" must be the oldest TubeKit version the mod needs, such as "0.1.0".')
+            out.append('tubekit.json: "tubekit" must be the oldest TubeKit version the mod needs, such as "1.0.0".')
         if not re.match(r"^[A-Za-z_][A-Za-z0-9_.]*$", self.assembly):
             out.append('tubekit.json: "assembly" must be letters, digits, dots, and underscores.')
         if not NAME_PART.match(self.package_name):

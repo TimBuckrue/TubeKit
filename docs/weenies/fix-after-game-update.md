@@ -10,7 +10,7 @@ every other part, runs on.
 ## What players see
 
 - `LogOutput.log` has TubeKit's line that it was made for another build, such as
-  `TubeKit 1.0.0 was made for game build v200599. This is v200612. Features that do not fit report themselves unavailable.`
+  `TubeKit 1.1.0 was made for game build v200599. This is v200612. Features that do not fit report themselves unavailable.`
 - A part that does not fit is off, with its reason in the log. A mod that needs it goes without it: its items, its
   settings page, or its level are missing, and the mod's own line says so.
 - Nothing is lost. Once TubeKit and RETUBED fit the new build, the mod works again, with the player's settings.

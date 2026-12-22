@@ -145,7 +145,7 @@ namespace TubeKit.Unity.DevTests
             Issues.Expect(ModBuild.Check(p), IssueLevel.Error, "a volume range upside down", "Volume");
             p.soundReplacements[0].volume = Vector2.one;
 
-            p.tubeKitVersion = "0.4.0";
+            p.tubeKitVersion = "0.9.0";
             Issues.Expect(ModBuild.Check(p), IssueLevel.Warning, "an older TubeKit Version", "Sound replacements need TubeKit " + SoundExport.SoundsVersion);
         }
 

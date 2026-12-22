@@ -14,7 +14,7 @@ using TubeKit;
 using UnityEngine;
 
 [BepInPlugin("yourname.skybox", "Sky Box", "1.0.0")]
-[BepInDependency(TubeKitInfo.Guid, "0.1.0")]
+[BepInDependency(TubeKitInfo.Guid, "1.0.0")]
 public class SkyBox : BaseUnityPlugin
 {
     TubeMod mod;

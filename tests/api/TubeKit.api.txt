@@ -299,6 +299,7 @@ TubeKit.ItemCollider | property string Surface { get; set }
 TubeKit.ItemCollider | sealed class
 TubeKit.ItemFeatures | field public static readonly TubeKit.Feature Firearms
 TubeKit.ItemFeatures | field public static readonly TubeKit.Feature Foregrips
+TubeKit.ItemFeatures | field public static readonly TubeKit.Feature Gloves
 TubeKit.ItemFeatures | field public static readonly TubeKit.Feature Hands
 TubeKit.ItemFeatures | field public static readonly TubeKit.Feature Lasers
 TubeKit.ItemFeatures | field public static readonly TubeKit.Feature Magazines
@@ -310,6 +311,7 @@ TubeKit.ItemFeatures | static class
 TubeKit.ItemKind | enum
 TubeKit.ItemKind | value Attachment = 1
 TubeKit.ItemKind | value FirearmFromTemplate = 2
+TubeKit.ItemKind | value Gloves = 5
 TubeKit.ItemKind | value Magazine = 4
 TubeKit.ItemKind | value Prop = 0
 TubeKit.ItemKind | value Round = 3
@@ -690,6 +692,13 @@ TubeKit.MountTypes | static class
 TubeKit.PackageFirearm | property System.Collections.Generic.IReadOnlyList<string> Calibers { get }
 TubeKit.PackageFirearm | property System.Collections.Generic.IReadOnlyList<string> Fits { get }
 TubeKit.PackageFirearm | sealed class
+TubeKit.PackageGloves | property UnityEngine.Color? Color { get }
+TubeKit.PackageGloves | property float? NormalScale { get }
+TubeKit.PackageGloves | property string BaseMap { get }
+TubeKit.PackageGloves | property string NormalMap { get }
+TubeKit.PackageGloves | property string PackedMap { get }
+TubeKit.PackageGloves | property string Template { get }
+TubeKit.PackageGloves | sealed class
 TubeKit.PackageHand | property System.Collections.Generic.IReadOnlyDictionary<string, UnityEngine.Quaternion> Joints { get }
 TubeKit.PackageHand | property UnityEngine.Quaternion? WristTurn { get }
 TubeKit.PackageHand | property UnityEngine.Vector3? WristMove { get }
@@ -705,6 +714,7 @@ TubeKit.PackageItem | method TubeKit.ItemSpec Spec()
 TubeKit.PackageItem | property System.Collections.Generic.IReadOnlyList<TubeKit.PackageHandShape> HandShapes { get }
 TubeKit.PackageItem | property TubeKit.ItemKind Kind { get }
 TubeKit.PackageItem | property TubeKit.PackageFirearm Firearm { get }
+TubeKit.PackageItem | property TubeKit.PackageGloves Gloves { get }
 TubeKit.PackageItem | property TubeKit.PackageMagazine Magazine { get }
 TubeKit.PackageItem | property TubeKit.PackageRound Round { get }
 TubeKit.PackageItem | property TubeKit.VendoItemDefinition Vendo { get }
@@ -1017,7 +1027,7 @@ TubeKit.TextureImportOptions | ctor TextureImportOptions()
 TubeKit.TextureImportOptions | property bool FollowTextureQuality { get; set }
 TubeKit.TextureImportOptions | property bool Readable { get; set }
 TubeKit.TextureImportOptions | sealed class
-TubeKit.TubeFeatures | field public const string NotYet = "not implemented yet in TubeKit 1.0.0"
+TubeKit.TubeFeatures | field public const string NotYet = "not implemented yet in TubeKit 1.1.0"
 TubeKit.TubeFeatures | field public static readonly TubeKit.Feature Bundles
 TubeKit.TubeFeatures | field public static readonly TubeKit.Feature Campaigns
 TubeKit.TubeFeatures | field public static readonly TubeKit.Feature Content
@@ -1053,7 +1063,7 @@ TubeKit.TubeKitInfo | field public const string BuiltForGameBuild = "v200599"
 TubeKit.TubeKitInfo | field public const string Guid = "retubed.tubekit"
 TubeKit.TubeKitInfo | field public const string MinRetubed = "0.2.15"
 TubeKit.TubeKitInfo | field public const string Name = "TubeKit"
-TubeKit.TubeKitInfo | field public const string Version = "1.0.0"
+TubeKit.TubeKitInfo | field public const string Version = "1.1.0"
 TubeKit.TubeKitInfo | static class
 TubeKit.TubeKitPlugin | ctor TubeKitPlugin()
 TubeKit.TubeKitPlugin | sealed class : BepInEx.BaseUnityPlugin

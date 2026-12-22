@@ -1,7 +1,7 @@
 {
  "format": "tubekit.hand",
  "version": 1,
- "tubekit": "0.3.0",
+ "tubekit": "1.0.0",
  "retubed": "0.2.15",
  "game": "v000000",
  "unity": "6000.3.3f1",

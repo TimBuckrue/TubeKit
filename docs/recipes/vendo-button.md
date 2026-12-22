@@ -16,7 +16,7 @@ using TubeKit;
 using UnityEngine;
 
 [BepInPlugin("yourname.targets", "Targets", "1.0.0")]
-[BepInDependency(TubeKitInfo.Guid, "0.3.0")]
+[BepInDependency(TubeKitInfo.Guid, "1.0.0")]
 public class Targets : BaseUnityPlugin
 {
     TubeMod mod;

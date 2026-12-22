@@ -1,4 +1,4 @@
-"""The reference validator of TubeKit's item package format, versions 1 to 6 (docs\\ITEM_PACKAGE.md).
+"""The reference validator of TubeKit's item package format, versions 1 to 7 (docs\\ITEM_PACKAGE.md).
 
 It follows src\\Items\\Backend\\PackageReader.cs rule by rule and writes the same messages, so a converter can check a
 package exactly as TubeKit will read it. tests\\items\\test_items.py runs both on the same vectors and fails when they
@@ -22,11 +22,16 @@ import re
 import sys
 
 FORMAT_NAME = "tubekit.items"
-READER_VERSION = 6
+READER_VERSION = 7
 MESH_FILE = "meshes.bin"
 NOT_SUPPORTED = "This kind is not supported by this TubeKit version."
-KINDS = ["prop", "attachment", "round", "magazine", "firearm_from_template"]
-TEMPLATE_KINDS = ["round", "magazine", "firearm_from_template"]
+KINDS = ["prop", "attachment", "round", "magazine", "firearm_from_template", "gloves"]
+# format 2's kinds made from a game item of the same kind, and format 7's glove
+TEMPLATE_KINDS = ["round", "magazine", "firearm_from_template", "gloves"]
+GLOVES_KIND = "gloves"
+GLOVES_VERSION = 7
+GLOVE_MATERIAL_FIELDS = ["base", "normal", "packed", "color", "normalScale"]
+GLOVE_MATERIAL_IGNORED = ["emissionMap", "roughness", "metal", "emission", "cutout", "twoSided", "blend", "tiling", "offset"]
 RESERVED_KINDS = []
 DEFINITION_KINDS = ["caliber", "magazineFit", "mountType"]
 PART_ROLES = ["frame", "slide", "bolt", "barrel", "trigger", "hammer", "safety", "selector", "slideStop", "magazineCatch",
@@ -380,6 +385,9 @@ def _item(doc, v, index, file_size):
         return None
     attachment = kv == "attachment"
     template = kv in TEMPLATE_KINDS
+    gloves = kv == GLOVES_KIND
+    if gloves and doc["version"] < GLOVES_VERSION:
+        raise Mistake("kind", 'the kind gloves needs "version": %d or more.' % GLOVES_VERSION)
     if template and doc["version"] < 2:
         raise Mistake("kind", 'the kind ' + kv + ' needs "version": 2 or more.')
     it["contentId"] = _opt_content_id(v, "contentId", "contentId")
@@ -388,7 +396,7 @@ def _item(doc, v, index, file_size):
     it["mass"] = _opt_num(v, "mass", "mass", 0.0, None, 1.0, True)
     it["recoilMass"] = None
     it["drag"], it["angularDrag"], it["gravity"], it["kinematic"] = 0.0, 0.05, True, False
-    it["round"] = it["magazine"] = it["firearm"] = None
+    it["round"] = it["magazine"] = it["firearm"] = it["gloves"] = None
     if template:
         # the template supplies these: each one given is ignored with a warning
         for key in TEMPLATE_IGNORED:
@@ -420,8 +428,9 @@ def _item(doc, v, index, file_size):
         t["soundOff"] = _toggle_sound(doc, tv, "soundOff", p + ".soundOff")
         it["toggles"].append(t)
 
-    nodes = _req_list(v, "nodes", "nodes")
-    if not nodes:
+    # nodes: a glove may have none (the template's pickup object as it is)
+    nodes = _opt_list(v, "nodes", "nodes") if gloves else _req_list(v, "nodes", "nodes")
+    if not nodes and not gloves:
         raise Mistake("nodes", "must have at least one node.")
     names = set()
     it["nodes"] = []
@@ -515,6 +524,8 @@ def _item(doc, v, index, file_size):
         it["magazine"] = _magazine(doc, v, it, names)
     elif kv == "firearm_from_template":
         it["firearm"] = _firearm(doc, v, it, names)
+    elif gloves:
+        it["gloves"] = _gloves(doc, v, it, file_size)
 
     # hand shapes (format 3)
     it["handShapes"] = []
@@ -791,7 +802,37 @@ def _default_vendo_type(kind):
 
 def _unused(kind):
     """the warning's text for a field a template kind does not use"""
+    if kind == GLOVES_KIND:
+        return "a glove does not use it, so it was ignored."
     return "format 2 does not use it on a " + kind + ", so it was ignored."
+
+
+# ---------------------------------------------------------------------------------------------- format 7: gloves
+def _gloves(doc, v, it, file_size):
+    """a glove skin: the template, a game glove by its ID, and the material's maps and values that replace the
+    template's. A value left out is the template's (None). A map's file that is missing skips the item"""
+    gv = v.get("gloves")
+    if gv is None:
+        raise Mistake("gloves", "is required for a glove.")
+    _obj(gv, "gloves")
+    g = {"template": _req_text(gv, "template", "gloves.template")}
+    mv = _need(gv, "material", "gloves.material")
+    _obj(mv, "gloves.material")
+    g["base"] = _opt_path(mv, "base", "gloves.material.base", ".f45t")
+    if g["base"] is None:
+        raise Mistake("gloves.material.base", "is required.")
+    g["normal"] = _opt_path(mv, "normal", "gloves.material.normal", ".f45t")
+    g["packed"] = _opt_path(mv, "packed", "gloves.material.packed", ".f45t")
+    g["color"] = _color_value(mv["color"], "gloves.material.color", 1.0) if mv.get("color") is not None else None
+    g["normalScale"] = _opt_num_n(mv, "normalScale", "gloves.material.normalScale", None, None, False)
+    if file_size is not None:
+        for key in ("base", "normal", "packed"):
+            if g[key] is not None and file_size(g[key]) < 0:
+                raise Mistake("gloves.material." + key, "the file " + g[key] + " is missing.")
+    for key in GLOVE_MATERIAL_IGNORED:
+        if mv.get(key) is not None:
+            doc["warnings"].append(it["id"] + ": gloves.material." + key + ": a glove keeps its template's, so it was ignored.")
+    return g
 
 
 # ---------------------------------------------------------------------------------------------- format 2: rounds

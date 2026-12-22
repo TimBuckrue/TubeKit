@@ -1,0 +1,56 @@
+{
+  "format": "tubekit.items",
+  "version": 7,
+  "minReader": 1,
+  "producer": "make_package.py",
+  "source": "made up for TubeKit's in-game glove tests",
+  "items": [
+    {
+      "id": "TestGridGloves",
+      "kind": "gloves",
+      "name": "Test Grid Gloves",
+      "gloves": {
+        "template": "Gloves_Tactical_1",
+        "material": {
+          "base": "tex/grid.f45t"
+        }
+      },
+      "vendo": {
+        "description": "Made-up gloves for TubeKit's tests: a grid of four colors."
+      }
+    },
+    {
+      "id": "TestStripeGloves",
+      "kind": "gloves",
+      "name": "Test Stripe Gloves",
+      "gloves": {
+        "template": "Gloves_Utility_1",
+        "material": {
+          "base": "tex/stripes.f45t",
+          "color": [
+            1,
+            1,
+            1
+          ]
+        }
+      },
+      "vendo": {
+        "description": "Made-up gloves for TubeKit's tests: stripes of two colors."
+      }
+    },
+    {
+      "id": "TestCamoGridGloves",
+      "kind": "gloves",
+      "name": "Test Camo Grid Gloves",
+      "gloves": {
+        "template": "Gloves_Camo_1",
+        "material": {
+          "base": "tex/grid.f45t"
+        }
+      },
+      "vendo": {
+        "description": "Made-up gloves for TubeKit's tests: the grid on a camouflage glove's mesh."
+      }
+    }
+  ]
+}

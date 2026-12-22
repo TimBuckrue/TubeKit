@@ -1,5 +1,5 @@
 // The template kinds' item definitions: for each package item of kind
-// round, magazine, or firearm_from_template, the mod's own ItemDef, made fresh with the template's properties copied one
+// round, magazine, firearm_from_template, or gloves, the mod's own ItemDef, made fresh with the template's properties copied one
 // by one and changed from the data, every reference it holds checked, and all of them registered together with one
 // rebuild of the game's item database. Again at each content initialization.
 //
@@ -42,8 +42,9 @@ namespace TubeKit.Backend
         /// <summary>the prefab check: 0 not started, 1 running, 2 passed, 3 failed (Why says why)</summary>
         internal int Probe;
         // rounds
-        internal GameObject RoundPrefab;
-        internal object RoundHandle;      // ObjectHandle<GameObject> of the template's prefab, kept for the session
+        // and gloves: the prefab of the session (a round's prefab, a glove's worn prefab) and its content entry
+        internal GameObject SessionPrefab;
+        internal object PrefabHandle;     // ObjectHandle<GameObject> of the template's prefab it copies, kept for the session
         internal string Guid;
         internal object LoadData;
         internal bool Skinned;
@@ -57,7 +58,7 @@ namespace TubeKit.Backend
 
         internal string Name => Data?.Name ?? Pi?.Id ?? "an item";
         internal string ContentId => Pi.ContentId;
-        internal string What => $"{Pi.Id} ({Kind switch { ItemKind.Round => "round", ItemKind.Magazine => "magazine", _ => "gun" }} on {Asked})";
+        internal string What => $"{Pi.Id} ({Kind switch { ItemKind.Round => "round", ItemKind.Magazine => "magazine", ItemKind.Gloves => "gloves", _ => "gun" }} on {Asked})";
         internal bool Usable => Why == null && Def != null && InTables;
     }
 
@@ -90,7 +91,7 @@ namespace TubeKit.Backend
             lock (gate) return all.ToArray();
         }
 
-        /// <summary>a magazine or gun the game asks to spawn by its definition: TubeKit makes the copy</summary>
+        /// <summary>a magazine, gun, or glove the game asks to spawn by its definition: TubeKit makes the copy</summary>
         internal static TemplateItem SpawnedByCopy(ItemDef def)
         {
             var t = Of(def);
@@ -100,7 +101,8 @@ namespace TubeKit.Backend
         internal static bool IsRound(ItemDef def) => Of(def)?.Kind == ItemKind.Round;
 
         internal static Feature FeatureOf(ItemKind kind) =>
-            kind == ItemKind.Round ? ItemFeatures.Rounds : kind == ItemKind.Magazine ? ItemFeatures.Magazines : ItemFeatures.Firearms;
+            kind == ItemKind.Round ? ItemFeatures.Rounds : kind == ItemKind.Magazine ? ItemFeatures.Magazines
+            : kind == ItemKind.Gloves ? ItemFeatures.Gloves : ItemFeatures.Firearms;
 
         /// <summary>null when the item can be built now, else why not</summary>
         internal static string Problem(TemplateItem t)
@@ -113,6 +115,7 @@ namespace TubeKit.Backend
             if (t.Why != null) return t.Why;
             if (!Lifecycle.ContentUp) return "the game's content system is not up yet";
             if (t.Def == null || !t.InTables) return "its definition is not registered yet";
+            if (t.Kind == ItemKind.Gloves && !t.Skinned) return "its skin is not made yet" + (t.SkinWhy != null ? " (" + t.SkinWhy + ")" : "");
             return null;
         }
 
@@ -124,7 +127,7 @@ namespace TubeKit.Backend
             var t = new TemplateItem
             {
                 Mod = mod, Pi = pi, Data = d, Kind = pi.Kind,
-                Asked = d.Round?.Template ?? d.Magazine?.Template ?? d.Firearm?.Template ?? "",
+                Asked = d.Round?.Template ?? d.Magazine?.Template ?? d.Firearm?.Template ?? d.Gloves?.Template ?? "",
             };
             lock (gate) all.Add(t);
             RequestApply();
@@ -141,6 +144,7 @@ namespace TubeKit.Backend
             hooked = true;
             Lifecycle.WhenContentReady(null, "TubeKit's template items", () => { if (!Batched) ApplyOwn(); });
             Lifecycle.SceneLoaded += _ => Safe.Run(null, "drawing the mods' rounds", RoundTemplates.SkinAll);
+            Lifecycle.SceneLoaded += _ => Safe.Run(null, "drawing the mods' gloves", GloveTemplates.SkinAll);
         }
 
         internal static void RequestApply()
@@ -227,6 +231,11 @@ namespace TubeKit.Backend
                 {
                     RoundTemplates.PutEntry(t);
                     if (!t.Skinned) RoundTemplates.Skin(t);
+                }
+                else if (t.Kind == ItemKind.Gloves)
+                {
+                    RoundTemplates.PutEntry(t);
+                    if (!t.Skinned) GloveTemplates.Skin(t, 0);
                 }
             }
             // 3. each definition, when every reference it holds resolves
@@ -362,6 +371,7 @@ namespace TubeKit.Backend
             {
                 case ItemKind.Round: RoundTemplates.Define(t, def); break;
                 case ItemKind.Magazine: MagazineTemplates.Define(t, def); break;
+                case ItemKind.Gloves: GloveTemplates.Define(t, def); break;
                 default: FirearmTemplates.Define(t, def); break;
             }
             t.Def = def;
@@ -388,6 +398,8 @@ namespace TubeKit.Backend
                     if (ct == null || ct.ToString() != "Magazine")
                         return asked + " is a " + ct + ", not a magazine. Choose a box magazine as the template";
                     return null;
+                case ItemKind.Gloves:
+                    return GloveTemplates.NotAGlove(tpl, asked);
                 default:
                     if (!tpl.TryGetProperty<ItemFirearmDef>(out var fd) || fd == null) return asked + " is not a gun";
                     return null;
@@ -425,8 +437,10 @@ namespace TubeKit.Backend
                 sp.hideFlags = HideFlags.DontUnloadUnusedAsset;
             }
             ContentTables.SetField(sp, "_itemName", d.Vendo?.Name ?? d.Name ?? t.Pi.Id);
-            ContentTables.SetField(sp, "_itemType", t.Kind == ItemKind.Round ? ItemSpawnerDef.ItemType.Round
-                                                    : t.Kind == ItemKind.Magazine ? ItemSpawnerDef.ItemType.RoundContainer : ItemSpawnerDef.ItemType.Firearm);
+            // a glove keeps its template's type
+            if (t.Kind != ItemKind.Gloves)
+                ContentTables.SetField(sp, "_itemType", t.Kind == ItemKind.Round ? ItemSpawnerDef.ItemType.Round
+                                                        : t.Kind == ItemKind.Magazine ? ItemSpawnerDef.ItemType.RoundContainer : ItemSpawnerDef.ItemType.Firearm);
             ContentTables.SetField(sp, "_description", d.Vendo?.Description ?? "");
             ContentTables.SetField(sp, "_spriteRef", ContentTables.EmptyReference<InternalReference<Sprite>>());
             ContentTables.SetField(sp, "_folders", new ExternalReference<ItemSpawnerFolder>[0]);

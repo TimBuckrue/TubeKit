@@ -1,0 +1,10 @@
+{
+  "package": "ok",
+  "items": [
+    "TestGlove",
+    "PlainGlove",
+    "EmptyNodes"
+  ],
+  "skipped": {},
+  "warnings": 0
+}

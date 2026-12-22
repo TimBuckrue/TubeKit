@@ -9,7 +9,7 @@ static class SessionDriver
     static int Main(string[] args)
     {
         string outFolder = args[0];
-        var s = new SelfTestSession("tester.mod:x", "main", outFolder, "0.1.0", "0.2.14", "v200596", "6000.3.3f1");
+        var s = new SelfTestSession("tester.mod:x", "main", outFolder, "1.0.0", "0.2.14", "v200596", "6000.3.3f1");
         s.Prepare();
         s.ModName = "Test \"Mod\"";
         s.ModVersion = "1.2.3";

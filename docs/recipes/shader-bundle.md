@@ -29,7 +29,7 @@ using TubeKit;
 using UnityEngine;
 
 [BepInPlugin("yourname.glowcube", "Glow Cube", "1.0.0")]
-[BepInDependency(TubeKitInfo.Guid, "0.1.0")]
+[BepInDependency(TubeKitInfo.Guid, "1.0.0")]
 public class GlowCube : BaseUnityPlugin
 {
     TubeMod mod;

@@ -6,7 +6,7 @@
 //
 // Off (the default): only stage 1 is installed (the restore guards and the backup copy, SaveGuards.cs, SaveBackups.cs),
 // and the game's saves never name a mod item: no full pass, no JSON wrapper, no file of TubeKit's in
-// <data folder>\TubeKit\Saves, no line on the vault's pages. They are as TubeKit 0.2.0 writes them, apart from stage 5a:
+// <data folder>\TubeKit\Saves, no line on the vault's pages. They are what the game's pass writes, apart from stage 5a:
 // a mod item on a game chip or in the uploads is left out instead of written as its template's. On: the vault part (SaveJson, SaveForms, SaveCompanions,
 // VaultLines) and the player's part (SaveProfiles: the hands, the worn pockets and quick belt, the player's own pockets,
 // and the InVentO's pages, across a level change and a restart) are installed at start as well. TubeKit's own test

@@ -55,7 +55,7 @@ using BepInEx;
 using TubeKit;
 
 [BepInPlugin("yourname.raillightpack", "Rail Light Pack", "1.0.0")]
-[BepInDependency(TubeKitInfo.Guid, "0.1.0")]
+[BepInDependency(TubeKitInfo.Guid, "1.0.0")]
 public class RailLightPack : BaseUnityPlugin
 {
     void Awake()
@@ -84,7 +84,7 @@ using TubeKit;
 using UnityEngine;
 
 [BepInPlugin("yourname.raillight", "Rail Light", "1.0.0")]
-[BepInDependency(TubeKitInfo.Guid, "0.1.0")]
+[BepInDependency(TubeKitInfo.Guid, "1.0.0")]
 public class RailLight : BaseUnityPlugin
 {
     const string Donor = "Laser_Nstar";

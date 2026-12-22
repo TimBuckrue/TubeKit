@@ -498,6 +498,24 @@
       "annotate": {"units": "frac", "marks": [{"box": [0.451, 0.5, 0.144, 0.089], "n": 1, "badge": "right", "covers": "the rifle's rail around the mount, in the game"}, {"box": [0.4, 0.4, 0.15, 0.105], "n": 2, "badge": "tl", "covers": "the Dovetail Riser under the block and the range behind it, in the game"}]}
     },
     {
+      "id": "item-glove-skin-inspector",
+      "kind": "unity",
+      "pages": ["item-glove-skin.md"],
+      "what": "The TubeKit Gloves inspector of the Rail Kit gloves (the Gloves starter on Gloves_Tactical_1) with the starter's base map of colored squares: Template, Base Map, Normal Map, Packed Map, Tint, Normal Strength, Write UV Layout, and the preview of the skin on the hand sheet's glove. Needs the hand sheet's model of Gloves_Tactical_1 (python tubekit.py hands --gloves Gloves_Tactical_1 in the development project).",
+      "setup": {"open": "properties", "target": "item:Gloves:TubeKitGloves", "size": [520, 840], "hands": "sheet"},
+      "callouts": ["Write UV Layout", "Base Map"],
+      "annotate": {"units": "pt", "crop": [0, 0, 520, 600], "marks": [{"box": [18.7, 547.3, 497.3, 18.7], "n": 1, "badge": "bottom"}, {"box": [214.7, 80.7, 300, 17.3], "n": 2, "badge": "left"}]}
+    },
+    {
+      "id": "item-glove-skin-in-game",
+      "kind": "game",
+      "pages": ["item-glove-skin.md"],
+      "what": "Both hands of the Rail Kit gloves, the grid of four colors, as the game draws the worn gloves, laid out 1.2 m above the floor of the Indoor Range and framed by Docs.Frame with its own lights and focus blur. The suite docs-gloves wears Rail Kit's Gloves (tests\\docs\\shotmod\\items\\gloves) and checks both hands draw the grid first.",
+      "setup": {"suite": "docs-gloves", "picture": "gloves_worn"},
+      "callouts": [],
+      "annotate": {}
+    },
+    {
       "id": "code-wrist-menu-page",
       "kind": "game",
       "pages": ["code-wrist-menu.md"],

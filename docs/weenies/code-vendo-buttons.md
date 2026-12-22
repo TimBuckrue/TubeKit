@@ -13,20 +13,11 @@ ConfiguR. A button can also run code of your own.
 
 - [VendO folders](code-vendo-folders.md), done: My Mod's folder with the Target Plate in it.
 - The game closed.
-- For steps 5 to 7: your headset and its VR app running, as for playing.
+- For steps 4 to 6: your headset and its VR app running, as for playing.
 
 ## Steps
 
-1. Open `tubekit.json` in `C:\MyMod`. When its `tubekit` line says `"0.1.0"` or `"0.2.0"`, change it to this, and
-   save. When it says `"0.4.0"`, from [The wrist menu](code-wrist-menu.md), leave it.
-
-   ```json
-   "tubekit": "0.3.0",
-   ```
-
-   VendO buttons came in TubeKit 0.3.0.
-
-2. Make a new file `MyVendoButtons.cs` in `C:\MyMod\src`, with this in it, and save.
+1. Make a new file `MyVendoButtons.cs` in `C:\MyMod\src`, with this in it, and save.
 
    ```csharp
    // compile: file
@@ -73,7 +64,7 @@ ConfiguR. A button can also run code of your own.
    - `SandboxOnly` is true unless you say false: the button shows only on the VendOs of sandbox levels. False shows it
      on every VendO, in the Hub and in Facility runs too.
 
-3. Open `src\MyMod.cs`. In `Awake`, find the line that starts with `Enabled.SettingChanged`. Under it, add this line,
+2. Open `src\MyMod.cs`. In `Awake`, find the line that starts with `Enabled.SettingChanged`. Under it, add this line,
    and save.
 
    ```csharp
@@ -83,21 +74,21 @@ ConfiguR. A button can also run code of your own.
 
    It goes after the page is made, so `Pages[0]` is there.
 
-4. Double-click `build.cmd`.
+3. Double-click `build.cmd`.
 
    The window says `0 errors` and `installed in C:\RETUBED\recompdata\mods\BepInEx\plugins\MyMod`.
 
-5. In RETUBED, press **Play**, go to the Indoor Range, and look at the VendO's first page.
+4. In RETUBED, press **Play**, go to the Indoor Range, and look at the VendO's first page.
 
    ![The VendO's first page in the Indoor Range: the game's five app buttons, then MY MOD marked 1 and MY SETTINGS marked 2](img/code-vendo-buttons-main-page.jpg)
 
    After the game's buttons are **MY MOD** (1 in the picture), in orange, and **MY SETTINGS** (2 in the picture).
 
-6. Press **MY MOD**.
+5. Press **MY MOD**.
 
    SPAWNR opens on the folder **My Mod**, with the Target Plate in it.
 
-7. Go back to the VendO's first page with the buttons in its header, and press **MY SETTINGS**.
+6. Go back to the VendO's first page with the buttons in its header, and press **MY SETTINGS**.
 
    ConfiguR opens on the tab **My Mod**.
 
@@ -154,8 +145,8 @@ A mod made in Unity gets its buttons from its profile, with no code of yours. Th
 
 5. Press **Check** in the TubeKit window.
 
-   When the profile's **TubeKit Version** is below 0.3.0, **Problems** says `VendO buttons need TubeKit 0.3.0 or
-   newer. ...`. Press **Set TubeKit Version to 0.3.0** on that line, then press **Check** again.
+   When the profile's **TubeKit Version** is below 1.0.0, **Problems** says `VendO buttons need TubeKit 1.0.0 or
+   newer. ...`. Press **Set TubeKit Version to 1.0.0** on that line, then press **Check** again.
 
 6. Close the game, if it runs, and press **Test in Game**.
 

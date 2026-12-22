@@ -23,7 +23,7 @@ namespace TubeKit.Unity.DevTests
             p.description = "A mod made by TubeKit's tests.";
             p.zipNamespace = "TubeKit_Tests";
             p.assemblyName = assembly;
-            p.tubeKitVersion = "0.1.0";
+            p.tubeKitVersion = "0.9.0";
             p.items.Add(item);
             p.source = "TubeKit tests";
             p.code = ModCodeMode.Generated;
@@ -180,7 +180,7 @@ namespace TubeKit.Unity.DevTests
             var p = Good();
             p.vendoButtons.Add(Button("Crates", p.items[0]));
             p.vendoButtons.Add(new TubeKitVendoButton { id = "Shop", name = "SHOP", opens = VendoButtonOpens.Folder, folder = "game:ToolsAndToys", sandboxOnly = false });
-            Issues.Expect(ModBuild.Check(p), IssueLevel.Warning, "buttons with TubeKit Version 0.1.0", "VendO buttons need TubeKit 0.3.0");
+            Issues.Expect(ModBuild.Check(p), IssueLevel.Warning, "buttons with TubeKit Version 0.9.0", "VendO buttons need TubeKit " + ItemExporter.VendoButtonsVersion);
             var old = Issues.Find(ModBuild.Check(p), IssueLevel.Warning, "VendO buttons need TubeKit");
             T.True(old != null && old.FixLabel == "Set TubeKit Version to " + ItemExporter.VendoButtonsVersion && old.Fix != null,
                    "the warning has the button that sets the version: " + (old?.FixLabel ?? "no warning"));

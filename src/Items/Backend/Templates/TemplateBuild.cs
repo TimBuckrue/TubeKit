@@ -1,6 +1,6 @@
 // The ways a template item comes into the world: a mod's code (ModItems.Build), the VendO (its spawn routine and its
 // picture), and the game's own spawn calls (VendoSpawning's prefixes). A round always comes from the game's own spawn,
-// served from its prefab entry. A magazine or a gun is made by TemplateCopy.
+// served from its prefab entry. A magazine, a gun, or a glove's pickup object is made by TemplateCopy.
 using System.Collections;
 using System.Runtime.CompilerServices;
 using Footlong.Content;

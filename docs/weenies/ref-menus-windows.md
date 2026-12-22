@@ -29,6 +29,7 @@ Menus are written as paths: **TubeKit > TubeKit Window** is the item TubeKit Win
 | **TubeKit > Create > Rifle** | A rifle on the game's M4A1. |
 | **TubeKit > Create > Magazine** | A magazine. |
 | **TubeKit > Create > Round** | A round. |
+| **TubeKit > Create > Gloves** | A glove skin on the game's Gloves_Tactical_1, with a base map of colored squares to paint over. See [A glove skin](item-glove-skin.md). |
 | **TubeKit > Create > Level** | A level of Unity's shapes, in a new scene beside the profile, added to its Levels. See [Your first level](level-first.md). |
 
 ## The GameObject menu
@@ -45,6 +46,7 @@ Menus are written as paths: **TubeKit > TubeKit Window** is the item TubeKit Win
 | **GameObject > TubeKit > Rifle** | The same as TubeKit > Create > Rifle. |
 | **GameObject > TubeKit > Magazine** | The same as TubeKit > Create > Magazine. |
 | **GameObject > TubeKit > Round** | The same as TubeKit > Create > Round. |
+| **GameObject > TubeKit > Gloves** | The same as TubeKit > Create > Gloves. |
 | **GameObject > TubeKit > Player Start** | A TubeKit Player Start in the open scene: where the player stands when a level loads. |
 | **GameObject > TubeKit > VendO Place** | A TubeKit VendO Place in the open scene: where a level's VendO stands. |
 

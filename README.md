@@ -13,7 +13,7 @@ it you make items, guns, levels, and more for the game, in the Unity editor with
 | You work with an AI assistant | Give it [docs/LLM.md](docs/LLM.md) first |
 | Something does not work | [When something goes wrong](docs/weenies/README.md#when-something-goes-wrong) |
 
-TubeKit 1.0.0 needs RETUBED 0.2.20 or newer. Making mods in the editor needs Unity 6000.3.3f1.
+TubeKit needs RETUBED 0.2.20 or newer. Making mods in the editor needs Unity 6000.3.3f1.
 [What you need](docs/weenies/start-what-you-need.md) has the whole list.
 
 ## For players
@@ -36,6 +36,7 @@ A mod adds these, in the Unity editor with no code or in C#:
 - Guns, magazines, and rounds built on a game gun: self-loading guns, pump guns, bolt actions, break actions, rolling
   blocks, and revolvers. Cartridges of its own too.
 - Hand shapes on an item's grips, and sounds for one gun or in place of the game's.
+- Glove skins: a game glove in a look of the mod's own, worn on both hands.
 - Sandbox levels in the panel of the Hub, the game's home level, made in Unity or in code.
 - Campaigns for the Facility, the game's run of levels you fight through, with their own stages, loadouts, loot, and
   enemies.
@@ -56,9 +57,9 @@ installs them in its own folder, `BepInEx\plugins\H3VR2-TubeKit\docs\weenies`, a
 Unity opens them.
 
 Most mods need no code. TubeKit for Unity works in Unity 6000.3.3f1. It comes with TubeKit, in
-`BepInEx\plugins\H3VR2-TubeKit\unity`. It sets props, attachments, guns, magazines, rounds, hand shapes, and levels up
-in the editor, checks them, and builds, installs, tests, and zips the mod from one window. **Test in Game** starts the
-game on the desktop and runs a test made for the mod. It also opens an H3VR mod as prefabs. See
+`BepInEx\plugins\H3VR2-TubeKit\unity`. It sets props, attachments, guns, magazines, rounds, gloves, hand shapes, and
+levels up in the editor, checks them, and builds, installs, tests, and zips the mod from one window. **Test in Game**
+starts the game on the desktop and runs a test made for the mod. It also opens an H3VR mod as prefabs. See
 [docs/UNITY.md](docs/UNITY.md), and [docs/FROM_MEATKIT.md](docs/FROM_MEATKIT.md) if you know MeatKit.
 
 TubeKit is a **BepInEx 5** plugin. Mods that use it are ordinary BepInEx 5 plugins too, so modders who know the first
@@ -104,7 +105,7 @@ using TubeKit;
 using UnityEngine;
 
 [BepInPlugin("yourname.mymod", "My Mod", "1.0.0")]
-[BepInDependency(TubeKitInfo.Guid, "0.1.0")]
+[BepInDependency(TubeKitInfo.Guid, "1.0.0")]
 public class MyMod : BaseUnityPlugin
 {
     void Awake()

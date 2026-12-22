@@ -269,8 +269,10 @@ namespace TubeKit.Unity.Editor
         /// the Hub's and the Facility's places (HubPlaces) when it is sold there. A mod item without a Hub part is in the
         /// sandbox levels' VendOs only: the Hub's VendO lists unlocked items, and nothing unlocks it. A game folder or item
         /// the content list does not hold is passed over. Without a content list every game folder counts as found.
+        /// byDefault: where the item is listed with no folder, such as a glove's "the game's Gloves folder" (null: Tools
+        /// and Toys)
         /// </summary>
-        internal static string WhereListed(IList<string> folders, string hubPlaces = "")
+        internal static string WhereListed(IList<string> folders, string hubPlaces = "", string byDefault = null)
         {
             hubPlaces = hubPlaces ?? "";
             var gameFolders = ContentIdField.Ids(IdKind.VendoFolder);
@@ -315,7 +317,7 @@ namespace TubeKit.Unity.Editor
                 }
             if (missing.Count > 0)
                 return "None of these folders is in the game, so the VendO does not list the item.";
-            return Sentence("in Tools and Toys", "", hubPlaces, missing);
+            return Sentence("in " + (byDefault ?? "Tools and Toys"), "", hubPlaces, missing);
         }
 
         static string Sentence(string where, string how, string hubPlaces, List<string> missing)

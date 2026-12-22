@@ -19,7 +19,7 @@ Items built at run time with the game's own components, item packages, materials
 | [`HandSide`](#handside) | Which hand may use a grab point. |
 | [`ItemButton`](#itembutton) | The buttons a held item can read. |
 | [`ItemCollider`](#itemcollider) | One collider of an item, in the space of the item or of the node it is on. |
-| [`ItemFeatures`](#itemfeatures) | The Items module's features for the kinds made from a game item as a template, rounds, magazines, and guns, and for hand shapes. Each is available when this game build has everything it needs, and unavailable with the reason otherwise. A package item of an unavailable kind is not built and not listed, with one line in the mod's log. |
+| [`ItemFeatures`](#itemfeatures) | The Items module's features for the kinds made from a game item as a template, rounds, magazines, guns, and gloves, and for hand shapes. Each is available when this game build has everything it needs, and unavailable with the reason otherwise. A package item of an unavailable kind is not built and not listed, with one line in the mod's log. |
 | [`ItemKind`](#itemkind) | What an item of an item package is. More kinds come in later format versions. |
 | [`ItemLaser`](#itemlaser) | A laser on a node of an item, the game's own: its beam leaves the node's origin along the node's z axis, a dot sits where it meets the world, and the hand that holds the item by its first grab point switches it with the game's laser button (B or Y), as the game's lasers. The beam's look, its dot, its reach, what it stops on, and its switch sounds are copied from a game laser. In pockets, quick belt slots, and storage grids it does what the game's lasers do. The item needs a grab point: without one the laser is left out with a warning. |
 | [`ItemLight`](#itemlight) | A light on a node of an item: the game's own lights (Unity's, in the game's pipeline). |
@@ -37,6 +37,7 @@ Items built at run time with the game's own components, item packages, materials
 | [`MaterialDescription`](#materialdescription) | A material as data: textures and values in the first game's terms or the game's, which TubeKit turns into a material on the game's own standard shader. The converter writes the same record into an item package, so a converter and a mod make the same material from it. |
 | [`MountTypes`](#mounttypes) | The game's mount type IDs. |
 | [`PackageFirearm`](#packagefirearm) | A gun's values as its package gives them (docs\ITEM_PACKAGE.md, "A gun on a template"). A list the package leaves out is empty: the template's holds. Read only. |
+| [`PackageGloves`](#packagegloves) | A glove's skin as its package gives it (docs\ITEM_PACKAGE.md, "Gloves"). A map or value the package leaves out is null: the template's holds. Read only. |
 | [`PackageHand`](#packagehand) | One hand of a [`PackageHandShape`](#packagehandshape), as its package gives it. Read only. |
 | [`PackageHandShape`](#packagehandshape) | One hand shape of a package item, as its package gives it (docs\ITEM_PACKAGE.md, "Hand shapes"): how the hands hold one grab point, in its main shape or in one of its states. Read only. |
 | [`PackageItem`](#packageitem) | One item of an item package, as read from its file. |
@@ -1431,12 +1432,13 @@ The game surface bullets meet, by its ID, such as "ArmorSteel500_9_5mm" or "Wood
 public static class ItemFeatures
 ```
 
-The Items module's features for the kinds made from a game item as a template, rounds, magazines, and guns, and for hand shapes. Each is available when this game build has everything it needs, and unavailable with the reason otherwise. A package item of an unavailable kind is not built and not listed, with one line in the mod's log.
+The Items module's features for the kinds made from a game item as a template, rounds, magazines, guns, and gloves, and for hand shapes. Each is available when this game build has everything it needs, and unavailable with the reason otherwise. A package item of an unavailable kind is not built and not listed, with one line in the mod's log.
 
 | Member | What it does |
 | --- | --- |
 | [`Firearms`](#itemfeaturesfirearms) | Guns made from a game gun: [`ItemKind.FirearmFromTemplate`](#itemkind). |
 | [`Foregrips`](#itemfeaturesforegrips) | Foregrips: a grab point of an attachment copied from a game foregrip's grip aims the gun with the second hand, as that foregrip does. Unavailable when this game build moved a member it needs: the grab point is then held as a plain grip. |
+| [`Gloves`](#itemfeaturesgloves) | Glove skins made from a game glove: [`ItemKind.Gloves`](#itemkind). Unavailable when this game build moved a member they need: the package's gloves are then not built or listed, with one line in the log, and the game's gloves are as they are. |
 | [`Hands`](#itemfeatureshands) | Hand shapes on items' grab points, from an item package's `handShapes`, and blend settings of each built item's own. Unavailable when this game build moved a member they need: items are then built with the game's hands, and a copy of an item shares its grab points' blend settings with the game item it copies. |
 | [`Lasers`](#itemfeatureslasers) | Lasers on items ([`ItemNode.Laser`](#itemnodelaser)), the game's own. Unavailable when this game build moved a member they need: items are then built without their lasers, with one line in the mod's log. |
 | [`Magazines`](#itemfeaturesmagazines) | Magazines made from a game magazine: [`ItemKind.Magazine`](#itemkind). |
@@ -1464,6 +1466,16 @@ public static readonly Feature Foregrips;
 ```
 
 Foregrips: a grab point of an attachment copied from a game foregrip's grip aims the gun with the second hand, as that foregrip does. Unavailable when this game build moved a member it needs: the grab point is then held as a plain grip.
+
+### ItemFeatures.Gloves
+
+Field.
+
+```csharp
+public static readonly Feature Gloves;
+```
+
+Glove skins made from a game glove: [`ItemKind.Gloves`](#itemkind). Unavailable when this game build moved a member they need: the package's gloves are then not built or listed, with one line in the log, and the game's gloves are as they are.
 
 ### ItemFeatures.Hands
 
@@ -1547,9 +1559,10 @@ What an item of an item package is. More kinds come in later format versions.
 | --- | --- |
 | `Prop = 0` | An object to pick up, throw, and shoot: parts, colliders, grab points, and sounds. |
 | `Attachment = 1` | A prop that also fits the game's rails or other mounts. |
-| `FirearmFromTemplate = 2` | A gun made from a game gun of the same action, its template: the package's model bound to the template's parts, which keep their action, fire control, recoil, and sounds. The template must be a self-loading gun. Needs TubeKit 0.2 and [`ItemFeatures.Firearms`](#itemfeaturesfirearms). |
-| `Round = 3` | A round made from a game round, its template: a new load of the template's caliber, or of a caliber of the package's own, drawn with the package's model. Needs TubeKit 0.2 and [`ItemFeatures.Rounds`](#itemfeaturesrounds). |
-| `Magazine = 4` | A magazine made from a game magazine, its template: the template's fit (or one of the package's own), another look, capacity, and stack. Needs TubeKit 0.2 and [`ItemFeatures.Magazines`](#itemfeaturesmagazines). |
+| `FirearmFromTemplate = 2` | A gun made from a game gun of the same action, its template: the package's model bound to the template's parts, which keep their action, fire control, recoil, and sounds. The template must be a self-loading gun. Needs [`ItemFeatures.Firearms`](#itemfeaturesfirearms). |
+| `Round = 3` | A round made from a game round, its template: a new load of the template's caliber, or of a caliber of the package's own, drawn with the package's model. Needs [`ItemFeatures.Rounds`](#itemfeaturesrounds). |
+| `Magazine = 4` | A magazine made from a game magazine, its template: the template's fit (or one of the package's own), another look, capacity, and stack. Needs [`ItemFeatures.Magazines`](#itemfeaturesmagazines). |
+| `Gloves = 5` | A glove skin made from a game glove, its template: the game's hand mesh drawn with the package's own maps on both hands, worn from the wrist menu's glove slots. Item package format 7. Needs [`ItemFeatures.Gloves`](#itemfeaturesgloves). |
 
 ## ItemLaser
 
@@ -2164,10 +2177,10 @@ The roles a node of an item can have: the points the game's systems use.
 | Member | What it does |
 | --- | --- |
 | [`AttachPoint`](#itemrolesattachpoint) | The point that sits on a rail or other mount: y out of the mount, z along it. For an attachment, it replaces [`AttachmentSpec.Point`](#attachmentspecpoint). |
-| [`EjectionPoint`](#itemrolesejectionpoint) | Where cases leave. Kept on the item for later kinds. TubeKit 0.1 uses it for nothing. |
-| [`MagazinePoint`](#itemrolesmagazinepoint) | Where a magazine sits. Kept on the item for later kinds. TubeKit 0.1 uses it for nothing. |
+| [`EjectionPoint`](#itemrolesejectionpoint) | Where cases leave. Kept on the item for later kinds. TubeKit uses it for nothing. |
+| [`MagazinePoint`](#itemrolesmagazinepoint) | Where a magazine sits. Kept on the item for later kinds. TubeKit uses it for nothing. |
 | [`MountTrigger`](#itemrolesmounttrigger) | The box colliders of this node are the trigger that finds a mount. For an attachment, it replaces [`AttachmentSpec.MountTrigger`](#attachmentspecmounttrigger). |
-| [`Muzzle`](#itemrolesmuzzle) | Where shots and muzzle effects leave. Kept on the item for later kinds. TubeKit 0.1 uses it for nothing. |
+| [`Muzzle`](#itemrolesmuzzle) | Where shots and muzzle effects leave. Kept on the item for later kinds. TubeKit uses it for nothing. |
 
 ### ItemRoles.AttachPoint
 
@@ -2187,7 +2200,7 @@ Field.
 public const string EjectionPoint = "ejection";
 ```
 
-Where cases leave. Kept on the item for later kinds. TubeKit 0.1 uses it for nothing.
+Where cases leave. Kept on the item for later kinds. TubeKit uses it for nothing.
 
 ### ItemRoles.MagazinePoint
 
@@ -2197,7 +2210,7 @@ Field.
 public const string MagazinePoint = "magazine";
 ```
 
-Where a magazine sits. Kept on the item for later kinds. TubeKit 0.1 uses it for nothing.
+Where a magazine sits. Kept on the item for later kinds. TubeKit uses it for nothing.
 
 ### ItemRoles.MountTrigger
 
@@ -2217,7 +2230,7 @@ Field.
 public const string Muzzle = "muzzle";
 ```
 
-Where shots and muzzle effects leave. Kept on the item for later kinds. TubeKit 0.1 uses it for nothing.
+Where shots and muzzle effects leave. Kept on the item for later kinds. TubeKit uses it for nothing.
 
 ## ItemScope
 
@@ -2838,6 +2851,83 @@ public IReadOnlyList<string> Fits { get; }
 
 The magazine fits its well takes as written (`template`, `own:<id>`, or a game fit's ID). Empty: the template's.
 
+## PackageGloves
+
+```csharp
+public sealed class PackageGloves
+```
+
+A glove's skin as its package gives it (docs\ITEM_PACKAGE.md, "Gloves"). A map or value the package leaves out is null: the template's holds. Read only.
+
+| Member | What it does |
+| --- | --- |
+| [`BaseMap`](#packageglovesbasemap) | The color map's path in the package. Never null. |
+| [`Color`](#packageglovescolor) | The tint, or null. |
+| [`NormalMap`](#packageglovesnormalmap) | The normal map's path in the package, or null. |
+| [`NormalScale`](#packageglovesnormalscale) | The normal map's strength, or null. |
+| [`PackedMap`](#packageglovespackedmap) | The packed map's path in the package (occlusion, roughness, metal), or null. |
+| [`Template`](#packageglovestemplate) | The game glove it is made from, as the package names it, such as "Gloves_Tactical_1". |
+
+### PackageGloves.BaseMap
+
+Property.
+
+```csharp
+public string BaseMap { get; }
+```
+
+The color map's path in the package. Never null.
+
+### PackageGloves.Color
+
+Property.
+
+```csharp
+public Color? Color { get; }
+```
+
+The tint, or null.
+
+### PackageGloves.NormalMap
+
+Property.
+
+```csharp
+public string NormalMap { get; }
+```
+
+The normal map's path in the package, or null.
+
+### PackageGloves.NormalScale
+
+Property.
+
+```csharp
+public float? NormalScale { get; }
+```
+
+The normal map's strength, or null.
+
+### PackageGloves.PackedMap
+
+Property.
+
+```csharp
+public string PackedMap { get; }
+```
+
+The packed map's path in the package (occlusion, roughness, metal), or null.
+
+### PackageGloves.Template
+
+Property.
+
+```csharp
+public string Template { get; }
+```
+
+The game glove it is made from, as the package names it, such as "Gloves_Tactical_1".
+
 ## PackageHand
 
 ```csharp
@@ -2971,13 +3061,14 @@ One item of an item package, as read from its file.
 | --- | --- |
 | [`ContentId`](#packageitemcontentid) | The item's content ID, which never changes between releases: the package's `contentId`, else `extref://<ContentModule>/Item/<Id>`. The VendO lists the item under it. |
 | [`Firearm`](#packageitemfirearm) | What the package says of a gun made from a template, as it was read. Null for an item of another kind. |
+| [`Gloves`](#packageitemgloves) | What the package says of a glove, as it was read. Null for an item of another kind. |
 | [`HandShapes`](#packageitemhandshapes) | The hand shapes the package gives the item's grab points, as they were read (docs\ITEM_PACKAGE.md, "Hand shapes"), for an item of any kind. Empty when the package gives none: the game's hands hold it. A shape whose grab point the item does not have was dropped with a warning when the package was read. |
 | [`Id`](#packageitemid) | The item's ID in the package. |
 | [`Kind`](#packageitemkind) | What it is. |
 | [`Magazine`](#packageitemmagazine) | What the package says of a magazine, as it was read. Null for an item of another kind. |
 | [`Name`](#packageitemname) | Its name, for the VendO. |
 | [`Round`](#packageitemround) | What the package says of a round, as it was read. Null for an item of another kind. |
-| [`TemplateId`](#packageitemtemplateid) | The game item this item is made from, as the package names it (such as "G17Gen3"), for a round, a magazine, or a gun made from a template. Null for a prop or an attachment. |
+| [`TemplateId`](#packageitemtemplateid) | The game item this item is made from, as the package names it (such as "G17Gen3"), for a round, a magazine, a gun made from a template, or a glove. Null for a prop or an attachment. |
 | [`Vendo`](#packageitemvendo) | The VendO part of its description: type, folders, text, and picture. Null when it is not for the VendO. |
 | [`Spec`](#packageitemspec) | The item as an [`ItemSpec`](#itemspec), with its meshes, materials, and sounds made from the package's files. Made on the first call in each scene, on the main thread, and kept until the scene goes: later calls in the same scene return the same spec. Null with one warning when a file is missing or damaged, or when the game's standard shader is not loaded. Change the spec before building to add the mod's own behavior in [`ItemSpec.OnBuilt`](#itemspeconbuilt). For a round, a magazine, or a gun, the spec holds the package's model only: build those with [`ModItems.Build`](#moditemsbuild-1). |
 
@@ -3000,6 +3091,16 @@ public PackageFirearm Firearm { get; }
 ```
 
 What the package says of a gun made from a template, as it was read. Null for an item of another kind.
+
+### PackageItem.Gloves
+
+Property.
+
+```csharp
+public PackageGloves Gloves { get; }
+```
+
+What the package says of a glove, as it was read. Null for an item of another kind.
 
 ### PackageItem.HandShapes
 
@@ -3069,7 +3170,7 @@ Property.
 public string TemplateId { get; }
 ```
 
-The game item this item is made from, as the package names it (such as "G17Gen3"), for a round, a magazine, or a gun made from a template. Null for a prop or an attachment.
+The game item this item is made from, as the package names it (such as "G17Gen3"), for a round, a magazine, a gun made from a template, or a glove. Null for a prop or an attachment.
 
 ### PackageItem.Vendo
 

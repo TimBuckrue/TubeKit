@@ -1,9 +1,9 @@
 //# TubeKit for Unity fills this template into src\SelfTestItems.cs of a mod's build folder (ModSource.cs, and
 //# tests\tools\test_unity_templates.py the same way). Lines that start with //# are left out.
 //# Placeholders, each in double braces: NAMESPACE the mod's namespace, CLASS the plugin's class. Nothing else. A line
-//# that starts with //?buttons, //?guns, //?hands, //?levels, or //?sounds is kept only for a mod with that part, one
-//# with //!sounds only without (ModSource.Fill). SelfTestButtons.cs, SelfTestGuns.cs, SelfTestHands.cs, and
-//# SelfTestLevels.cs are written only for a mod with the part.
+//# that starts with //?buttons, //?gloves, //?guns, //?hands, //?levels, or //?sounds is kept only for a mod with that
+//# part, one with //!sounds only without (ModSource.Fill). SelfTestButtons.cs, SelfTestGloves.cs, SelfTestGuns.cs,
+//# SelfTestHands.cs, and SelfTestLevels.cs are written only for a mod with the part.
 // The mod's desktop self-test, suite "items", written by TubeKit for Unity from the mod's profile at every build. Files
 // named SelfTest*.cs are left out of the players' build, so nothing here ships. Test in Game in the TubeKit window runs
 // it, or "tubekit.py test --suite items" in the build folder.
@@ -23,7 +23,8 @@
 // Before the Indoor Range loads, each grab point the package shapes is shown with each hand and pictured in the Hub:
 // src\SelfTestHands.cs. Rounds, magazines, and guns made from a game item are fired after the items: src\SelfTestGuns.cs.
 // The levels made in the editor are loaded first, from the Hub: src\SelfTestLevels.cs. The profile's VendO buttons are
-// looked for in the Hub, then shown and pressed in the Indoor Range: src\SelfTestButtons.cs.
+// looked for in the Hub, then shown and pressed in the Indoor Range: src\SelfTestButtons.cs. Each glove is worn on the
+// player's hands after the items, its skin checked on both hands: src\SelfTestGloves.cs.
 // Then Clear Everything takes every spawned item. Every check names the item's ID. Nothing here saves the game.
 // The game's classes are named only for the player's head and the gun's rails: TubeKit has no call for those.
 using System;
@@ -48,6 +49,7 @@ namespace {{NAMESPACE}}
 //?hands             limit += ItemsSuite.HandsSeconds;
 //?levels             limit += ItemsSuite.LevelsSeconds(this);
 //?buttons             limit += ItemsSuite.ButtonsSeconds;
+//?gloves             limit += ItemsSuite.GlovesSeconds(this);
             Mod.SelfTest.Suite("items", run => new ItemsSuite(this, run).Run(), new SelfTestOptions { TimeLimitSeconds = limit });
         }
 
@@ -163,6 +165,8 @@ namespace {{NAMESPACE}}
 
 //?guns                 // rounds, magazines, and guns: fired at one place in front of the player, below the row (SelfTestGuns.cs)
 //?guns                 yield return FireEverything(items);
+//?gloves                 // gloves: each worn on the player's hands, its skin checked and pictured (SelfTestGloves.cs)
+//?gloves                 yield return run.Guard("the gloves", GlovesEverything(items));
 
                 run.Stage("Clear Everything", 60f);
                 run.ClearEverything();

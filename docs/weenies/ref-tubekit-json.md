@@ -13,7 +13,7 @@ Each field of a code project's `tubekit.json`, the one place for the mod's name,
 | `namespace` | `"yourname"` | Optional: the zip's first part and its plugins folder, Namespace-Name-Version, letters, digits, and underscores (a team's name, such as "H3VR2"). Default: the author. |
 | `description` | `"What it does."` |  |
 | `retubed` | `"C:\\RETUBED"` | The RETUBED folder to build against and install into. |
-| `tubekit` | `"0.1.0"` | The oldest TubeKit the mod works with. |
+| `tubekit` | `"1.0.0"` | The oldest TubeKit the mod works with. |
 | `assembly` | `"MyMod"` | The DLL's name (default: the name without spaces). |
 | `package` | `{"name": "My_Mod", "files": ["README.md", "LICENSE"]}` | Files for the zip only, in their folders: build --install does not install them. |
 | `bundles` | `[]` | Files shipped beside the DLL, in the zip and at build --install, such as asset bundles and pictures the code reads. |

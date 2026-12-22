@@ -28,7 +28,7 @@ using TubeKit;
 using UnityEngine;
 
 [BepInPlugin("yourname.steelplate", "Steel Plate", "1.0.0")]
-[BepInDependency(TubeKitInfo.Guid, "0.1.0")]
+[BepInDependency(TubeKitInfo.Guid, "1.0.0")]
 public class SteelPlate : BaseUnityPlugin
 {
     TubeMod mod;

@@ -102,6 +102,18 @@ namespace TubeKit.Unity.Editor
             {
                 var ei = e.Items.Find(x => x.Id == oi.Id);
                 if (ei == null) continue;
+                // format 7: a glove's maps
+                var og = ImportRun.GloveMaps(oi);
+                var eg = ImportRun.GloveMaps(ei);
+                for (int k = 0; k < Math.Min(og.Count, eg.Count); k++)
+                {
+                    if (!seen.Add("tex:" + og[k] + "|" + eg[k])) continue;
+                    var a = ImportFiles.Read(full, og[k], out _);
+                    files.TryGetValue(eg[k], out var b);
+                    if (!ImportRun.Same(a, b))
+                        diff.Add("map " + og[k] + " (glove " + oi.Id + "): the exported " + eg[k] + " has other bytes ("
+                                 + (a?.Length ?? 0) + " and " + (b?.Length ?? 0) + " bytes).");
+                }
                 foreach (var on in oi.Nodes)
                 {
                     var en = ei.Nodes.Find(x => x.Name == on.Name);

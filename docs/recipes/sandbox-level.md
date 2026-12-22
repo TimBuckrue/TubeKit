@@ -16,7 +16,7 @@ using TubeKit;
 using UnityEngine;
 
 [BepInPlugin("yourname.flatrange", "Flat Range", "1.0.0")]
-[BepInDependency(TubeKitInfo.Guid, "0.1.0")]
+[BepInDependency(TubeKitInfo.Guid, "1.0.0")]
 public class FlatRange : BaseUnityPlugin
 {
     TubeMod mod;

@@ -102,6 +102,7 @@ namespace TubeKit.Unity.DevTests
         static void VendoLineSaysWhere()
         {
             T.Equal("Listed in Tools and Toys in sandbox levels.", ListFields.WhereListed(new List<string>()), "no folders");
+            T.Equal("Listed in the game's Gloves folder in sandbox levels.", ListFields.WhereListed(new List<string>(), "", "the game's Gloves folder"), "a glove with no folders");
             T.Equal("Listed in Tools and Toys in sandbox levels, and in the Hub and the Facility from level 2.",
                     ListFields.WhereListed(new List<string>(), ListFields.HubPlaces(true, true, 2, 0)), "an item sold from level 2");
             T.Equal(", and in the Hub and the Facility from the start", ListFields.HubPlaces(true, true, 1, 0), "level 1 is the start");

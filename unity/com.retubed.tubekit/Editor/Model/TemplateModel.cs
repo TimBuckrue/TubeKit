@@ -2,7 +2,7 @@
 // tests\unity\ compiles it on plain .NET with the shared reader, HandShapeModel.cs, and the hand sheet's reader
 // (Model\HandSheet.cs), and checks it against the reader on the vectors.
 //
-// - The version a package needs: 6 with a laser, a sight, a scope, a mount, or a mountType definition, else 5 with a
+// - The version a package needs: 7 with a glove, else 6 with a laser, a sight, a scope, a mount, or a mountType definition, else 5 with a
 //   Hub part, 4 with top steps, own rails, or a well entry, 3 with a hand shape, else 2 with a round, a magazine, a gun,
 //   or a definition. minReader 6 with a mountType definition, else 2 with a definition. A package of plain props and
 //   attachments keeps 1 and 1, so its text is the same as before.
@@ -32,16 +32,17 @@ namespace TubeKit.Unity.Editor
             bool v2 = doc.Definitions.Count > 0;
             bool v3 = false, v4 = false, v5 = false;
             bool mountTypes = doc.Definitions.Exists(d => d.Kind == "mountType");
-            bool v6 = mountTypes;
+            bool v6 = mountTypes, v7 = false;
             foreach (var it in doc.Items)
             {
+                if (it.Kind == PackageReader.GlovesKind) v7 = true;
                 if (IsTemplateKind(it.Kind)) v2 = true;
                 if (it.HandShapes.Count > 0) v3 = true;
                 if (NeedsFormatFour(it)) v4 = true;
                 if (it.Hub != null) v5 = true;
                 if (NeedsFormatSix(it)) v6 = true;
             }
-            doc.Version = v6 ? PackageReader.PartsVersion : v5 ? PackageReader.HubVersion : v4 ? PackageReader.StepsAndRailsVersion : v3 ? PackageReader.HandsVersion : v2 ? 2 : 1;
+            doc.Version = v7 ? PackageReader.GlovesVersion : v6 ? PackageReader.PartsVersion : v5 ? PackageReader.HubVersion : v4 ? PackageReader.StepsAndRailsVersion : v3 ? PackageReader.HandsVersion : v2 ? 2 : 1;
             doc.MinReader = mountTypes ? PackageReader.PartsVersion : doc.Definitions.Count > 0 ? 2 : 1;
         }
 

@@ -29,7 +29,7 @@ namespace TubeKitTests.Settings
     public enum TestMode { First, Second_Mode, Third }
 
     [BepInPlugin(Guid, "TubeKit Settings Test", "0.1.0")]
-    [BepInDependency(TubeKitInfo.Guid, "0.1.0")]
+    [BepInDependency(TubeKitInfo.Guid, "1.0.0")]
     public sealed class SettingsTestMod : BaseUnityPlugin
     {
         public const string Guid = "tubekit.test.settings";
@@ -102,7 +102,7 @@ namespace TubeKitTests.Settings
     }
 
     [BepInPlugin(Guid, "TubeKit Settings Test Two", "0.1.0")]
-    [BepInDependency(TubeKitInfo.Guid, "0.1.0")]
+    [BepInDependency(TubeKitInfo.Guid, "1.0.0")]
     public sealed class SettingsTestModTwo : BaseUnityPlugin
     {
         public const string Guid = "tubekit.test.settings2";

@@ -87,8 +87,8 @@ class OnACopy(unittest.TestCase):
                 and word.search(read(self.root, rel))]
         self.assertEqual(left, [])
         # what it must not touch: a mod's minimum and the version a shipped feature needs
-        self.assertIn('"tubekit": "0.1.0"', read(self.root, "template", "tubekit.json"))
-        self.assertIn('VendoButtonsVersion = "0.3.0"',
+        self.assertIn('"tubekit": "1.0.0"', read(self.root, "template", "tubekit.json"))
+        self.assertIn('VendoButtonsVersion = "' + self.minimums["VendoButtonsVersion"] + '"',
                       read(self.root, "unity", "com.retubed.tubekit", "Editor", "Export", "ItemExporter.cs"))
         self.assertIn('BuiltForGameBuild = "v200599"', read(self.root, "src", "Core", "TubeKitInfo.cs"))
         # the features of the version under way move with it, those of a shipped version stay
@@ -101,7 +101,7 @@ class OnACopy(unittest.TestCase):
         p = os.path.join(self.root, "unity", "com.retubed.tubekit", "Editor", "Levels", "LevelExporter.cs")
         text = read(self.root, "unity", "com.retubed.tubekit", "Editor", "Levels", "LevelExporter.cs")
         with open(p, "w", encoding="utf-8", newline="") as f:
-            f.write(text.replace('LevelsVersion = "' + self.old + '"', 'LevelsVersion = "99.0.0"'))
+            f.write(text.replace('LevelsVersion = "' + self.minimums["LevelsVersion"] + '"', 'LevelsVersion = "99.0.0"'))
         code, out = run("--check", "--root", self.root)
         self.assertEqual(code, 1, out)
         self.assertIn('LevelsVersion = "99.0.0" is newer than TubeKit ' + self.old, out)
@@ -115,7 +115,7 @@ class OnACopy(unittest.TestCase):
         self.assertLess(changes.index("## 9.8.7 (not released yet)"), changes.index("## " + self.old + " (2027-01-01)"))
         # the oldest TubeKit that replaces sounds stays the release that added it
         sounds = read(self.root, "unity", "com.retubed.tubekit", "Editor", "Profile", "SoundExport.cs")
-        self.assertIn('SoundsVersion = "' + self.old + '"', sounds)
+        self.assertIn('SoundsVersion = "' + self.minimums["SoundsVersion"] + '"', sounds)
         self.assertIn("TubeKit 9.8.7 for game build", read(self.root, "docs", "weenies", "start-install-tubekit.md"))
         self.assertEqual(run("--check", "--root", self.root)[0], 0)
 
@@ -123,11 +123,11 @@ class OnACopy(unittest.TestCase):
         p = os.path.join(self.root, "unity", "com.retubed.tubekit", "package.json")
         text = read(self.root, "unity", "com.retubed.tubekit", "package.json")
         with open(p, "w", encoding="utf-8", newline="") as f:
-            f.write(text.replace('"version": "' + self.old + '"', '"version": "0.0.1"'))
+            f.write(text.replace('"version": "' + self.old + '"', '"version": "9.9.1"'))
         q = os.path.join(self.root, "docs", "weenies", "start-install-tubekit.md")
         text = read(self.root, "docs", "weenies", "start-install-tubekit.md")
         with open(q, "w", encoding="utf-8", newline="") as f:
-            f.write(text.replace("TubeKit " + self.old + " for game build", "TubeKit 0.0.2 for game build"))
+            f.write(text.replace("TubeKit " + self.old + " for game build", "TubeKit 9.9.2 for game build"))
         code, out = run("--check", "--root", self.root)
         self.assertEqual(code, 1, out)
         self.assertIn("package.json", out)

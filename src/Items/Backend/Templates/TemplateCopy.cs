@@ -1,4 +1,4 @@
-// The copy procedure every magazine and gun of a template kind is made by (the prototype's
+// The copy procedure every magazine, gun, and glove pickup of a template kind is made by (the prototype's
 // Copier): the template's prefab loaded through the content system with a handle held for as long
 // as the copy lives, the copy made under an inactive holder so nothing in it wakes, the package's nodes built and the
 // kind's changes made, the save component pointed at the mod's definition and switched off, then the copy switched on
@@ -75,6 +75,7 @@ namespace TubeKit.Backend
             {
                 case ItemKind.Magazine: return MagazineTemplates.Check(t, go);
                 case ItemKind.FirearmFromTemplate: return FirearmTemplates.Check(t, go);
+                case ItemKind.Gloves: return GloveTemplates.Check(t, go);
                 default: return "a " + t.Kind + " is not made by the copy procedure";
             }
         }
@@ -122,6 +123,7 @@ namespace TubeKit.Backend
         {
             if (TemplateDefs.Problem(t) != null) return null;
             if (t.Kind == ItemKind.Round) return RoundTemplates.Inert(t);
+            if (t.Kind == ItemKind.Gloves) return GloveTemplates.Inert(t);
             var handle = Safe.Run(t.Mod.Log, "loading the template of " + t.Pi.Id, () => LoadNow(t.TemplateDef), null);
             if (handle == null || handle.Object == null) { Release(handle); return null; }
             var go = Make(t, handle, new Vector3(0f, -6000f, 0f), Quaternion.identity, true, out var why);
@@ -173,13 +175,15 @@ namespace TubeKit.Backend
                 sor.enabled = false;
                 Repoint(copy, t);
 
-                string colliders = t.Kind == ItemKind.Magazine ? t.Data.Magazine.Colliders : t.Data.Firearm.Colliders;
+                // a glove's pickup takes its nodes' colliders when a node has one
+                string colliders = t.Kind == ItemKind.Magazine ? t.Data.Magazine.Colliders : t.Kind == ItemKind.FirearmFromTemplate ? t.Data.Firearm.Colliders : null;
                 bool anyCollider = System.Linq.Enumerable.Any(spec.Nodes, n => n.Colliders != null && n.Colliders.Count > 0);
                 c.UseNodeColliders = !inert && (colliders == "nodes" || (colliders == null && anyCollider));
                 BuildNodes(c);
                 nodesOf.Remove(copy);
                 nodesOf.Add(copy, c.Nodes);
                 if (t.Kind == ItemKind.Magazine) MagazineTemplates.Edit(c);
+                else if (t.Kind == ItemKind.Gloves) GloveTemplates.Edit(c);
                 else FirearmTemplates.Edit(c);
                 if (c.UseNodeColliders) SwapColliders(c);
                 ScaleMass(c);

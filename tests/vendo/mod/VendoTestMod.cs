@@ -17,7 +17,7 @@ using UnityEngine;
 namespace TubeKitVendoTest
 {
     [BepInPlugin(Guid, "TubeKit Vendo Test", "0.1.0")]
-    [BepInDependency(TubeKitInfo.Guid, "0.1.0")]
+    [BepInDependency(TubeKitInfo.Guid, "1.0.0")]
     public partial class VendoTestMod : BaseUnityPlugin
     {
         public const string Guid = "tubekit.test.vendo";
