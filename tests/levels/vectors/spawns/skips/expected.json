@@ -1,0 +1,61 @@
+{
+ "error": null,
+ "levels": [
+  "Good"
+ ],
+ "skipped": [
+  [
+   "NotList",
+   "spawns: must be a list."
+  ],
+  [
+   "NotObject",
+   "spawns[0]: must be an object."
+  ],
+  [
+   "NoKind",
+   "spawns[0].kind: is required."
+  ],
+  [
+   "KindNumber",
+   "spawns[0].kind: must be text."
+  ],
+  [
+   "NoPos",
+   "spawns[0].pos: is required."
+  ],
+  [
+   "PosShort",
+   "spawns[0].pos: must be 3 numbers."
+  ],
+  [
+   "RotBad",
+   "spawns[0].rot: must be a rotation: 4 numbers of length 1."
+  ],
+  [
+   "StartsBad",
+   "spawns[0].starts: must be one of load or signal."
+  ],
+  [
+   "SignalNoNode",
+   "spawns[0].node: is required when starts is signal."
+  ],
+  [
+   "NodeNegative",
+   "spawns[0].node: must be 0 or more."
+  ],
+  [
+   "NodeText",
+   "spawns[0].node: must be a whole number."
+  ],
+  [
+   "NodeMissing",
+   "spawns[0].node: the level has no node 5."
+  ],
+  [
+   "TooMany",
+   "spawns: a level has at most 256 spawns."
+  ]
+ ],
+ "warnings": []
+}

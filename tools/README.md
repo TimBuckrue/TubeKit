@@ -13,18 +13,20 @@ Run them in your mod's folder, the one with `tubekit.json`.
 | --- | --- |
 | `python tubekit.py new <folder> --name "My Mod" --author yourname` | Copies the template into a new folder and fills in the names. |
 | `python tubekit.py unity-new <folder> [--name "My Mod"] [--embed]` | Makes a Unity project for TubeKit for Unity. See below. **New Unity Project.cmd** in TubeKit's folder asks for the folder and the name and runs it. |
+| `python tubekit.py unity-use <project> [--package <folder>] [--old <folder>]` | Moves a Unity project onto TubeKit for Unity beside these tools. See below. The TubeKit window's **Use RETUBED's Copy** runs it. |
 | `python tubekit.py build [--release] [--install]` | Compiles the mod with RETUBED's compiler. `--release` is the players' build. `--install` copies it into RETUBED. |
 | `python tubekit.py install [--release]` | Copies the last build into `BepInEx\plugins\<assembly>`. The game must be closed. |
 | `python tubekit.py package [--out <folder>]` | Builds the release, makes `dist\<namespace>-<name>-<version>.zip`, and checks it. |
 | `python tubekit.py release-check` | Asks GitHub once for the latest release of `tubekit.json`'s `github` repository and says whether players would be offered it, the way RETUBED's Mods page decides. |
 | `python tubekit.py test [--suite <name>] [options]` | Runs a self-test suite in the game on the desktop and says PASS or FAIL. |
 | `python tubekit.py test-kit [--only <modules>]` | Runs TubeKit's own module tests and prints one table. |
-| `python tubekit.py kit-install` and `kit-package` | In TubeKit's repository only: install TubeKit (the DLL, its `python` folder with its data files, these tools, the project template, TubeKit for Unity in `unity\com.retubed.tubekit`, and the guides in `docs`: `README.md`, `LLM.md`, `QUICKSTART.md`, `UNITY.md`, `FROM_MEATKIT.md`, `ITEM_PACKAGE.md`, `LEVEL_PACKAGE.md`, `CAMPAIGNS.md`, `SOUNDS.md`, `TEMPLATE_SHEET.md`, `HAND_SHEET.md`, `PORTING_H3VR.md`, `GAMEAPI.md`, `EXAMPLES.md`, `CHANGES.md`, `DEVELOPING.md`, `recipes`, `reference`, `schemas`, and `weenies`, TubeKit 4 Weenies with the pictures its pages show) into RETUBED, or make `dist\H3VR2-TubeKit-<version>.zip`. |
+| `python tubekit.py kit-install` and `kit-package` | In TubeKit's repository only: install TubeKit (the DLL, its `python` folder with its data files, these tools, the project template, TubeKit for Unity in `unity\com.retubed.tubekit`, and the guides in `docs`: `README.md`, `LLM.md`, `QUICKSTART.md`, `UNITY.md`, `FROM_MEATKIT.md`, `ITEM_PACKAGE.md`, `LEVEL_PACKAGE.md`, `CAMPAIGNS.md`, `SOUNDS.md`, `TEMPLATE_SHEET.md`, `HAND_SHEET.md`, `ITEM_SHEET.md`, `PORTING_H3VR.md`, `GAMEAPI.md`, `EXAMPLES.md`, `CHANGES.md`, `DEVELOPING.md`, `recipes`, `reference`, `schemas`, and `weenies`, TubeKit 4 Weenies with the pictures its pages show) into RETUBED, or make `dist\H3VR2-TubeKit-<version>.zip`. |
 | `python tubekit.py generate` | Writes `obj\ModInfo.cs` and `obj\AssemblyInfo.cs` from `tubekit.json`. The .csproj runs it. |
 | `python tubekit.py content [--out <folder>] [--no-mods] [--no-prefabs] [--sounds]` | Starts the game on the desktop and lists the content IDs a mod names, one page per kind. `--sounds` starts it with sound and lists every game sound too, for `sounds.json`. See below. |
 | `python tubekit.py sounds <sounds.json, or its folder>` | Checks a sound replacement file exactly as TubeKit reads it, with no game. See `docs\SOUNDS.md`. |
-| `python tubekit.py templates --ids <ID>,<ID> [--for <package folder>]` | Starts the game on the desktop and writes a sheet of each template: its parts, points, and values. See below. |
-| `python tubekit.py hands [--gloves <ID>,<ID>] [--items <ID>,<ID>] [--for <package folder>] [--no-textures]` | Starts the game on the desktop and writes the hand sheet: the hand's joints, the bare hand and gloves as models, and items' grab points with their hand shapes. See below. |
+| `python tubekit.py templates --ids <ID>,<ID> [--for <package folder>] [--item-sheets]` | Starts the game on the desktop and writes a sheet of each template: its parts, points, and values. See below. |
+| `python tubekit.py hands [--gloves <ID>,<ID>] [--items <ID>,<ID>] [--for <package folder>] [--no-textures] [--item-sheets]` | Starts the game on the desktop and writes the hand sheet: the hand's joints, the bare hand and gloves as models, and items' grab points with their hand shapes. See below. |
+| `python tubekit.py items --ids <ID>,<ID> [--for <package folder>] [--no-textures]` | Starts the game on the desktop and writes the item sheet of each game item: its meshes, materials, and base maps. See below. |
 | `python tubekit.py campaigns <campaigns.json>` | Checks a campaign file exactly as TubeKit reads it, with no game. With `--content <listing>`, the names of its stages' loot and enemies against the game's in your content listing. `campaigns bake <campaigns.json> --campaign <id> --seed <N or random> --write` bakes one campaign seed into the stages' seeds. See `docs\CAMPAIGNS.md`. |
 | `python tubekit.py convert`, `inspect`, `find-h3vr`, `verify` | TubeKit's converter for content from H3VR, the same as `python -m tubekit_py ...` with no PYTHONPATH to set. Each takes its own `--help`. See `docs\PORTING_H3VR.md`. |
 
@@ -181,7 +183,10 @@ Each ID says where it comes from: `game`, or `mod: <name>` for a mod's content m
 says whether it can be a template (`template`, and `templateWhy` when it cannot), by the same checks TubeKit makes when
 it builds a package's item, each magazine its container kind, and each gun its class. For that the listing loads the
 prefab of every round, magazine, and gun, which takes a few seconds. `--no-prefabs` skips it: then `template` shows only
-where the definition already says no, and a gun's class only when the game had its prefab loaded. A reference the listing could not find, such as a round's caliber that is not
+where the definition already says no, and a gun's class only when the game had its prefab loaded. Then it loads the
+prefab of every item for its size (`bounds` in `content.json`, the Size column of `items.md`), which TubeKit for Unity
+draws as a placed item's box. Each Sosig profile has its shown name, family, role, and whether the game's own spawner
+offers it. A reference the listing could not find, such as a round's caliber that is not
 in the content tables, is listed under **Problems** at the end of `index.md` (`problems` in `content.json`). A Quest mod installed through
 the Mods page is built into the game's own content, so its IDs read as `game`. The pages describe your own game: keep
 them on your PC, never in a repository or a mod's zip.
@@ -192,6 +197,7 @@ In the game, the switch is `-tubekit-content-list <folder>`. Without it nothing 
 
 ```text
 tubekit.py templates --ids G17Gen3,GPistol_9mm_17rd_Magazine [--for <package folder>] [--out <folder>]
+                    [--item-sheets [--items-out <folder>]]
 ```
 
 It writes a sheet of each template a package can name: where the game item's parts and points are, the role each part
@@ -201,7 +207,8 @@ package's `items.json` names. Each ID gets `<ID>.template.json` (the format is
 [TEMPLATE_SHEET.md](../docs/TEMPLATE_SHEET.md)) and `<ID>.md`, its tables. They go to `--out`, or to
 `UserSettings\TubeKit\templates` when the command runs in a Unity project, and anywhere else to
 `TubeKit\templates\<RETUBED version>_<game build>` in your user folder. `templates.json` names the sheets and says why
-an ID got none. The exit status is 0 only when every ID got its sheet.
+an ID got none. The exit status is 0 only when every ID got its sheet. `--item-sheets` also writes the item sheet of
+each template in the same start of the game, as `items` does, into `--items-out` (see [items](#items)).
 
 A sheet describes your own game: keep it on your PC. `package` refuses a mod with a sheet or its page in it.
 
@@ -212,6 +219,7 @@ nothing of the sheets runs.
 
 ```text
 tubekit.py hands [--gloves <ID>,<ID> | all] [--items <ID>,<ID>] [--for <package folder>] [--out <folder>]
+                [--item-sheets [--items-out <folder>]]
 ```
 
 It writes the hand sheet that TubeKit for Unity shapes hands with: the hand's 26 joints with their rest places and the
@@ -223,12 +231,41 @@ written. The files are `hand.json`, a `.handmesh` per model, and a `.handitem.js
 [HAND_SHEET.md](../docs/HAND_SHEET.md)), with `hand.md` and an `<item>.hand.md` page per item as tables. They go to
 `--out`, or to `UserSettings\TubeKit\hands` when the command runs in a Unity project, and anywhere else to
 `TubeKit\hands\<RETUBED version>_<game build>` in your user folder. The exit status is 0 only when nothing had a problem.
+`--item-sheets` also writes the item sheet of each item of `--items` and `--for` in the same start of the game, into
+`--items-out` (see [items](#items)).
 
 A hand sheet describes your own game: keep it on your PC. `package` refuses a mod with any of its files in it.
 
 In the game, the switches are `-tubekit-hand-sheet <folder>`, `-tubekit-hand-gloves <ID>,<ID>`, and
 `-tubekit-hand-items <ID>,<ID>`, with `-tubekit-hand-no-textures` for `--no-textures`. Without them nothing of the
 hand sheet runs.
+
+## items
+
+```text
+tubekit.py items --ids G17Gen3,M4A1 [--for <package folder>] [--no-textures] [--out <folder>]
+```
+
+It writes the item sheet that TubeKit for Unity draws game items with: a skin's preview and UV layout, the real model
+behind a template, and a game part in the Scene view. For each game item: its objects with their places, each
+renderer's mesh with its UVs, each material by its name with its shader, and each base map as a PNG file. `--for` adds
+every game item a package's `items.json` names: the items of its skins, the items of its game parts, and its templates.
+`--no-textures` leaves the pictures out. It starts the game on the desktop as `templates` does and closes it when the
+sheets are written. The files are `itemsheet.json`, an `<ID>.item.json` per item, an `<ID>.<N>.itemmesh` per renderer,
+and an `<ID>.<texture>.item.png` per base map (the format is [ITEM_SHEET.md](../docs/ITEM_SHEET.md)), with an
+`<ID>.item.md` page per item as tables: the materials a skin may name and the paths a game part may name. They go to
+`--out`, or to `UserSettings\TubeKit\items` when the command runs in a Unity project, and anywhere else to
+`TubeKit\items\<RETUBED version>_<game build>` in your user folder. The exit status is 0 only when nothing had a problem.
+
+`templates --item-sheets` and `hands --item-sheets` write the same sheets of the items they read, in the same start of
+the game, into `--items-out` (by default the folder above). TubeKit for Unity always asks for them.
+
+An item sheet describes your own game and holds its art: keep it on your PC. `package` refuses a mod with any of its
+files in it.
+
+In the game, the switches are `-tubekit-item-sheet <folder>` and `-tubekit-item-ids <ID>,<ID>`, with
+`-tubekit-item-no-textures` for `--no-textures`. They may come with the template sheets' or the hand sheet's switches.
+Without them nothing of the item sheet runs.
 
 ## unity-new
 
@@ -252,6 +289,20 @@ RETUBED, whose zip carries it. `--package <folder>` names another copy. `--embed
 `Packages` folder instead, so the project does not depend on where TubeKit is. Open the project with Unity 6000.3.3f1.
 On first open a TubeKit box offers Set Up Project: press **Set Up Project**. After **Not Now**, choose
 **TubeKit > Set Up Project** instead.
+
+## unity-use
+
+```
+python tubekit.py unity-use D:\UnityMods --old D:\UnityMods\Assets\TubeKit\com.retubed.tubekit
+```
+
+It moves a project of another setup onto the package beside these tools, the setup `unity-new` makes. First it writes
+TubeKit's line in `Packages\manifest.json`, the same `file:` reference `unity-new` writes, and leaves every other byte
+of the manifest as it was. Then the old copy given with `--old` goes to the Recycle Bin with its `.meta`, never deleted
+for good. `--old` must be TubeKit for Unity (its `package.json` names `com.retubed.tubekit`) under the project's
+`Assets` or `Packages`: a copy elsewhere, in Unity's package cache, or the package itself is refused, and nothing
+changes. Without `--old`, only the line changes, as for a manifest that names an old install. When the old copy cannot
+go to the Recycle Bin, the manifest is put back as it was.
 
 ### A profile's steps from the command line
 
@@ -305,4 +356,6 @@ python tests\tools\test_templates.py     the templates command with a stand-in g
 python tests\sheets\test_sheets.py       the template sheet format: both readers and the game side's writer
 python tests\tools\test_hands.py         the hands command with a stand-in game, and hand sheets kept out of zips
 python tests\hands\test_handsheet.py     the hand sheet format: both readers and the game side's writer
+python tests\tools\test_itemsheet_tool.py  the items command and --item-sheets with a stand-in game, and item sheets kept out of zips
+python tests\itemsheet\test_itemsheet.py  the item sheet format: both readers
 ```

@@ -11,7 +11,7 @@ It refuses, with one line for each problem, when:
   * it uses the first game's code (FistVR);
   * the zip would hold a file of the game, of BepInEx, of RETUBED, or TubeKit itself, a link, a path that leaves its
     folder, a build leftover, anything under cache, content converted from a source marked as not the author's own,
-    or a template sheet, a hand sheet, or their pages (they describe the author's own game);
+    or a template sheet, a hand sheet, an item sheet, or their pages (they describe the author's own game);
   * it would break the Mods page's limits (5,000 files, 512 MB a file, 1 GB in all).
 Then, when the RETUBED folder has the Mods page's code, it installs the zip with it into a temporary folder and checks
 what the Mods page would list: the name, version, author, description, folder, and no problem.
@@ -28,6 +28,7 @@ from . import dllmeta, modbuild
 from . import retubed as rt
 from .common import NAME_PART, VERSION_RX, ToolError, is_link, rmtree, version_tuple
 from .hands import is_hand_file
+from .itemsheet import is_item_sheet_file
 from .templates import is_sheet_file
 
 TOOLS = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -244,6 +245,9 @@ def check_files(project, files, r, dll):
             continue
         if is_hand_file(p):
             out.append(f"{n}: a hand sheet file. It describes your own game, so it never ships.")
+            continue
+        if is_item_sheet_file(p):
+            out.append(f"{n}: an item sheet file. It describes your own game and holds its art, so it never ships.")
             continue
         if base.endswith(LEFTOVER_EXT) or base in ("thumbs.db", ".ds_store", "desktop.ini"):
             out.append(f"{n}: a build leftover. Take it out of the package.")

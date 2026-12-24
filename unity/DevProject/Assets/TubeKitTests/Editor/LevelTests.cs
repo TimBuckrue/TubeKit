@@ -170,13 +170,36 @@ namespace TubeKit.Unity.DevTests
             Issues.Expect(Check(level), IssueLevel.Error, "two suns", "2 directional lights");
             Object.DestroyImmediate(sun2.gameObject);
 
+            // a Baked light is the lighting feature's: before a bake, a warning with a fix, and with a bake, no message
             var baked = Add<Light>(scene, "Baked Lamp", new Vector3(0f, 3f, 0f));
             baked.type = LightType.Point;
             baked.lightmapBakeType = LightmapBakeType.Baked;
-            var b = Issues.Expect(Check(level), IssueLevel.Error, "a baked light", "is Baked");
-            T.Need(b != null && b.Fix != null, "a fix sets it to Realtime");
-            b.Fix();
-            T.Equal(LightmapBakeType.Realtime, baked.lightmapBakeType, "Realtime after the fix");
+            var before = LightmapSettings.lightmaps;
+            var mode = LightmapSettings.lightmapsMode;
+            var map = new Texture2D(4, 4, TextureFormat.RGBAHalf, false, true) { name = "Fake lightmap" };
+            try
+            {
+                LightmapSettings.lightmaps = new LightmapData[0];
+                var issues = Check(level);
+                T.True(Issues.Find(issues, IssueLevel.Error, "is Baked") == null, "a Baked light is no error: " + Issues.Text(issues));
+                var b = Issues.Expect(issues, IssueLevel.Warning, "a baked light with no bake", "Baked Lamp is Baked, and the scene has no bake yet");
+                T.Need(b != null && b.Fix != null && b.FixLabel == "Set to Realtime", "a fix sets it to Realtime");
+                b.Fix();
+                T.Equal(LightmapBakeType.Realtime, baked.lightmapBakeType, "Realtime after the fix");
+                T.True(Issues.Find(Check(level), IssueLevel.Warning, "is Baked") == null, "no message once it is Realtime");
+
+                baked.lightmapBakeType = LightmapBakeType.Baked;
+                LightmapSettings.lightmaps = new[] { new LightmapData { lightmapColor = map } };
+                LightmapSettings.lightmapsMode = LightmapsMode.NonDirectional;
+                var withBake = Check(level);
+                T.True(!withBake.Any(i => i.Message.Contains("Baked Lamp")), "with a bake, a Baked light gives no message: " + Issues.Text(withBake));
+            }
+            finally
+            {
+                LightmapSettings.lightmaps = before;
+                LightmapSettings.lightmapsMode = mode;
+                Object.DestroyImmediate(map);
+            }
             Object.DestroyImmediate(baked.gameObject);
 
             for (int k = 0; k < LevelPass.MostLevelLights + 1; k++)
@@ -222,7 +245,9 @@ namespace TubeKit.Unity.DevTests
             var skinned = new GameObject("Skinned");
             SceneManager.MoveGameObjectToScene(skinned, scene);
             skinned.AddComponent<SkinnedMeshRenderer>();
-            Issues.Expect(Check(level), IssueLevel.Error, "a skinned mesh", "Skinned Mesh Renderer");
+            // a skinned mesh is exported in its scene pose (LevelPassSkinned.cs, SkinnedTests): one with no mesh is the error
+            Issues.Expect(Check(level), IssueLevel.Error, "a skinned mesh with no mesh", "has a Skinned Mesh Renderer but no mesh");
+            T.True(Issues.Find(Check(level), IssueLevel.Error, "which a level cannot have") == null, "nothing says a level cannot have a skinned mesh");
             Object.DestroyImmediate(skinned);
 
             level.id = "Bad Id";

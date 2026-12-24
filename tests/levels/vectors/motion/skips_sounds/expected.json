@@ -1,0 +1,69 @@
+{
+ "error": null,
+ "levels": [
+  "Good"
+ ],
+ "skipped": [
+  [
+   "SoundsNotList",
+   "sounds: must be a list."
+  ],
+  [
+   "NoFile",
+   "sounds[0].file: is required."
+  ],
+  [
+   "FileKind",
+   "sounds[0].file: must be a .wav or .ogg file inside the package, with forward slashes."
+  ],
+  [
+   "FilePath",
+   "sounds[0].file: must be a .wav or .ogg file inside the package, with forward slashes."
+  ],
+  [
+   "Volume",
+   "sounds[0].volume: must be from 0 to 1."
+  ],
+  [
+   "Pitch",
+   "sounds[0].pitch: must be from 0.1 to 3."
+  ],
+  [
+   "Spatial",
+   "sounds[0].spatial: must be from 0 to 1."
+  ],
+  [
+   "MinDistance",
+   "sounds[0].minDistance: must be above 0."
+  ],
+  [
+   "MaxDistance",
+   "sounds[0].maxDistance: must be above minDistance, 5."
+  ],
+  [
+   "Rolloff",
+   "sounds[0].rolloff: must be one of logarithmic or linear."
+  ],
+  [
+   "Spread",
+   "sounds[0].spread: must be from 0 to 360."
+  ],
+  [
+   "SoundNode",
+   "sounds[0].node: must be the index of a node."
+  ],
+  [
+   "TwoSounds",
+   "sounds[1].node: nodes[2] has a sound already, sounds[0]."
+  ],
+  [
+   "PlayNoSound",
+   "listeners[0].do: nodes[2] has no sound to play."
+  ],
+  [
+   "TooManySounds",
+   "sounds: a level has at most 64 sounds, and this one has 65."
+  ]
+ ],
+ "warnings": []
+}

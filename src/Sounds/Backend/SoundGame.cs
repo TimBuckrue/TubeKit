@@ -35,7 +35,7 @@ using UnityEngine;
 
 namespace TubeKit.Backend
 {
-    internal static class SoundGame
+    internal static partial class SoundGame
     {
         const float SpeedOfSound = 343f;
         const long StreamBytes = 4L * 1024 * 1024;
@@ -652,5 +652,18 @@ namespace TubeKit.Backend
         }
 
         internal static bool IsEventReference(Type t) => t == typeof(EventReference);
+
+        /// <summary>
+        /// an EventReference field's value as a replacement names it: "event:/..." when the game's sound system knows its
+        /// name, else its ID in braces. null for an empty reference. For the template sheets' sounds
+        /// </summary>
+        [MethodImpl(MethodImplOptions.NoInlining)]
+        internal static string NameOfReference(object eventReference)
+        {
+            if (!(eventReference is EventReference e) || e.IsNull) return null;
+            var key = new SoundKey(e.Guid.Data1, e.Guid.Data2, e.Guid.Data3, e.Guid.Data4);
+            try { return NameOf(key, e.Guid); }
+            catch (Exception) { return IdOf(e.Guid); }
+        }
     }
 }

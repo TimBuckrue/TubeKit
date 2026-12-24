@@ -85,11 +85,15 @@ fires them in turn.
 9. Click **BreakShotgun** at the top of the Hierarchy. On **TubeKit Firearm**, set **Hide Template** to **Bound** and
    **Colliders** to **Template**. Leave **Slide Travel** off.
 
-   ![The TubeKit Firearm inspector of the break shotgun: Template on ThrowbackSingleShotgun_12Gauge marked 1, Hide Template on Bound and Colliders on Template marked 2, and Parts and Points with the barrel's line marked 3](img/gun-break-action-parts.png)
+   ![The TubeKit Firearm inspector of the break shotgun: Template on ThrowbackSingleShotgun_12Gauge marked 1, and Hide Template on Bound and Colliders on Template marked 2](img/gun-break-action-parts.png)
 
    **Template** says `ThrowbackSingleShotgun_12Gauge` (1 in the picture). With **Bound** and **Template** (2 in the
-   picture), the template draws every part you have not made, with its own colliders. **Parts and Points** (3 in the
-   picture) lists `Barrel: barrel`, with the template's part in brackets.
+   picture), the template draws every part you have not made, with its own colliders.
+
+   ![The end of the break shotgun's TubeKit Firearm inspector: Parts and Points with the barrel's line marked 1](img/gun-break-action-points.png)
+
+   **Parts and Points** (1 in the picture), at the end of the inspector, lists `Barrel: barrel`, with the template's
+   part in brackets.
 
    ![The Scene view on the break shotgun's prefab: the barrel's green box marked 1, and the template's parts it still draws, in orange, marked 2](img/gun-break-action-scene.png)
 

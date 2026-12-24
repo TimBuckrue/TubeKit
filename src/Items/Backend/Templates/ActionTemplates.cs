@@ -160,7 +160,7 @@ namespace TubeKit.Backend
 
         static object Cylinder(FirearmBase fb) => fb is Footlong.Revolver r ? r.Cylinder : null;
 
-        static object FirstHammer(object collection)
+        internal static object FirstHammer(object collection)
         {
             if (collection == null) return null;
             if (TemplateFields.Get(collection, "_hasMultipleHammers", false))
@@ -497,11 +497,16 @@ namespace TubeKit.Backend
                 if (!bound.Contains(part)) bound.Add(part);
             }
 
-            // 2b. rails of the gun's own
+            // 2b. rails of the gun's own, then format 8's muzzle mounts and mount covers
             FirearmTemplates.AddRails(c, bound);
+            MuzzleMounts.Edit(c);
+            // format 8: which hand may work each control (ControlHands.cs)
+            ControlHands.Edit(c);
 
             // 3. the template's look
             FirearmTemplates.HideTemplate(c, f, bound);
+            // format 8: a bound node's own motion in place of its part's (PartMotions.cs), once the parts are found and hidden
+            PartMotions.Edit(c, pairs);
 
             // 4. values: recoil, accuracy, the shot sound. A manual action draws no slide travel
             if (f.SlideTravel.HasValue) c.Warn("travel", "the template is " + Words(kind) + ", which has no slide travel to draw, so slideTravel is not used");

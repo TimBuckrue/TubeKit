@@ -17,7 +17,7 @@ learn the rules of both markers and the checks that keep the player from falling
 | Marker | What it sets | Its rules |
 | --- | --- | --- |
 | **TubeKit Player Start** | Where the player stands when the level loads, facing its blue arrow, and where the game's reset puts them | One per level. Only its turn about the vertical counts. TubeKit puts the player on the floor below it |
-| **TubeKit VendO Place** | Where the VendO stands, its screen and tray facing the blue arrow | One per level, upright. Without one, the VendO stands where the Indoor Range has it, which may be outside your level |
+| **TubeKit VendO Place** | Where the VendO stands, its screen and tray facing the blue arrow | One per level, upright. Without one, the VendO stands where the game puts it, which may be outside your level |
 
 The Scene view draws the Player Start as a green figure 1.8 m tall and the VendO Place as an orange box the size of
 the VendO, each with a blue arrow on the side they face. Turn the arrow of the VendO Place toward where the player
@@ -72,12 +72,13 @@ toward you.
 | --- | --- |
 | `Nothing below the TubeKit Player Start holds the player: ...` | Move the Player Start over a floor with a collider, or press **Add a floor under the start** on the line: it puts a 10 m floor of the starter's Ground under it. |
 | `The level has no TubeKit Player Start. ...` | Press **Add a player start** on the line, then move the new **Player Start** where you want it. |
-| `The level has no TubeKit VendO Place, so the VendO stands where the Indoor Range has it, ...` | Press **Add a VendO place** on the line: it puts one ahead of the Player Start at the left, facing it. |
+| `The level has no TubeKit VendO Place, so the VendO stands where the game puts it, ...` | Press **Add a VendO place** on the line: it puts one ahead of the Player Start at the left, facing it. |
 | `The TubeKit Player Start is ... m above the floor. ...` | Move it down onto the floor. The game puts the player on the floor anyway. |
 | `The TubeKit VendO Place is tilted. ...` | Set its **Rotation** X and Z to `0`. |
 
 ## Next
 
+- [Light, sky, and fog](level-light-sky-fog.md): the sun, the sky, lamps, and baked shadows.
 - [Sound, draw distance, and the pause menu](level-sound-and-distance.md): the **Game** group.
 - [The level's checks and their fixes](level-checks.md): every message and every fix button.
 - [Levels](../UNITY.md#levels) in TubeKit for Unity's manual.

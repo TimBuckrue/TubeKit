@@ -1,0 +1,13 @@
+{
+  "package": "ok",
+  "items": [
+    "FineRaised"
+  ],
+  "skipped": {
+    "LeanText": "magazine.stack.lean",
+    "LeanPastMost": "magazine.stack.lean",
+    "LeanPastLeast": "magazine.stack.lean",
+    "LeanList": "magazine.stack.lean"
+  },
+  "warnings": 0
+}

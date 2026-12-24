@@ -1,6 +1,6 @@
 {
   "format": "tubekit.items",
-  "version": 8,
+  "version": 10,
   "producer": "make_vectors.py",
   "source": "made up for TubeKit's tests",
   "materials": [
@@ -148,5 +148,5 @@
       }
     }
   ],
-  "minReader": 8
+  "minReader": 10
 }

@@ -76,7 +76,18 @@ reader on your items before you build.
    | **Turn on Listed** | For an item sold in the Hub that the VendO does not list. |
    | **Turn on the three prices** | For a prop or an attachment sold in the Hub with no price. |
    | **Set it to 0**, **Lower it to 30000** | A price outside its range. |
-   | **Clear Grab Point** | On hand shapes of a prop or an attachment that name a grab point of a template. |
+   | **Clear Grip** | On hand shapes of a prop or an attachment that name a grab point of a template. |
+   | **Set Grip to ...** | On hand shapes whose **Grip** was changed with the poses of another grip still on them: sets it back. |
+   | **Set ... to As the template** | On a row of **Hands** for a control the template does not have. |
+   | **Turn Own Motion off** | On a TubeKit Part whose role takes no own motion. |
+   | **Turn Pivot off** | On a TubeKit Part that the Action point places, such as the slide, where Pivot is ignored. |
+   | **Turn Slide Travel off** | On a gun whose template has no slide travel to draw. |
+   | **Move the model onto the template's round** | On a round whose model is off the template's live round. |
+   | **Read Item** | On a skin or a game part whose game item has no item sheet in the project yet. |
+   | **Keep only the Tint**, **Remove the Packed Map**, **Import as a normal map**, **Turn off sRGB** | On a skin's or a glove's maps. |
+   | **Set TubeKit Version to ...** | When a feature the mod uses needs a newer TubeKit than the profile's **TubeKit Version**. |
+   | **Replace With Hand Shapes**, **Replace With Fore Grip Point** | On a TubeKit Grab Point of a gun, a magazine, or a round, which keeps the template's grab points. |
+   | **Remove Grab Point** | On a TubeKit Grab Point of a glove skin. |
    | **Apply to Prefab**, **Revert** | A copy of the item in the scene has changes its prefab does not have: keep them, or drop them. |
 
 ### Check with the game's reader

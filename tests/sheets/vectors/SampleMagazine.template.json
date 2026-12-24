@@ -45,7 +45,14 @@
        {"pos": [0.0043, 0.0165, -0.013], "rot": [-0.1564345, 0, 0, 0.9876883]},
        {"pos": [-0.0043, 0.0115, -0.013], "rot": [-0.1564345, 0, 0, 0.9876883]}],
       [{"pos": [0, 0.024, -0.013], "rot": [-0.1564345, 0, 0, 0.9876883]}]
-    ]
+    ],
+    "column": {"spacing": 0.01, "axis": [0, -0.9876883, -0.1564345], "curveAxis": [0, 0.1564345, -0.9876883], "curvature": 0,
+               "straight": 0, "roundLength": false, "doubleAngle": 60, "startSide": false, "straightRounds": 0, "blendRounds": 1,
+               "capacity": 17, "visibleRounds": 17, "followerMoves": true, "followerRest": {"pos": [0, 0.025, 0], "rot": [0, 0, 0, 1]},
+               "followerParent": null, "followerOffset": 0, "followerByLastRound": false, "dummies": 1, "dummyStart": 0}
   },
+  "sounds": [
+    {"path": "", "component": "Magazine", "field": "magazineAudio", "kind": "AudioProfileMagazine", "profile": "Audio_Sample_Magazine", "events": {"magazineSeatLoaded": "event:/Example/Magazine/Seat", "magazineReleaseLoaded": "event:/Example/Magazine/Release"}}
+  ],
   "problems": ["a made-up note: the line separator \u2028 and a tab\t stay text"]
 }

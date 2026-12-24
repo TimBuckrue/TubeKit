@@ -1,0 +1,188 @@
+{
+ "format": "tubekit.levels",
+ "version": 2,
+ "producer": "make_vectors",
+ "levels": [
+  {
+   "id": "Layout",
+   "name": "Level Layout",
+   "spawn": {
+    "pos": [
+     0,
+     0,
+     0
+    ]
+   },
+   "nodes": [
+    {
+     "name": "Floor",
+     "primitive": "cube",
+     "materials": [
+      "Gray"
+     ],
+     "pos": [
+      0,
+      -0.5,
+      0
+     ],
+     "scale": [
+      20,
+      1,
+      20
+     ],
+     "colliders": [
+      {
+       "shape": "box",
+       "size": [
+        1,
+        1,
+        1
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Ramp",
+     "parent": 0,
+     "pos": [
+      2,
+      0.5,
+      3
+     ],
+     "rot": [
+      0.258819,
+      0,
+      0,
+      0.9659258
+     ],
+     "scale": [
+      1,
+      0.5,
+      2
+     ],
+     "colliders": [
+      {
+       "shape": "mesh",
+       "mesh": 0
+      },
+      {
+       "shape": "convexMesh",
+       "mesh": 1
+      }
+     ]
+    },
+    {
+     "name": "Post",
+     "colliders": [
+      {
+       "shape": "sphere",
+       "radius": 0.25,
+       "center": [
+        0,
+        1,
+        0
+       ]
+      },
+      {
+       "shape": "capsule",
+       "radius": 0.1,
+       "height": 2,
+       "axis": 2
+      }
+     ]
+    },
+    {
+     "name": "Lamp",
+     "light": {
+      "type": "point"
+     }
+    }
+   ],
+   "course": {
+    "medals": [
+     1000,
+     2000,
+     3000
+    ],
+    "start": {
+     "pos": [
+      0.0004,
+      0,
+      -0.0006
+     ],
+     "yaw": -0.0001
+    },
+    "stops": [
+     {
+      "pos": [
+       1,
+       1,
+       1
+      ],
+      "yaw": 0
+     }
+    ],
+    "areas": [
+     {
+      "pos": [
+       0,
+       1.5,
+       0
+      ],
+      "yaw": 0,
+      "size": [
+       4,
+       3,
+       4
+      ]
+     }
+    ],
+    "kit": "python"
+   },
+   "spawns": [
+    {
+     "kind": "courseTarget",
+     "type": "animated",
+     "pos": [
+      1.25,
+      1.2,
+      8
+     ],
+     "rot": [
+      0,
+      0.3826834,
+      0,
+      0.9238795
+     ],
+     "motion": "swingLeft"
+    },
+    {
+     "kind": "courseTarget",
+     "type": "steel",
+     "pos": [
+      -1,
+      0,
+      7
+     ],
+     "rot": [
+      0,
+      1,
+      0,
+      0
+     ],
+     "variant": "plate30"
+    },
+    {
+     "kind": "item",
+     "id": "extref://footlong.base/Item/Target_PopSteelPlate20cm",
+     "pos": [
+      0,
+      1,
+      1
+     ]
+    }
+   ]
+  }
+ ],
+ "minReader": 2
+}

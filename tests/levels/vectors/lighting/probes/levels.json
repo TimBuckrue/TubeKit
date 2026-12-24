@@ -1,0 +1,417 @@
+{
+ "format": "tubekit.levels",
+ "version": 2,
+ "producer": "make_vectors",
+ "levels": [
+  {
+   "id": "Good",
+   "name": "Level Good",
+   "spawn": {
+    "pos": [
+     0,
+     0,
+     0
+    ]
+   },
+   "nodes": [
+    {
+     "name": "Floor",
+     "primitive": "cube",
+     "materials": [
+      "Gray"
+     ],
+     "pos": [
+      0,
+      -0.5,
+      0
+     ],
+     "scale": [
+      20,
+      1,
+      20
+     ],
+     "colliders": [
+      {
+       "shape": "box",
+       "size": [
+        1,
+        1,
+        1
+       ]
+      }
+     ]
+    }
+   ],
+   "lighting": {
+    "probes": {
+     "file": "light/p.bin",
+     "count": 2
+    }
+   }
+  },
+  {
+   "id": "Size",
+   "name": "Level Size",
+   "spawn": {
+    "pos": [
+     0,
+     0,
+     0
+    ]
+   },
+   "nodes": [
+    {
+     "name": "Floor",
+     "primitive": "cube",
+     "materials": [
+      "Gray"
+     ],
+     "pos": [
+      0,
+      -0.5,
+      0
+     ],
+     "scale": [
+      20,
+      1,
+      20
+     ],
+     "colliders": [
+      {
+       "shape": "box",
+       "size": [
+        1,
+        1,
+        1
+       ]
+      }
+     ]
+    }
+   ],
+   "lighting": {
+    "probes": {
+     "file": "light/p.bin",
+     "count": 3
+    }
+   }
+  },
+  {
+   "id": "Missing",
+   "name": "Level Missing",
+   "spawn": {
+    "pos": [
+     0,
+     0,
+     0
+    ]
+   },
+   "nodes": [
+    {
+     "name": "Floor",
+     "primitive": "cube",
+     "materials": [
+      "Gray"
+     ],
+     "pos": [
+      0,
+      -0.5,
+      0
+     ],
+     "scale": [
+      20,
+      1,
+      20
+     ],
+     "colliders": [
+      {
+       "shape": "box",
+       "size": [
+        1,
+        1,
+        1
+       ]
+      }
+     ]
+    }
+   ],
+   "lighting": {
+    "probes": {
+     "file": "light/gone.bin",
+     "count": 2
+    }
+   }
+  },
+  {
+   "id": "Ext",
+   "name": "Level Ext",
+   "spawn": {
+    "pos": [
+     0,
+     0,
+     0
+    ]
+   },
+   "nodes": [
+    {
+     "name": "Floor",
+     "primitive": "cube",
+     "materials": [
+      "Gray"
+     ],
+     "pos": [
+      0,
+      -0.5,
+      0
+     ],
+     "scale": [
+      20,
+      1,
+      20
+     ],
+     "colliders": [
+      {
+       "shape": "box",
+       "size": [
+        1,
+        1,
+        1
+       ]
+      }
+     ]
+    }
+   ],
+   "lighting": {
+    "probes": {
+     "file": "light/p.dat",
+     "count": 2
+    }
+   }
+  },
+  {
+   "id": "Path",
+   "name": "Level Path",
+   "spawn": {
+    "pos": [
+     0,
+     0,
+     0
+    ]
+   },
+   "nodes": [
+    {
+     "name": "Floor",
+     "primitive": "cube",
+     "materials": [
+      "Gray"
+     ],
+     "pos": [
+      0,
+      -0.5,
+      0
+     ],
+     "scale": [
+      20,
+      1,
+      20
+     ],
+     "colliders": [
+      {
+       "shape": "box",
+       "size": [
+        1,
+        1,
+        1
+       ]
+      }
+     ]
+    }
+   ],
+   "lighting": {
+    "probes": {
+     "file": "/p.bin",
+     "count": 2
+    }
+   }
+  },
+  {
+   "id": "Count",
+   "name": "Level Count",
+   "spawn": {
+    "pos": [
+     0,
+     0,
+     0
+    ]
+   },
+   "nodes": [
+    {
+     "name": "Floor",
+     "primitive": "cube",
+     "materials": [
+      "Gray"
+     ],
+     "pos": [
+      0,
+      -0.5,
+      0
+     ],
+     "scale": [
+      20,
+      1,
+      20
+     ],
+     "colliders": [
+      {
+       "shape": "box",
+       "size": [
+        1,
+        1,
+        1
+       ]
+      }
+     ]
+    }
+   ],
+   "lighting": {
+    "probes": {
+     "file": "light/p.bin",
+     "count": 4605
+    }
+   }
+  },
+  {
+   "id": "Zero",
+   "name": "Level Zero",
+   "spawn": {
+    "pos": [
+     0,
+     0,
+     0
+    ]
+   },
+   "nodes": [
+    {
+     "name": "Floor",
+     "primitive": "cube",
+     "materials": [
+      "Gray"
+     ],
+     "pos": [
+      0,
+      -0.5,
+      0
+     ],
+     "scale": [
+      20,
+      1,
+      20
+     ],
+     "colliders": [
+      {
+       "shape": "box",
+       "size": [
+        1,
+        1,
+        1
+       ]
+      }
+     ]
+    }
+   ],
+   "lighting": {
+    "probes": {
+     "file": "light/p.bin",
+     "count": 0
+    }
+   }
+  },
+  {
+   "id": "NoFile",
+   "name": "Level NoFile",
+   "spawn": {
+    "pos": [
+     0,
+     0,
+     0
+    ]
+   },
+   "nodes": [
+    {
+     "name": "Floor",
+     "primitive": "cube",
+     "materials": [
+      "Gray"
+     ],
+     "pos": [
+      0,
+      -0.5,
+      0
+     ],
+     "scale": [
+      20,
+      1,
+      20
+     ],
+     "colliders": [
+      {
+       "shape": "box",
+       "size": [
+        1,
+        1,
+        1
+       ]
+      }
+     ]
+    }
+   ],
+   "lighting": {
+    "probes": {
+     "count": 2
+    }
+   }
+  },
+  {
+   "id": "Text",
+   "name": "Level Text",
+   "spawn": {
+    "pos": [
+     0,
+     0,
+     0
+    ]
+   },
+   "nodes": [
+    {
+     "name": "Floor",
+     "primitive": "cube",
+     "materials": [
+      "Gray"
+     ],
+     "pos": [
+      0,
+      -0.5,
+      0
+     ],
+     "scale": [
+      20,
+      1,
+      20
+     ],
+     "colliders": [
+      {
+       "shape": "box",
+       "size": [
+        1,
+        1,
+        1
+       ]
+      }
+     ]
+    }
+   ],
+   "lighting": {
+    "probes": "many"
+   }
+  }
+ ]
+}

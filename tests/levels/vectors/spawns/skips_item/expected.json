@@ -1,0 +1,33 @@
+{
+ "error": null,
+ "levels": [
+  "Good"
+ ],
+ "skipped": [
+  [
+   "NoId",
+   "spawns[0].id: is required."
+  ],
+  [
+   "EmptyId",
+   "spawns[0].id: must not be empty."
+  ],
+  [
+   "IdNumber",
+   "spawns[0].id: must be text."
+  ],
+  [
+   "IdSpace",
+   "spawns[0].id: must be a full content ID that starts with extref://, or the ID of an item in items.json."
+  ],
+  [
+   "IdBare",
+   "spawns[0].id: must be a full content ID that starts with extref://, or the ID of an item in items.json."
+  ],
+  [
+   "IdDash",
+   "spawns[0].id: must be a full content ID that starts with extref://, or the ID of an item in items.json."
+  ]
+ ],
+ "warnings": []
+}

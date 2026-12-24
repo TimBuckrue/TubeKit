@@ -1,0 +1,73 @@
+{
+ "format": "tubekit.levels",
+ "version": 2,
+ "producer": "make_vectors",
+ "levels": [
+  {
+   "id": "Sandbox",
+   "name": "Level Sandbox",
+   "spawn": {
+    "pos": [
+     0,
+     0,
+     0
+    ]
+   },
+   "nodes": [
+    {
+     "name": "Floor",
+     "primitive": "cube",
+     "materials": [
+      "Gray"
+     ],
+     "pos": [
+      0,
+      -0.5,
+      0
+     ],
+     "scale": [
+      20,
+      1,
+      20
+     ],
+     "colliders": [
+      {
+       "shape": "box",
+       "size": [
+        1,
+        1,
+        1
+       ]
+      }
+     ]
+    }
+   ],
+   "spawns": [
+    {
+     "kind": "courseTarget",
+     "type": "paper",
+     "pos": [
+      0,
+      1.2,
+      8
+     ],
+     "rot": [
+      0,
+      1,
+      0,
+      0
+     ]
+    },
+    {
+     "kind": "item",
+     "id": "extref://footlong.base/Item/Target_PopSteelPlate20cm",
+     "pos": [
+      0,
+      1,
+      1
+     ]
+    }
+   ]
+  }
+ ]
+}

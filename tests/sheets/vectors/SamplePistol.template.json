@@ -62,7 +62,23 @@
     "calibers": ["extref://footlong.base/RoundType_Sample9"],
     "fits": ["extref://footlong.base/RC_Magazine_Sample"],
     "actionMoves": ["Slide", "Barrel", "_Muzzle", "_Chamber", "_Magwell"],
-    "muzzleMoves": ["_Muzzle"]
+    "muzzleMoves": ["_Muzzle"],
+    "muzzleMounts": ["extref://footlong.base/MuzzleThreaded_Narrow"],
+    "motions": {
+      "trigger": [
+        {"path": "Trigger", "type": "rotation", "end": [20, 0, 0], "keys": [{"at": 0.25, "move": [2, 0, 0]}], "additive": false, "positions": ["rest", "pulled"]},
+        {"path": "Trigger/Safety", "type": "linear", "end": [0, 0, -0.002], "keys": [], "additive": false}
+      ],
+      "safety": [
+        {"path": "Trigger/Safety", "type": "rotation", "end": [-11, 0, 0], "keys": [], "additive": false, "positions": ["safe", "fire"]}
+      ]
+    },
+    "hands": {"magazineRelease": "both", "slideRelease": "both", "slideLock": "both", "safety": "right"}
   },
+  "sounds": [
+    {"path": "", "component": "SelfLoadingFirearm", "field": "audio_shot", "kind": "AudioProfileGunShot", "profile": "Audio_Sample_Shot", "events": {"shots": "event:/Example/Pistol/Shot", "shotsSuppressed": "event:/Example/Pistol/ShotSuppressed"}},
+    {"path": "Slide", "component": "SelfLoadingFirearm", "field": "bolts[0].boltAudio", "kind": "AudioProfileGunReceiver", "profile": "Audio_Sample_Receiver", "events": {"boltSlideBackEmpty": "event:/Example/Pistol/SlideBack", "boltSlideForwardEmpty": "event:/Example/Pistol/SlideForward", "boltSlideHitBoltCatch": "{01234567-89ab-cdef-0123-456789abcdef}"}},
+    {"path": "Trigger/Safety", "component": "SelfLoadingFirearm", "field": "safety._audio", "kind": "AudioProfileGunSelector", "profile": "", "events": {"forward": "event:/Example/Pistol/SafetyOn", "back": "event:/Example/Pistol/SafetyOff"}}
+  ],
   "problems": []
 }

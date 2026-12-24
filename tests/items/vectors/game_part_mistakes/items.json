@@ -1,0 +1,873 @@
+{
+  "format": "tubekit.items",
+  "version": 8,
+  "producer": "make_vectors.py",
+  "source": "made up for TubeKit's tests",
+  "minReader": 8,
+  "materials": [
+    {
+      "id": "Gray",
+      "base": "tex/gray.f45t",
+      "normal": "tex/flat_n.f45t",
+      "packed": "tex/orm.f45t",
+      "color": [
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "Dark",
+      "base": "tex/gray.f45t",
+      "color": [
+        0.3,
+        0.3,
+        0.32
+      ],
+      "roughness": 0.4,
+      "metal": 0.8
+    },
+    {
+      "id": "Glow",
+      "color": [
+        1,
+        0.93,
+        0.62,
+        1
+      ],
+      "blend": "additive"
+    }
+  ],
+  "meshes": [
+    {
+      "id": 0,
+      "name": "Cube",
+      "off": 0,
+      "len": 648,
+      "v": 24,
+      "i": 36,
+      "flags": 5,
+      "sub": [
+        [
+          0,
+          36
+        ]
+      ],
+      "bounds": [
+        -0.05,
+        -0.05,
+        -0.05,
+        0.05,
+        0.05,
+        0.05
+      ]
+    },
+    {
+      "id": 1,
+      "name": "RailBlock",
+      "off": 656,
+      "len": 648,
+      "v": 24,
+      "i": 36,
+      "flags": 5,
+      "sub": [
+        [
+          0,
+          36
+        ]
+      ],
+      "bounds": [
+        -0.015,
+        0.0,
+        -0.05,
+        0.015,
+        0.03,
+        0.05
+      ]
+    }
+  ],
+  "sounds": [
+    {
+      "id": "click",
+      "file": "sfx/click.wav"
+    }
+  ],
+  "items": [
+    {
+      "id": "FinePart",
+      "kind": "prop",
+      "name": "Test Cube",
+      "mass": 0.5,
+      "drag": 0.05,
+      "nodes": [
+        {
+          "name": "Body",
+          "mesh": 0,
+          "materials": [
+            "Gray"
+          ],
+          "colliders": [
+            {
+              "shape": "box",
+              "size": [
+                0.1,
+                0.1,
+                0.1
+              ],
+              "surface": "WoodSpruce_48mm"
+            }
+          ]
+        },
+        {
+          "name": "Slide",
+          "parent": "Body",
+          "pos": [
+            0,
+            0.06,
+            0
+          ],
+          "gamePart": {
+            "item": "G17Gen3",
+            "part": "G17Gen3_Slide"
+          }
+        },
+        {
+          "name": "Whole",
+          "pos": [
+            0,
+            0.2,
+            0
+          ],
+          "gamePart": {
+            "item": "extref://footlong.base/Modern1911",
+            "colliders": true
+          }
+        }
+      ],
+      "grab": {
+        "distance": true,
+        "points": [
+          {
+            "name": "Grip",
+            "node": "Body",
+            "copyFrom": "LootItem_JuiceGlass",
+            "pos": [
+              0,
+              0,
+              0
+            ]
+          }
+        ]
+      },
+      "sounds": {
+        "impact": "click"
+      }
+    },
+    {
+      "id": "WithMesh",
+      "kind": "prop",
+      "name": "Test Cube",
+      "mass": 0.5,
+      "drag": 0.05,
+      "nodes": [
+        {
+          "name": "Body",
+          "mesh": 0,
+          "materials": [
+            "Gray"
+          ],
+          "colliders": [
+            {
+              "shape": "box",
+              "size": [
+                0.1,
+                0.1,
+                0.1
+              ],
+              "surface": "WoodSpruce_48mm"
+            }
+          ]
+        },
+        {
+          "name": "Slide",
+          "parent": "Body",
+          "pos": [
+            0,
+            0.06,
+            0
+          ],
+          "gamePart": {
+            "item": "G17Gen3",
+            "part": "G17Gen3_Slide"
+          },
+          "mesh": 0,
+          "materials": [
+            "Gray"
+          ]
+        },
+        {
+          "name": "Whole",
+          "pos": [
+            0,
+            0.2,
+            0
+          ],
+          "gamePart": {
+            "item": "extref://footlong.base/Modern1911",
+            "colliders": true
+          }
+        }
+      ],
+      "grab": {
+        "distance": true,
+        "points": [
+          {
+            "name": "Grip",
+            "node": "Body",
+            "copyFrom": "LootItem_JuiceGlass",
+            "pos": [
+              0,
+              0,
+              0
+            ]
+          }
+        ]
+      },
+      "sounds": {
+        "impact": "click"
+      }
+    },
+    {
+      "id": "WithPrimitive",
+      "kind": "prop",
+      "name": "Test Cube",
+      "mass": 0.5,
+      "drag": 0.05,
+      "nodes": [
+        {
+          "name": "Body",
+          "mesh": 0,
+          "materials": [
+            "Gray"
+          ],
+          "colliders": [
+            {
+              "shape": "box",
+              "size": [
+                0.1,
+                0.1,
+                0.1
+              ],
+              "surface": "WoodSpruce_48mm"
+            }
+          ]
+        },
+        {
+          "name": "Slide",
+          "parent": "Body",
+          "pos": [
+            0,
+            0.06,
+            0
+          ],
+          "gamePart": {
+            "item": "G17Gen3",
+            "part": "G17Gen3_Slide"
+          },
+          "primitive": "cube",
+          "materials": [
+            "Gray"
+          ]
+        },
+        {
+          "name": "Whole",
+          "pos": [
+            0,
+            0.2,
+            0
+          ],
+          "gamePart": {
+            "item": "extref://footlong.base/Modern1911",
+            "colliders": true
+          }
+        }
+      ],
+      "grab": {
+        "distance": true,
+        "points": [
+          {
+            "name": "Grip",
+            "node": "Body",
+            "copyFrom": "LootItem_JuiceGlass",
+            "pos": [
+              0,
+              0,
+              0
+            ]
+          }
+        ]
+      },
+      "sounds": {
+        "impact": "click"
+      }
+    },
+    {
+      "id": "NotObject",
+      "kind": "prop",
+      "name": "Test Cube",
+      "mass": 0.5,
+      "drag": 0.05,
+      "nodes": [
+        {
+          "name": "Body",
+          "mesh": 0,
+          "materials": [
+            "Gray"
+          ],
+          "colliders": [
+            {
+              "shape": "box",
+              "size": [
+                0.1,
+                0.1,
+                0.1
+              ],
+              "surface": "WoodSpruce_48mm"
+            }
+          ]
+        },
+        {
+          "name": "Slide",
+          "parent": "Body",
+          "pos": [
+            0,
+            0.06,
+            0
+          ],
+          "gamePart": "G17Gen3"
+        },
+        {
+          "name": "Whole",
+          "pos": [
+            0,
+            0.2,
+            0
+          ],
+          "gamePart": {
+            "item": "extref://footlong.base/Modern1911",
+            "colliders": true
+          }
+        }
+      ],
+      "grab": {
+        "distance": true,
+        "points": [
+          {
+            "name": "Grip",
+            "node": "Body",
+            "copyFrom": "LootItem_JuiceGlass",
+            "pos": [
+              0,
+              0,
+              0
+            ]
+          }
+        ]
+      },
+      "sounds": {
+        "impact": "click"
+      }
+    },
+    {
+      "id": "NoItem",
+      "kind": "prop",
+      "name": "Test Cube",
+      "mass": 0.5,
+      "drag": 0.05,
+      "nodes": [
+        {
+          "name": "Body",
+          "mesh": 0,
+          "materials": [
+            "Gray"
+          ],
+          "colliders": [
+            {
+              "shape": "box",
+              "size": [
+                0.1,
+                0.1,
+                0.1
+              ],
+              "surface": "WoodSpruce_48mm"
+            }
+          ]
+        },
+        {
+          "name": "Slide",
+          "parent": "Body",
+          "pos": [
+            0,
+            0.06,
+            0
+          ],
+          "gamePart": {
+            "part": "G17Gen3_Slide"
+          }
+        },
+        {
+          "name": "Whole",
+          "pos": [
+            0,
+            0.2,
+            0
+          ],
+          "gamePart": {
+            "item": "extref://footlong.base/Modern1911",
+            "colliders": true
+          }
+        }
+      ],
+      "grab": {
+        "distance": true,
+        "points": [
+          {
+            "name": "Grip",
+            "node": "Body",
+            "copyFrom": "LootItem_JuiceGlass",
+            "pos": [
+              0,
+              0,
+              0
+            ]
+          }
+        ]
+      },
+      "sounds": {
+        "impact": "click"
+      }
+    },
+    {
+      "id": "ItemEmpty",
+      "kind": "prop",
+      "name": "Test Cube",
+      "mass": 0.5,
+      "drag": 0.05,
+      "nodes": [
+        {
+          "name": "Body",
+          "mesh": 0,
+          "materials": [
+            "Gray"
+          ],
+          "colliders": [
+            {
+              "shape": "box",
+              "size": [
+                0.1,
+                0.1,
+                0.1
+              ],
+              "surface": "WoodSpruce_48mm"
+            }
+          ]
+        },
+        {
+          "name": "Slide",
+          "parent": "Body",
+          "pos": [
+            0,
+            0.06,
+            0
+          ],
+          "gamePart": {
+            "item": "",
+            "part": "G17Gen3_Slide"
+          }
+        },
+        {
+          "name": "Whole",
+          "pos": [
+            0,
+            0.2,
+            0
+          ],
+          "gamePart": {
+            "item": "extref://footlong.base/Modern1911",
+            "colliders": true
+          }
+        }
+      ],
+      "grab": {
+        "distance": true,
+        "points": [
+          {
+            "name": "Grip",
+            "node": "Body",
+            "copyFrom": "LootItem_JuiceGlass",
+            "pos": [
+              0,
+              0,
+              0
+            ]
+          }
+        ]
+      },
+      "sounds": {
+        "impact": "click"
+      }
+    },
+    {
+      "id": "ItemWithSpace",
+      "kind": "prop",
+      "name": "Test Cube",
+      "mass": 0.5,
+      "drag": 0.05,
+      "nodes": [
+        {
+          "name": "Body",
+          "mesh": 0,
+          "materials": [
+            "Gray"
+          ],
+          "colliders": [
+            {
+              "shape": "box",
+              "size": [
+                0.1,
+                0.1,
+                0.1
+              ],
+              "surface": "WoodSpruce_48mm"
+            }
+          ]
+        },
+        {
+          "name": "Slide",
+          "parent": "Body",
+          "pos": [
+            0,
+            0.06,
+            0
+          ],
+          "gamePart": {
+            "item": "G17 Gen3",
+            "part": "G17Gen3_Slide"
+          }
+        },
+        {
+          "name": "Whole",
+          "pos": [
+            0,
+            0.2,
+            0
+          ],
+          "gamePart": {
+            "item": "extref://footlong.base/Modern1911",
+            "colliders": true
+          }
+        }
+      ],
+      "grab": {
+        "distance": true,
+        "points": [
+          {
+            "name": "Grip",
+            "node": "Body",
+            "copyFrom": "LootItem_JuiceGlass",
+            "pos": [
+              0,
+              0,
+              0
+            ]
+          }
+        ]
+      },
+      "sounds": {
+        "impact": "click"
+      }
+    },
+    {
+      "id": "PartLeadingSlash",
+      "kind": "prop",
+      "name": "Test Cube",
+      "mass": 0.5,
+      "drag": 0.05,
+      "nodes": [
+        {
+          "name": "Body",
+          "mesh": 0,
+          "materials": [
+            "Gray"
+          ],
+          "colliders": [
+            {
+              "shape": "box",
+              "size": [
+                0.1,
+                0.1,
+                0.1
+              ],
+              "surface": "WoodSpruce_48mm"
+            }
+          ]
+        },
+        {
+          "name": "Slide",
+          "parent": "Body",
+          "pos": [
+            0,
+            0.06,
+            0
+          ],
+          "gamePart": {
+            "item": "G17Gen3",
+            "part": "/G17Gen3_Slide"
+          }
+        },
+        {
+          "name": "Whole",
+          "pos": [
+            0,
+            0.2,
+            0
+          ],
+          "gamePart": {
+            "item": "extref://footlong.base/Modern1911",
+            "colliders": true
+          }
+        }
+      ],
+      "grab": {
+        "distance": true,
+        "points": [
+          {
+            "name": "Grip",
+            "node": "Body",
+            "copyFrom": "LootItem_JuiceGlass",
+            "pos": [
+              0,
+              0,
+              0
+            ]
+          }
+        ]
+      },
+      "sounds": {
+        "impact": "click"
+      }
+    },
+    {
+      "id": "PartTrailingSlash",
+      "kind": "prop",
+      "name": "Test Cube",
+      "mass": 0.5,
+      "drag": 0.05,
+      "nodes": [
+        {
+          "name": "Body",
+          "mesh": 0,
+          "materials": [
+            "Gray"
+          ],
+          "colliders": [
+            {
+              "shape": "box",
+              "size": [
+                0.1,
+                0.1,
+                0.1
+              ],
+              "surface": "WoodSpruce_48mm"
+            }
+          ]
+        },
+        {
+          "name": "Slide",
+          "parent": "Body",
+          "pos": [
+            0,
+            0.06,
+            0
+          ],
+          "gamePart": {
+            "item": "G17Gen3",
+            "part": "G17Gen3_Slide/"
+          }
+        },
+        {
+          "name": "Whole",
+          "pos": [
+            0,
+            0.2,
+            0
+          ],
+          "gamePart": {
+            "item": "extref://footlong.base/Modern1911",
+            "colliders": true
+          }
+        }
+      ],
+      "grab": {
+        "distance": true,
+        "points": [
+          {
+            "name": "Grip",
+            "node": "Body",
+            "copyFrom": "LootItem_JuiceGlass",
+            "pos": [
+              0,
+              0,
+              0
+            ]
+          }
+        ]
+      },
+      "sounds": {
+        "impact": "click"
+      }
+    },
+    {
+      "id": "PartNumber",
+      "kind": "prop",
+      "name": "Test Cube",
+      "mass": 0.5,
+      "drag": 0.05,
+      "nodes": [
+        {
+          "name": "Body",
+          "mesh": 0,
+          "materials": [
+            "Gray"
+          ],
+          "colliders": [
+            {
+              "shape": "box",
+              "size": [
+                0.1,
+                0.1,
+                0.1
+              ],
+              "surface": "WoodSpruce_48mm"
+            }
+          ]
+        },
+        {
+          "name": "Slide",
+          "parent": "Body",
+          "pos": [
+            0,
+            0.06,
+            0
+          ],
+          "gamePart": {
+            "item": "G17Gen3",
+            "part": 3
+          }
+        },
+        {
+          "name": "Whole",
+          "pos": [
+            0,
+            0.2,
+            0
+          ],
+          "gamePart": {
+            "item": "extref://footlong.base/Modern1911",
+            "colliders": true
+          }
+        }
+      ],
+      "grab": {
+        "distance": true,
+        "points": [
+          {
+            "name": "Grip",
+            "node": "Body",
+            "copyFrom": "LootItem_JuiceGlass",
+            "pos": [
+              0,
+              0,
+              0
+            ]
+          }
+        ]
+      },
+      "sounds": {
+        "impact": "click"
+      }
+    },
+    {
+      "id": "CollidersText",
+      "kind": "prop",
+      "name": "Test Cube",
+      "mass": 0.5,
+      "drag": 0.05,
+      "nodes": [
+        {
+          "name": "Body",
+          "mesh": 0,
+          "materials": [
+            "Gray"
+          ],
+          "colliders": [
+            {
+              "shape": "box",
+              "size": [
+                0.1,
+                0.1,
+                0.1
+              ],
+              "surface": "WoodSpruce_48mm"
+            }
+          ]
+        },
+        {
+          "name": "Slide",
+          "parent": "Body",
+          "pos": [
+            0,
+            0.06,
+            0
+          ],
+          "gamePart": {
+            "item": "G17Gen3",
+            "part": "G17Gen3_Slide",
+            "colliders": "yes"
+          }
+        },
+        {
+          "name": "Whole",
+          "pos": [
+            0,
+            0.2,
+            0
+          ],
+          "gamePart": {
+            "item": "extref://footlong.base/Modern1911",
+            "colliders": true
+          }
+        }
+      ],
+      "grab": {
+        "distance": true,
+        "points": [
+          {
+            "name": "Grip",
+            "node": "Body",
+            "copyFrom": "LootItem_JuiceGlass",
+            "pos": [
+              0,
+              0,
+              0
+            ]
+          }
+        ]
+      },
+      "sounds": {
+        "impact": "click"
+      }
+    }
+  ]
+}

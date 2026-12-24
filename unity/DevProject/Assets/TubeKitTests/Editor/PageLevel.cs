@@ -5,7 +5,14 @@
 //   new           as TubeKit > Create > Level makes it: ID Level, no picture
 //   yard          level-first.md steps 3 to 7: ID and Display Name Yard, the description, and the picture
 //   in-profile    yard (the profile's Levels and TubeKit Version are the caller's)
-//   dusk, lamp-shadows, plate, moved-start, broken   yard, then the steps of the later level pages
+//   dusk, lamp-shadows, plate, moved-start, broken, motion   yard, then the steps of the later level pages (motion: PageMotion.cs)
+//   light-sky, light-probe, light-bake, light-nobake  yard, then level-light-sky-fog.md's steps (PageLevelLight.cs)
+//   items, enemies, navigation                       yard, then the spawn pages' steps (DocShotsSpawns.cs)
+//   terrain, terrain-big, terrain-no-collider   yard, then level-terrain.md's steps (PageLevelTerrain.cs)
+//   decal         yard, then level-decals.md: an arrow on the floor and a caution sign on the concrete wall, each a URP
+//                 Decal Projector with a material on Shader Graphs/Decal (PageStuff.cs)
+//   particles, particles-lights   yard, then level-particles.md: a campfire Particle System by the pillar, and with
+//                 its Lights module on (the check's warning)
 using System;
 using System.IO;
 using TubeKit.Unity.Editor;
@@ -65,6 +72,13 @@ namespace TubeKit.Unity.DevTests
             }
             if (state == "broken")
                 UnityEngine.Object.DestroyImmediate(In(scene, "Player Start"));
+            // the states of level-light-sky-fog.md's later steps (light-sky, light-probe, light-bake, light-nobake)
+            if (state.StartsWith("light-", StringComparison.Ordinal)) PageLevelLight.Apply(scene, level, folder, state);
+            if (state == "motion") PageMotion.Add(scene, folder);
+            // level-terrain.md's states: PageLevelTerrain.cs
+            PageLevelTerrain.Apply(scene, level, folder, state);
+            if (state == "decal") PageStuff.Decals(scene, folder);
+            if (state == "particles" || state == "particles-lights") PageStuff.Campfire(scene, folder, state == "particles-lights");
             if (state != "new")
             {
                 // Take Picture's own drawing, from where a reader frames the yard: behind the start, a little above. The
@@ -75,6 +89,10 @@ namespace TubeKit.Unity.DevTests
                 AssetDatabase.ImportAsset(folder + "/Level Picture.png", ImportAssetOptions.ForceSynchronousImport);
                 level.picture = state == "broken" ? null : AssetDatabase.LoadAssetAtPath<Texture2D>(folder + "/Level Picture.png");
             }
+            // the spawn pages' states: items, enemies, navigation (DocShotsSpawns.cs)
+            PageLevelSpawns.Apply(scene, state);
+            // the course pages' states: course-made, course, course-targets (DocShotsCourse.cs)
+            PageLevelCourse.Apply(scene, level, state);
             EditorSceneManager.MarkSceneDirty(scene);
             if (!EditorSceneManager.SaveScene(scene)) throw new InvalidOperationException("the level's scene could not be saved");
             return scene;

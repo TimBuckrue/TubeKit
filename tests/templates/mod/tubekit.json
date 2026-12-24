@@ -11,7 +11,7 @@
   "package": {"name": "TubeKit_Templates_Test", "files": []},
   "bundles": [],
   "items": "items",
-  "suites": ["templates", "templates-pistol", "templates-rifle", "templates-save", "own", "templates-pivot", "templates-well", "templates-vendo", "templates-steps", "templates-rails", "templates-entry", "templates-player", "templates-player-restart", "templates-pump", "templates-bolt", "templates-break", "templates-rollingblock", "templates-revolver"],
+  "suites": ["templates", "templates-pistol", "templates-rifle", "templates-save", "own", "templates-pivot", "templates-well", "templates-vendo", "templates-vendolag", "templates-steps", "templates-preview", "templates-topround", "templates-pockets", "templates-impacts", "templates-rails", "templates-entry", "templates-hands", "templates-motion", "templates-player", "templates-player-restart", "templates-pump", "templates-bolt", "templates-break", "templates-rollingblock", "templates-revolver"],
   "pairSuites": ["templates-player", "templates-player-restart"],
   "website": ""
 }

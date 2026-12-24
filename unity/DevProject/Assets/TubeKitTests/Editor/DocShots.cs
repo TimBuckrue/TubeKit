@@ -38,11 +38,14 @@
 //   "sound":  a game sound's name. For this shot the profile has one sound replacement of it: Clips holding shot (a
 //             short tone written to Assets/_TkDocs/Rail Kit/shot.wav), Items own:Pistol, the Pistol among the mod's
 //             items, and TubeKit Version 1.0.0. Every other shot has the profile without them
-//   "scroll": "bottom" shows a Properties window scrolled to its end, for a field far down a long inspector
+//   "scroll": "bottom" shows a Properties window scrolled to its end, for a field far down a long inspector, and
+//             "scrollBack": N points short of its end, for a list whose start the end would cut
 //   "run":    "build-install" or "make-zip": the TubeKit window's Build and Install, or its Make Zip, before the picture
 //   "code":   "own-source" sets the profile's Code to Own Source with Source Folder ModSource/RailKit, and writes the
 //             plugin of code-with-unity.md there, beside Assets, for this shot. Every other shot has Code Generated
 //   the gun pages' "sheets", "set", "definitions", "well", and "frame": see DocShotsGuns.cs
+//   the 1.2.0 pages' "skin:" targets, "itemSheet", "skinPaint", "gamePart", "previewRounds", "seeThrough", and
+//             "grabPoint": see DocShotsFeatures.cs
 //
 // The log, <docOut>\docshots.txt, is written as it goes: the calibration, then "<id>: taken, ..." or
 // "<id>: failed: <why>" per shot.
@@ -313,6 +316,11 @@ namespace TubeKit.Unity.DevTests
             try { gunWhy = GunSetup(shot.Setup, () => Target(Str(shot.Setup, "target", "profile"))); }
             catch (Exception e) { gunWhy = "could not set up: " + (e.InnerException ?? e).Message; }
             if (gunWhy != null) { Failed(shot.Id, gunWhy); PutBackGuns(); yield break; }
+            // the 1.2.0 pages' setups (DocShotsFeatures.cs): item sheets, the skin's paint, Preview Rounds, a grab point
+            string featureWhy;
+            try { featureWhy = FeatureSetup(shot.Setup); FeatureHands(shot.Setup); }
+            catch (Exception e) { featureWhy = "could not set up: " + (e.InnerException ?? e).Message; }
+            if (featureWhy != null) { Failed(shot.Id, featureWhy); PutBackFeatures(); PutBackGuns(); yield break; }
             try { win = Open(shot, out isUtility, out size); }
             catch (Exception e) { why = "could not set up: " + (e.InnerException ?? e).Message; }
             if (win == null) { Failed(shot.Id, why ?? "no window opened"); yield break; }
@@ -334,6 +342,12 @@ namespace TubeKit.Unity.DevTests
             bool toolsWere = Tools.hidden;
             if (hideHandles) Tools.hidden = true;
             if (win is SceneView sv && sceneCopy != null) Reframe(sv);
+            // the Animation window knows its clip only after it was drawn at its place: its timeline is fitted then
+            if (Str(shot.Setup, "open") == "animation")
+            {
+                yield return Frames(10, 0.5, win);
+                FitTimeline(win, Target(Str(shot.Setup, "target", "profile")));
+            }
             win.Focus();
             DocShotsScreen.ParkCursor();
             yield return Frames(40, 2.5, win);
@@ -345,7 +359,7 @@ namespace TubeKit.Unity.DevTests
                 // twice: the inspector's height is known only after it was drawn at the first place
                 for (int k = 0; k < 2; k++)
                 {
-                    if (!ScrollToEnd(win)) { Failed(shot.Id, "the window has nothing to scroll"); Close(win); yield break; }
+                    if (!ScrollToEnd(win, ScrollBack(shot.Setup))) { Failed(shot.Id, "the window has nothing to scroll"); Close(win); yield break; }
                     yield return Frames(10, 0.5, win);
                 }
             }
@@ -420,6 +434,7 @@ namespace TubeKit.Unity.DevTests
             }
             Save(shot.Id, first, rect, got, win, cal);
             if (hideHandles) Tools.hidden = toolsWere;
+            PutBackIcons();
             Close(win);
             // a scene shot's copy of the item goes at once: a copy left in the scene is a warning for Build and Install
             if (sceneCopy != null) { UnityEngine.Object.DestroyImmediate(sceneCopy); sceneCopy = null; }
@@ -708,7 +723,8 @@ namespace TubeKit.Unity.DevTests
                             body.localPosition = new Vector3(0f, 0.05f, 0f);
                             body.localScale = new Vector3(0.028f, 0.1f, 0.028f);
                             var grip = it.transform.Find("Grip");
-                            grip.localPosition = new Vector3(0f, 0.05f, 0f);
+                            grip.localPosition = new Vector3(0f, -0.01f, 0.02f);      // item-foregrip.md step 6: at the rail, turned over
+                            grip.localRotation = Quaternion.Euler(340f, 0f, 180f);
                             var g = grip.GetComponent<TubeKitGrabPoint>();
                             g.copyFrom = "Foregrip_KVertForegrip";
                             g.copyPoint = "";
@@ -746,6 +762,31 @@ namespace TubeKit.Unity.DevTests
             AssetDatabase.SaveAssets();
         }
 
+        /// <summary>item-grab-points.md step 6: Grip's Position and Rotation on the docs mug, as the page writes them</summary>
+        internal static readonly Vector3 MugGripPosition = new Vector3(-0.05f, 0f, 0f), MugGripEuler = new Vector3(270f, 90f, 0f);
+        internal const string MugGripPositionPage = "`-0.05`, `0`, `0`", MugGripEulerPage = "`270`, `90`, `0`";
+
+        /// <summary>
+        /// Null when a grab point at that place of the mug item (as the Prop starter wraps the model: the root at the
+        /// model's middle) lies on the outer side of the handle, which is on the mug's -x side, the side the page's turn is
+        /// for. Else why not, with the handle's bounds in the item's frame
+        /// </summary>
+        internal static string MugGripProblem(GameObject mug, Vector3 at)
+        {
+            var handle = mug != null ? mug.GetComponentsInChildren<Renderer>(true).FirstOrDefault(r => r.name == "Handle") : null;
+            if (handle == null) return "the mug has no renderer named Handle";
+            var wb = handle.bounds;
+            var b = new Bounds(mug.transform.InverseTransformPoint(wb.center), Vector3.zero);
+            for (int k = 0; k < 8; k++)
+                b.Encapsulate(mug.transform.InverseTransformPoint(wb.center + Vector3.Scale(wb.extents, new Vector3((k & 1) == 0 ? -1 : 1, (k & 2) == 0 ? -1 : 1, (k & 4) == 0 ? -1 : 1))));
+            string span = "the handle spans " + b.min.ToString("F4") + " to " + b.max.ToString("F4") + " in the item's frame";
+            if (b.center.x >= 0f) return "the handle is on the mug's +x side, and the page's turn is for one on -x: " + span;
+            // the outer side: within the handle's 12 mm thickness from its outermost x
+            if (at.x < b.min.x - 0.001f || at.x > b.min.x + 0.012f || at.y < b.min.y || at.y > b.max.y || at.z < b.min.z || at.z > b.max.z)
+                return "a grab point at " + at.ToString("F4") + " is not on the handle's outer side: " + span;
+            return null;
+        }
+
         /// <summary>item-prop-from-model: the docs' own model, a mug of two objects (Body and Handle), wrapped as the page does</summary>
         static void MugFixture(string items)
         {
@@ -768,12 +809,15 @@ namespace TubeKit.Unity.DevTests
                 if (mug == null) throw new InvalidOperationException(why);
             }
             finally { if (placed != null) UnityEngine.Object.DestroyImmediate(placed); }
-            // item-grab-points: Add Grab Point, Copy From Foregrip_KVertForegrip, moved to the middle of the handle
+            // item-grab-points: Add Grab Point, Copy From LootItem_CoffeeMug, placed and turned as step 6 says. A page number
+            // that misses the model's handle stops the fixture
+            string problem = MugGripProblem(mug, MugGripPosition);
+            if (problem != null) throw new InvalidOperationException("item-grab-points.md step 6: " + problem);
             Parts.Change(mug.GetComponent<TubeKitItem>(), "Add Grab Point", it =>
             {
-                var handle = it.GetComponentsInChildren<Renderer>(true).FirstOrDefault(r => r.name == "Handle");
-                var at = handle != null ? it.transform.InverseTransformPoint(handle.bounds.center) : Parts.LocalBounds(it.gameObject).center;
-                return Parts.AddGrabPoint(it, at, "Foregrip_KVertForegrip", "");
+                var go = Parts.AddGrabPoint(it, MugGripPosition, "LootItem_CoffeeMug", "");
+                go.transform.localRotation = Quaternion.Euler(MugGripEuler);
+                return go;
             });
         }
 
@@ -943,13 +987,13 @@ namespace TubeKit.Unity.DevTests
         }
 
         /// <summary>the window's tallest scroll view at its end. False when it has none</summary>
-        static bool ScrollToEnd(EditorWindow win)
+        static bool ScrollToEnd(EditorWindow win, float back = 0f)
         {
             UnityEngine.UIElements.ScrollView best = null;
             foreach (var sv in UnityEngine.UIElements.UQueryExtensions.Query<UnityEngine.UIElements.ScrollView>(win.rootVisualElement).ToList())
                 if (best == null || sv.layout.height > best.layout.height) best = sv;
             if (best == null) return false;
-            best.scrollOffset = new Vector2(0f, Mathf.Max(0f, best.verticalScroller.highValue));
+            best.scrollOffset = new Vector2(0f, Mathf.Max(0f, best.verticalScroller.highValue - back));
             win.Repaint();
             return true;
         }
@@ -1027,8 +1071,10 @@ namespace TubeKit.Unity.DevTests
             foreach (var m in Resources.FindObjectsOfTypeAll<DocShotsMarker>()) try { m.Close(); } catch (Exception) { }
             if (sceneCopy != null) { UnityEngine.Object.DestroyImmediate(sceneCopy); sceneCopy = null; }
             PutBackBuildAction();
+            try { PutBackIcons(); } catch (Exception) { }
             try { PutBackLastBuild(); } catch (Exception) { }
             try { PutBackGuns(); } catch (Exception) { }
+            try { PutBackFeatures(); } catch (Exception) { }
             // every fixture state of the last shot taken off too, so the fixture ends as the pages start it
             try { ItemFixture(null, null); } catch (Exception e) { Note("the item fixture could not be put back: " + e.Message); }
             try { SoundFixture(null); } catch (Exception e) { Note("the sound fixture could not be put back: " + e.Message); }
@@ -1081,6 +1127,8 @@ namespace TubeKit.Unity.DevTests
             }
             // the rifle and the guns of the five other kinds, beside the mod too (DocShotsGuns.cs)
             GunFixtures(p);
+            // the skin, the game part's prop, and the threaded pistol of the 1.2.0 pages, beside the mod too (DocShotsFeatures.cs)
+            FeatureFixtures();
             ItemPageExtras();
             EditorUtility.SetDirty(p);
             AssetDatabase.SaveAssets();
@@ -1111,7 +1159,7 @@ namespace TubeKit.Unity.DevTests
             return null;
         }
 
-        /// <summary>"profile", "item:ID", "item:ID/child/path[:Type]", or "material:&lt;name&gt;" (a material of the fixture's folder) -> the object</summary>
+        /// <summary>"profile", "item:ID", "item:ID/child/path[:Type]", "skin:ID", or "material:&lt;name&gt;" (a material of the fixture's folder) -> the object</summary>
         static UnityEngine.Object Target(string spec)
         {
             var p = Profile();
@@ -1124,6 +1172,7 @@ namespace TubeKit.Unity.DevTests
                 return m;
             }
             if (spec.StartsWith("level:", StringComparison.Ordinal)) return LevelTarget(spec);
+            if (spec.StartsWith("skin:", StringComparison.Ordinal)) return SkinTarget(spec);
             if (!spec.StartsWith("item:", StringComparison.Ordinal)) throw new ArgumentException("unknown target " + spec);
             string rest = spec.Substring(5), type = null;
             int colon = rest.IndexOf(':');
@@ -1150,6 +1199,13 @@ namespace TubeKit.Unity.DevTests
         {
             var v = o != null ? o.Get(key) : null;
             return v != null && v.Kind == JKind.String ? v.String : fallback;
+        }
+
+        /// <summary>the shot's "scrollBack": points short of the inspector's end, or 0</summary>
+        static float ScrollBack(JValue o)
+        {
+            var v = o != null ? o.Get("scrollBack") : null;
+            return v != null && v.Kind == JKind.Number && v.Number > 0 ? (float)v.Number : 0f;
         }
 
         static float[] Nums(JValue o, string key)
@@ -1213,11 +1269,20 @@ namespace TubeKit.Unity.DevTests
                         return w;
                     }
                     throw new MissingMemberException("TubeKit for Unity has no H3vrImportDialog");
+                case "spawn-search":
+                    size = Size(s, 420f, 320f);
+                    return SpawnSearch(s, target);
+                case "animation":
+                    size = Size(s, 800f, 360f);
+                    return AnimationOn(target);
                 case "scene":
                     size = Size(s, 800f, 520f);
                     if (Str(s, "target", "").StartsWith("level:", StringComparison.Ordinal)) return SceneOnLevel(target, Nums(s, "view"), Nums(s, "levelFrame"));
                     return Scene(target, Nums(s, "view"), Str(s, "select"), s);
                 default:
+                    // windows the level features' shots open (DocShotsLighting.cs)
+                    var own = OpenOfFeature(open, s, out size);
+                    if (own != null) return own;
                     throw new ArgumentException("unknown open '" + open + "'");
             }
         }
@@ -1253,6 +1318,7 @@ namespace TubeKit.Unity.DevTests
             sceneCopy.transform.position = Vector3.zero;
             sceneCopy.transform.rotation = Quaternion.identity;
             GunScene(setup, sceneCopy);
+            FeatureScene(setup, sceneCopy);
             Selection.activeGameObject = sceneCopy;
             if (!string.IsNullOrEmpty(select) && select.Contains("/"))
             {
@@ -1266,6 +1332,7 @@ namespace TubeKit.Unity.DevTests
             sv.Show();
             shotScene = sv;
             sv.drawGizmos = true;
+            FeatureView(setup, sv);
             // Unity's own light from the view, so a part's color shows (the scene has no light of its own)
             sv.sceneLighting = false;
             try

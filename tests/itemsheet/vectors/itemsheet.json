@@ -1,0 +1,25 @@
+{
+ "format": "tubekit.itemsheet",
+ "version": 1,
+ "tubekit": "1.2.0",
+ "retubed": "0.2.20",
+ "game": "v000000",
+ "unity": "6000.3.3f1",
+ "written": "2026-12-22T00:00:00Z",
+ "asked": [
+  "SamplePistol",
+  "Nope"
+ ],
+ "items": [
+  {
+   "id": "SamplePistol",
+   "contentId": "extref://footlong.base/SamplePistol",
+   "name": "Sample Pistol",
+   "file": "SamplePistol.item.json"
+  }
+ ],
+ "problems": [
+  "Nope: the game has no item Nope"
+ ],
+ "complete": true
+}

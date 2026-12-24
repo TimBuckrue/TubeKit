@@ -19,6 +19,9 @@ namespace TubeKit.Unity.Editor
         internal const string UrpLit = "Universal Render Pipeline/Lit";
         internal const string UrpSimpleLit = "Universal Render Pipeline/Simple Lit";
         internal const string UrpUnlit = "Universal Render Pipeline/Unlit";
+        /// <summary>format 9: the particle shader a level's particle system uses, made a particle material</summary>
+        internal const string UrpParticlesUnlit = "Universal Render Pipeline/Particles/Unlit";
+        internal const string UrpParticlesSimpleLit = "Universal Render Pipeline/Particles/Simple Lit";
         const string PreviewShaderAsset = "Packages/com.retubed.tubekit/Shaders/TubeKitItemPreview.shader";
 
         /// <summary>True for a shader Export understands: the preview shader, and URP's Lit, Simple Lit, and Unlit.</summary>
@@ -26,7 +29,7 @@ namespace TubeKit.Unity.Editor
         {
             if (shader == null) return false;
             string n = shader.name;
-            return n == PreviewShader || n == UrpLit || n == UrpSimpleLit || n == UrpUnlit;
+            return n == PreviewShader || n == UrpLit || n == UrpSimpleLit || n == UrpUnlit || n == UrpParticlesUnlit;
         }
 
         /// <summary>
@@ -49,13 +52,15 @@ namespace TubeKit.Unity.Editor
                 case UrpLit: return job.FromLit(id);
                 case UrpSimpleLit: return job.FromSimple(id, "Simple Lit", true);
                 case UrpUnlit: return job.FromSimple(id, "Unlit", false);
+                case UrpParticlesUnlit: return job.FromParticle(id);
             }
             job.Error($"The material {material.name} uses the shader {shaderName}, which TubeKit cannot export. Change it to URP Lit, Simple Lit, or Unlit, or to {PreviewShader}.");
             return Gray(id);
         }
 
         /// <summary>
-        /// format 7: a glove's map, converted as its kind (a color, normal, or packed map) and added to build once, or
+        /// format 7: a glove's map, converted as its kind (a color, normal, or packed map, or for format 8's overlays a color
+        /// map with its alpha) and added to build once, or
         /// byte for byte when it is an imported .f45t file. Its path in the package, or null without a build or with an
         /// error in build.Issues that names context. label names the map's owner in a message, such as "the glove".
         /// </summary>
@@ -91,11 +96,56 @@ namespace TubeKit.Unity.Editor
             m.SetFloat("_Metal", Mathf.Clamp01(d.Metal));
             m.SetFloat("_Cutout", Mathf.Clamp01(d.Cutout));
             m.SetFloat("_TwoSided", d.TwoSided ? 1f : 0f);
-            m.SetFloat("_Blend", d.Blend == "additive" ? 2f : d.Blend == "transparent" ? 1f : 0f);
+            m.SetFloat("_Blend", d.Blend == "additive" ? 2f : d.Blend != "transparent" ? 0f : d.Lit ? 3f : 1f);
+            // format 9
+            m.SetFloat("_VertexColors", Mathf.Clamp01(d.VertexColors));
+            m.SetFloat("_DecalOrder", d.Decal.HasValue ? d.Decal.Value : -1f);
             m.SetTextureScale("_BaseMap", ToVector(d.Tiling, Vector2.one));
             m.SetTextureOffset("_BaseMap", ToVector(d.Offset, Vector2.zero));
             TubeKitItemPreviewGUI.Apply(m);
             return m;
+        }
+
+        /// <summary>
+        /// format 9: the ID of the first of a node's materials with Vertex Colors above 0 when its mesh has no vertex colors
+        /// (a primitive has none), else null
+        /// </summary>
+        internal static string VertexColorsWithout(PkgDoc doc, int? mesh, List<string> materials)
+        {
+            const int Colors = 32;
+            var layout = mesh.HasValue ? doc.Mesh(mesh.Value) : null;
+            if (layout != null && (layout.Flags & Colors) != 0) return null;
+            foreach (var id in materials)
+            {
+                var d = doc.Material(id);
+                if (d != null && d.VertexColors > 0f) return id;
+            }
+            return null;
+        }
+
+        /// <summary>
+        /// format 9: what the game cannot draw of a material on URP's Particles/Unlit: errors (Premultiply and Multiply)
+        /// and warnings (soft particles, a color mode, distortion, a camera fade that does not fade), each a sentence
+        /// </summary>
+        internal static void ParticleProblems(Material m, List<string> errors, List<string> warnings)
+        {
+            if (m == null) return;
+            float F(string p, float d) => m.HasProperty(p) ? m.GetFloat(p) : d;
+            if (F("_Surface", 0f) > 0.5f)
+            {
+                int blend = Mathf.RoundToInt(F("_Blend", 0f));
+                if (blend == 1 || blend == 3)
+                    errors.Add($"The material {m.name} uses the blending mode {(blend == 1 ? "Premultiply" : "Multiply")}, which the game's particle shader draws wrongly. Use Alpha or Additive.");
+            }
+            if (F("_SoftParticlesEnabled", 0f) > 0.5f)
+                warnings.Add($"The material {m.name} has Soft Particles on. The game has no depth texture, so Soft Particles are left out.");
+            int colorMode = Mathf.RoundToInt(F("_ColorMode", 0f));
+            if (colorMode != 0)
+                warnings.Add($"The material {m.name} has a Color Mode other than Multiply. The game draws particle colors with Multiply.");
+            if (F("_DistortionEnabled", 0f) > 0.5f)
+                warnings.Add($"The material {m.name} has Distortion on, which is left out.");
+            if (F("_CameraFadingEnabled", 0f) > 0.5f && F("_CameraFarFadeDistance", 2f) <= Mathf.Max(0f, F("_CameraNearFadeDistance", 1f)))
+                warnings.Add($"The material {m.name} has Camera Fading with its far distance not beyond its near one, so Camera Fading is left out.");
         }
 
         static PkgMaterial Gray(string id)
@@ -116,6 +166,14 @@ namespace TubeKit.Unity.Editor
 
         // ---------------------------------------------------------------------------------------------------------------
         // Export of one material
+
+        /// <summary>
+        /// format 9: the materials of one build that are URP Lit or Simple Lit with Surface Type Transparent, now lit
+        /// transparent in the game, where TubeKit 1.1.1 and older exports drew them as a glow.
+        /// </summary>
+        internal static List<Material> LitFromUrp(PackageBuild build) => litFromUrp.GetOrCreateValue(build);
+
+        static readonly ConditionalWeakTable<PackageBuild, List<Material>> litFromUrp = new ConditionalWeakTable<PackageBuild, List<Material>>();
 
         /// <summary>Textures already written in one build: the same texture read the same way is converted once.</summary>
         static readonly ConditionalWeakTable<PackageBuild, Dictionary<(UnityEngine.Object, UnityEngine.Object, UnityEngine.Object, string), string>> written =
@@ -155,7 +213,8 @@ namespace TubeKit.Unity.Editor
                         return Converted(texture, null, F45T.Kind.Packed, "copy", null,
                             () => { var p = TextureConvert.Copy(texture, false, out string w); return (p, w); });
                     default:
-                        return ColorTexture(texture, F45T.Kind.Color);
+                        // format 8: a skin's overlay keeps its alpha, the rest are opaque color maps
+                        return ColorTexture(texture, kind == F45T.Kind.ColorAlpha ? F45T.Kind.ColorAlpha : F45T.Kind.Color);
                 }
             }
 
@@ -168,8 +227,13 @@ namespace TubeKit.Unity.Editor
             internal PkgMaterial FromPreview(string id)
             {
                 var d = new PkgMaterial { Id = id };
-                int blend = Mathf.Clamp(Mathf.RoundToInt(material.GetFloat("_Blend")), 0, 2);
-                d.Blend = blend == 2 ? "additive" : blend == 1 ? "transparent" : "opaque";
+                int blend = Mathf.Clamp(Mathf.RoundToInt(material.GetFloat("_Blend")), 0, 3);
+                d.Blend = blend == 2 ? "additive" : blend == 0 ? "opaque" : "transparent";
+                // format 9: Lit Transparent, vertex colors on a lit blend, and a decal's draw order on a see-through one
+                d.Lit = blend == 3;
+                if (blend == 0 || blend == 3) d.VertexColors = Mathf.Clamp01(Float("_VertexColors", 0f));
+                int order = Mathf.RoundToInt(Float("_DecalOrder", -1f));
+                if (blend != 0 && order >= 0) d.Decal = Mathf.Min(order, PackageReader.MaxDecalOrder);
                 d.Cutout = Mathf.Clamp01(material.GetFloat("_Cutout"));
                 d.TwoSided = material.GetFloat("_TwoSided") > 0.5f;
                 d.Color = ClampColor(material.GetColor("_BaseColor"));
@@ -201,7 +265,7 @@ namespace TubeKit.Unity.Editor
                 var d = new PkgMaterial { Id = id };
                 bool smoothnessFromBase = Float("_SmoothnessTextureChannel", 0f) > 0.5f;
                 Texture baseMap = Tex("_BaseMap");
-                ReadSurface(d);
+                ReadSurface(d, true);
                 d.Color = ClampColor(ColorOf("_BaseColor"));
                 SetTiling(d);
 
@@ -258,9 +322,38 @@ namespace TubeKit.Unity.Editor
                 bool height = material.IsKeywordEnabled("_PARALLAXMAP") && Tex("_ParallaxMap") != null;
                 if (detail || height)
                     Info($"The game has no detail or height maps, so those of the material {Name} are left out.");
-                if (d.Blend != "opaque")
-                    Info($"The material {Name} is transparent. The game draws it as an unlit glow.");
+                if (d.Blend == "additive")
+                    Info($"The material {Name} is additive. The game draws it as an unlit glow.");
                 CheckRules(d);
+                return d;
+            }
+
+            // ---- format 9: URP Particles/Unlit, a particle material
+
+            internal PkgMaterial FromParticle(string id)
+            {
+                var d = new PkgMaterial { Id = id, Particle = new PkgParticleLook() };
+                var errors = new List<string>();
+                var warnings = new List<string>();
+                ParticleProblems(material, errors, warnings);
+                foreach (var e in errors) Error(e);
+                foreach (var w in warnings) Warning(w);
+                if (Float("_Surface", 0f) > 0.5f)
+                    d.Blend = Mathf.RoundToInt(Float("_Blend", 0f)) == 2 ? "additive" : "transparent";
+                if (Float("_AlphaClip", 0f) > 0.5f) d.Cutout = Mathf.Clamp01(Float("_Cutoff", 0.5f));
+                d.TwoSided = Mathf.RoundToInt(Float("_Cull", 2f)) == 0;
+                d.Color = ClampColor(ColorOf("_BaseColor"));
+                SetTiling(d);
+                d.Base = ColorTexture(Tex("_BaseMap"), F45T.Kind.ColorAlpha);
+                if (material.IsKeywordEnabled("_EMISSION"))
+                {
+                    Color e = ColorOf("_EmissionColor");
+                    d.Emission = EmissionOf(e);
+                    if (TubeKitItemPreviewGUI.Emissive(e)) d.EmissionMap = ColorTexture(Tex("_EmissionMap"), F45T.Kind.Emission);
+                }
+                d.Particle.FlipbookBlending = Float("_FlipbookBlending", 0f) > 0.5f;
+                float near = Mathf.Max(0f, Float("_CameraNearFadeDistance", 1f)), far = Float("_CameraFarFadeDistance", 2f);
+                if (Float("_CameraFadingEnabled", 0f) > 0.5f && far > near) d.Particle.CameraFade = new[] { near, far };
                 return d;
             }
 
@@ -269,26 +362,39 @@ namespace TubeKit.Unity.Editor
             internal PkgMaterial FromSimple(string id, string label, bool lit)
             {
                 var d = new PkgMaterial { Id = id };
-                ReadSurface(d);
+                ReadSurface(d, lit);
                 d.Color = ClampColor(ColorOf("_BaseColor"));
                 SetTiling(d);
                 if (lit) d.Roughness = 1f - Mathf.Clamp01(Float("_Smoothness", 0.5f));
                 bool alpha = d.Cutout > 0f || d.Blend != "opaque";
                 d.Base = ColorTexture(Tex("_BaseMap"), alpha ? F45T.Kind.ColorAlpha : F45T.Kind.Color);
-                if (d.Blend != "opaque")
-                    Info($"The material {Name} uses {label} and is transparent. The game draws it as an unlit glow.");
+                if (d.Blend == "additive" || (d.Blend == "transparent" && !lit))
+                    Info($"The material {Name} uses {label} and is {(d.Blend == "additive" ? "additive" : "transparent")}. The game draws it as an unlit glow.");
                 else
                     Info($"The material {Name} uses {label}. The game lights every item with its standard shader, so it can look different there.");
                 CheckRules(d);
                 return d;
             }
 
-            /// <summary>URP's surface type, blend, alpha clipping, and render face.</summary>
-            void ReadSurface(PkgMaterial d)
+            /// <summary>
+            /// URP's surface type, blend, alpha clipping, and render face. format 9: a lit shader's transparent surface is lit
+            /// transparent (Alpha and Premultiply, Multiply drawn as Alpha), its additive one a glow, and Unlit's a glow.
+            /// </summary>
+            void ReadSurface(PkgMaterial d, bool lit)
             {
                 bool transparent = Float("_Surface", 0f) > 0.5f;
+                int blend = Mathf.RoundToInt(Float("_Blend", 0f));
                 if (transparent)
-                    d.Blend = Mathf.RoundToInt(Float("_Blend", 0f)) == 2 ? "additive" : "transparent";
+                {
+                    d.Blend = blend == 2 ? "additive" : "transparent";
+                    if (lit && blend != 2)
+                    {
+                        d.Lit = true;
+                        LitFromUrp(build).Add(material);
+                        if (blend == 3)
+                            Warning($"The material {Name} uses Multiply blending, which the game cannot draw. The game draws it with Alpha blending. Set Blending Mode to Alpha.");
+                    }
+                }
                 else if (Float("_AlphaClip", 0f) > 0.5f)
                     d.Cutout = Mathf.Clamp01(Float("_Cutoff", 0.5f));
                 int cull = Mathf.RoundToInt(Float("_Cull", 2f));
@@ -318,9 +424,14 @@ namespace TubeKit.Unity.Editor
                     Cutout = d.Cutout,
                     TwoSided = d.TwoSided,
                     Blend = d.Blend,
+                    Lit = d.Lit,
+                    VertexColors = d.VertexColors,
+                    Decal = d.Decal ?? -1,
                 });
                 if (plan.DroppedEmission)
-                    Warning($"The material {Name} is cut out and emissive. The game has no such variant, so it does not glow.");
+                    Warning(d.Lit
+                        ? $"The material {Name} is transparent and emissive. The game has no such variant for a lit transparent material, so it does not glow."
+                        : $"The material {Name} is cut out and emissive. The game has no such variant, so it does not glow.");
             }
 
             // ---- textures

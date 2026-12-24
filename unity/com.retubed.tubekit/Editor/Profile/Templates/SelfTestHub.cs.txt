@@ -1,0 +1,76 @@
+//# TubeKit for Unity fills this template into src\SelfTestHub.cs of a mod's build folder (ModSource.cs, and
+//# tests\tools\test_unity_templates.py the same way), only for a mod with an item In The Hub And Facility. Lines that
+//# start with //# are left out. Placeholders, each in double braces: NAMESPACE the mod's namespace, CLASS the plugin's
+//# class. Nothing else.
+// The mod's desktop self-test for its items in the Hub and the Facility: a part of the suite "items" (SelfTestItems.cs),
+// written by TubeKit for Unity at every build. Files named SelfTest*.cs are left out of the players' build, so nothing
+// here ships. Test in Game runs the game with ModItemsInVault on in the test's own config, as the players of such a mod
+// need it, so the Hub parts work here as they do for them.
+//
+// For every item with a Hub part, in the Hub where the suite starts, read from the game's own lists:
+//   - the game's level rewards, which the VendOs of the Hub and of Facility runs list and sell from, do not hold it
+//     below its unlock level and hold it from that level on. An item with no unlock level is never in them
+//   - its VendO price is the Hub part's, for each of Meat, Mustard, and Metal the part sets
+// The Indoor Range's VendO is a sandbox one, where every item is free and listed: the unlock is checked here instead.
+using System;
+using System.Collections;
+using System.Linq;
+using Footlong;
+using Footlong.Content;
+using TubeKit;
+using UnityEngine;
+
+namespace {{NAMESPACE}}
+{
+    public partial class {{CLASS}}
+    {
+        sealed partial class ItemsSuite
+        {
+            /// <summary>The time the Hub check may take.</summary>
+            internal const float HubSeconds = 120f;
+
+            /// <summary>In the Hub: each sold item's unlock level and price, by the game's own lists.</summary>
+            IEnumerator HubParts()
+            {
+                var sold = owner.Mod.Vendo.Items.Where(v => v.Definition.Hub != null).ToList();
+                if (sold.Count == 0) yield break;
+                run.Stage("the Hub and the Facility", 60f);
+                yield return run.WaitForHub();
+                yield return Until(() => sold.All(v => v.Status.State != FeatureState.Waiting), 30f);
+                var em = Singleton<ExperienceManager>.I;
+                var rewards = em != null ? em.levelUpRewards : null;
+                if (!run.Check("the game's level rewards are there", rewards != null, "the Hub has no ExperienceManager")) yield break;
+                foreach (var v in sold)
+                {
+                    string id = v.Definition.Id;
+                    var hub = v.Definition.Hub;
+                    ItemDef def = null;
+                    try { def = ExternalReference<ItemDef>.Create(v.ContentId).GetAsset(); }
+                    catch (Exception) { def = null; }
+                    if (!run.Check(id + ": its definition is in the game's tables", def != null, v.Status.ToString())) continue;
+                    int? unlock = hub.UnlockLevel;
+                    if (unlock.HasValue)
+                    {
+                        bool below = unlock.Value > 1 && rewards.GetTotalItemsForLevel(unlock.Value - 1).Contains(def);
+                        bool at = rewards.GetTotalItemsForLevel(unlock.Value).Contains(def);
+                        // its own check: <id> unlocks at level <n>
+                        run.Check($"{id} unlocks at level {unlock.Value}", at && !below,
+                                  $"in the rewards of level {unlock.Value}: {at}" + (unlock.Value > 1 ? $", of level {unlock.Value - 1}: {below}" : "")
+                                  + (at ? "" : ". The Hub parts work only with ModItemsInVault on"));
+                    }
+                    else
+                        run.Check($"{id} has no unlock level and is never in the level rewards", !rewards.GetTotalItemsForLevel(30).Contains(def),
+                                  "it is in the rewards of level 30");
+                    var p = hub.Price;
+                    if (p == null || !p.Meat.HasValue && !p.Mustard.HasValue && !p.Metal.HasValue) continue;
+                    ItemVendableDef vd = null;
+                    bool has = def.TryGetProperty<ItemVendableDef>(out vd) && vd != null;
+                    bool same = has && (!p.Meat.HasValue || vd.Meat == p.Meat.Value) && (!p.Mustard.HasValue || vd.Mustard == p.Mustard.Value)
+                                && (!p.Metal.HasValue || vd.Metal == p.Metal.Value);
+                    run.Check($"{id} costs its Hub part's price", same,
+                              has ? $"Meat {vd.Meat}, Mustard {vd.Mustard}, Metal {vd.Metal}" : "it has no price in the game");
+                }
+            }
+        }
+    }
+}

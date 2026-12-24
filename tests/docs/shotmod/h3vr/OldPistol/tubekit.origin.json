@@ -1,7 +1,7 @@
 {
  "format": "tubekit.origin",
  "version": 1,
- "producer": "tubekit_py 1.1.1",
+ "producer": "tubekit_py 1.2.0",
  "shippable": true,
  "sources": [
   {

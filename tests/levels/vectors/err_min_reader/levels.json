@@ -3,5 +3,5 @@
  "version": 1,
  "producer": "make_vectors",
  "levels": [],
- "minReader": 2
+ "minReader": 3
 }

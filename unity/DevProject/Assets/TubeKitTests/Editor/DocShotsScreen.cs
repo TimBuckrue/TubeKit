@@ -28,6 +28,7 @@ namespace TubeKit.Unity.DevTests
         [DllImport("user32.dll")] static extern int GetSystemMetrics(int index);
         [DllImport("user32.dll")] static extern bool SystemParametersInfo(uint action, uint param, ref RECT rect, uint ini);
         [DllImport("user32.dll")] static extern IntPtr GetForegroundWindow();
+        [DllImport("user32.dll")] static extern bool IsIconic(IntPtr hwnd);
         [DllImport("user32.dll")] static extern bool SetCursorPos(int x, int y);
         [DllImport("user32.dll")] static extern bool GetWindowRect(IntPtr hwnd, out RECT rect);
         [DllImport("user32.dll", CharSet = CharSet.Unicode)] static extern int GetWindowText(IntPtr hwnd, System.Text.StringBuilder text, int max);
@@ -79,6 +80,8 @@ namespace TubeKit.Unity.DevTests
         {
             var h = GetForegroundWindow();
             if (h == IntPtr.Zero) return true;
+            // a minimized window may keep the foreground, but it covers nothing: RETUBED minimized at -32000 stopped a shot
+            if (IsIconic(h)) return true;
             GetWindowThreadProcessId(h, out uint pid);
             return pid == (uint)System.Diagnostics.Process.GetCurrentProcess().Id;
         }

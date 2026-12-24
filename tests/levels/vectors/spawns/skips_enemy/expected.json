@@ -1,0 +1,89 @@
+{
+ "error": null,
+ "levels": [
+  "Good"
+ ],
+ "skipped": [
+  [
+   "NoId",
+   "spawns[0].id: is required."
+  ],
+  [
+   "ShortId",
+   "spawns[0].id: must be a Sosig profile's full content ID that starts with extref://."
+  ],
+  [
+   "TeamBad",
+   "spawns[0].team: must be one of auto, hostile, friendly, or infected."
+  ],
+  [
+   "BehaviorBad",
+   "spawns[0].behavior: must be one of guard, wander, or patrol."
+  ],
+  [
+   "CountZero",
+   "spawns[0].count: must be from 1 to 8."
+  ],
+  [
+   "CountNine",
+   "spawns[0].count: must be from 1 to 8."
+  ],
+  [
+   "CountHalf",
+   "spawns[0].count: must be a whole number."
+  ],
+  [
+   "RadiusSmall",
+   "spawns[0].radius: must be from 1 to 50."
+  ],
+  [
+   "RadiusBig",
+   "spawns[0].radius: must be from 1 to 50."
+  ],
+  [
+   "LoopBad",
+   "spawns[0].loop: must be one of loop or pingpong."
+  ],
+  [
+   "PatrolNoPoints",
+   "spawns[0].points: a patrol needs at least 2 points."
+  ],
+  [
+   "PatrolOnePoint",
+   "spawns[0].points: a patrol needs at least 2 points."
+  ],
+  [
+   "PointBad",
+   "spawns[0].points[1]: must be 3 numbers."
+  ],
+  [
+   "PointsMany",
+   "spawns[0].points: a patrol has at most 32 points."
+  ],
+  [
+   "RespawnSmall",
+   "spawns[0].respawn: must be 0, or from 5 to 3600."
+  ],
+  [
+   "RespawnBig",
+   "spawns[0].respawn: must be 0, or from 5 to 3600."
+  ],
+  [
+   "RespawnNegative",
+   "spawns[0].respawn: must be 0 or more."
+  ],
+  [
+   "NeutralText",
+   "spawns[0].neutral: must be true or false."
+  ],
+  [
+   "NoLootNumber",
+   "spawns[0].noLoot: must be true or false."
+  ],
+  [
+   "TooManyEnemies",
+   "spawns: a level has at most 64 enemies, counted with count."
+  ]
+ ],
+ "warnings": []
+}

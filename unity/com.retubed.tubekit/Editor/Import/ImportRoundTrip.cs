@@ -32,13 +32,18 @@ namespace TubeKit.Unity.Editor
 
             // the original, as far as it was imported
             var ids = new HashSet<string>(StringComparer.Ordinal);
+            var skinIds = new HashSet<string>(StringComparer.Ordinal);
             foreach (var p in imp.Prefabs)
             {
                 var ti = p != null ? p.GetComponent<TubeKitItem>() : null;
                 if (ti != null) ids.Add(ti.id);
+                var ts = p != null ? p.GetComponent<TubeKitSkin>() : null;
+                if (ts != null) skinIds.Add(ts.id);
             }
             orig.Items.RemoveAll(it => !ids.Contains(it.Id));
             orig.Skipped.Clear();
+            orig.Skins.RemoveAll(s => !skinIds.Contains(s.Id));
+            orig.SkippedSkins.Clear();
             Prune(orig);
 
             ExportResult ex;
@@ -98,6 +103,28 @@ namespace TubeKit.Unity.Editor
             byte[] exBin = ex.Build.MeshesBin;
             var files = ex.Build.Files;
             var seen = new HashSet<string>(StringComparer.Ordinal);
+            // format 8: a skin's maps, matched by skin and material
+            foreach (var os in orig.Skins)
+            {
+                var es = e.Skins.Find(x => x.Id == os.Id);
+                if (es == null) continue;
+                foreach (var om in os.Materials)
+                {
+                    var em = es.Materials.Find(x => x.Material == om.Material);
+                    if (em == null) continue;
+                    var op = new[] { om.Base, om.Normal, om.Packed };
+                    var ep = new[] { em.Base, em.Normal, em.Packed };
+                    for (int k = 0; k < op.Length; k++)
+                    {
+                        if (op[k] == null || ep[k] == null || !seen.Add("tex:" + op[k] + "|" + ep[k])) continue;
+                        var a = ImportFiles.Read(full, op[k], out _);
+                        files.TryGetValue(ep[k], out var b);
+                        if (!ImportRun.Same(a, b))
+                            diff.Add("map " + op[k] + " (skin " + os.Id + "): the exported " + ep[k] + " has other bytes ("
+                                     + (a?.Length ?? 0) + " and " + (b?.Length ?? 0) + " bytes).");
+                    }
+                }
+            }
             foreach (var oi in orig.Items)
             {
                 var ei = e.Items.Find(x => x.Id == oi.Id);

@@ -1,0 +1,25 @@
+{
+ "error": null,
+ "levels": [
+  "Good",
+  "Size",
+  "Missing",
+  "Ext",
+  "Path",
+  "Count",
+  "Zero",
+  "NoFile",
+  "Text"
+ ],
+ "skipped": [],
+ "warnings": [
+  "Size: lighting.probes.file: is 252 bytes, and 3 probes take 372. Moving things take the ambient light instead.",
+  "Missing: lighting.probes.file: the file light/gone.bin is missing. Moving things take the ambient light instead.",
+  "Ext: lighting.probes.file: must be a .bin file. Moving things take the ambient light instead.",
+  "Path: lighting.probes.file: must be a path inside the package, with forward slashes. Moving things take the ambient light instead.",
+  "Count: lighting.probes.count: must be from 1 to 4604. Moving things take the ambient light instead.",
+  "Zero: lighting.probes.count: must be from 1 to 4604. Moving things take the ambient light instead.",
+  "NoFile: lighting.probes.file: is required. Moving things take the ambient light instead.",
+  "Text: lighting.probes: must be an object. Moving things take the ambient light instead."
+ ]
+}

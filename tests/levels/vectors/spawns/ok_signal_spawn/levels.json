@@ -1,0 +1,96 @@
+{
+ "format": "tubekit.levels",
+ "version": 2,
+ "producer": "make_vectors",
+ "levels": [
+  {
+   "id": "OnSignal",
+   "name": "Level OnSignal",
+   "spawn": {
+    "pos": [
+     0,
+     0,
+     0
+    ]
+   },
+   "nodes": [
+    {
+     "name": "Floor",
+     "primitive": "cube",
+     "materials": [
+      "Gray"
+     ],
+     "pos": [
+      0,
+      -0.5,
+      0
+     ],
+     "scale": [
+      20,
+      1,
+      20
+     ],
+     "colliders": [
+      {
+       "shape": "box",
+       "size": [
+        1,
+        1,
+        1
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Plate Spawn",
+     "pos": [
+      2,
+      1,
+      3
+     ]
+    },
+    {
+     "name": "Empty Spot",
+     "pos": [
+      4,
+      0,
+      3
+     ]
+    }
+   ],
+   "spawns": [
+    {
+     "kind": "item",
+     "id": "extref://footlong.base/Item/Target_PopSteelPlate20cm",
+     "pos": [
+      2,
+      1,
+      3
+     ],
+     "starts": "signal",
+     "node": 1
+    }
+   ],
+   "triggers": [
+    {
+     "node": 0,
+     "when": "load",
+     "send": "Drop",
+     "delay": 2
+    }
+   ],
+   "listeners": [
+    {
+     "node": 1,
+     "signal": "Drop",
+     "do": "spawn"
+    },
+    {
+     "node": 2,
+     "signal": "Drop",
+     "do": "spawn"
+    }
+   ]
+  }
+ ]
+}

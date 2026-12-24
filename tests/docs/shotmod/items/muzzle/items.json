@@ -1,0 +1,38 @@
+{
+  "format": "tubekit.items",
+  "version": 8,
+  "minReader": 1,
+  "producer": "written by hand",
+  "source": "Rail Kit 1.0.0 by yourname",
+  "materials": [
+    { "id": "Pistol_Frame", "color": [0.2, 0.22, 0.26], "roughness": 0.6, "metal": 0 },
+    { "id": "Pistol_Slide", "color": [0.12, 0.12, 0.13], "roughness": 0.4, "metal": 1 },
+    { "id": "Pistol_Protector", "color": [0.85, 0.65, 0.25], "roughness": 0.35, "metal": 1 }
+  ],
+  "items": [
+    {
+      "id": "ThreadedPistol",
+      "kind": "firearm_from_template",
+      "name": "Pistol",
+      "nodes": [
+        { "name": "Frame", "primitive": "cube", "materials": ["Pistol_Frame"], "pos": [0, -0.015, 0.0855], "scale": [0.027, 0.014, 0.193] },
+        { "name": "Grip", "primitive": "cube", "materials": ["Pistol_Frame"], "pos": [0, -0.054, 0.024], "rot": [0.1736482, 0, 0, 0.9848078], "scale": [0.025, 0.084, 0.048] },
+        { "name": "TriggerGuard", "primitive": "cube", "materials": ["Pistol_Frame"], "pos": [0, -0.051, 0.0745], "scale": [0.012, 0.004, 0.059] },
+        { "name": "TriggerGuardFront", "primitive": "cube", "materials": ["Pistol_Frame"], "pos": [0, -0.0375, 0.102], "scale": [0.012, 0.031, 0.004] },
+        { "name": "Slide", "primitive": "cube", "materials": ["Pistol_Slide"], "pos": [0, 0.0082, 0.092], "scale": [0.0255, 0.035, 0.184] },
+        { "name": "Muzzle", "pos": [0, 0.0115, 0.18] },
+        { "name": "Protector", "primitive": "cylinder", "materials": ["Pistol_Protector"], "pos": [0, 0.0115, 0.188], "rot": [0.7071068, 0, 0, 0.7071068], "scale": [0.013, 0.008, 0.013],
+          "mountCover": { "mount": "muzzle", "whileMounted": "hide" } }
+      ],
+      "firearm": {
+        "template": "G17Gen3",
+        "parts": [ { "role": "frame", "node": "Frame" }, { "role": "slide", "node": "Slide" } ],
+        "hideTemplate": "all",
+        "colliders": "template",
+        "points": { "muzzle": "Muzzle" },
+        "muzzleMounts": ["template", "MuzzleThreaded_LargePistol"]
+      },
+      "vendo": { "description": "A pistol whose muzzle takes the narrow and the large pistol threads, with a thread protector." }
+    }
+  ]
+}

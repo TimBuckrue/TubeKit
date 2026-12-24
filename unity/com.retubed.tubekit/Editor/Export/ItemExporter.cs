@@ -51,7 +51,7 @@ namespace TubeKit.Unity.Editor
     internal static class ItemExporter
     {
         /// <summary>items.json "producer".</summary>
-        internal const string Producer = "TubeKit for Unity 1.1.1";
+        internal const string Producer = "TubeKit for Unity 1.2.0";
         /// <summary>The oldest TubeKit that reads rounds, magazines, guns, and definitions.</summary>
         internal const string TemplateKindsVersion = "1.0.0";
         /// <summary>The oldest TubeKit that reads hand shapes: package format 3.</summary>
@@ -66,6 +66,18 @@ namespace TubeKit.Unity.Editor
         internal const string ActionsVersion = "1.0.0";
         /// <summary>The oldest TubeKit that reads package format 7: glove skins (TubeKit Gloves).</summary>
         internal const string GlovesVersion = "1.1.0";
+        /// <summary>The oldest TubeKit that reads package format 8's skins on the game's items (TubeKit Skin).</summary>
+        internal const string SkinsVersion = "1.2.0";
+        /// <summary>The oldest TubeKit that reads package format 8's game parts on nodes (TubeKit Game Part).</summary>
+        internal const string GamePartsVersion = "1.2.0";
+        /// <summary>The oldest TubeKit that reads package format 8's muzzle mounts and mount covers.</summary>
+        internal const string MuzzleVersion = "1.2.0";
+        /// <summary>The oldest TubeKit that reads package format 8's hands of a gun's controls.</summary>
+        internal const string HandsVersion = "1.2.0";
+        /// <summary>The oldest TubeKit that moves a part by its own motion (format 8).</summary>
+        internal const string MotionVersion = "1.2.0";
+        /// <summary>The oldest TubeKit that reads package format 9's materials: lit transparent, vertex colors, decals, and particles.</summary>
+        internal const string MaterialsVersion = "1.2.0";
         /// <summary>The oldest TubeKit that sells props and attachments in the Hub and the Facility (format 5's hub part on them).</summary>
         internal const string HubPartsVersion = "1.0.0";
         /// <summary>The part roles of those kinds, which older TubeKits do not know.</summary>
@@ -107,6 +119,17 @@ namespace TubeKit.Unity.Editor
             return ExportCache.Get(itemRoot, () =>
             {
                 var issues = new IssueList();
+                // format 8: a skin on the game's items is a prefab of its own, not an item
+                if (itemRoot.GetComponent<TubeKitSkin>() != null)
+                {
+                    try { new SkinPass(itemRoot, issues, null).Run(); }
+                    catch (Exception e)
+                    {
+                        issues.Error("The check stopped on an unexpected problem: " + Trim(e.Message) + ". See the Console for details.", itemRoot);
+                        Debug.LogException(e);
+                    }
+                    return issues;
+                }
                 // the mod's own calibers and fits, from the profile that lists the item: unknown when none does
                 var shared = new ExportShared();
                 var profile = ProfileLookup.For(itemRoot);
@@ -154,7 +177,7 @@ namespace TubeKit.Unity.Editor
                 var profile = options.Profile != null ? options.Profile : options.Definitions == null ? ProfileLookup.For(roots) : null;
                 var defs = options.Definitions ?? (profile != null ? profile.definitions : null) ?? new List<TubeKitDefinition>();
                 UnityEngine.Object defsContext = options.Definitions == null ? profile : null;
-                shared.Definitions = new DefinitionSet(defs, defsContext);
+                shared.Definitions = new DefinitionSet(defs, defsContext) { NoProfile = profile == null && options.Definitions == null };
                 DefinitionPass.Add(doc, defs, defsContext, r.Issues);
                 // format 6: without a profile or a list the mount types are not known, and own:<id> mount types are not checked here
                 var mountTypes = options.MountTypes ?? (options.Definitions == null && profile != null ? profile.mountTypes ?? new List<TubeKitMountType>() : null);
@@ -164,6 +187,9 @@ namespace TubeKit.Unity.Editor
                 var origins = new List<OriginMarker.Entry>();
                 var ids = new HashSet<string>(StringComparer.Ordinal);
                 var done = new HashSet<GameObject>();
+                var skinIds = new HashSet<string>(StringComparer.Ordinal);
+                var skinPasses = new List<SkinPass>();
+                int skins = 0;
                 foreach (var root in roots)
                 {
                     if (root == null)
@@ -174,6 +200,26 @@ namespace TubeKit.Unity.Editor
                     if (!done.Add(root))
                     {
                         r.Issues.Warning(root.name + " is in the list more than once, so it is exported once. Remove the other entries.", root);
+                        continue;
+                    }
+                    // format 8: a skin on the game's items goes into the package's skins list
+                    if (root.GetComponent<TubeKitSkin>() != null)
+                    {
+                        var sp = new SkinPass(root, r.Issues, build);
+                        try { sp.Run(); }
+                        catch (Exception e)
+                        {
+                            r.Issues.Error("The export of this skin stopped on an unexpected problem: " + Trim(e.Message) + ". See the Console for details.", root, sp.Id);
+                            Debug.LogException(e);
+                            continue;
+                        }
+                        if (sp.Pkg == null) continue;
+                        if (sp.Pkg.Id.Length > 0 && !skinIds.Add(sp.Pkg.Id))
+                            r.Issues.Error("Another skin already has the ID " + sp.Pkg.Id + ". Give each skin a unique ID.", sp.Skin, sp.Id);
+                        sp.Pkg.Index = doc.Skins.Count;
+                        doc.Skins.Add(sp.Pkg);
+                        skinPasses.Add(sp);
+                        skins++;
                         continue;
                     }
                     var pass = new ItemPass(root, r.Issues, build, shared, doc.Items.Count);
@@ -194,7 +240,7 @@ namespace TubeKit.Unity.Editor
                     if (pass.Item.importedFrom != null)
                         origins.Add(new OriginMarker.Entry { ItemId = pass.Id, Root = root, Record = pass.Item.importedFrom });
                 }
-                if (passes.Count == 0 && !levels) return r;
+                if (passes.Count == 0 && skins == 0 && !levels) return r;
 
                 // format 2 only for what needs it: a package of props and attachments is written as before
                 TemplateModel.SetVersion(doc);
@@ -203,9 +249,25 @@ namespace TubeKit.Unity.Editor
                 string manual = ManualGun(doc);
                 bool soldPart = SellsPropOrAttachment(doc);
                 string glove = FirstGlove(doc);
+                string gamePart = FirstGamePart(doc);
                 if (profile != null)
                 {
-                    if (glove != null && OlderThan(profile.tubeKitVersion, GlovesVersion))
+                    if (gamePart != null && OlderThan(profile.tubeKitVersion, GamePartsVersion))
+                        VersionWarning(r.Issues, profile, GamePartsVersion, "The item " + gamePart + " draws a game part, which needs TubeKit " + GamePartsVersion
+                                       + " or newer. Set TubeKit Version to " + GamePartsVersion + ", or an older TubeKit refuses the whole package.");
+                    else if (FirstMuzzle(doc) != null && OlderThan(profile.tubeKitVersion, MuzzleVersion))
+                        VersionWarning(r.Issues, profile, MuzzleVersion, "The gun " + FirstMuzzle(doc) + " chooses its muzzle mounts or has a mount cover, which need TubeKit " + MuzzleVersion
+                                       + " or newer. Set TubeKit Version to " + MuzzleVersion + ", or an older TubeKit gives it the template's muzzle and always draws its covers.");
+                    else if (FirstHands(doc) != null && OlderThan(profile.tubeKitVersion, HandsVersion))
+                        VersionWarning(r.Issues, profile, HandsVersion, "The gun " + FirstHands(doc) + " says which hand works its controls, which needs TubeKit " + HandsVersion
+                                       + " or newer. Set TubeKit Version to " + HandsVersion + ", or an older TubeKit lets its controls work as the template's do.");
+                    else if (FirstMotion(doc) != null && OlderThan(profile.tubeKitVersion, MotionVersion))
+                        VersionWarning(r.Issues, profile, MotionVersion, "The gun " + FirstMotion(doc) + " has a part with its own motion, which needs TubeKit " + MotionVersion
+                                       + " or newer. Set TubeKit Version to " + MotionVersion + ", or an older TubeKit moves the part as the template's moves.");
+                    else if (doc.Skins.Count > 0 && OlderThan(profile.tubeKitVersion, SkinsVersion))
+                        VersionWarning(r.Issues, profile, SkinsVersion, "The skin " + doc.Skins[0].Id + " needs TubeKit " + SkinsVersion
+                                       + " or newer. Set TubeKit Version to " + SkinsVersion + ", or an older TubeKit ignores it.");
+                    else if (glove != null && OlderThan(profile.tubeKitVersion, GlovesVersion))
                         VersionWarning(r.Issues, profile, GlovesVersion, "The glove " + glove + " needs TubeKit " + GlovesVersion
                                        + " or newer. Set TubeKit Version to " + GlovesVersion + ", or an older TubeKit skips it.");
                     else if (manual != null && OlderThan(profile.tubeKitVersion, ActionsVersion))
@@ -233,11 +295,19 @@ namespace TubeKit.Unity.Editor
                 var levelPasses = levels ? LevelExporter.Add(build, shared, options.Levels, r.Issues) : null;
                 if (levelPasses != null && levelPasses.Count > 0 && profile != null && OlderThan(profile.tubeKitVersion, LevelExporter.LevelsVersion))
                     VersionWarning(r.Issues, profile, LevelExporter.LevelsVersion, "The mod has levels, which need TubeKit " + LevelExporter.LevelsVersion + " or newer. Set TubeKit Version to " + LevelExporter.LevelsVersion + ", or an older TubeKit leaves them out.");
+                else if (levelPasses != null) LevelExporter.FeatureVersions(levelPasses, profile, r.Issues);
+
+                // format 9: a level's materials may need it too
+                TemplateModel.RaiseForMaterials(doc);
+                MaterialChecks(doc, shared, profile, r.Issues);
+                TopLeanChecks(doc, profile, r.Issues);
+                LitTransparentNote(build, r.Issues);
 
                 // the game's own checks
                 var seen = build.Check(out _);
                 r.Checked = seen;
                 GameChecks(seen, doc, passes, shared, r.Issues);
+                SkinChecks(seen, skinPasses, r.Issues);
                 r.CheckedLevels = LevelExporter.Finish(build, seen, levelPasses, r.Issues);
                 if (levelPasses != null) foreach (var lp in levelPasses) r.LevelIds.Add(lp.Lvl.Id);
             }
@@ -249,6 +319,68 @@ namespace TubeKit.Unity.Editor
             return r;
         }
 
+        /// <summary>
+        /// format 9: the profile's TubeKit Version against the materials of format 9, once, unless an older need's warning
+        /// already asks for this version or a newer one
+        /// </summary>
+        static void MaterialChecks(PkgDoc doc, ExportShared shared, TubeKitModProfile profile, IssueList issues)
+        {
+            if (profile == null || !OlderThan(profile.tubeKitVersion, MaterialsVersion)) return;
+            var m = doc.Materials.Find(TemplateModel.NeedsFormatNine);
+            if (m == null) return;
+            foreach (var i in issues)
+                if (i != null && i.Path == "tubeKitVersion" && i.Message != null && i.Message.Contains("Set TubeKit Version to " + MaterialsVersion)) return;
+            string what = m.Particle != null ? "is a particle material" : m.Lit ? "is lit transparent" : m.Decal.HasValue ? "is a decal" : "uses vertex colors";
+            string older = m.Particle != null ? "draws it as a plain glow" : m.Lit ? "draws it as an unlit glow" : m.Decal.HasValue ? "draws it in the order of other transparent surfaces" : "leaves the vertex colors out";
+            var tk = issues.Warning("The material " + m.Id + " " + what + ", which needs TubeKit " + MaterialsVersion + " or newer. Set TubeKit Version to "
+                                    + MaterialsVersion + ", or an older TubeKit " + older + ".", profile);
+            tk.Path = "tubeKitVersion";
+            VersionFix(tk, profile, MaterialsVersion);
+        }
+
+        /// <summary>
+        /// format 9: the profile's TubeKit Version against a magazine's top round on the template's fit or its stack's lean,
+        /// once, unless another warning already asks for this version or a newer one
+        /// </summary>
+        static void TopLeanChecks(PkgDoc doc, TubeKitModProfile profile, IssueList issues)
+        {
+            if (profile == null || !OlderThan(profile.tubeKitVersion, MaterialsVersion)) return;
+            var it = doc.Items.Find(TemplateModel.NeedsTopOrLean);
+            if (it == null) return;
+            foreach (var i in issues)
+                if (i != null && i.Path == "tubeKitVersion" && i.Message != null && i.Message.Contains("Set TubeKit Version to " + MaterialsVersion)) return;
+            var tk = issues.Warning(TopLeanVersionText(it.Id), profile);
+            tk.Path = "tubeKitVersion";
+            VersionFix(tk, profile, MaterialsVersion);
+        }
+
+        internal static string TopLeanVersionText(string id) =>
+            "The magazine " + id + " moves its top round or leans its stack, which needs TubeKit " + MaterialsVersion + " or newer. Set TubeKit Version to "
+            + MaterialsVersion + ", or an older TubeKit draws the template's stack.";
+
+        /// <summary>
+        /// format 9: once per project, the first export with a URP Lit or Simple Lit material of Surface Type Transparent says
+        /// that the game now draws it lit, where exports of TubeKit 1.1.1 and older drew an unlit glow
+        /// </summary>
+        static void LitTransparentNote(PackageBuild build, IssueList issues)
+        {
+            var mats = MaterialBridge.LitFromUrp(build);
+            if (mats.Count == 0) return;
+            string key = "TubeKit.LitTransparentNote." + UnityEditor.PlayerSettings.productGUID;
+            if (UnityEditor.EditorPrefs.GetBool(key, false)) return;
+            UnityEditor.EditorPrefs.SetBool(key, true);
+            var names = new List<string>();
+            foreach (var m in mats) if (m != null && !names.Contains(m.name)) names.Add(m.name);
+            issues.Info("The game now draws a transparent URP Lit or Simple Lit material lit, as Unity shows it. TubeKit 1.1.1 and older drew it as an unlit glow. This changes "
+                        + (names.Count == 1 ? "the material " + names[0] : "the materials " + JoinNames(names)) + ". For a glow, use URP Unlit.", mats[0]);
+        }
+
+        static string JoinNames(List<string> n)
+        {
+            if (n.Count <= 2) return string.Join(" and ", n);
+            return string.Join(", ", n.GetRange(0, n.Count - 1)) + ", and " + n[n.Count - 1];
+        }
+
         /// <summary>format 7: the ID of the package's first glove, or null.</summary>
         internal static string FirstGlove(PkgDoc doc)
         {
@@ -256,8 +388,36 @@ namespace TubeKit.Unity.Editor
             return null;
         }
 
+        /// <summary>format 8: the ID of the package's first item with a game part on a node, or null.</summary>
+        /// <summary>The first item with format 8's muzzle mounts or a mount cover, or null.</summary>
+        internal static string FirstMuzzle(PkgDoc doc)
+        {
+            foreach (var it in doc.Items) if (TemplateModel.NeedsMuzzle(it)) return it.Id;
+            return null;
+        }
+
+        /// <summary>The first gun with format 8's hands, or null.</summary>
+        internal static string FirstHands(PkgDoc doc)
+        {
+            foreach (var it in doc.Items) if (TemplateModel.NeedsHands(it)) return it.Id;
+            return null;
+        }
+
+        /// <summary>The first gun with a part of its own motion, or null.</summary>
+        internal static string FirstMotion(PkgDoc doc)
+        {
+            foreach (var it in doc.Items) if (TemplateModel.NeedsMotion(it)) return it.Id;
+            return null;
+        }
+
+        internal static string FirstGamePart(PkgDoc doc)
+        {
+            foreach (var it in doc.Items) if (it.Nodes.Exists(n => n.GamePart != null)) return it.Id;
+            return null;
+        }
+
         /// <summary>A warning on the profile's TubeKit Version, with the button that sets it to version.</summary>
-        static void VersionWarning(IssueList issues, TubeKitModProfile profile, string version, string message)
+        internal static void VersionWarning(IssueList issues, TubeKitModProfile profile, string version, string message)
         {
             var tk = issues.Warning(message, profile);
             tk.Path = "tubeKitVersion";
@@ -394,8 +554,6 @@ namespace TubeKit.Unity.Editor
                 if (w.StartsWith("definitions[", StringComparison.Ordinal)) continue;
                 // a part's pivot the action point overrides: said once already, with the part (ItemPass.DoFirearm)
                 if (w.IndexOf(".pivot: ", StringComparison.Ordinal) > 0 && w.IndexOf("firearm.parts[", StringComparison.Ordinal) >= 0) continue;
-                // a top round on a template's fit: said once already, with the magazine (ItemPass.DoMagazine)
-                if (w.IndexOf(": magazine.stack.top: ", StringComparison.Ordinal) > 0) continue;
                 ItemPass pass = null;
                 int idx = -1;
                 for (int k = 0; k < passes.Count; k++)
@@ -405,8 +563,27 @@ namespace TubeKit.Unity.Editor
                 }
                 string rest = pass != null ? w.Substring(pass.Pkg.Id.Length + 2) : w;
                 string path = PathOf(rest);
-                var i = issues.Warning("The game's check: " + rest, pass != null ? pass.Resolve(path) : null, pass?.Id);
+                // format 9: a material's field that does not apply, on the material
+                var context = pass != null ? pass.Resolve(path) : TopContext(path, doc, shared);
+                var i = issues.Warning("The game's check: " + rest, context, pass?.Id);
                 if (idx >= 0) i.Path = "items[" + idx + "]" + (path != null ? "." + path : "");
+            }
+        }
+
+        /// <summary>format 8: a skin the reader skips, as an error on its TubeKit Skin, unless the editor's checks already found one</summary>
+        static void SkinChecks(PkgDoc seen, List<SkinPass> passes, IssueList issues)
+        {
+            if (seen == null) return;
+            foreach (var kv in seen.SkippedSkins)
+            {
+                var pass = passes.Find(p => p.Pkg.Id == kv.Key);
+                if (pass == null && kv.Key.StartsWith("skins[", StringComparison.Ordinal))
+                {
+                    int end = kv.Key.IndexOf(']');
+                    if (end > 6 && int.TryParse(kv.Key.Substring(6, end - 6), NumberStyles.Integer, CultureInfo.InvariantCulture, out int k) && k < passes.Count) pass = passes[k];
+                }
+                if (pass != null && pass.Errors > 0) continue;
+                issues.Error("The game skips this skin. " + kv.Value, pass != null ? pass.Skin : null, pass != null ? pass.Id : kv.Key);
             }
         }
 

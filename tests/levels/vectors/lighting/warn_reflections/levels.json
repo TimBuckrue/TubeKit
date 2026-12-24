@@ -1,0 +1,285 @@
+{
+ "format": "tubekit.levels",
+ "version": 2,
+ "producer": "make_vectors",
+ "levels": [
+  {
+   "id": "Room",
+   "name": "Level Room",
+   "spawn": {
+    "pos": [
+     0,
+     0,
+     0
+    ]
+   },
+   "nodes": [
+    {
+     "name": "Floor",
+     "primitive": "cube",
+     "materials": [
+      "Gray"
+     ],
+     "pos": [
+      0,
+      -0.5,
+      0
+     ],
+     "scale": [
+      20,
+      1,
+      20
+     ],
+     "colliders": [
+      {
+       "shape": "box",
+       "size": [
+        1,
+        1,
+        1
+       ]
+      }
+     ]
+    }
+   ],
+   "lighting": {
+    "reflections": [
+     {
+      "pos": [
+       0,
+       1.5,
+       0
+      ],
+      "size": [
+       10,
+       4,
+       10
+      ]
+     },
+     "a probe",
+     {
+      "size": [
+       1,
+       1,
+       1
+      ]
+     },
+     {
+      "pos": [
+       0,
+       0,
+       0
+      ],
+      "size": [
+       1,
+       0,
+       1
+      ]
+     },
+     {
+      "pos": [
+       0,
+       0,
+       0
+      ],
+      "size": [
+       1,
+       1,
+       1
+      ],
+      "resolution": 100
+     },
+     {
+      "pos": [
+       0,
+       0,
+       0
+      ],
+      "size": [
+       1,
+       1,
+       1
+      ],
+      "resolution": 2048
+     },
+     {
+      "pos": [
+       0,
+       0,
+       0
+      ],
+      "size": [
+       1,
+       1,
+       1
+      ],
+      "near": 0
+     },
+     {
+      "pos": [
+       0,
+       0,
+       0
+      ],
+      "size": [
+       1,
+       1,
+       1
+      ],
+      "near": 5,
+      "far": 5
+     },
+     {
+      "pos": [
+       0,
+       0,
+       0
+      ],
+      "size": [
+       1,
+       1,
+       1
+      ],
+      "importance": 1001
+     },
+     {
+      "pos": [
+       0,
+       0,
+       0
+      ],
+      "size": [
+       1,
+       1,
+       1
+      ],
+      "importance": 1.5
+     },
+     {
+      "pos": [
+       0,
+       0,
+       0
+      ],
+      "size": [
+       1,
+       1,
+       1
+      ],
+      "blendDistance": -1
+     },
+     {
+      "pos": [
+       0,
+       0,
+       0
+      ],
+      "size": [
+       1,
+       1,
+       1
+      ],
+      "boxProjection": "yes"
+     },
+     {
+      "pos": [
+       0,
+       0,
+       0
+      ],
+      "size": [
+       1,
+       1,
+       1
+      ],
+      "background": [
+       2,
+       0,
+       0
+      ]
+     },
+     {
+      "pos": [
+       0,
+       0,
+       0
+      ],
+      "size": [
+       1,
+       1,
+       1
+      ],
+      "rot": [
+       0,
+       0,
+       0,
+       2
+      ]
+     },
+     {
+      "pos": [
+       0,
+       0,
+       0
+      ],
+      "size": [
+       1,
+       1,
+       1
+      ],
+      "resolution": 0
+     }
+    ]
+   }
+  },
+  {
+   "id": "NotList",
+   "name": "Level NotList",
+   "spawn": {
+    "pos": [
+     0,
+     0,
+     0
+    ]
+   },
+   "nodes": [
+    {
+     "name": "Floor",
+     "primitive": "cube",
+     "materials": [
+      "Gray"
+     ],
+     "pos": [
+      0,
+      -0.5,
+      0
+     ],
+     "scale": [
+      20,
+      1,
+      20
+     ],
+     "colliders": [
+      {
+       "shape": "box",
+       "size": [
+        1,
+        1,
+        1
+       ]
+      }
+     ]
+    }
+   ],
+   "lighting": {
+    "reflections": {
+     "pos": [
+      0,
+      0,
+      0
+     ]
+    }
+   }
+  }
+ ]
+}

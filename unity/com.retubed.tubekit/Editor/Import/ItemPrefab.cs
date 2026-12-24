@@ -271,6 +271,23 @@ namespace TubeKit.Unity.Editor
                 mr.sharedMaterials = mats;
                 mr.shadowCastingMode = n.CastShadows ? ShadowCastingMode.On : ShadowCastingMode.Off;
             }
+            // format 8: a part of a game item, by reference
+            else if (n.GamePart != null)
+            {
+                var gp = go.AddComponent<TubeKitGamePart>();
+                gp.item = n.GamePart.Item ?? "";
+                gp.part = n.GamePart.Part ?? "";
+                gp.colliders = n.GamePart.Colliders;
+            }
+            // format 8: a part drawn or not by whether something is on a mount of the gun
+            if (n.MountCover != null)
+            {
+                var mc = go.AddComponent<TubeKitMountCover>();
+                bool rail = n.MountCover.Mount != null && n.MountCover.Mount.StartsWith(PackageReader.RailPoint, System.StringComparison.Ordinal);
+                mc.mount = rail ? CoverMount.Rail : CoverMount.Muzzle;
+                mc.railName = rail ? n.MountCover.Mount.Substring(PackageReader.RailPoint.Length) : "";
+                mc.whileMounted = n.MountCover.WhileMounted == "show" ? WhileMounted.Show : WhileMounted.Hide;
+            }
 
             // colliders: a mount sensor's are its trigger
             bool trigger = n.Role == "mountTrigger";

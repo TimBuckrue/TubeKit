@@ -50,6 +50,12 @@ namespace TubeKit
 
         /// <summary>An unlit glow that adds its light to what is behind it, such as a lit bulb.</summary>
         Additive,
+
+        /// <summary>
+        /// A see-through surface lit like a solid one, such as glass, a visor, or a sticker: the base map's alpha times the
+        /// color's alpha is how much of it shows. Item package format 9.
+        /// </summary>
+        LitTransparent,
     }
 
     /// <summary>
@@ -96,10 +102,23 @@ namespace TubeKit
         public bool TwoSided { get; set; }
 
         /// <summary>
-        /// Opaque (the default), or an unlit glow: <see cref="MaterialBlend.Transparent"/> or <see cref="MaterialBlend.Additive"/>.
-        /// A glow uses <see cref="Color"/> and <see cref="BaseMap"/> only.
+        /// Opaque (the default), an unlit glow (<see cref="MaterialBlend.Transparent"/> or <see cref="MaterialBlend.Additive"/>),
+        /// or <see cref="MaterialBlend.LitTransparent"/>. A glow uses <see cref="Color"/> and <see cref="BaseMap"/> only. A lit
+        /// transparent material uses every map but the emission, and ignores <see cref="Cutout"/>.
         /// </summary>
         public MaterialBlend Blend { get; set; } = MaterialBlend.Opaque;
+
+        /// <summary>
+        /// How much the mesh's vertex colors tint the surface, from 0 (not at all, the default) to 1. Used by opaque,
+        /// cut-out, and lit transparent materials. Item package format 9.
+        /// </summary>
+        public float VertexColors { get; set; }
+
+        /// <summary>format 9: a decal's draw order, 0 to 30, or null for a material that is not a decal (transparent blends only)</summary>
+        internal int? DecalOrder { get; set; }
+
+        /// <summary>format 9: a material of a level's particle system, on the game's particle shader, or null</summary>
+        internal Backend.PkgParticleLook Particle { get; set; }
 
         /// <summary>How often the textures repeat across the surface. Default (1, 1).</summary>
         public Vector2 Tiling { get; set; } = Vector2.one;
@@ -301,6 +320,50 @@ namespace TubeKit
     }
 
     /// <summary>
+    /// A skin on the game's own items as its package gives it (docs\ITEM_PACKAGE.md, "Skins"). Every copy of each item it
+    /// names draws with it, unless the player chose another on the Skins page in ConfiguR.
+    /// </summary>
+    public sealed class PackageSkin
+    {
+        readonly Dictionary<string, string> leftOut = new Dictionary<string, string>();
+
+        internal PackageSkin(string id, string name, IList<string> items, IList<string> materials)
+        {
+            Id = id;
+            Name = name;
+            Items = new List<string>(items).ToArray();
+            Materials = new List<string>(materials).ToArray();
+        }
+
+        /// <summary>The skin's ID in the package.</summary>
+        public string Id { get; }
+
+        /// <summary>The name the player sees on the Skins page.</summary>
+        public string Name { get; }
+
+        /// <summary>The game items it is for, as the package names them.</summary>
+        public IReadOnlyList<string> Items { get; }
+
+        /// <summary>The game's names of the materials it changes, in the package's order.</summary>
+        public IReadOnlyList<string> Materials { get; }
+
+        /// <summary>
+        /// The items it is left out on, each with the reason, such as an item this game does not have or a material the
+        /// item does not have. The key is the item as the package names it. An item is checked when the game's content
+        /// is up, and against its materials when its first copy spawns.
+        /// </summary>
+        public IReadOnlyDictionary<string, string> LeftOut
+        {
+            get { lock (leftOut) return new Dictionary<string, string>(leftOut); }
+        }
+
+        internal void SetLeftOut(string item, string why)
+        {
+            lock (leftOut) leftOut[item] = why;
+        }
+    }
+
+    /// <summary>
     /// A folder of items described as data: <c>items.json</c> in TubeKit's item package format, and the meshes,
     /// textures, and sounds it names, in TubeKit's converted formats. A converter writes it, and a mod lists and builds
     /// its items with a few lines. See docs\ITEM_PACKAGE.md.
@@ -322,6 +385,17 @@ namespace TubeKit
         internal PackageState State;
         internal readonly List<PackageItem> ItemList = new List<PackageItem>();
         internal readonly Dictionary<string, string> SkippedMap = new Dictionary<string, string>();
+        internal readonly List<PackageSkin> SkinList = new List<PackageSkin>();
+        internal readonly Dictionary<string, string> SkippedSkinMap = new Dictionary<string, string>();
+
+        /// <summary>The skins on the game's items it gives (format 8), in the file's order. Empty when the package was not read.</summary>
+        public IReadOnlyList<PackageSkin> Skins => SkinList.ToArray();
+
+        /// <summary>
+        /// The skins it leaves out, each with the reason, such as a missing texture. The key is the skin's ID, or
+        /// <c>skins[N]</c> when it has no usable ID.
+        /// </summary>
+        public IReadOnlyDictionary<string, string> SkippedSkins => new Dictionary<string, string>(SkippedSkinMap);
 
         /// <summary>The format version of the file, or 0 when it was not read.</summary>
         public int FormatVersion { get; internal set; }

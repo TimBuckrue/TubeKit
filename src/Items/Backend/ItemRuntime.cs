@@ -6,7 +6,14 @@
 // (GetHoldingHand, IsBeingHeld, ForceDrop), GrabPoint (IsBeingHeld, MainHoldingHand), InteractionHand
 // (IsHoldingSomething, grabInfo.grabPoint, HoldingInteractable, xrHand), Singleton<Player>.I (Right and
 // LeftInteractionHand), Singleton<Input>.I (GetButton, GetButtonUp), AudioProfileAttachment.LoadSampleData, Storable
-// and ItemStorableDef (ItemStorage.cs).
+// and ItemStorableDef (ItemStorage.cs), Throwable (_audioProfile, private _colliderImpactSoundIndex).
+//
+// Impact sounds (ItemImpacts): the game plays an item's impact from its Throwable's audio profile, on each solid
+// collider its Awake found, and a collider mapped to -1 plays none. A built item that a hand holds takes the audio
+// profile of the game item its first grab point copies (the donor), so it lands, holsters, and unholsters as that item.
+// A template item keeps its template's. When the package sets its own impact, the item plays that one alone: the
+// game's impact on it is muted (every collider mapped to -1), and its holster sounds stay. A built item plays it from
+// TubeKitItem, a template item from TemplateImpactSound.
 using System;
 using System.Collections.Generic;
 using System.Runtime.CompilerServices;
@@ -169,6 +176,7 @@ namespace TubeKit.Backend
         void Start()
         {
             if (Storable != null) Safe.Run(State?.Mod?.Log, name + ": its storage", () => ItemStorage.Fit(this));
+            if (ItemImpacts.HasOwn(Spec)) Safe.Run(State?.Mod?.Log, name + ": muting the game's impact for its own", () => ItemImpacts.Mute(gameObject));
             if (Att != null && !hooked)
             {
                 Att.RegisterAttachmentModifier(this);
@@ -274,12 +282,7 @@ namespace TubeKit.Backend
         {
             try
             {
-                if (Spec?.Sounds == null || !Spec.Sounds.ContainsKey(ItemSounds.Impact)) return;
-                float v = c.relativeVelocity.magnitude;
-                if (v < 1f || Time.time - lastImpact < 0.1f) return;
-                lastImpact = Time.time;
-                Impacts++;
-                Play(ItemSounds.Impact, Mathf.Clamp01((v - 1f) / 5f) * 0.8f + 0.2f, c.contactCount > 0 ? c.GetContact(0).point : transform.position);
+                if (ItemImpacts.Play(Spec, c, transform, ref lastImpact)) Impacts++;
             }
             catch (Exception) { }
         }
@@ -315,6 +318,106 @@ namespace TubeKit.Backend
         public bool AllowDirectGrab(GrabPoint gp) => gp != null && (Rings.Contains(gp) || (Spec?.Attachment != null && Spec.Attachment.AllowDirectGrab && Grips.Contains(gp)));
         public bool DetachBlocked(Attachment attachment) => false;
         public bool AttachBlocked(Attachment attachment) => false;
+    }
+
+    /// <summary>an item's impact sounds: the donor's audio profile, the game's impact muted, and the package's own played</summary>
+    internal static class ItemImpacts
+    {
+        static System.Reflection.FieldInfo indexField;
+        static bool looked;
+        /// <summary>for the tests: items whose game impact was muted, and donors' audio profiles given</summary>
+        internal static int Muted, Given;
+
+        static System.Reflection.FieldInfo IndexField
+        {
+            get
+            {
+                if (!looked)
+                {
+                    looked = true;
+                    indexField = typeof(Throwable).GetField("_colliderImpactSoundIndex", System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic);
+                    if (indexField == null || indexField.FieldType != typeof(Dictionary<Collider, int>))
+                    {
+                        indexField = null;
+                        KitLog.WarningOnce("tk-impact-mute", "TubeKit cannot mute the game's impact sound of a mod item with its own, as this game build has no Throwable._colliderImpactSoundIndex: both play.");
+                    }
+                }
+                return indexField;
+            }
+        }
+
+        /// <summary>true when the package gives the item an impact sound of its own</summary>
+        internal static bool HasOwn(ItemSpec spec) => spec?.Sounds != null && spec.Sounds.TryGetValue(ItemSounds.Impact, out var c) && c != null;
+
+        /// <summary>the game's impact of the item muted: every collider its Throwable found mapped to no sound. After Awake</summary>
+        internal static void Mute(GameObject root)
+        {
+            var thr = root != null ? root.GetComponent<Throwable>() : null;
+            var f = IndexField;
+            if (thr == null || f == null) return;
+            if (!(f.GetValue(thr) is Dictionary<Collider, int> map)) return;
+            foreach (var c in new List<Collider>(map.Keys)) map[c] = -1;
+            Muted++;
+        }
+
+        /// <summary>a built item's Throwable gets the donor's audio profile: the game item its first grab point copies</summary>
+        internal static void FromDonor(TubeMod mod, ItemSpec spec, Throwable thr)
+        {
+            if (thr == null || spec?.Grab == null) return;
+            string from = null;
+            foreach (var gs in spec.Grab.GrabPoints ?? new List<GrabPointSpec>())
+                if (gs != null && !string.IsNullOrEmpty(gs.CopyFrom) && SceneAssets.FindItem(gs.CopyFrom) != null) { from = gs.CopyFrom; break; }
+            if (from == null) return;
+            var e = SceneAssets.Template(from);
+            void Give()
+            {
+                if (thr == null || e.Prefab == null) return;
+                var donor = e.Prefab.GetComponent<Throwable>();
+                if (donor == null) return;
+                thr._audioProfile = donor._audioProfile;
+                Given++;
+            }
+            if (e.Done) Give();
+            else e.WhenDone.Add(() => Safe.Run(mod?.Log, spec.Name + ": its sounds from " + from, Give));
+        }
+
+        /// <summary>the package's impact, played as the game plays one: at 1 m/s or more, at most every 0.1 s, louder when faster</summary>
+        internal static bool Play(ItemSpec spec, Collision c, Transform at, ref float last)
+        {
+            if (!HasOwn(spec)) return false;
+            float v = c.relativeVelocity.magnitude;
+            if (v < 1f || Time.time - last < 0.1f) return false;
+            last = Time.time;
+            var clip = spec.Sounds[ItemSounds.Impact];
+            var o = spec.SoundOptions ?? new SoundOptions();
+            float volume = Mathf.Clamp01((v - 1f) / 5f) * 0.8f + 0.2f;
+            var opt = new SoundOptions { Volume = o.Volume * volume, Pitch = o.Pitch, MinDistance = o.MinDistance, MaxDistance = o.MaxDistance, SpeedOfSoundDelay = o.SpeedOfSoundDelay };
+            ItemAudio.PlayAt(clip, c.contactCount > 0 ? c.GetContact(0).point : at.position, opt);
+            return true;
+        }
+    }
+
+    /// <summary>
+    /// on a template item whose package sets its own impact sound: the game's impact muted once Awake ran, and the
+    /// package's played. Template items carry no TubeKitItem
+    /// </summary>
+    internal sealed class TemplateImpactSound : MonoBehaviour
+    {
+        internal ItemSpec Spec;
+        internal int Impacts;
+        float last = -10f;
+
+        void Start()
+        {
+            try { ItemImpacts.Mute(gameObject); }
+            catch (Exception) { }
+        }
+
+        void OnCollisionEnter(Collision c)
+        {
+            try { if (ItemImpacts.Play(Spec, c, transform, ref last)) Impacts++; }
+            catch (Exception) { }
+        }
     }
 
     /// <summary>one-shot sounds outside the game's mixer</summary>

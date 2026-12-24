@@ -1,0 +1,10 @@
+{
+  "package": "ok",
+  "items": [
+    "StockMotion",
+    "NamedMotion",
+    "WrongPosition"
+  ],
+  "skipped": {},
+  "warnings": 3
+}

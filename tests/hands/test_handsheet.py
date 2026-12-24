@@ -198,10 +198,28 @@ def made_item():
                  {"blend": dict(blend, id="TRIGGER_PRESS", smoothing=0.02, mask=["index"]), "subpose": False, "subposes": [0],
                   "shape": {"asset": "Sample_TriggerPress", "left": press_l, "right": press_r}},
                  {"blend": dict(blend, id="MAGRELEASE_TOUCH", hands="right", holdPoseInfluence=1, holdPoseSmoothing=0.03, mask=None),
-                  "subpose": True, "subposes": [], "shape": None}]},
+                  "subpose": True, "subposes": [], "shape": None}],
+             # its place from an attachment's attach point, made up (the second grab point has none: a sheet before it)
+             "attach": {"pos": [0, -0.01, 0.02], "rot": [0, 0.173648, 0.984808, 0]}},
             {"name": "_SlideGrip", "path": "Slide/_SlideGrip", "pos": [0, 0.03, -0.05], "active": False, "mainGrip": False,
-             "settings": None, "main": {"asset": "Sample_Slide", "left": None, "right": made_side(0.02, 0.15)}, "alternates": []}],
+             "settings": None, "main": {"asset": "Sample_Slide", "left": None, "right": made_side(0.02, 0.15)}, "alternates": [],
+             # a magazine's palming on this grab point, made up: where a second magazine goes when the hand holds it
+             "palm": {"frame": {"pos": [0, -0.05, 0], "rot": [0, 0, 0, 1]},
+                      "reference": {"left": {"pos": [0.03, -0.02, 0.01], "rot": [0, 0, 0.130526, 0.991445]},
+                                    "right": {"pos": [-0.03, -0.02, 0.01], "rot": [0, 0, -0.130526, 0.991445]}},
+                      "secondary": {"left": {"pos": [0, 0.01, 0], "rot": [0, 0, 0, 1]},
+                                    "right": {"pos": [0, 0.01, 0], "rot": [0, 0.087156, 0, 0.996195]}}}}],
         "problems": []}
+
+
+def _euler(x, y, z):
+    """Unity's Quaternion.Euler: z, then x, then y, in degrees"""
+    def ax(a, i):
+        h = math.radians(a) / 2
+        q = [0.0, 0.0, 0.0, math.cos(h)]
+        q[i] = math.sin(h)
+        return q
+    return H._qmul(ax(y, 1), H._qmul(ax(x, 0), ax(z, 2)))
 
 
 def make_vectors(folder):
@@ -325,6 +343,12 @@ def digest_item(s):
                                    f"{d(bl['influence'])} {d(bl['smoothing'])} {d(bl['holdPoseInfluence'])} {d(bl['holdPoseSmoothing'])} "
                                    + ("-" if bl["mask"] is None else "[" + " ".join(bl["mask"]) + "]")))
             out.append(f"alternate {b(a['subpose'])} [{' '.join(str(k) for k in a['subposes'])}] " + shape(a["shape"]))
+        pm = g["palm"]
+        out.append("palm " + ("-" if pm is None else " ".join(
+            v(x["pos"]) + " " + v(x["rot"]) for x in (pm["frame"], pm["reference"]["left"], pm["reference"]["right"],
+                                                      pm["secondary"]["left"], pm["secondary"]["right"]))))
+        at = g["attach"]
+        out.append("attach " + ("?" if not g["attachKnown"] else "-" if at is None else v(at["pos"]) + " " + v(at["rot"])))
     out += ["problem " + p for p in s["problems"]]
     return out
 
@@ -482,6 +506,15 @@ ITEM_BROKEN = [
     ("subposes_self", _set(G0 + ["alternates", 1, "subposes"], [1]), "grabPoints[0].alternates[1].subposes"),
     ("subposes_list", _set(A0 + ["subposes"], 1), "grabPoints[0].alternates[0].subposes"),
     ("shape", _set(A0 + ["shape"], "x"), "grabPoints[0].alternates[0].shape"),
+    ("palm", _set(GP + [1, "palm"], []), "grabPoints[1].palm"),
+    ("palm_frame", _drop(GP + [1, "palm", "frame"]), "grabPoints[1].palm.frame"),
+    ("palm_frame_rot", _set(GP + [1, "palm", "frame", "rot"], [0, 0, 0, 2]), "grabPoints[1].palm.frame.rot"),
+    ("palm_reference", _set(GP + [1, "palm", "reference"], None), "grabPoints[1].palm.reference"),
+    ("palm_secondary_left", _drop(GP + [1, "palm", "secondary", "left"]), "grabPoints[1].palm.secondary.left"),
+    ("palm_secondary_pos", _set(GP + [1, "palm", "secondary", "right", "pos"], [0, 0]), "grabPoints[1].palm.secondary.right.pos"),
+    ("attach", _set(GP + [0, "attach"], []), "grabPoints[0].attach"),
+    ("attach_rot", _set(GP + [0, "attach", "rot"], [0, 0, 0, 2]), "grabPoints[0].attach.rot"),
+    ("attach_pos", _drop(GP + [0, "attach", "pos"]), "grabPoints[0].attach.pos"),
     ("problems", _set(["problems"], "x"), "problems"),
 ]
 
@@ -512,6 +545,8 @@ ITEM_OK = [
     ("blend_defaults", lambda doc: [doc["grabPoints"][0]["alternates"][0]["blend"].pop(k)
                                     for k in ("enabled", "hands", "type", "inputKey", "value", "influence", "mask")]),
     ("empty_blend_id", _set(A0 + ["blend", "id"], "")),
+    ("palm_null", _set(GP + [1, "palm"], None)),
+    ("attach_null", _set(GP + [0, "attach"], None)),
 ]
 
 
@@ -806,7 +841,8 @@ class CSharp(unittest.TestCase):
                 os.path.join(PACKAGE, "Editor", "Model", "HandSheet.cs"),
                 os.path.join(ROOT, "src", "Items", "Backend", "Hands", "HandJoints.cs"),
                 os.path.join(ROOT, "src", "Testing", "Backend", "HandSheetFile.cs"),
-                os.path.join(ROOT, "src", "Testing", "Backend", "TemplateSheetFile.cs")]
+                os.path.join(ROOT, "src", "Testing", "Backend", "TemplateSheetFile.cs"),
+                os.path.join(ROOT, "src", "Items", "Backend", "Hands", "HandGrabTurn.cs")]
         ok, errs, warns, text = build.compile_dll(refs, srcs, tool, build.find_csc(os.path.join(r, "app", "tools", "roslyn")), dotnet,
                                                   extra=["-target:exe", "-langversion:9.0", "-nullable:disable"])
         if not ok:
@@ -853,6 +889,31 @@ class CSharp(unittest.TestCase):
             with self.subTest(os.path.basename(os.path.dirname(p))):
                 got = [(x["model"], x["error"], x["errorPath"]) for x in self.run_tool("check", p)]
                 self.assertEqual(got, py_check(p))
+
+    def test_turn_as_the_games(self):
+        """HandGrabTurn (the hand sheet's attach and Turn as the Game's) gives what the Python reference gives"""
+        e = lambda x, y, z: H._qnorm(_euler(x, y, z))
+        cases = [  # attach pos, rot; grab pos, rot; own attach pos, rot
+            ([0, 0, 0], e(0, 0, 0), [0, -0.0111, 0.0219], e(340, 0, 180), [0, 0, 0], e(0, 0, 0)),
+            ([0, 0.01, 0.02], e(0, 90, 0), [0.01, -0.02, 0.03], e(20, 10, 180), [0, 0.003, -0.01], e(0, 0, 180)),
+            ([0.005, 0, 0], e(10, 0, 0), [0, 0, 0], e(0, 0, 0), [0.02, 0, 0], e(0, 45, 0)),
+        ]
+        path = os.path.join(self.work, "turns.txt")
+        with open(path, "w", encoding="utf-8") as f:
+            for c in cases:
+                f.write(" ".join(repr(float(x)) for part in c for x in part) + "\n")
+        got = self.run_tool("turn", path)
+        for c, g in zip(cases, got):
+            ap, ar, gp, gr, op, orr = c
+            inv = [-ar[0], -ar[1], -ar[2], ar[3]]
+            rp = H._qrot(inv, [gp[i] - ap[i] for i in range(3)])
+            rr = H._qnorm(H._qmul(inv, gr))
+            pos, rot = H.game_turn({"pos": gp, "rot": gr, "attach": {"pos": rp, "rot": rr}}, {"pos": op, "rot": orr})
+            for a, b in zip(rp + rr + pos + rot, g):
+                self.assertAlmostEqual(a, b, places=5)
+        # a prop, or a sheet with no attach: the game's place in the root's frame
+        self.assertEqual(H.game_turn({"pos": [1, 2, 3], "rot": [0, 0, 0, -1], "attach": None}, {"pos": [0, 0, 0], "rot": [0, 0, 0, 1]}),
+                         ([1, 2, 3], [0, 0, 0, 1]))
 
     def test_writer(self):
         out = os.path.join(self.work, "written")

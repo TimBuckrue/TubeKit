@@ -20,6 +20,9 @@
 // skin can be made from it by its definition (GloveTemplates.NotAGlove). The worn prefab's shader is checked when a mod
 // builds the glove, not here (no prefab of a glove is loaded).
 //
+// A level's spawns (ContentListSpawns): every item's size from its prefab, after the template pass, and each Sosig
+// profile's shown name, family, role, and flags.
+//
 // Which items can be templates: each round, magazine, and gun is checked by the run time's own code. The definition by
 // TemplateDefs.NotATemplate while the tables are read, then (unless -tubekit-content-no-prefabs) the prefab of every gun
 // and of every item whose definition passed, loaded through the content system a few at a time and released, by
@@ -121,6 +124,8 @@ namespace TubeKit.Backend
                 KitLog.Debug(e.ToString());
             }
             if (arms != null && prefabs && checks.Count > 0) yield return Prefabs(file, arms, checks);
+            // every item's size, for the boxes of placed items in a level (ContentListSpawns)
+            if (prefabs) yield return ContentListSpawns.ItemBounds(file);
             if (arms != null)
             {
                 try { arms.WriteTo(file); }
@@ -164,6 +169,8 @@ namespace TubeKit.Backend
                     if (id != null) file.Add(kind, id, NameOf(a), ContentListFile.SourceOf(id, modules));
                 }
             }
+            try { MuzzleTypes(file); }
+            catch (Exception e) { file.AddProblem("which mount types are a muzzle's could not be read: " + e.GetType().Name + ": " + e.Message); }
             try
             {
                 foreach (var f in VendoBackend.AllFolders())
@@ -181,6 +188,9 @@ namespace TubeKit.Backend
                 file.AddProblem("the names of campaigns' loot and enemies could not be listed: " + e.GetType().Name + ": " + e.Message);
                 KitLog.Warning("content listing: the names of campaigns' loot and enemies could not be listed: " + e.Message);
             }
+            // the Sosig profiles' names, families, roles, and flags, for a level's enemies (ContentListSpawns)
+            try { ContentListSpawns.Profiles(file); }
+            catch (Exception e) { file.AddProblem("the Sosig profiles' names and flags could not be listed: " + e.GetType().Name + ": " + e.Message); }
             try { if (sounds) SoundList.Collect(file); }
             catch (Exception e)
             {
@@ -294,7 +304,7 @@ namespace TubeKit.Backend
                     bool done = Completed(c.Request);
                     if (!done && Time.realtimeSinceStartup - c.Started < OneLimit) continue;
                     flying.RemoveAt(i);
-                    if (done) { Finish(c, arms); read++; }
+                    if (done) { Finish(c, arms, file); read++; }
                     else arms.Problem($"{c.Id}: its prefab did not load in {OneLimit:0} s, so whether it can be a template is not known");
                 }
                 yield return null;
@@ -325,7 +335,7 @@ namespace TubeKit.Backend
         }
 
         [MethodImpl(MethodImplOptions.NoInlining)]
-        static void Finish(Check c, ContentArms arms)
+        static void Finish(Check c, ContentArms arms, ContentListFile file)
         {
             ObjectHandle<GameObject> handle = null;
             try
@@ -337,6 +347,8 @@ namespace TubeKit.Backend
                 {
                     var gun = prefab.GetComponent<FirearmBase>();
                     if (gun != null) arms.SetClass(c.Id, gun.GetType().Name);
+                    try { GunMuzzle(file, c.Id, prefab); }
+                    catch (Exception e) { arms.Problem($"{c.Id}: its muzzle mount could not be read ({e.GetType().Name}: {e.Message})"); }
                 }
                 if (!c.DefinitionOk) return;
                 string why = TemplateSheetRead.PrefabProblem(c.Kind, c.Asked, handle);
@@ -468,6 +480,61 @@ namespace TubeKit.Backend
                 }
                 catch (Exception) { return null; }
             }
+        }
+
+        // ------------------------------------------------------------------------------------------------ muzzle mounts
+        /// <summary>
+        /// format 8's muzzle mount types, for TubeKit for Unity's checkboxes: each mount type of the probe's table
+        /// (MuzzleMounts.Threads and Points), and each type a muzzle device's definition names (ItemAttachmentDef._mountTypes
+        /// of an item with an ItemMuzzleDeviceDef), gets "muzzle": true and its "shape", threaded or point. The guns'
+        /// prefabs add the types of their muzzle mounts (GunMuzzle)
+        /// </summary>
+        [MethodImpl(MethodImplOptions.NoInlining)]
+        static void MuzzleTypes(ContentListFile file)
+        {
+            if (!ContentTables.ByType.TryGetValue(typeof(MountTypeDef), out var types) || types == null) return;
+            var byId = new Dictionary<string, MountTypeDef>(StringComparer.Ordinal);
+            foreach (var a in types)
+            {
+                string id = IdOf(a);
+                if (id != null && a is MountTypeDef t) byId[id] = t;
+            }
+            foreach (var kv in byId)
+            {
+                string tail = VendoMath.Tail(kv.Key);
+                if (Array.IndexOf(MuzzleMounts.Threads, tail) >= 0 || Array.IndexOf(MuzzleMounts.Points, tail) >= 0) Muzzle(file, kv.Key, MuzzleMounts.ShapeOf(kv.Key, kv.Value));
+            }
+            var field = FieldOf(typeof(ItemAttachmentDef), "_mountTypes");
+            if (field == null || !ContentTables.ByType.TryGetValue(typeof(ItemDef), out var items) || items == null) return;
+            foreach (var a in items)
+            {
+                if (!(a is ItemDef item) || !item.HasProperty<ItemMuzzleDeviceDef>()) continue;
+                if (!item.TryGetProperty<ItemAttachmentDef>(out var ad) || ad == null || !(field.GetValue(ad) is ExternalReference<MountTypeDef>[] refs)) continue;
+                foreach (var r in refs)
+                    if (r.RefId != null && byId.TryGetValue(r.RefId, out var t)) Muzzle(file, r.RefId, MuzzleMounts.ShapeOf(r.RefId, t));
+            }
+        }
+
+        /// <summary>a gun's muzzle mount types, as "muzzleMounts" on its item (empty for none), each marked a muzzle type</summary>
+        [MethodImpl(MethodImplOptions.NoInlining)]
+        static void GunMuzzle(ContentListFile file, string id, GameObject prefab)
+        {
+            var mount = MuzzleMounts.FirstBarrel(prefab, out _)?.muzzleAttachmentMount;
+            var ids = new List<string>();
+            foreach (var m in mount != null ? mount.Mounts ?? new AttachmentMount.Mount[0] : new AttachmentMount.Mount[0])
+            {
+                string t = MuzzleMounts.TypeId(m);
+                if (t == null || ids.Contains(t)) continue;
+                ids.Add(t);
+                Muzzle(file, t, m.Shape == AttachmentShape.Threaded ? AttachmentShape.Threaded : AttachmentShape.Point);
+            }
+            file.Field("items", id, "muzzleMounts", ids);
+        }
+
+        static void Muzzle(ContentListFile file, string id, AttachmentShape? shape)
+        {
+            if (!shape.HasValue || !file.Field("mounts", id, "muzzle", true)) return;
+            file.Field("mounts", id, "shape", shape.Value == AttachmentShape.Threaded ? "threaded" : "point");
         }
 
         static void Enums(ContentListFile file, string kind, Type t, string what)

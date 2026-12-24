@@ -51,6 +51,33 @@ namespace TubeKit.Backend
         internal readonly List<string> FireModes = new List<string>(), Calibers = new List<string>(), Fits = new List<string>();
         /// <summary>the paths the action point moves (topmost), and the paths the muzzle point moves</summary>
         internal readonly List<string> ActionMoves = new List<string>(), MuzzleMoves = new List<string>();
+        /// <summary>the mount types of the first barrel's muzzle mount, as full content IDs, empty for none; null when not read</summary>
+        internal List<string> MuzzleMounts = null;
+        /// <summary>role -> how the game moves that role's objects (TemplateSheetMotions); null when not read</summary>
+        internal List<KeyValuePair<string, List<SheetMotion>>> Motions = null;
+        /// <summary>format 8: each control the gun has to the hand that may work it (both, left, right, none), in PackageReader.HandControls order; null when not read</summary>
+        internal List<KeyValuePair<string, string>> Hands = null;
+    }
+
+    /// <summary>
+    /// one animation entry of a part: the object it moves, how ("rotation" about its own axes in degrees, "linear" along
+    /// its parent's axes in meters, or "scale"), the motion at the full travel, and the motions at points in between
+    /// </summary>
+    internal sealed class SheetMotion
+    {
+        internal string Path, Type;
+        internal float[] End = { 0, 0, 0 };
+        internal bool Additive;
+        internal readonly List<SheetMotionKey> Keys = new List<SheetMotionKey>();
+        /// <summary>the names of the part's positions, evenly spaced from 0 to 1 (rest and pulled, safe and fire, ...); null when not named</summary>
+        internal List<string> Positions;
+    }
+
+    internal sealed class SheetMotionKey
+    {
+        /// <summary>the point of the travel, 0 to 1, and the motion there</summary>
+        internal float At;
+        internal float[] Move = { 0, 0, 0 };
     }
 
     internal sealed class SheetMagazine
@@ -62,6 +89,21 @@ namespace TubeKit.Backend
         internal readonly List<string> ShownRounds = new List<string>();     // the dummy rounds' paths
         /// <summary>per round list: the places of its first rounds as the game computes them (no Path), or empty</summary>
         internal readonly List<List<SheetPoint>> Stacks = new List<List<SheetPoint>>();
+        /// <summary>the first round list's numbers that place its rounds and its follower (MagazineStack), or null</summary>
+        internal SheetColumn Column;
+    }
+
+    /// <summary>
+    /// a round list's numbers as MagazineStack's StackColumn has them, for TubeKit for Unity's round preview. Places in
+    /// the magazine's frame, but the follower's rest, which is its pose in its parent (FollowerParent, null for the root)
+    /// </summary>
+    internal sealed class SheetColumn
+    {
+        internal float Spacing, Curvature, Straight, DoubleAngle, FollowerOffset;
+        internal float[] Axis = { 0, -1, 0 }, CurveAxis = { 0, 0, 1 };
+        internal bool RoundLength, StartSide, FollowerMoves, FollowerByLastRound;
+        internal int StraightRounds, BlendRounds = 1, Capacity, VisibleRounds, Dummies, DummyStart;
+        internal SheetPoint FollowerRest, FollowerParent, FollowerPose;   // no Path
     }
 
     internal sealed class SheetRound
@@ -70,6 +112,16 @@ namespace TubeKit.Backend
         internal readonly List<string> Live = new List<string>(), Spent = new List<string>();
         internal SheetBox LiveBox, SpentBox;           // in the root's frame
         internal double PressurePsi = double.NaN, RecoilMultiplier = double.NaN, DamageMultiplier = double.NaN, DragMultiplier = double.NaN;
+    }
+
+    internal sealed class SheetSound
+    {
+        /// <summary>the object's path, the component's class, and the field's path from the component, such as fireControlGroup.triggerAudio</summary>
+        internal string Path, Component, Field;
+        /// <summary>the sound set's class (such as AudioProfileGunTrigger) and its asset's name</summary>
+        internal string Kind, Profile;
+        /// <summary>field name -> the sound, "event:/..." or an ID in braces</summary>
+        internal readonly List<KeyValuePair<string, string>> Events = new List<KeyValuePair<string, string>>();
     }
 
     internal sealed class TemplateSheetFile
@@ -93,6 +145,8 @@ namespace TubeKit.Backend
         internal SheetFirearm Firearm;
         internal SheetMagazine Magazine;
         internal SheetRound Round;
+        /// <summary>a firearm's or magazine's sound sets and their sounds (TemplateSheetSounds)</summary>
+        internal readonly List<SheetSound> Sounds = new List<SheetSound>();
         internal readonly List<string> Problems = new List<string>();
 
         internal TemplateSheetFile(string tubekit, string retubed, string game, string unity)
@@ -221,6 +275,42 @@ namespace TubeKit.Backend
                 w.Key("fits").Strs(Firearm.Fits);
                 w.Key("actionMoves").Strs(Firearm.ActionMoves);
                 w.Key("muzzleMoves").Strs(Firearm.MuzzleMoves);
+                if (Firearm.MuzzleMounts != null) w.Key("muzzleMounts").Strs(Firearm.MuzzleMounts);
+                if (Firearm.Motions != null)
+                {
+                    w.Key("motions").Open('{');
+                    foreach (var kv in Firearm.Motions)
+                    {
+                        w.Key(kv.Key).Open('[');
+                        foreach (var m in kv.Value)
+                        {
+                            w.Item().Inline('{');
+                            w.Key("path").Str(m.Path);
+                            w.Key("type").Str(m.Type);
+                            w.Key("end").Vec(m.End);
+                            w.Key("keys").Inline('[');
+                            foreach (var k in m.Keys)
+                            {
+                                w.Item().Inline('{');
+                                w.Key("at").Num(k.At);
+                                w.Key("move").Vec(k.Move);
+                                w.Close('}');
+                            }
+                            w.Close(']');
+                            w.Key("additive").Bool(m.Additive);
+                            if (m.Positions != null) w.Key("positions").Strs(m.Positions);
+                            w.Close('}');
+                        }
+                        w.Close(']');
+                    }
+                    w.Close('}');
+                }
+                if (Firearm.Hands != null)
+                {
+                    w.Key("hands").Open('{');
+                    foreach (var kv in Firearm.Hands) w.Key(kv.Key).Str(kv.Value);
+                    w.Close('}');
+                }
                 w.Close('}');
             }
             if (Magazine != null)
@@ -245,6 +335,32 @@ namespace TubeKit.Backend
                     w.Close(']');
                 }
                 w.Close(']');
+                if (m.Column != null)
+                {
+                    var c = m.Column;
+                    w.Key("column").Open('{');
+                    w.Key("spacing").Num(c.Spacing);
+                    w.Key("axis").Vec(c.Axis);
+                    w.Key("curveAxis").Vec(c.CurveAxis);
+                    w.Key("curvature").Num(c.Curvature);
+                    w.Key("straight").Num(c.Straight);
+                    w.Key("roundLength").Bool(c.RoundLength);
+                    w.Key("doubleAngle").Num(c.DoubleAngle);
+                    w.Key("startSide").Bool(c.StartSide);
+                    w.Key("straightRounds").Int(c.StraightRounds);
+                    w.Key("blendRounds").Int(c.BlendRounds);
+                    w.Key("capacity").Int(c.Capacity);
+                    w.Key("visibleRounds").Int(c.VisibleRounds);
+                    w.Key("followerMoves").Bool(c.FollowerMoves);
+                    w.Key("followerRest"); Point(w, c.FollowerRest, false);
+                    w.Key("followerParent"); Point(w, c.FollowerParent, false);
+                    w.Key("followerOffset").Num(c.FollowerOffset);
+                    w.Key("followerPose"); Point(w, c.FollowerPose, false);
+                    w.Key("followerByLastRound").Bool(c.FollowerByLastRound);
+                    w.Key("dummies").Int(c.Dummies);
+                    w.Key("dummyStart").Int(c.DummyStart);
+                    w.Close('}');
+                }
                 w.Close('}');
             }
             if (Round != null)
@@ -262,6 +378,24 @@ namespace TubeKit.Backend
                 w.Key("damageMultiplier").Num(r.DamageMultiplier);
                 w.Key("dragMultiplier").Num(r.DragMultiplier);
                 w.Close('}');
+            }
+            if (Kind != "round")
+            {
+                w.Key("sounds").Open('[');
+                foreach (var s in Sounds)
+                {
+                    w.Item().Inline('{');
+                    w.Key("path").Str(s.Path);
+                    w.Key("component").Str(s.Component);
+                    w.Key("field").Str(s.Field);
+                    w.Key("kind").Str(s.Kind);
+                    w.Key("profile").Str(s.Profile);
+                    w.Key("events").Inline('{');
+                    foreach (var kv in s.Events) w.Key(kv.Key).Str(kv.Value);
+                    w.Close('}');
+                    w.Close('}');
+                }
+                w.Close(']');
             }
             w.Key("problems").Strs(Problems);
             w.Close('}');

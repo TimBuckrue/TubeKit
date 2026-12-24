@@ -1,0 +1,76 @@
+{
+ "format": "tubekit.levels",
+ "version": 2,
+ "producer": "make_vectors",
+ "levels": [
+  {
+   "id": "Missing",
+   "name": "Level Missing",
+   "spawn": {
+    "pos": [
+     0,
+     0,
+     0
+    ]
+   },
+   "nodes": [
+    {
+     "name": "Floor",
+     "primitive": "cube",
+     "materials": [
+      "Gray"
+     ],
+     "pos": [
+      0,
+      -0.5,
+      0
+     ],
+     "scale": [
+      20,
+      1,
+      20
+     ],
+     "colliders": [
+      {
+       "shape": "box",
+       "size": [
+        1,
+        1,
+        1
+       ]
+      }
+     ]
+    }
+   ],
+   "spawns": [
+    {
+     "kind": "item",
+     "id": "Crate",
+     "pos": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "kind": "item",
+     "id": "Barrel",
+     "pos": [
+      1,
+      0,
+      0
+     ]
+    },
+    {
+     "kind": "item",
+     "id": "Marked",
+     "pos": [
+      2,
+      0,
+      0
+     ]
+    }
+   ]
+  }
+ ]
+}

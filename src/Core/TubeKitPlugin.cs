@@ -12,8 +12,12 @@ namespace TubeKit
     {
         ConfigEntry<bool> verbose;
 
+        /// <summary>the plugin, once it woke: its config is TubeKit's own settings file</summary>
+        internal static TubeKitPlugin Instance { get; private set; }
+
         void Awake()
         {
+            Instance = this;
             KitLog.Use(Logger);
             verbose = Config.Bind("Logging", "Verbose", false,
                 "Write TubeKit's detail lines (every feature's state, every scene) to the log.");

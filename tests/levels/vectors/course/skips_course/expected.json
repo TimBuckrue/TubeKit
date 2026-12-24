@@ -1,0 +1,105 @@
+{
+ "error": null,
+ "levels": [
+  "Good"
+ ],
+ "skipped": [
+  [
+   "NotObject",
+   "course: must be an object."
+  ],
+  [
+   "PackEmpty",
+   "course.pack: must be 1 to 64 characters."
+  ],
+  [
+   "PackLong",
+   "course.pack: must be 1 to 64 characters."
+  ],
+  [
+   "PackPictureBad",
+   "course.packPicture: must be a .png or .jpg file."
+  ],
+  [
+   "NoMedals",
+   "course.medals: is required."
+  ],
+  [
+   "TwoMedals",
+   "course.medals: must be 3 whole numbers: bronze, silver, and gold."
+  ],
+  [
+   "MedalsFlat",
+   "course.medals: must rise: bronze below silver below gold."
+  ],
+  [
+   "MedalsDown",
+   "course.medals: must rise: bronze below silver below gold."
+  ],
+  [
+   "MedalZero",
+   "course.medals[0]: must be from 1 to 10000000."
+  ],
+  [
+   "MedalHalf",
+   "course.medals[0]: must be a whole number."
+  ],
+  [
+   "MedalHuge",
+   "course.medals[2]: must be from 1 to 10000000."
+  ],
+  [
+   "KitBad",
+   "course.kit: must be one of none, glock, modern1911, modern1911Climbing, modern1911Light, mosinNagant, or python."
+  ],
+  [
+   "NoStart",
+   "course.start: is required."
+  ],
+  [
+   "StartOff",
+   "course.start.pos: must lie on the stage: x and z from -80 to 80, y from -4 to 36."
+  ],
+  [
+   "StartLow",
+   "course.start.pos: must lie on the stage: x and z from -80 to 80, y from -4 to 36."
+  ],
+  [
+   "YawBig",
+   "course.start.yaw: must be from -360 to 360."
+  ],
+  [
+   "NoStops",
+   "course.stops: must have 1 or 2 stop buttons."
+  ],
+  [
+   "ThreeStops",
+   "course.stops: must have 1 or 2 stop buttons."
+  ],
+  [
+   "StopOff",
+   "course.stops[0].pos: must lie on the stage: x and z from -80 to 80, y from -4 to 36."
+  ],
+  [
+   "NoAreas",
+   "course.areas: must have 1 to 16 areas."
+  ],
+  [
+   "ManyAreas",
+   "course.areas: must have 1 to 16 areas."
+  ],
+  [
+   "AreaNoSize",
+   "course.areas[0].size: is required."
+  ],
+  [
+   "AreaFlat",
+   "course.areas[0].size: must be 3 numbers above 0."
+  ],
+  [
+   "AreaOff",
+   "course.areas[0].pos: must lie on the stage: x and z from -80 to 80, y from -4 to 36."
+  ]
+ ],
+ "warnings": []
+}

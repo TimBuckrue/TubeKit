@@ -174,8 +174,10 @@ namespace TubeKitVendoTest
             run.Stage("the drawn pictures", 300f);
             string cache = Mod.Paths.EnsureCacheFolder();
             string blockFile = Path.Combine(cache, "vendo_TestBlock.png"), lightFile = Path.Combine(cache, "vendo_TestLight.png");
-            bool hadFile = File.Exists(blockFile);
-            run.Log($"Test Block's picture at the start: {Block.IconState} (kept from an earlier run: {hadFile})");
+            // kept from an earlier run means there when the mod loaded: a missing picture is drawn soon after a level loads,
+            // so the file may be there by now either way
+            bool hadFile = BlockPictureKept;
+            run.Log($"Test Block's picture at the start: {Block.IconState} (kept from an earlier run: {hadFile}, the file is there now: {File.Exists(blockFile)})");
             if (hadFile)
                 run.Check("a picture kept from an earlier run is loaded from the cache", Block.Icon != null && Block.IconState.StartsWith("loaded from vendo_TestBlock.png"), Block.IconState);
             // a converted cache of the mod's own, whose manifest even lists a picture with a wrong size: the check must skip it

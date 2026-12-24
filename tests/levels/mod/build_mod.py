@@ -13,8 +13,10 @@ with no errors and no warnings.
     C:\\RETUBED\\RETUBED.exe --play --desktop -- -tubekit-selftest tubekit.test.levels:levels -tubekit-selftest-out <folder>
 
 Suites: "levels" (listing, the placeholder tile, entering and leaving twice, the slow level), "levels-fail" (a build
-that throws goes back to the Hub), and "levels-package" (the level made in the editor, package\levels.json, copied
-beside the DLL: the panel, the start, the VendO, a shot at each wall, the light and the sky, and five visits). Results: <folder>\\tubekit.test.levels.<suite>.selftest.json and .txt.
+that throws goes back to the Hub), and "levels-package" (the level made in the editor, package\\levels.json, copied
+beside the DLL: the panel, the start, the VendO, a shot at each wall, the light and the sky, and five visits),
+"levels-defaults" (a level that sets nothing gets TubeKit's sky, ambient light, sound, game mode, and bullets' box), and
+"levels-navigation" (enemy navigation on, off, and gone after the leave). Results: <folder>\\tubekit.test.levels.<suite>.selftest.json and .txt.
 Remove the two plugin folders afterwards (or on RETUBED's Mods page): the test levels are listed in the Hub while
 they are installed.
 """
@@ -30,6 +32,18 @@ sys.path.insert(0, os.path.join(ROOT, "tools"))
 import build  # noqa: E402
 
 MOD = "TubeKitLevelsTest"
+# Every folder of this one is copied beside the DLL. Some hold what only Unity can make, each made again by a batch
+# method when the export changes:
+#   lighting_gate   TubeKit.Unity.DevTests.LightingGate.Make (the BC6H gate, a sky exported with Sky on Skybox)
+#   lighting_bake   TubeKit.Unity.DevTests.LightingBakeBatch.Make (a real bake, flat and directional)
+#   skinned         TubeKit.Unity.DevTests.LevelFixtures.SkinnedLevel (skinned meshes in their scene pose)
+#   terrain         TubeKit.Unity.DevTests.LevelFixtures.TerrainLevel (a terrain, its holes, and its surfaces)
+#   trees           TubeKit.Unity.DevTests.LevelFixtures.TreesLevel (a terrain's trees)
+#   tint            TubeKit.Unity.DevTests.LevelFixtures.TintLevel (a terrain with Tint From Layers)
+#   terrain_bake    TubeKit.Unity.DevTests.TerrainBakeBatch.Make (a real bake of a terrain, suite levels-terrain-bake)
+#   course_bake     TubeKit.Unity.DevTests.CourseBakeBatch.Make (a course baked Non-Directional)
+#   showcase        TubeKit.Unity.DevTests.ShowcaseBatch.Make (the showcase level: every feature in one level, baked)
+#   showcase_course TubeKit.Unity.DevTests.ShowcaseBatch.Make (the showcase's bay as a course, baked Non-Directional)
 GUID = "tubekit.test.levels"
 
 
@@ -68,12 +82,15 @@ def main(argv=None):
         print(f"{MOD}: compile failed ({len(errs)} errors, {len(warns)} warnings)")
         return 1
     print(f"{MOD}: {dll}")
-    # the item package with the level made in the editor, beside the DLL (the suite levels-package)
-    package = os.path.join(out, MOD, "package")
-    if os.path.isdir(package):
-        shutil.rmtree(package)
-    shutil.copytree(os.path.join(HERE, "package"), package)
-    print(f"{MOD}: {package}")
+    # every folder of this one goes beside the DLL, as test-kit ships a test mod's other files: the item package with
+    # the level made in the editor (package, the suite levels-package), and each suite's own packages and fixtures
+    folders = sorted(d for d in os.listdir(HERE) if os.path.isdir(os.path.join(HERE, d)) and d != "__pycache__")
+    for name in folders:
+        dest = os.path.join(out, MOD, name)
+        if os.path.isdir(dest):
+            shutil.rmtree(dest)
+        shutil.copytree(os.path.join(HERE, name), dest, ignore=shutil.ignore_patterns("__pycache__"))
+        print(f"{MOD}: {dest}")
 
     if a.install:
         plugins = os.path.join(bepinex, "plugins")
@@ -82,11 +99,12 @@ def main(argv=None):
             os.makedirs(dest, exist_ok=True)
             shutil.copy2(src, os.path.join(dest, os.path.basename(src)))
             print(f"installed {os.path.basename(src)} in {dest}")
-        dest = os.path.join(plugins, MOD, "package")
-        if os.path.isdir(dest):
-            shutil.rmtree(dest)
-        shutil.copytree(package, dest)
-        print(f"installed the package in {dest}")
+        for name in folders:
+            dest = os.path.join(plugins, MOD, name)
+            if os.path.isdir(dest):
+                shutil.rmtree(dest)
+            shutil.copytree(os.path.join(out, MOD, name), dest)
+            print(f"installed {name} in {dest}")
         results = os.path.join(bepinex, "selftest")
         exe = os.path.join(r, "RETUBED.exe")
         print("\nStart a suite (levels, or levels-fail) with:")

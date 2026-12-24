@@ -80,6 +80,8 @@ namespace TubeKit.Unity.Editor
     {
         public override void OnInspectorGUI()
         {
+            // on a round, a magazine, a gun, or a glove skin made from a template: what to use instead, first
+            bool onTemplate = targets.Length == 1 && GunGrips.Box((TubeKitGrabPoint)target);
             serializedObject.Update();
             var so = serializedObject;
             var name = so.FindProperty("pointName");
@@ -104,7 +106,7 @@ namespace TubeKit.Unity.Editor
                     EditorGUILayout.PropertyField(so.FindProperty("copiesAxis"), new GUIContent("Copies Axis", "The axis the copies turn about, in the grab point's space."));
             so.ApplyModifiedProperties();
 
-            if (targets.Length != 1) return;
+            if (targets.Length != 1 || onTemplate) return;
             var g = (TubeKitGrabPoint)target;
             var root = PartGui.RootOrMessage(g);
             if (root != null && g.gameObject == root.gameObject)
@@ -113,6 +115,7 @@ namespace TubeKit.Unity.Editor
                 EditorGUILayout.HelpBox("A grab point's GameObject holds nothing else. Move its mesh, colliders, light, and children to another GameObject.", MessageType.Error);
             else if (g.transform.localScale != Vector3.one)
                 EditorGUILayout.HelpBox("A grab point's scale must be 1.", MessageType.Error);
+            if (root != null && g.gameObject != root.gameObject) GameGrabTurn.Gui(g, root);       // Turn as the Game's (GameGrabTurn.cs)
             HandMenus.GrabPointButton(g);
         }
     }

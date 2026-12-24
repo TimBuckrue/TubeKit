@@ -6,7 +6,14 @@
 //
 // Every line goes to Unity's log as "[TubeKit] <line>", without a stack trace, and the last line is the summary:
 // "[TubeKit] <step>: ok" or "[TubeKit] <step>: failed at <step>, N errors". Unity exits with 0 when ok, 1 when not, and
-// 2 for bad arguments.
+// 2 for bad arguments. With -tubekitResult <file> the summary is also added to that file as a line of its own.
+//
+//   Unity.exe -batchmode -projectPath <project> -executeMethod TubeKit.Unity.Editor.TubeKitCommandLine.UseRetubedCopy
+//             [-tubekitResult <file>]
+//
+// moves the project onto the copy of TubeKit for Unity in TubeKit's folder in RETUBED, as the TubeKit window's Use
+// RETUBED's Copy does, without its question. The summary is "use-retubed-copy: ok", "use-retubed-copy: ok, already
+// RETUBED's copy", or "use-retubed-copy: failed". Unity resolves the packages when it opens the project again.
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -20,6 +27,7 @@ namespace TubeKit.Unity.Editor
         const string Prefix = "[TubeKit] ";
         static readonly string[] Steps = { "check", "export", "build", "install", "zip", "test" };
         static string current = "run";
+        static string last = "";
 
         /// <summary>For -executeMethod. Ends Unity with the exit code: 0 ok, 1 failed, 2 bad arguments.</summary>
         public static void Run()
@@ -35,7 +43,56 @@ namespace TubeKit.Unity.Editor
                 code = 1;
             }
             finally { Application.SetStackTraceLogType(LogType.Log, old); }
+            WriteResult();
             EditorApplication.Exit(code);
+        }
+
+        /// <summary>For -executeMethod: Use RETUBED's Copy without the question. Ends Unity with 0 when done, 1 when not.</summary>
+        public static void UseRetubedCopy()
+        {
+            var old = Application.GetStackTraceLogType(LogType.Log);
+            Application.SetStackTraceLogType(LogType.Log, StackTraceLogType.None);
+            int code = 1;
+            current = "use-retubed-copy";
+            try
+            {
+                var s = PackageCopy.Read();
+                Say("this copy: " + (s.Own ?? "not found") + (s.OwnVersion != null ? " (" + s.OwnVersion + ")" : ""));
+                Say("RETUBED's copy: " + (s.Retubed ?? "not found") + (s.RetubedVersion != null ? " (" + s.RetubedVersion + ")" : ""));
+                string why = PackageCopy.UseRetubedCopy(false, out bool changed);
+                if (why == null)
+                {
+                    Say(changed ? "use-retubed-copy: ok" : "use-retubed-copy: ok, already RETUBED's copy");
+                    code = 0;
+                }
+                else
+                {
+                    Say(why);
+                    Say("use-retubed-copy: failed");
+                }
+            }
+            catch (Exception e)
+            {
+                Say("error: " + e.GetType().Name + ": " + e.Message);
+                Say("use-retubed-copy: failed");
+            }
+            finally { Application.SetStackTraceLogType(LogType.Log, old); }
+            WriteResult();
+            EditorApplication.Exit(code);
+        }
+
+        /// <summary>The summary, the last line said, added to the file -tubekitResult names. Never throws.</summary>
+        static void WriteResult()
+        {
+            try
+            {
+                string file = Arg(Environment.GetCommandLineArgs(), "-tubekitResult");
+                if (string.IsNullOrWhiteSpace(file)) return;
+                string dir = Path.GetDirectoryName(Path.GetFullPath(file));
+                if (!string.IsNullOrEmpty(dir)) Directory.CreateDirectory(dir);
+                File.AppendAllText(file, last + "\n", new System.Text.UTF8Encoding(false));
+            }
+            catch (Exception e) { Debug.Log(Prefix + "the result file could not be written: " + e.Message); }
         }
 
         static int Execute(string[] argv)
@@ -177,7 +234,10 @@ namespace TubeKit.Unity.Editor
         static void Say(string text)
         {
             foreach (var line in (text ?? "").Replace("\r\n", "\n").Split('\n'))
+            {
                 Debug.Log(Prefix + line);
+                last = line;
+            }
         }
     }
 }

@@ -9,6 +9,9 @@ Commands (run them in your mod's folder, the one with tubekit.json, or give --pr
         items\\sounds.json and items\\sounds, shipped with the mod (docs\\SOUNDS.md)
   unity-new <folder> [--name "My Mod"] [--package <folder>] [--embed]
         makes a Unity project for TubeKit for Unity: URP, the package, the Unity version, and a .gitignore
+  unity-use <project> [--package <folder>] [--old <folder>]
+        moves a Unity project onto TubeKit for Unity beside these tools: TubeKit's line in Packages\\manifest.json,
+        then the old copy at --old, inside the project, to the Recycle Bin
   build [--release] [--install]
         compiles the mod with RETUBED's own compiler. --install copies it into RETUBED to try it
   install [--release]
@@ -31,14 +34,18 @@ Commands (run them in your mod's folder, the one with tubekit.json, or give --pr
         starts the game on the desktop and lists its content IDs (items, VendO folders, levels, mounts, surfaces,
         sound classes, attachment types), one Markdown page per kind, in your user folder. --sounds starts the game
         with sound and lists the game's sounds too, the names sounds.json replaces (docs\\SOUNDS.md)
-  templates --ids <ID>,<ID> | --for <package folder> [--out <folder>]
+  templates --ids <ID>,<ID> | --for <package folder> [--out <folder>] [--item-sheets [--items-out <folder>]]
         starts the game on the desktop and writes a sheet of each template: where its parts and points are, and the
         values a package can change (<ID>.template.json and <ID>.md), in your user folder or a Unity project's
-        UserSettings\\TubeKit\\templates
-  hands [--gloves <ID>,<ID> | all] [--items <ID>,<ID>] [--for <package folder>] [--no-textures] [--out <folder>]
+        UserSettings\\TubeKit\\templates. --item-sheets also writes each template's item sheet in the same start
+  hands [--gloves <ID>,<ID> | all] [--items <ID>,<ID>] [--for <package folder>] [--no-textures] [--out <folder>] [--item-sheets [--items-out <folder>]]
         starts the game on the desktop and writes the hand sheet: the hand's joints, the bare hand and the gloves as
         models with their maps, and each item's grab points and hand shapes (hand.json, hand.md, and a page per item), in your user
-        folder or a Unity project's UserSettings\\TubeKit\\hands
+        folder or a Unity project's UserSettings\\TubeKit\\hands. --item-sheets also writes each item's item sheet
+  items --ids <ID>,<ID> | --for <package folder> [--no-textures] [--out <folder>]
+        starts the game on the desktop and writes the item sheet of each game item: its objects, each renderer's mesh,
+        each material, and each base map as a picture (<ID>.item.json and <ID>.item.md), in your user folder or a Unity
+        project's UserSettings\\TubeKit\\items. It holds the game's art: keep it on your PC
   convert <recipe.json> --out <folder> | inspect <bundle> | find-h3vr | verify <folder>
         TubeKit's converter for content from H3VR (python -m tubekit_py, see docs\\PORTING_H3VR.md)
   campaigns <campaigns.json> [--content <listing>] | campaigns bake <campaigns.json> --campaign <id> --seed <N or random> [--write]
@@ -119,6 +126,12 @@ def cmd_new(a):
 def cmd_unity_new(a):
     from tk import unitynew
     unitynew.make(a.folder, name=a.name, package=a.package, embed=a.embed)
+    return 0
+
+
+def cmd_unity_use(a):
+    from tk import unitynew
+    unitynew.use(a.project, package=a.package, old=a.old)
     return 0
 
 
@@ -290,7 +303,8 @@ def cmd_templates(a):
         raise ToolError("Give the templates with --ids <ID>,<ID>, or a package with --for <package folder>.", 2)
     out = os.path.abspath(a.out or T.default_out(r))
     tubekit = None if a.fake_game and not a.tubekit else rt.tubekit_dll(r, a.tubekit)
-    opts = runner.Options(retubed=r, mods=[], tubekit=tubekit, sheets=ids, installed=False, timeout=a.timeout, out=out,
+    items = item_options(a, r, ids)
+    opts = runner.Options(retubed=r, mods=[], tubekit=tubekit, sheets=ids, items=items, installed=False, timeout=a.timeout, out=out,
                           window=a.window, sound=False, keep=a.keep, fake_game=a.fake_game)
     code, _ = runner.run(opts)
     if code != 0:
@@ -302,7 +316,31 @@ def cmd_templates(a):
     if pages:
         print(f"{len(pages)} sheet{'' if len(pages) == 1 else 's'} in {out}: " + ", ".join(os.path.basename(p) for p in pages) +
               ". They describe your own game: keep them on your PC.")
-    return 0 if pages and not data["problems"] and not bad else 1
+    item_ok = item_report(items)
+    return 0 if pages and not data["problems"] and not bad and item_ok else 1
+
+
+def item_options(a, r, ids):
+    """--item-sheets: the runner's item sheet options for these IDs, else None"""
+    if not getattr(a, "item_sheets", False) or not ids:
+        return None
+    from tk import itemsheet as IS
+    return {"ids": list(ids), "out": os.path.abspath(a.items_out or IS.default_out(r)), "noTextures": bool(getattr(a, "no_textures", False))}
+
+
+def item_report(items):
+    """the item sheets' pages and problems after a run that wrote them -> True when nothing had a problem"""
+    if items is None:
+        return True
+    from tk import itemsheet as IS
+    out = items["out"]
+    run = IS.read_run(os.path.join(out, IS.RUN_FILE))
+    pages, bad = IS.write_pages(run, out)
+    for p in run["problems"] + bad:
+        print("Problem: " + p)
+    n = len(pages)
+    print(f"{n} item sheet{'' if n == 1 else 's'} in {out}. They describe your own game: keep them on your PC.")
+    return not run["problems"] and not bad
 
 
 def cmd_hands(a):
@@ -314,7 +352,9 @@ def cmd_hands(a):
     gloves = HK.parse_gloves(a.gloves)
     out = os.path.abspath(a.out or HK.default_out(r))
     tubekit = None if a.fake_game and not a.tubekit else rt.tubekit_dll(r, a.tubekit)
-    opts = runner.Options(retubed=r, mods=[], tubekit=tubekit, hands={"gloves": gloves, "items": items, "noTextures": a.no_textures}, installed=False,
+    item_sheets = item_options(a, r, items)
+    opts = runner.Options(retubed=r, mods=[], tubekit=tubekit, hands={"gloves": gloves, "items": items, "noTextures": a.no_textures},
+                          items=item_sheets, installed=False,
                           timeout=a.timeout, out=out, window=a.window, sound=False, keep=a.keep, fake_game=a.fake_game)
     code, _ = runner.run(opts)
     if code != 0:
@@ -326,7 +366,35 @@ def cmd_hands(a):
     m, i = len(sheet["models"]), len(sheet["items"])
     print(f"{m} hand model{'' if m == 1 else 's'} and {i} item{'' if i == 1 else 's'} in {out}. Start with {pages[0]}. "
           "They describe your own game: keep them on your PC.")
-    return 0 if not sheet["problems"] and not bad else 1
+    item_ok = item_report(item_sheets)
+    return 0 if not sheet["problems"] and not bad and item_ok else 1
+
+
+def cmd_items(a):
+    from tk import itemsheet as IS
+    r = rt.find(a.retubed)
+    ids = IS.parse_ids(a.ids)
+    if a.for_package:
+        ids += [i for i in IS.ids_from_package(os.path.abspath(a.for_package)) if i not in ids]
+    if not ids:
+        raise ToolError("Give the game items with --ids <ID>,<ID>, or a package with --for <package folder>.", 2)
+    out = os.path.abspath(a.out or IS.default_out(r))
+    tubekit = None if a.fake_game and not a.tubekit else rt.tubekit_dll(r, a.tubekit)
+    items = {"ids": ids, "out": out, "noTextures": a.no_textures}
+    opts = runner.Options(retubed=r, mods=[], tubekit=tubekit, items=items, installed=False, timeout=a.timeout, out=out,
+                          window=a.window, sound=False, keep=a.keep, fake_game=a.fake_game)
+    code, _ = runner.run(opts)
+    if code != 0:
+        return code
+    return 0 if item_report(items) else 1
+
+
+def item_sheet_options(sp):
+    """--item-sheets and --items-out, on the commands that read game items"""
+    sp.add_argument("--item-sheets", action="store_true", help="also write the item sheet of each item read, in the same "
+                    "start of the game")
+    sp.add_argument("--items-out", help="the item sheets' folder (default: UserSettings\\TubeKit\\items in a Unity "
+                    "project, else TubeKit\\items\\<RETUBED version>_<game build> in your user folder)")
 
 
 def cmd_test_kit(a):
@@ -386,6 +454,12 @@ def main(argv=None):
     sp.add_argument("--package", help="TubeKit for Unity's folder (default: unity\\com.retubed.tubekit beside these tools)")
     sp.add_argument("--embed", action="store_true", help="copy the package into the project instead of naming its folder")
     sp.set_defaults(func=cmd_unity_new)
+
+    sp = sub.add_parser("unity-use", help="move a Unity project onto TubeKit for Unity beside these tools")
+    sp.add_argument("project")
+    sp.add_argument("--package", help="TubeKit for Unity's folder (default: unity\\com.retubed.tubekit beside these tools)")
+    sp.add_argument("--old", help="the project's old copy of the package, under Assets or Packages: to the Recycle Bin")
+    sp.set_defaults(func=cmd_unity_use)
 
     sp = sub.add_parser("build", help="compile the mod")
     common(sp)
@@ -472,6 +546,7 @@ def main(argv=None):
                     "TubeKit\\templates\\<RETUBED version>_<game build> in your user folder")
     sp.add_argument("--window", choices=("normal", "aside", "minimized"), default="aside")
     sp.add_argument("--fake-game", help=argparse.SUPPRESS)
+    item_sheet_options(sp)
     sp.set_defaults(func=cmd_templates)
 
     sp = sub.add_parser("hands", help="write the hand sheet: the hand's joints and models, and items' hand shapes")
@@ -489,7 +564,23 @@ def main(argv=None):
                     "TubeKit\\hands\\<RETUBED version>_<game build> in your user folder")
     sp.add_argument("--window", choices=("normal", "aside", "minimized"), default="aside")
     sp.add_argument("--fake-game", help=argparse.SUPPRESS)
+    item_sheet_options(sp)
     sp.set_defaults(func=cmd_hands)
+
+    sp = sub.add_parser("items", help="write the item sheet of game items: their meshes, materials, and base maps")
+    sp.add_argument("--retubed")
+    sp.add_argument("--tubekit", help="this TubeKit.dll (default: as build finds it)")
+    sp.add_argument("--ids", help="the game items' IDs, such as G17Gen3,M4A1")
+    sp.add_argument("--for", dest="for_package", help="every game item a package's items.json names: the items of its "
+                    "skins and game parts, and its templates (its folder)")
+    sp.add_argument("--no-textures", action="store_true", help="leave out the base maps (faster)")
+    sp.add_argument("--keep", action="store_true", help="leave the game open after the sheets")
+    sp.add_argument("--timeout", type=float, default=900, help="seconds before the game is stopped")
+    sp.add_argument("--out", help="default: UserSettings\\TubeKit\\items in a Unity project, else "
+                    "TubeKit\\items\\<RETUBED version>_<game build> in your user folder")
+    sp.add_argument("--window", choices=("normal", "aside", "minimized"), default="aside")
+    sp.add_argument("--fake-game", help=argparse.SUPPRESS)
+    sp.set_defaults(func=cmd_items)
 
     for name in CONVERTER:
         sub.add_parser(name, help="TubeKit's converter: python -m tubekit_py " + name + " (see its --help)", add_help=False)

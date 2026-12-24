@@ -1,0 +1,182 @@
+{
+ "format": "tubekit.levels",
+ "version": 2,
+ "minReader": 2,
+ "producer": "make_package_course",
+ "levels": [
+  {
+   "id": "StuffCourse",
+   "name": "Test Course Stuff",
+   "description": "Smoke, a decal, and a terrain wall on a course's stage.",
+   "spawn": {
+    "pos": [
+     0,
+     0,
+     0
+    ]
+   },
+   "ambient": {
+    "color": [
+     0.6,
+     0.6,
+     0.6
+    ]
+   },
+   "course": {
+    "pack": "TubeKit Test Stuff",
+    "medals": [
+     100,
+     200,
+     300
+    ],
+    "start": {
+     "pos": [
+      0,
+      0,
+      0
+     ],
+     "yaw": 0
+    },
+    "stops": [
+     {
+      "pos": [
+       1.3,
+       1.0,
+       1.2
+      ],
+      "yaw": 0
+     }
+    ],
+    "areas": [
+     {
+      "pos": [
+       0,
+       2,
+       0
+      ],
+      "yaw": 0,
+      "size": [
+       8,
+       4,
+       8
+      ]
+     }
+    ]
+   },
+   "spawns": [
+    {
+     "kind": "courseTarget",
+     "type": "paper",
+     "pos": [
+      0,
+      1.3,
+      10
+     ],
+     "rot": [
+      0.0,
+      1.0,
+      0.0,
+      0.0
+     ]
+    }
+   ],
+   "nodes": [
+    {
+     "name": "Floor",
+     "primitive": "cube",
+     "materials": [
+      "Ground"
+     ],
+     "pos": [
+      0,
+      -0.5,
+      6
+     ],
+     "scale": [
+      20,
+      1,
+      24
+     ],
+     "colliders": [
+      {
+       "shape": "box",
+       "size": [
+        1,
+        1,
+        1
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Smoke",
+     "pos": [
+      -3,
+      0.5,
+      6
+     ],
+     "particles": {
+      "main": {
+       "maxParticles": 200,
+       "startLifetime": {
+        "c": 2
+       },
+       "startSpeed": {
+        "c": 1
+       }
+      },
+      "emission": {
+       "rateOverTime": {
+        "c": 30
+       }
+      },
+      "renderer": {
+       "material": "Smoke"
+      }
+     }
+    },
+    {
+     "name": "Decal",
+     "primitive": "quad",
+     "materials": [
+      "Decal"
+     ],
+     "pos": [
+      2,
+      0.005,
+      3
+     ],
+     "rot": [
+      0.7071068,
+      0,
+      0,
+      0.7071068
+     ],
+     "scale": [
+      1.5,
+      1.5,
+      1
+     ]
+    },
+    {
+     "name": "Terrain Chunk 0 0",
+     "mesh": 0,
+     "materials": [
+      "Ground"
+     ],
+     "pos": [
+      0,
+      0,
+      6
+     ],
+     "colliders": [
+      {
+       "shape": "mesh",
+       "mesh": 0
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

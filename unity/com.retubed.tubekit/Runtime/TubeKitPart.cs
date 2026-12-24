@@ -44,6 +44,21 @@ namespace TubeKit.Unity
         ObjectName = 100,
     }
 
+    /// <summary>How a part's own motion moves its node: Rotation turns it in degrees, Linear moves it in meters.</summary>
+    public enum PartMotionType
+    {
+        Rotation = 0,
+        Linear = 1,
+    }
+
+    /// <summary>The node's own axis a part's own motion turns it about or moves it along.</summary>
+    public enum PartMotionAxis
+    {
+        X = 0,
+        Y = 1,
+        Z = 2,
+    }
+
     /// <summary>
     /// Draws this node as a part of the template gun. The node is moved under the part, keeps where it was put in the
     /// gun's frame, and from then on moves with the part, its children with it. Nodes without one are fixed to the frame.
@@ -60,5 +75,41 @@ namespace TubeKit.Unity
 
         [Tooltip("Off: the part turns about the template's own pivot, for a model built on the template's layout. On: it turns about this node's origin, for a model with a layout of its own. Not for Slide, Bolt, Barrel, Breech Block, Cylinder, or Crane.")]
         public bool pivot;
+
+        [Tooltip("On: the node moves by the values below, not as the template's part moves. For Trigger, Hammer, Safety, Selector, Slide Stop, and Magazine Catch.")]
+        public bool ownMotion;
+
+        [Tooltip("Rotation: turns the node in degrees. Linear: moves it in meters.")]
+        public PartMotionType motionType = PartMotionType.Rotation;
+
+        [Tooltip("The node's own axis it turns about or moves along.")]
+        public PartMotionAxis motionAxis = PartMotionAxis.X;
+
+        [Tooltip("At each position of the role, the turn or move from the node's own pose.")]
+        public float[] motionAt = new float[MotionSlots];
+
+        /// <summary>The most positions a role has (a selector's four).</summary>
+        public const int MotionSlots = 4;
+
+        /// <summary>
+        /// The positions of a role's own motion, in the package's order, as the package names them. Null for a role
+        /// that takes none.
+        /// </summary>
+        public static string[] MotionPositions(PartRole role)
+        {
+            switch (role)
+            {
+                case PartRole.Trigger: return new[] { "rest", "pulled" };
+                case PartRole.Hammer: return new[] { "down", "back" };
+                case PartRole.Safety: return new[] { "fire", "safe" };
+                case PartRole.Selector: return new[] { "safe", "semi", "burst", "auto" };
+                case PartRole.SlideStop: return new[] { "down", "up" };
+                case PartRole.MagazineCatch: return new[] { "rest", "pressed" };
+            }
+            return null;
+        }
+
+        /// <summary>The value at a position slot, 0 when the list is short.</summary>
+        public float MotionAt(int slot) => motionAt != null && slot >= 0 && slot < motionAt.Length ? motionAt[slot] : 0f;
     }
 }

@@ -1,0 +1,88 @@
+{
+ "format": "tubekit.levels",
+ "version": 2,
+ "producer": "make_vectors",
+ "levels": [
+  {
+   "id": "Quiet",
+   "name": "Level Quiet",
+   "spawn": {
+    "pos": [
+     0,
+     0,
+     0
+    ]
+   },
+   "nodes": [
+    {
+     "name": "Floor",
+     "primitive": "cube",
+     "materials": [
+      "Gray"
+     ],
+     "pos": [
+      0,
+      -0.5,
+      0
+     ],
+     "scale": [
+      20,
+      1,
+      20
+     ],
+     "colliders": [
+      {
+       "shape": "box",
+       "size": [
+        1,
+        1,
+        1
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Door",
+     "primitive": "cube",
+     "materials": [
+      "Gray"
+     ],
+     "pos": [
+      0,
+      1,
+      3
+     ],
+     "scale": [
+      1.5,
+      2,
+      0.1
+     ],
+     "colliders": [
+      {
+       "shape": "box",
+       "size": [
+        1,
+        1,
+        1
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Empty",
+     "pos": [
+      0,
+      0,
+      5
+     ]
+    }
+   ],
+   "sounds": [
+    {
+     "node": 2,
+     "file": "snd/gone.wav"
+    }
+   ]
+  }
+ ]
+}

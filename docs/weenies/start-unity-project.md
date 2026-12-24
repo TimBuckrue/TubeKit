@@ -131,6 +131,21 @@ mark, then the item's ID and its name: `Box`, `RailCover`, and `RailLight`.
 | No **TubeKit** box in step 6 | Choose **TubeKit > Set Up Project** in Unity's menu. It does the same. |
 | The checklist says `TubeKit is not installed in RETUBED. Install it on the Mods page.` | The chosen RETUBED has no TubeKit. Install it, or press **Change...** and choose the RETUBED you installed it in. |
 | A box named **Packages with Errors** when the project opens | Unity 6000.3 shows it on some PCs, also in projects without TubeKit. Press **Dismiss**. |
+| The checklist says `TubeKit for Unity in this project is ....` or `TubeKit for Unity in this project is missing ....` | The project has its own copy of TubeKit for Unity, such as one copied into `Assets`. Press **Use RETUBED's Copy** on that line. See [Unity says something is wrong](fix-unity-messages.md#the-checklist). |
+
+## A Unity project you already have
+
+The steps above make a new project. To add TubeKit for Unity to a project you already have, with the same Unity
+version:
+
+1. In Unity, choose **Window > Package Manager**.
+2. Press **+** at its top left and choose **Install package from disk...**.
+3. Open `C:\RETUBED\recompdata\mods\BepInEx\plugins\H3VR2-TubeKit\unity\com.retubed.tubekit` and choose
+   `package.json`.
+
+The project then uses TubeKit for Unity from TubeKit's folder in RETUBED, and each TubeKit update on the Mods page
+reaches it. Never copy that folder into `Assets`: a copy there stays at its version, and the TubeKit window then
+offers **Use RETUBED's Copy**.
 
 ## Next
 

@@ -1,6 +1,6 @@
 // The hand sheet's textures: a hand model's maps saved as PNG files beside the sheet, <texture name>.hand.png. The game's
 // textures are not readable by code, so each is drawn into a render target of its own size (at most 2048 on a side,
-// smaller in proportion) and read back. A color map is drawn as sRGB, so the PNG holds the colors the texture holds. A
+// smaller in proportion) and read back (GameTextures.Read). A color map is drawn as sRGB, so the PNG holds the colors the texture holds. A
 // normal map is written as a plain tangent-space map (x in red, y in green, z in blue, alpha 1): the game's normal maps
 // keep x in alpha and y in green, which the texture's format tells, or else the pixels do. A packed map is written as it
 // is. Each texture is saved once in a run. Nothing throws: a texture that fails is one problem line.
@@ -17,7 +17,7 @@ namespace TubeKit.Backend
         internal const string Suffix = ".hand.png";
         const int MaxSize = 2048;
 
-        readonly string folder;
+        readonly string folder, prefix, suffix;
         internal readonly bool Enabled;
         readonly Dictionary<string, string> done = new Dictionary<string, string>();
         readonly Dictionary<string, string> froms = new Dictionary<string, string>();
@@ -25,10 +25,15 @@ namespace TubeKit.Backend
         readonly HashSet<string> reported = new HashSet<string>(StringComparer.Ordinal);
         internal int Written;
 
-        internal HandTextures(string folder, bool enabled)
+        internal HandTextures(string folder, bool enabled) : this(folder, enabled, "", Suffix) { }
+
+        /// <summary>the files are named prefix + the texture's name + suffix: an item sheet's are &lt;ID&gt;.&lt;texture&gt;.item.png</summary>
+        internal HandTextures(string folder, bool enabled, string prefix, string suffix)
         {
             this.folder = folder;
             Enabled = enabled;
+            this.prefix = prefix ?? "";
+            this.suffix = suffix ?? Suffix;
         }
 
         /// <summary>one problem line per shader and missing value, with the shader's properties</summary>
@@ -41,8 +46,13 @@ namespace TubeKit.Backend
         }
 
         /// <summary>the texture saved as a PNG beside the sheet -> its file name, or null when there is none or it fails</summary>
-        internal string Save(Texture t, Kind kind, string what, HandSheetRun run, out string normalFrom)
+        internal string Save(Texture t, Kind kind, string what, HandSheetRun run, out string normalFrom) =>
+            Save(t, kind, what, run.Problem, out normalFrom);
+
+        /// <summary>as Save, each problem given to problem(what, why)</summary>
+        internal string Save(Texture t, Kind kind, string what, Action<string, string> problem, out string normalFrom)
         {
+            var run = new ProblemSink(problem);
             normalFrom = null;
             if (t == null) return null;
             string key = t.GetInstanceID() + "|" + kind;
@@ -53,8 +63,6 @@ namespace TubeKit.Backend
             }
             done[key] = null;
             Texture2D tex = null;
-            RenderTexture rt = null;
-            var prev = RenderTexture.active;
             try
             {
                 int w = t.width, h = t.height;
@@ -63,11 +71,7 @@ namespace TubeKit.Backend
                 w = Mathf.Max(1, Mathf.RoundToInt(w * k));
                 h = Mathf.Max(1, Mathf.RoundToInt(h * k));
                 bool linear = kind != Kind.Color;
-                rt = RenderTexture.GetTemporary(w, h, 0, RenderTextureFormat.ARGB32, linear ? RenderTextureReadWrite.Linear : RenderTextureReadWrite.sRGB);
-                Graphics.Blit(t, rt);
-                RenderTexture.active = rt;
-                tex = new Texture2D(w, h, TextureFormat.RGBA32, false, linear);
-                tex.ReadPixels(new Rect(0, 0, w, h), 0, 0, false);
+                tex = GameTextures.Read(t, w, h, linear);
                 if (kind == Kind.Normal)
                 {
                     var px = tex.GetPixels32();
@@ -91,8 +95,6 @@ namespace TubeKit.Backend
             }
             finally
             {
-                RenderTexture.active = prev;
-                if (rt != null) RenderTexture.ReleaseTemporary(rt);
                 if (tex != null) UnityEngine.Object.Destroy(tex);
             }
         }
@@ -102,7 +104,14 @@ namespace TubeKit.Backend
             string stem = HandSheetJson.Stem(string.IsNullOrEmpty(texture) ? kind.ToString().ToLowerInvariant() : texture);
             string n = stem;
             for (int i = 2; !names.Add(n); i++) n = stem + "_" + i;
-            return n + Suffix;
+            return prefix + n + suffix;
+        }
+
+        sealed class ProblemSink
+        {
+            readonly Action<string, string> problem;
+            internal ProblemSink(Action<string, string> problem) { this.problem = problem; }
+            internal void Problem(string what, string why) => problem?.Invoke(what, why);
         }
 
         /// <summary>

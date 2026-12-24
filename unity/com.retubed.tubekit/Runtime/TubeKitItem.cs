@@ -166,7 +166,7 @@ namespace TubeKit.Unity
         [Tooltip("Played when the item comes off a mount.")]
         public AudioClip detachSound;
 
-        [Tooltip("Played when the item hits something.")]
+        [Tooltip("Played when the item hits something, in place of the game's. Empty: the item sounds as its template, or as the game item its grab point copies.")]
         public AudioClip impactSound;
 
         public AttachmentSettings attachment = new AttachmentSettings();

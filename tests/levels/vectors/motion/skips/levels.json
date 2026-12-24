@@ -1,0 +1,7397 @@
+{
+ "format": "tubekit.levels",
+ "version": 2,
+ "producer": "make_vectors",
+ "levels": [
+  {
+   "id": "Good",
+   "name": "Level Good",
+   "spawn": {
+    "pos": [
+     0,
+     0,
+     0
+    ]
+   },
+   "nodes": [
+    {
+     "name": "Floor",
+     "primitive": "cube",
+     "materials": [
+      "Gray"
+     ],
+     "pos": [
+      0,
+      -0.5,
+      0
+     ],
+     "scale": [
+      20,
+      1,
+      20
+     ],
+     "colliders": [
+      {
+       "shape": "box",
+       "size": [
+        1,
+        1,
+        1
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Door",
+     "primitive": "cube",
+     "materials": [
+      "Gray"
+     ],
+     "pos": [
+      0,
+      1,
+      3
+     ],
+     "scale": [
+      1.5,
+      2,
+      0.1
+     ],
+     "colliders": [
+      {
+       "shape": "box",
+       "size": [
+        1,
+        1,
+        1
+       ]
+      }
+     ]
+    }
+   ],
+   "motions": [
+    {
+     "node": 1,
+     "length": 0.5,
+     "starts": "signal",
+     "tracks": [
+      {
+       "node": 1,
+       "pos": [
+        [
+         0,
+         0,
+         1,
+         3
+        ],
+        [
+         0.5,
+         1.5,
+         1,
+         3
+        ]
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "NotList",
+   "name": "Level NotList",
+   "spawn": {
+    "pos": [
+     0,
+     0,
+     0
+    ]
+   },
+   "nodes": [
+    {
+     "name": "Floor",
+     "primitive": "cube",
+     "materials": [
+      "Gray"
+     ],
+     "pos": [
+      0,
+      -0.5,
+      0
+     ],
+     "scale": [
+      20,
+      1,
+      20
+     ],
+     "colliders": [
+      {
+       "shape": "box",
+       "size": [
+        1,
+        1,
+        1
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Door",
+     "primitive": "cube",
+     "materials": [
+      "Gray"
+     ],
+     "pos": [
+      0,
+      1,
+      3
+     ],
+     "scale": [
+      1.5,
+      2,
+      0.1
+     ],
+     "colliders": [
+      {
+       "shape": "box",
+       "size": [
+        1,
+        1,
+        1
+       ]
+      }
+     ]
+    }
+   ],
+   "motions": {
+    "node": 1
+   }
+  },
+  {
+   "id": "NotObject",
+   "name": "Level NotObject",
+   "spawn": {
+    "pos": [
+     0,
+     0,
+     0
+    ]
+   },
+   "nodes": [
+    {
+     "name": "Floor",
+     "primitive": "cube",
+     "materials": [
+      "Gray"
+     ],
+     "pos": [
+      0,
+      -0.5,
+      0
+     ],
+     "scale": [
+      20,
+      1,
+      20
+     ],
+     "colliders": [
+      {
+       "shape": "box",
+       "size": [
+        1,
+        1,
+        1
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Door",
+     "primitive": "cube",
+     "materials": [
+      "Gray"
+     ],
+     "pos": [
+      0,
+      1,
+      3
+     ],
+     "scale": [
+      1.5,
+      2,
+      0.1
+     ],
+     "colliders": [
+      {
+       "shape": "box",
+       "size": [
+        1,
+        1,
+        1
+       ]
+      }
+     ]
+    }
+   ],
+   "motions": [
+    3
+   ]
+  },
+  {
+   "id": "NoNode",
+   "name": "Level NoNode",
+   "spawn": {
+    "pos": [
+     0,
+     0,
+     0
+    ]
+   },
+   "nodes": [
+    {
+     "name": "Floor",
+     "primitive": "cube",
+     "materials": [
+      "Gray"
+     ],
+     "pos": [
+      0,
+      -0.5,
+      0
+     ],
+     "scale": [
+      20,
+      1,
+      20
+     ],
+     "colliders": [
+      {
+       "shape": "box",
+       "size": [
+        1,
+        1,
+        1
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Door",
+     "primitive": "cube",
+     "materials": [
+      "Gray"
+     ],
+     "pos": [
+      0,
+      1,
+      3
+     ],
+     "scale": [
+      1.5,
+      2,
+      0.1
+     ],
+     "colliders": [
+      {
+       "shape": "box",
+       "size": [
+        1,
+        1,
+        1
+       ]
+      }
+     ]
+    }
+   ],
+   "motions": [
+    {
+     "length": 1,
+     "tracks": [
+      {
+       "node": 1,
+       "pos": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         1,
+         0,
+         1,
+         0
+        ]
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "NoLength",
+   "name": "Level NoLength",
+   "spawn": {
+    "pos": [
+     0,
+     0,
+     0
+    ]
+   },
+   "nodes": [
+    {
+     "name": "Floor",
+     "primitive": "cube",
+     "materials": [
+      "Gray"
+     ],
+     "pos": [
+      0,
+      -0.5,
+      0
+     ],
+     "scale": [
+      20,
+      1,
+      20
+     ],
+     "colliders": [
+      {
+       "shape": "box",
+       "size": [
+        1,
+        1,
+        1
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Door",
+     "primitive": "cube",
+     "materials": [
+      "Gray"
+     ],
+     "pos": [
+      0,
+      1,
+      3
+     ],
+     "scale": [
+      1.5,
+      2,
+      0.1
+     ],
+     "colliders": [
+      {
+       "shape": "box",
+       "size": [
+        1,
+        1,
+        1
+       ]
+      }
+     ]
+    }
+   ],
+   "motions": [
+    {
+     "node": 1,
+     "tracks": [
+      {
+       "node": 1,
+       "pos": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         1,
+         0,
+         1,
+         0
+        ]
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "Short",
+   "name": "Level Short",
+   "spawn": {
+    "pos": [
+     0,
+     0,
+     0
+    ]
+   },
+   "nodes": [
+    {
+     "name": "Floor",
+     "primitive": "cube",
+     "materials": [
+      "Gray"
+     ],
+     "pos": [
+      0,
+      -0.5,
+      0
+     ],
+     "scale": [
+      20,
+      1,
+      20
+     ],
+     "colliders": [
+      {
+       "shape": "box",
+       "size": [
+        1,
+        1,
+        1
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Door",
+     "primitive": "cube",
+     "materials": [
+      "Gray"
+     ],
+     "pos": [
+      0,
+      1,
+      3
+     ],
+     "scale": [
+      1.5,
+      2,
+      0.1
+     ],
+     "colliders": [
+      {
+       "shape": "box",
+       "size": [
+        1,
+        1,
+        1
+       ]
+      }
+     ]
+    }
+   ],
+   "motions": [
+    {
+     "node": 1,
+     "length": 0.001,
+     "tracks": [
+      {
+       "node": 1,
+       "pos": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         1,
+         0,
+         1,
+         0
+        ]
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "Long",
+   "name": "Level Long",
+   "spawn": {
+    "pos": [
+     0,
+     0,
+     0
+    ]
+   },
+   "nodes": [
+    {
+     "name": "Floor",
+     "primitive": "cube",
+     "materials": [
+      "Gray"
+     ],
+     "pos": [
+      0,
+      -0.5,
+      0
+     ],
+     "scale": [
+      20,
+      1,
+      20
+     ],
+     "colliders": [
+      {
+       "shape": "box",
+       "size": [
+        1,
+        1,
+        1
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Door",
+     "primitive": "cube",
+     "materials": [
+      "Gray"
+     ],
+     "pos": [
+      0,
+      1,
+      3
+     ],
+     "scale": [
+      1.5,
+      2,
+      0.1
+     ],
+     "colliders": [
+      {
+       "shape": "box",
+       "size": [
+        1,
+        1,
+        1
+       ]
+      }
+     ]
+    }
+   ],
+   "motions": [
+    {
+     "node": 1,
+     "length": 601,
+     "tracks": [
+      {
+       "node": 1,
+       "pos": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         1,
+         0,
+         1,
+         0
+        ]
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "Starts",
+   "name": "Level Starts",
+   "spawn": {
+    "pos": [
+     0,
+     0,
+     0
+    ]
+   },
+   "nodes": [
+    {
+     "name": "Floor",
+     "primitive": "cube",
+     "materials": [
+      "Gray"
+     ],
+     "pos": [
+      0,
+      -0.5,
+      0
+     ],
+     "scale": [
+      20,
+      1,
+      20
+     ],
+     "colliders": [
+      {
+       "shape": "box",
+       "size": [
+        1,
+        1,
+        1
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Door",
+     "primitive": "cube",
+     "materials": [
+      "Gray"
+     ],
+     "pos": [
+      0,
+      1,
+      3
+     ],
+     "scale": [
+      1.5,
+      2,
+      0.1
+     ],
+     "colliders": [
+      {
+       "shape": "box",
+       "size": [
+        1,
+        1,
+        1
+       ]
+      }
+     ]
+    }
+   ],
+   "motions": [
+    {
+     "node": 1,
+     "length": 1,
+     "tracks": [
+      {
+       "node": 1,
+       "pos": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         1,
+         0,
+         1,
+         0
+        ]
+       ]
+      }
+     ],
+     "starts": "now"
+    }
+   ]
+  },
+  {
+   "id": "Plays",
+   "name": "Level Plays",
+   "spawn": {
+    "pos": [
+     0,
+     0,
+     0
+    ]
+   },
+   "nodes": [
+    {
+     "name": "Floor",
+     "primitive": "cube",
+     "materials": [
+      "Gray"
+     ],
+     "pos": [
+      0,
+      -0.5,
+      0
+     ],
+     "scale": [
+      20,
+      1,
+      20
+     ],
+     "colliders": [
+      {
+       "shape": "box",
+       "size": [
+        1,
+        1,
+        1
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Door",
+     "primitive": "cube",
+     "materials": [
+      "Gray"
+     ],
+     "pos": [
+      0,
+      1,
+      3
+     ],
+     "scale": [
+      1.5,
+      2,
+      0.1
+     ],
+     "colliders": [
+      {
+       "shape": "box",
+       "size": [
+        1,
+        1,
+        1
+       ]
+      }
+     ]
+    }
+   ],
+   "motions": [
+    {
+     "node": 1,
+     "length": 1,
+     "tracks": [
+      {
+       "node": 1,
+       "pos": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         1,
+         0,
+         1,
+         0
+        ]
+       ]
+      }
+     ],
+     "plays": "bounce"
+    }
+   ]
+  },
+  {
+   "id": "Speed",
+   "name": "Level Speed",
+   "spawn": {
+    "pos": [
+     0,
+     0,
+     0
+    ]
+   },
+   "nodes": [
+    {
+     "name": "Floor",
+     "primitive": "cube",
+     "materials": [
+      "Gray"
+     ],
+     "pos": [
+      0,
+      -0.5,
+      0
+     ],
+     "scale": [
+      20,
+      1,
+      20
+     ],
+     "colliders": [
+      {
+       "shape": "box",
+       "size": [
+        1,
+        1,
+        1
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Door",
+     "primitive": "cube",
+     "materials": [
+      "Gray"
+     ],
+     "pos": [
+      0,
+      1,
+      3
+     ],
+     "scale": [
+      1.5,
+      2,
+      0.1
+     ],
+     "colliders": [
+      {
+       "shape": "box",
+       "size": [
+        1,
+        1,
+        1
+       ]
+      }
+     ]
+    }
+   ],
+   "motions": [
+    {
+     "node": 1,
+     "length": 1,
+     "tracks": [
+      {
+       "node": 1,
+       "pos": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         1,
+         0,
+         1,
+         0
+        ]
+       ]
+      }
+     ],
+     "speed": 0
+    }
+   ]
+  },
+  {
+   "id": "NoTracks",
+   "name": "Level NoTracks",
+   "spawn": {
+    "pos": [
+     0,
+     0,
+     0
+    ]
+   },
+   "nodes": [
+    {
+     "name": "Floor",
+     "primitive": "cube",
+     "materials": [
+      "Gray"
+     ],
+     "pos": [
+      0,
+      -0.5,
+      0
+     ],
+     "scale": [
+      20,
+      1,
+      20
+     ],
+     "colliders": [
+      {
+       "shape": "box",
+       "size": [
+        1,
+        1,
+        1
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Door",
+     "primitive": "cube",
+     "materials": [
+      "Gray"
+     ],
+     "pos": [
+      0,
+      1,
+      3
+     ],
+     "scale": [
+      1.5,
+      2,
+      0.1
+     ],
+     "colliders": [
+      {
+       "shape": "box",
+       "size": [
+        1,
+        1,
+        1
+       ]
+      }
+     ]
+    }
+   ],
+   "motions": [
+    {
+     "node": 1,
+     "length": 1,
+     "tracks": []
+    }
+   ]
+  },
+  {
+   "id": "NoChannel",
+   "name": "Level NoChannel",
+   "spawn": {
+    "pos": [
+     0,
+     0,
+     0
+    ]
+   },
+   "nodes": [
+    {
+     "name": "Floor",
+     "primitive": "cube",
+     "materials": [
+      "Gray"
+     ],
+     "pos": [
+      0,
+      -0.5,
+      0
+     ],
+     "scale": [
+      20,
+      1,
+      20
+     ],
+     "colliders": [
+      {
+       "shape": "box",
+       "size": [
+        1,
+        1,
+        1
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Door",
+     "primitive": "cube",
+     "materials": [
+      "Gray"
+     ],
+     "pos": [
+      0,
+      1,
+      3
+     ],
+     "scale": [
+      1.5,
+      2,
+      0.1
+     ],
+     "colliders": [
+      {
+       "shape": "box",
+       "size": [
+        1,
+        1,
+        1
+       ]
+      }
+     ]
+    }
+   ],
+   "motions": [
+    {
+     "node": 1,
+     "length": 1,
+     "tracks": [
+      {
+       "node": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "NoKeys",
+   "name": "Level NoKeys",
+   "spawn": {
+    "pos": [
+     0,
+     0,
+     0
+    ]
+   },
+   "nodes": [
+    {
+     "name": "Floor",
+     "primitive": "cube",
+     "materials": [
+      "Gray"
+     ],
+     "pos": [
+      0,
+      -0.5,
+      0
+     ],
+     "scale": [
+      20,
+      1,
+      20
+     ],
+     "colliders": [
+      {
+       "shape": "box",
+       "size": [
+        1,
+        1,
+        1
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Door",
+     "primitive": "cube",
+     "materials": [
+      "Gray"
+     ],
+     "pos": [
+      0,
+      1,
+      3
+     ],
+     "scale": [
+      1.5,
+      2,
+      0.1
+     ],
+     "colliders": [
+      {
+       "shape": "box",
+       "size": [
+        1,
+        1,
+        1
+       ]
+      }
+     ]
+    }
+   ],
+   "motions": [
+    {
+     "node": 1,
+     "length": 1,
+     "tracks": [
+      {
+       "node": 1,
+       "pos": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "KeysNotList",
+   "name": "Level KeysNotList",
+   "spawn": {
+    "pos": [
+     0,
+     0,
+     0
+    ]
+   },
+   "nodes": [
+    {
+     "name": "Floor",
+     "primitive": "cube",
+     "materials": [
+      "Gray"
+     ],
+     "pos": [
+      0,
+      -0.5,
+      0
+     ],
+     "scale": [
+      20,
+      1,
+      20
+     ],
+     "colliders": [
+      {
+       "shape": "box",
+       "size": [
+        1,
+        1,
+        1
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Door",
+     "primitive": "cube",
+     "materials": [
+      "Gray"
+     ],
+     "pos": [
+      0,
+      1,
+      3
+     ],
+     "scale": [
+      1.5,
+      2,
+      0.1
+     ],
+     "colliders": [
+      {
+       "shape": "box",
+       "size": [
+        1,
+        1,
+        1
+       ]
+      }
+     ]
+    }
+   ],
+   "motions": [
+    {
+     "node": 1,
+     "length": 1,
+     "tracks": [
+      {
+       "node": 1,
+       "pos": 5
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "KeyWidth",
+   "name": "Level KeyWidth",
+   "spawn": {
+    "pos": [
+     0,
+     0,
+     0
+    ]
+   },
+   "nodes": [
+    {
+     "name": "Floor",
+     "primitive": "cube",
+     "materials": [
+      "Gray"
+     ],
+     "pos": [
+      0,
+      -0.5,
+      0
+     ],
+     "scale": [
+      20,
+      1,
+      20
+     ],
+     "colliders": [
+      {
+       "shape": "box",
+       "size": [
+        1,
+        1,
+        1
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Door",
+     "primitive": "cube",
+     "materials": [
+      "Gray"
+     ],
+     "pos": [
+      0,
+      1,
+      3
+     ],
+     "scale": [
+      1.5,
+      2,
+      0.1
+     ],
+     "colliders": [
+      {
+       "shape": "box",
+       "size": [
+        1,
+        1,
+        1
+       ]
+      }
+     ]
+    }
+   ],
+   "motions": [
+    {
+     "node": 1,
+     "length": 1,
+     "tracks": [
+      {
+       "node": 1,
+       "pos": [
+        [
+         0,
+         1,
+         2
+        ]
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "KeyTime",
+   "name": "Level KeyTime",
+   "spawn": {
+    "pos": [
+     0,
+     0,
+     0
+    ]
+   },
+   "nodes": [
+    {
+     "name": "Floor",
+     "primitive": "cube",
+     "materials": [
+      "Gray"
+     ],
+     "pos": [
+      0,
+      -0.5,
+      0
+     ],
+     "scale": [
+      20,
+      1,
+      20
+     ],
+     "colliders": [
+      {
+       "shape": "box",
+       "size": [
+        1,
+        1,
+        1
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Door",
+     "primitive": "cube",
+     "materials": [
+      "Gray"
+     ],
+     "pos": [
+      0,
+      1,
+      3
+     ],
+     "scale": [
+      1.5,
+      2,
+      0.1
+     ],
+     "colliders": [
+      {
+       "shape": "box",
+       "size": [
+        1,
+        1,
+        1
+       ]
+      }
+     ]
+    }
+   ],
+   "motions": [
+    {
+     "node": 1,
+     "length": 1,
+     "tracks": [
+      {
+       "node": 1,
+       "pos": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         1.5,
+         0,
+         1,
+         0
+        ]
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "KeyOrder",
+   "name": "Level KeyOrder",
+   "spawn": {
+    "pos": [
+     0,
+     0,
+     0
+    ]
+   },
+   "nodes": [
+    {
+     "name": "Floor",
+     "primitive": "cube",
+     "materials": [
+      "Gray"
+     ],
+     "pos": [
+      0,
+      -0.5,
+      0
+     ],
+     "scale": [
+      20,
+      1,
+      20
+     ],
+     "colliders": [
+      {
+       "shape": "box",
+       "size": [
+        1,
+        1,
+        1
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Door",
+     "primitive": "cube",
+     "materials": [
+      "Gray"
+     ],
+     "pos": [
+      0,
+      1,
+      3
+     ],
+     "scale": [
+      1.5,
+      2,
+      0.1
+     ],
+     "colliders": [
+      {
+       "shape": "box",
+       "size": [
+        1,
+        1,
+        1
+       ]
+      }
+     ]
+    }
+   ],
+   "motions": [
+    {
+     "node": 1,
+     "length": 1,
+     "tracks": [
+      {
+       "node": 1,
+       "pos": [
+        [
+         0.5,
+         0,
+         0,
+         0
+        ],
+        [
+         0.5,
+         0,
+         1,
+         0
+        ]
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "KeyRot",
+   "name": "Level KeyRot",
+   "spawn": {
+    "pos": [
+     0,
+     0,
+     0
+    ]
+   },
+   "nodes": [
+    {
+     "name": "Floor",
+     "primitive": "cube",
+     "materials": [
+      "Gray"
+     ],
+     "pos": [
+      0,
+      -0.5,
+      0
+     ],
+     "scale": [
+      20,
+      1,
+      20
+     ],
+     "colliders": [
+      {
+       "shape": "box",
+       "size": [
+        1,
+        1,
+        1
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Door",
+     "primitive": "cube",
+     "materials": [
+      "Gray"
+     ],
+     "pos": [
+      0,
+      1,
+      3
+     ],
+     "scale": [
+      1.5,
+      2,
+      0.1
+     ],
+     "colliders": [
+      {
+       "shape": "box",
+       "size": [
+        1,
+        1,
+        1
+       ]
+      }
+     ]
+    }
+   ],
+   "motions": [
+    {
+     "node": 1,
+     "length": 1,
+     "tracks": [
+      {
+       "node": 1,
+       "rot": [
+        [
+         0,
+         0,
+         0,
+         0,
+         2
+        ]
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "KeyActive",
+   "name": "Level KeyActive",
+   "spawn": {
+    "pos": [
+     0,
+     0,
+     0
+    ]
+   },
+   "nodes": [
+    {
+     "name": "Floor",
+     "primitive": "cube",
+     "materials": [
+      "Gray"
+     ],
+     "pos": [
+      0,
+      -0.5,
+      0
+     ],
+     "scale": [
+      20,
+      1,
+      20
+     ],
+     "colliders": [
+      {
+       "shape": "box",
+       "size": [
+        1,
+        1,
+        1
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Door",
+     "primitive": "cube",
+     "materials": [
+      "Gray"
+     ],
+     "pos": [
+      0,
+      1,
+      3
+     ],
+     "scale": [
+      1.5,
+      2,
+      0.1
+     ],
+     "colliders": [
+      {
+       "shape": "box",
+       "size": [
+        1,
+        1,
+        1
+       ]
+      }
+     ]
+    }
+   ],
+   "motions": [
+    {
+     "node": 1,
+     "length": 1,
+     "tracks": [
+      {
+       "node": 1,
+       "active": [
+        [
+         0,
+         0.5
+        ]
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "KeyScale",
+   "name": "Level KeyScale",
+   "spawn": {
+    "pos": [
+     0,
+     0,
+     0
+    ]
+   },
+   "nodes": [
+    {
+     "name": "Floor",
+     "primitive": "cube",
+     "materials": [
+      "Gray"
+     ],
+     "pos": [
+      0,
+      -0.5,
+      0
+     ],
+     "scale": [
+      20,
+      1,
+      20
+     ],
+     "colliders": [
+      {
+       "shape": "box",
+       "size": [
+        1,
+        1,
+        1
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Door",
+     "primitive": "cube",
+     "materials": [
+      "Gray"
+     ],
+     "pos": [
+      0,
+      1,
+      3
+     ],
+     "scale": [
+      1.5,
+      2,
+      0.1
+     ],
+     "colliders": [
+      {
+       "shape": "box",
+       "size": [
+        1,
+        1,
+        1
+       ]
+      }
+     ]
+    }
+   ],
+   "motions": [
+    {
+     "node": 1,
+     "length": 1,
+     "tracks": [
+      {
+       "node": 1,
+       "scale": [
+        [
+         0,
+         1,
+         0,
+         1
+        ]
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "Sweep",
+   "name": "Level Sweep",
+   "spawn": {
+    "pos": [
+     0,
+     0,
+     0
+    ]
+   },
+   "nodes": [
+    {
+     "name": "Floor",
+     "primitive": "cube",
+     "materials": [
+      "Gray"
+     ],
+     "pos": [
+      0,
+      -0.5,
+      0
+     ],
+     "scale": [
+      20,
+      1,
+      20
+     ],
+     "colliders": [
+      {
+       "shape": "box",
+       "size": [
+        1,
+        1,
+        1
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Door",
+     "primitive": "cube",
+     "materials": [
+      "Gray"
+     ],
+     "pos": [
+      0,
+      1,
+      3
+     ],
+     "scale": [
+      1.5,
+      2,
+      0.1
+     ],
+     "colliders": [
+      {
+       "shape": "box",
+       "size": [
+        1,
+        1,
+        1
+       ]
+      }
+     ]
+    }
+   ],
+   "motions": [
+    {
+     "node": 1,
+     "length": 1,
+     "tracks": [
+      {
+       "node": 1,
+       "pos": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         1,
+         0,
+         1,
+         0
+        ]
+       ]
+      }
+     ],
+     "sweep": [
+      0,
+      0,
+      0,
+      -1,
+      1,
+      1
+     ]
+    }
+   ]
+  },
+  {
+   "id": "NodeIndex",
+   "name": "Level NodeIndex",
+   "spawn": {
+    "pos": [
+     0,
+     0,
+     0
+    ]
+   },
+   "nodes": [
+    {
+     "name": "Floor",
+     "primitive": "cube",
+     "materials": [
+      "Gray"
+     ],
+     "pos": [
+      0,
+      -0.5,
+      0
+     ],
+     "scale": [
+      20,
+      1,
+      20
+     ],
+     "colliders": [
+      {
+       "shape": "box",
+       "size": [
+        1,
+        1,
+        1
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Door",
+     "primitive": "cube",
+     "materials": [
+      "Gray"
+     ],
+     "pos": [
+      0,
+      1,
+      3
+     ],
+     "scale": [
+      1.5,
+      2,
+      0.1
+     ],
+     "colliders": [
+      {
+       "shape": "box",
+       "size": [
+        1,
+        1,
+        1
+       ]
+      }
+     ]
+    }
+   ],
+   "motions": [
+    {
+     "node": 7,
+     "length": 1,
+     "tracks": [
+      {
+       "node": 1,
+       "pos": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         1,
+         0,
+         1,
+         0
+        ]
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "TrackIndex",
+   "name": "Level TrackIndex",
+   "spawn": {
+    "pos": [
+     0,
+     0,
+     0
+    ]
+   },
+   "nodes": [
+    {
+     "name": "Floor",
+     "primitive": "cube",
+     "materials": [
+      "Gray"
+     ],
+     "pos": [
+      0,
+      -0.5,
+      0
+     ],
+     "scale": [
+      20,
+      1,
+      20
+     ],
+     "colliders": [
+      {
+       "shape": "box",
+       "size": [
+        1,
+        1,
+        1
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Door",
+     "primitive": "cube",
+     "materials": [
+      "Gray"
+     ],
+     "pos": [
+      0,
+      1,
+      3
+     ],
+     "scale": [
+      1.5,
+      2,
+      0.1
+     ],
+     "colliders": [
+      {
+       "shape": "box",
+       "size": [
+        1,
+        1,
+        1
+       ]
+      }
+     ]
+    }
+   ],
+   "motions": [
+    {
+     "node": 1,
+     "length": 1,
+     "tracks": [
+      {
+       "node": 9,
+       "pos": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         1,
+         0,
+         1,
+         0
+        ]
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "TrackOutside",
+   "name": "Level TrackOutside",
+   "spawn": {
+    "pos": [
+     0,
+     0,
+     0
+    ]
+   },
+   "nodes": [
+    {
+     "name": "Floor",
+     "primitive": "cube",
+     "materials": [
+      "Gray"
+     ],
+     "pos": [
+      0,
+      -0.5,
+      0
+     ],
+     "scale": [
+      20,
+      1,
+      20
+     ],
+     "colliders": [
+      {
+       "shape": "box",
+       "size": [
+        1,
+        1,
+        1
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Door",
+     "primitive": "cube",
+     "materials": [
+      "Gray"
+     ],
+     "pos": [
+      0,
+      1,
+      3
+     ],
+     "scale": [
+      1.5,
+      2,
+      0.1
+     ],
+     "colliders": [
+      {
+       "shape": "box",
+       "size": [
+        1,
+        1,
+        1
+       ]
+      }
+     ]
+    }
+   ],
+   "motions": [
+    {
+     "node": 1,
+     "length": 1,
+     "tracks": [
+      {
+       "node": 0,
+       "pos": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         1,
+         0,
+         1,
+         0
+        ]
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "TwoMotions",
+   "name": "Level TwoMotions",
+   "spawn": {
+    "pos": [
+     0,
+     0,
+     0
+    ]
+   },
+   "nodes": [
+    {
+     "name": "Floor",
+     "primitive": "cube",
+     "materials": [
+      "Gray"
+     ],
+     "pos": [
+      0,
+      -0.5,
+      0
+     ],
+     "scale": [
+      20,
+      1,
+      20
+     ],
+     "colliders": [
+      {
+       "shape": "box",
+       "size": [
+        1,
+        1,
+        1
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Door",
+     "primitive": "cube",
+     "materials": [
+      "Gray"
+     ],
+     "pos": [
+      0,
+      1,
+      3
+     ],
+     "scale": [
+      1.5,
+      2,
+      0.1
+     ],
+     "colliders": [
+      {
+       "shape": "box",
+       "size": [
+        1,
+        1,
+        1
+       ]
+      }
+     ]
+    }
+   ],
+   "motions": [
+    {
+     "node": 1,
+     "length": 1,
+     "tracks": [
+      {
+       "node": 1,
+       "pos": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         1,
+         0,
+         1,
+         0
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "node": 1,
+     "length": 1,
+     "tracks": [
+      {
+       "node": 1,
+       "pos": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         1,
+         0,
+         1,
+         0
+        ]
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "TwoTracks",
+   "name": "Level TwoTracks",
+   "spawn": {
+    "pos": [
+     0,
+     0,
+     0
+    ]
+   },
+   "nodes": [
+    {
+     "name": "Floor",
+     "primitive": "cube",
+     "materials": [
+      "Gray"
+     ],
+     "pos": [
+      0,
+      -0.5,
+      0
+     ],
+     "scale": [
+      20,
+      1,
+      20
+     ],
+     "colliders": [
+      {
+       "shape": "box",
+       "size": [
+        1,
+        1,
+        1
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Pivot",
+     "pos": [
+      2,
+      0,
+      0
+     ]
+    },
+    {
+     "name": "Panel",
+     "parent": 1,
+     "primitive": "cube",
+     "materials": [
+      "Steel"
+     ],
+     "pos": [
+      0.5,
+      1,
+      0
+     ],
+     "colliders": [
+      {
+       "shape": "box",
+       "size": [
+        1,
+        2,
+        0.1
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Lamp",
+     "pos": [
+      0,
+      3,
+      0
+     ],
+     "light": {
+      "type": "point",
+      "range": 6
+     }
+    },
+    {
+     "name": "Lift",
+     "primitive": "cube",
+     "materials": [
+      "Gray"
+     ],
+     "pos": [
+      -3,
+      0,
+      0
+     ],
+     "scale": [
+      2,
+      0.2,
+      2
+     ],
+     "colliders": [
+      {
+       "shape": "box",
+       "size": [
+        1,
+        1,
+        1
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Secret",
+     "primitive": "sphere",
+     "materials": [
+      "Gray"
+     ],
+     "pos": [
+      0,
+      1,
+      -3
+     ],
+     "hidden": true
+    },
+    {
+     "name": "Bulb",
+     "parent": 3,
+     "primitive": "sphere",
+     "materials": [
+      "Gray"
+     ],
+     "scale": [
+      0.2,
+      0.2,
+      0.2
+     ],
+     "hidden": false
+    }
+   ],
+   "motions": [
+    {
+     "node": 1,
+     "length": 1,
+     "tracks": [
+      {
+       "node": 2,
+       "pos": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         1,
+         0,
+         1,
+         0
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "node": 2,
+     "length": 1,
+     "tracks": [
+      {
+       "node": 2,
+       "pos": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         1,
+         0,
+         1,
+         0
+        ]
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "NoLight",
+   "name": "Level NoLight",
+   "spawn": {
+    "pos": [
+     0,
+     0,
+     0
+    ]
+   },
+   "nodes": [
+    {
+     "name": "Floor",
+     "primitive": "cube",
+     "materials": [
+      "Gray"
+     ],
+     "pos": [
+      0,
+      -0.5,
+      0
+     ],
+     "scale": [
+      20,
+      1,
+      20
+     ],
+     "colliders": [
+      {
+       "shape": "box",
+       "size": [
+        1,
+        1,
+        1
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Door",
+     "primitive": "cube",
+     "materials": [
+      "Gray"
+     ],
+     "pos": [
+      0,
+      1,
+      3
+     ],
+     "scale": [
+      1.5,
+      2,
+      0.1
+     ],
+     "colliders": [
+      {
+       "shape": "box",
+       "size": [
+        1,
+        1,
+        1
+       ]
+      }
+     ]
+    }
+   ],
+   "motions": [
+    {
+     "node": 1,
+     "length": 1,
+     "tracks": [
+      {
+       "node": 1,
+       "lightIntensity": [
+        [
+         0,
+         1
+        ]
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "LightNegative",
+   "name": "Level LightNegative",
+   "spawn": {
+    "pos": [
+     0,
+     0,
+     0
+    ]
+   },
+   "nodes": [
+    {
+     "name": "Floor",
+     "primitive": "cube",
+     "materials": [
+      "Gray"
+     ],
+     "pos": [
+      0,
+      -0.5,
+      0
+     ],
+     "scale": [
+      20,
+      1,
+      20
+     ],
+     "colliders": [
+      {
+       "shape": "box",
+       "size": [
+        1,
+        1,
+        1
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Pivot",
+     "pos": [
+      2,
+      0,
+      0
+     ]
+    },
+    {
+     "name": "Panel",
+     "parent": 1,
+     "primitive": "cube",
+     "materials": [
+      "Steel"
+     ],
+     "pos": [
+      0.5,
+      1,
+      0
+     ],
+     "colliders": [
+      {
+       "shape": "box",
+       "size": [
+        1,
+        2,
+        0.1
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Lamp",
+     "pos": [
+      0,
+      3,
+      0
+     ],
+     "light": {
+      "type": "point",
+      "range": 6
+     }
+    },
+    {
+     "name": "Lift",
+     "primitive": "cube",
+     "materials": [
+      "Gray"
+     ],
+     "pos": [
+      -3,
+      0,
+      0
+     ],
+     "scale": [
+      2,
+      0.2,
+      2
+     ],
+     "colliders": [
+      {
+       "shape": "box",
+       "size": [
+        1,
+        1,
+        1
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Secret",
+     "primitive": "sphere",
+     "materials": [
+      "Gray"
+     ],
+     "pos": [
+      0,
+      1,
+      -3
+     ],
+     "hidden": true
+    },
+    {
+     "name": "Bulb",
+     "parent": 3,
+     "primitive": "sphere",
+     "materials": [
+      "Gray"
+     ],
+     "scale": [
+      0.2,
+      0.2,
+      0.2
+     ],
+     "hidden": false
+    }
+   ],
+   "motions": [
+    {
+     "node": 3,
+     "length": 1,
+     "tracks": [
+      {
+       "node": 3,
+       "lightColor": [
+        [
+         0,
+         1,
+         -1,
+         0
+        ]
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "Hidden",
+   "name": "Level Hidden",
+   "spawn": {
+    "pos": [
+     0,
+     0,
+     0
+    ]
+   },
+   "nodes": [
+    {
+     "name": "Floor",
+     "primitive": "cube",
+     "materials": [
+      "Gray"
+     ],
+     "pos": [
+      0,
+      -0.5,
+      0
+     ],
+     "scale": [
+      20,
+      1,
+      20
+     ],
+     "colliders": [
+      {
+       "shape": "box",
+       "size": [
+        1,
+        1,
+        1
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Door",
+     "primitive": "cube",
+     "materials": [
+      "Gray"
+     ],
+     "pos": [
+      0,
+      1,
+      3
+     ],
+     "scale": [
+      1.5,
+      2,
+      0.1
+     ],
+     "colliders": [
+      {
+       "shape": "box",
+       "size": [
+        1,
+        1,
+        1
+       ]
+      }
+     ],
+     "hidden": "yes"
+    }
+   ]
+  },
+  {
+   "id": "TooMany",
+   "name": "Level TooMany",
+   "spawn": {
+    "pos": [
+     0,
+     0,
+     0
+    ]
+   },
+   "nodes": [
+    {
+     "name": "Floor",
+     "primitive": "cube",
+     "materials": [
+      "Gray"
+     ],
+     "pos": [
+      0,
+      -0.5,
+      0
+     ],
+     "scale": [
+      20,
+      1,
+      20
+     ],
+     "colliders": [
+      {
+       "shape": "box",
+       "size": [
+        1,
+        1,
+        1
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Door",
+     "primitive": "cube",
+     "materials": [
+      "Gray"
+     ],
+     "pos": [
+      0,
+      1,
+      3
+     ],
+     "scale": [
+      1.5,
+      2,
+      0.1
+     ],
+     "colliders": [
+      {
+       "shape": "box",
+       "size": [
+        1,
+        1,
+        1
+       ]
+      }
+     ]
+    }
+   ],
+   "motions": [
+    {
+     "node": 1,
+     "length": 1,
+     "tracks": [
+      {
+       "node": 1,
+       "pos": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         1,
+         0,
+         1,
+         0
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "node": 1,
+     "length": 1,
+     "tracks": [
+      {
+       "node": 1,
+       "pos": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         1,
+         0,
+         1,
+         0
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "node": 1,
+     "length": 1,
+     "tracks": [
+      {
+       "node": 1,
+       "pos": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         1,
+         0,
+         1,
+         0
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "node": 1,
+     "length": 1,
+     "tracks": [
+      {
+       "node": 1,
+       "pos": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         1,
+         0,
+         1,
+         0
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "node": 1,
+     "length": 1,
+     "tracks": [
+      {
+       "node": 1,
+       "pos": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         1,
+         0,
+         1,
+         0
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "node": 1,
+     "length": 1,
+     "tracks": [
+      {
+       "node": 1,
+       "pos": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         1,
+         0,
+         1,
+         0
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "node": 1,
+     "length": 1,
+     "tracks": [
+      {
+       "node": 1,
+       "pos": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         1,
+         0,
+         1,
+         0
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "node": 1,
+     "length": 1,
+     "tracks": [
+      {
+       "node": 1,
+       "pos": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         1,
+         0,
+         1,
+         0
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "node": 1,
+     "length": 1,
+     "tracks": [
+      {
+       "node": 1,
+       "pos": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         1,
+         0,
+         1,
+         0
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "node": 1,
+     "length": 1,
+     "tracks": [
+      {
+       "node": 1,
+       "pos": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         1,
+         0,
+         1,
+         0
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "node": 1,
+     "length": 1,
+     "tracks": [
+      {
+       "node": 1,
+       "pos": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         1,
+         0,
+         1,
+         0
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "node": 1,
+     "length": 1,
+     "tracks": [
+      {
+       "node": 1,
+       "pos": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         1,
+         0,
+         1,
+         0
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "node": 1,
+     "length": 1,
+     "tracks": [
+      {
+       "node": 1,
+       "pos": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         1,
+         0,
+         1,
+         0
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "node": 1,
+     "length": 1,
+     "tracks": [
+      {
+       "node": 1,
+       "pos": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         1,
+         0,
+         1,
+         0
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "node": 1,
+     "length": 1,
+     "tracks": [
+      {
+       "node": 1,
+       "pos": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         1,
+         0,
+         1,
+         0
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "node": 1,
+     "length": 1,
+     "tracks": [
+      {
+       "node": 1,
+       "pos": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         1,
+         0,
+         1,
+         0
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "node": 1,
+     "length": 1,
+     "tracks": [
+      {
+       "node": 1,
+       "pos": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         1,
+         0,
+         1,
+         0
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "node": 1,
+     "length": 1,
+     "tracks": [
+      {
+       "node": 1,
+       "pos": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         1,
+         0,
+         1,
+         0
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "node": 1,
+     "length": 1,
+     "tracks": [
+      {
+       "node": 1,
+       "pos": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         1,
+         0,
+         1,
+         0
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "node": 1,
+     "length": 1,
+     "tracks": [
+      {
+       "node": 1,
+       "pos": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         1,
+         0,
+         1,
+         0
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "node": 1,
+     "length": 1,
+     "tracks": [
+      {
+       "node": 1,
+       "pos": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         1,
+         0,
+         1,
+         0
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "node": 1,
+     "length": 1,
+     "tracks": [
+      {
+       "node": 1,
+       "pos": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         1,
+         0,
+         1,
+         0
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "node": 1,
+     "length": 1,
+     "tracks": [
+      {
+       "node": 1,
+       "pos": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         1,
+         0,
+         1,
+         0
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "node": 1,
+     "length": 1,
+     "tracks": [
+      {
+       "node": 1,
+       "pos": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         1,
+         0,
+         1,
+         0
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "node": 1,
+     "length": 1,
+     "tracks": [
+      {
+       "node": 1,
+       "pos": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         1,
+         0,
+         1,
+         0
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "node": 1,
+     "length": 1,
+     "tracks": [
+      {
+       "node": 1,
+       "pos": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         1,
+         0,
+         1,
+         0
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "node": 1,
+     "length": 1,
+     "tracks": [
+      {
+       "node": 1,
+       "pos": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         1,
+         0,
+         1,
+         0
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "node": 1,
+     "length": 1,
+     "tracks": [
+      {
+       "node": 1,
+       "pos": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         1,
+         0,
+         1,
+         0
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "node": 1,
+     "length": 1,
+     "tracks": [
+      {
+       "node": 1,
+       "pos": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         1,
+         0,
+         1,
+         0
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "node": 1,
+     "length": 1,
+     "tracks": [
+      {
+       "node": 1,
+       "pos": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         1,
+         0,
+         1,
+         0
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "node": 1,
+     "length": 1,
+     "tracks": [
+      {
+       "node": 1,
+       "pos": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         1,
+         0,
+         1,
+         0
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "node": 1,
+     "length": 1,
+     "tracks": [
+      {
+       "node": 1,
+       "pos": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         1,
+         0,
+         1,
+         0
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "node": 1,
+     "length": 1,
+     "tracks": [
+      {
+       "node": 1,
+       "pos": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         1,
+         0,
+         1,
+         0
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "node": 1,
+     "length": 1,
+     "tracks": [
+      {
+       "node": 1,
+       "pos": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         1,
+         0,
+         1,
+         0
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "node": 1,
+     "length": 1,
+     "tracks": [
+      {
+       "node": 1,
+       "pos": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         1,
+         0,
+         1,
+         0
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "node": 1,
+     "length": 1,
+     "tracks": [
+      {
+       "node": 1,
+       "pos": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         1,
+         0,
+         1,
+         0
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "node": 1,
+     "length": 1,
+     "tracks": [
+      {
+       "node": 1,
+       "pos": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         1,
+         0,
+         1,
+         0
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "node": 1,
+     "length": 1,
+     "tracks": [
+      {
+       "node": 1,
+       "pos": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         1,
+         0,
+         1,
+         0
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "node": 1,
+     "length": 1,
+     "tracks": [
+      {
+       "node": 1,
+       "pos": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         1,
+         0,
+         1,
+         0
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "node": 1,
+     "length": 1,
+     "tracks": [
+      {
+       "node": 1,
+       "pos": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         1,
+         0,
+         1,
+         0
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "node": 1,
+     "length": 1,
+     "tracks": [
+      {
+       "node": 1,
+       "pos": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         1,
+         0,
+         1,
+         0
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "node": 1,
+     "length": 1,
+     "tracks": [
+      {
+       "node": 1,
+       "pos": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         1,
+         0,
+         1,
+         0
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "node": 1,
+     "length": 1,
+     "tracks": [
+      {
+       "node": 1,
+       "pos": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         1,
+         0,
+         1,
+         0
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "node": 1,
+     "length": 1,
+     "tracks": [
+      {
+       "node": 1,
+       "pos": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         1,
+         0,
+         1,
+         0
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "node": 1,
+     "length": 1,
+     "tracks": [
+      {
+       "node": 1,
+       "pos": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         1,
+         0,
+         1,
+         0
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "node": 1,
+     "length": 1,
+     "tracks": [
+      {
+       "node": 1,
+       "pos": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         1,
+         0,
+         1,
+         0
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "node": 1,
+     "length": 1,
+     "tracks": [
+      {
+       "node": 1,
+       "pos": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         1,
+         0,
+         1,
+         0
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "node": 1,
+     "length": 1,
+     "tracks": [
+      {
+       "node": 1,
+       "pos": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         1,
+         0,
+         1,
+         0
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "node": 1,
+     "length": 1,
+     "tracks": [
+      {
+       "node": 1,
+       "pos": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         1,
+         0,
+         1,
+         0
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "node": 1,
+     "length": 1,
+     "tracks": [
+      {
+       "node": 1,
+       "pos": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         1,
+         0,
+         1,
+         0
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "node": 1,
+     "length": 1,
+     "tracks": [
+      {
+       "node": 1,
+       "pos": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         1,
+         0,
+         1,
+         0
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "node": 1,
+     "length": 1,
+     "tracks": [
+      {
+       "node": 1,
+       "pos": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         1,
+         0,
+         1,
+         0
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "node": 1,
+     "length": 1,
+     "tracks": [
+      {
+       "node": 1,
+       "pos": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         1,
+         0,
+         1,
+         0
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "node": 1,
+     "length": 1,
+     "tracks": [
+      {
+       "node": 1,
+       "pos": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         1,
+         0,
+         1,
+         0
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "node": 1,
+     "length": 1,
+     "tracks": [
+      {
+       "node": 1,
+       "pos": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         1,
+         0,
+         1,
+         0
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "node": 1,
+     "length": 1,
+     "tracks": [
+      {
+       "node": 1,
+       "pos": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         1,
+         0,
+         1,
+         0
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "node": 1,
+     "length": 1,
+     "tracks": [
+      {
+       "node": 1,
+       "pos": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         1,
+         0,
+         1,
+         0
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "node": 1,
+     "length": 1,
+     "tracks": [
+      {
+       "node": 1,
+       "pos": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         1,
+         0,
+         1,
+         0
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "node": 1,
+     "length": 1,
+     "tracks": [
+      {
+       "node": 1,
+       "pos": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         1,
+         0,
+         1,
+         0
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "node": 1,
+     "length": 1,
+     "tracks": [
+      {
+       "node": 1,
+       "pos": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         1,
+         0,
+         1,
+         0
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "node": 1,
+     "length": 1,
+     "tracks": [
+      {
+       "node": 1,
+       "pos": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         1,
+         0,
+         1,
+         0
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "node": 1,
+     "length": 1,
+     "tracks": [
+      {
+       "node": 1,
+       "pos": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         1,
+         0,
+         1,
+         0
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "node": 1,
+     "length": 1,
+     "tracks": [
+      {
+       "node": 1,
+       "pos": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         1,
+         0,
+         1,
+         0
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "node": 1,
+     "length": 1,
+     "tracks": [
+      {
+       "node": 1,
+       "pos": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         1,
+         0,
+         1,
+         0
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "node": 1,
+     "length": 1,
+     "tracks": [
+      {
+       "node": 1,
+       "pos": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         1,
+         0,
+         1,
+         0
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "node": 1,
+     "length": 1,
+     "tracks": [
+      {
+       "node": 1,
+       "pos": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         1,
+         0,
+         1,
+         0
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "node": 1,
+     "length": 1,
+     "tracks": [
+      {
+       "node": 1,
+       "pos": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         1,
+         0,
+         1,
+         0
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "node": 1,
+     "length": 1,
+     "tracks": [
+      {
+       "node": 1,
+       "pos": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         1,
+         0,
+         1,
+         0
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "node": 1,
+     "length": 1,
+     "tracks": [
+      {
+       "node": 1,
+       "pos": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         1,
+         0,
+         1,
+         0
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "node": 1,
+     "length": 1,
+     "tracks": [
+      {
+       "node": 1,
+       "pos": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         1,
+         0,
+         1,
+         0
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "node": 1,
+     "length": 1,
+     "tracks": [
+      {
+       "node": 1,
+       "pos": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         1,
+         0,
+         1,
+         0
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "node": 1,
+     "length": 1,
+     "tracks": [
+      {
+       "node": 1,
+       "pos": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         1,
+         0,
+         1,
+         0
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "node": 1,
+     "length": 1,
+     "tracks": [
+      {
+       "node": 1,
+       "pos": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         1,
+         0,
+         1,
+         0
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "node": 1,
+     "length": 1,
+     "tracks": [
+      {
+       "node": 1,
+       "pos": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         1,
+         0,
+         1,
+         0
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "node": 1,
+     "length": 1,
+     "tracks": [
+      {
+       "node": 1,
+       "pos": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         1,
+         0,
+         1,
+         0
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "node": 1,
+     "length": 1,
+     "tracks": [
+      {
+       "node": 1,
+       "pos": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         1,
+         0,
+         1,
+         0
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "node": 1,
+     "length": 1,
+     "tracks": [
+      {
+       "node": 1,
+       "pos": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         1,
+         0,
+         1,
+         0
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "node": 1,
+     "length": 1,
+     "tracks": [
+      {
+       "node": 1,
+       "pos": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         1,
+         0,
+         1,
+         0
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "node": 1,
+     "length": 1,
+     "tracks": [
+      {
+       "node": 1,
+       "pos": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         1,
+         0,
+         1,
+         0
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "node": 1,
+     "length": 1,
+     "tracks": [
+      {
+       "node": 1,
+       "pos": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         1,
+         0,
+         1,
+         0
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "node": 1,
+     "length": 1,
+     "tracks": [
+      {
+       "node": 1,
+       "pos": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         1,
+         0,
+         1,
+         0
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "node": 1,
+     "length": 1,
+     "tracks": [
+      {
+       "node": 1,
+       "pos": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         1,
+         0,
+         1,
+         0
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "node": 1,
+     "length": 1,
+     "tracks": [
+      {
+       "node": 1,
+       "pos": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         1,
+         0,
+         1,
+         0
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "node": 1,
+     "length": 1,
+     "tracks": [
+      {
+       "node": 1,
+       "pos": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         1,
+         0,
+         1,
+         0
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "node": 1,
+     "length": 1,
+     "tracks": [
+      {
+       "node": 1,
+       "pos": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         1,
+         0,
+         1,
+         0
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "node": 1,
+     "length": 1,
+     "tracks": [
+      {
+       "node": 1,
+       "pos": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         1,
+         0,
+         1,
+         0
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "node": 1,
+     "length": 1,
+     "tracks": [
+      {
+       "node": 1,
+       "pos": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         1,
+         0,
+         1,
+         0
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "node": 1,
+     "length": 1,
+     "tracks": [
+      {
+       "node": 1,
+       "pos": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         1,
+         0,
+         1,
+         0
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "node": 1,
+     "length": 1,
+     "tracks": [
+      {
+       "node": 1,
+       "pos": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         1,
+         0,
+         1,
+         0
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "node": 1,
+     "length": 1,
+     "tracks": [
+      {
+       "node": 1,
+       "pos": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         1,
+         0,
+         1,
+         0
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "node": 1,
+     "length": 1,
+     "tracks": [
+      {
+       "node": 1,
+       "pos": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         1,
+         0,
+         1,
+         0
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "node": 1,
+     "length": 1,
+     "tracks": [
+      {
+       "node": 1,
+       "pos": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         1,
+         0,
+         1,
+         0
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "node": 1,
+     "length": 1,
+     "tracks": [
+      {
+       "node": 1,
+       "pos": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         1,
+         0,
+         1,
+         0
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "node": 1,
+     "length": 1,
+     "tracks": [
+      {
+       "node": 1,
+       "pos": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         1,
+         0,
+         1,
+         0
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "node": 1,
+     "length": 1,
+     "tracks": [
+      {
+       "node": 1,
+       "pos": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         1,
+         0,
+         1,
+         0
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "node": 1,
+     "length": 1,
+     "tracks": [
+      {
+       "node": 1,
+       "pos": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         1,
+         0,
+         1,
+         0
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "node": 1,
+     "length": 1,
+     "tracks": [
+      {
+       "node": 1,
+       "pos": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         1,
+         0,
+         1,
+         0
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "node": 1,
+     "length": 1,
+     "tracks": [
+      {
+       "node": 1,
+       "pos": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         1,
+         0,
+         1,
+         0
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "node": 1,
+     "length": 1,
+     "tracks": [
+      {
+       "node": 1,
+       "pos": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         1,
+         0,
+         1,
+         0
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "node": 1,
+     "length": 1,
+     "tracks": [
+      {
+       "node": 1,
+       "pos": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         1,
+         0,
+         1,
+         0
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "node": 1,
+     "length": 1,
+     "tracks": [
+      {
+       "node": 1,
+       "pos": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         1,
+         0,
+         1,
+         0
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "node": 1,
+     "length": 1,
+     "tracks": [
+      {
+       "node": 1,
+       "pos": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         1,
+         0,
+         1,
+         0
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "node": 1,
+     "length": 1,
+     "tracks": [
+      {
+       "node": 1,
+       "pos": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         1,
+         0,
+         1,
+         0
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "node": 1,
+     "length": 1,
+     "tracks": [
+      {
+       "node": 1,
+       "pos": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         1,
+         0,
+         1,
+         0
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "node": 1,
+     "length": 1,
+     "tracks": [
+      {
+       "node": 1,
+       "pos": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         1,
+         0,
+         1,
+         0
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "node": 1,
+     "length": 1,
+     "tracks": [
+      {
+       "node": 1,
+       "pos": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         1,
+         0,
+         1,
+         0
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "node": 1,
+     "length": 1,
+     "tracks": [
+      {
+       "node": 1,
+       "pos": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         1,
+         0,
+         1,
+         0
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "node": 1,
+     "length": 1,
+     "tracks": [
+      {
+       "node": 1,
+       "pos": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         1,
+         0,
+         1,
+         0
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "node": 1,
+     "length": 1,
+     "tracks": [
+      {
+       "node": 1,
+       "pos": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         1,
+         0,
+         1,
+         0
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "node": 1,
+     "length": 1,
+     "tracks": [
+      {
+       "node": 1,
+       "pos": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         1,
+         0,
+         1,
+         0
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "node": 1,
+     "length": 1,
+     "tracks": [
+      {
+       "node": 1,
+       "pos": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         1,
+         0,
+         1,
+         0
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "node": 1,
+     "length": 1,
+     "tracks": [
+      {
+       "node": 1,
+       "pos": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         1,
+         0,
+         1,
+         0
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "node": 1,
+     "length": 1,
+     "tracks": [
+      {
+       "node": 1,
+       "pos": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         1,
+         0,
+         1,
+         0
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "node": 1,
+     "length": 1,
+     "tracks": [
+      {
+       "node": 1,
+       "pos": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         1,
+         0,
+         1,
+         0
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "node": 1,
+     "length": 1,
+     "tracks": [
+      {
+       "node": 1,
+       "pos": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         1,
+         0,
+         1,
+         0
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "node": 1,
+     "length": 1,
+     "tracks": [
+      {
+       "node": 1,
+       "pos": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         1,
+         0,
+         1,
+         0
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "node": 1,
+     "length": 1,
+     "tracks": [
+      {
+       "node": 1,
+       "pos": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         1,
+         0,
+         1,
+         0
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "node": 1,
+     "length": 1,
+     "tracks": [
+      {
+       "node": 1,
+       "pos": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         1,
+         0,
+         1,
+         0
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "node": 1,
+     "length": 1,
+     "tracks": [
+      {
+       "node": 1,
+       "pos": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         1,
+         0,
+         1,
+         0
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "node": 1,
+     "length": 1,
+     "tracks": [
+      {
+       "node": 1,
+       "pos": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         1,
+         0,
+         1,
+         0
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "node": 1,
+     "length": 1,
+     "tracks": [
+      {
+       "node": 1,
+       "pos": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         1,
+         0,
+         1,
+         0
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "node": 1,
+     "length": 1,
+     "tracks": [
+      {
+       "node": 1,
+       "pos": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         1,
+         0,
+         1,
+         0
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "node": 1,
+     "length": 1,
+     "tracks": [
+      {
+       "node": 1,
+       "pos": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         1,
+         0,
+         1,
+         0
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "node": 1,
+     "length": 1,
+     "tracks": [
+      {
+       "node": 1,
+       "pos": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         1,
+         0,
+         1,
+         0
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "node": 1,
+     "length": 1,
+     "tracks": [
+      {
+       "node": 1,
+       "pos": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         1,
+         0,
+         1,
+         0
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "node": 1,
+     "length": 1,
+     "tracks": [
+      {
+       "node": 1,
+       "pos": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         1,
+         0,
+         1,
+         0
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "node": 1,
+     "length": 1,
+     "tracks": [
+      {
+       "node": 1,
+       "pos": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         1,
+         0,
+         1,
+         0
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "node": 1,
+     "length": 1,
+     "tracks": [
+      {
+       "node": 1,
+       "pos": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         1,
+         0,
+         1,
+         0
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "node": 1,
+     "length": 1,
+     "tracks": [
+      {
+       "node": 1,
+       "pos": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         1,
+         0,
+         1,
+         0
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "node": 1,
+     "length": 1,
+     "tracks": [
+      {
+       "node": 1,
+       "pos": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         1,
+         0,
+         1,
+         0
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "node": 1,
+     "length": 1,
+     "tracks": [
+      {
+       "node": 1,
+       "pos": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         1,
+         0,
+         1,
+         0
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "node": 1,
+     "length": 1,
+     "tracks": [
+      {
+       "node": 1,
+       "pos": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         1,
+         0,
+         1,
+         0
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "node": 1,
+     "length": 1,
+     "tracks": [
+      {
+       "node": 1,
+       "pos": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         1,
+         0,
+         1,
+         0
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "node": 1,
+     "length": 1,
+     "tracks": [
+      {
+       "node": 1,
+       "pos": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         1,
+         0,
+         1,
+         0
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "node": 1,
+     "length": 1,
+     "tracks": [
+      {
+       "node": 1,
+       "pos": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         1,
+         0,
+         1,
+         0
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "node": 1,
+     "length": 1,
+     "tracks": [
+      {
+       "node": 1,
+       "pos": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         1,
+         0,
+         1,
+         0
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "node": 1,
+     "length": 1,
+     "tracks": [
+      {
+       "node": 1,
+       "pos": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         1,
+         0,
+         1,
+         0
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "node": 1,
+     "length": 1,
+     "tracks": [
+      {
+       "node": 1,
+       "pos": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         1,
+         0,
+         1,
+         0
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "node": 1,
+     "length": 1,
+     "tracks": [
+      {
+       "node": 1,
+       "pos": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         1,
+         0,
+         1,
+         0
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "node": 1,
+     "length": 1,
+     "tracks": [
+      {
+       "node": 1,
+       "pos": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         1,
+         0,
+         1,
+         0
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "node": 1,
+     "length": 1,
+     "tracks": [
+      {
+       "node": 1,
+       "pos": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         1,
+         0,
+         1,
+         0
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "node": 1,
+     "length": 1,
+     "tracks": [
+      {
+       "node": 1,
+       "pos": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         1,
+         0,
+         1,
+         0
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "node": 1,
+     "length": 1,
+     "tracks": [
+      {
+       "node": 1,
+       "pos": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         1,
+         0,
+         1,
+         0
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "node": 1,
+     "length": 1,
+     "tracks": [
+      {
+       "node": 1,
+       "pos": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         1,
+         0,
+         1,
+         0
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "node": 1,
+     "length": 1,
+     "tracks": [
+      {
+       "node": 1,
+       "pos": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         1,
+         0,
+         1,
+         0
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "node": 1,
+     "length": 1,
+     "tracks": [
+      {
+       "node": 1,
+       "pos": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         1,
+         0,
+         1,
+         0
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "node": 1,
+     "length": 1,
+     "tracks": [
+      {
+       "node": 1,
+       "pos": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         1,
+         0,
+         1,
+         0
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "node": 1,
+     "length": 1,
+     "tracks": [
+      {
+       "node": 1,
+       "pos": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         1,
+         0,
+         1,
+         0
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "node": 1,
+     "length": 1,
+     "tracks": [
+      {
+       "node": 1,
+       "pos": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         1,
+         0,
+         1,
+         0
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "node": 1,
+     "length": 1,
+     "tracks": [
+      {
+       "node": 1,
+       "pos": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         1,
+         0,
+         1,
+         0
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "node": 1,
+     "length": 1,
+     "tracks": [
+      {
+       "node": 1,
+       "pos": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         1,
+         0,
+         1,
+         0
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "node": 1,
+     "length": 1,
+     "tracks": [
+      {
+       "node": 1,
+       "pos": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         1,
+         0,
+         1,
+         0
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "node": 1,
+     "length": 1,
+     "tracks": [
+      {
+       "node": 1,
+       "pos": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         1,
+         0,
+         1,
+         0
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "node": 1,
+     "length": 1,
+     "tracks": [
+      {
+       "node": 1,
+       "pos": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         1,
+         0,
+         1,
+         0
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "node": 1,
+     "length": 1,
+     "tracks": [
+      {
+       "node": 1,
+       "pos": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         1,
+         0,
+         1,
+         0
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "node": 1,
+     "length": 1,
+     "tracks": [
+      {
+       "node": 1,
+       "pos": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         1,
+         0,
+         1,
+         0
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "node": 1,
+     "length": 1,
+     "tracks": [
+      {
+       "node": 1,
+       "pos": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         1,
+         0,
+         1,
+         0
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "node": 1,
+     "length": 1,
+     "tracks": [
+      {
+       "node": 1,
+       "pos": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         1,
+         0,
+         1,
+         0
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "node": 1,
+     "length": 1,
+     "tracks": [
+      {
+       "node": 1,
+       "pos": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         1,
+         0,
+         1,
+         0
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "node": 1,
+     "length": 1,
+     "tracks": [
+      {
+       "node": 1,
+       "pos": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         1,
+         0,
+         1,
+         0
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "node": 1,
+     "length": 1,
+     "tracks": [
+      {
+       "node": 1,
+       "pos": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         1,
+         0,
+         1,
+         0
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "node": 1,
+     "length": 1,
+     "tracks": [
+      {
+       "node": 1,
+       "pos": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         1,
+         0,
+         1,
+         0
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "node": 1,
+     "length": 1,
+     "tracks": [
+      {
+       "node": 1,
+       "pos": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         1,
+         0,
+         1,
+         0
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "node": 1,
+     "length": 1,
+     "tracks": [
+      {
+       "node": 1,
+       "pos": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         1,
+         0,
+         1,
+         0
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "node": 1,
+     "length": 1,
+     "tracks": [
+      {
+       "node": 1,
+       "pos": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         1,
+         0,
+         1,
+         0
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "node": 1,
+     "length": 1,
+     "tracks": [
+      {
+       "node": 1,
+       "pos": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         1,
+         0,
+         1,
+         0
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "node": 1,
+     "length": 1,
+     "tracks": [
+      {
+       "node": 1,
+       "pos": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         1,
+         0,
+         1,
+         0
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "node": 1,
+     "length": 1,
+     "tracks": [
+      {
+       "node": 1,
+       "pos": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         1,
+         0,
+         1,
+         0
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "node": 1,
+     "length": 1,
+     "tracks": [
+      {
+       "node": 1,
+       "pos": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         1,
+         0,
+         1,
+         0
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "node": 1,
+     "length": 1,
+     "tracks": [
+      {
+       "node": 1,
+       "pos": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         1,
+         0,
+         1,
+         0
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "node": 1,
+     "length": 1,
+     "tracks": [
+      {
+       "node": 1,
+       "pos": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         1,
+         0,
+         1,
+         0
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "node": 1,
+     "length": 1,
+     "tracks": [
+      {
+       "node": 1,
+       "pos": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         1,
+         0,
+         1,
+         0
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "node": 1,
+     "length": 1,
+     "tracks": [
+      {
+       "node": 1,
+       "pos": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         1,
+         0,
+         1,
+         0
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "node": 1,
+     "length": 1,
+     "tracks": [
+      {
+       "node": 1,
+       "pos": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         1,
+         0,
+         1,
+         0
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "node": 1,
+     "length": 1,
+     "tracks": [
+      {
+       "node": 1,
+       "pos": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         1,
+         0,
+         1,
+         0
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "node": 1,
+     "length": 1,
+     "tracks": [
+      {
+       "node": 1,
+       "pos": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         1,
+         0,
+         1,
+         0
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "node": 1,
+     "length": 1,
+     "tracks": [
+      {
+       "node": 1,
+       "pos": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         1,
+         0,
+         1,
+         0
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "node": 1,
+     "length": 1,
+     "tracks": [
+      {
+       "node": 1,
+       "pos": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         1,
+         0,
+         1,
+         0
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "node": 1,
+     "length": 1,
+     "tracks": [
+      {
+       "node": 1,
+       "pos": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         1,
+         0,
+         1,
+         0
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "node": 1,
+     "length": 1,
+     "tracks": [
+      {
+       "node": 1,
+       "pos": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         1,
+         0,
+         1,
+         0
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "node": 1,
+     "length": 1,
+     "tracks": [
+      {
+       "node": 1,
+       "pos": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         1,
+         0,
+         1,
+         0
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "node": 1,
+     "length": 1,
+     "tracks": [
+      {
+       "node": 1,
+       "pos": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         1,
+         0,
+         1,
+         0
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "node": 1,
+     "length": 1,
+     "tracks": [
+      {
+       "node": 1,
+       "pos": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         1,
+         0,
+         1,
+         0
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "node": 1,
+     "length": 1,
+     "tracks": [
+      {
+       "node": 1,
+       "pos": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         1,
+         0,
+         1,
+         0
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "node": 1,
+     "length": 1,
+     "tracks": [
+      {
+       "node": 1,
+       "pos": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         1,
+         0,
+         1,
+         0
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "node": 1,
+     "length": 1,
+     "tracks": [
+      {
+       "node": 1,
+       "pos": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         1,
+         0,
+         1,
+         0
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "node": 1,
+     "length": 1,
+     "tracks": [
+      {
+       "node": 1,
+       "pos": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         1,
+         0,
+         1,
+         0
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "node": 1,
+     "length": 1,
+     "tracks": [
+      {
+       "node": 1,
+       "pos": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         1,
+         0,
+         1,
+         0
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "node": 1,
+     "length": 1,
+     "tracks": [
+      {
+       "node": 1,
+       "pos": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         1,
+         0,
+         1,
+         0
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "node": 1,
+     "length": 1,
+     "tracks": [
+      {
+       "node": 1,
+       "pos": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         1,
+         0,
+         1,
+         0
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "node": 1,
+     "length": 1,
+     "tracks": [
+      {
+       "node": 1,
+       "pos": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         1,
+         0,
+         1,
+         0
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "node": 1,
+     "length": 1,
+     "tracks": [
+      {
+       "node": 1,
+       "pos": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         1,
+         0,
+         1,
+         0
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "node": 1,
+     "length": 1,
+     "tracks": [
+      {
+       "node": 1,
+       "pos": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         1,
+         0,
+         1,
+         0
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "node": 1,
+     "length": 1,
+     "tracks": [
+      {
+       "node": 1,
+       "pos": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         1,
+         0,
+         1,
+         0
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "node": 1,
+     "length": 1,
+     "tracks": [
+      {
+       "node": 1,
+       "pos": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         1,
+         0,
+         1,
+         0
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "node": 1,
+     "length": 1,
+     "tracks": [
+      {
+       "node": 1,
+       "pos": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         1,
+         0,
+         1,
+         0
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "node": 1,
+     "length": 1,
+     "tracks": [
+      {
+       "node": 1,
+       "pos": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         1,
+         0,
+         1,
+         0
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "node": 1,
+     "length": 1,
+     "tracks": [
+      {
+       "node": 1,
+       "pos": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         1,
+         0,
+         1,
+         0
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "node": 1,
+     "length": 1,
+     "tracks": [
+      {
+       "node": 1,
+       "pos": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         1,
+         0,
+         1,
+         0
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "node": 1,
+     "length": 1,
+     "tracks": [
+      {
+       "node": 1,
+       "pos": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         1,
+         0,
+         1,
+         0
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "node": 1,
+     "length": 1,
+     "tracks": [
+      {
+       "node": 1,
+       "pos": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         1,
+         0,
+         1,
+         0
+        ]
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

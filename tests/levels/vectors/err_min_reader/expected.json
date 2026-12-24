@@ -1,4 +1,4 @@
 {
- "error": "levels.json: minReader: This level file needs a newer TubeKit (level file format 2).",
+ "error": "levels.json: minReader: This level file needs a newer TubeKit (level file format 3).",
  "errorPath": "minReader"
 }

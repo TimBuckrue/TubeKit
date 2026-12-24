@@ -8,7 +8,7 @@
   files, compiled with tests\\items\\Harness.cs on RETUBED's .NET) on the same vectors, against the expectations and
   against the Python validator: the same items, the same skips with the same text, the same warnings, the same values.
 - The material rules in Python (itempkg.material_plan) against tests\\items\\vectors\\materials.json.
-- The JSON schemas (docs\\schemas\\tubekit.items.v1.json to v7) are valid JSON and name the same choices as the validator.
+- The JSON schemas (docs\\schemas\\tubekit.items.v1.json to v8) are valid JSON and name the same choices as the validator.
 - Format 3's rule of a hand shape's change (HandChange.cs and itempkg's hand_joint and hand_wrist) on
   tests\\items\\vectors\\hands.json: the same numbers from both, and each change found again from what it drew.
 - The vectors are what make_vectors.py writes (run it after changing a rule or a vector).
@@ -85,6 +85,12 @@ def digest(it):
         wp = working_part(n)
         if wp is not None:
             parts.append(wp)
+        gp = n.get("gamePart")
+        if gp is not None:
+            parts.append("gamePart %s [%s] %s" % (gp["item"], gp["part"], b(gp["colliders"])))
+        mc = n.get("mountCover")
+        if mc is not None:
+            parts.append("mountCover %s %s" % (mc["mount"], mc["whileMounted"]))
     for t in it["toggles"]:
         parts.append("toggle %s %s %s%s %s %s %s" % (t["name"], t["button"], b(t["on"]), b(t["whileAttached"]), num(t["maxPress"]), t["soundOn"] or "-", t["soundOff"] or "-"))
     g = it["grab"]
@@ -172,7 +178,7 @@ def digest_template(it, parts):
                                                                         vec(s["perRoundRot"]) if s["perRoundRot"] is not None else "-",
                                                                         vec(s["topPos"]) if s["topPos"] is not None else "-",
                                                                         vec(s["topRot"]) if s["topRot"] is not None else "-")
-        stack += " " + (vec(s["topSteps"]) if s["topSteps"] is not None else "-") if s is not None else ""
+        stack += " " + (vec(s["topSteps"]) if s["topSteps"] is not None else "-") + " " + b(s["topAnyFit"]) + " " + opt(s["lean"]) if s is not None else ""
         parts.append("magazine %s %s %s %s %s %s %s %s %s %s %s %s" % (
             m["template"], m["fit"], opt(m["capacity"]), opt(m["visibleRounds"]), m["hideTemplate"] or "-", lst(m["hideTemplateNames"]),
             m["follower"] or "-", opt(m["spring"]), stack, m["colliders"] or "-", b(m["inLoot"]), lst(m["calibers"])))
@@ -183,14 +189,38 @@ def digest_template(it, parts):
             opt(f["inaccuracyMOA"]), f["shotSoundFrom"] or "-", b(f["keepTags"]), lst(f["calibers"]), lst(f["fits"])))
         for p in f["parts"]:
             parts.append("part %s %s %s %s" % (p["part"] or "-", p["role"] or "-", p["node"], b(p["pivot"])))
+            if p["motion"] is not None:
+                parts.append("motion %s %s %s" % (p["motion"]["type"], p["motion"]["axis"], " ".join(num(x) for x in p["motion"]["at"])))
         for k in sorted(f["points"]):
             parts.append("fpoint %s %s" % (k, f["points"][k]))
         for r in f["rails"]:
             parts.append("rail %s %s %s %s" % (r["name"], r["node"], opt(r["length"]), r["type"]))
+        if f["muzzleMounts"] is not None or f["muzzleThreadLength"] is not None:
+            parts.append("muzzleMounts %s %s" % (lst(f["muzzleMounts"]), opt(f["muzzleThreadLength"])))
+        if f["hands"] is not None:
+            parts.append("hands " + ",".join(k + "=" + f["hands"][k] for k in itempkg.HAND_CONTROLS if k in f["hands"]))
 
 
 def digest_definitions(doc):
     return ["%s %s %s %s %s" % (d["kind"], d["id"], d["name"], d["template"], d["contentId"] or "null") for d in doc["definitions"]]
+
+
+def digest_material(m):
+    """a material as Harness.cs's MaterialDigest writes it (format 9's fields included)"""
+    pl = m["particle"]
+    return " ".join([m["id"], m["base"] or "-", m["normal"] or "-", m["packed"] or "-", m["emissionMap"] or "-", vec(m["color"]),
+                     num(m["normalScale"]), num(m["roughness"]), num(m["metal"]), vec(m["emission"]), num(m["cutout"]), b(m["twoSided"]), m["blend"],
+                     vec(m["tiling"]), vec(m["offset"]), b(m["lit"]), num(m["vertexColors"]), opt(m["decal"]),
+                     "-" if pl is None else "particle " + b(pl["flipbookBlending"]) + " " + (vec(pl["cameraFade"]) if pl["cameraFade"] is not None else "-")])
+
+
+def digest_skin(s):
+    """format 8: a skin, as Harness.cs's Skin writes it"""
+    parts = ["%s %s [%s]" % (s["id"], s["name"], " ".join(s["items"]))]
+    for m in s["materials"]:
+        parts.append("%s %s %s %s %s %s %s" % (m["material"], m["mode"], m["base"] or "-", m["normal"] or "-", m["packed"] or "-",
+                                             vec(m["color"]) if m["color"] is not None else "-", opt(m["normalScale"])))
+    return "\n".join(parts)
 
 
 def angle(a, b):
@@ -200,7 +230,7 @@ def angle(a, b):
     return 2 * math.degrees(math.acos(min(1.0, d)))
 
 
-def check_against_expected(test, name, got_error_path, got_items, got_skipped, got_warnings, exp):
+def check_against_expected(test, name, got_error_path, got_items, got_skipped, got_warnings, exp, got_skins=(), got_skipped_skins=()):
     if exp["package"] == "error":
         test.assertEqual(got_error_path, exp["errorPath"], name + ": the package error's path")
         return
@@ -211,6 +241,12 @@ def check_against_expected(test, name, got_error_path, got_items, got_skipped, g
     for key, path in exp["skipped"].items():
         test.assertTrue(skipped[key].startswith(path + ": "), "%s: %s skipped as '%s', expected the path %s" % (name, key, skipped[key], path))
     test.assertEqual(len(got_warnings), exp.get("warnings", 0), name + ": warnings " + repr(got_warnings))
+    # format 8: the skins read and skipped, when the vector names them
+    test.assertEqual(list(got_skins), exp.get("skins", []), name + ": the skins read")
+    sk = dict(got_skipped_skins)
+    test.assertEqual(sorted(sk), sorted(exp.get("skippedSkins", {})), name + ": the skins skipped")
+    for key, path in exp.get("skippedSkins", {}).items():
+        test.assertTrue(sk[key].startswith(path + ": "), "%s: skin %s skipped as '%s', expected the path %s" % (name, key, sk[key], path))
 
 
 class PythonValidator(unittest.TestCase):
@@ -221,7 +257,8 @@ class PythonValidator(unittest.TestCase):
             name = os.path.basename(folder)
             with self.subTest(name):
                 d = itempkg.read_folder(folder)
-                check_against_expected(self, name, d["errorPath"], d["items"], d["skipped"], d["warnings"], expected(folder))
+                check_against_expected(self, name, d["errorPath"], d["items"], d["skipped"], d["warnings"], expected(folder),
+                                       [s["id"] for s in d["skins"]], d["skippedSkins"])
 
     def test_material_rules(self):
         with open(os.path.join(VECTORS, "materials.json"), encoding="utf-8") as f:
@@ -230,12 +267,25 @@ class PythonValidator(unittest.TestCase):
             with self.subTest(c["name"]):
                 i = c["input"]
                 p = itempkg.material_plan(i.get("hasBase", False), i.get("hasNormal", False), i.get("hasPacked", False), i.get("hasEmissionMap", False),
-                                          i.get("emission", [0, 0, 0]), i.get("cutout", 0.0), i.get("twoSided", False), i.get("blend", "opaque"))
+                                          i.get("emission", [0, 0, 0]), i.get("cutout", 0.0), i.get("twoSided", False), i.get("blend", "opaque"),
+                                          i.get("lit", False), i.get("vertexColors", 0.0), i.get("decal"), i.get("particle"))
                 e = c["expect"]
                 for k in ("shader", "keywords", "queue", "renderType", "flatNormal", "madePacked", "droppedEmission"):
                     self.assertEqual(p[k], e[k], k)
+                self.assertEqual(p["roughMetalVector"], e.get("roughMetalVector", False), "roughMetalVector")
                 for k, v in e["floats"].items():
                     self.assertAlmostEqual(p["floats"][k], v, 5, k)
+
+    def test_looks_package(self):
+        """format 9: the in-game looks test's package is read whole, with no skip and no warning"""
+        d = itempkg.read_folder(make_vectors.LOOKS_PACKAGE)
+        self.assertIsNone(d["error"])
+        self.assertEqual((d["version"], d["items"], d["skipped"], d["warnings"]), (9, ["TestLooks"], [], []))
+        mats = {m["id"]: m for m in d["materials"]}
+        self.assertTrue(mats["Glass"]["lit"])
+        self.assertEqual(mats["Tinted"]["vertexColors"], 1)
+        self.assertEqual(mats["Sticker"]["decal"], 3)
+        self.assertEqual(mats["Spark"]["particle"], {"flipbookBlending": True, "cameraFade": [0.2, 1.5]})
 
     def test_template_examples_in_the_docs(self):
         """each example of docs\\ITEM_PACKAGE.md's template section is read with no skip and no warning: an item is put in
@@ -244,7 +294,7 @@ class PythonValidator(unittest.TestCase):
             text = f.read()
         section = text[text.index("## Items made from a template"):text.index("## Hand shapes")]
         examples = re.findall(r"```json\n(.*?)```", section, re.S)
-        self.assertEqual(len(examples), 7)
+        self.assertEqual(len(examples), 10)
         for body in examples:
             obj = json.loads(body)
             with self.subTest(obj.get("id", "definitions")):
@@ -262,11 +312,28 @@ class PythonValidator(unittest.TestCase):
                         k = len(n["materials"])
                         meshes[n["mesh"]] = {"id": n["mesh"], "off": 0, "len": itempkg.mesh_bytes(24, 36 * k, 5), "v": 24, "i": 36 * k,
                                              "flags": 5, "sub": [[36 * j, 36] for j in range(k)], "bounds": [0, 0, 0, 0, 0, 0]}
-                pkg = {"format": "tubekit.items", "version": 4, "materials": [{"id": m} for m in mats], "meshes": list(meshes.values()),
+                f8 = obj.get("firearm", {})
+                version = 8 if "muzzleMounts" in f8 or "hands" in f8 or any("motion" in p for p in f8.get("parts", [])) else 4
+                pkg = {"format": "tubekit.items", "version": version, "materials": [{"id": m} for m in mats], "meshes": list(meshes.values()),
                        "items": [obj]}
                 d = itempkg.read(json.dumps(pkg))
                 self.assertIsNone(d["error"])
                 self.assertEqual((d["items"], d["skipped"], d["warnings"]), ([obj["id"]], [], []))
+                if "hands" in obj.get("firearm", {}):
+                    # format 8's hands, and in version 7 ignored with one warning
+                    self.assertEqual(d["itemData"][0]["firearm"]["hands"], {"magazineRelease": "right", "slideRelease": "right", "safety": "right"})
+                    self.assertEqual(len(itempkg.read(json.dumps(dict(pkg, version=7)))["warnings"]), 1)
+                elif any("motion" in p for p in f8.get("parts", [])):
+                    # format 8's part motions, and in version 7 ignored with a warning each
+                    got = {p["role"]: p["motion"] for p in d["itemData"][0]["firearm"]["parts"] if p["motion"]}
+                    self.assertEqual(got, {"safety": {"type": "rotation", "axis": "x", "at": [0.0, 22.0]},
+                                           "trigger": {"type": "linear", "axis": "z", "at": [0.0, -0.0096]}})
+                    self.assertEqual(len(itempkg.read(json.dumps(dict(pkg, version=7)))["warnings"]), 2)
+                elif version == 8:
+                    # format 8's muzzle mounts and the thread protector, and in version 7 both ignored with a warning each
+                    self.assertEqual(d["itemData"][0]["firearm"]["muzzleMounts"], ["MuzzleThreaded_Narrow", "MuzzleThreaded_LargePistol"])
+                    self.assertEqual(d["itemData"][0]["nodes"][-1]["mountCover"], {"mount": "muzzle", "whileMounted": "hide"})
+                    self.assertEqual(len(itempkg.read(json.dumps(dict(pkg, version=7)))["warnings"]), 2)
 
     def test_hub_example_in_the_docs(self):
         """each example of docs\\ITEM_PACKAGE.md's Hub section (a magazine and an attachment) is read with no skip and no
@@ -307,6 +374,40 @@ class PythonValidator(unittest.TestCase):
         self.assertEqual((d["items"], d["skipped"], d["warnings"]), ([obj["id"]], [], []))
         d = itempkg.read(json.dumps({"format": "tubekit.items", "version": 6, "items": [obj]}))
         self.assertEqual(d["skipped"], [[obj["id"], 'kind: the kind gloves needs "version": 7 or more.']])
+
+    def test_skin_example_in_the_docs(self):
+        """docs\\ITEM_PACKAGE.md's skin package is read with its skin, no skip, and no warning, with its texture's file
+        there, and in a package of version 7 its skins are ignored with the format's warning"""
+        with open(os.path.join(ROOT, "docs", "ITEM_PACKAGE.md"), encoding="utf-8") as f:
+            text = f.read()
+        section = text[text.index("## Skins"):text.index("### Mistakes in a skin")]
+        examples = re.findall(r"```json\n(.*?)```", section, re.S)
+        self.assertEqual(len(examples), 1)
+        obj = json.loads(examples[0])
+        files = {m["base"] for s in obj["skins"] for m in s["materials"] if m.get("base")}
+        d = itempkg.read(examples[0], lambda rel: 64 if rel in files else -1)
+        self.assertIsNone(d["error"])
+        self.assertEqual(([s["id"] for s in d["skins"]], d["skippedSkins"], d["items"], d["warnings"]), (["RedStripe"], [], [], []))
+        self.assertEqual(d["skins"][0]["materials"][0]["mode"], "overlay")
+        d = itempkg.read(json.dumps(dict(obj, version=7)))
+        self.assertEqual((d["skins"], d["warnings"]), ([], ['skins: skins need "version": 8 or more, so they were ignored.']))
+
+    def test_game_part_example_in_the_docs(self):
+        """docs\\ITEM_PACKAGE.md's game part is read with no skip and no warning in a package of minReader 8, and the
+        package is refused with a lower minReader"""
+        with open(os.path.join(ROOT, "docs", "ITEM_PACKAGE.md"), encoding="utf-8") as f:
+            text = f.read()
+        section = text[text.index("## Game parts"):text.index("### Mistakes in a game part")]
+        examples = re.findall(r"```json\n(.*?)```", section, re.S)
+        self.assertEqual(len(examples), 1)
+        obj = json.loads(examples[0])
+        pkg = {"format": "tubekit.items", "version": 8, "minReader": 8, "materials": [{"id": "Gray"}], "items": [obj]}
+        d = itempkg.read(json.dumps(pkg))
+        self.assertIsNone(d["error"])
+        self.assertEqual((d["items"], d["skipped"], d["warnings"]), ([obj["id"]], [], []))
+        self.assertEqual(d["itemData"][0]["nodes"][1]["gamePart"], {"item": "G17Gen3", "part": "G17Gen3_Slide", "colliders": False})
+        d = itempkg.read(json.dumps(dict(pkg, minReader=1)))
+        self.assertEqual(d["error"], "items.json: minReader: must be 8 or more in a package with a game part.")
 
     def test_hand_shape_examples_in_the_docs(self):
         """each example of docs\\ITEM_PACKAGE.md's hand shapes section is read with no skip and no warning, in a package
@@ -440,6 +541,63 @@ class PythonValidator(unittest.TestCase):
         s6d = json.loads(json.dumps(s6["$defs"]))
         s6d["item"]["properties"]["kind"].pop("description")
         self.assertEqual(v7, s6d)
+        # format 8's schema is format 7's with the top-level skins list and a node's game part, nothing else
+        s8 = json.loads(json.dumps(self.schema(8)))
+        self.assertEqual(s8["properties"].pop("skins")["items"]["$ref"], "#/$defs/skin")
+        self.assertIn("gamePart", s8["$defs"]["node"]["properties"].pop("gamePart")["anyOf"][0]["$ref"])
+        gp = s8["$defs"].pop("gamePart")
+        self.assertEqual((list(gp["properties"]), gp["required"]), (itempkg.GAME_PART_FIELDS, ["item"]))
+        # and a gun's muzzle mounts and a node's mount cover
+        self.assertIn("mountCover", s8["$defs"]["node"]["properties"].pop("mountCover")["anyOf"][0]["$ref"])
+        mc = s8["$defs"].pop("mountCover")
+        self.assertEqual(list(mc["properties"]), itempkg.MOUNT_COVER_FIELDS)
+        self.assertEqual([x for x in mc["properties"]["whileMounted"]["enum"] if x], itempkg.COVER_STATES)
+        fp = s8["$defs"]["firearm"]["properties"]
+        self.assertEqual(fp.pop("muzzleThreadLength")["maximum"], itempkg.MAX_THREAD_LENGTH)
+        self.assertIn("template", fp.pop("muzzleMounts")["items"]["pattern"])
+        # and which hand may work each control
+        self.assertEqual(list(fp.pop("hands")["properties"]), itempkg.HAND_CONTROLS)
+        self.assertEqual([x for x in s8["$defs"].pop("controlHand")["enum"] if x], itempkg.HAND_CHOICES)
+        # and a bound part's own motion
+        self.assertEqual(s8["$defs"]["part"]["properties"].pop("motion")["$ref"], "#/$defs/partMotion")
+        pm = s8["$defs"].pop("partMotion")
+        self.assertEqual(([x for x in pm["properties"]["type"]["enum"]], pm["properties"]["axis"]["enum"]), (itempkg.MOTION_TYPES, itempkg.MOTION_AXES))
+        names = []
+        for role, positions in itempkg.MOTION_POSITIONS.items():
+            self.assertIn(role + ": " + ", ".join(positions) + ".", pm["properties"]["at"]["description"])
+            names += [n for n in positions if n not in names]
+        self.assertEqual(list(pm["properties"]["at"]["properties"]), names)
+        skin = s8["$defs"].pop("skin")
+        self.assertEqual(skin["required"], ["id", "name", "items", "materials"])
+        sm = s8["$defs"].pop("skinMaterial")
+        self.assertEqual(list(sm["properties"]), itempkg.SKIN_MATERIAL_FIELDS)
+        self.assertEqual([x for x in sm["properties"]["mode"]["enum"] if x], itempkg.SKIN_MODES)
+        s7c = json.loads(json.dumps(s7))
+        for s in (s7c, s8):
+            for k in ("$id", "title", "description"):
+                s.pop(k)
+        self.assertEqual(s8, s7c)
+        # format 9's schema is format 8's with the material's lit, vertexColors, decal, and particle, and the magazine
+        # stack's lean and top round on any fit, nothing else
+        s9 = json.loads(json.dumps(self.schema(9)))
+        sp = s9["$defs"]["magazine"]["properties"]["stack"]["anyOf"][0]["properties"]
+        lean = sp.pop("lean")
+        self.assertEqual((lean["minimum"], lean["maximum"]), (-itempkg.MAX_LEAN, itempkg.MAX_LEAN))
+        sp["top"]["anyOf"][0].pop("description")
+        mp = s9["$defs"]["material"]["properties"]
+        self.assertEqual([k for k in mp if k in itempkg.MATERIAL_NINE_FIELDS], itempkg.MATERIAL_NINE_FIELDS)
+        self.assertEqual((mp["decal"]["minimum"], mp["decal"]["maximum"]), (0, itempkg.MAX_DECAL_ORDER))
+        self.assertEqual((mp["vertexColors"]["minimum"], mp["vertexColors"]["maximum"]), (0, 1))
+        self.assertIn("particleLook", mp["particle"]["anyOf"][0]["$ref"])
+        for k in itempkg.MATERIAL_NINE_FIELDS:
+            mp.pop(k)
+        self.assertEqual(list(s9["$defs"].pop("particleLook")["properties"]), itempkg.PARTICLE_LOOK_FIELDS)
+        s8c = json.loads(json.dumps(self.schema(8)))
+        s8c["$defs"]["magazine"]["properties"]["stack"]["anyOf"][0]["properties"]["top"]["anyOf"][0].pop("description")
+        for s in (s8c, s9):
+            for k in ("$id", "title", "description"):
+                s.pop(k)
+        self.assertEqual(s9, s8c)
 
     def check_format2_choices(self, s, definition_kinds=("caliber", "magazineFit"), gloves=False):
         """format 2's kinds made from a template share one condition. Format 7's glove has its own (its nodes are optional)"""
@@ -475,16 +633,19 @@ class PythonValidator(unittest.TestCase):
         """make_vectors.py writes exactly the checked-in vectors and the test mod's package"""
         tmp = tempfile.mkdtemp(prefix="tk_items_vectors_")
         try:
-            old = (make_vectors.VECTORS, make_vectors.MOD_PACKAGE)
+            old = (make_vectors.VECTORS, make_vectors.MOD_PACKAGE, make_vectors.LOOKS_PACKAGE)
             make_vectors.VECTORS, make_vectors.MOD_PACKAGE = os.path.join(tmp, "vectors"), os.path.join(tmp, "items")
+            make_vectors.LOOKS_PACKAGE = os.path.join(tmp, "looks")
             try:
                 make_vectors.make_vectors()
                 make_vectors.make_material_vectors()
                 make_vectors.make_wav_vectors()
                 make_vectors.make_mod_package()
+                make_vectors.make_looks_package()
             finally:
-                make_vectors.VECTORS, make_vectors.MOD_PACKAGE = old
-            for mine, theirs in ((os.path.join(tmp, "vectors"), VECTORS), (os.path.join(tmp, "items"), make_vectors.MOD_PACKAGE)):
+                make_vectors.VECTORS, make_vectors.MOD_PACKAGE, make_vectors.LOOKS_PACKAGE = old
+            for mine, theirs in ((os.path.join(tmp, "vectors"), VECTORS), (os.path.join(tmp, "items"), make_vectors.MOD_PACKAGE),
+                                 (os.path.join(tmp, "looks"), make_vectors.LOOKS_PACKAGE)):
                 diff = filecmp.dircmp(mine, theirs)
                 bad = []
 
@@ -545,7 +706,8 @@ class CSharpReader(unittest.TestCase):
         for folder, cs in zip(folders, results):
             name = os.path.basename(folder)
             with self.subTest(name):
-                check_against_expected(self, name, cs["errorPath"], cs["items"], cs["skipped"], cs["warnings"], expected(folder))
+                check_against_expected(self, name, cs["errorPath"], cs["items"], cs["skipped"], cs["warnings"], expected(folder),
+                                       [s.split(" ", 1)[0] for s in cs["skins"]], cs["skippedSkins"])
                 py = itempkg.read_folder(folder)
                 if cs["errorPath"] != "json":
                     self.assertEqual(cs["error"], py["error"], name + ": the package error's text")
@@ -555,7 +717,10 @@ class CSharpReader(unittest.TestCase):
                 self.assertEqual(cs["skipped"], py["skipped"], name + ": the skips' text")
                 self.assertEqual(cs["warnings"], py["warnings"], name + ": the warnings' text")
                 self.assertEqual(cs["digest"], [digest(it) for it in py["itemData"]], name + ": the values read")
+                self.assertEqual(cs["materials"], [digest_material(m) for m in py["materials"]], name + ": the materials read")
                 self.assertEqual(cs["definitions"], digest_definitions(py), name + ": the definitions read")
+                self.assertEqual(cs["skins"], [digest_skin(s) for s in py["skins"]], name + ": the skins read")
+                self.assertEqual(cs["skippedSkins"], py["skippedSkins"], name + ": the skins' skips' text")
 
     def test_material_rules(self):
         path = os.path.join(VECTORS, "materials.json")
@@ -567,11 +732,15 @@ class CSharpReader(unittest.TestCase):
                 e = c["expect"]
                 for k in ("shader", "keywords", "queue", "renderType", "flatNormal", "madePacked", "droppedEmission"):
                     self.assertEqual(cs[k], e[k], k)
+                self.assertEqual(cs["roughMetalVector"], e.get("roughMetalVector", False), "roughMetalVector")
                 for k, v in e["floats"].items():
                     self.assertAlmostEqual(cs["floats"][k], v, 5, k)
                 i = c["input"]
                 py = itempkg.material_plan(i.get("hasBase", False), i.get("hasNormal", False), i.get("hasPacked", False), i.get("hasEmissionMap", False),
-                                           i.get("emission", [0, 0, 0]), i.get("cutout", 0.0), i.get("twoSided", False), i.get("blend", "opaque"))
+                                           i.get("emission", [0, 0, 0]), i.get("cutout", 0.0), i.get("twoSided", False), i.get("blend", "opaque"),
+                                           i.get("lit", False), i.get("vertexColors", 0.0), i.get("decal"), i.get("particle"))
+                for k in ("shader", "keywords", "queue", "renderType", "flatNormal", "madePacked", "droppedEmission", "roughMetalVector"):
+                    self.assertEqual(cs[k], py[k], "the Python rules' " + k)
                 for k, v in py["floats"].items():
                     self.assertAlmostEqual(cs["floats"][k], v, 5, "the Python rules' " + k)
 

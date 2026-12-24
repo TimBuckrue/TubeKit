@@ -1,0 +1,4 @@
+{
+ "error": "levels.json: minReader: must be 1 or more.",
+ "errorPath": "minReader"
+}

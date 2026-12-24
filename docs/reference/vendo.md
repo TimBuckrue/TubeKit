@@ -755,7 +755,7 @@ The VendO shows every picture at 3:1, from a 1024 x 512 texture: the game draws 
 
 | Member | What it does |
 | --- | --- |
-| [`Drawn`](#vendoicondrawn) | A picture TubeKit draws once from the item itself, in the game's style (a gray ground, a soft shadow), and keeps in the cache. It is drawn the first time the VendO shows the item, and loaded from the cache after. |
+| [`Drawn`](#vendoicondrawn) | A picture TubeKit draws once from the item itself, in the game's style (a gray ground, a soft shadow), and keeps in the cache. It is drawn a few seconds after the Hub or a sandbox level loads, or when the VendO first shows the item if that comes first, and loaded from the cache after. |
 | [`Drawn`](#vendoicondrawn-1) | As [`VendoIcon.Drawn`](#vendoicondrawn), for a model made at once. |
 | [`FromFile`](#vendoiconfromfile) | A PNG or JPG file, such as one shipped beside the DLL. |
 | [`FromSprite`](#vendoiconfromsprite) | A sprite the mod made or loaded from a bundle, used as it is. |
@@ -770,14 +770,14 @@ public static VendoIcon Drawn(
     DrawnIconOptions options = null);
 ```
 
-A picture TubeKit draws once from the item itself, in the game's style (a gray ground, a soft shadow), and keeps in the cache. It is drawn the first time the VendO shows the item, and loaded from the cache after.
+A picture TubeKit draws once from the item itself, in the game's style (a gray ground, a soft shadow), and keeps in the cache. It is drawn a few seconds after the Hub or a sandbox level loads, or when the VendO first shows the item if that comes first, and loaded from the cache after.
 
 Parameters:
 
 - `buildModel`: Makes the model to draw: an inert copy of the item ([`ModItems.MakeInert`](items.md#moditemsmakeinert)). The routine calls [`IconModelRequest.Done`](#iconmodelrequestdone). TubeKit moves it far from the level, lights it, draws it, and destroys it.
 - `options`: The view and framing. Null means the game's three-quarter view.
 
-Returns: The picture, drawn the first time the VendO shows the item.
+Returns: The picture, drawn ahead of time or when the VendO first shows the item.
 
 ### VendoIcon.Drawn
 
@@ -794,7 +794,7 @@ Parameters:
 - `buildModel`: Makes the inert model.
 - `options`: The view and framing. Null means the game's three-quarter view.
 
-Returns: The picture, drawn the first time the VendO shows the item.
+Returns: The picture, drawn ahead of time or when the VendO first shows the item.
 
 ### VendoIcon.FromFile
 

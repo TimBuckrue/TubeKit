@@ -58,54 +58,22 @@ namespace TubeKit.Unity.Editor
         }
 
         /// <summary>
-        /// The UV layout of one or more hands as pixels, size by size, row 0 at the bottom as a Texture2D has it: every
-        /// triangle's edges drawn in black, 1 pixel wide, on a clear background. UV (0, 0) is the bottom left corner.
-        /// A UV outside 0 to 1 is drawn where it falls, and what falls outside the picture is left out.
+        /// The UV layout of one or more hands as pixels, size by size, as UvLayout.Draw draws them: every triangle's
+        /// edges in black, 1 pixel wide, on a clear background, row 0 at the bottom.
         /// </summary>
         internal static Color32[] Draw(IEnumerable<HandMeshHand> hands, int size)
         {
-            var px = new Color32[size * size];
-            var line = new Color32(0, 0, 0, 255);
+            var parts = new List<UvPart>();
             foreach (var h in hands)
-            {
-                if (h == null || h.Uvs == null) continue;
-                foreach (var sub in h.Submeshes)
-                    for (int t = 0; t + 2 < sub.Length; t += 3)
-                        for (int e = 0; e < 3; e++)
-                        {
-                            int a = sub[t + e], b = sub[t + (e + 1) % 3];
-                            if (a < 0 || b < 0 || a * 2 + 1 >= h.Uvs.Length || b * 2 + 1 >= h.Uvs.Length) continue;
-                            Line(px, size, h.Uvs[a * 2], h.Uvs[a * 2 + 1], h.Uvs[b * 2], h.Uvs[b * 2 + 1], line);
-                        }
-            }
-            return px;
-        }
-
-        static void Line(Color32[] px, int size, float u0, float v0, float u1, float v1, Color32 c)
-        {
-            float s = size - 1;
-            int x0 = Mathf.RoundToInt(u0 * s), y0 = Mathf.RoundToInt(v0 * s), x1 = Mathf.RoundToInt(u1 * s), y1 = Mathf.RoundToInt(v1 * s);
-            int dx = Math.Abs(x1 - x0), dy = -Math.Abs(y1 - y0), sx = x0 < x1 ? 1 : -1, sy = y0 < y1 ? 1 : -1, err = dx + dy;
-            for (int guard = 0; guard < 4 * size + 8; guard++)
-            {
-                if (x0 >= 0 && y0 >= 0 && x0 < size && y0 < size) px[y0 * size + x0] = c;
-                if (x0 == x1 && y0 == y1) break;
-                int e2 = 2 * err;
-                if (e2 >= dy) { err += dy; x0 += sx; }
-                if (e2 <= dx) { err += dx; y0 += sy; }
-            }
+                if (h != null && h.Uvs != null) parts.Add(new UvPart(h.Uvs, h.Submeshes));
+            return UvLayout.Draw(parts, size, size);
         }
 
         /// <summary>The folder the picture goes to: the project's UserSettings\TubeKit, never the mod's.</summary>
-        internal static string Folder => Path.Combine(TubeKitSettings.ProjectFolder, "UserSettings", "TubeKit");
+        internal static string Folder => UvLayout.Folder;
 
         /// <summary>The picture's file for a glove: UV Layout &lt;ID&gt;.png in Folder.</summary>
-        internal static string FileFor(string id)
-        {
-            string safe = id ?? "";
-            foreach (char ch in Path.GetInvalidFileNameChars()) safe = safe.Replace(ch, '_');
-            return Path.Combine(Folder, "UV Layout " + safe + ".png");
-        }
+        internal static string FileFor(string id) => UvLayout.FileFor(id);
 
         /// <summary>
         /// Writes the UV layout of a glove of the hand sheet to FileFor(id), both hands drawn (they share one layout).
@@ -122,24 +90,6 @@ namespace TubeKit.Unity.Editor
         }
 
         /// <summary>Pixels of Draw as a PNG at path, the folder made. The path, or null with why.</summary>
-        internal static string WritePixels(Color32[] px, int size, string path, out string why)
-        {
-            why = null;
-            var t = new Texture2D(size, size, TextureFormat.RGBA32, false, false);
-            try
-            {
-                t.SetPixels32(px);
-                t.Apply(false);
-                Directory.CreateDirectory(Path.GetDirectoryName(path));
-                File.WriteAllBytes(path, t.EncodeToPNG());
-                return path;
-            }
-            catch (Exception e) when (e is IOException || e is UnauthorizedAccessException)
-            {
-                why = "The UV layout could not be written to " + path + " (" + e.Message.TrimEnd('.') + ").";
-                return null;
-            }
-            finally { UnityEngine.Object.DestroyImmediate(t); }
-        }
+        internal static string WritePixels(Color32[] px, int size, string path, out string why) => UvLayout.WritePixels(px, size, size, path, out why);
     }
 }

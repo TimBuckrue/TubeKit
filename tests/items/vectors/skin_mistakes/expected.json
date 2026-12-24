@@ -1,0 +1,36 @@
+{
+  "package": "ok",
+  "items": [],
+  "skipped": {},
+  "warnings": 0,
+  "skins": [
+    "FineSkin"
+  ],
+  "skippedSkins": {
+    "NoName": "name",
+    "NoItems": "items",
+    "ItemsEmpty": "items",
+    "ItemsNotList": "items",
+    "ItemEmpty": "items[0]",
+    "ItemWithSpace": "items[0]",
+    "ItemNumber": "items[1]",
+    "ItemTwice": "items[1]",
+    "NoMaterials": "materials",
+    "MaterialsEmpty": "materials",
+    "EntryNotObject": "materials[0]",
+    "NoMaterialName": "materials[0].material",
+    "MaterialTwice": "materials[1].material",
+    "NothingGiven": "materials[0]",
+    "BadMode": "materials[0].mode",
+    "BasePng": "materials[0].base",
+    "BaseOutside": "materials[0].base",
+    "BaseMissing": "materials[0].base",
+    "NormalMissing": "materials[0].normal",
+    "ColorShort": "materials[0].color",
+    "ColorOverOne": "materials[0].color",
+    "NormalScaleText": "materials[0].normalScale",
+    "skins[23]": "id",
+    "skins[24]": "skin",
+    "skins[25]": "id"
+  }
+}

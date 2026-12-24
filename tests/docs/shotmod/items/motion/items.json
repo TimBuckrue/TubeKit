@@ -1,0 +1,59 @@
+{
+ "format": "tubekit.items",
+ "version": 1,
+ "producer": "make_docs_motion",
+ "source": "TubeKit 4 Weenies",
+ "materials": [
+  {
+   "id": "Ground",
+   "color": [
+    0.42,
+    0.45,
+    0.38
+   ],
+   "roughness": 0.9,
+   "metal": 0
+  },
+  {
+   "id": "Concrete",
+   "color": [
+    0.62,
+    0.62,
+    0.6
+   ],
+   "roughness": 0.85,
+   "metal": 0
+  },
+  {
+   "id": "Door",
+   "color": [
+    0.36,
+    0.45,
+    0.55
+   ],
+   "roughness": 0.5,
+   "metal": 0
+  },
+  {
+   "id": "Rail",
+   "color": [
+    0.3,
+    0.3,
+    0.32
+   ],
+   "roughness": 0.5,
+   "metal": 0
+  },
+  {
+   "id": "Paper",
+   "color": [
+    0.86,
+    0.8,
+    0.66
+   ],
+   "roughness": 0.9,
+   "metal": 0
+  }
+ ],
+ "items": []
+}

@@ -1,0 +1,36 @@
+{
+  "format": "tubekit.items",
+  "version": 2,
+  "minReader": 2,
+  "producer": "written by hand",
+  "source": "TubeKit's test mod for Preview Rounds: the game's pistol magazine with a curved stack of its own and a step and a turn per round, and the same with a tight curve and a turn per round about the round's own axis. Unity's built-in shapes only",
+  "materials": [
+    { "id": "Olive", "color": [0.35, 0.4, 0.2], "roughness": 0.6 }
+  ],
+  "items": [
+    {
+      "id": "TestPreviewCurved",
+      "kind": "magazine",
+      "name": "Test preview curved magazine",
+      "nodes": [ { "name": "Body", "primitive": "cube", "materials": ["Olive"], "pos": [0, -0.031, 0.001], "scale": [0.024, 0.124, 0.034] } ],
+      "magazine": {
+        "template": "GPistol_9mm_17rd_Magazine",
+        "capacity": 25,
+        "visibleRounds": 20,
+        "stack": { "spacing": 0.0105, "straight": 0.03, "curveRadius": 0.25, "perRound": { "pos": [0, 0, 0.0003], "rot": [0.0087265, 0, 0, 0.9999619] } }
+      },
+      "vendo": { "description": "The game's pistol magazine with a curved stack of its own and a step and a turn per round. For TubeKit's tests." }
+    },
+    {
+      "id": "TestPreviewDrum",
+      "kind": "magazine",
+      "name": "Test preview drum magazine",
+      "nodes": [ { "name": "Body", "primitive": "cube", "materials": ["Olive"], "pos": [0, -0.031, 0.001], "scale": [0.024, 0.124, 0.034] } ],
+      "magazine": {
+        "template": "GPistol_9mm_17rd_Magazine",
+        "stack": { "straight": 0, "curveRadius": 0.06, "perRound": { "rot": [0, 0, 0.0348995, 0.9993908] } }
+      },
+      "vendo": { "description": "The game's pistol magazine with a tight curve and a turn per round about each round's axis. For TubeKit's tests." }
+    }
+  ]
+}

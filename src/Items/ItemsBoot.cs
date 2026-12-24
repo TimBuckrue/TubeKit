@@ -28,7 +28,7 @@ namespace TubeKit.Backend
             {
                 TubeFeatures.Items.SetUnavailable("this game build has no " + missing + ", which TubeKit's items need");
                 KitLog.Warning("TubeKit's items are off: " + TubeFeatures.Items.Reason + ". Mods' items, attachments, and item packages are not built.");
-                foreach (var f in new[] { ItemFeatures.Rounds, ItemFeatures.Magazines, ItemFeatures.Firearms, ItemFeatures.Gloves, ItemFeatures.Hands }) f.SetUnavailable(TubeFeatures.Items.Reason);
+                foreach (var f in new[] { ItemFeatures.Rounds, ItemFeatures.Magazines, ItemFeatures.Firearms, ItemFeatures.Gloves, ItemFeatures.Hands, ItemFeatures.Skins }) f.SetUnavailable(TubeFeatures.Items.Reason);
                 AttachmentParts.Off(TubeFeatures.Items.Reason);
                 return;
             }
@@ -45,6 +45,22 @@ namespace TubeKit.Backend
             HandShapes.Boot();
             AttachmentParts.Boot();
             BootTemplates();
+            BootSkins();
+        }
+
+        /// <summary>skins on the game's items: the spawn method probed. The patch waits for the first game item with a skin</summary>
+        static void BootSkins()
+        {
+            string missing;
+            try { missing = SkinApply.Probe(); }
+            catch (Exception e) { missing = e.GetType().Name + ": " + e.Message; }
+            if (missing != null)
+            {
+                ItemFeatures.Skins.SetUnavailable("this game build has no " + missing + ", which TubeKit's skins need");
+                KitLog.Warning("TubeKit's skins are off: " + ItemFeatures.Skins.Reason + ". Mods' skins are not put on the game's items, and the game's items look as they are.");
+                return;
+            }
+            ItemFeatures.Skins.SetAvailable();
         }
 
         /// <summary>

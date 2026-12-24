@@ -1,0 +1,23 @@
+{
+  "format": "tubekit.items",
+  "version": 8,
+  "minReader": 1,
+  "producer": "make_format8.py",
+  "source": "Rail Kit 1.0.0 by yourname",
+  "items": [],
+  "skins": [
+    {
+      "id": "RedStripe",
+      "name": "Red Stripe",
+      "items": [
+        "G17Gen3"
+      ],
+      "materials": [
+        {
+          "material": "G17Gen3",
+          "base": "tex/red_stripe.f45t"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,119 @@
+{
+  "format": "tubekit.items",
+  "version": 8,
+  "minReader": 1,
+  "producer": "written by hand",
+  "source": "TubeKit's test mod for muzzle mounts and mount covers: Unity's built-in shapes and plain materials only",
+  "materials": [
+    { "id": "Brass", "color": [0.85, 0.65, 0.25], "roughness": 0.35, "metal": 1 },
+    { "id": "Orange", "color": [0.95, 0.45, 0.1], "roughness": 0.6 },
+    { "id": "Slate", "color": [0.2, 0.22, 0.26], "roughness": 0.5, "metal": 0.6 },
+    { "id": "Teal", "color": [0.1, 0.55, 0.55], "roughness": 0.5 }
+  ],
+  "items": [
+    {
+      "id": "MuzzleNarrowPistol",
+      "kind": "firearm_from_template",
+      "name": "Muzzle test pistol, narrow thread",
+      "nodes": [
+        { "name": "Frame", "primitive": "cube", "materials": ["Slate"], "pos": [0, -0.035, 0.085], "scale": [0.028, 0.03, 0.19] },
+        { "name": "Grip", "primitive": "cube", "materials": ["Slate"], "pos": [0, -0.085, 0.035], "rot": [0.1564345, 0, 0, 0.9876884], "scale": [0.028, 0.1, 0.045] },
+        { "name": "Slide", "primitive": "cube", "materials": ["Orange"], "pos": [0, 0.0082, 0.092], "scale": [0.0255, 0.035, 0.184] },
+        { "name": "Muzzle", "pos": [0, 0.0115, 0.18] },
+        { "name": "Protector", "primitive": "cylinder", "materials": ["Brass"], "pos": [0, 0.0115, 0.188], "rot": [0.7071068, 0, 0, 0.7071068], "scale": [0.013, 0.008, 0.013],
+          "mountCover": { "mount": "muzzle", "whileMounted": "hide" } },
+        { "name": "Threads", "primitive": "cylinder", "materials": ["Teal"], "pos": [0, 0.0115, 0.183], "rot": [0.7071068, 0, 0, 0.7071068], "scale": [0.01, 0.003, 0.01],
+          "mountCover": { "whileMounted": "show" } }
+      ],
+      "firearm": {
+        "template": "HPoint380",
+        "parts": [ { "role": "frame", "node": "Frame" }, { "role": "slide", "node": "Slide" } ],
+        "hideTemplate": "all",
+        "colliders": "template",
+        "points": { "muzzle": "Muzzle" },
+        "muzzleMounts": ["MuzzleThreaded_Narrow"]
+      },
+      "vendo": { "description": "A pistol on the HPoint380, which has no muzzle mount, that takes what goes on the narrow thread, with a thread protector. For TubeKit's tests." }
+    },
+    {
+      "id": "MuzzleTwoPistol",
+      "kind": "firearm_from_template",
+      "name": "Muzzle test pistol, two threads",
+      "nodes": [
+        { "name": "Frame", "primitive": "cube", "materials": ["Slate"], "pos": [0, -0.035, 0.085], "scale": [0.028, 0.03, 0.19] },
+        { "name": "Grip", "primitive": "cube", "materials": ["Slate"], "pos": [0, -0.085, 0.035], "rot": [0.1564345, 0, 0, 0.9876884], "scale": [0.028, 0.1, 0.045] },
+        { "name": "Slide", "primitive": "cube", "materials": ["Teal"], "pos": [0, 0.0082, 0.092], "scale": [0.0255, 0.035, 0.184] },
+        { "name": "Muzzle", "pos": [0, 0.0115, 0.18] }
+      ],
+      "firearm": {
+        "template": "G17Gen3",
+        "parts": [ { "role": "frame", "node": "Frame" }, { "role": "slide", "node": "Slide" } ],
+        "hideTemplate": "all",
+        "colliders": "template",
+        "points": { "muzzle": "Muzzle" },
+        "muzzleMounts": ["template", "MountType_AKMuzzleThread"]
+      },
+      "vendo": { "description": "A pistol on the G17Gen3 whose muzzle takes its template's narrow thread and the AK thread. For TubeKit's tests." }
+    },
+    {
+      "id": "MuzzleNonePistol",
+      "kind": "firearm_from_template",
+      "name": "Muzzle test pistol, no muzzle device",
+      "nodes": [
+        { "name": "Frame", "primitive": "cube", "materials": ["Slate"], "pos": [0, -0.035, 0.085], "scale": [0.028, 0.03, 0.19] },
+        { "name": "Grip", "primitive": "cube", "materials": ["Slate"], "pos": [0, -0.085, 0.035], "rot": [0.1564345, 0, 0, 0.9876884], "scale": [0.028, 0.1, 0.045] },
+        { "name": "Slide", "primitive": "cube", "materials": ["Slate"], "pos": [0, 0.0082, 0.092], "scale": [0.0255, 0.035, 0.184] },
+        { "name": "Muzzle", "pos": [0, 0.0115, 0.18] }
+      ],
+      "firearm": {
+        "template": "G17Gen3",
+        "parts": [ { "role": "frame", "node": "Frame" }, { "role": "slide", "node": "Slide" } ],
+        "hideTemplate": "all",
+        "colliders": "template",
+        "points": { "muzzle": "Muzzle" },
+        "muzzleMounts": []
+      },
+      "vendo": { "description": "A pistol on the G17Gen3 that takes no muzzle device. For TubeKit's tests." }
+    },
+    {
+      "id": "MuzzleCoverPistol",
+      "kind": "firearm_from_template",
+      "name": "Muzzle test pistol, the template's mount with a protector",
+      "nodes": [
+        { "name": "Frame", "primitive": "cube", "materials": ["Slate"], "pos": [0, -0.035, 0.085], "scale": [0.028, 0.03, 0.19] },
+        { "name": "Grip", "primitive": "cube", "materials": ["Slate"], "pos": [0, -0.085, 0.035], "rot": [0.1564345, 0, 0, 0.9876884], "scale": [0.028, 0.1, 0.045] },
+        { "name": "Slide", "primitive": "cube", "materials": ["Brass"], "pos": [0, 0.0082, 0.092], "scale": [0.0255, 0.035, 0.184] },
+        { "name": "Muzzle", "pos": [0, 0.0115, 0.18] },
+        { "name": "Protector", "primitive": "cylinder", "materials": ["Orange"], "pos": [0, 0.0115, 0.188], "rot": [0.7071068, 0, 0, 0.7071068], "scale": [0.013, 0.008, 0.013],
+          "mountCover": { "mount": "muzzle" } }
+      ],
+      "firearm": {
+        "template": "G17Gen3",
+        "parts": [ { "role": "frame", "node": "Frame" }, { "role": "slide", "node": "Slide" } ],
+        "hideTemplate": "all",
+        "colliders": "template",
+        "points": { "muzzle": "Muzzle" }
+      },
+      "vendo": { "description": "A pistol on the G17Gen3 with its template's muzzle mount and a thread protector. For TubeKit's tests." }
+    },
+    {
+      "id": "MuzzleControlPistol",
+      "kind": "firearm_from_template",
+      "name": "Muzzle test pistol, control",
+      "nodes": [
+        { "name": "Frame", "primitive": "cube", "materials": ["Slate"], "pos": [0, -0.035, 0.085], "scale": [0.028, 0.03, 0.19] },
+        { "name": "Grip", "primitive": "cube", "materials": ["Slate"], "pos": [0, -0.085, 0.035], "rot": [0.1564345, 0, 0, 0.9876884], "scale": [0.028, 0.1, 0.045] },
+        { "name": "Slide", "primitive": "cube", "materials": ["Orange"], "pos": [0, 0.0082, 0.092], "scale": [0.0255, 0.035, 0.184] },
+        { "name": "Muzzle", "pos": [0, 0.0115, 0.18] }
+      ],
+      "firearm": {
+        "template": "G17Gen3",
+        "parts": [ { "role": "frame", "node": "Frame" }, { "role": "slide", "node": "Slide" } ],
+        "hideTemplate": "all",
+        "colliders": "template",
+        "points": { "muzzle": "Muzzle" }
+      },
+      "vendo": { "description": "A pistol on the G17Gen3 with nothing of format 8: the control. For TubeKit's tests." }
+    }
+  ]
+}

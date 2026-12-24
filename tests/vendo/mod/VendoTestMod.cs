@@ -25,6 +25,8 @@ namespace TubeKitVendoTest
 
         internal TubeMod Mod;
         static TubeMod Kit;
+        /// <summary>whether Test Block's kept picture was there when the mod loaded: TubeKit draws a missing one soon after a level loads</summary>
+        static bool BlockPictureKept;
         internal VendoFolder Folder;
         internal VendoItem Crate, Block, Light;
         internal Feature Rename;
@@ -35,6 +37,8 @@ namespace TubeKitVendoTest
         {
             Mod = TubeMod.Register(this);
             Kit = Mod;
+            try { BlockPictureKept = System.IO.File.Exists(System.IO.Path.Combine(Mod.Paths.EnsureCacheFolder(), "vendo_TestBlock.png")); }
+            catch (System.Exception) { BlockPictureKept = false; }
             Folder = Mod.Vendo.AddFolder(new VendoFolderDefinition
             {
                 Id = "TubeKitTest",

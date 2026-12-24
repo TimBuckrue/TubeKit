@@ -2,7 +2,7 @@
 
     python build_mod.py --retubed <RETUBED folder> --tubekit <TubeKit.dll> [--out <folder>] [--install]
 
-The mod is ItemsTestMod.cs, SelfTestItems.cs, SelfTestStorage.cs, and SelfTestAttachments.cs, compiled with RETUBED's
+The mod is ItemsTestMod.cs, SelfTestItems.cs, SelfTestStorage.cs, SelfTestAttachments.cs, and SelfTestLooks.cs, compiled with RETUBED's
 own compiler against the game's managed DLLs, BepInEx, HarmonyX, and the TubeKit.dll given. Its item packages are
 tests\\items\\mod\\items (make_vectors.py writes it) and tests\\items\\mod\\parts (make_parts.py writes it). The output
 folder (default tests\\items\\mod\\build) gets TubeKitItemsTest\\TubeKitItemsTest.dll and its two package folders.
@@ -32,7 +32,7 @@ def main(argv=None):
     refs = build.references(game, bep) + [os.path.abspath(a.tubekit)]
     out_dir = os.path.join(os.path.abspath(a.out), "TubeKitItemsTest")
     dll = os.path.join(out_dir, "TubeKitItemsTest.dll")
-    srcs = [os.path.join(HERE, n) for n in ("ItemsTestMod.cs", "SelfTestItems.cs", "SelfTestStorage.cs", "SelfTestAttachments.cs")]
+    srcs = [os.path.join(HERE, n) for n in ("ItemsTestMod.cs", "SelfTestItems.cs", "SelfTestStorage.cs", "SelfTestAttachments.cs", "SelfTestLooks.cs")]
     ok, errs, warns, text = build.compile_dll(refs, srcs, dll, build.find_csc(os.path.join(r, "app", "tools", "roslyn")),
                                               os.path.join(r, "app", "dotnet", "dotnet.exe"))
     for w in warns:
@@ -41,7 +41,7 @@ def main(argv=None):
         print("\n".join(errs[:60]) or text)
         print("TubeKitItemsTest: compile failed")
         return 1
-    for name in ("items", "parts"):
+    for name in ("items", "parts", "looks"):
         pkg = os.path.join(out_dir, name)
         if os.path.isdir(pkg):
             shutil.rmtree(pkg)

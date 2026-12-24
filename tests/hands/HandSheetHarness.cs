@@ -32,6 +32,18 @@ static class HandSheetHarness
             case "write":
                 Console.WriteLine(Write(args[1]));
                 return 0;
+            case "turn":
+                // each line of the file: 14 numbers, an attach point and a grab point (pos, rot) and an own attach point;
+                // out: the place from the attach point, and the place in the own item's frame (InOwnFrame from it)
+                foreach (var line in File.ReadAllLines(args[1]))
+                {
+                    if (line.Trim().Length == 0) continue;
+                    var n = line.Split(' ').Select(x => float.Parse(x, CultureInfo.InvariantCulture)).ToArray();
+                    HandGrabTurn.Relative(n.Skip(0).Take(3).ToArray(), n.Skip(3).Take(4).ToArray(), n.Skip(7).Take(3).ToArray(), n.Skip(10).Take(4).ToArray(), out var rp, out var rr);
+                    HandGrabTurn.InOwnFrame(rp, rr, n.Skip(14).Take(3).ToArray(), n.Skip(17).Take(4).ToArray(), out var op, out var or);
+                    Console.WriteLine("[" + string.Join(", ", rp.Concat(rr).Concat(op).Concat(or).Select(x => ((double)x).ToString("R", CultureInfo.InvariantCulture))) + "]");
+                }
+                return 0;
         }
         return 2;
     }
@@ -124,6 +136,10 @@ static class HandSheetHarness
                                                     $"{D(b.HoldPoseInfluence)} {D(b.HoldPoseSmoothing)} {(b.Mask == null ? "-" : "[" + string.Join(" ", b.Mask) + "]")}"));
                 d.Add($"alternate {B(a.Subpose)} [{string.Join(" ", a.Subposes)}] " + Shape(a.Shape));
             }
+            var pm = g.Palm;
+            d.Add("palm " + (pm == null ? "-" : string.Join(" ", new[] { pm.Frame, pm.ReferenceLeft, pm.ReferenceRight, pm.SecondaryLeft, pm.SecondaryRight }
+                                                              .Select(x => V(x.Pos) + " " + V(x.Rot)))));
+            d.Add("attach " + (!g.AttachKnown ? "?" : g.Attach == null ? "-" : V(g.Attach.Pos) + " " + V(g.Attach.Rot)));
         }
         foreach (var p in s.Problems) d.Add("problem " + p);
         return d;
@@ -233,6 +249,7 @@ static class HandSheetHarness
             GrabDistanceMul = 1, UseGrabVolume = false, GrabVolumeFilter = "Contextual", IsolateInteraction = false,
         };
         gp.Main = new HandShapeData { Asset = "Written_Main", Right = MadeSide(0.02f) };
+        gp.Attach = new HandPlace { Pos = new[] { 0f, -0.01f, 0.02f }, Rot = new[] { 0f, 0.173648f, 0.984808f, 0f } };
         gp.Main.Left = MirrorOf(gp.Main.Right);
         var press = new HandAlternateData { Blend = new HandBlendData { Id = "TRIGGER_PRESS", Type = "Custom", InputKey = "Primary", Value = 0.25, Smoothing = 0.02, HoldPoseInfluence = 0.5, HoldPoseSmoothing = 0.03, Mask = new List<string> { "index" } } };
         press.Shape = new HandShapeData { Asset = "Written_Press", Left = MadeSide(0.03f), Right = MadeSide(0.04f) };
@@ -243,7 +260,17 @@ static class HandSheetHarness
         gp.Alternates.Add(touch);
         gp.Alternates.Add(new HandAlternateData { Blend = null, Shape = null });
         item.GrabPoints.Add(gp);
-        item.GrabPoints.Add(new HandGrabPointData { Name = "_MainGrip", Path = "Slide/_MainGrip#2", Active = false, Enabled = false, Scale = new[] { 1f, 2f, 1f } });
+        item.GrabPoints.Add(new HandGrabPointData
+        {
+            Name = "_MainGrip", Path = "Slide/_MainGrip#2", Active = false, Enabled = false, Scale = new[] { 1f, 2f, 1f },
+            Palm = new HandPalmData
+            {
+                Frame = new HandPlace { Pos = new[] { 0f, -0.05f, 0f } },
+                ReferenceLeft = new HandPlace { Pos = new[] { 0.03f, -0.02f, 0.01f }, Rot = new[] { 0f, 0f, 0.1305262f, 0.9914449f } },
+                ReferenceRight = new HandPlace { Pos = new[] { -0.03f, -0.02f, 0.01f } },
+                SecondaryRight = new HandPlace { Rot = new[] { 0f, 0.0871557f, 0f, 0.9961947f } },
+            },
+        });
         item.Problem("a made-up note: \\ and \u2028");
         string ip = Path.Combine(folder, HandSheetJson.Stem(item.Id) + HandItemFile.Suffix);
         if (!item.Write(ip)) throw new IOException("not written: " + ip);

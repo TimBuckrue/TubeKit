@@ -22,6 +22,8 @@ READER_VERSION = 1
 SUFFIX = ".template.json"
 KINDS = ["firearm", "magazine", "round"]
 SHAPES = ["box", "sphere", "capsule", "mesh"]
+# how firearm.motions moves an object
+MOTION_TYPES = ["rotation", "linear", "scale"]
 # the roles of firearm.parts and the points of firearm.points, as the item package format names them
 ROLES = ["frame", "slide", "bolt", "barrel", "trigger", "hammer", "safety", "selector", "slideStop", "magazineCatch",
          "chargingHandle", "dustCover", "stock", "recoilSpring", "extractor",
@@ -259,7 +261,77 @@ def _firearm(s, paths):
             "fireModes": _texts(s, "fireModes", "firearm.fireModes"), "calibers": _texts(s, "calibers", "firearm.calibers"),
             "fits": _texts(s, "fits", "firearm.fits"),
             "actionMoves": _paths(s, "actionMoves", "firearm.actionMoves", paths),
-            "muzzleMoves": _paths(s, "muzzleMoves", "firearm.muzzleMoves", paths)}
+            "muzzleMoves": _paths(s, "muzzleMoves", "firearm.muzzleMoves", paths),
+            "muzzleMounts": None if s.get("muzzleMounts") is None else _texts(s, "muzzleMounts", "firearm.muzzleMounts"),
+            "motions": _motions(s, paths),
+            "hands": _hands(s)}
+
+
+def _motions(s, paths):
+    """a role -> how the game moves its objects, each motion from 0 (at rest) to 1; None in a sheet of TubeKit 1.1.1 or older"""
+    v = s.get("motions")
+    if v is None:
+        return None
+    if not isinstance(v, dict):
+        _fail("firearm.motions", "must be an object")
+    out = {}
+    for role, lst in v.items():
+        p = "firearm.motions." + role
+        if not isinstance(lst, list):
+            _fail(p, "must be a list")
+        motions = []
+        for i, x in enumerate(lst):
+            q = f"{p}[{i}]"
+            if not isinstance(x, dict):
+                _fail(q, "must be an object")
+            path = x.get("path")
+            if not isinstance(path, str) or path not in paths:
+                _fail(q + ".path", "must name an object's path")
+            if x.get("type") not in MOTION_TYPES:
+                _fail(q + ".type", "must be rotation, linear, or scale")
+            m = {"path": path, "type": x["type"], "end": _vec(x, "end", q + ".end", 3, None), "keys": []}
+            keys = x.get("keys")
+            if keys is not None:
+                if not isinstance(keys, list):
+                    _fail(q + ".keys", "must be a list")
+                for j, k in enumerate(keys):
+                    r = f"{q}.keys[{j}]"
+                    if not isinstance(k, dict):
+                        _fail(r, "must be an object")
+                    at = k.get("at")
+                    if not _is_num(at) or at < 0 or at > 1:
+                        _fail(r + ".at", "must be a number from 0 to 1")
+                    m["keys"].append({"at": float(at), "move": _vec(k, "move", r + ".move", 3, None)})
+            m["additive"] = _bool(x, "additive", q + ".additive", False)
+            m["positions"] = None
+            pos = x.get("positions")
+            if pos is not None:
+                if not isinstance(pos, list) or len(pos) < 2:
+                    _fail(q + ".positions", "must be a list of two or more names")
+                for j, name in enumerate(pos):
+                    if not isinstance(name, str) or not name:
+                        _fail(f"{q}.positions[{j}]", "must be a name")
+                m["positions"] = list(pos)
+            motions.append(m)
+        out[role] = motions
+    return out
+
+
+# which hand may work a control, as the item package's firearm.hands names it
+HAND_CHOICES = ["both", "left", "right", "none"]
+
+
+def _hands(s):
+    """firearm.hands: each control the template has to the hand that may work it, None in a sheet of TubeKit 1.1 or older"""
+    v = s.get("hands")
+    if v is None:
+        return None
+    if not isinstance(v, dict):
+        _fail("firearm.hands", "must be an object")
+    for k, x in v.items():
+        if x not in HAND_CHOICES:
+            _fail("firearm.hands." + k, "must be both, left, right, or none")
+    return dict(v)
 
 
 def _magazine(s, paths):
@@ -293,6 +365,55 @@ def _magazine(s, paths):
                 _fail(f"{p}[{j}]", "must be an object")
             places.append(_place(x, f"{p}[{j}]"))
         out["stacks"].append(places)
+    out["column"] = _column(s.get("column"))
+    return out
+
+
+def _num(o, key, path, default):
+    v = o.get(key)
+    if v is None:
+        return default
+    if not _is_num(v):
+        _fail(path, "must be a number")
+    return float(v)
+
+
+def _count(o, key, path, default):
+    v = o.get(key)
+    if v is None:
+        return default
+    if not _is_whole(v) or v < 0:
+        _fail(path, "must be a whole number, 0 or more")
+    return int(v)
+
+
+def _column(v):
+    """the first round list's numbers that place its rounds and its follower, or null (a sheet of TubeKit 1.1 or older)"""
+    if v is None:
+        return None
+    p = "magazine.column"
+    if not isinstance(v, dict):
+        _fail(p, "must be an object or null")
+    out = {"spacing": _num(v, "spacing", p + ".spacing", 0.0),
+           "axis": _vec(v, "axis", p + ".axis", 3, [0, -1, 0]),
+           "curveAxis": _vec(v, "curveAxis", p + ".curveAxis", 3, [0, 0, 1]),
+           "curvature": _num(v, "curvature", p + ".curvature", 0.0),
+           "straight": _num(v, "straight", p + ".straight", 0.0),
+           "roundLength": _bool(v, "roundLength", p + ".roundLength", False),
+           "doubleAngle": _num(v, "doubleAngle", p + ".doubleAngle", 0.0),
+           "startSide": _bool(v, "startSide", p + ".startSide", False),
+           "straightRounds": _count(v, "straightRounds", p + ".straightRounds", 0),
+           "blendRounds": _count(v, "blendRounds", p + ".blendRounds", 1),
+           "capacity": _count(v, "capacity", p + ".capacity", 0),
+           "visibleRounds": _count(v, "visibleRounds", p + ".visibleRounds", 0),
+           "followerMoves": _bool(v, "followerMoves", p + ".followerMoves", False),
+           "followerRest": _place(v.get("followerRest"), p + ".followerRest"),
+           "followerParent": _place(v.get("followerParent"), p + ".followerParent"),
+           "followerOffset": _num(v, "followerOffset", p + ".followerOffset", 0.0),
+           "followerPose": _place(v.get("followerPose"), p + ".followerPose") or {"pos": [0.0, 0.0, 0.0], "rot": [0.0, 0.0, 0.0, 1.0]},
+           "followerByLastRound": _bool(v, "followerByLastRound", p + ".followerByLastRound", False),
+           "dummies": _count(v, "dummies", p + ".dummies", 0),
+           "dummyStart": _count(v, "dummyStart", p + ".dummyStart", 0)}
     return out
 
 
@@ -310,6 +431,37 @@ def _round(s, paths):
     out["spentBox"] = _box(s.get("spentBox"), "round.spentBox")
     for k in ("pressurePSI", "recoilMultiplier", "damageMultiplier", "dragMultiplier"):
         out[k] = _num_or_null(s, k, "round." + k)
+    return out
+
+
+def _sounds(top, paths):
+    """a gun's or magazine's sound sets: each where its object names it, its class and name, and its sounds by field"""
+    v = top.get("sounds")
+    if v is None:
+        return []
+    if not isinstance(v, list):
+        _fail("sounds", "must be a list")
+    out = []
+    for i, x in enumerate(v):
+        p = f"sounds[{i}]"
+        if not isinstance(x, dict):
+            _fail(p, "must be an object")
+        path = x.get("path")
+        if not isinstance(path, str) or path not in paths:
+            _fail(p + ".path", "must name an object's path")
+        snd = {"path": path}
+        for k in ("component", "field", "kind", "profile"):
+            if not isinstance(x.get(k), str):
+                _fail(p + "." + k, "must be text")
+            snd[k] = x[k]
+        ev = x.get("events")
+        if not isinstance(ev, dict):
+            _fail(p + ".events", "must be an object")
+        for k, e in ev.items():
+            if not isinstance(e, str) or not e:
+                _fail(p + ".events." + k, "must be text that is not empty")
+        snd["events"] = dict(ev)
+        out.append(snd)
     return out
 
 
@@ -370,6 +522,7 @@ def _check(top):
     if not isinstance(sec, dict):
         _fail(kind, f"must be an object for a {kind} sheet")
     s[kind] = {"firearm": _firearm, "magazine": _magazine, "round": _round}[kind](sec, paths)
+    s["sounds"] = _sounds(top, paths)
     s["problems"] = _texts(top, "problems", "problems")
     return s
 

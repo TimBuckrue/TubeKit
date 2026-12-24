@@ -1,0 +1,167 @@
+{
+ "format": "tubekit.items",
+ "version": 1,
+ "producer": "make_package_walls",
+ "source": "TubeKit's level test",
+ "materials": [
+  {
+   "id": "Ground",
+   "color": [
+    0.5,
+    0.5,
+    0.48
+   ],
+   "roughness": 0.95
+  },
+  {
+   "id": "Wall",
+   "color": [
+    0.7,
+    0.6,
+    0.5
+   ],
+   "roughness": 0.9
+  }
+ ],
+ "meshes": [
+  {
+   "id": 0,
+   "name": "Front Face",
+   "len": 64,
+   "v": 4,
+   "i": 6,
+   "flags": 0,
+   "sub": [
+    [
+     0,
+     6
+    ]
+   ],
+   "bounds": [
+    -1,
+    0,
+    0,
+    1,
+    2,
+    0
+   ],
+   "off": 0
+  },
+  {
+   "id": 1,
+   "name": "Both Faces",
+   "len": 80,
+   "v": 4,
+   "i": 12,
+   "flags": 0,
+   "sub": [
+    [
+     0,
+     12
+    ]
+   ],
+   "bounds": [
+    -1,
+    0,
+    0,
+    1,
+    2,
+    0
+   ],
+   "off": 64
+  },
+  {
+   "id": 2,
+   "name": "Thin Box",
+   "len": 176,
+   "v": 8,
+   "i": 36,
+   "flags": 0,
+   "sub": [
+    [
+     0,
+     36
+    ]
+   ],
+   "bounds": [
+    -1,
+    0,
+    -0.01,
+    1,
+    2,
+    0.01
+   ],
+   "off": 144
+  },
+  {
+   "id": 3,
+   "name": "Chunk",
+   "len": 64,
+   "v": 4,
+   "i": 6,
+   "flags": 0,
+   "sub": [
+    [
+     0,
+     6
+    ]
+   ],
+   "bounds": [
+    -1,
+    0,
+    -1,
+    1,
+    0,
+    1
+   ],
+   "off": 320
+  },
+  {
+   "id": 4,
+   "name": "Both Faces Chunk",
+   "len": 80,
+   "v": 4,
+   "i": 12,
+   "flags": 0,
+   "sub": [
+    [
+     0,
+     12
+    ]
+   ],
+   "bounds": [
+    -1,
+    0,
+    -1,
+    1,
+    0,
+    1
+   ],
+   "off": 384
+  },
+  {
+   "id": 5,
+   "name": "Both Faces Bulge",
+   "len": 688,
+   "v": 25,
+   "i": 192,
+   "flags": 0,
+   "sub": [
+    [
+     0,
+     192
+    ]
+   ],
+   "bounds": [
+    -1.5,
+    0.0,
+    -0.15,
+    1.5,
+    2.25,
+    -0.0
+   ],
+   "off": 464
+  }
+ ],
+ "items": []
+}

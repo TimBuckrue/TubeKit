@@ -109,8 +109,16 @@ static class ModelHarness
         bool v6 = mountTypes || a.Items.Any(i => i.Nodes.Any(n => n.Laser != null || n.Reflex != null || n.Scope != null || n.Mount != null));
         // format 7, a glove
         bool v7 = a.Items.Any(i => i.Kind == "gloves");
-        int least = v7 ? 7 : v6 ? 6 : v5 ? 5 : v4 ? 4 : a.Items.Any(i => i.HandShapes.Count > 0) ? 3 : v2 ? 2 : 1;
-        int minReader = mountTypes ? 6 : a.Definitions.Count > 0 ? 2 : 1;
+        // format 8, a skin or a game part, which also needs minReader 8, or a gun's muzzle mounts or hands or a node's mount cover
+        bool parts = a.Items.Any(i => i.Nodes.Any(n => n.GamePart != null));
+        bool muzzle = a.Items.Any(i => (i.Firearm != null && (i.Firearm.MuzzleMounts != null || i.Firearm.MuzzleThreadLength.HasValue || (i.Firearm.Hands != null && i.Firearm.Hands.Count > 0) || i.Firearm.Parts.Any(p => p.Motion != null))) || i.Nodes.Any(n => n.MountCover != null));
+        bool v8 = parts || muzzle || a.Skins.Count > 0;
+        // format 9, a material's lit, vertexColors, decal, or particle
+        bool v9 = a.Materials.Any(m => m.Lit || m.VertexColors != 0f || m.Decal.HasValue || m.Particle != null)
+                  || a.Items.Any(i => i.Magazine?.Stack != null && (i.Magazine.Stack.Lean.HasValue
+                                      || (i.Magazine.Stack.TopAnyFit && (i.Magazine.Stack.TopPos != null || i.Magazine.Stack.TopRot != null) && !(i.Magazine.Fit ?? "").StartsWith("own:"))));
+        int least = v9 ? 9 : v8 ? 8 : v7 ? 7 : v6 ? 6 : v5 ? 5 : v4 ? 4 : a.Items.Any(i => i.HandShapes.Count > 0) ? 3 : v2 ? 2 : 1;
+        int minReader = parts ? 8 : mountTypes ? 6 : a.Definitions.Count > 0 ? 2 : 1;
         o.Append(",\"versionRight\":").Append(b.Version == least && b.MinReader == minReader ? "true" : "false");
         var c = PackageReader.Read(PackageWriter.ToJson(b), null);
         b.Version = a.Version;

@@ -1,0 +1,151 @@
+{
+  "format": "tubekit.levels",
+  "version": 2,
+  "minReader": 1,
+  "producer": "TubeKit for Unity 1.2.0",
+  "levels": [
+    {
+      "id": "SkyYard",
+      "name": "Sky Yard",
+      "description": "A level of TubeKit's guide to light, sky, and fog.",
+      "spawn": {
+        "pos": [0, 0, 0],
+        "rot": [0, 0, 0, 1]
+      },
+      "vendo": {
+        "pos": [-4, 0, -2],
+        "rot": [0, 0.3826835, 0, 0.92387956]
+      },
+      "drawDistance": 1000,
+      "sky": {
+        "color": [0.7386675, 0.67114246, 0.34658462]
+      },
+      "ambient": {
+        "color": [0.50677013, 0.5061271, 0.43727619],
+        "intensity": 1
+      },
+      "fog": {
+        "color": [0.75, 0.8, 0.85],
+        "density": 0
+      },
+      "surface": "Concrete_Solid",
+      "lighting": {
+        "sky": {
+          "cubemap": "light/SkyYard_sky.f45c"
+        },
+        "ambient": {
+          "probe": [0.22036111, 0.09157865, 0.017481372, 0.0063775843, 0.0031816084, 0.00874207, 0.021588974, 0.026226487, 0.03360891, 0.21975625, 0.12189584, 0.020906396, 0.007620151, 0.00398084, 0.010939088, 0.02017968, 0.026679643, 0.028774817, 0.1605075, 0.14179878, 0.020001505, 0.0072780508, 0.00496455, 0.013641862, 0.008349255, 0.017945018, 0.0036091267]
+        }
+      },
+      "nodes": [
+        {
+          "name": "Ground",
+          "pos": [0, -0.5, 0],
+          "scale": [120, 1, 120],
+          "mesh": 0,
+          "materials": ["Yard ground"],
+          "castShadows": true,
+          "colliders": [
+            {
+              "shape": "box",
+              "size": [1, 1, 1]
+            }
+          ]
+        },
+        {
+          "name": "Block 0",
+          "pos": [0, 0.75, 12],
+          "scale": [1.5, 1.5, 1.5],
+          "mesh": 0,
+          "materials": ["Yard concrete"],
+          "castShadows": true,
+          "colliders": [
+            {
+              "shape": "box",
+              "size": [1, 1, 1]
+            }
+          ]
+        },
+        {
+          "name": "Block 1",
+          "pos": [7.833269, 1.25, 10.35127],
+          "scale": [1.5, 2.5, 1.5],
+          "mesh": 0,
+          "materials": ["Yard concrete"],
+          "castShadows": true,
+          "colliders": [
+            {
+              "shape": "box",
+              "size": [1, 1, 1]
+            }
+          ]
+        },
+        {
+          "name": "Block 2",
+          "pos": [11.686172, 1.75, 4.1823835],
+          "scale": [1.5, 3.5, 1.5],
+          "mesh": 0,
+          "materials": ["Yard concrete"],
+          "castShadows": true,
+          "colliders": [
+            {
+              "shape": "box",
+              "size": [1, 0.99999994, 1]
+            }
+          ]
+        },
+        {
+          "name": "Block 3",
+          "pos": [5.9833207, 0.75, -2.1366484],
+          "scale": [1.5, 1.5, 1.5],
+          "mesh": 0,
+          "materials": ["Yard concrete"],
+          "castShadows": true,
+          "colliders": [
+            {
+              "shape": "box",
+              "size": [1, 1, 1]
+            }
+          ]
+        },
+        {
+          "name": "Block 4",
+          "pos": [-7.0803256, 1.25, -2.9675844],
+          "scale": [1.5, 2.5, 1.5],
+          "mesh": 0,
+          "materials": ["Yard concrete"],
+          "castShadows": true,
+          "colliders": [
+            {
+              "shape": "box",
+              "size": [1, 1, 1]
+            }
+          ]
+        },
+        {
+          "name": "Block 5",
+          "pos": [-17.595543, 1.75, 3.681246],
+          "scale": [1.5, 3.5, 1.5],
+          "mesh": 0,
+          "materials": ["Yard concrete"],
+          "castShadows": true,
+          "colliders": [
+            {
+              "shape": "box",
+              "size": [1, 0.99999994, 1]
+            }
+          ]
+        },
+        {
+          "name": "Sun",
+          "rot": [-0.013624282, 0.98177195, -0.07726713, -0.1731129],
+          "light": {
+            "type": "directional",
+            "color": [1, 0.72, 0.48],
+            "intensity": 1.1
+          }
+        }
+      ]
+    }
+  ]
+}

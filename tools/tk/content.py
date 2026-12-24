@@ -12,7 +12,7 @@ FILE = "content.json"
 
 # kind -> (title, what a modder names it for)
 KINDS = {
-    "items": ("Items", "VendO items' related items, grab point donors, `SelfTestRun.Spawn`, item templates"),
+    "items": ("Items", "VendO items' related items, grab point donors, `SelfTestRun.Spawn`, item templates, a level's item spawns"),
     "calibers": ("Calibers", "a round's caliber, and the calibers a magazine or gun takes"),
     "magazine-fits": ("Magazine fits", "which magazine wells a magazine fits, and which magazines a gun takes"),
     "vendo-folders": ("VendO folders", "where a VendO item is listed (`game:<folder ID>`)"),
@@ -31,7 +31,7 @@ KINDS = {
     "loot-assets": ("Loot assets", "a campaign stage's loot entries (\"loot\"): patterns, loot tables, loot groups, and money"),
     "item-sources": ("Item sources", "the items a loot pattern picks from (\"items\" beside \"loot\")"),
     "enemy-encounters": ("Enemy encounters", "a campaign stage's room and hall encounters"),
-    "sosig-profiles": ("Sosig profiles", "a campaign stage's Sosig type swaps (\"replace\")"),
+    "sosig-profiles": ("Sosig profiles", "a campaign stage's Sosig type swaps (\"replace\"), a level's enemy spawns"),
     "sosig-pools": ("Sosig profile pools", "a campaign stage's alert responders (\"alert\": {\"pool\"})"),
 }
 
@@ -76,6 +76,13 @@ def _num(v):
     if isinstance(v, bool) or not isinstance(v, (int, float)):
         return ""
     return str(int(v)) if float(v).is_integer() else f"{v:g}"
+
+
+def _size(b):
+    """an item's size from its bounds [center x, y, z, size x, y, z], as "0.3 x 0.6 x 0.2", or empty"""
+    if not isinstance(b, list) or len(b) != 6:
+        return ""
+    return " x ".join(_num(v) for v in b[3:])
 
 
 def _template(r):
@@ -125,6 +132,7 @@ EXTRA = {
     "sosig-profiles": [("Asset", lambda r: _cell(r.get("asset"))), ("Kill points", lambda r: _num(r.get("killPoints")))],
     "sosig-pools": [("Asset", lambda r: _cell(r.get("asset")))],
     "calibers": [("Loads", lambda r: _ids(r.get("rounds")))],
+    "mounts": [("Muzzle", lambda r: ("threaded" if r.get("shape") == "threaded" else "point") if r.get("muzzle") is True else "")],
     "magazine-fits": [("Holds", lambda r: _cell(r.get("container"))), ("Magazines", lambda r: _ids(r.get("magazines"))),
                       ("Guns", lambda r: _ids(r.get("guns")))],
     "sounds": [("Seconds", lambda r: _num(r.get("seconds"))), ("Loops", lambda r: "yes" if r.get("loops") is True else ""),
@@ -165,6 +173,13 @@ def write_pages(data, out):
             cols += [(h, (lambda i: lambda r: _arm(r)[i])(n))
                      for n, h in enumerate(("Is a", "Caliber or fit", "Calibers", "Container, capacity, class, action",
                                             "Template"))]
+        # TubeKit 1.2.0: each item's size, and each Sosig profile's shown name, family, role, and flag, when the listing has them
+        if kind == "items" and any("bounds" in r for r in rows):
+            cols.append(("Size (m)", lambda r: _size(r.get("bounds"))))
+        if kind == "sosig-profiles" and any("family" in r for r in rows):
+            cols += [("Shown name", lambda r: _cell(r.get("displayName"))),
+                     ("Family, role", lambda r: ", ".join(_cell(r[k]) for k in ("family", "role") if r.get(k) and r.get(k) != "None")),
+                     ("Spawner list", lambda r: "yes" if r.get("spawnable") is True else "")]
         lines = [f"# {title}", "", head, "", use[:1].upper() + use[1:] + "." if use else "", "",
                  "| ID | Name | From |" + "".join(f" {h} |" for h, _ in cols),
                  "| --- | --- | --- |" + " --- |" * len(cols)]

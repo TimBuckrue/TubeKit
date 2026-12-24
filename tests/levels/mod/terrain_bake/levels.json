@@ -1,0 +1,73 @@
+{
+  "format": "tubekit.levels",
+  "version": 2,
+  "minReader": 2,
+  "producer": "TubeKit for Unity 1.2.0",
+  "levels": [
+    {
+      "id": "BakeTerrain",
+      "name": "TubeKit Test Bake Terrain",
+      "spawn": {
+        "pos": [0, 0, -2],
+        "rot": [0, 0, 0, 1]
+      },
+      "vendo": {
+        "pos": [-10, 0, -2],
+        "rot": [0, 0, 0, 1]
+      },
+      "drawDistance": 1000,
+      "sky": {
+        "color": [0.1, 0.1, 0.12]
+      },
+      "ambient": {
+        "color": [0.04, 0.04, 0.04],
+        "intensity": 1
+      },
+      "fog": {
+        "color": [0.75, 0.8, 0.85],
+        "density": 0
+      },
+      "surface": "Concrete_Solid",
+      "lighting": {
+        "lightmaps": {
+          "maps": [
+            {
+              "color": "light/BakeTerrain_lightmap0.f45t"
+            }
+          ]
+        }
+      },
+      "nodes": [
+        {
+          "name": "Ground",
+          "pos": [-16, 0, -4]
+        },
+        {
+          "name": "Ground Chunk 0 0",
+          "parent": 0,
+          "mesh": 0,
+          "materials": ["Bake pale"],
+          "castShadows": true,
+          "colliders": [
+            {
+              "shape": "mesh",
+              "mesh": 0
+            }
+          ],
+          "lightmap": {
+            "index": 0,
+            "scaleOffset": [0.796875, 0.6015625, 0.00390625, 0.00390625]
+          }
+        },
+        {
+          "name": "Red Lamp",
+          "pos": [-6, 1.5, 6]
+        },
+        {
+          "name": "Blue Lamp",
+          "pos": [6, 1.5, 6]
+        }
+      ]
+    }
+  ]
+}

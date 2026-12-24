@@ -1,0 +1,10 @@
+{
+ "error": null,
+ "levels": [
+  "Hall"
+ ],
+ "skipped": [],
+ "warnings": [
+  "Hall: lighting.reflections: a level has at most 64 reflection probes, so the ones after the first 64 are left out."
+ ]
+}

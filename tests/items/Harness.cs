@@ -49,8 +49,31 @@ static class Harness
         sb.Append(",\"warnings\":[").Append(string.Join(",", doc.Warnings.Select(S))).Append("]");
         // a digest of what was read, so the two readers' defaults are compared too
         sb.Append(",\"digest\":[").Append(string.Join(",", doc.Items.Select(Digest))).Append("]");
+        sb.Append(",\"materials\":[").Append(string.Join(",", doc.Materials.Select(m => S(MaterialDigest(m))))).Append("]");
         sb.Append(",\"definitions\":[").Append(string.Join(",", doc.Definitions.Select(d => S(d.Kind + " " + d.Id + " " + d.Name + " " + d.Template + " " + (d.ContentId ?? "null"))))).Append("]");
+        sb.Append(",\"skins\":[").Append(string.Join(",", doc.Skins.Select(s => S(Skin(s))))).Append("]");
+        sb.Append(",\"skippedSkins\":[").Append(string.Join(",", doc.SkippedSkins.Select(kv => "[" + S(kv.Key) + "," + S(kv.Value) + "]"))).Append("]");
         return sb.Append("}").ToString();
+    }
+
+    /// <summary>format 8: a skin as test_items.py's digest_skin writes it</summary>
+    static string Skin(PkgSkin s)
+    {
+        var parts = new List<string> { s.Id + " " + s.Name + " [" + string.Join(" ", s.Items) + "]" };
+        foreach (var m in s.Materials)
+            parts.Add(m.Material + " " + m.Mode + " " + (m.Base ?? "-") + " " + (m.Normal ?? "-") + " " + (m.Packed ?? "-") + " "
+                      + (m.Color != null ? V(m.Color) : "-") + " " + O(m.NormalScale));
+        return string.Join("\n", parts);
+    }
+
+    /// <summary>a material as test_items.py's digest_material writes it (format 9's fields included)</summary>
+    static string MaterialDigest(PkgMaterial m)
+    {
+        var pl = m.Particle;
+        return m.Id + " " + (m.Base ?? "-") + " " + (m.Normal ?? "-") + " " + (m.Packed ?? "-") + " " + (m.EmissionMap ?? "-") + " " + V(m.Color) + " "
+               + N(m.NormalScale) + " " + N(m.Roughness) + " " + N(m.Metal) + " " + V(m.Emission) + " " + N(m.Cutout) + " " + B(m.TwoSided) + " " + m.Blend + " "
+               + V(m.Tiling) + " " + V(m.Offset) + " " + B(m.Lit) + " " + N(m.VertexColors) + " " + O(m.Decal) + " "
+               + (pl == null ? "-" : "particle " + B(pl.FlipbookBlending) + " " + (pl.CameraFade != null ? V(pl.CameraFade) : "-"));
     }
 
     static string O(float? f) => f.HasValue ? N(f.Value) : "-";
@@ -79,7 +102,7 @@ static class Harness
                       + (s == null ? "-" : "stack " + O(s.Spacing) + " " + O(s.Straight) + " " + O(s.CurveRadius) + " " + B(s.Straighten) + " "
                          + (s.PerRoundPos != null ? V(s.PerRoundPos) : "-") + " " + (s.PerRoundRot != null ? V(s.PerRoundRot) : "-") + " "
                          + (s.TopPos != null ? V(s.TopPos) : "-") + " " + (s.TopRot != null ? V(s.TopRot) : "-") + " "
-                         + (s.TopSteps != null ? V(s.TopSteps) : "-"))
+                         + (s.TopSteps != null ? V(s.TopSteps) : "-") + " " + B(s.TopAnyFit) + " " + O(s.Lean))
                       + " " + (m.Colliders ?? "-") + " " + B(m.InLoot) + " " + L(m.Calibers));
         }
         if (it.Firearm != null)
@@ -87,9 +110,15 @@ static class Harness
             var f = it.Firearm;
             parts.Add("firearm " + f.Template + " " + f.HideTemplate + " " + L(f.HideTemplateNames) + " " + (f.Colliders ?? "-") + " " + O(f.SlideTravel) + " "
                       + O(f.RecoilFactor) + " " + O(f.InaccuracyMOA) + " " + (f.ShotSoundFrom ?? "-") + " " + B(f.KeepTags) + " " + L(f.Calibers) + " " + L(f.Fits));
-            foreach (var p in f.Parts) parts.Add("part " + (p.Part ?? "-") + " " + (p.Role ?? "-") + " " + p.Node + " " + B(p.Pivot));
+            foreach (var p in f.Parts)
+            {
+                parts.Add("part " + (p.Part ?? "-") + " " + (p.Role ?? "-") + " " + p.Node + " " + B(p.Pivot));
+                if (p.Motion != null) parts.Add("motion " + p.Motion.Type + " " + p.Motion.Axis + " " + string.Join(" ", p.Motion.At.Select(N)));
+            }
             foreach (var kv in f.Points.OrderBy(k => k.Key, StringComparer.Ordinal)) parts.Add("fpoint " + kv.Key + " " + kv.Value);
             foreach (var r in f.Rails) parts.Add("rail " + r.Name + " " + r.Node + " " + O(r.Length) + " " + r.Type);
+            if (f.MuzzleMounts != null || f.MuzzleThreadLength.HasValue) parts.Add("muzzleMounts " + L(f.MuzzleMounts) + " " + O(f.MuzzleThreadLength));
+            if (f.Hands != null) parts.Add("hands " + string.Join(",", PackageReader.HandControls.Where(f.Hands.ContainsKey).Select(k => k + "=" + f.Hands[k])));
         }
     }
 
@@ -143,6 +172,8 @@ static class Harness
                          + (n.Light.InnerAngle.HasValue ? N(n.Light.InnerAngle.Value) : "-") + " " + B(n.Light.Shadows)));
             var wp = Part(n);
             if (wp != null) parts.Add(wp);
+            if (n.GamePart != null) parts.Add("gamePart " + n.GamePart.Item + " [" + n.GamePart.Part + "] " + (n.GamePart.Colliders ? "1" : "0"));
+            if (n.MountCover != null) parts.Add("mountCover " + n.MountCover.Mount + " " + n.MountCover.WhileMounted);
         }
         foreach (var t in it.Toggles)
             parts.Add("toggle " + t.Name + " " + t.Button + " " + B(t.On) + B(t.WhileAttached) + " " + N(t.MaxPress) + " " + (t.SoundOn ?? "-") + " " + (t.SoundOff ?? "-"));
@@ -183,7 +214,16 @@ static class Harness
             {
                 HasBase = Bool(i, "hasBase"), HasNormal = Bool(i, "hasNormal"), HasPacked = Bool(i, "hasPacked"), HasEmissionMap = Bool(i, "hasEmissionMap"),
                 Cutout = (float)Num(i, "cutout", 0), TwoSided = Bool(i, "twoSided"), Blend = i.Get("blend")?.String ?? "opaque",
+                Lit = Bool(i, "lit"), VertexColors = (float)Num(i, "vertexColors", 0), Decal = (int)Num(i, "decal", -1),
             };
+            var pl = i.Get("particle");
+            if (pl != null && pl.Kind == JKind.Object)
+            {
+                input.Particle = true;
+                input.FlipbookBlending = Bool(pl, "flipbookBlending");
+                var cf = pl.Get("cameraFade");
+                if (cf != null && cf.Kind == JKind.Array) input.CameraFade = cf.Items.Select(x => (float)x.Number).ToArray();
+            }
             var e = i.Get("emission");
             if (e != null) input.Emission = e.Items.Select(x => (float)x.Number).ToArray();
             var p = MaterialRules.Decide(input);
@@ -196,6 +236,7 @@ static class Harness
             sb.Append(",\"flatNormal\":").Append(p.FlatNormal ? "true" : "false");
             sb.Append(",\"madePacked\":").Append(p.MadePacked ? "true" : "false");
             sb.Append(",\"droppedEmission\":").Append(p.DroppedEmission ? "true" : "false");
+            sb.Append(",\"roughMetalVector\":").Append(p.RoughMetalVector ? "true" : "false");
             sb.Append(",\"floats\":{").Append(string.Join(",", p.Floats.Select(kv => S(kv.Key) + ":" + N(kv.Value)))).Append("}");
             Console.WriteLine(sb.Append("}").ToString());
         }

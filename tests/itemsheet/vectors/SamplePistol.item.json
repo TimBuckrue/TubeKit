@@ -1,0 +1,126 @@
+{
+ "format": "tubekit.item",
+ "version": 1,
+ "id": "SamplePistol",
+ "contentId": "extref://footlong.base/SamplePistol",
+ "name": "Sample Pistol",
+ "tubekit": "1.2.0",
+ "retubed": "0.2.20",
+ "game": "v000000",
+ "unity": "6000.3.3f1",
+ "written": "2026-12-22T00:00:00Z",
+ "objects": [
+  {
+   "name": "SamplePistol",
+   "path": "",
+   "parent": null
+  },
+  {
+   "name": "Frame",
+   "path": "Frame",
+   "parent": ""
+  },
+  {
+   "name": "Slide",
+   "path": "Slide",
+   "parent": "",
+   "pos": [
+    0,
+    0.03,
+    0.02
+   ]
+  },
+  {
+   "name": "Sight",
+   "path": "Slide/Sight",
+   "parent": "Slide",
+   "pos": [
+    0,
+    0.045,
+    0.02
+   ],
+   "item": true
+  },
+  {
+   "name": "Slide",
+   "path": "Slide#2",
+   "parent": "",
+   "active": false
+  }
+ ],
+ "renderers": [
+  {
+   "path": "Frame",
+   "file": "SamplePistol.0.itemmesh",
+   "mesh": "SampleFrame",
+   "vertices": 4,
+   "triangles": 2,
+   "submeshes": 1,
+   "materials": [
+    "SamplePistol"
+   ]
+  },
+  {
+   "path": "Slide",
+   "file": "SamplePistol.1.itemmesh",
+   "mesh": "SampleSlide",
+   "vertices": 4,
+   "triangles": 2,
+   "submeshes": 2,
+   "materials": [
+    "SamplePistol",
+    "SampleMetal"
+   ]
+  },
+  {
+   "path": "Slide/Sight",
+   "file": "SamplePistol.2.itemmesh",
+   "mesh": "SampleSight",
+   "vertices": 3,
+   "triangles": 1,
+   "submeshes": 1,
+   "materials": [
+    "SampleSight"
+   ]
+  }
+ ],
+ "materials": [
+  {
+   "name": "SamplePistol",
+   "shader": "Shader Graphs/Footlong Standard",
+   "texture": "SamplePistol_BC",
+   "size": [
+    2048,
+    2048
+   ],
+   "baseMap": "SamplePistol.SamplePistol_BC.item.png",
+   "color": [
+    1,
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "name": "SampleMetal",
+   "shader": "Shader Graphs/Footlong Standard",
+   "color": [
+    0.2,
+    0.2,
+    0.2,
+    1
+   ]
+  },
+  {
+   "name": "SampleSight",
+   "shader": "Made/Up Lens",
+   "texture": "SampleSight_BC",
+   "size": [
+    512,
+    512
+   ],
+   "baseMap": "SamplePistol.SampleSight_BC.item.png"
+  }
+ ],
+ "problems": []
+}

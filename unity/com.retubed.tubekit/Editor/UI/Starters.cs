@@ -171,6 +171,11 @@ namespace TubeKit.Unity.Editor
                 profile.tubeKitVersion = ItemExporter.TemplateKindsVersion;
             if (asset.GetComponent<TubeKitGloves>() != null && ItemExporter.OlderThan(profile.tubeKitVersion, ItemExporter.GlovesVersion))
                 profile.tubeKitVersion = ItemExporter.GlovesVersion;
+            // format 8: a skin, or a game part on a node, needs the TubeKit that reads them
+            if (asset.GetComponent<TubeKitSkin>() != null && ItemExporter.OlderThan(profile.tubeKitVersion, ItemExporter.SkinsVersion))
+                profile.tubeKitVersion = ItemExporter.SkinsVersion;
+            if (asset.GetComponentInChildren<TubeKitGamePart>(true) != null && ItemExporter.OlderThan(profile.tubeKitVersion, ItemExporter.GamePartsVersion))
+                profile.tubeKitVersion = ItemExporter.GamePartsVersion;
             // format 6: a laser, a sight, a scope, or a mount needs the TubeKit that reads them (StartersParts.cs)
             if (HasParts(asset) && ItemExporter.OlderThan(profile.tubeKitVersion, ItemExporter.FormatSixVersion))
                 profile.tubeKitVersion = ItemExporter.FormatSixVersion;

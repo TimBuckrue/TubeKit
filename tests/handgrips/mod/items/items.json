@@ -1,0 +1,89 @@
+{
+  "format": "tubekit.items",
+  "version": 3,
+  "minReader": 1,
+  "producer": "written by hand",
+  "source": "TubeKit's test mod for grips moved to the hand and a palmed magazine: Unity's built-in shapes and plain materials only. Each number of a hand shape is a made-up change",
+  "materials": [
+    { "id": "Orange", "color": [0.95, 0.45, 0.1], "roughness": 0.6 },
+    { "id": "Teal", "color": [0.1, 0.55, 0.55], "roughness": 0.5 }
+  ],
+  "items": [
+    {
+      "id": "TestBullpup",
+      "kind": "firearm_from_template",
+      "name": "Test bullpup",
+      "nodes": [
+        { "name": "ForeGrip", "pos": [0, 0, -0.1985] }
+      ],
+      "firearm": { "template": "M4A1", "points": { "foreGrip": "ForeGrip" }, "hideTemplate": "bound" },
+      "handShapes": [
+        { "grabPoint": "_HandguardGrab",
+          "right": { "joints": { "middle2": [0, 0, 0.0871557, 0.9961947] } } }
+      ],
+      "vendo": { "description": "An M4A1 whose fore grip is moved 30 cm back by a point, as a bullpup's, the hand shaped there. For TubeKit's tests." }
+    },
+    {
+      "id": "TestBullpupFloat",
+      "kind": "firearm_from_template",
+      "name": "Test bullpup, hand moved",
+      "nodes": [
+        { "name": "Marker", "pos": [0, 0, -0.1985] }
+      ],
+      "firearm": { "template": "M4A1", "hideTemplate": "bound" },
+      "handShapes": [
+        { "grabPoint": "_HandguardGrab",
+          "right": { "joints": { "middle2": [0, 0, 0.0871557, 0.9961947] }, "wrist": { "move": [0, 0, -0.3] } } }
+      ],
+      "vendo": { "description": "An M4A1 whose fore grip hand is moved 30 cm back in its shape and not by a point: the hand floats off the grip. For TubeKit's tests." }
+    },
+    {
+      "id": "TestForegrip",
+      "kind": "attachment",
+      "name": "Test foregrip",
+      "mass": 0.15,
+      "nodes": [
+        { "name": "Body", "primitive": "cube", "materials": ["Teal"], "pos": [0, 0.05, 0], "scale": [0.028, 0.1, 0.028],
+          "colliders": [ { "shape": "box", "size": [1, 1, 1] } ] },
+        { "name": "RailPoint", "role": "attachPoint" },
+        { "name": "Sensor", "role": "mountTrigger", "pos": [0, 0.005, 0], "colliders": [ { "shape": "box", "size": [0.03, 0.02, 0.03] } ] }
+      ],
+      "grab": { "points": [ { "name": "Grip", "pos": [0, -0.0111, 0.0219], "rot": [0, 0.173648, 0.984808, 0], "copyFrom": "Foregrip_KVertForegrip" } ] },
+      "attachment": { "kind": "grip", "mounts": ["extref://footlong.base/1913Rail"], "railFootprint": [-0.015, 0.015] },
+      "handShapes": [
+        { "grabPoint": "Grip",
+          "right": { "joints": { "middle2": [0, 0, 0.0871557, 0.9961947] } } }
+      ],
+      "vendo": { "description": "A vertical foregrip that copies the game's, the hand shaped on it. For TubeKit's tests." }
+    },
+    {
+      "id": "TestMug",
+      "kind": "prop",
+      "name": "Test mug",
+      "mass": 0.3,
+      "nodes": [
+        { "name": "Body", "primitive": "cylinder", "materials": ["Teal"], "pos": [0, 0.0475, 0], "scale": [0.08, 0.0475, 0.08],
+          "colliders": [ { "shape": "box", "size": [1, 2, 1] } ] },
+        { "name": "HandleTop", "primitive": "cube", "materials": ["Orange"], "pos": [-0.0525, 0.0725, 0], "scale": [0.025, 0.012, 0.012] },
+        { "name": "HandleBar", "primitive": "cube", "materials": ["Orange"], "pos": [-0.065, 0.05, 0], "scale": [0.012, 0.057, 0.012] },
+        { "name": "HandleBottom", "primitive": "cube", "materials": ["Orange"], "pos": [-0.0525, 0.0275, 0], "scale": [0.025, 0.012, 0.012] }
+      ],
+      "grab": { "points": [ { "name": "Grip", "pos": [-0.065, 0.05, 0], "rot": [-0.5, 0.5, 0.5, 0.5], "copyFrom": "LootItem_CoffeeMug" } ] },
+      "vendo": { "description": "The mug of item-grab-points.md, its handle a half ring 2.5 cm out on its -x side, its grip where the page puts it: on the handle's outer middle, turned 270, 90, 0, copying LootItem_CoffeeMug. For TubeKit's tests." }
+    },
+    {
+      "id": "TestPalmMag",
+      "kind": "magazine",
+      "name": "Test palm magazine",
+      "nodes": [
+        { "name": "Body", "primitive": "cube", "materials": ["Orange"], "pos": [0, -0.07, 0.006], "scale": [0.024, 0.15, 0.036] }
+      ],
+      "magazine": { "template": "GPistol_9mm_17rd_Magazine", "colliders": "template" },
+      "handShapes": [
+        { "grabPoint": "_MagPalm_Grab",
+          "right": { "joints": { "ring2": [0, 0, 0.0871557, 0.9961947] } } }
+      ],
+      "vendo": { "description": "A magazine on the G17's whose body sits lower than the template's, its palm grip shaped. For TubeKit's tests." }
+    }
+  ]
+}

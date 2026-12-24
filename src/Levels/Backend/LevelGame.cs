@@ -19,7 +19,8 @@
 //                                    CharacterController.Motor.CollidableLayers and StableGroundLayers (the ground check),
 //                                    LocomotionController.disableAllMovement, SetResetPoint(Vector3, Quaternion),
 //                                    Teleport(Vector3, Vector3, bool), Head
-//   Footlong.SceneSettings           Current.SceneDef (vault scene saves name it)
+//   Footlong.SceneSettings           Current.SceneDef (vault scene saves name it), Current.GameModeDef (the VendO
+//                                    takes its game mode from it in its Start)
 //   Footlong.SoundZoneController     DefaultTailClass, DefaultReverbClass, DefaultAmbianceClass (enums AudioTailClass,
 //                                    AudioReverbClass, AudioAmbianceClass)
 //   Footlong.PauseMenuSceneOptions   the pause menu's "Return To Hub"
@@ -472,41 +473,52 @@ namespace TubeKit.Backend
         // ------------------------------------------------------------------------------------------------ gameplay
 
         /// <summary>
-        /// The level's vault scene ID, its sound, the pause menu's "Return To Hub", and the head camera's draw distance.
-        /// Returns the camera's far clip before the change, or -1 when it was not changed.
+        /// The level's vault scene ID and the VendO's game mode, its sound (TubeKit's defaults where it gives none), the
+        /// pause menu's "Return To Hub", and the head camera's draw distance. Returns the camera's far clip before the
+        /// change, or -1 when it was not changed.
         /// </summary>
         [MethodImpl(MethodImplOptions.NoInlining)]
         internal static float SetupGameplay(LevelEntry e, Transform root, Camera head, List<string> warnings)
         {
             var d = e.Handle.Definition;
-            if (d.OwnVaultScenes && e.Def is SceneDef def)
+            var ss = Object.FindAnyObjectByType<SceneSettings>() != null ? SceneSettings.Current : null;
+            if (ss == null)
+                warnings.Add("the scene has no SceneSettings, so vault scenes saved here are filed under the game's own scene, and the VendO may not offer the sandbox's items");
+            else
             {
-                var ss = Object.FindAnyObjectByType<SceneSettings>() != null ? SceneSettings.Current : null;
-                if (ss != null) ss.SceneDef = def;      // the game mode stays the base scene's: Sandbox
-                else warnings.Add("the scene has no SceneSettings, so vault scenes saved here belong to the Indoor Range");
+                if (d.OwnVaultScenes && e.Def is SceneDef def) ss.SceneDef = def;
+                // the VendO takes its game mode from here in its Start, which has not run yet: a sandbox's, whatever the
+                // base scene's own data says
+                var sandbox = ExternalReference<GameModeDef>.Create(LevelRules.SandboxModeRef).GetAsset();
+                if (sandbox != null) ss.GameModeDef = sandbox;
+                else warnings.Add("the game has no Sandbox game mode, so the VendO keeps the base scene's");
             }
-            if (d.Sound != null)
+            var sound = d.Sound ?? new LevelSound();
+            var szc = Object.FindAnyObjectByType<SoundZoneController>();
+            if (szc == null) warnings.Add("the scene has no SoundZoneController, so the level's sound cannot be set");
+            else
             {
-                var szc = Object.FindAnyObjectByType<SoundZoneController>();
-                if (szc == null) warnings.Add("the scene has no SoundZoneController, so the level's sound stays the Indoor Range's");
-                else
+                string tailName = LevelRules.SoundOr(sound.Tail, LevelRules.DefaultTail);
+                if (!Enum.TryParse(tailName, true, out AudioTailClass tail))
                 {
-                    if (d.Sound.Tail != null)
-                    {
-                        if (Enum.TryParse(d.Sound.Tail, true, out AudioTailClass tail)) szc.DefaultTailClass = tail;
-                        else warnings.Add($"\"{d.Sound.Tail}\" is not one of the game's tail classes ({string.Join(", ", Enum.GetNames(typeof(AudioTailClass)))})");
-                    }
-                    if (d.Sound.Reverb != null)
-                    {
-                        if (Enum.TryParse(d.Sound.Reverb, true, out AudioReverbClass rev)) szc.DefaultReverbClass = rev;
-                        else warnings.Add($"\"{d.Sound.Reverb}\" is not one of the game's reverb classes ({string.Join(", ", Enum.GetNames(typeof(AudioReverbClass)))})");
-                    }
-                    if (d.Sound.Ambience != null)
-                    {
-                        if (Enum.TryParse(d.Sound.Ambience, true, out AudioAmbianceClass amb)) szc.DefaultAmbianceClass = amb;
-                        else warnings.Add($"\"{d.Sound.Ambience}\" is not one of the game's ambience classes ({string.Join(", ", Enum.GetNames(typeof(AudioAmbianceClass)))})");
-                    }
+                    warnings.Add($"\"{tailName}\" is not one of the game's tail classes ({string.Join(", ", Enum.GetNames(typeof(AudioTailClass)))}), so the level has TubeKit's default, {LevelRules.DefaultTail}");
+                    Enum.TryParse(LevelRules.DefaultTail, true, out tail);
                 }
+                szc.DefaultTailClass = tail;
+                string reverbName = LevelRules.SoundOr(sound.Reverb, LevelRules.DefaultReverb);
+                if (!Enum.TryParse(reverbName, true, out AudioReverbClass rev))
+                {
+                    warnings.Add($"\"{reverbName}\" is not one of the game's reverb classes ({string.Join(", ", Enum.GetNames(typeof(AudioReverbClass)))}), so the level has TubeKit's default, {LevelRules.DefaultReverb}");
+                    Enum.TryParse(LevelRules.DefaultReverb, true, out rev);
+                }
+                szc.DefaultReverbClass = rev;
+                string ambienceName = LevelRules.SoundOr(sound.Ambience, LevelRules.DefaultAmbience);
+                if (!Enum.TryParse(ambienceName, true, out AudioAmbianceClass amb))
+                {
+                    warnings.Add($"\"{ambienceName}\" is not one of the game's ambience classes ({string.Join(", ", Enum.GetNames(typeof(AudioAmbianceClass)))}), so the level has TubeKit's default, {LevelRules.DefaultAmbience}");
+                    Enum.TryParse(LevelRules.DefaultAmbience, true, out amb);
+                }
+                szc.DefaultAmbianceClass = amb;
             }
             if (d.ReturnToHubButton && Object.FindAnyObjectByType<PauseMenuSceneOptions>() == null)
             {
@@ -592,18 +604,19 @@ namespace TubeKit.Backend
         }
 
         /// <summary>
-        /// a fog the game's FogManager keeps: a box volume 20 km wide under the parent, above every fog volume of the
-        /// base scene. A density of 0 is no fog
+        /// a fog the game's FogManager keeps: a box volume 20 km wide under the parent (or the given box, in the parent's
+        /// space: the fog then holds only while the camera is in it), above every fog volume of the base scene. A
+        /// density of 0 is no fog
         /// </summary>
         [MethodImpl(MethodImplOptions.NoInlining)]
-        internal static void AddFog(Transform parent, Color color, float density)
+        internal static void AddFog(Transform parent, Color color, float density, Bounds? box = null)
         {
             var go = new GameObject("TubeKit level fog");
             go.SetActive(false);
             go.transform.SetParent(parent, false);
             var vol = go.AddComponent<Volume>();
             vol.shape = Volume.Shape.Box;
-            vol.boxBounds = new Bounds(Vector3.zero, Vector3.one * 20000f);
+            vol.boxBounds = box ?? new Bounds(Vector3.zero, Vector3.one * 20000f);
             var fog = go.AddComponent<FogVolume>();
             fog.source = FogVolume.Source.Custom;
             fog.customColor = color;

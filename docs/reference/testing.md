@@ -1144,6 +1144,7 @@ run.Check("five shots", shots.ShotsFired == 5, shots.ToString());
 | [`AttachToMuzzle`](#selftestarmsattachtomuzzle) | Puts a muzzle device, such as a suppressor, on the gun's muzzle through the game's own attaching, and screws a threaded one all the way on, as a hand does. It first checks what a hand meets: that the gun's muzzle mount is on, that its triggers reach the muzzle, where a hand holds the device (the mount itself may sit behind the muzzle, as the M4A1's does), and that the mount takes the device. |
 | [`BaseVelocity`](#selftestarmsbasevelocity) | A round's base muzzle velocity in meters a second, as its item definition says, before a gun's barrel changes it. A mod's round says its own: the package's velocity, or the template's times its velocity scale. |
 | [`Capacity`](#selftestarmscapacity) | The rounds a magazine holds, as its item definition says. A mod's magazine says its package's capacity. |
+| [`Carry`](#selftestarmscarry) | Holds an item still at a place, and moves an item that is already held there. Call it each physics frame with the next place to carry an item as a hand does, such as a magazine up to a gun's well. |
 | [`Chamber`](#selftestarmschamber) | Chambers the top round of the gun's magazine and cocks the hammer, as racking the slide does. A gun whose chamber is loaded already is left as it is. |
 | [`CloseAction`](#selftestarmscloseaction) | Closes the gun's action as a hand does and waits until it is closed and locked: a bolt pushed forward (it feeds the next round) and turned down, a pump's fore-end or a charging handle let forward, the barrels shut and latched, the block rolled forward, or the cylinder pushed in. A hand on a handle lets go. |
 | [`Cock`](#selftestarmscock) | Cocks the gun's hammer, as a thumb draws it back: a rolling block's or a break action's. A gun whose hammer is cocked already is left as it is. A revolver's hammer stays back only under a thumb on it, which a test on the desktop does not have: for a revolver the call says so and gives false. Fire a revolver double action. |
@@ -1263,6 +1264,26 @@ Parameters:
 - `magazineId`: The magazine's content ID or game item name.
 
 Returns: The capacity, or -1 when it is not known, such as a tube measured by length (one log line says why).
+
+### SelfTestArms.Carry
+
+Method.
+
+```csharp
+public bool Carry(GameObject item, Vector3 position, Quaternion rotation);
+```
+
+Holds an item still at a place, and moves an item that is already held there. Call it each physics frame with the next place to carry an item as a hand does, such as a magazine up to a gun's well.
+
+Parameters:
+
+- `item`: The item.
+- `position`: Where its root goes, in the world.
+- `rotation`: How its root is turned, in the world.
+
+Returns: True when it is held there. False when it has no body, or outside a self-test run (one log line says why).
+
+Moving an item held by [`SelfTestArms.Steady`](#selftestarmssteady) by its transform does not work: the hold puts it back. This moves the hold.
 
 ### SelfTestArms.Chamber
 

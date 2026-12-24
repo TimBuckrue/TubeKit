@@ -1,0 +1,17 @@
+{
+ "error": null,
+ "levels": [
+  "Good"
+ ],
+ "skipped": [
+  [
+   "Text",
+   "lighting: must be an object."
+  ],
+  [
+   "List",
+   "lighting: must be an object."
+  ]
+ ],
+ "warnings": []
+}

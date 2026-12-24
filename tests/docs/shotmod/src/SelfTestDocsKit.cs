@@ -33,13 +33,38 @@ namespace TubeKitDocsShots
             Mod.SelfTest.Suite("docs-levels", DocsLevels.Run, new SelfTestOptions { TimeLimitSeconds = 900f });
             Mod.SelfTest.Suite("docs-levels-unity", DocsLevelsUnity.Run, new SelfTestOptions { TimeLimitSeconds = 900f });
             Mod.SelfTest.Suite("docs-levels-dusk", DocsLevelsUnity.RunDusk, new SelfTestOptions { TimeLimitSeconds = 900f });
+            Mod.SelfTest.Suite("docs-levels-light", DocsLevelsLight.Run, new SelfTestOptions { TimeLimitSeconds = 1200f });
+            Mod.SelfTest.Suite("docs-levels-terrain", DocsTerrain.Run, new SelfTestOptions { TimeLimitSeconds = 900f });
+            Mod.SelfTest.Suite("docs-levels-terrain-tint", DocsTerrain.RunTint, new SelfTestOptions { TimeLimitSeconds = 900f });
+            Mod.SelfTest.Suite("docs-levels-decals", DocsStuff.RunDecals, new SelfTestOptions { TimeLimitSeconds = 900f });
+            Mod.SelfTest.Suite("docs-levels-particles", DocsStuff.RunParticles, new SelfTestOptions { TimeLimitSeconds = 900f });
             Mod.SelfTest.Suite("docs-campaigns", DocsCampaigns.Run, new SelfTestOptions { TimeLimitSeconds = 900f });
             // the gun pages work guns by hand: at a headset's pace, as TubeKit's own gun suites run (SelfTestOptions.FrameRate)
             Mod.SelfTest.Suite("docs-guns", DocsGuns.Run, new SelfTestOptions { TimeLimitSeconds = 1800f, FrameRate = 90 });
             // Rail Kit's level made in Unity, for the level suites only (SelfTestDocsLevelsUnity.cs)
             DocsLevelsUnity.Register(Mod);
+            // the guide's baked hall and sky yard, read for docs-levels-light only (SelfTestDocsLevelsLight.cs)
+            DocsLevelsLight.Register(Mod);
+            // the spawn pages' level Range, for docs-spawns only (SelfTestDocsSpawns.cs)
+            Mod.SelfTest.Suite("docs-spawns", DocsSpawns.Run, new SelfTestOptions { TimeLimitSeconds = 900f });
+            DocsSpawns.Register(Mod);
+            // Rail Kit's level with the docs terrain, for docs-levels-terrain and docs-levels-terrain-tint only (SelfTestDocsTerrain.cs)
+            DocsTerrain.Register(Mod);
+            // Rail Kit's level with decals or a campfire, for their suites only (SelfTestDocsStuff.cs)
+            DocsStuff.Register(Mod);
             // Rail Kit's gloves, read for docs-gloves only (SelfTestDocsGloves.cs)
             DocsGloves.Register(this);
+            // Rail Kit's skin and its prop with a game part, each read for its own suite only (SelfTestDocsSkins.cs)
+            DocsSkins.Register(this);
+            // Rail Kit's threaded pistol, read for docs-muzzle only (SelfTestDocsMuzzle.cs)
+            DocsMuzzle.Register(this);
+            // Rail Kit's level of moving parts, read for docs-motion only (SelfTestDocsMotion.cs)
+            DocsMotion.Register(this);
+            // Rail Kit's course, for docs-course only (SelfTestDocsCourse.cs)
+            Mod.SelfTest.Suite("docs-course", DocsCourse.Run, new SelfTestOptions { TimeLimitSeconds = 1200f });
+            DocsCourse.Register(Mod);
+            // the showcase level and its course, read for docs-showcase and docs-showcase-course only (SelfTestDocsShowcase.cs)
+            DocsShowcase.Register(this);
         }
     }
 

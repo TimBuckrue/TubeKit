@@ -263,6 +263,14 @@ the recipe's. Without either, the run writes its choices to `choices.json` in th
   role (`firearm.parts`). A part the template has no counterpart for stays on the frame, and the report names it.
   Every bound part but the slide, bolt, and barrel gets `"pivot": true`, so it turns about its own origin, the place
   your model turns it about. Set `"pivot": false` on a binding in `parts` to use the template's pivot instead.
+- **A part's own motion.** A bound part moves as the template's part does, which is rarely how the first game moved
+  yours. So the trigger, the hammer, the safety, the selector, the slide stop, and the magazine release each get the
+  first game's own motion (`firearm.parts[].motion`, format 8) when your gun's fields give one: the axis, whether it
+  turns or slides, and its value at each end, such as your safety's `SafetyOff` and `SafetyOn` or your trigger's
+  `TriggerUnheld` and `TriggerHeld`. The first game sets a part's turn or place to each value, and the game moves it
+  by the same amounts from the pose you modeled it in. `HANDWORK.md` says for each part the motion it takes, or why it
+  moves as the template's: the first game gives it none, the gun's class does not say how, or it moves the part along
+  an axis that is none of the part's own.
 - **A gun's points.** `muzzle` at your muzzle, `action` at the case head of a round in your chamber (the first game
   centers a chambered round on the chamber, so half a round's length behind it), `well` where your gun seats its
   magazine, `mainGrip` where your gun is held,
@@ -272,11 +280,16 @@ the recipe's. Without either, the run writes its choices to `choices.json` in th
   between your slide's or bolt's stops.
 - **The well's path.** The first game drops an ejected magazine at the gun's magazine eject point, turned as when it is
   seated, and glides an inserted one back to the mount. The line from the eject point to the mount is the way a
-  magazine goes in, and its length is how far it travels in the grip. The converter writes the eject point as the
-  `wellEntry` point (format 4), so a magazine slides into the model's own grip at its own angle. The hand-work file
-  gives the path's length and angle, and how far two other measures of the first game are from it: the seated
-  magazine's up axis and the up axis of the trigger that catches a magazine. An eject point on the mount gives no
-  direction: the template's path is kept, and the file says so.
+  magazine goes in. The converter writes a `wellEntry` point (format 4) on that line, so a magazine slides into the
+  model's own grip at its own angle. The game catches a magazine at the path's start, so the path is as long as how
+  far your gun reaches below the seat around the magazine (its colliders and meshes there) plus how far your
+  magazine's top is above its root: the magazine's top meets the well's mouth when the game takes over, as on the
+  game's own guns. It is never shorter than the first game's eject distance. Without a magazine of your own, the
+  template magazine's sheet measures one. Without either, or when the line runs more than 15 degrees off the seated
+  magazine's up, the first game's distance is kept. The hand-work file gives the path's length and why, its angle,
+  and how far two other measures of the first game are from it: the seated magazine's up axis and the up axis of the
+  trigger that catches a magazine. An eject point on the mount gives no direction: the template's path is kept, and
+  the file says so.
 - **A rail the template does not have.** Each of your mounts with no template rail at its place (not a muzzle,
   stock, or bayonet mount) becomes a rail of the gun's own (`firearm.rails`, format 4): a Picatinny rail on a node at
   the middle of the mount's front and rear points, along them, on the mount's own node so a rail on the slide moves
@@ -284,13 +297,18 @@ the recipe's. Without either, the run writes its choices to `choices.json` in th
   A mount whose points meet is one place long, as the first game holds an attachment there. The hand-work file names
   each, and says when your mount was of another type than Picatinny.
 - **The main grip.** The first game keeps where the hand's controller sits, and the game keeps where the hand sits.
-  The converter moves your hold point by a fixed step, measured on guns both games have. Set `"mainGrip": "copied"` to
-  use your hold point as it is.
+  The converter moves your hold point by a fixed step, measured on guns both games have. On a handgun, when that puts
+  the hand more than 20 mm ahead of the magazine, the hand goes on the magazine's line instead, 70 mm under the
+  chambered round. A handgun's grip turns as its template's does (from the template's sheet, else 22 degrees down from
+  the bore), so it points in the hand as the template does: the game's handguns hold within 4 degrees of each other,
+  the first game's hold points much less alike. A long gun keeps the turn of the step. The hand-work file says which.
+  Set `"mainGrip": "copied"` to use your hold point as it is.
 - **A magazine.** Its look without the display rounds, with its root on your gun's `well` point as in the first game,
   its capacity, and its follower. The game draws every round it holds (`visibleRounds` is the capacity), so rounds
   show through witness holes. The template's body, follower, and spring are hidden (`hideTemplate` `all`). The stack
   comes from your display rounds (`stack`): the top round at the topmost one's height, centered between the columns,
-  where the game feeds from, and its curve. A follower that is a loose part of your magazine's mesh, inside the body
+  where the game feeds from, the spacing from all of them, and a curve only when four rounds or more bow clearly to one
+  side. A follower that is a loose part of your magazine's mesh, inside the body
   just under the top round, is drawn as a node of its own, `Follower`, which rides under the rounds.
 - **Witness holes.** With the magazine template's sheet, the converter looks for small round holes through the walls
   of your magazine's body. It takes the bottom one for the full magazine and counts up from it by the gaps between
@@ -300,6 +318,15 @@ the recipe's. Without either, the run writes its choices to `choices.json` in th
   of each fill shows in its own hole and in none below it. The top round stays where the gun feeds from. The hand-work
   file says how many fills read right, and when those top rounds overlap under the feed lips to do it. A model whose
   holes are only drawn in its texture is not read.
+- **A gun's sounds.** Each sound of your gun's audio set that the template has a counterpart for becomes a sound
+  replacement kept to your gun, and to its magazines for the magazine's sounds: the shot, the suppressed shot, the
+  slide or bolt going back, forward, and locking back, the hammer falling, the trigger resetting, the safety, the fire
+  selector, the charging handle, the magazine seating and coming out, and a round going into or out of the magazine.
+  Every clip of a sound comes over, with its volume and pitch ranges. The clips are written to `sounds` and the
+  replacements to `sounds.json` beside `items.json`, which TubeKit reads by itself ([SOUNDS.md](SOUNDS.md)). Your shot
+  replaces the template's whole shot, the game's echo of the room with it, and takes the place of `shotSoundFrom`.
+  `HANDWORK.md` says which sound went where, which had no counterpart, and which of the template's still play. It
+  needs the template's sheet. Set `"sounds": false` on the recipe item to keep the template's sounds.
 - **A round.** The live and the spent nodes, moved so the case head is at the origin. The projectile's mass, diameter,
   length, and base muzzle velocity, and the number of projectiles. A round keeps its template's mass.
 
@@ -320,6 +347,8 @@ of the templates it chose tell it more. Make them in your own game and give thei
   apart as your display rounds are, at the template's angle. A straight stack runs along your magazine body's rake:
   the top round is turned so the template's stack, which turns with it, follows the body.
 - **A round.** The report compares its length and width with the template's.
+- **Sounds.** A gun's and a magazine's sheet names the game's sounds each part plays, so your gun's own sounds can
+  replace them. A sheet made before TubeKit 1.2.0 names none: make it again.
 
 A run without them names the sheets that would help, in `HANDWORK.md`. A sheet describes your own game: keep it out of
 your mod and your repository.
@@ -332,8 +361,8 @@ The report lists the checks for each item. The ones every gun needs:
 - A magazine goes in along your model's well, seats, and feeds, and the rounds it shows sit inside it.
 - Each bound part moves, the slide travels as far as it should, and the gun fires, ejects, and holds open.
 
-What does not carry over: recoil tuning (recoil follows the template), the sounds (the template's play), fire modes
-the template does not have, behavior from script libraries, and bespoke mounts.
+What does not carry over: recoil tuning (recoil follows the template), sounds the template has no counterpart for,
+fire modes the template does not have, behavior from script libraries, and bespoke mounts.
 
 ## Porting code
 
@@ -354,8 +383,8 @@ each library's license.
 ## Honest limits
 
 - Props and attachments look like the original, apart from shader differences. Physics feel is close.
-- Ported guns handle like the H3VR2 gun they are built on, not like the original's tuning. They play the template's
-  sounds.
+- Ported guns handle like the H3VR2 gun they are built on, not like the original's tuning. They play their own sounds
+  where the template has a counterpart, and the template's for the rest.
 - More than half of the first game's item mods rely on a script library. That behavior is lost unless it is written
   again.
 - A ported mod is tied to the game build like any other mod. A game update can change the items it copies grab points

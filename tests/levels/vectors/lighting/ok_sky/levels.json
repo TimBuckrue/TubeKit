@@ -1,0 +1,149 @@
+{
+ "format": "tubekit.levels",
+ "version": 2,
+ "producer": "make_vectors",
+ "levels": [
+  {
+   "id": "Sky",
+   "name": "Level Sky",
+   "spawn": {
+    "pos": [
+     0,
+     0,
+     0
+    ]
+   },
+   "nodes": [
+    {
+     "name": "Floor",
+     "primitive": "cube",
+     "materials": [
+      "Gray"
+     ],
+     "pos": [
+      0,
+      -0.5,
+      0
+     ],
+     "scale": [
+      20,
+      1,
+      20
+     ],
+     "colliders": [
+      {
+       "shape": "box",
+       "size": [
+        1,
+        1,
+        1
+       ]
+      }
+     ]
+    }
+   ],
+   "sky": {
+    "color": [
+     0.5,
+     0.6,
+     0.8
+    ]
+   },
+   "lighting": {
+    "sky": {
+     "cubemap": "light/sky.f45c"
+    },
+    "ambient": {
+     "probe": [
+      0.4,
+      0.01,
+      -0.02,
+      0.03,
+      0,
+      0.001,
+      -0.004,
+      0.002,
+      0.01,
+      0.4,
+      0.01,
+      -0.02,
+      0.03,
+      0,
+      0.001,
+      -0.004,
+      0.002,
+      0.01,
+      0.4,
+      0.01,
+      -0.02,
+      0.03,
+      0,
+      0.001,
+      -0.004,
+      0.002,
+      0.01
+     ]
+    }
+   }
+  },
+  {
+   "id": "SkyFull",
+   "name": "Level SkyFull",
+   "spawn": {
+    "pos": [
+     0,
+     0,
+     0
+    ]
+   },
+   "nodes": [
+    {
+     "name": "Floor",
+     "primitive": "cube",
+     "materials": [
+      "Gray"
+     ],
+     "pos": [
+      0,
+      -0.5,
+      0
+     ],
+     "scale": [
+      20,
+      1,
+      20
+     ],
+     "colliders": [
+      {
+       "shape": "box",
+       "size": [
+        1,
+        1,
+        1
+       ]
+      }
+     ]
+    }
+   ],
+   "sky": {
+    "color": [
+     0.5,
+     0.6,
+     0.8
+    ]
+   },
+   "lighting": {
+    "sky": {
+     "cubemap": "light/sky.f45c",
+     "exposure": 1.5,
+     "rotation": 90,
+     "tint": [
+      0.4,
+      0.5,
+      0.6
+     ]
+    }
+   }
+  }
+ ]
+}

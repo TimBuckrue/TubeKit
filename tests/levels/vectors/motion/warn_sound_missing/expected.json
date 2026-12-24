@@ -1,0 +1,10 @@
+{
+ "error": null,
+ "levels": [
+  "Quiet"
+ ],
+ "skipped": [],
+ "warnings": [
+  "Quiet: sounds[0].file: the file snd/gone.wav is missing, so this sound is left out."
+ ]
+}

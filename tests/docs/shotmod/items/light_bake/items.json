@@ -1,0 +1,72 @@
+{
+  "format": "tubekit.items",
+  "version": 1,
+  "minReader": 1,
+  "producer": "TubeKit for Unity 1.2.0",
+  "source": "TubeKit's guide",
+  "materials": [
+    {
+      "id": "Hall floor",
+      "color": [0.41999996, 0.39999998, 0.36999998],
+      "roughness": 0.75
+    },
+    {
+      "id": "Hall wall",
+      "color": [0.82, 0.78, 0.7],
+      "roughness": 0.95
+    },
+    {
+      "id": "Hall crate",
+      "color": [0.54999995, 0.37999994, 0.21999997],
+      "roughness": 0.85
+    },
+    {
+      "id": "Hall chrome",
+      "color": [0.95, 0.95, 0.95],
+      "roughness": 0.050000012,
+      "metal": 1
+    },
+    {
+      "id": "Hall lamp",
+      "color": [1, 0.85, 0.6],
+      "roughness": 0.7
+    }
+  ],
+  "meshes": [
+    {
+      "id": 0,
+      "name": "Docs cube",
+      "off": 0,
+      "len": 936,
+      "v": 24,
+      "i": 36,
+      "flags": 15,
+      "sub": [[0, 36]],
+      "bounds": [-0.5, -0.5, -0.5, 0.5, 0.5, 0.5]
+    },
+    {
+      "id": 1,
+      "name": "Docs cylinder",
+      "off": 944,
+      "len": 3936,
+      "v": 96,
+      "i": 240,
+      "flags": 15,
+      "sub": [[0, 240]],
+      "bounds": [-0.5, -1, -0.5, 0.5, 1, 0.5]
+    },
+    {
+      "id": 2,
+      "name": "Docs ball",
+      "off": 4880,
+      "len": 24192,
+      "v": 544,
+      "i": 2304,
+      "flags": 15,
+      "sub": [[0, 2304]],
+      "bounds": [-0.5, -0.5, -0.5, 0.5, 0.5, 0.5]
+    }
+  ],
+  "sounds": [],
+  "items": []
+}

@@ -1,0 +1,36 @@
+{
+ "format": "tubekit.items",
+ "version": 1,
+ "producer": "make_package_course",
+ "source": "TubeKit's level test",
+ "materials": [
+  {
+   "id": "Ground",
+   "color": [
+    0.5,
+    0.5,
+    0.48
+   ],
+   "roughness": 0.95
+  },
+  {
+   "id": "Wall",
+   "color": [
+    0.78,
+    0.72,
+    0.6
+   ],
+   "roughness": 0.9
+  },
+  {
+   "id": "Wood",
+   "color": [
+    0.62,
+    0.45,
+    0.25
+   ],
+   "roughness": 0.8
+  }
+ ],
+ "items": []
+}

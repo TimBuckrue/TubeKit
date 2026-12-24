@@ -1,0 +1,973 @@
+{
+ "format": "tubekit.levels",
+ "version": 2,
+ "producer": "make_vectors",
+ "levels": [
+  {
+   "id": "Good",
+   "name": "Level Good",
+   "spawn": {
+    "pos": [
+     0,
+     0,
+     0
+    ]
+   },
+   "nodes": [
+    {
+     "name": "Floor",
+     "primitive": "cube",
+     "materials": [
+      "Gray"
+     ],
+     "pos": [
+      0,
+      -0.5,
+      0
+     ],
+     "scale": [
+      20,
+      1,
+      20
+     ],
+     "colliders": [
+      {
+       "shape": "box",
+       "size": [
+        1,
+        1,
+        1
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Wall",
+     "mesh": 2,
+     "materials": [
+      "Gray"
+     ],
+     "lightmap": {
+      "index": 0,
+      "scaleOffset": [
+       0.5,
+       0.5,
+       0,
+       0.5
+      ]
+     }
+    }
+   ],
+   "lighting": {
+    "lightmaps": {
+     "maps": [
+      {
+       "color": "light/lm0.f45t"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "Missing",
+   "name": "Level Missing",
+   "spawn": {
+    "pos": [
+     0,
+     0,
+     0
+    ]
+   },
+   "nodes": [
+    {
+     "name": "Floor",
+     "primitive": "cube",
+     "materials": [
+      "Gray"
+     ],
+     "pos": [
+      0,
+      -0.5,
+      0
+     ],
+     "scale": [
+      20,
+      1,
+      20
+     ],
+     "colliders": [
+      {
+       "shape": "box",
+       "size": [
+        1,
+        1,
+        1
+       ]
+      }
+     ]
+    }
+   ],
+   "lighting": {
+    "lightmaps": {
+     "maps": [
+      {
+       "color": "light/gone.f45t"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "NoColor",
+   "name": "Level NoColor",
+   "spawn": {
+    "pos": [
+     0,
+     0,
+     0
+    ]
+   },
+   "nodes": [
+    {
+     "name": "Floor",
+     "primitive": "cube",
+     "materials": [
+      "Gray"
+     ],
+     "pos": [
+      0,
+      -0.5,
+      0
+     ],
+     "scale": [
+      20,
+      1,
+      20
+     ],
+     "colliders": [
+      {
+       "shape": "box",
+       "size": [
+        1,
+        1,
+        1
+       ]
+      }
+     ]
+    }
+   ],
+   "lighting": {
+    "lightmaps": {
+     "maps": [
+      {}
+     ]
+    }
+   }
+  },
+  {
+   "id": "Ext",
+   "name": "Level Ext",
+   "spawn": {
+    "pos": [
+     0,
+     0,
+     0
+    ]
+   },
+   "nodes": [
+    {
+     "name": "Floor",
+     "primitive": "cube",
+     "materials": [
+      "Gray"
+     ],
+     "pos": [
+      0,
+      -0.5,
+      0
+     ],
+     "scale": [
+      20,
+      1,
+      20
+     ],
+     "colliders": [
+      {
+       "shape": "box",
+       "size": [
+        1,
+        1,
+        1
+       ]
+      }
+     ]
+    }
+   ],
+   "lighting": {
+    "lightmaps": {
+     "maps": [
+      {
+       "color": "light/lm0.exr"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "Path",
+   "name": "Level Path",
+   "spawn": {
+    "pos": [
+     0,
+     0,
+     0
+    ]
+   },
+   "nodes": [
+    {
+     "name": "Floor",
+     "primitive": "cube",
+     "materials": [
+      "Gray"
+     ],
+     "pos": [
+      0,
+      -0.5,
+      0
+     ],
+     "scale": [
+      20,
+      1,
+      20
+     ],
+     "colliders": [
+      {
+       "shape": "box",
+       "size": [
+        1,
+        1,
+        1
+       ]
+      }
+     ]
+    }
+   ],
+   "lighting": {
+    "lightmaps": {
+     "maps": [
+      {
+       "color": "../lm0.f45t"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "Mode",
+   "name": "Level Mode",
+   "spawn": {
+    "pos": [
+     0,
+     0,
+     0
+    ]
+   },
+   "nodes": [
+    {
+     "name": "Floor",
+     "primitive": "cube",
+     "materials": [
+      "Gray"
+     ],
+     "pos": [
+      0,
+      -0.5,
+      0
+     ],
+     "scale": [
+      20,
+      1,
+      20
+     ],
+     "colliders": [
+      {
+       "shape": "box",
+       "size": [
+        1,
+        1,
+        1
+       ]
+      }
+     ]
+    }
+   ],
+   "lighting": {
+    "lightmaps": {
+     "mode": "shadowmask",
+     "maps": []
+    }
+   }
+  },
+  {
+   "id": "NoMaps",
+   "name": "Level NoMaps",
+   "spawn": {
+    "pos": [
+     0,
+     0,
+     0
+    ]
+   },
+   "nodes": [
+    {
+     "name": "Floor",
+     "primitive": "cube",
+     "materials": [
+      "Gray"
+     ],
+     "pos": [
+      0,
+      -0.5,
+      0
+     ],
+     "scale": [
+      20,
+      1,
+      20
+     ],
+     "colliders": [
+      {
+       "shape": "box",
+       "size": [
+        1,
+        1,
+        1
+       ]
+      }
+     ]
+    }
+   ],
+   "lighting": {
+    "lightmaps": {}
+   }
+  },
+  {
+   "id": "DirFlat",
+   "name": "Level DirFlat",
+   "spawn": {
+    "pos": [
+     0,
+     0,
+     0
+    ]
+   },
+   "nodes": [
+    {
+     "name": "Floor",
+     "primitive": "cube",
+     "materials": [
+      "Gray"
+     ],
+     "pos": [
+      0,
+      -0.5,
+      0
+     ],
+     "scale": [
+      20,
+      1,
+      20
+     ],
+     "colliders": [
+      {
+       "shape": "box",
+       "size": [
+        1,
+        1,
+        1
+       ]
+      }
+     ]
+    }
+   ],
+   "lighting": {
+    "lightmaps": {
+     "maps": [
+      {
+       "color": "light/lm0.f45t",
+       "dir": "light/dir0.f45t"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "DirMissing",
+   "name": "Level DirMissing",
+   "spawn": {
+    "pos": [
+     0,
+     0,
+     0
+    ]
+   },
+   "nodes": [
+    {
+     "name": "Floor",
+     "primitive": "cube",
+     "materials": [
+      "Gray"
+     ],
+     "pos": [
+      0,
+      -0.5,
+      0
+     ],
+     "scale": [
+      20,
+      1,
+      20
+     ],
+     "colliders": [
+      {
+       "shape": "box",
+       "size": [
+        1,
+        1,
+        1
+       ]
+      }
+     ]
+    }
+   ],
+   "lighting": {
+    "lightmaps": {
+     "mode": "directional",
+     "maps": [
+      {
+       "color": "light/lm0.f45t"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "TooMany",
+   "name": "Level TooMany",
+   "spawn": {
+    "pos": [
+     0,
+     0,
+     0
+    ]
+   },
+   "nodes": [
+    {
+     "name": "Floor",
+     "primitive": "cube",
+     "materials": [
+      "Gray"
+     ],
+     "pos": [
+      0,
+      -0.5,
+      0
+     ],
+     "scale": [
+      20,
+      1,
+      20
+     ],
+     "colliders": [
+      {
+       "shape": "box",
+       "size": [
+        1,
+        1,
+        1
+       ]
+      }
+     ]
+    }
+   ],
+   "lighting": {
+    "lightmaps": {
+     "maps": [
+      {
+       "color": "light/lm0.f45t"
+      },
+      {
+       "color": "light/lm0.f45t"
+      },
+      {
+       "color": "light/lm0.f45t"
+      },
+      {
+       "color": "light/lm0.f45t"
+      },
+      {
+       "color": "light/lm0.f45t"
+      },
+      {
+       "color": "light/lm0.f45t"
+      },
+      {
+       "color": "light/lm0.f45t"
+      },
+      {
+       "color": "light/lm0.f45t"
+      },
+      {
+       "color": "light/lm0.f45t"
+      },
+      {
+       "color": "light/lm0.f45t"
+      },
+      {
+       "color": "light/lm0.f45t"
+      },
+      {
+       "color": "light/lm0.f45t"
+      },
+      {
+       "color": "light/lm0.f45t"
+      },
+      {
+       "color": "light/lm0.f45t"
+      },
+      {
+       "color": "light/lm0.f45t"
+      },
+      {
+       "color": "light/lm0.f45t"
+      },
+      {
+       "color": "light/lm0.f45t"
+      },
+      {
+       "color": "light/lm0.f45t"
+      },
+      {
+       "color": "light/lm0.f45t"
+      },
+      {
+       "color": "light/lm0.f45t"
+      },
+      {
+       "color": "light/lm0.f45t"
+      },
+      {
+       "color": "light/lm0.f45t"
+      },
+      {
+       "color": "light/lm0.f45t"
+      },
+      {
+       "color": "light/lm0.f45t"
+      },
+      {
+       "color": "light/lm0.f45t"
+      },
+      {
+       "color": "light/lm0.f45t"
+      },
+      {
+       "color": "light/lm0.f45t"
+      },
+      {
+       "color": "light/lm0.f45t"
+      },
+      {
+       "color": "light/lm0.f45t"
+      },
+      {
+       "color": "light/lm0.f45t"
+      },
+      {
+       "color": "light/lm0.f45t"
+      },
+      {
+       "color": "light/lm0.f45t"
+      },
+      {
+       "color": "light/lm0.f45t"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "Index",
+   "name": "Level Index",
+   "spawn": {
+    "pos": [
+     0,
+     0,
+     0
+    ]
+   },
+   "nodes": [
+    {
+     "name": "Floor",
+     "primitive": "cube",
+     "materials": [
+      "Gray"
+     ],
+     "pos": [
+      0,
+      -0.5,
+      0
+     ],
+     "scale": [
+      20,
+      1,
+      20
+     ],
+     "colliders": [
+      {
+       "shape": "box",
+       "size": [
+        1,
+        1,
+        1
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Wall",
+     "mesh": 2,
+     "materials": [
+      "Gray"
+     ],
+     "lightmap": {
+      "index": 1,
+      "scaleOffset": [
+       1,
+       1,
+       0,
+       0
+      ]
+     }
+    }
+   ],
+   "lighting": {
+    "lightmaps": {
+     "maps": [
+      {
+       "color": "light/lm0.f45t"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "NoBake",
+   "name": "Level NoBake",
+   "spawn": {
+    "pos": [
+     0,
+     0,
+     0
+    ]
+   },
+   "nodes": [
+    {
+     "name": "Floor",
+     "primitive": "cube",
+     "materials": [
+      "Gray"
+     ],
+     "pos": [
+      0,
+      -0.5,
+      0
+     ],
+     "scale": [
+      20,
+      1,
+      20
+     ],
+     "colliders": [
+      {
+       "shape": "box",
+       "size": [
+        1,
+        1,
+        1
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Wall",
+     "mesh": 2,
+     "materials": [
+      "Gray"
+     ],
+     "lightmap": {
+      "index": 0,
+      "scaleOffset": [
+       0.5,
+       0.5,
+       0,
+       0.5
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "Primitive",
+   "name": "Level Primitive",
+   "spawn": {
+    "pos": [
+     0,
+     0,
+     0
+    ]
+   },
+   "nodes": [
+    {
+     "name": "Floor",
+     "primitive": "cube",
+     "materials": [
+      "Gray"
+     ],
+     "pos": [
+      0,
+      -0.5,
+      0
+     ],
+     "scale": [
+      20,
+      1,
+      20
+     ],
+     "colliders": [
+      {
+       "shape": "box",
+       "size": [
+        1,
+        1,
+        1
+       ]
+      }
+     ],
+     "lightmap": {
+      "index": 0,
+      "scaleOffset": [
+       1,
+       1,
+       0,
+       0
+      ]
+     }
+    }
+   ],
+   "lighting": {
+    "lightmaps": {
+     "maps": [
+      {
+       "color": "light/lm0.f45t"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "NoUv1",
+   "name": "Level NoUv1",
+   "spawn": {
+    "pos": [
+     0,
+     0,
+     0
+    ]
+   },
+   "nodes": [
+    {
+     "name": "Floor",
+     "primitive": "cube",
+     "materials": [
+      "Gray"
+     ],
+     "pos": [
+      0,
+      -0.5,
+      0
+     ],
+     "scale": [
+      20,
+      1,
+      20
+     ],
+     "colliders": [
+      {
+       "shape": "box",
+       "size": [
+        1,
+        1,
+        1
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Wall",
+     "mesh": 0,
+     "materials": [
+      "Gray"
+     ],
+     "lightmap": {
+      "index": 0,
+      "scaleOffset": [
+       0.5,
+       0.5,
+       0,
+       0.5
+      ]
+     }
+    }
+   ],
+   "lighting": {
+    "lightmaps": {
+     "maps": [
+      {
+       "color": "light/lm0.f45t"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "ScaleOffset",
+   "name": "Level ScaleOffset",
+   "spawn": {
+    "pos": [
+     0,
+     0,
+     0
+    ]
+   },
+   "nodes": [
+    {
+     "name": "Floor",
+     "primitive": "cube",
+     "materials": [
+      "Gray"
+     ],
+     "pos": [
+      0,
+      -0.5,
+      0
+     ],
+     "scale": [
+      20,
+      1,
+      20
+     ],
+     "colliders": [
+      {
+       "shape": "box",
+       "size": [
+        1,
+        1,
+        1
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Wall",
+     "mesh": 2,
+     "materials": [
+      "Gray"
+     ],
+     "lightmap": {
+      "index": 0,
+      "scaleOffset": [
+       1,
+       1
+      ]
+     }
+    }
+   ],
+   "lighting": {
+    "lightmaps": {
+     "maps": [
+      {
+       "color": "light/lm0.f45t"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "IndexBig",
+   "name": "Level IndexBig",
+   "spawn": {
+    "pos": [
+     0,
+     0,
+     0
+    ]
+   },
+   "nodes": [
+    {
+     "name": "Floor",
+     "primitive": "cube",
+     "materials": [
+      "Gray"
+     ],
+     "pos": [
+      0,
+      -0.5,
+      0
+     ],
+     "scale": [
+      20,
+      1,
+      20
+     ],
+     "colliders": [
+      {
+       "shape": "box",
+       "size": [
+        1,
+        1,
+        1
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Wall",
+     "mesh": 2,
+     "materials": [
+      "Gray"
+     ],
+     "lightmap": {
+      "index": 32,
+      "scaleOffset": [
+       1,
+       1,
+       0,
+       0
+      ]
+     }
+    }
+   ],
+   "lighting": {
+    "lightmaps": {
+     "maps": [
+      {
+       "color": "light/lm0.f45t"
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "minReader": 2
+}

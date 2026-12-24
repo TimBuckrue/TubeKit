@@ -166,6 +166,150 @@ class UnityNewTest(unittest.TestCase):
         self.assertEqual(ref, "file:D:/Kits/com.retubed.tubekit")
 
 
+class UnityUseTest(unittest.TestCase):
+    """unity-use: TubeKit's line written as unity-new writes it, every other byte of the manifest kept, then the old
+    copy to the Recycle Bin (a stand-in here, so the test leaves nothing in the real one), and nothing changed when
+    anything is refused or fails"""
+
+    def setUp(self):
+        self.tmp, cleanup = _env.temp("tk_unity_use_")
+        self.addCleanup(cleanup)
+        self.recycled = []
+
+    def recycler(self, paths):
+        self.recycled.append(list(paths))
+        for p in paths:
+            if os.path.isdir(p):
+                shutil.rmtree(p)
+            elif os.path.isfile(p):
+                os.remove(p)
+
+    def project(self, name, manifest):
+        dest = os.path.join(self.tmp, name)
+        os.makedirs(os.path.join(dest, "Packages"))
+        os.makedirs(os.path.join(dest, "Assets"))
+        with open(os.path.join(dest, "Packages", "manifest.json"), "w", encoding="utf-8", newline="") as f:
+            f.write(manifest)
+        return dest
+
+    def copy_at(self, folder):
+        os.makedirs(folder)
+        with open(os.path.join(folder, "package.json"), "w", encoding="utf-8") as f:
+            json.dump({"name": "com.retubed.tubekit", "version": "1.1.1"}, f)
+        with open(folder + ".meta", "w", encoding="utf-8") as f:
+            f.write("fileFormatVersion: 2\n")
+        return folder
+
+    def manifest_of(self, dest):
+        with open(os.path.join(dest, "Packages", "manifest.json"), encoding="utf-8", newline="") as f:
+            return f.read()
+
+    def test_copy_under_assets(self):
+        text = '{\n  "dependencies": {\n    "com.unity.render-pipelines.universal": "17.3.0",\n    "com.unity.modules.ui": "1.0.0"\n  }\n}\n'
+        dest = self.project("Assets Copy", text)
+        old = self.copy_at(os.path.join(dest, "Assets", "Kit", "com.retubed.tubekit"))
+        out = []
+        unitynew.use(dest, package=PACKAGE, old=old, say=out.append, recycler=self.recycler)
+        ref = unitynew.file_reference(PACKAGE, os.path.join(dest, "Packages"))
+        want = '{\n  "dependencies": {\n    "com.retubed.tubekit": ' + json.dumps(ref) + \
+               ',\n    "com.unity.render-pipelines.universal": "17.3.0",\n    "com.unity.modules.ui": "1.0.0"\n  }\n}\n'
+        self.assertEqual(self.manifest_of(dest), want, "the new line looks like the others, the rest as it was")
+        self.assertEqual(self.recycled, [[old, old + ".meta"]], "the copy and its .meta, after the manifest")
+        self.assertFalse(os.path.exists(old))
+        self.assertEqual(out, [f"The project uses TubeKit for Unity at {PACKAGE}.", f"{old} is in the Recycle Bin."])
+
+    def test_embedded_copy_with_crlf(self):
+        text = '{\r\n  "dependencies": {\r\n    "com.unity.modules.ui": "1.0.0"\r\n  },\r\n  "testables": []\r\n}\r\n'
+        dest = self.project("Embedded", text)
+        old = self.copy_at(os.path.join(dest, "Packages", "com.retubed.tubekit"))
+        os.remove(old + ".meta")
+        unitynew.use(dest, package=PACKAGE, old=old, say=lambda s: None, recycler=self.recycler)
+        got = self.manifest_of(dest)
+        self.assertNotIn("\n", got.replace("\r\n", ""), "the manifest's own line ends")
+        self.assertTrue(got.endswith('"com.unity.modules.ui": "1.0.0"\r\n  },\r\n  "testables": []\r\n}\r\n'), got)
+        self.assertEqual(json.loads(got)["dependencies"]["com.retubed.tubekit"], unitynew.file_reference(PACKAGE, os.path.join(dest, "Packages")))
+        self.assertEqual(self.recycled, [[old]])
+
+    def test_old_install_elsewhere_rewrites_the_line_only(self):
+        text = '{\n  "dependencies": {\n    "com.retubed.tubekit": "file:D:/Old/H3VR2-TubeKit/unity/com.retubed.tubekit",\n    "com.unity.modules.ui": "1.0.0"\n  }\n}\n'
+        dest = self.project("Old Install", text)
+        unitynew.use(dest, package=PACKAGE, say=lambda s: None, recycler=self.recycler)
+        ref = unitynew.file_reference(PACKAGE, os.path.join(dest, "Packages"))
+        self.assertEqual(self.manifest_of(dest), text.replace('"file:D:/Old/H3VR2-TubeKit/unity/com.retubed.tubekit"', json.dumps(ref)))
+        self.assertEqual(self.recycled, [[]])
+
+    def test_same_reference_as_unity_new(self):
+        made = os.path.join(self.tmp, "Made")
+        unitynew.make(made, package=PACKAGE, say=lambda s: None)
+        before = self.manifest_of(made)
+        unitynew.use(made, package=PACKAGE, say=lambda s: None, recycler=self.recycler)
+        self.assertEqual(self.manifest_of(made), before, "a project unity-new made is already on the package")
+
+    def test_empty_and_single_line_dependencies(self):
+        for name, text in (("Empty", '{\n  "dependencies": {}\n}\n'), ("Line", '{"dependencies": {"com.unity.modules.ui": "1.0.0"}}')):
+            dest = self.project(name, text)
+            unitynew.use(dest, package=PACKAGE, say=lambda s: None, recycler=self.recycler)
+            deps = json.loads(self.manifest_of(dest))["dependencies"]
+            self.assertEqual(deps["com.retubed.tubekit"], unitynew.file_reference(PACKAGE, os.path.join(dest, "Packages")), name)
+            self.assertEqual(len(deps), 2 if name == "Line" else 1, name)
+
+    def refused(self, dest, old, words):
+        before = self.manifest_of(dest)
+        with self.assertRaises(unitynew.ToolError) as cm:
+            unitynew.use(dest, package=PACKAGE, old=old, say=lambda s: None, recycler=self.recycler)
+        self.assertIn(words, str(cm.exception))
+        self.assertEqual(self.manifest_of(dest), before, "the manifest as it was")
+        self.assertEqual(self.recycled, [], "nothing to the Recycle Bin")
+        self.assertNotIn(";", str(cm.exception))
+
+    def test_refusals(self):
+        text = '{\n  "dependencies": {\n    "com.unity.modules.ui": "1.0.0"\n  }\n}\n'
+        dest = self.project("Refused", text)
+        outside = self.copy_at(os.path.join(self.tmp, "Elsewhere", "com.retubed.tubekit"))
+        self.refused(dest, outside, "is outside the project")
+        cache = self.copy_at(os.path.join(dest, "Library", "PackageCache", "com.retubed.tubekit@1"))
+        self.refused(dest, cache, "is not under Assets or Packages")
+        other = os.path.join(dest, "Assets", "Other")
+        os.makedirs(other)
+        with open(os.path.join(other, "package.json"), "w", encoding="utf-8") as f:
+            json.dump({"name": "com.someone.else"}, f)
+        self.refused(dest, other, "is not TubeKit for Unity")
+        self.refused(dest, os.path.join(dest, "Assets", "Gone"), "is not TubeKit for Unity")
+        self.refused(dest, PACKAGE, "is the copy the project is moved onto")
+        bad = self.project("Not JSON", "{ nope")
+        self.refused(bad, None, "is not valid JSON")
+        with self.assertRaises(unitynew.ToolError) as cm:
+            unitynew.use(os.path.join(self.tmp, "No Project"), package=PACKAGE, recycler=self.recycler)
+        self.assertIn("is not a Unity project", str(cm.exception))
+
+    def test_a_failed_recycle_puts_the_manifest_back(self):
+        text = '{\n  "dependencies": {\n    "com.unity.modules.ui": "1.0.0"\n  }\n}\n'
+        dest = self.project("Locked", text)
+        old = self.copy_at(os.path.join(dest, "Assets", "com.retubed.tubekit"))
+
+        def fails(paths):
+            raise unitynew.ToolError(f"{paths[0]} could not go to the Recycle Bin. Close the programs that use it and try again.")
+        with self.assertRaises(unitynew.ToolError):
+            unitynew.use(dest, package=PACKAGE, old=old, say=lambda s: None, recycler=fails)
+        self.assertEqual(self.manifest_of(dest), text)
+        self.assertTrue(os.path.isdir(old))
+
+    def test_command_line(self):
+        text = '{\n  "dependencies": {\n    "com.unity.modules.ui": "1.0.0"\n  }\n}\n'
+        dest = self.project("Command", text)
+        import contextlib
+        import io
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            code = tubekit.main(["unity-use", dest, "--package", PACKAGE])
+        self.assertEqual(code, 0, out.getvalue())
+        self.assertIn("com.retubed.tubekit", json.loads(self.manifest_of(dest))["dependencies"])
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            code = tubekit.main(["unity-use", dest, "--package", PACKAGE, "--old", os.path.join(self.tmp, "x")])
+        self.assertEqual(code, 2, out.getvalue())
+
+
 @unittest.skipUnless(_env.tubekit_dll(), "build TubeKit first (or set TUBEKIT_DLL)")
 class KitZipTest(unittest.TestCase):
     @classmethod

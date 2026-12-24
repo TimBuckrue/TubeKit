@@ -4,10 +4,12 @@
 //
 // Opaque: PBR lit (main light, additional lights, ambient, reflection probes, fog). Smoothness = 1 - roughness.
 // Transparent and additive: an unlit glow, as in the game. Cutout clips on the base map's alpha times the color's alpha.
+// Lit Transparent (format 9): lit as opaque, the base alpha times the color's alpha its opacity, premultiplied.
+// Vertex Colors (format 9): how much the mesh's vertex colors tint the base color of opaque, cut-out, and lit transparent.
 // Normal maps need no mesh tangents: the tangent frame comes from screen-space derivatives of position and uv.
 //
 // Render state (_SrcBlend, _DstBlend, _ZWrite, _Cull, the queue, the keywords) is set by TubeKitItemPreviewGUI.Apply
-// from _Blend, _TwoSided, _Cutout, and the textures.
+// from _Blend, _TwoSided, _Cutout, _DecalOrder, and the textures.
 Shader "TubeKit/Item Preview"
 {
     Properties
@@ -27,7 +29,9 @@ Shader "TubeKit/Item Preview"
 
         _Cutout("Cutout", Range(0.0, 1.0)) = 0.0
         [ToggleUI] _TwoSided("Two Sided", Float) = 0.0
-        [Enum(Opaque, 0, Transparent, 1, Additive, 2)] _Blend("Blend", Float) = 0.0
+        [Enum(Opaque, 0, Transparent, 1, Additive, 2, LitTransparent, 3)] _Blend("Blend", Float) = 0.0
+        _VertexColors("Vertex Colors", Range(0.0, 1.0)) = 0.0
+        [IntRange] _DecalOrder("Decal Order", Range(-1, 30)) = -1
 
         [HideInInspector] _SrcBlend("__src", Float) = 1.0
         [HideInInspector] _DstBlend("__dst", Float) = 0.0
@@ -60,6 +64,8 @@ Shader "TubeKit/Item Preview"
         half _Cutout;
         half _TwoSided;
         half _Blend;
+        half _VertexColors;
+        half _DecalOrder;
         CBUFFER_END
 
         TEXTURE2D(_BaseMap);        SAMPLER(sampler_BaseMap);
@@ -129,6 +135,7 @@ Shader "TubeKit/Item Preview"
             #pragma shader_feature_local_fragment _EMISSION
             #pragma shader_feature_local_fragment _ALPHATEST_ON
             #pragma shader_feature_local _TUBEKIT_GLOW
+            #pragma shader_feature_local_fragment _TUBEKIT_LIT_TRANSPARENT
 
             // URP: lights, shadows, reflection probes, fog
             #pragma multi_compile _ _MAIN_LIGHT_SHADOWS _MAIN_LIGHT_SHADOWS_CASCADE _MAIN_LIGHT_SHADOWS_SCREEN
@@ -151,6 +158,7 @@ Shader "TubeKit/Item Preview"
                 float4 positionOS : POSITION;
                 float3 normalOS : NORMAL;
                 float2 texcoord : TEXCOORD0;
+                half4 color : COLOR;
                 UNITY_VERTEX_INPUT_INSTANCE_ID
             };
 
@@ -160,6 +168,7 @@ Shader "TubeKit/Item Preview"
                 float3 positionWS : TEXCOORD1;
                 float3 normalWS : TEXCOORD2;
                 half fogFactor : TEXCOORD3;
+                half4 color : TEXCOORD7;
                 half3 vertexSH : TEXCOORD4;
             #if defined(_ADDITIONAL_LIGHTS_VERTEX)
                 half3 vertexLight : TEXCOORD5;
@@ -186,6 +195,7 @@ Shader "TubeKit/Item Preview"
                 output.positionWS = vertexInput.positionWS;
                 output.normalWS = normalInput.normalWS;
                 output.fogFactor = ComputeFogFactor(vertexInput.positionCS.z);
+                output.color = input.color;
             #if !defined(_TUBEKIT_GLOW)
                 half3 viewDirWS = GetWorldSpaceNormalizeViewDir(vertexInput.positionWS);
                 output.vertexSH = SampleProbeSHVertex(vertexInput.positionWS, normalInput.normalWS, viewDirWS);
@@ -224,11 +234,13 @@ Shader "TubeKit/Item Preview"
                     glow = MixFog(glow, fogCoord);
                 outColor = half4(glow, surfaceBase.a);
             #else
+            #if !defined(_TUBEKIT_LIT_TRANSPARENT)
                 TubeKitClip(surfaceBase.a);
+            #endif
                 bool isFront = IS_FRONT_VFACE(frontFace, true, false);
 
                 SurfaceData surfaceData = (SurfaceData)0;
-                surfaceData.albedo = surfaceBase.rgb;
+                surfaceData.albedo = surfaceBase.rgb * lerp(half3(1.0, 1.0, 1.0), input.color.rgb, _VertexColors);
                 surfaceData.alpha = 1.0;
                 surfaceData.specular = half3(0.0, 0.0, 0.0);
                 surfaceData.normalTS = half3(0.0, 0.0, 1.0);
@@ -268,7 +280,12 @@ Shader "TubeKit/Item Preview"
 
                 half4 color = UniversalFragmentPBR(inputData, surfaceData);
                 color.rgb = MixFog(color.rgb, inputData.fogCoord);
+            #if defined(_TUBEKIT_LIT_TRANSPARENT)
+                // premultiplied, as the game's own lit transparent material (One, OneMinusSrcAlpha)
+                outColor = half4(color.rgb * surfaceBase.a, surfaceBase.a);
+            #else
                 outColor = half4(color.rgb, 1.0);
+            #endif
             #endif
 
             #ifdef _WRITE_RENDERING_LAYERS

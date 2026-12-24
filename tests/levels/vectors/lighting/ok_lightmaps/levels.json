@@ -1,0 +1,159 @@
+{
+ "format": "tubekit.levels",
+ "version": 2,
+ "producer": "make_vectors",
+ "levels": [
+  {
+   "id": "Baked",
+   "name": "Level Baked",
+   "spawn": {
+    "pos": [
+     0,
+     0,
+     0
+    ]
+   },
+   "nodes": [
+    {
+     "name": "Floor",
+     "primitive": "cube",
+     "materials": [
+      "Gray"
+     ],
+     "pos": [
+      0,
+      -0.5,
+      0
+     ],
+     "scale": [
+      20,
+      1,
+      20
+     ],
+     "colliders": [
+      {
+       "shape": "box",
+       "size": [
+        1,
+        1,
+        1
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Wall",
+     "mesh": 2,
+     "materials": [
+      "Gray"
+     ],
+     "lightmap": {
+      "index": 0,
+      "scaleOffset": [
+       0.5,
+       0.5,
+       0,
+       0.5
+      ]
+     }
+    },
+    {
+     "name": "Wall",
+     "mesh": 2,
+     "materials": [
+      "Gray"
+     ],
+     "lightmap": {
+      "index": 1,
+      "scaleOffset": [
+       1,
+       1,
+       0,
+       0
+      ]
+     }
+    }
+   ],
+   "lighting": {
+    "lightmaps": {
+     "maps": [
+      {
+       "color": "light/lm0.f45t"
+      },
+      {
+       "color": "light/lm1.f45t"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "Directional",
+   "name": "Level Directional",
+   "spawn": {
+    "pos": [
+     0,
+     0,
+     0
+    ]
+   },
+   "nodes": [
+    {
+     "name": "Floor",
+     "primitive": "cube",
+     "materials": [
+      "Gray"
+     ],
+     "pos": [
+      0,
+      -0.5,
+      0
+     ],
+     "scale": [
+      20,
+      1,
+      20
+     ],
+     "colliders": [
+      {
+       "shape": "box",
+       "size": [
+        1,
+        1,
+        1
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Wall",
+     "mesh": 2,
+     "materials": [
+      "Gray"
+     ],
+     "lightmap": {
+      "index": 0,
+      "scaleOffset": [
+       0.5,
+       0.5,
+       0,
+       0.5
+      ]
+     }
+    }
+   ],
+   "lighting": {
+    "lightmaps": {
+     "mode": "directional",
+     "maps": [
+      {
+       "color": "light/lm0.f45t",
+       "dir": "light/dir0.f45t"
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "minReader": 2
+}

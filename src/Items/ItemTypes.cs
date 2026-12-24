@@ -66,6 +66,9 @@ namespace TubeKit
     /// </summary>
     public sealed class ItemNode
     {
+        /// <summary>format 8: a part of a game item drawn under the node, from an item package's gamePart, or null</summary>
+        internal Backend.GamePartRef GamePart;
+
         /// <summary>The node's name, unique in the item. Required.</summary>
         public string Name { get; set; } = "Node";
 

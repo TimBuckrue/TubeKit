@@ -36,6 +36,7 @@ namespace TubeKit.Unity.Editor
             Fields();
             serializedObject.ApplyModifiedProperties();
             if (Single) SheetLines(c);
+            if (Single) HandMenus.KindButton(c);      // Shape Hands, also in the component's menu (HandMenus.cs)
         }
 
         // ------------------------------------------------------------------------------------------------ fields
@@ -145,6 +146,10 @@ namespace TubeKit.Unity.Editor
                     if (from.Length > 0) PartGui.Help(from + ".");
                     foreach (var problem in s.Problems) PartGui.Help("Not read: " + problem);
                 }
+                // the real model behind the item, from the template's item sheet
+                var real = Ui.Try(() => ItemSheets.Read(id), null);
+                if (real == null) PartGui.Help("No item sheet of " + id + " yet, so wire boxes stand in for the real model. Make Sheets reads it.");
+                else if (real.Value == null) EditorGUILayout.HelpBox("The item sheet of " + id + " does not read: " + real.Error + " Make Sheets again.", MessageType.Warning);
             }
             using (new EditorGUILayout.HorizontalScope())
             {
@@ -221,20 +226,57 @@ namespace TubeKit.Unity.Editor
                 using (new EditorGUI.IndentLevelScope())
                 {
                     var st = P("stack");
+                    TopField(st, "topPosition");
+                    TopField(st, "topRotation");
                     OptRel(st, "spacing", "magazine.stack.spacing", " m");
                     OptRel(st, "straight", "magazine.stack.straight", " m");
+                    OptRel(st, "lean", null, "");
                     var curve = st.FindPropertyRelative("curve");
                     EditorGUILayout.PropertyField(curve);
                     if (curve.hasMultipleDifferentValues || curve.enumValueIndex == (int)StackCurve.Radius)
                         using (new EditorGUI.IndentLevelScope()) EditorGUILayout.PropertyField(st.FindPropertyRelative("curveRadius"));
-                    OptRel(st, "perRoundPosition");
-                    OptRel(st, "perRoundRotation");
+                    // the values a drum or a model with witness holes needs, folded away, and open while one is set
+                    var prp = st.FindPropertyRelative("perRoundPosition");
+                    var prr = st.FindPropertyRelative("perRoundRotation");
                     var steps = st.FindPropertyRelative("topSteps");
-                    EditorGUILayout.PropertyField(steps, new GUIContent("Top Steps", steps.tooltip), true);
+                    bool used = prp.FindPropertyRelative("set").boolValue || prr.FindPropertyRelative("set").boolValue || steps.arraySize > 0
+                                || prp.hasMultipleDifferentValues || prr.hasMultipleDifferentValues || steps.hasMultipleDifferentValues;
+                    bool open = EditorGUILayout.Foldout(used || prp.isExpanded, new GUIContent(DrumFold, DrumFoldTip), true);
+                    if (!used) prp.isExpanded = open;
+                    if (open)
+                        using (new EditorGUI.IndentLevelScope())
+                        {
+                            OptRel(st, "perRoundPosition");
+                            OptRel(st, "perRoundRotation");
+                            EditorGUILayout.PropertyField(steps, new GUIContent("Top Steps", steps.tooltip), true);
+                        }
                 }
             Field("colliders");
             RefList("calibers", DefinitionKind.Caliber);
             Field("inLoot");
+            if (Single) RoundPreview.Gui((TubeKitMagazine)target, Sheet);       // Preview Rounds (RoundPreview.cs)
+        }
+
+        internal const string DrumFold = "Drums and Witness Holes";
+        internal const string DrumFoldTip = "Per Round Position and Per Round Rotation for a drum, and Top Steps for a model with witness holes.";
+
+        /// <summary>
+        /// Top Position or Top Rotation. Turned on, it starts at the template's top round from the sheet, so the rounds
+        /// stay where they were until the value is changed.
+        /// </summary>
+        void TopField(SerializedProperty st, string name)
+        {
+            var p = st.FindPropertyRelative(name);
+            var set = p.FindPropertyRelative("set");
+            bool was = set.boolValue || set.hasMultipleDifferentValues;
+            OptRel(st, name);
+            if (was || !set.boolValue || !Single) return;
+            var top = Sheet?.Magazine?.TopRound;
+            if (top == null) return;
+            var value = p.FindPropertyRelative("value");
+            // the sheet's own numbers, as the game's data holds them: no rounding, only w turned to 0 or more
+            if (name == "topPosition") value.vector3Value = SheetMath.V(top.Pos);
+            else value.quaternionValue = TopRoundHandle.SameTurn(SheetMath.Q(top.Rot));
         }
     }
 
@@ -265,7 +307,11 @@ namespace TubeKit.Unity.Editor
             Field("keepTags");
             RefList("calibers", DefinitionKind.Caliber);
             RefList("fits", DefinitionKind.MagazineFit);
+            MuzzleMountsGui.Draw(serializedObject, (TubeKitFirearm)target, Sheet, Single);     // format 8 (MuzzleMountsGui.cs)
+            ControlHandsGui.Draw(serializedObject, (TubeKitFirearm)target, Sheet, Single);     // format 8 (ControlHandsGui.cs)
             if (Single) Bindings((TubeKitFirearm)target);
+            if (Single) TemplatePointList.Gui((TubeKitFirearm)target, Sheet);       // Template's Points and Parts (TemplatePointList.cs)
+            if (Single) MagazinePreview.Gui((TubeKitFirearm)target);       // Preview Magazine (MagazinePreview.cs)
         }
 
         /// <summary>The gun's parts and points, each a line that selects its node.</summary>
@@ -351,6 +397,8 @@ namespace TubeKit.Unity.Editor
             var pivotProp = serializedObject.FindProperty("pivot");
             bool placed = !role.hasMultipleDifferentValues && TemplatePlaces.PlacedByAction((PartRole)role.intValue);
             if (pivotProp != null && !placed) EditorGUILayout.PropertyField(pivotProp, new GUIContent("Pivot", pivotProp.tooltip));
+            var positions = role.hasMultipleDifferentValues || byName ? null : TubeKitPart.MotionPositions((PartRole)role.intValue);
+            if (positions != null) MotionFields(positions);
             serializedObject.ApplyModifiedProperties();
             if (!Single) return;
 
@@ -378,6 +426,62 @@ namespace TubeKit.Unity.Editor
                 EditorGUILayout.HelpBox("The template " + sheet.Id + " has no " + SheetMath.RoleWords(part.role) + ", so this node is drawn on the frame. Choose a part it has, or Object Name.", MessageType.Warning);
             else PartGui.Help("Stands for " + (o.Path.Length == 0 ? "the template's root" : "the template's " + o.Name) + ".");
             PivotLine(part, gun, sheet, o);
+            if (o != null && TubeKitPart.MotionPositions(part.role) != null)
+            {
+                string line = TemplateMotionLine(sheet, part.role);
+                if (line != null) PartGui.Help(line);
+            }
+        }
+
+        /// <summary>Own Motion, and under it Type, Axis, and one value for each of the role's positions.</summary>
+        void MotionFields(string[] positions)
+        {
+            var own = serializedObject.FindProperty("ownMotion");
+            if (own == null) return;
+            EditorGUILayout.PropertyField(own, new GUIContent("Own Motion", own.tooltip));
+            if (own.hasMultipleDifferentValues || !own.boolValue) return;
+            using (new EditorGUI.IndentLevelScope())
+            {
+                var type = serializedObject.FindProperty("motionType");
+                var axis = serializedObject.FindProperty("motionAxis");
+                var at = serializedObject.FindProperty("motionAt");
+                EditorGUILayout.PropertyField(type, new GUIContent("Type", type.tooltip));
+                EditorGUILayout.PropertyField(axis, new GUIContent("Axis", axis.tooltip));
+                if (at.arraySize < TubeKitPart.MotionSlots) at.arraySize = TubeKitPart.MotionSlots;
+                string unit = !type.hasMultipleDifferentValues && type.enumValueIndex == (int)PartMotionType.Linear ? " (m)" : " (°)";
+                for (int k = 0; k < positions.Length; k++)
+                {
+                    var v = at.GetArrayElementAtIndex(k);
+                    EditorGUILayout.PropertyField(v, new GUIContent(ObjectNames.NicifyVariableName(positions[k]) + unit, at.tooltip));
+                }
+            }
+        }
+
+        /// <summary>
+        /// How the template moves the role's object, from the sheet's first motion for it, in one line. Null when the
+        /// sheet is older than motions or the motion is a scale.
+        /// </summary>
+        internal static string TemplateMotionLine(TemplateSheet sheet, PartRole role)
+        {
+            int k = (int)role;
+            if (sheet?.Firearm == null || k < 0 || k >= TubeKit.Backend.PackageReader.PartRoles.Length) return null;
+            var list = sheet.Firearm.MotionsOf(TubeKit.Backend.PackageReader.PartRoles[k]);
+            if (list == null) return null;
+            if (list.Count == 0) return "Template: the part does not move.";
+            var m = list[0];
+            if (m.End == null || m.End.Length != 3 || m.Type == "scale") return null;
+            string span = m.Positions != null && m.Positions.Count >= 2 ? " from " + m.Positions[0] + " to " + m.Positions[m.Positions.Count - 1] : "";
+            int axis = -1;
+            for (int i = 0; i < 3; i++)
+                if (Mathf.Abs(m.End[i]) > 1e-6f) { if (axis >= 0) { axis = -2; break; } axis = i; }
+            bool turn = m.Type == "rotation";
+            if (axis == -1) return "Template: the part does not move.";
+            if (axis == -2) return "Template: " + (turn ? "turns about" : "moves along") + " more than one axis" + span + ".";
+            string a = "XYZ".Substring(axis, 1);
+            float v = m.End[axis];
+            return turn
+                ? "Template: turns " + v.ToString("0.#", System.Globalization.CultureInfo.InvariantCulture) + "° about " + a + span + "."
+                : "Template: moves " + (v * 1000f).ToString("0.#", System.Globalization.CultureInfo.InvariantCulture) + " mm along its parent's " + a + span + ".";
         }
 
         /// <summary>With Pivot off, how far the template's part, once the gun's points moved it, is from this node.</summary>
@@ -442,6 +546,7 @@ namespace TubeKit.Unity.Editor
                                  + " degrees from the well's y axis. The Scene view draws it from the entry to the well.");
                 else if (p.role == PointRole.WellEntry)
                     EditorGUILayout.HelpBox("A Well Entry needs a Well point on the gun: the path runs from here to it.", MessageType.Info);
+                if (gun != null) MagazinePreview.Toggle();       // the magazine seated here while the point is dragged
                 if (p.role == PointRole.WellEntry) { serializedObject.ApplyModifiedProperties(); return; }
             }
             string key = SheetMath.PointKey(p.role, p.railName);
@@ -472,9 +577,10 @@ namespace TubeKit.Unity.Editor
                 EditorGUILayout.HelpBox((p.railName ?? "").Trim() + " is the template's muzzle mount, where muzzle devices thread on. A Muzzle point moves it with the "
                                         + "muzzle. Moved by this Rail point, it leaves the muzzle, so use a Muzzle point instead.", MessageType.Warning);
             var at = SheetMath.V(tp.Pos);
+            var atRot = SheetMath.Q(tp.Rot);
             var here = root.transform.InverseTransformPoint(p.transform.position);
-            float moved = (here - at).magnitude;
-            PartGui.Help("The template's is at " + Vec(at) + (moved < 0.0005f ? ", where this one is." : ", " + SheetMath.Mm(moved) + " mm from here."));
+            var hereRot = Quaternion.Inverse(root.transform.rotation) * p.transform.rotation;
+            PartGui.Help(TemplatePointList.PointLine(at, atRot, here, hereRot));
         }
 
         static string Vec(Vector3 v) =>

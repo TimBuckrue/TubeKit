@@ -1,0 +1,112 @@
+{
+ "format": "tubekit.levels",
+ "version": 2,
+ "producer": "make_vectors",
+ "levels": [
+  {
+   "id": "Course",
+   "name": "Level Course",
+   "spawn": {
+    "pos": [
+     0,
+     0,
+     0
+    ]
+   },
+   "nodes": [
+    {
+     "name": "Floor",
+     "primitive": "cube",
+     "materials": [
+      "Gray"
+     ],
+     "pos": [
+      0,
+      -0.5,
+      0
+     ],
+     "scale": [
+      20,
+      1,
+      20
+     ],
+     "colliders": [
+      {
+       "shape": "box",
+       "size": [
+        1,
+        1,
+        1
+       ]
+      }
+     ]
+    }
+   ],
+   "course": {
+    "medals": [
+     1000,
+     2000,
+     3000
+    ],
+    "start": {
+     "pos": [
+      0,
+      0,
+      -5
+     ],
+     "yaw": 90
+    },
+    "stops": [
+     {
+      "pos": [
+       1,
+       1,
+       1
+      ],
+      "yaw": 0
+     },
+     {
+      "pos": [
+       -1,
+       1,
+       1
+      ],
+      "yaw": -45.5
+     }
+    ],
+    "areas": [
+     {
+      "pos": [
+       0,
+       1.5,
+       0
+      ],
+      "yaw": 0,
+      "size": [
+       4,
+       3,
+       4
+      ]
+     },
+     {
+      "pos": [
+       0,
+       1.5,
+       6
+      ],
+      "yaw": 15,
+      "size": [
+       2,
+       3,
+       2
+      ]
+     }
+    ],
+    "pack": "My Courses",
+    "kit": "modern1911"
+   },
+   "spawns": []
+  }
+ ],
+ "minReader": 2
+}

@@ -1,0 +1,10 @@
+{
+  "package": "ok",
+  "items": [
+    "EveryControl",
+    "RightRelease",
+    "NoHands"
+  ],
+  "skipped": {},
+  "warnings": 0
+}

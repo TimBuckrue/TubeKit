@@ -1,0 +1,645 @@
+{
+ "format": "tubekit.levels",
+ "version": 2,
+ "producer": "make_package_walls",
+ "levels": [
+  {
+   "id": "Walls",
+   "name": "Test Walls",
+   "description": "Walls of every kind of collider, each before a steel plate.",
+   "spawn": {
+    "pos": [
+     4,
+     0,
+     -8
+    ]
+   },
+   "vendo": {
+    "pos": [
+     -22,
+     0,
+     -8
+    ]
+   },
+   "surface": "Concrete_Solid",
+   "navigation": false,
+   "spawns": [
+    {
+     "kind": "item",
+     "id": "extref://footlong.base/Item/Target_PopSteelPlate20cmNoReset",
+     "pos": [
+      -14,
+      0,
+      6.0
+     ],
+     "rot": [
+      0,
+      1,
+      0,
+      0
+     ]
+    },
+    {
+     "kind": "item",
+     "id": "extref://footlong.base/Item/Target_PopSteelPlate20cmNoReset",
+     "pos": [
+      -10,
+      0,
+      6.0
+     ],
+     "rot": [
+      0,
+      1,
+      0,
+      0
+     ]
+    },
+    {
+     "kind": "item",
+     "id": "extref://footlong.base/Item/Target_PopSteelPlate20cmNoReset",
+     "pos": [
+      -6,
+      0,
+      6.0
+     ],
+     "rot": [
+      0,
+      1,
+      0,
+      0
+     ]
+    },
+    {
+     "kind": "item",
+     "id": "extref://footlong.base/Item/Target_PopSteelPlate20cmNoReset",
+     "pos": [
+      -2,
+      0,
+      6.0
+     ],
+     "rot": [
+      0,
+      1,
+      0,
+      0
+     ]
+    },
+    {
+     "kind": "item",
+     "id": "extref://footlong.base/Item/Target_PopSteelPlate20cmNoReset",
+     "pos": [
+      2,
+      0,
+      6.0
+     ],
+     "rot": [
+      0,
+      1,
+      0,
+      0
+     ]
+    },
+    {
+     "kind": "item",
+     "id": "extref://footlong.base/Item/Target_PopSteelPlate20cmNoReset",
+     "pos": [
+      6,
+      0,
+      6.0
+     ],
+     "rot": [
+      0,
+      1,
+      0,
+      0
+     ]
+    },
+    {
+     "kind": "item",
+     "id": "extref://footlong.base/Item/Target_PopSteelPlate20cmNoReset",
+     "pos": [
+      10,
+      0,
+      6.0
+     ],
+     "rot": [
+      0,
+      1,
+      0,
+      0
+     ]
+    },
+    {
+     "kind": "item",
+     "id": "extref://footlong.base/Item/Target_PopSteelPlate20cmNoReset",
+     "pos": [
+      14,
+      0,
+      4.0
+     ],
+     "rot": [
+      0,
+      1,
+      0,
+      0
+     ]
+    },
+    {
+     "kind": "item",
+     "id": "extref://footlong.base/Item/Target_PopSteelPlate20cmNoReset",
+     "pos": [
+      18,
+      2.0,
+      5.0
+     ],
+     "rot": [
+      0,
+      1,
+      0,
+      0
+     ]
+    },
+    {
+     "kind": "item",
+     "id": "extref://footlong.base/Item/Target_PopSteelPlate20cmNoReset",
+     "pos": [
+      22,
+      0,
+      4.0
+     ],
+     "rot": [
+      0,
+      1,
+      0,
+      0
+     ]
+    }
+   ],
+   "nodes": [
+    {
+     "name": "Floor",
+     "primitive": "cube",
+     "materials": [
+      "Ground"
+     ],
+     "pos": [
+      4,
+      -0.5,
+      0
+     ],
+     "scale": [
+      56,
+      1,
+      30
+     ],
+     "colliders": [
+      {
+       "shape": "box",
+       "size": [
+        1,
+        1,
+        1
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Wall front",
+     "mesh": 0,
+     "materials": [
+      "Wall"
+     ],
+     "pos": [
+      -10,
+      0,
+      4.0
+     ],
+     "colliders": [
+      {
+       "shape": "mesh",
+       "mesh": 0
+      }
+     ]
+    },
+    {
+     "name": "Wall back",
+     "mesh": 0,
+     "materials": [
+      "Wall"
+     ],
+     "pos": [
+      -6,
+      0,
+      4.0
+     ],
+     "colliders": [
+      {
+       "shape": "mesh",
+       "mesh": 0
+      }
+     ],
+     "rot": [
+      0,
+      1,
+      0,
+      0
+     ]
+    },
+    {
+     "name": "Wall both",
+     "mesh": 1,
+     "materials": [
+      "Wall"
+     ],
+     "pos": [
+      -2,
+      0,
+      4.0
+     ],
+     "colliders": [
+      {
+       "shape": "mesh",
+       "mesh": 1
+      }
+     ]
+    },
+    {
+     "name": "Wall bothBulge",
+     "mesh": 5,
+     "materials": [
+      "Wall"
+     ],
+     "pos": [
+      2,
+      0,
+      4.0
+     ],
+     "colliders": [
+      {
+       "shape": "mesh",
+       "mesh": 5
+      }
+     ]
+    },
+    {
+     "name": "Wall closedMesh",
+     "mesh": 2,
+     "materials": [
+      "Wall"
+     ],
+     "pos": [
+      6,
+      0,
+      4.0
+     ],
+     "colliders": [
+      {
+       "shape": "mesh",
+       "mesh": 2
+      }
+     ]
+    },
+    {
+     "name": "Wall box",
+     "primitive": "cube",
+     "materials": [
+      "Wall"
+     ],
+     "pos": [
+      10,
+      1,
+      4.0
+     ],
+     "scale": [
+      2,
+      2,
+      0.02
+     ],
+     "colliders": [
+      {
+       "shape": "box",
+       "size": [
+        1,
+        1,
+        1
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Wall chunkAbove",
+     "mesh": 3,
+     "materials": [
+      "Wall"
+     ],
+     "pos": [
+      14,
+      2.0,
+      4.0
+     ],
+     "colliders": [
+      {
+       "shape": "mesh",
+       "mesh": 3
+      }
+     ]
+    },
+    {
+     "name": "Wall chunkBelow",
+     "mesh": 3,
+     "materials": [
+      "Wall"
+     ],
+     "pos": [
+      18,
+      1.0,
+      4.0
+     ],
+     "colliders": [
+      {
+       "shape": "mesh",
+       "mesh": 3
+      }
+     ]
+    },
+    {
+     "name": "Wall bothChunk",
+     "mesh": 4,
+     "materials": [
+      "Wall"
+     ],
+     "pos": [
+      22,
+      2.0,
+      4.0
+     ],
+     "colliders": [
+      {
+       "shape": "mesh",
+       "mesh": 4
+      }
+     ]
+    },
+    {
+     "name": "Shelf chunkBelow",
+     "primitive": "cube",
+     "materials": [
+      "Ground"
+     ],
+     "pos": [
+      18,
+      1.95,
+      5.1
+     ],
+     "scale": [
+      0.6,
+      0.1,
+      0.6
+     ],
+     "colliders": [
+      {
+       "shape": "box",
+       "size": [
+        1,
+        1,
+        1
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "Facing",
+   "name": "Test Facing",
+   "description": "The game's steel placed as plain items, each kind turned both ways.",
+   "spawn": {
+    "pos": [
+     0,
+     0,
+     -3
+    ]
+   },
+   "vendo": {
+    "pos": [
+     -12,
+     0,
+     -3
+    ]
+   },
+   "surface": "Concrete_Solid",
+   "navigation": false,
+   "spawns": [
+    {
+     "kind": "item",
+     "id": "extref://footlong.base/Item/Target_PopSteelPlate20cm",
+     "pos": [
+      -11,
+      0,
+      5
+     ],
+     "rot": [
+      0,
+      0,
+      0,
+      1
+     ]
+    },
+    {
+     "kind": "item",
+     "id": "extref://footlong.base/Item/Target_PopSteelPlate20cm",
+     "pos": [
+      -9,
+      0,
+      5
+     ],
+     "rot": [
+      0,
+      1,
+      0,
+      0
+     ]
+    },
+    {
+     "kind": "item",
+     "id": "extref://footlong.base/Item/Target_PopSteelPlate30cm",
+     "pos": [
+      -7,
+      0,
+      5
+     ],
+     "rot": [
+      0,
+      0,
+      0,
+      1
+     ]
+    },
+    {
+     "kind": "item",
+     "id": "extref://footlong.base/Item/Target_PopSteelPlate30cm",
+     "pos": [
+      -5,
+      0,
+      5
+     ],
+     "rot": [
+      0,
+      1,
+      0,
+      0
+     ]
+    },
+    {
+     "kind": "item",
+     "id": "extref://footlong.base/Item/Target_PopSteelClassicNoReset",
+     "pos": [
+      -3,
+      0,
+      5
+     ],
+     "rot": [
+      0,
+      0,
+      0,
+      1
+     ]
+    },
+    {
+     "kind": "item",
+     "id": "extref://footlong.base/Item/Target_PopSteelClassicNoReset",
+     "pos": [
+      -1,
+      0,
+      5
+     ],
+     "rot": [
+      0,
+      1,
+      0,
+      0
+     ]
+    },
+    {
+     "kind": "item",
+     "id": "extref://footlong.base/Item/Target_PopSteelClassicMini",
+     "pos": [
+      1,
+      0,
+      5
+     ],
+     "rot": [
+      0,
+      0,
+      0,
+      1
+     ]
+    },
+    {
+     "kind": "item",
+     "id": "extref://footlong.base/Item/Target_PopSteelClassicMini",
+     "pos": [
+      3,
+      0,
+      5
+     ],
+     "rot": [
+      0,
+      1,
+      0,
+      0
+     ]
+    },
+    {
+     "kind": "item",
+     "id": "extref://footlong.base/Item/Target_PopSteelPepper",
+     "pos": [
+      5,
+      0,
+      5
+     ],
+     "rot": [
+      0,
+      0,
+      0,
+      1
+     ]
+    },
+    {
+     "kind": "item",
+     "id": "extref://footlong.base/Item/Target_PopSteelPepper",
+     "pos": [
+      7,
+      0,
+      5
+     ],
+     "rot": [
+      0,
+      1,
+      0,
+      0
+     ]
+    },
+    {
+     "kind": "item",
+     "id": "extref://footlong.base/Item/Target_PopSteelPepperMini",
+     "pos": [
+      9,
+      0,
+      5
+     ],
+     "rot": [
+      0,
+      0,
+      0,
+      1
+     ]
+    },
+    {
+     "kind": "item",
+     "id": "extref://footlong.base/Item/Target_PopSteelPepperMini",
+     "pos": [
+      11,
+      0,
+      5
+     ],
+     "rot": [
+      0,
+      1,
+      0,
+      0
+     ]
+    }
+   ],
+   "nodes": [
+    {
+     "name": "Floor",
+     "primitive": "cube",
+     "materials": [
+      "Ground"
+     ],
+     "pos": [
+      0,
+      -0.5,
+      0
+     ],
+     "scale": [
+      30,
+      1,
+      30
+     ],
+     "colliders": [
+      {
+       "shape": "box",
+       "size": [
+        1,
+        1,
+        1
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,61 @@
+{
+ "format": "tubekit.items",
+ "version": 1,
+ "producer": "make_package_course",
+ "source": "TubeKit's level test",
+ "materials": [
+  {
+   "id": "Ground",
+   "color": [
+    0.5,
+    0.5,
+    0.48
+   ],
+   "roughness": 0.95
+  },
+  {
+   "id": "Wall",
+   "color": [
+    0.78,
+    0.72,
+    0.6
+   ],
+   "roughness": 0.9
+  },
+  {
+   "id": "Wood",
+   "color": [
+    0.62,
+    0.45,
+    0.25
+   ],
+   "roughness": 0.8
+  }
+ ],
+ "items": [],
+ "meshes": [
+  {
+   "id": 0,
+   "name": "Broken",
+   "off": 0,
+   "len": 44,
+   "v": 3,
+   "i": 3,
+   "flags": 0,
+   "sub": [
+    [
+     0,
+     3
+    ]
+   ],
+   "bounds": [
+    0,
+    0,
+    0,
+    1,
+    1,
+    1
+   ]
+  }
+ ]
+}

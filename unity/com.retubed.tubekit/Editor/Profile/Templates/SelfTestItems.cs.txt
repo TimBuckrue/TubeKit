@@ -1,9 +1,10 @@
 //# TubeKit for Unity fills this template into src\SelfTestItems.cs of a mod's build folder (ModSource.cs, and
 //# tests\tools\test_unity_templates.py the same way). Lines that start with //# are left out.
 //# Placeholders, each in double braces: NAMESPACE the mod's namespace, CLASS the plugin's class. Nothing else. A line
-//# that starts with //?buttons, //?gloves, //?guns, //?hands, //?levels, or //?sounds is kept only for a mod with that
-//# part, one with //!sounds only without (ModSource.Fill). SelfTestButtons.cs, SelfTestGloves.cs, SelfTestGuns.cs,
-//# SelfTestHands.cs, and SelfTestLevels.cs are written only for a mod with the part.
+//# that starts with //?buttons, //?gameparts, //?gloves, //?guns, //?hands, //?hub, //?levels, //?skins, or //?sounds is
+//# kept only for a mod with that part, one with //!sounds only without (ModSource.Fill). SelfTestButtons.cs,
+//# SelfTestGameParts.cs, SelfTestGloves.cs, SelfTestGuns.cs, SelfTestHands.cs, SelfTestHub.cs, SelfTestLevels.cs, and
+//# SelfTestSkins.cs are written only for a mod with the part.
 // The mod's desktop self-test, suite "items", written by TubeKit for Unity from the mod's profile at every build. Files
 // named SelfTest*.cs are left out of the players' build, so nothing here ships. Test in Game in the TubeKit window runs
 // it, or "tubekit.py test --suite items" in the build folder.
@@ -24,7 +25,10 @@
 // src\SelfTestHands.cs. Rounds, magazines, and guns made from a game item are fired after the items: src\SelfTestGuns.cs.
 // The levels made in the editor are loaded first, from the Hub: src\SelfTestLevels.cs. The profile's VendO buttons are
 // looked for in the Hub, then shown and pressed in the Indoor Range: src\SelfTestButtons.cs. Each glove is worn on the
-// player's hands after the items, its skin checked on both hands: src\SelfTestGloves.cs.
+// player's hands after the items, its skin checked on both hands: src\SelfTestGloves.cs. Each node that draws a part of a
+// game item is checked once its item is pictured: src\SelfTestGameParts.cs. Each game item a skin names is spawned after
+// the items, its materials checked: src\SelfTestSkins.cs. Each item In The Hub And Facility has its unlock level and price
+// checked by the game's own lists in the Hub: src\SelfTestHub.cs.
 // Then Clear Everything takes every spawned item. Every check names the item's ID. Nothing here saves the game.
 // The game's classes are named only for the player's head and the gun's rails: TubeKit has no call for those.
 using System;
@@ -49,7 +53,9 @@ namespace {{NAMESPACE}}
 //?hands             limit += ItemsSuite.HandsSeconds;
 //?levels             limit += ItemsSuite.LevelsSeconds(this);
 //?buttons             limit += ItemsSuite.ButtonsSeconds;
+//?hub             limit += ItemsSuite.HubSeconds;
 //?gloves             limit += ItemsSuite.GlovesSeconds(this);
+//?skins             limit += ItemsSuite.SkinsSeconds(this);
             Mod.SelfTest.Suite("items", run => new ItemsSuite(this, run).Run(), new SelfTestOptions { TimeLimitSeconds = limit });
         }
 
@@ -117,6 +123,12 @@ namespace {{NAMESPACE}}
 //?levels                     run.Log("the mod ships no items: only its levels are checked");
 //?levels                     yield break;
 //?levels                 }
+//?skins                 // a mod of skins alone: its skins on the game's items in the Indoor Range (SelfTestSkins.cs)
+//?skins                 if (pack.Items.Count == 0 && pack.Skipped.Count == 0)
+//?skins                 {
+//?skins                     yield return run.Guard("the skins", SkinsAlone());
+//?skins                     yield break;
+//?skins                 }
                 var items = pack.Items.Where(i => i.Vendo != null).ToList();
                 run.Check("the package lists its items in the VendO", items.Count > 0 && owner.Listed.Count == items.Count,
                           $"{items.Count} with a VendO part, {owner.Listed.Count} listed");
@@ -128,6 +140,8 @@ namespace {{NAMESPACE}}
 //?hands                 yield return run.Guard("hand shapes", HandsEverything(items));
 //?buttons                 // the profile's VendO buttons on the Hub's VendO (SelfTestButtons.cs)
 //?buttons                 yield return run.Guard("the VendO buttons in the Hub", ButtonsInHub());
+//?hub                 // each item In The Hub And Facility: its unlock level and price by the game's lists, in the Hub (SelfTestHub.cs)
+//?hub                 yield return run.Guard("the Hub and the Facility", HubParts());
 
                 run.Stage("loading the Indoor Range", 360f);
                 int failedBefore = run.Failed;
@@ -167,6 +181,8 @@ namespace {{NAMESPACE}}
 //?guns                 yield return FireEverything(items);
 //?gloves                 // gloves: each worn on the player's hands, its skin checked and pictured (SelfTestGloves.cs)
 //?gloves                 yield return run.Guard("the gloves", GlovesEverything(items));
+//?skins                 // skins: each game item a skin names, spawned, its materials checked and pictured (SelfTestSkins.cs)
+//?skins                 yield return run.Guard("the skins", SkinsEverything());
 
                 run.Stage("Clear Everything", 60f);
                 run.ClearEverything();
@@ -234,6 +250,8 @@ namespace {{NAMESPACE}}
                 if (shotBrightness >= 0f)
                     run.Check(id + ": its picture is not black", shotBrightness > 3f, $"brightness {shotBrightness:F1} of 255");
                 else run.Log($"{id}: no picture was taken, so its brightness is not checked.");
+//?gameparts                 // the parts of game items its nodes draw (SelfTestGameParts.cs)
+//?gameparts                 yield return GamePartsOf(id, go, built);
                 if (built == null) yield break;
                 var spec = built.Spec;
 

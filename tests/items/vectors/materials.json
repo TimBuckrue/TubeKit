@@ -200,6 +200,284 @@
           "_Cull": 0
         }
       }
+    },
+    {
+      "name": "lit transparent",
+      "input": {
+        "blend": "transparent",
+        "lit": true
+      },
+      "expect": {
+        "shader": "standard",
+        "keywords": [
+          "_ALPHAPREMULTIPLY_ON",
+          "_BASEALPHAMODE_PBRMAP",
+          "_NORMALMAP",
+          "_SURFACE_TYPE_TRANSPARENT"
+        ],
+        "queue": 3000,
+        "renderType": "Transparent",
+        "flatNormal": true,
+        "madePacked": true,
+        "droppedEmission": false,
+        "floats": {
+          "_Surface": 1,
+          "_SrcBlend": 1,
+          "_DstBlend": 10,
+          "_SrcBlendAlpha": 1,
+          "_DstBlendAlpha": 10,
+          "_ZWrite": 0,
+          "_Cull": 2,
+          "_AlphaClip": 0,
+          "_VertexColorStrength": 0
+        }
+      }
+    },
+    {
+      "name": "lit transparent decal, emissive and cut out: neither",
+      "input": {
+        "blend": "transparent",
+        "lit": true,
+        "decal": 4,
+        "emission": [
+          1,
+          0,
+          0
+        ],
+        "cutout": 0.5,
+        "hasNormal": true,
+        "twoSided": true
+      },
+      "expect": {
+        "shader": "standard",
+        "keywords": [
+          "_BASEALPHAMODE_ALPHAROUGH",
+          "_SURFACE_TYPE_TRANSPARENT"
+        ],
+        "queue": 2464,
+        "renderType": "Transparent",
+        "flatNormal": false,
+        "madePacked": true,
+        "droppedEmission": true,
+        "roughMetalVector": true,
+        "floats": {
+          "_EMISSION": 0,
+          "_AlphaClip": 0,
+          "_Cull": 0,
+          "_SrcBlend": 5,
+          "_DstBlend": 10
+        }
+      }
+    },
+    {
+      "name": "lit transparent with vertex colors",
+      "input": {
+        "blend": "transparent",
+        "lit": true,
+        "vertexColors": 0.5
+      },
+      "expect": {
+        "shader": "standard",
+        "keywords": [
+          "_ALPHAPREMULTIPLY_ON",
+          "_BASEALPHAMODE_PBRMAP",
+          "_NORMALMAP",
+          "_SURFACE_TYPE_TRANSPARENT"
+        ],
+        "queue": 3000,
+        "renderType": "Transparent",
+        "flatNormal": true,
+        "madePacked": true,
+        "droppedEmission": false,
+        "floats": {
+          "_VertexColorStrength": 0.5
+        }
+      }
+    },
+    {
+      "name": "opaque with vertex colors",
+      "input": {
+        "vertexColors": 1
+      },
+      "expect": {
+        "shader": "standard",
+        "keywords": [
+          "_BASEALPHAMODE_PBRMAP",
+          "_NORMALMAP"
+        ],
+        "queue": 2000,
+        "renderType": "Opaque",
+        "flatNormal": true,
+        "madePacked": true,
+        "droppedEmission": false,
+        "floats": {
+          "_VertexColorStrength": 1,
+          "_ZWrite": 1
+        }
+      }
+    },
+    {
+      "name": "cut-out with vertex colors",
+      "input": {
+        "vertexColors": 0.25,
+        "cutout": 0.5
+      },
+      "expect": {
+        "shader": "standard",
+        "keywords": [
+          "_ALPHATEST_ON",
+          "_BASEALPHAMODE_PBRMAP",
+          "_NORMALMAP"
+        ],
+        "queue": 2450,
+        "renderType": "TransparentCutout",
+        "flatNormal": true,
+        "madePacked": true,
+        "droppedEmission": false,
+        "floats": {
+          "_VertexColorStrength": 0.25
+        }
+      }
+    },
+    {
+      "name": "glow decal",
+      "input": {
+        "blend": "additive",
+        "decal": 2
+      },
+      "expect": {
+        "shader": "glow",
+        "keywords": [
+          "_SURFACE_TYPE_TRANSPARENT"
+        ],
+        "queue": 2462,
+        "renderType": "Transparent",
+        "flatNormal": false,
+        "madePacked": false,
+        "droppedEmission": false,
+        "floats": {
+          "_DstBlend": 1
+        }
+      }
+    },
+    {
+      "name": "particle, alpha",
+      "input": {
+        "blend": "transparent",
+        "particle": {}
+      },
+      "expect": {
+        "shader": "particle",
+        "keywords": [
+          "_SURFACE_TYPE_TRANSPARENT"
+        ],
+        "queue": 3000,
+        "renderType": "Transparent",
+        "flatNormal": false,
+        "madePacked": false,
+        "droppedEmission": false,
+        "floats": {
+          "_Surface": 1,
+          "_Blend": 0,
+          "_SrcBlend": 5,
+          "_DstBlend": 10,
+          "_ZWrite": 0,
+          "_AlphaClip": 0,
+          "_FlipbookBlending": 0,
+          "_CameraFadingEnabled": 0,
+          "_SoftParticlesEnabled": 0,
+          "_Cull": 2
+        }
+      }
+    },
+    {
+      "name": "particle, additive, emissive, flip-book, camera fade",
+      "input": {
+        "blend": "additive",
+        "emission": [
+          1,
+          0.5,
+          0
+        ],
+        "particle": {
+          "flipbookBlending": true,
+          "cameraFade": [
+            0.5,
+            2
+          ]
+        }
+      },
+      "expect": {
+        "shader": "particle",
+        "keywords": [
+          "_EMISSION",
+          "_FADING_ON",
+          "_FLIPBOOKBLENDING_ON",
+          "_SURFACE_TYPE_TRANSPARENT"
+        ],
+        "queue": 3000,
+        "renderType": "Transparent",
+        "flatNormal": false,
+        "madePacked": false,
+        "droppedEmission": false,
+        "floats": {
+          "_Blend": 2,
+          "_DstBlend": 1,
+          "_DstBlendAlpha": 1,
+          "_FlipbookBlending": 1,
+          "_CameraFadingEnabled": 1,
+          "_CameraNearFadeDistance": 0.5,
+          "_CameraFarFadeDistance": 2
+        }
+      }
+    },
+    {
+      "name": "particle, opaque, cut out, two-sided",
+      "input": {
+        "cutout": 0.3,
+        "twoSided": true,
+        "particle": {}
+      },
+      "expect": {
+        "shader": "particle",
+        "keywords": [
+          "_ALPHATEST_ON"
+        ],
+        "queue": 2450,
+        "renderType": "TransparentCutout",
+        "flatNormal": false,
+        "madePacked": false,
+        "droppedEmission": false,
+        "floats": {
+          "_Surface": 0,
+          "_SrcBlend": 1,
+          "_DstBlend": 0,
+          "_ZWrite": 1,
+          "_AlphaClip": 1,
+          "_Cutoff": 0.3,
+          "_Cull": 0
+        }
+      }
+    },
+    {
+      "name": "particle, opaque",
+      "input": {
+        "particle": {}
+      },
+      "expect": {
+        "shader": "particle",
+        "keywords": [],
+        "queue": 2000,
+        "renderType": "Opaque",
+        "flatNormal": false,
+        "madePacked": false,
+        "droppedEmission": false,
+        "floats": {
+          "_Surface": 0,
+          "_ZWrite": 1,
+          "_DstBlendAlpha": 0
+        }
+      }
     }
   ]
 }

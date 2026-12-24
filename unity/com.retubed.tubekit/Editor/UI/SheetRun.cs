@@ -39,7 +39,8 @@ namespace TubeKit.Unity.Editor
         /// <summary>The command's arguments: the templates, the project's sheet folder, and the RETUBED folder.</summary>
         internal static List<string> Arguments(IList<string> ids)
         {
-            var a = new List<string> { "templates", "--ids", string.Join(",", ids), "--out", TemplateSheets.Folder };
+            // and the templates' item sheets in the same start of the game (docs\ITEM_SHEET.md)
+            var a = new List<string> { "templates", "--ids", string.Join(",", ids), "--out", TemplateSheets.Folder, "--item-sheets", "--items-out", ItemSheets.Folder };
             string r = TubeKitSettings.RetubedFolder;
             if (!string.IsNullOrEmpty(r)) { a.Add("--retubed"); a.Add(r); }
             return a;

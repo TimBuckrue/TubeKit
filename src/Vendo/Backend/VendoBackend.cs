@@ -101,6 +101,12 @@ namespace TubeKit.Backend
             lock (gate) return item != null && items.TryGetValue(item, out var s) ? s : null;
         }
 
+        /// <summary>every mod item's state, listed or not (VendoIcons draws the pictures ahead of time from it)</summary>
+        internal static ItemState[] AllStates()
+        {
+            lock (gate) return new List<ItemState>(items.Values).ToArray();
+        }
+
         // ------------------------------------------------------------------------------------------------ entry points
         /// <summary>from VendoBoot: applies every registration now when the content system is up, and after every init</summary>
         internal static void Hook()

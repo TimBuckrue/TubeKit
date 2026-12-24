@@ -1,0 +1,125 @@
+{
+ "error": null,
+ "levels": [
+  "Good"
+ ],
+ "skipped": [
+  [
+   "NotList",
+   "motions: must be a list."
+  ],
+  [
+   "NotObject",
+   "motions[0]: must be an object."
+  ],
+  [
+   "NoNode",
+   "motions[0].node: is required."
+  ],
+  [
+   "NoLength",
+   "motions[0].length: is required."
+  ],
+  [
+   "Short",
+   "motions[0].length: must be from 0.01 to 600."
+  ],
+  [
+   "Long",
+   "motions[0].length: must be from 0.01 to 600."
+  ],
+  [
+   "Starts",
+   "motions[0].starts: must be one of load or signal."
+  ],
+  [
+   "Plays",
+   "motions[0].plays: must be one of once, thereAndBack, loop, or pingPong."
+  ],
+  [
+   "Speed",
+   "motions[0].speed: must be from 0.05 to 20."
+  ],
+  [
+   "NoTracks",
+   "motions[0].tracks: must have from 1 to 256 tracks."
+  ],
+  [
+   "NoChannel",
+   "motions[0].tracks[0]: must have at least one channel: pos, rot, scale, active, lightOn, lightIntensity, or lightColor."
+  ],
+  [
+   "NoKeys",
+   "motions[0].tracks[0].pos: must have at least one key."
+  ],
+  [
+   "KeysNotList",
+   "motions[0].tracks[0].pos: must be a list of keys."
+  ],
+  [
+   "KeyWidth",
+   "motions[0].tracks[0].pos[0]: must be 4 numbers."
+  ],
+  [
+   "KeyTime",
+   "motions[0].tracks[0].pos[1]: its time must be from 0 to the motion's length, 1."
+  ],
+  [
+   "KeyOrder",
+   "motions[0].tracks[0].pos[1]: its time must come after the key before it."
+  ],
+  [
+   "KeyRot",
+   "motions[0].tracks[0].rot[0]: must be a time and a rotation: 4 numbers of length 1."
+  ],
+  [
+   "KeyActive",
+   "motions[0].tracks[0].active[0]: its value must be 0 or 1."
+  ],
+  [
+   "KeyScale",
+   "motions[0].tracks[0].scale[0]: its scale must have no 0."
+  ],
+  [
+   "Sweep",
+   "motions[0].sweep: must be 6 numbers: the lowest x, y, and z, then the highest."
+  ],
+  [
+   "NodeIndex",
+   "motions[0].node: must be the index of a node."
+  ],
+  [
+   "TrackIndex",
+   "motions[0].tracks[0].node: must be the index of a node."
+  ],
+  [
+   "TrackOutside",
+   "motions[0].tracks[0].node: must be the motion's node or a node under it."
+  ],
+  [
+   "TwoMotions",
+   "motions[1].node: nodes[1] has a motion already, motions[0]."
+  ],
+  [
+   "TwoTracks",
+   "motions[1].tracks[0].node: nodes[2] is moved by another track already, motions[0].tracks[0]."
+  ],
+  [
+   "NoLight",
+   "motions[0].tracks[0].lightIntensity: nodes[1] has no light."
+  ],
+  [
+   "LightNegative",
+   "motions[0].tracks[0].lightColor[0]: its values must be 0 or more."
+  ],
+  [
+   "Hidden",
+   "nodes[1].hidden: must be true or false."
+  ],
+  [
+   "TooMany",
+   "motions: a level has at most 200 motions, and this one has 201."
+  ]
+ ],
+ "warnings": []
+}

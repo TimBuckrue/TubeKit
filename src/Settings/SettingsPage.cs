@@ -208,7 +208,8 @@ namespace TubeKit
             return a;
         }
 
-        SettingsRow ChoiceRow(ConfigEntryBase entry, string label, string[] labels, ChoiceStyle style, Func<int> get, Func<int, bool> set)
+        /// <summary>a choice row that reads and writes its entry through get and set, by the index of the option shown</summary>
+        internal SettingsRow ChoiceRow(ConfigEntryBase entry, string label, string[] labels, ChoiceStyle style, Func<int> get, Func<int, bool> set)
         {
             var look = SettingsRules.ChoiceLook((int)style, labels.Length);
             var r = new SettingsRow(this, SettingsRowKind.Choice, label, entry)

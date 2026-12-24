@@ -432,6 +432,32 @@ def _blend(v, path):
     return out
 
 
+def _place(v, path):
+    """a place: {"pos": [x, y, z], "rot": [x, y, z, w]}, both required"""
+    if not isinstance(v, dict):
+        _fail(path, "must be an object")
+    if not _nums(v.get("pos"), 3):
+        _fail(path + ".pos", "must be 3 numbers")
+    if not _unit(v.get("rot")):
+        _fail(path + ".rot", "must be 4 numbers of length 1")
+    return {"pos": [float(x) for x in v["pos"]], "rot": [float(x) for x in v["rot"]]}
+
+
+def _palm(v, path):
+    """a magazine's palming on this grab point: the component's frame, and its reference and secondary points per hand"""
+    if v is None:
+        return None
+    if not isinstance(v, dict):
+        _fail(path, "must be an object or null")
+    out = {"frame": _place(v.get("frame"), path + ".frame")}
+    for k in ("reference", "secondary"):
+        pair = v.get(k)
+        if not isinstance(pair, dict):
+            _fail(path + "." + k, "must be an object")
+        out[k] = {h: _place(pair.get(h), f"{path}.{k}.{h}") for h in ("left", "right")}
+    return out
+
+
 def _grab_points(top):
     out, paths = [], set()
     for i, g in enumerate(_list(top, "grabPoints", "grabPoints")):
@@ -470,6 +496,10 @@ def _grab_points(top):
                 _fail(pa + ".subposes", "must be a list of the indices of other alternates")
             o["alternates"].append({"blend": blend, "subpose": sub, "subposes": [int(k) for k in subs],
                                     "shape": _shape(a.get("shape"), pa + ".shape")})
+        o["palm"] = _palm(g.get("palm"), p + ".palm")
+        # on an attachment, its place from the attach point; missing in a sheet written before it
+        o["attachKnown"] = "attach" in g
+        o["attach"] = None if g.get("attach") is None else _place(g["attach"], p + ".attach")
         out.append(o)
     return out
 
@@ -699,6 +729,40 @@ def mirrored(shape, mm=1.0, deg=1.0):
         return "yes"
     p, a = mirror_gap(shape["left"], shape["right"], range(2, 26))
     return "fingers" if p * 1000.0 <= mm and a <= deg else "no"
+
+
+def _qmul(a, b):
+    """a * b, as Unity's Quaternion operator: b first, then a"""
+    return [a[3] * b[0] + a[0] * b[3] + a[1] * b[2] - a[2] * b[1],
+            a[3] * b[1] + a[1] * b[3] + a[2] * b[0] - a[0] * b[2],
+            a[3] * b[2] + a[2] * b[3] + a[0] * b[1] - a[1] * b[0],
+            a[3] * b[3] - a[0] * b[0] - a[1] * b[1] - a[2] * b[2]]
+
+
+def _qnorm(q):
+    """length 1, w at 0 or more; no rotation for a quaternion of almost no length"""
+    m = math.sqrt(sum(x * x for x in q))
+    if m < 1e-6:
+        return [0.0, 0.0, 0.0, 1.0]
+    s = (-1.0 if q[3] < 0 else 1.0) / m
+    return [x * s for x in q]
+
+
+def _qrot(q, v):
+    r = _qmul(_qmul(q, [v[0], v[1], v[2], 0.0]), [-q[0], -q[1], -q[2], q[3]])
+    return r[:3]
+
+
+def game_turn(grab, own_attach=None):
+    """Turn as the Game's (src\\Items\\Backend\\Hands\\HandGrabTurn.cs, InOwnFrame): a mod item's grab point that puts
+    the hand where it lands on the game item's grab point. grab: a grab point of a hand item sheet. own_attach: the mod
+    item's attach point {"pos", "rot"} in its root's frame for an attachment, else None. The game's place from its attach
+    point is used when the sheet has it and own_attach is given, else its place in the root's frame. -> (pos, rot)"""
+    if own_attach is not None and grab.get("attach") is not None:
+        a = _qnorm(own_attach["rot"])
+        p = _qrot(a, grab["attach"]["pos"])
+        return [own_attach["pos"][i] + p[i] for i in range(3)], _qnorm(_qmul(a, grab["attach"]["rot"]))
+    return list(grab["pos"]), _qnorm(grab["rot"])
 
 
 def is_hand_name(name):

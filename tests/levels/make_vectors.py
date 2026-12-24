@@ -4,8 +4,14 @@ written here by hand, never by either reader.
 
     python tests\\levels\\make_vectors.py
 
+Each level feature has its own cases in tests\\levels\\features\\<name>\\cases.py (a CASES table as this file's, which
+may use level(), top(), FLOOR, and ITEMS from here), written into tests\\levels\\vectors\\<name>\\. They are found by
+themselves: no list names them.
+
 Run it after changing a rule or a case, then run tests\\levels\\test_levels.py.
 """
+import glob
+import importlib.util
 import json
 import os
 import shutil
@@ -13,6 +19,9 @@ import struct
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 VECTORS = os.path.join(HERE, "vectors")
+FEATURES = os.path.join(HERE, "features")
+# the newest level file format the readers know (LevelReader.ReaderVersion, levelpkg.READER_VERSION)
+READER_VERSION = 2
 
 # items.json beside the levels: two plain materials, one with a missing texture, and one triangle in meshes.bin
 ITEMS = {
@@ -93,8 +102,23 @@ CASES = {
         "expected": {"error": "levels.json: format: must be \"tubekit.levels\".", "errorPath": "format"},
     },
     "err_min_reader": {
-        "levels": top([], minReader=2),
-        "expected": {"error": "levels.json: minReader: This level file needs a newer TubeKit (level file format 2).", "errorPath": "minReader"},
+        "levels": top([], minReader=READER_VERSION + 1),
+        "expected": {"error": "levels.json: minReader: This level file needs a newer TubeKit (level file format %d)." % (READER_VERSION + 1),
+                     "errorPath": "minReader"},
+    },
+    # format 2: a writer of format 2, and a file that only a reader of format 2 may read
+    "ok_format2": {
+        "levels": top([level("Yard")], version=2, minReader=2),
+        "expected": {"error": None, "levels": ["Yard"], "skipped": [], "warnings": []},
+    },
+    # a writer newer than the reader: its unknown fields are ignored, and the level reads
+    "ok_newer_writer": {
+        "levels": top([level("Yard", someFutureField={"a": 1}, nodes=[dict(FLOOR, futureNodeField=[1, 2])])], version=9, futureTop=True),
+        "expected": {"error": None, "levels": ["Yard"], "skipped": [], "warnings": []},
+    },
+    "err_min_reader_zero": {
+        "levels": top([], minReader=0),
+        "expected": {"error": "levels.json: minReader: must be 1 or more.", "errorPath": "minReader"},
     },
     "err_levels_missing": {
         "levels": {"format": "tubekit.levels", "version": 1},
@@ -203,11 +227,30 @@ CASES = {
 }
 
 
+def feature_cases():
+    """{feature name: its CASES}, from tests\\levels\\features\\<name>\\cases.py, sorted by name"""
+    out = {}
+    for path in sorted(glob.glob(os.path.join(FEATURES, "*", "cases.py"))):
+        name = os.path.basename(os.path.dirname(path))
+        spec = importlib.util.spec_from_file_location("level_feature_cases_" + name, path)
+        mod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(mod)
+        out[name] = mod.CASES
+    return out
+
+
 def write_all():
     if os.path.isdir(VECTORS):
         shutil.rmtree(VECTORS)
-    for name, case in CASES.items():
-        d = os.path.join(VECTORS, name)
+    names = write_cases(CASES, VECTORS)
+    for feature, cases in feature_cases().items():
+        names += [feature + "/" + n for n in write_cases(cases, os.path.join(VECTORS, feature))]
+    return sorted(names)
+
+
+def write_cases(cases, folder):
+    for name, case in cases.items():
+        d = os.path.join(folder, name)
         os.makedirs(d)
         with open(os.path.join(d, "items.json"), "w", encoding="utf-8", newline="\n") as f:
             json.dump(case.get("items", ITEMS), f, indent=1)
@@ -227,7 +270,7 @@ def write_all():
         with open(os.path.join(d, "expected.json"), "w", encoding="utf-8", newline="\n") as f:
             json.dump(case["expected"], f, indent=1)
             f.write("\n")
-    return sorted(CASES)
+    return sorted(cases)
 
 
 if __name__ == "__main__":

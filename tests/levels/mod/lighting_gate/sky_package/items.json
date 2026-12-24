@@ -1,0 +1,28 @@
+{
+  "format": "tubekit.items",
+  "version": 1,
+  "minReader": 1,
+  "producer": "TubeKit for Unity 1.2.0",
+  "source": "TubeKit's lighting gate",
+  "materials": [
+    {
+      "id": "Ground",
+      "color": [0.41999996, 0.45, 0.37999994],
+      "roughness": 0.9
+    },
+    {
+      "id": "Concrete",
+      "color": [0.62, 0.62, 0.6],
+      "roughness": 0.85
+    },
+    {
+      "id": "Steel",
+      "color": [0.54999995, 0.56999993, 0.6],
+      "roughness": 0.39999998,
+      "metal": 1
+    }
+  ],
+  "meshes": [],
+  "sounds": [],
+  "items": []
+}

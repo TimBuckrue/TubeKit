@@ -19,7 +19,7 @@ Items built at run time with the game's own components, item packages, materials
 | [`HandSide`](#handside) | Which hand may use a grab point. |
 | [`ItemButton`](#itembutton) | The buttons a held item can read. |
 | [`ItemCollider`](#itemcollider) | One collider of an item, in the space of the item or of the node it is on. |
-| [`ItemFeatures`](#itemfeatures) | The Items module's features for the kinds made from a game item as a template, rounds, magazines, guns, and gloves, and for hand shapes. Each is available when this game build has everything it needs, and unavailable with the reason otherwise. A package item of an unavailable kind is not built and not listed, with one line in the mod's log. |
+| [`ItemFeatures`](#itemfeatures) | The Items module's features for the kinds made from a game item as a template, rounds, magazines, guns, and gloves, for skins on the game's items, and for hand shapes. Each is available when this game build has everything it needs, and unavailable with the reason otherwise. A package item of an unavailable kind is not built and not listed, with one line in the mod's log. |
 | [`ItemKind`](#itemkind) | What an item of an item package is. More kinds come in later format versions. |
 | [`ItemLaser`](#itemlaser) | A laser on a node of an item, the game's own: its beam leaves the node's origin along the node's z axis, a dot sits where it meets the world, and the hand that holds the item by its first grab point switches it with the game's laser button (B or Y), as the game's lasers. The beam's look, its dot, its reach, what it stops on, and its switch sounds are copied from a game laser. In pockets, quick belt slots, and storage grids it does what the game's lasers do. The item needs a grab point: without one the laser is left out with a warning. |
 | [`ItemLight`](#itemlight) | A light on a node of an item: the game's own lights (Unity's, in the game's pipeline). |
@@ -43,6 +43,7 @@ Items built at run time with the game's own components, item packages, materials
 | [`PackageItem`](#packageitem) | One item of an item package, as read from its file. |
 | [`PackageMagazine`](#packagemagazine) | A magazine's values as its package gives them (docs\ITEM_PACKAGE.md, "A magazine"). A value the package leaves out is null or empty: the template's holds. Read only. |
 | [`PackageRound`](#packageround) | A round's values as its package gives them (docs\ITEM_PACKAGE.md, "A round"). A value the package leaves out is null: the template's holds. Read only. |
+| [`PackageSkin`](#packageskin) | A skin on the game's own items as its package gives it (docs\ITEM_PACKAGE.md, "Skins"). Every copy of each item it names draws with it, unless the player chose another on the Skins page in ConfiguR. |
 | [`SoundOptions`](#soundoptions) | How a sound plays. All are optional. |
 
 ## ModItems
@@ -1432,7 +1433,7 @@ The game surface bullets meet, by its ID, such as "ArmorSteel500_9_5mm" or "Wood
 public static class ItemFeatures
 ```
 
-The Items module's features for the kinds made from a game item as a template, rounds, magazines, guns, and gloves, and for hand shapes. Each is available when this game build has everything it needs, and unavailable with the reason otherwise. A package item of an unavailable kind is not built and not listed, with one line in the mod's log.
+The Items module's features for the kinds made from a game item as a template, rounds, magazines, guns, and gloves, for skins on the game's items, and for hand shapes. Each is available when this game build has everything it needs, and unavailable with the reason otherwise. A package item of an unavailable kind is not built and not listed, with one line in the mod's log.
 
 | Member | What it does |
 | --- | --- |
@@ -1446,6 +1447,7 @@ The Items module's features for the kinds made from a game item as a template, r
 | [`Rounds`](#itemfeaturesrounds) | Rounds made from a game round: [`ItemKind.Round`](#itemkind). |
 | [`Scopes`](#itemfeaturesscopes) | Magnified scopes on items ([`ItemNode.Scope`](#itemnodescope)) with their zoom rings, the game's own. Unavailable when this game build moved a member they need: the lenses then draw the mod's own materials and no picture. |
 | [`Sights`](#itemfeaturessights) | Reflex and holographic sights on items ([`ItemNode.ReflexSight`](#itemnodereflexsight)), the game's own. Unavailable when this game build moved a member they need: the lens then draws the mod's own material and no reticle. |
+| [`Skins`](#itemfeaturesskins) | Skins on the game's own items, from an item package's `skins` (format 8): every copy of a game item a skin names draws with it. Unavailable when this game build moved a member they need: the game's items then look as they are, with one line in the log. |
 
 ### ItemFeatures.Firearms
 
@@ -1546,6 +1548,16 @@ public static readonly Feature Sights;
 ```
 
 Reflex and holographic sights on items ([`ItemNode.ReflexSight`](#itemnodereflexsight)), the game's own. Unavailable when this game build moved a member they need: the lens then draws the mod's own material and no reticle.
+
+### ItemFeatures.Skins
+
+Field.
+
+```csharp
+public static readonly Feature Skins;
+```
+
+Skins on the game's own items, from an item package's `skins` (format 8): every copy of a game item a skin names draws with it. Unavailable when this game build moved a member they need: the game's items then look as they are, with one line in the log.
 
 ## ItemKind
 
@@ -1997,7 +2009,9 @@ A folder of items described as data: `items.json` in TubeKit's item package form
 | [`Folder`](#itempackagefolder) | The package's folder. |
 | [`FormatVersion`](#itempackageformatversion) | The format version of the file, or 0 when it was not read. |
 | [`Items`](#itempackageitems) | The items this TubeKit can build, in the file's order. Empty when the package was not read. |
+| [`Skins`](#itempackageskins) | The skins on the game's items it gives (format 8), in the file's order. Empty when the package was not read. |
 | [`Skipped`](#itempackageskipped) | The items it cannot build, each with the reason, such as a kind of a newer format or a mistake in the item. The key is the item's ID, or `items[N]` when it has no usable ID. |
+| [`SkippedSkins`](#itempackageskippedskins) | The skins it leaves out, each with the reason, such as a missing texture. The key is the skin's ID, or `skins[N]` when it has no usable ID. |
 | [`Status`](#itempackagestatus) | Available when `items.json` was read and is of a format this TubeKit reads. Otherwise the reason. |
 | [`Item`](#itempackageitem) | The item with this ID, or null. |
 
@@ -2031,6 +2045,16 @@ public IReadOnlyList<PackageItem> Items { get; }
 
 The items this TubeKit can build, in the file's order. Empty when the package was not read.
 
+### ItemPackage.Skins
+
+Property.
+
+```csharp
+public IReadOnlyList<PackageSkin> Skins { get; }
+```
+
+The skins on the game's items it gives (format 8), in the file's order. Empty when the package was not read.
+
 ### ItemPackage.Skipped
 
 Property.
@@ -2040,6 +2064,16 @@ public IReadOnlyDictionary<string, string> Skipped { get; }
 ```
 
 The items it cannot build, each with the reason, such as a kind of a newer format or a mistake in the item. The key is the item's ID, or `items[N]` when it has no usable ID.
+
+### ItemPackage.SkippedSkins
+
+Property.
+
+```csharp
+public IReadOnlyDictionary<string, string> SkippedSkins { get; }
+```
+
+The skins it leaves out, each with the reason, such as a missing texture. The key is the skin's ID, or `skins[N]` when it has no usable ID.
 
 ### ItemPackage.Status
 
@@ -2608,6 +2642,7 @@ How a material blends with what is behind it.
 | `Opaque = 0` | A solid surface on the game's standard shader. The default. |
 | `Transparent = 1` | An unlit glow that lets the view through by its alpha, such as a lens or a light cone. |
 | `Additive = 2` | An unlit glow that adds its light to what is behind it, such as a lit bulb. |
+| `LitTransparent = 3` | A see-through surface lit like a solid one, such as glass, a visor, or a sticker: the base map's alpha times the color's alpha is how much of it shows. Item package format 9. |
 
 ## MaterialDescription
 
@@ -2621,7 +2656,7 @@ A material as data: textures and values in the first game's terms or the game's,
 | --- | --- |
 | [`constructor`](#materialdescriptionconstructor) |  |
 | [`BaseMap`](#materialdescriptionbasemap) | The color map, or null for white. |
-| [`Blend`](#materialdescriptionblend) | Opaque (the default), or an unlit glow: [`MaterialBlend.Transparent`](#materialblend) or [`MaterialBlend.Additive`](#materialblend). A glow uses [`MaterialDescription.Color`](#materialdescriptioncolor) and [`MaterialDescription.BaseMap`](#materialdescriptionbasemap) only. |
+| [`Blend`](#materialdescriptionblend) | Opaque (the default), an unlit glow ([`MaterialBlend.Transparent`](#materialblend) or [`MaterialBlend.Additive`](#materialblend)), or [`MaterialBlend.LitTransparent`](#materialblend). A glow uses [`MaterialDescription.Color`](#materialdescriptioncolor) and [`MaterialDescription.BaseMap`](#materialdescriptionbasemap) only. A lit transparent material uses every map but the emission, and ignores [`MaterialDescription.Cutout`](#materialdescriptioncutout). |
 | [`Color`](#materialdescriptioncolor) | The tint. Default white. |
 | [`Cutout`](#materialdescriptioncutout) | Pixels with alpha below this are cut out. 0 means opaque. Leaves and grass use about 0.5. |
 | [`Emission`](#materialdescriptionemission) | The emission color. Black means none. |
@@ -2635,6 +2670,7 @@ A material as data: textures and values in the first game's terms or the game's,
 | [`Roughness`](#materialdescriptionroughness) | Roughness when there is no packed map, 0 to 1. Default 0.6. |
 | [`Tiling`](#materialdescriptiontiling) | How often the textures repeat across the surface. Default (1, 1). |
 | [`TwoSided`](#materialdescriptiontwosided) | Drawn from both sides, as leaves. |
+| [`VertexColors`](#materialdescriptionvertexcolors) | How much the mesh's vertex colors tint the surface, from 0 (not at all, the default) to 1. Used by opaque, cut-out, and lit transparent materials. Item package format 9. |
 
 ### MaterialDescription.constructor
 
@@ -2664,7 +2700,7 @@ Property.
 public MaterialBlend Blend { get; set; }
 ```
 
-Opaque (the default), or an unlit glow: [`MaterialBlend.Transparent`](#materialblend) or [`MaterialBlend.Additive`](#materialblend). A glow uses [`MaterialDescription.Color`](#materialdescriptioncolor) and [`MaterialDescription.BaseMap`](#materialdescriptionbasemap) only.
+Opaque (the default), an unlit glow ([`MaterialBlend.Transparent`](#materialblend) or [`MaterialBlend.Additive`](#materialblend)), or [`MaterialBlend.LitTransparent`](#materialblend). A glow uses [`MaterialDescription.Color`](#materialdescriptioncolor) and [`MaterialDescription.BaseMap`](#materialdescriptionbasemap) only. A lit transparent material uses every map but the emission, and ignores [`MaterialDescription.Cutout`](#materialdescriptioncutout).
 
 ### MaterialDescription.Color
 
@@ -2795,6 +2831,16 @@ public bool TwoSided { get; set; }
 ```
 
 Drawn from both sides, as leaves.
+
+### MaterialDescription.VertexColors
+
+Property.
+
+```csharp
+public float VertexColors { get; set; }
+```
+
+How much the mesh's vertex colors tint the surface, from 0 (not at all, the default) to 1. Used by opaque, cut-out, and lit transparent materials. Item package format 9.
 
 ## MountTypes
 
@@ -3292,6 +3338,72 @@ public float? VelocityScale { get; }
 ```
 
 The factor on the template's velocity, or null.
+
+## PackageSkin
+
+```csharp
+public sealed class PackageSkin
+```
+
+A skin on the game's own items as its package gives it (docs\ITEM_PACKAGE.md, "Skins"). Every copy of each item it names draws with it, unless the player chose another on the Skins page in ConfiguR.
+
+| Member | What it does |
+| --- | --- |
+| [`Id`](#packageskinid) | The skin's ID in the package. |
+| [`Items`](#packageskinitems) | The game items it is for, as the package names them. |
+| [`LeftOut`](#packageskinleftout) | The items it is left out on, each with the reason, such as an item this game does not have or a material the item does not have. The key is the item as the package names it. An item is checked when the game's content is up, and against its materials when its first copy spawns. |
+| [`Materials`](#packageskinmaterials) | The game's names of the materials it changes, in the package's order. |
+| [`Name`](#packageskinname) | The name the player sees on the Skins page. |
+
+### PackageSkin.Id
+
+Property.
+
+```csharp
+public string Id { get; }
+```
+
+The skin's ID in the package.
+
+### PackageSkin.Items
+
+Property.
+
+```csharp
+public IReadOnlyList<string> Items { get; }
+```
+
+The game items it is for, as the package names them.
+
+### PackageSkin.LeftOut
+
+Property.
+
+```csharp
+public IReadOnlyDictionary<string, string> LeftOut { get; }
+```
+
+The items it is left out on, each with the reason, such as an item this game does not have or a material the item does not have. The key is the item as the package names it. An item is checked when the game's content is up, and against its materials when its first copy spawns.
+
+### PackageSkin.Materials
+
+Property.
+
+```csharp
+public IReadOnlyList<string> Materials { get; }
+```
+
+The game's names of the materials it changes, in the package's order.
+
+### PackageSkin.Name
+
+Property.
+
+```csharp
+public string Name { get; }
+```
+
+The name the player sees on the Skins page.
 
 ## SoundOptions
 

@@ -109,6 +109,7 @@ A field not marked required has the default shown. `null` is the same as a missi
 | `points` | An object from a point's name to a point. Default empty. |
 | `values` | An object from a package field to its present value in the template, or null when the template has none. Default empty. |
 | `firearm`, `magazine`, `round` | The kind's own object, required for that kind. |
+| `sounds` | A gun's or magazine's sound sets, each a sound. Default empty, as in a sheet of TubeKit 1.1.1 or older. |
 | `problems` | A list of text: what TubeKit could not read on this template. Default empty. |
 
 Fields a reader does not know are ignored, and so are the objects of the other kinds.
@@ -189,6 +190,37 @@ A field that is a factor, such as `round.pressureScale`, multiplies a number of 
 | `calibers`, `fits` | The calibers its chamber takes and the magazine fits its well takes, as full content IDs. |
 | `actionMoves` | The paths the `action` point moves by its offset, each with all below it: the chamber, the slide or bolt, the moving barrels, every magazine well with its triggers and releases, and the muzzle with its mount. On the other kinds, what [ITEM_PACKAGE.md](ITEM_PACKAGE.md#a-gun-on-a-template) says `action` moves. Only the topmost of them are listed. When the package also has a `muzzle` point, the muzzle and its mount go to that point instead. Default empty. |
 | `muzzleMoves` | The paths the `muzzle` point moves: the muzzle, then its mount. A mount below the muzzle goes with it, and one elsewhere keeps its place against the muzzle. Default empty. |
+| `muzzleMounts` | The mount types of the first barrel's muzzle mount, as full content IDs: what a package's `firearm.muzzleMounts` keeps when it leaves them out. Empty for a gun with no muzzle mount. A sheet of TubeKit 1.1 or older has none. |
+| `motions` | An object from a role to a list of motions: how the game moves that role's objects (below). This TubeKit writes `trigger`, `hammer`, `safety`, `selector`, `slideStop`, and `magazineCatch`, the roles a package's part may give a motion of its own, each an empty list when the gun does not move it. A sheet made by a test build of TubeKit 1.2.0 may have `trigger` only. Null in a sheet of TubeKit 1.1.1 or older. |
+| `hands` | Each control of the template that a hand works by a button, to the hand that may work it: `both`, `left`, `right`, or `none`. What a package's `firearm.hands` keeps for a control it leaves out. A control the template does not have is not listed. The controls are those of [ITEM_PACKAGE.md](ITEM_PACKAGE.md#hands). A sheet of TubeKit 1.1 or older has none. |
+
+### A motion
+
+One way the game moves an object of a part over the part's travel, from 0 to 1. The first motion of a role moves the
+object of that role. Each motion names its positions in `positions`, evenly spaced from 0 to 1, by the names a
+package's part motion gives them ([ITEM_PACKAGE.md](ITEM_PACKAGE.md#a-parts-own-motion)):
+
+| Role | 0 | 1 |
+| --- | --- | --- |
+| `trigger` | `rest` | `pulled`, the trigger pulled through. A hand's `TRIGGER_PRESS` state follows the same travel |
+| `hammer` | `down` | `back`, fully back |
+| `safety` | `safe` | `fire`, for a trigger safety and a safety lever. A thumb safety that is a selector of its own lists its positions in its order instead, such as the M1911A1's `safe`, `fire` |
+| `selector` | its first position | its last position, with one point for each position in between, in the selector's order, such as the M4A1's `safe`, `semi`, `auto` |
+| `slideStop` | `down` | `up`, holding the slide open |
+| `magazineCatch` | `rest` | `pressed` |
+
+TubeKit for Unity draws the gun's own trigger pulled by the `trigger` motions while you shape that state, and shows a
+role's first motion beside a TubeKit Part's own. A trigger node with Own Motion on is drawn by its own motion instead,
+with no sheet.
+
+| Field | Rule |
+| --- | --- |
+| `path` | Required. The object it moves. |
+| `type` | Required. `rotation`: degrees about the object's own axes, as Unity's Euler angles. `linear`: meters along its parent's axes. `scale`: the object's scale at the end, from its own at rest. |
+| `end` | Required. 3 numbers: the motion at the end of the travel. |
+| `keys` | Points in between, each `at` (0 to 1) and `move` (3 numbers). Default empty. Between two points, and from 0 (no motion) to the first point and from the last to `end`, the motion goes in a straight line. |
+| `additive` | True when the game adds the motion to the object's place as it is, false when it sets the place from its rest. Default false. The two are the same unless something else moves the object too. |
+| `positions` | The names of the part's positions, two or more, evenly spaced from 0 to 1 (above). Null in a sheet that does not name them. |
 
 ### `magazine`
 
@@ -197,11 +229,33 @@ A field that is a factor, such as `round.pressureScale`, multiplies a number of 
 | `fit`, `calibers` | Its magazine fit and the calibers it takes, as full content IDs. |
 | `container`, `arrangement` | What kind of container it is, and how its rounds stack. |
 | `containers` | How many round lists it has. The values are the first one's. Default 1. |
-| `topRound` | The top round's place, `pos` and `rot`, or null. A template fit keeps it: the gun's bolt is set for it. |
+| `topRound` | The top round's place, `pos` and `rot`, or null. A magazine keeps it unless its `stack.top` moves it. TubeKit for Unity's Top Position and Top Rotation start from it. |
 | `perRound` | The place added once per round below the top, as `magazine.stack.perRound` sets it, or null. |
 | `follower`, `spring` | The paths of the follower and the spring, or null. |
 | `shownRounds` | The paths of the rounds the template draws in the magazine itself (not loaded rounds, and not part of its body). Default empty. |
 | `stacks` | One list per round list: the places of its first rounds, top first, as the game places them in a magazine that holds 6 rounds (or its capacity, when that is less). Each place is `pos` and `rot`. Default empty. |
+| `column` | The first round list's numbers that place its rounds and its follower, below. TubeKit for Unity's round preview places every round from them. Null in a sheet of TubeKit 1.1 or older. |
+
+`column`, each field with the game's default when it is missing:
+
+| Field | Rule |
+| --- | --- |
+| `spacing` | Meters from one round to the next. |
+| `axis`, `curveAxis` | The direction the stack runs from the top round, default `[0, -1, 0]`, and the direction it bends toward, default `[0, 0, 1]`. Two columns step to the sides, square to both. |
+| `curvature` | 1 divided by the bend's radius in meters, its sign the side. 0 for a straight stack. |
+| `straight` | Meters of straight stack before it bends. |
+| `roundLength` | True when the game spaces the rounds by their own length. |
+| `doubleAngle` | Degrees between two columns. |
+| `startSide` | The side of the top round on two columns. |
+| `straightRounds`, `blendRounds` | On two columns that feed from the middle: the rounds below the top one kept in line, then the rounds it takes to reach the full angle. Default 0 and 1. |
+| `capacity`, `visibleRounds` | Rounds it holds, and rounds drawn from the top. |
+| `followerMoves` | True when the follower moves along the stack. |
+| `followerRest` | The follower's pose in its parent at rest, or null when there is no follower. |
+| `followerParent` | The follower's parent in the magazine's frame, or null when it is the root. |
+| `followerOffset` | Meters along the stack added to the follower's travel. |
+| `followerPose` | The pose added to the follower's rest once a round is loaded. Default no change. |
+| `followerByLastRound` | True when the follower travels one more round's length. |
+| `dummies`, `dummyStart` | The rounds the follower carries, drawn under the last round, and the count of rounds they are placed for at least. |
 
 ### `round`
 
@@ -213,6 +267,20 @@ A field that is a factor, such as `round.pressureScale`, multiplies a number of 
 | `pressurePSI` | The peak pressure that `round.pressureScale` multiplies, or null. |
 | `recoilMultiplier` | The number that `round.recoilScale` multiplies, or null. |
 | `damageMultiplier`, `dragMultiplier` | The projectile's numbers that `round.projectile.damageScale` and `.dragScale` multiply, or null. |
+
+### A sound
+
+One of the game's sound sets that a component of the template names, and the sound each of its fields plays. TubeKit's
+converter reads them to give a converted gun its own sounds ([PORTING_H3VR.md](PORTING_H3VR.md)).
+
+| Field | Rule |
+| --- | --- |
+| `path` | The path of the object whose component names it. |
+| `component` | The component's class, such as `SelfLoadingFirearm`. |
+| `field` | The field that names it, from the component, such as `fireControlGroup.triggerAudio`. |
+| `kind` | The sound set's class, such as `AudioProfileGunTrigger`. |
+| `profile` | The sound set's name in the game, or empty. |
+| `events` | An object from each field of the sound set to the sound it plays: `event:/` and the rest, or its ID in braces when the game had no names loaded. A sound replacement takes either. |
 
 ## Mistakes
 

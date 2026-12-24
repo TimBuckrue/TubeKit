@@ -1,4 +1,4 @@
-// items.json, format 1, 2, or 3, from a PkgDoc (docs\ITEM_PACKAGE.md). Unity-free: tests\unity\ compiles it on plain .NET with the shared
+// items.json, formats 1 to 9, from a PkgDoc (docs\ITEM_PACKAGE.md). Unity-free: tests\unity\ compiles it on plain .NET with the shared
 // reader, and checks that reading what it writes gives the same document.
 //
 // The text: fields in the order of the format's example, two spaces of indentation, lists of plain values on one
@@ -50,6 +50,12 @@ namespace TubeKit.Unity.Editor
             var items = new JsonOut.Arr();
             foreach (var it in doc.Items) items.Add(Item(it));
             root.Add("items", items);
+            if (doc.Skins.Count > 0)
+            {
+                var skins = new JsonOut.Arr();
+                foreach (var s in doc.Skins) skins.Add(Skin(s));
+                root.Add("skins", skins);
+            }
             var sb = new StringBuilder();
             root.Write(sb, 0);
             sb.Append('\n');
@@ -75,6 +81,17 @@ namespace TubeKit.Unity.Editor
             if (m.Blend != "opaque") o.Add("blend", JsonOut.Text(m.Blend));
             if (!Same(m.Tiling, 1, 1)) o.Add("tiling", Vec(m.Tiling));
             if (!Same(m.Offset, 0, 0)) o.Add("offset", Vec(m.Offset));
+            // format 9
+            if (m.Lit) o.Add("lit", JsonOut.Bool(true));
+            if (m.VertexColors != 0f) o.Add("vertexColors", JsonOut.Num(m.VertexColors));
+            if (m.Decal.HasValue) o.Add("decal", JsonOut.Int(m.Decal.Value));
+            if (m.Particle != null)
+            {
+                var pl = new JsonOut.Obj();
+                if (m.Particle.FlipbookBlending) pl.Add("flipbookBlending", JsonOut.Bool(true));
+                if (m.Particle.CameraFade != null) pl.Add("cameraFade", Vec(m.Particle.CameraFade));
+                o.Add("particle", pl);
+            }
             return o;
         }
 
@@ -199,6 +216,7 @@ namespace TubeKit.Unity.Editor
             if (!Same(n.Scale, 1, 1, 1)) o.Add("scale", Vec(n.Scale));
             if (n.Mesh.HasValue) o.Add("mesh", JsonOut.Int(n.Mesh.Value));
             if (n.Primitive != null) o.Add("primitive", JsonOut.Text(n.Primitive));
+            if (n.GamePart != null) o.Add("gamePart", GamePart(n.GamePart));
             if (n.Materials.Count > 0)
             {
                 var ml = new JsonOut.Arr();
@@ -217,8 +235,51 @@ namespace TubeKit.Unity.Editor
             if (n.Reflex != null) o.Add("reflex", Reflex(n.Reflex));
             if (n.Scope != null) o.Add("scope", Scope(n.Scope));
             if (n.Mount != null) o.Add("mount", Mount(n.Mount));
+            if (n.MountCover != null)
+            {
+                var mc = new JsonOut.Obj();
+                mc.Add("mount", JsonOut.Text(n.MountCover.Mount));
+                mc.Add("whileMounted", JsonOut.Text(n.MountCover.WhileMounted));
+                o.Add("mountCover", mc);
+            }
             if (n.ShowWhen != null) o.Add("showWhen", JsonOut.Text(n.ShowWhen));
             if (n.Role != null) o.Add("role", JsonOut.Text(n.Role));
+            return o;
+        }
+
+        /// <summary>format 8: a node's game part: the game item, the part's path (left out for the whole item), and its colliders</summary>
+        static JsonOut.Node GamePart(PkgGamePart g)
+        {
+            var o = new JsonOut.Obj();
+            o.Add("item", JsonOut.Text(g.Item));
+            if (!string.IsNullOrEmpty(g.Part)) o.Add("part", JsonOut.Text(g.Part));
+            if (g.Colliders) o.Add("colliders", JsonOut.Bool(true));
+            return o;
+        }
+
+        /// <summary>format 8: a skin on the game's items: its ID, name, items, and one entry per material it changes</summary>
+        static JsonOut.Node Skin(PkgSkin s)
+        {
+            var o = new JsonOut.Obj();
+            o.Add("id", JsonOut.Text(s.Id));
+            o.Add("name", JsonOut.Text(s.Name));
+            var il = new JsonOut.Arr();
+            foreach (var i in s.Items) il.Add(JsonOut.Text(i));
+            o.Add("items", il);
+            var ml = new JsonOut.Arr();
+            foreach (var m in s.Materials)
+            {
+                var mo = new JsonOut.Obj();
+                mo.Add("material", JsonOut.Text(m.Material));
+                if (m.Mode != PackageReader.Overlay) mo.Add("mode", JsonOut.Text(m.Mode));
+                if (m.Base != null) mo.Add("base", JsonOut.Text(m.Base));
+                if (m.Normal != null) mo.Add("normal", JsonOut.Text(m.Normal));
+                if (m.Packed != null) mo.Add("packed", JsonOut.Text(m.Packed));
+                if (m.Color != null) mo.Add("color", Color(m.Color));
+                Opt(mo, "normalScale", m.NormalScale);
+                ml.Add(mo);
+            }
+            o.Add("materials", ml);
             return o;
         }
 
@@ -503,6 +564,7 @@ namespace TubeKit.Unity.Editor
                     if (s.TopRot != null) tp.Add("rot", Vec(s.TopRot));
                     so.Add("top", tp);
                 }
+                Opt(so, "lean", s.Lean);
                 if (s.TopSteps != null && s.TopSteps.Length > 0) so.Add("topSteps", Vec(s.TopSteps));
                 o.Add("stack", so);
             }
@@ -526,6 +588,18 @@ namespace TubeKit.Unity.Editor
                     if (p.Role != null) po.Add("role", JsonOut.Text(p.Role));
                     po.Add("node", JsonOut.Text(p.Node));
                     if (p.Pivot) po.Add("pivot", JsonOut.Bool(true));
+                    if (p.Motion != null)
+                    {
+                        var mo = new JsonOut.Obj();
+                        mo.Add("type", JsonOut.Text(p.Motion.Type));
+                        mo.Add("axis", JsonOut.Text(p.Motion.Axis));
+                        var at = new JsonOut.Obj();
+                        var names = PackageReader.PositionsOf(p.Role);
+                        if (names != null && p.Motion.At != null)
+                            for (int k = 0; k < names.Length && k < p.Motion.At.Length; k++) at.Add(names[k], JsonOut.Num(p.Motion.At[k]));
+                        mo.Add("at", at);
+                        po.Add("motion", mo);
+                    }
                     pl.Add(po);
                 }
                 o.Add("parts", pl);
@@ -560,6 +634,15 @@ namespace TubeKit.Unity.Editor
             if (f.KeepTags) o.Add("keepTags", JsonOut.Bool(true));
             if (f.Calibers != null) o.Add("calibers", Names(f.Calibers));
             if (f.Fits != null) o.Add("fits", Names(f.Fits));
+            if (f.MuzzleMounts != null) o.Add("muzzleMounts", Names(f.MuzzleMounts));
+            Opt(o, "muzzleThreadLength", f.MuzzleThreadLength);
+            if (f.Hands != null && f.Hands.Count > 0)
+            {
+                var h = new JsonOut.Obj();
+                foreach (var c in PackageReader.HandControls)
+                    if (f.Hands.TryGetValue(c, out var w)) h.Add(c, JsonOut.Text(w));
+                o.Add("hands", h);
+            }
             return o;
         }
 

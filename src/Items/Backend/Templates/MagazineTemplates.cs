@@ -62,7 +62,8 @@ namespace TubeKit.Backend
             var fit = SceneAssets.Lookup<RoundContainerTypeDef>(t.Fits[0]);
             if (fit != null) ContentTables.SetField(mag, "_containerType", fit);
 
-            // capacity, calibers, and the stack, on every round container (the arrays are the copy's own)
+            // capacity, calibers, and the stack, on every round container (the arrays are the copy's own), by MagazineStack's
+            // rule, which TubeKit for Unity's round preview uses too
             foreach (var rc in mag.RoundContainers)
             {
                 if (rc == null) continue;
@@ -72,35 +73,42 @@ namespace TubeKit.Backend
                 if (m.Stack == null)
                 {
                     // the template's stack lengthened to the capacity: a curved stack bends after its straight part
-                    if (cap > old && rc.ColumnCurvature != 0f) rc.ColumnStraightLength += (cap - old) * Pitch(rc);
+                    rc.ColumnStraightLength = MagazineStack.Lengthened(rc.ColumnStraightLength, rc.ColumnCurvature, old, cap, (int)rc.Arrangement, rc.RoundDiameter);
                 }
                 else
                 {
                     var s = m.Stack;
                     if (s.Spacing.HasValue) rc.RoundDiameter = s.Spacing.Value;
                     if (s.Straight.HasValue) rc.ColumnStraightLength = s.Straight.Value;
-                    if (s.Straighten) rc.ColumnCurvature = 0f;
-                    else if (s.CurveRadius.HasValue && s.CurveRadius.Value > 0f)
-                        rc.ColumnCurvature = (rc.ColumnCurvature < 0f ? -1f : 1f) / s.CurveRadius.Value;
+                    rc.ColumnCurvature = MagazineStack.Curvature(rc.ColumnCurvature, s);
                     if (s.PerRoundPos != null || s.PerRoundRot != null)
                     {
                         var p = rc.PerRoundOffset;
-                        var pos = s.PerRoundPos != null ? new Vector3(s.PerRoundPos[0], s.PerRoundPos[1], s.PerRoundPos[2]) : p.position;
-                        var rot = s.PerRoundRot != null ? ItemBuilder.Norm(new Quaternion(s.PerRoundRot[0], s.PerRoundRot[1], s.PerRoundRot[2], s.PerRoundRot[3])) : p.rotation;
-                        rc.PerRoundOffset = new Pose(pos, rot);
+                        MagazineStack.PerRound(s, new[] { p.position.x, p.position.y, p.position.z }, new[] { p.rotation.x, p.rotation.y, p.rotation.z, p.rotation.w },
+                                               out var pos, out var rot);
+                        rc.PerRoundOffset = new Pose(new Vector3(pos[0], pos[1], pos[2]), new Quaternion(rot[0], rot[1], rot[2], rot[3]));
                     }
                 }
                 rc.Capacity = cap;
                 // left out: a template that draws every round it holds draws every round of the new capacity
-                rc.MaxVisibleRounds = m.VisibleRounds ?? (rc.MaxVisibleRounds >= old ? cap : Mathf.Min(rc.MaxVisibleRounds, cap));
+                rc.MaxVisibleRounds = MagazineStack.Visible(m.VisibleRounds, rc.MaxVisibleRounds, old, cap);
             }
 
-            // the top round's place, for a fit of the package's own (the template gun's feed is set for the template's)
+            // the top round's place: for a fit of the package's own, and from format 9 for any fit. Every gun reads the top
+            // round where it is when the magazine locks (Breech.ConnectMagazine), and the chambering starts from it
             if (m.Stack != null && (m.Stack.TopPos != null || m.Stack.TopRot != null))
             {
-                if (!t.OwnFits) c.Warn("top", "stack.top is ignored, because the magazine has the template's fit and the guns of that fit feed from the template's top round");
-                else MoveTop(c, mag, m.Stack);
+                if (!t.OwnFits && !m.Stack.TopAnyFit) c.Warn("top", "stack.top is ignored, because the magazine has the template's fit and the guns of that fit feed from the template's top round");
+                else
+                {
+                    MoveTop(c, mag, m.Stack);
+                    if (!t.OwnFits) FeedReach.MovedTop(t.ContentId);
+                }
             }
+
+            // format 9: the stack's line leaned toward the top round's forward. The rounds keep their turn
+            if (m.Stack?.Lean != null && m.Stack.Lean.Value != 0f && !Lean(mag, m.Stack.Lean.Value))
+                c.Warn("lean", "stack.lean is not used: the stack runs along the top round");
 
             // format 4: the top steps, drawn by MagazineSteps on every magazine of this item (the copy's stack is final here)
             if (m.Stack?.TopSteps != null && !c.Inert)
@@ -132,7 +140,7 @@ namespace TubeKit.Backend
             }
 
             // the template's look
-            bool drawn = System.Linq.Enumerable.Any(c.Spec.Nodes, n => n.Mesh != null);
+            bool drawn = System.Linq.Enumerable.Any(c.Spec.Nodes, n => n.Mesh != null || n.GamePart != null);
             string hide = m.HideTemplate ?? (drawn ? "body" : "none");
             var dummies = TemplateFields.Get<Transform[]>(mag, "followerDummyRounds", new Transform[0]);
             var keep = new List<Transform> { follower, spring };
@@ -155,6 +163,34 @@ namespace TubeKit.Backend
 
             // the magazine's own collider list: the well ignores only the colliders listed here
             if (c.UseNodeColliders && c.NodeColliders.Count > 0) mag.colliders = c.NodeColliders.ToArray();
+        }
+
+        /// <summary>
+        /// format 9: MagazineStack.Lean on every round list: ColumnAxis and ColumnCurvatureAxis (in the magazine's frame)
+        /// turned toward the top round's forward. CalcRoundPoses carries the rounds, the dummy rounds, and the follower
+        /// along ColumnAxis, so they lean together. False when a list's stack runs along its top round
+        /// </summary>
+        static bool Lean(Magazine mag, float degrees)
+        {
+            var turns = new List<Quaternion>();
+            foreach (var rc in mag.RoundContainers)
+            {
+                if (rc?.FirstRoundPos == null) continue;
+                var r = rc.FirstRoundPos.localRotation;
+                var a = rc.ColumnAxis;
+                var q = MagazineStack.LeanTurn(new[] { r.x, r.y, r.z, r.w }, new[] { a.x, a.y, a.z }, degrees);
+                if (q == null) return false;
+                turns.Add(new Quaternion(q[0], q[1], q[2], q[3]));
+            }
+            int k = 0;
+            foreach (var rc in mag.RoundContainers)
+            {
+                if (rc?.FirstRoundPos == null) continue;
+                rc.ColumnAxis = turns[k] * rc.ColumnAxis;
+                rc.ColumnCurvatureAxis = turns[k] * rc.ColumnCurvatureAxis;
+                k++;
+            }
+            return true;
         }
 
         /// <summary>
@@ -208,9 +244,5 @@ namespace TubeKit.Backend
                 tr.SetPositionAndRotation(root.TransformPoint(P(lp)), root.rotation * (turn * lr));
             }
         }
-
-        /// <summary>the length one more round adds to a stack: the measured G-pistol double stack is 0.57 of the round's diameter</summary>
-        static float Pitch(Magazine.MagazineRoundContainer rc) =>
-            rc.IsDoubleColumnArrangement ? rc.RoundDiameter * 0.57f : rc.RoundDiameter;
     }
 }

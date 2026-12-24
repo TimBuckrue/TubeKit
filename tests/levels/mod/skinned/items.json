@@ -1,0 +1,35 @@
+{
+  "format": "tubekit.items",
+  "version": 1,
+  "minReader": 1,
+  "producer": "TubeKit for Unity 1.2.0",
+  "source": "TubeKit tests",
+  "materials": [
+    {
+      "id": "Ground",
+      "color": [0.41999996, 0.45, 0.37999994],
+      "roughness": 0.9
+    },
+    {
+      "id": "Strip Orange",
+      "color": [1, 0.41999996, 0.049999982],
+      "roughness": 0.7,
+      "twoSided": true
+    }
+  ],
+  "meshes": [
+    {
+      "id": 0,
+      "name": "Bent_Strip 2 (pose)",
+      "off": 0,
+      "len": 736,
+      "v": 22,
+      "i": 60,
+      "flags": 7,
+      "sub": [[0, 60]],
+      "bounds": [0, -0.08, 0, 0.746185, 0.497208, 0]
+    }
+  ],
+  "sounds": [],
+  "items": []
+}

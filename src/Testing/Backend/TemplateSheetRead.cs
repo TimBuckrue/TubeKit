@@ -1,5 +1,6 @@
 // A template's prefab read into a sheet (TemplateSheetFile): every object with its place in the root's frame, its drawn
-// box, and its colliders, then the kind's own part. Boxes and numbers only: no mesh data, texture, or sound is read.
+// box, and its colliders, then the kind's own part, then a gun's or magazine's sound sets by name (TemplateSheetSounds).
+// Boxes, numbers, and names only: no mesh data, texture, or sound data is read.
 //
 // The roles and points come from the run time's own code, so a sheet names what a package's binding finds:
 // FirearmTemplates.Role (every role of firearm.parts), FirearmTemplates.Point (every point of firearm.points), and
@@ -72,6 +73,7 @@ namespace TubeKit.Backend
                 case ItemKind.Magazine: Try(f, "the magazine's values", () => MagazinePart(f, def, root, paths)); break;
                 default: FirearmPart(f, def, root, paths); break;
             }
+            if (kind != ItemKind.Round) Try(f, "the sounds", () => TemplateSheetSounds.Read(f, root, paths));
         }
 
         static void Try(TemplateSheetFile f, string what, Action a)
@@ -222,6 +224,10 @@ namespace TubeKit.Backend
                     string p = PathOf(paths, tr);
                     if (p != null) f.Role(role, p);
                 });
+            // how the game moves the controls, which TubeKit for Unity draws the trigger pulled by and shows beside a part's
+            // own motion: a gun's sheet always has the object, empty when it cannot be read
+            fs.Motions = new List<KeyValuePair<string, List<SheetMotion>>>();
+            Try(f, "the controls' motions", () => TemplateSheetMotions.Read(f, root, paths));
 
             // points: what firearm.points moves, then the well (read only)
             var rt = root.transform;
@@ -245,6 +251,25 @@ namespace TubeKit.Backend
             // what the action and muzzle points move, from the run time's own lists, in the sheet's object order
             Try(f, "what the action point moves", () => Paths(f, paths, FirearmTemplates.ActionMoves(root, true), fs.ActionMoves));
             Try(f, "what the muzzle point moves", () => Paths(f, paths, FirearmTemplates.MuzzleMoves(root), fs.MuzzleMoves));
+            // the template's muzzle mount types, the default of a package's firearm.muzzleMounts (MuzzleMounts.cs)
+            Try(f, "the muzzle mount", () =>
+            {
+                var mount = MuzzleMounts.FirstBarrel(root, out _)?.muzzleAttachmentMount;
+                var ids = new List<string>();
+                foreach (var m in mount != null ? mount.Mounts ?? new AttachmentMount.Mount[0] : new AttachmentMount.Mount[0])
+                {
+                    string id = MuzzleMounts.TypeId(m);
+                    if (id != null && !ids.Contains(id)) ids.Add(id);
+                }
+                fs.MuzzleMounts = ids;
+            });
+            // which hand may work each of the template's controls, the default of a package's firearm.hands (ControlHands.cs)
+            Try(f, "the hands of the controls", () =>
+            {
+                var hands = new List<KeyValuePair<string, string>>();
+                foreach (var kv in ControlHands.Read(root)) hands.Add(new KeyValuePair<string, string>(kv.Key, kv.Value));
+                fs.Hands = hands;
+            });
             Try(f, "the magazine well", () =>
             {
                 var wells = root.GetComponent<FirearmBase>().GetMagazineWells();
@@ -343,6 +368,23 @@ namespace TubeKit.Backend
                         });
                 });
             }
+            // the first round list's numbers, for the round preview: the magazine is on the root, so its frame is the root's
+            Try(f, "the stack's numbers", () =>
+            {
+                var c = MagazineStackGame.ColumnOf(mag, 0, false);
+                if (c == null) return;
+                ms.Column = new SheetColumn
+                {
+                    Spacing = c.Spacing, Axis = c.Axis, CurveAxis = c.CurveAxis, Curvature = c.Curvature, Straight = c.Straight,
+                    RoundLength = c.RoundLength, DoubleAngle = c.DoubleAngle, StartSide = c.StartSide, StraightRounds = c.StraightRounds,
+                    BlendRounds = c.BlendRounds, Capacity = c.Capacity, VisibleRounds = c.VisibleRounds, FollowerMoves = c.FollowerMoves,
+                    FollowerRest = c.FollowerRestPos != null ? new SheetPoint { Pos = c.FollowerRestPos, Rot = Q(Qt(c.FollowerRestRot)) } : null,
+                    FollowerParent = c.FollowerParentPos != null ? new SheetPoint { Pos = c.FollowerParentPos, Rot = Q(Qt(c.FollowerParentRot)) } : null,
+                    FollowerOffset = c.FollowerOffset,
+                    FollowerPose = new SheetPoint { Pos = c.FollowerPosePos, Rot = Q(Qt(c.FollowerPoseRot)) },
+                    FollowerByLastRound = c.FollowerByLastRound, Dummies = c.Dummies, DummyStart = c.DummyStart,
+                };
+            });
             var first = rc.FirstRoundPos;
             if (first != null)
             {
@@ -418,6 +460,8 @@ namespace TubeKit.Backend
 
         // ------------------------------------------------------------------------------------------------ numbers
         static float[] V(Vector3 v) => new[] { v.x, v.y, v.z };
+
+        static Quaternion Qt(float[] q) => new Quaternion(q[0], q[1], q[2], q[3]);
 
         static float[] Q(Quaternion q)
         {

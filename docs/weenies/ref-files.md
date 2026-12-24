@@ -19,12 +19,13 @@ The JSON schemas are in `docs\schemas` of TubeKit's repository, for editors and 
 ## Files that stay on your PC
 
 These describe your own game. TubeKit reads them while you work. Never ship them, and never put them on the web.
-**Make Zip** and `tubekit.py package` refuse template sheets and hand sheets in a zip.
+**Make Zip** and `tubekit.py package` refuse template sheets, hand sheets, and item sheets in a zip.
 
 | File | What it holds | Who writes it | Every rule |
 | --- | --- | --- | --- |
 | `<ID>.template.json` and `<ID>.md` | Where a template's parts and points are, and the values a package can change | **Make Sheets**, or `tubekit.py templates` | [TEMPLATE_SHEET.md](../TEMPLATE_SHEET.md) |
 | `hand.json`, `.handmesh`, and `.handitem.json` | The game's hand, its gloves, and items' holds | **Read Hands**, or `tubekit.py hands` | [HAND_SHEET.md](../HAND_SHEET.md) |
+| `<ID>.item.json`, `.itemmesh`, `.item.png`, and `itemsheet.json` | One game item's meshes, materials, and pictures of its textures, the game's own art | **Read Item**, **Make Sheets**, and **Read Hands**, or `tubekit.py items` | [ITEM_SHEET.md](../ITEM_SHEET.md) |
 | `content.json` and the content pages | The IDs of your game's content | **Refresh Game Content List**, or `tubekit.py content` | [Game IDs](ref-game-ids.md) |
 | `recipe.json` | How to convert a first-game mod | You, for TubeKit's converter | [PORTING_H3VR.md](../PORTING_H3VR.md) |
 

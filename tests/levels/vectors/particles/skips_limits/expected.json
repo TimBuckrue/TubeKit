@@ -1,0 +1,29 @@
+{
+ "error": null,
+ "levels": [
+  "Fine"
+ ],
+ "skipped": [
+  [
+   "Systems",
+   "nodes[65].particles: the level has more than 64 particle systems."
+  ],
+  [
+   "Particles",
+   "nodes[11].particles: the level's particle systems have more than 10000 particles in all (their maxParticles added up)."
+  ],
+  [
+   "Trails",
+   "nodes[17].particles: more than 16 particle systems of the level have trails."
+  ],
+  [
+   "Collision",
+   "nodes[17].particles: more than 16 particle systems of the level have collision."
+  ],
+  [
+   "Subs",
+   "nodes[12].particles: the level has more than 32 sub emitters."
+  ]
+ ],
+ "warnings": []
+}

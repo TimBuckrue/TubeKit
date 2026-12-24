@@ -1,0 +1,11 @@
+{
+  "package": "ok",
+  "items": [
+    "TestCube"
+  ],
+  "skipped": {},
+  "warnings": 0,
+  "skins": [
+    "Tint"
+  ]
+}

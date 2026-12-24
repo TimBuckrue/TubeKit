@@ -48,6 +48,7 @@ namespace TubeKit.Backend
             }
             f.SetAvailable();
             VendoBackend.Hook();
+            VendoIcons.HookAhead();
             // mod items in the Hub and the Facility: their own patches. A failure there leaves them sandbox only
             try { HubBackend.Boot(); }
             catch (Exception e) { KitLog.Warning("TubeKit's Hub and Facility items are off: " + e.GetType().Name + ": " + e.Message + "."); }

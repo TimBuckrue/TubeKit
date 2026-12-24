@@ -24,7 +24,6 @@ namespace TubeKitLevelsTest
 {
     public partial class LevelsTestMod
     {
-        const string PackageSuite = "levels-package";
         const string GunId = "extref://footlong.base/M4A1";
 
         // the level's values, as make_package.py writes them
@@ -58,7 +57,9 @@ namespace TubeKitLevelsTest
                 Name = "LEVEL TEST",
                 Press = VendoButtonAction.Run(p => YardButtonVendo = p.Vendo),
             });
-            Mod.SelfTest.Suite(PackageSuite, PackageLevel, new SelfTestOptions { TimeLimitSeconds = 1800f });
+            // the name is written out here, not through the constant: test-kit finds suites by the pattern Suite("name"),
+            // and this suite, the only one that plays a level made in the editor, must run with every kit test run
+            Mod.SelfTest.Suite("levels-package", PackageLevel, new SelfTestOptions { TimeLimitSeconds = 1800f });
         }
 
         /// <summary>

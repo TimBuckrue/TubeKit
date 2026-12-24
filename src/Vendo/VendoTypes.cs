@@ -405,20 +405,21 @@ namespace TubeKit
 
         /// <summary>
         /// A picture TubeKit draws once from the item itself, in the game's style (a gray ground, a soft shadow), and keeps
-        /// in the cache. It is drawn the first time the VendO shows the item, and loaded from the cache after.
+        /// in the cache. It is drawn a few seconds after the Hub or a sandbox level loads, or when the VendO first shows the
+        /// item if that comes first, and loaded from the cache after.
         /// </summary>
         /// <param name="buildModel">
         /// Makes the model to draw: an inert copy of the item (<see cref="ModItems.MakeInert"/>). The routine calls
         /// <see cref="IconModelRequest.Done"/>. TubeKit moves it far from the level, lights it, draws it, and destroys it.
         /// </param>
         /// <param name="options">The view and framing. Null means the game's three-quarter view.</param>
-        /// <returns>The picture, drawn the first time the VendO shows the item.</returns>
+        /// <returns>The picture, drawn ahead of time or when the VendO first shows the item.</returns>
         public static VendoIcon Drawn(Func<IconModelRequest, IEnumerator> buildModel, DrawnIconOptions options = null) => new DrawnIcon(buildModel, options ?? new DrawnIconOptions());
 
         /// <summary>As <see cref="Drawn(Func{IconModelRequest, IEnumerator}, DrawnIconOptions)"/>, for a model made at once.</summary>
         /// <param name="buildModel">Makes the inert model.</param>
         /// <param name="options">The view and framing. Null means the game's three-quarter view.</param>
-        /// <returns>The picture, drawn the first time the VendO shows the item.</returns>
+        /// <returns>The picture, drawn ahead of time or when the VendO first shows the item.</returns>
         public static VendoIcon Drawn(Func<GameObject> buildModel, DrawnIconOptions options = null)
             => Drawn(r => Once(r, buildModel), options);
 

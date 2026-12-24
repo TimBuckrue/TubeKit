@@ -101,7 +101,7 @@
         { "name": "Sensor", "role": "mountTrigger", "pos": [0, 0.002, 0],
           "colliders": [ { "shape": "box", "size": [0.02, 0.01, 0.05] } ] }
       ],
-      "grab": { "points": [ { "name": "Grip", "pos": [0, 0.05, 0], "copyFrom": "Foregrip_KVertForegrip" } ] },
+      "grab": { "points": [ { "name": "Grip", "pos": [0, -0.01, 0.02], "rot": [0, 0.173648, 0.984808, 0], "copyFrom": "Foregrip_KVertForegrip" } ] },
       "attachment": { "kind": "grip", "mounts": ["extref://footlong.base/1913Rail"], "railFootprint": [-0.015, 0.015],
                       "allowDirectGrab": true, "railSoundsFrom": "Laser_Nstar" },
       "vendo": { "name": "Foregrip", "folders": ["item:Laser_Nstar", "game:ToolsAndToys"], "description": "" }

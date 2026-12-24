@@ -1,0 +1,228 @@
+{
+  "format": "tubekit.items",
+  "version": 8,
+  "minReader": 8,
+  "producer": "make_package.py",
+  "source": "made up for TubeKit's in-game game part tests",
+  "materials": [
+    {
+      "id": "Gray",
+      "color": [
+        0.55,
+        0.55,
+        0.57
+      ],
+      "roughness": 0.7
+    }
+  ],
+  "items": [
+    {
+      "id": "PartBox",
+      "kind": "prop",
+      "name": "Part Box",
+      "mass": 0.8,
+      "nodes": [
+        {
+          "name": "Box",
+          "primitive": "cube",
+          "materials": [
+            "Gray"
+          ],
+          "scale": [
+            0.12,
+            0.04,
+            0.24
+          ],
+          "colliders": [
+            {
+              "shape": "box",
+              "size": [
+                0.12,
+                0.04,
+                0.24
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Slide",
+          "parent": "Box",
+          "pos": [
+            0,
+            0.04,
+            0.02
+          ],
+          "gamePart": {
+            "item": "G17Gen3",
+            "part": "G17Gen3_Slide"
+          }
+        },
+        {
+          "name": "Whole",
+          "pos": [
+            0,
+            0.08,
+            -0.03
+          ],
+          "rot": [
+            0,
+            0.70711,
+            0,
+            0.70711
+          ],
+          "gamePart": {
+            "item": "Modern1911",
+            "colliders": true
+          }
+        }
+      ],
+      "grab": {
+        "points": [
+          {
+            "name": "Grip",
+            "node": "Box",
+            "copyFrom": "LootItem_JuiceGlass"
+          }
+        ]
+      },
+      "vendo": {
+        "name": "Part Box",
+        "type": "misc",
+        "folders": [
+          "path:Tools and Toys/TubeKit Tests"
+        ],
+        "description": "A made-up box for TubeKit's game part tests."
+      }
+    },
+    {
+      "id": "PartNoColliders",
+      "kind": "prop",
+      "name": "Part No Colliders",
+      "mass": 0.8,
+      "nodes": [
+        {
+          "name": "Box",
+          "primitive": "cube",
+          "materials": [
+            "Gray"
+          ],
+          "scale": [
+            0.12,
+            0.04,
+            0.24
+          ],
+          "colliders": [
+            {
+              "shape": "box",
+              "size": [
+                0.12,
+                0.04,
+                0.24
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Whole",
+          "pos": [
+            0,
+            0.08,
+            0
+          ],
+          "gamePart": {
+            "item": "Modern1911"
+          }
+        }
+      ],
+      "grab": {
+        "points": [
+          {
+            "name": "Grip",
+            "node": "Box",
+            "copyFrom": "LootItem_JuiceGlass"
+          }
+        ]
+      },
+      "vendo": {
+        "name": "Part No Colliders",
+        "type": "misc",
+        "folders": [
+          "path:Tools and Toys/TubeKit Tests"
+        ],
+        "description": "A made-up box for TubeKit's game part tests."
+      }
+    },
+    {
+      "id": "PartMistakes",
+      "kind": "prop",
+      "name": "Part Mistakes",
+      "mass": 0.8,
+      "nodes": [
+        {
+          "name": "Box",
+          "primitive": "cube",
+          "materials": [
+            "Gray"
+          ],
+          "scale": [
+            0.12,
+            0.04,
+            0.24
+          ],
+          "colliders": [
+            {
+              "shape": "box",
+              "size": [
+                0.12,
+                0.04,
+                0.24
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Slide",
+          "pos": [
+            0,
+            0.04,
+            0
+          ],
+          "gamePart": {
+            "item": "G17Gen3",
+            "part": "G17Gen3_Slide"
+          }
+        },
+        {
+          "name": "NoItem",
+          "gamePart": {
+            "item": "NotAGameItem_TubeKitTest"
+          }
+        },
+        {
+          "name": "NoPath",
+          "gamePart": {
+            "item": "G17Gen3",
+            "part": "NotAnObject_TubeKitTest"
+          }
+        }
+      ],
+      "grab": {
+        "points": [
+          {
+            "name": "Grip",
+            "node": "Box",
+            "copyFrom": "LootItem_JuiceGlass"
+          }
+        ]
+      },
+      "vendo": {
+        "name": "Part Mistakes",
+        "type": "misc",
+        "folders": [
+          "path:Tools and Toys/TubeKit Tests"
+        ],
+        "description": "A made-up box for TubeKit's game part tests."
+      }
+    }
+  ]
+}

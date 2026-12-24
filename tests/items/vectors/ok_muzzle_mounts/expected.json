@@ -1,0 +1,11 @@
+{
+  "package": "ok",
+  "items": [
+    "ThreadedPistol",
+    "BarePistol",
+    "CoverOnly",
+    "NarrowOnly"
+  ],
+  "skipped": {},
+  "warnings": 0
+}

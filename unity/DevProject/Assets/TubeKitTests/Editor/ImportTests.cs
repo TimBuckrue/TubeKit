@@ -640,6 +640,35 @@ namespace TubeKit.Unity.DevTests
         }
 
         [TkTest]
+        static void ImportAddsConvertedSoundsToProfile()
+        {
+            // the converter's sounds.json beside items.json: a converted item's own sound, kept to it
+            string pkg = WriteArtPackage(Ctx.Disk("pkg"));
+            var tone = new float[2205];
+            for (int i = 0; i < tone.Length; i++) tone[i] = 0.3f * Mathf.Sin(2f * Mathf.PI * 330f * i / 44100f);
+            Directory.CreateDirectory(Path.Combine(pkg, "sounds"));
+            File.WriteAllBytes(Path.Combine(pkg, "sounds", "made_up_tone.wav"), Art.Wav(tone, 44100));
+            File.WriteAllText(Path.Combine(pkg, "sounds.json"),
+                "{\"format\":\"tubekit.sounds\",\"version\":1,\"replace\":[{\"sound\":\"event:/Example/Canteen/Open\"," +
+                "\"files\":[\"sounds/made_up_tone.wav\"],\"items\":[\"own:Canteen\"],\"volume\":[0.9,1.1]}]}");
+            var profile = ScriptableObject.CreateInstance<TubeKitModProfile>();
+            AssetDatabase.CreateAsset(profile, Ctx.AssetDir + "/Profile.asset");
+            string folder = Ctx.AssetDir + "/Imported";
+            var r = Import(pkg, folder, new ImportOptions { AddTo = profile });
+            T.Need(r.Ok, "the import works: " + Issues.Text(r.Issues));
+            T.Equal(1, profile.soundReplacements.Count, "the replacement is in the profile's Sound Replacements");
+            var row = profile.soundReplacements[0];
+            T.Equal("event:/Example/Canteen/Open", row.sound, "its sound");
+            T.Equal("own:Canteen", row.items, "kept to the converted item");
+            T.Equal(new Vector2(0.9f, 1.1f), row.volume, "its volume");
+            T.True(row.clips.Count == 1 && row.clips[0] != null, "its clip is imported");
+            T.Equal(folder + "/Sounds/made_up_tone.wav", AssetDatabase.GetAssetPath(row.clips[0]), "beside the package's sounds");
+            // importing again replaces the line in place, and adds no second one
+            Import(pkg, folder, new ImportOptions { AddTo = profile, Overwrite = true });
+            T.Equal(1, profile.soundReplacements.Count, "one line after a second import");
+        }
+
+        [TkTest]
         static void ReservedAndSkippedNotImported()
         {
             string pkg = Ctx.Disk("pkg");

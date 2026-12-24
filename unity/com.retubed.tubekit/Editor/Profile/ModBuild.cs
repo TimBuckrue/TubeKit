@@ -168,6 +168,41 @@ namespace TubeKit.Unity.Editor
             }
         }
 
+        /// <summary>
+        /// [Saves] ModItemsInVault in the RETUBED folder's BepInEx\config\retubed.tubekit.cfg: true or false (false when the
+        /// file or the line is missing, as TubeKit reads it), or null when no RETUBED folder is chosen. Read only, never written.
+        /// </summary>
+        internal static bool? ModItemsInVault
+        {
+            get
+            {
+                string r = RetubedFolder;
+                if (r.Length == 0 || !Directory.Exists(r)) return null;
+                return VaultOnIn(Path.Combine(r, "recompdata", "mods", "BepInEx", "config", "retubed.tubekit.cfg"));
+            }
+        }
+
+        /// <summary>true when a BepInEx config file says ModItemsInVault = true under [Saves]. False when it is missing or says otherwise</summary>
+        internal static bool VaultOnIn(string cfgPath)
+        {
+            try
+            {
+                if (!File.Exists(cfgPath)) return false;
+                string section = "";
+                foreach (var raw in File.ReadAllLines(cfgPath))
+                {
+                    string line = raw.Trim();
+                    if (line.StartsWith("[") && line.EndsWith("]")) { section = line.Substring(1, line.Length - 2).Trim(); continue; }
+                    if (line.StartsWith("#") || !section.Equals("Saves", StringComparison.OrdinalIgnoreCase)) continue;
+                    int eq = line.IndexOf('=');
+                    if (eq <= 0 || !line.Substring(0, eq).Trim().Equals("ModItemsInVault", StringComparison.OrdinalIgnoreCase)) continue;
+                    return line.Substring(eq + 1).Trim().Equals("true", StringComparison.OrdinalIgnoreCase);
+                }
+            }
+            catch (Exception) { }
+            return false;
+        }
+
         /// <summary>RETUBED's BepInEx plugins folder, or null.</summary>
         internal static string PluginsFolder
         {
@@ -351,9 +386,10 @@ namespace TubeKit.Unity.Editor
         /// Runs "python tubekit.py args..." with RETUBED's Python in workingFolder and waits. onLine gets each line as
         /// it comes. Never throws: a tool that cannot start is a result with StartError.
         /// </summary>
-        internal static ToolResult Run(IEnumerable<string> args, string workingFolder, Action<string> onLine = null, int timeoutSeconds = 900)
+        internal static ToolResult Run(IEnumerable<string> args, string workingFolder, Action<string> onLine = null, int timeoutSeconds = 900,
+                                       string scriptOverride = null)
         {
-            var job = Start(args, workingFolder, timeoutSeconds);
+            var job = Start(args, workingFolder, timeoutSeconds, scriptOverride);
             while (true)
             {
                 bool finished = job.Done;
@@ -375,13 +411,18 @@ namespace TubeKit.Unity.Editor
         }
 
         /// <summary>The same with a time limit: past it, the tool and everything it started are ended.</summary>
-        internal static ToolJob Start(IEnumerable<string> args, string workingFolder, int timeoutSeconds)
+        internal static ToolJob Start(IEnumerable<string> args, string workingFolder, int timeoutSeconds) =>
+            Start(args, workingFolder, timeoutSeconds, null);
+
+        /// <summary>The same with another tubekit.py than ToolScript, such as the one of TubeKit installed in RETUBED. Null: ToolScript.</summary>
+        internal static ToolJob Start(IEnumerable<string> args, string workingFolder, int timeoutSeconds, string scriptOverride)
         {
             try
             {
                 string python = TubeKitSettings.PythonExe;
-                string script = TubeKitSettings.ToolScript;
+                string script = scriptOverride ?? TubeKitSettings.ToolScript;
                 if (!TubeKitSettings.Ready(out string why)) return ToolJob.Failed(why);
+                if (!File.Exists(script)) return ToolJob.Failed($"TubeKit's tools are not at {script}.");
                 if (string.IsNullOrEmpty(workingFolder) || !Directory.Exists(workingFolder))
                     return ToolJob.Failed($"The folder {workingFolder} was not found.");
                 var psi = new ProcessStartInfo
@@ -497,6 +538,10 @@ namespace TubeKit.Unity.Editor
         // item (field form) -> its single-value fields (kind, caliber, fit, container, class, action, capacity, template,
         // templateWhy), from a listing that has them
         static Dictionary<string, Dictionary<string, string>> itemFields;
+        // format 8: the muzzle mount types (full ID -> threaded or point), and each gun's muzzle mount types (field form ->
+        // full IDs), from a listing that has them
+        static Dictionary<string, string> muzzleShapes;
+        static Dictionary<string, List<string>> gunMuzzles;
         static string loadedFrom, gameBuild;
         static DateTime loadedStamp;
 
@@ -582,6 +627,38 @@ namespace TubeKit.Unity.Editor
             return list;
         }
 
+        /// <summary>
+        /// The game's muzzle mount types, as full content IDs, sorted by their shown names: the ones a game gun's muzzle
+        /// mount or a muzzle device has. Empty when there is no listing or it is older than TubeKit 1.2.0.
+        /// </summary>
+        internal static IReadOnlyList<string> MuzzleMountTypes()
+        {
+            Ensure();
+            if (muzzleShapes == null) return None;
+            var list = new List<string>(muzzleShapes.Keys);
+            list.Sort((a, b) => string.Compare(Label(Mounts, a) ?? a, Label(Mounts, b) ?? b, StringComparison.OrdinalIgnoreCase));
+            return list;
+        }
+
+        /// <summary>True when the listing says which mount types are a muzzle's (TubeKit 1.2.0 or newer).</summary>
+        internal static bool KnowsMuzzleMounts { get { Ensure(); return muzzleShapes != null && muzzleShapes.Count > 0; } }
+
+        /// <summary>A muzzle mount type's shape, threaded or point, or null when it is no muzzle mount type of the listing.</summary>
+        internal static string MuzzleShape(string id)
+        {
+            Ensure();
+            return muzzleShapes != null && id != null && muzzleShapes.TryGetValue(id, out var s) ? s : null;
+        }
+
+        /// <summary>A game gun's muzzle mount types as full content IDs, empty for none, or null when the listing does not say.</summary>
+        internal static IReadOnlyList<string> GunMuzzleMounts(string gun)
+        {
+            Ensure();
+            if (gunMuzzles == null || string.IsNullOrEmpty(gun)) return null;
+            string key = gun.StartsWith("extref://", StringComparison.Ordinal) ? FieldForm(Items, gun) : gun;
+            return key != null && gunMuzzles.TryGetValue(key, out var list) ? list : null;
+        }
+
         internal static void Reload()
         {
             loadedFrom = null;
@@ -651,6 +728,8 @@ namespace TubeKit.Unity.Editor
             ids = null;
             labels = null;
             itemFields = null;
+            muzzleShapes = null;
+            gunMuzzles = null;
             gameBuild = null;
             if (stamp == DateTime.MinValue) return;
             try
@@ -666,6 +745,8 @@ namespace TubeKit.Unity.Editor
                 var newIds = new Dictionary<string, List<string>>();
                 var newLabels = new Dictionary<string, Dictionary<string, string>>();
                 var newFields = new Dictionary<string, Dictionary<string, string>>(StringComparer.Ordinal);
+                var newShapes = new Dictionary<string, string>(StringComparer.Ordinal);
+                var newGuns = new Dictionary<string, List<string>>(StringComparer.Ordinal);
                 foreach (var kv in kinds.Fields)
                 {
                     var list = new List<string>();
@@ -684,6 +765,8 @@ namespace TubeKit.Unity.Editor
                             names[id] = label;
                             list.Add(id);
                             if (kv.Key == Items) ReadItemFields(row, id, newFields);
+                            if (kv.Key == Items) ReadGunMuzzle(row, id, newGuns);
+                            if (kv.Key == Mounts) ReadMuzzleShape(row, id, newShapes);
                         }
                     list.Sort(StringComparer.Ordinal);
                     newIds[kv.Key] = list;
@@ -692,6 +775,8 @@ namespace TubeKit.Unity.Editor
                 ids = newIds;
                 labels = newLabels;
                 itemFields = newFields;
+                muzzleShapes = newShapes;
+                gunMuzzles = newGuns;
                 var game = doc.Get("game");
                 gameBuild = game != null && game.Kind == JKind.String && game.String.Trim().Length > 0 ? game.String.Trim() : null;
             }
@@ -726,6 +811,23 @@ namespace TubeKit.Unity.Editor
         }
 
         // an item row's text, number, and true or false fields beyond id, name, and source (lists are left out)
+        static void ReadMuzzleShape(JValue row, string id, Dictionary<string, string> into)
+        {
+            var m = row.Get("muzzle");
+            if (m == null || m.Kind != JKind.Bool || !m.Bool) return;
+            var s = row.Get("shape");
+            into[id] = s != null && s.Kind == JKind.String && s.String == "threaded" ? "threaded" : "point";
+        }
+
+        static void ReadGunMuzzle(JValue row, string id, Dictionary<string, List<string>> into)
+        {
+            var m = row.Get("muzzleMounts");
+            if (m == null || m.Kind != JKind.Array) return;
+            var list = new List<string>();
+            foreach (var x in m.Items) if (x.Kind == JKind.String && !list.Contains(x.String)) list.Add(x.String);
+            into[id] = list;
+        }
+
         static void ReadItemFields(JValue row, string id, Dictionary<string, Dictionary<string, string>> into)
         {
             if (row.Fields == null) return;
@@ -852,9 +954,11 @@ namespace TubeKit.Unity.Editor
                     continue;
                 }
                 var item = go.GetComponent<TubeKitItem>();
+                // format 8: a skin on the game's items is listed with the items, and the exporter checks it
+                if (item == null && go.GetComponent<TubeKitSkin>() != null) continue;
                 if (item == null)
                 {
-                    Add(E, "items", $"{go.name} has no TubeKit Item on its root. Add one, or remove the prefab from the list.", go);
+                    Add(E, "items", $"{go.name} has no TubeKit Item or TubeKit Skin on its root. Add one, or remove the prefab from the list.", go);
                     continue;
                 }
                 string id = (item.id ?? "").Trim();
@@ -892,10 +996,22 @@ namespace TubeKit.Unity.Editor
             LevelList.Check(p, (level, message, context) => Add(level, "levels", message, context));
             CheckButtons(p, byId, names, Add);
             SoundExport.Check(p, byId.Keys, Add);
+            // In The Hub And Facility does nothing in a RETUBED that keeps mod items out of saves: once, where it acts
+            foreach (var kv in byId)
+            {
+                var ti = kv.Value != null ? kv.Value.GetComponent<TubeKit.Unity.TubeKitItem>() : null;
+                if (ti == null || ti.hub == null || !ti.hub.inHubAndFacility) continue;
+                if (TubeKitSettings.ModItemsInVault == false) Add(IssueLevel.Info, "items", HubSwitchNote, kv.Value, kv.Key);
+                break;
+            }
             // every warning that names the TubeKit Version to set gets the button that sets it
             ItemExporter.VersionFixes(issues, p);
             return issues;
         }
+
+        /// <summary>The note for a mod with an item In The Hub And Facility while the RETUBED folder keeps mod items out of saves.</summary>
+        internal const string HubSwitchNote = "Unlock levels and prices act in the Hub and in Facility runs, with ModItemsInVault = true in "
+            + "retubed.tubekit.cfg. Your RETUBED has it off. Sandbox VendOs, such as the Indoor Range's, list every item free.";
 
         /// <summary>The profile's VendO buttons: IDs, names, what a press opens, and pictures. Issues are on vendoButtons.</summary>
         static void CheckButtons(TubeKitModProfile p, Dictionary<string, GameObject> itemsById, HashSet<string> shipped,
@@ -1024,20 +1140,25 @@ namespace TubeKit.Unity.Editor
                 Directory.CreateDirectory(srcFolder);
                 if (p.code == ModCodeMode.Generated)
                 {
-                    string plugin = ModSource.Template(ModSource.PluginTemplate), suite = ModSource.Template(ModSource.SuiteTemplate),
-                           guns = ModSource.Template(ModSource.GunsTemplate), hands = ModSource.Template(ModSource.HandsTemplate),
-                           levelsPart = ModSource.Template(ModSource.LevelsTemplate), buttonsPart = ModSource.Template(ModSource.ButtonsTemplate),
-                           glovesPart = ModSource.Template(ModSource.GlovesTemplate);
-                    if (plugin == null || suite == null || guns == null || hands == null || levelsPart == null || buttonsPart == null || glovesPart == null)
-                    {
-                        res.Issues.Error("The package's code templates are missing (Editor\\Profile\\Templates). Install TubeKit for Unity again.", p);
-                        return res;
-                    }
                     string code = ModSource.CodeName(ModSource.AssemblyOf(p));
                     // the parts the mod has: the generated code names a part's TubeKit types and calls only when the mod
                     // has it, so a mod without levels runs on a TubeKit without them (ModSource.Parts)
                     var shaped = ModSource.ShapedGrips(ex?.Checked);
                     var parts = ModSource.PartsOf(p, ex?.Checked, shaped.Count > 0);
+                    // the templates of those parts only, from this copy of the package: a mod without gloves needs no gloves template
+                    var templates = new Dictionary<string, string>(StringComparer.Ordinal);
+                    foreach (var name in PackageCopy.Needed(parts))
+                    {
+                        string text = PackageCopy.Template(name);
+                        if (text == null) res.Issues.Error(PackageCopy.MissingMessage(name), p);
+                        templates[name] = text;
+                    }
+                    if (templates.ContainsValue(null)) return res;
+                    string Tpl(string name) => templates.TryGetValue(name, out string t) ? t : null;
+                    string plugin = Tpl(ModSource.PluginTemplate), suite = Tpl(ModSource.SuiteTemplate), guns = Tpl(ModSource.GunsTemplate),
+                           hands = Tpl(ModSource.HandsTemplate), levelsPart = Tpl(ModSource.LevelsTemplate), buttonsPart = Tpl(ModSource.ButtonsTemplate),
+                           glovesPart = Tpl(ModSource.GlovesTemplate), skinsPart = Tpl(ModSource.SkinsTemplate), gamePartsPart = Tpl(ModSource.GamePartsTemplate),
+                           hubPart = Tpl(ModSource.HubTemplate);
                     ModSource.WriteText(Path.Combine(srcFolder, ModSource.PluginFile), ModSource.Fill(plugin, code, null, ModSource.VendoButtons(p), parts));
                     ModSource.WriteText(Path.Combine(srcFolder, ModSource.SuiteFile), ModSource.Fill(suite, code, null, null, parts));
                     // the second part of the suite: rounds, magazines, and guns fired
@@ -1055,6 +1176,21 @@ namespace TubeKit.Unity.Editor
                     // the sixth: each glove worn on the player's hands, its skin checked on both, and pictured
                     if (parts.Contains(ModSource.Gloves))
                         ModSource.WriteText(Path.Combine(srcFolder, ModSource.GlovesFile), ModSource.Fill(glovesPart, code, null, null, parts));
+                    // the seventh: each game item a skin names, spawned and its materials checked
+                    if (parts.Contains(ModSource.Skins))
+                        ModSource.WriteText(Path.Combine(srcFolder, ModSource.SkinsFile), ModSource.Fill(skinsPart, code, null, null, parts));
+                    // the eighth: each node with a game part, from the package as the reader read it
+                    if (parts.Contains(ModSource.GameParts))
+                        ModSource.WriteText(Path.Combine(srcFolder, ModSource.GamePartsFile), ModSource.Fill(gamePartsPart, code, null, null, parts, ModSource.GamePartLines(ex?.Checked)));
+                    // the ninth: each item In The Hub And Facility, its unlock level and price, with the test's own config
+                    // turning ModItemsInVault on (Arguments passes it to the runner)
+                    string testConfig = Path.Combine(build, ModSource.TestConfigFolder);
+                    ModSource.DeleteInside(build, testConfig);
+                    if (parts.Contains(ModSource.Hub))
+                    {
+                        ModSource.WriteText(Path.Combine(srcFolder, ModSource.HubFile), ModSource.Fill(hubPart, code, null, null, parts));
+                        ModSource.WriteText(Path.Combine(testConfig, ModSource.TestConfigFile), ModSource.TestConfigText);
+                    }
                 }
                 else
                 {
@@ -1251,6 +1387,9 @@ namespace TubeKit.Unity.Editor
                     else if (!string.IsNullOrWhiteSpace(profile.testSuite)) { a.Add("--suite"); a.Add(profile.testSuite.Trim()); }
                     a.Add("--out");
                     a.Add(TestOut(profile, build));
+                    // a mod with a Hub part: ModItemsInVault on for the test, in the runner's own config (never the player's)
+                    string cfg = Path.Combine(build, ModSource.TestConfigFolder, ModSource.TestConfigFile);
+                    if (profile.code == ModCodeMode.Generated && File.Exists(cfg)) { a.Add("--config"); a.Add(cfg); }
                     return a;
                 default: return new List<string> { "build" };
             }

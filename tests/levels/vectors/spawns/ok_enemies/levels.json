@@ -1,0 +1,156 @@
+{
+ "format": "tubekit.levels",
+ "version": 2,
+ "producer": "make_vectors",
+ "levels": [
+  {
+   "id": "Arena",
+   "name": "Level Arena",
+   "spawn": {
+    "pos": [
+     0,
+     0,
+     0
+    ]
+   },
+   "nodes": [
+    {
+     "name": "Floor",
+     "primitive": "cube",
+     "materials": [
+      "Gray"
+     ],
+     "pos": [
+      0,
+      -0.5,
+      0
+     ],
+     "scale": [
+      20,
+      1,
+      20
+     ],
+     "colliders": [
+      {
+       "shape": "box",
+       "size": [
+        1,
+        1,
+        1
+       ]
+      }
+     ]
+    }
+   ],
+   "spawns": [
+    {
+     "kind": "enemy",
+     "id": "extref://footlong.base/SosigProfile/SProfile_Greydog_Basic_Melee",
+     "pos": [
+      0,
+      0,
+      5
+     ]
+    },
+    {
+     "kind": "enemy",
+     "id": "extref://footlong.base/SosigProfile/SProfile_Greydog_Basic_Melee",
+     "pos": [
+      3,
+      0,
+      8
+     ],
+     "rot": [
+      0,
+      0.7071068,
+      0,
+      0.7071068
+     ],
+     "team": "hostile",
+     "behavior": "wander",
+     "radius": 12,
+     "count": 3,
+     "respawn": 30,
+     "noLoot": true
+    },
+    {
+     "kind": "enemy",
+     "id": "extref://footlong.base/SosigProfile/SProfile_Greydog_Basic_Melee",
+     "pos": [
+      -3,
+      0,
+      8
+     ],
+     "team": "infected",
+     "behavior": "patrol",
+     "points": [
+      [
+       -3,
+       0,
+       8
+      ],
+      [
+       -3,
+       0,
+       14
+      ],
+      [
+       3,
+       0,
+       14
+      ]
+     ],
+     "loop": "pingpong",
+     "neutral": true
+    },
+    {
+     "kind": "enemy",
+     "id": "extref://footlong.base/SosigProfile/SProfile_Greydog_Basic_Melee",
+     "pos": [
+      0,
+      0,
+      10
+     ],
+     "team": "friendly",
+     "starts": "signal",
+     "node": 0,
+     "count": 8,
+     "respawn": 5
+    },
+    {
+     "kind": "enemy",
+     "id": "extref://footlong.base/SosigProfile/SProfile_Greydog_Basic_Melee",
+     "pos": [
+      1,
+      0,
+      10
+     ],
+     "behavior": "guard",
+     "points": [
+      [
+       1,
+       0,
+       10
+      ],
+      [
+       2,
+       0,
+       10
+      ]
+     ],
+     "respawn": 3600,
+     "radius": 1
+    },
+    {
+     "kind": "enemy",
+     "id": "extref://footlong.base/SosigProfile/Melee Test",
+     "pos": [
+      2,
+      0,
+      10
+     ]
+    }
+   ]
+  }
+ ]
+}

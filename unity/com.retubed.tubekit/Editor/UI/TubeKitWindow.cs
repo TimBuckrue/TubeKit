@@ -52,6 +52,7 @@ namespace TubeKit.Unity.Editor
         string toolsWhy = "";
         int contentCount;
         string contentBuild, retubedBuild;  // the game build the content list was made on, and the one RETUBED runs
+        List<CopyRow> copyRows = new List<CopyRow>();   // the package's own rows (PackageCopy), only for what is wrong
 
         // the running job
         ModJob job;
@@ -127,6 +128,7 @@ namespace TubeKit.Unity.Editor
         void OnFocus()
         {
             checklistAt = -10;
+            PackageCopy.Forget();
         }
 
         void OnChanges(ref ObjectChangeEventStream stream)
@@ -201,7 +203,9 @@ namespace TubeKit.Unity.Editor
             contentOk = Ui.Try(() => ContentList.Loaded, false) && contentCount > 0;
             contentBuild = Ui.Try(() => ContentList.GameBuild, null);
             retubedBuild = retubedOk ? Ui.Try(() => TubeKitSettings.GameBuild, null) : null;
-            if (r0 != retubedOk || t0 != toolsOk || c0 != contentOk) Repaint();
+            int k0 = copyRows.Count;
+            copyRows = Ui.Try(() => PackageCopy.Rows(PackageCopy.State), new List<CopyRow>()) ?? new List<CopyRow>();
+            if (r0 != retubedOk || t0 != toolsOk || c0 != contentOk || k0 != copyRows.Count) Repaint();
         }
 
         /// <summary>The fast checks: the profile's fields and each item. Outside the GUI pass.</summary>
@@ -230,7 +234,10 @@ namespace TubeKit.Unity.Editor
         static string ItemId(GameObject go)
         {
             var it = go != null ? go.GetComponent<TubeKitItem>() : null;
-            return it != null ? it.id : null;
+            if (it != null) return it.id;
+            // format 8: a skin's issues carry its ID
+            var skin = go != null ? go.GetComponent<TubeKitSkin>() : null;
+            return skin != null && !string.IsNullOrWhiteSpace(skin.id) ? skin.id.Trim() : skin != null ? go.name : null;
         }
 
         /// <summary>The problems of one item: from the last deep check when there is one, else from the fast check.</summary>
@@ -386,6 +393,7 @@ namespace TubeKit.Unity.Editor
             // A newer editor converts the project when it opens it (Unity Hub offers 6000.3.31f1 before 6000.3.3f1)
             string unity = UnityLine(Application.unityVersion);
             if (unity != null) Row(Mark.Warning, unity, null, null);
+            foreach (var c in copyRows) Row(c.Mark, c.Text, c.Button ? PackageCopy.ButtonLabel : null, UseRetubedCopy);
             if (retubedOk)
                 Row(Mark.Ok, "RETUBED at " + retubedFolder, "Change...", ChooseRetubed);
             else
@@ -425,6 +433,13 @@ namespace TubeKit.Unity.Editor
                 menu.ShowAsContext();
                 e.Use();
             }
+        }
+
+        void UseRetubedCopy()
+        {
+            string why = Ui.Try(() => PackageCopy.UseRetubedCopy(true, out _), "Use RETUBED's Copy stopped with an error.");
+            if (!string.IsNullOrEmpty(why)) Append(why);
+            checklistAt = -10;
         }
 
         void ChooseRetubed()
@@ -479,9 +494,16 @@ namespace TubeKit.Unity.Editor
         void ItemRow(int index, GameObject go)
         {
             var item = go != null ? go.GetComponent<TubeKitItem>() : null;
+            var skin = go != null && item == null ? go.GetComponent<TubeKitSkin>() : null;
             Mark mark;
             string text;
             if (go == null) { mark = Mark.Error; text = "Missing prefab. Remove it or put the prefab back."; }
+            else if (skin != null)
+            {
+                mark = Ui.MarkOf(IssuesOf(go));
+                string id = string.IsNullOrWhiteSpace(skin.id) ? "(no ID)" : skin.id.Trim();
+                text = id + "   " + (string.IsNullOrWhiteSpace(skin.skinName) ? go.name : skin.skinName.Trim()) + " (skin)";
+            }
             else if (item == null) { mark = Mark.Error; text = go.name + " has no TubeKit Item on its root."; }
             else
             {
@@ -538,7 +560,7 @@ namespace TubeKit.Unity.Editor
                 var go = o as GameObject;
                 if (go == null) continue;
                 var asset = Ui.PrefabAssetOf(go);
-                if (asset != null && asset.GetComponent<TubeKitItem>() != null && !found.Contains(asset)) found.Add(asset);
+                if (asset != null && (asset.GetComponent<TubeKitItem>() != null || asset.GetComponent<TubeKitSkin>() != null) && !found.Contains(asset)) found.Add(asset);
             }
             DragAndDrop.visualMode = found.Count > 0 ? DragAndDropVisualMode.Copy : DragAndDropVisualMode.Rejected;
             if (e.type == EventType.DragPerform && found.Count > 0)
@@ -796,6 +818,7 @@ namespace TubeKit.Unity.Editor
             if (r != null && !r.Ok && !sheetCancelled)
                 Append(r.StartError ?? (r.TimedOut ? "The game took too long and was stopped." : "TubeKit's templates stopped with exit code " + r.ExitCode + ". The output above says why."));
             TemplateSheets.Changed();
+            ItemSheets.Changed();
             scrollToEnd = true;
             MarkStale();
             staleSince = 0;

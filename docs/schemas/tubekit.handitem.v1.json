@@ -94,7 +94,32 @@
           }
         },
         "main": { "$ref": "#/$defs/shape" },
-        "alternates": { "type": ["array", "null"], "items": { "$ref": "#/$defs/alternate" } }
+        "alternates": { "type": ["array", "null"], "items": { "$ref": "#/$defs/alternate" } },
+        "palm": { "$ref": "#/$defs/palm" },
+        "attach": {
+          "anyOf": [{ "$ref": "#/$defs/place" }, { "type": "null" }],
+          "description": "On an attachment, the grab point's place from the attachment's attach point. Null on another kind. Missing in a sheet written before it."
+        }
+      }
+    },
+    "place": {
+      "type": "object",
+      "required": ["pos", "rot"],
+      "properties": { "pos": { "$ref": "#/$defs/vec3" }, "rot": { "$ref": "#/$defs/quat" } }
+    },
+    "hands": {
+      "type": "object",
+      "required": ["left", "right"],
+      "properties": { "left": { "$ref": "#/$defs/place" }, "right": { "$ref": "#/$defs/place" } }
+    },
+    "palm": {
+      "type": ["object", "null"],
+      "description": "A magazine's palming on this grab point: where a second magazine goes while the hand holds it. The hand holds the first magazine by this grab point. The second magazine's palming component sits at the first one's times secondary times inverse(reference), each per hand.",
+      "required": ["frame", "reference", "secondary"],
+      "properties": {
+        "frame": { "$ref": "#/$defs/place" },
+        "reference": { "$ref": "#/$defs/hands" },
+        "secondary": { "$ref": "#/$defs/hands" }
       }
     }
   }

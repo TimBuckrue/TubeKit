@@ -220,6 +220,8 @@ both hands' 26 joints.
 | `settings` | The grab point's own settings as the game holds them, or null: `shape`, `length`, `allowFlip`, `flipAxis`, `allowSliding`, `rotationRounding`, `boxSize`, `boxMargin`, `hands`, `poseMatching`, `holdPoseInfluence`, `controllerReference`, `controllerOffsetLeft` and `controllerOffsetRight` (each `pos` and `rot`), `twoHanded`, `advancedEaseIn`, `rotationWeighting`, `grabDistanceMul`, `useGrabVolume`, `grabVolumeFilter`, and `isolateInteraction`. A value is null when it could not be read. Readers keep the object as it is. |
 | `main` | The main shape, or null. |
 | `alternates` | A list. Default empty. |
+| `palm` | A magazine's palming on this grab point, or null: see [A palm grip](#a-palm-grip). Written by TubeKit 1.2.0 and newer. |
+| `attach` | On an attachment, the grab point's place from the attachment's attach point, `{ "pos", "rot" }`, each required. Null on an item of another kind. Missing in a sheet written before it, so a reader cannot tell an attachment there. TubeKit for Unity's **Turn as the Game's** uses it. |
 
 ### A shape
 
@@ -247,6 +249,22 @@ A blend:
 | `type`, `inputKey` | The game's blend type and input key, as text or null. |
 | `value`, `influence`, `smoothing`, `holdPoseInfluence`, `holdPoseSmoothing` | Numbers. Defaults 0, 1, 0, 0, and 0. |
 | `mask` | The fingers the blend changes, from `palm` (with the wrist), `thumb`, `index`, `middle`, `ring`, and `little`, each once. Null: every joint. |
+
+### A palm grip
+
+The game lets a hand hold two magazines. It holds the first by a palm grip, such as `_MagPalm_Grab` of
+`GPistol_9mm_17rd_Magazine`, and puts the second where the magazine's palming points say. Each point is in the frame of
+the magazine's palming component, which may not be the magazine's root: the second magazine's component sits at the
+first one's component times the first one's `secondary` point times the inverse of the second one's `reference` point.
+Both magazines of one kind have the same points, so the second magazine's root, in the first one's root frame, is
+`frame * secondary * inverse(reference) * inverse(frame)`, for the hand that holds them.
+
+| Field | Rule |
+| --- | --- |
+| `frame` | Required. The palming component's place in the root's frame: `{ "pos", "rot" }`, each required. |
+| `reference`, `secondary` | Required. Each `{ "left", "right" }`, each a place as `frame` is, in the component's frame. |
+
+A reader refuses a `palm` with a missing or wrong place, such as `grabPoints[4].palm.secondary.left: must be an object.`
 
 ## `<model>.handmesh`
 

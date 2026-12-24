@@ -1,0 +1,22 @@
+{
+ "error": null,
+ "levels": [
+  "Yard"
+ ],
+ "skipped": [],
+ "warnings": [
+  "Yard: nodes[1].particles.lights: the game does not draw particle lights: each would be a real light. The particle system is left out.",
+  "Yard: nodes[2].particles.main.maxParticles: must be from 0 to 1000. The particle system is left out.",
+  "Yard: nodes[3].particles.renderer: is required. The particle system is left out.",
+  "Yard: nodes[4].particles.renderer.material: the material Gray is not a particle material. The particle system is left out.",
+  "Yard: nodes[5].particles.renderer.material: items.json has no material Nothing. The particle system is left out.",
+  "Yard: nodes[6].particles.main.startSize: must have one of c, c2, k, and k2. The particle system is left out.",
+  "Yard: nodes[7].particles.velocityOverLifetime: x, y, and z must be curves of one kind. The particle system is left out.",
+  "Yard: nodes[8].particles.shape.mesh: is required when shapeType is Mesh. The particle system is left out.",
+  "Yard: nodes[9].particles.renderer.trailMaterial: is required when the system has trails. The particle system is left out.",
+  "Yard: nodes[11].particles.shape.shapeType: must be one of Sphere, Hemisphere, Cone, ConeVolume, Box, BoxShell, BoxEdge, Circle, SingleSidedEdge, Donut, Rectangle, or Mesh. The particle system is left out.",
+  "Yard: nodes[12].particles.sizeOverLifetime.size.k[0]: its value must be 0 or more. The particle system is left out.",
+  "Yard: nodes[13].particles: a node with a mesh or a primitive cannot have a particle system. The particle system is left out.",
+  "Yard: nodes[10].particles.subEmitters[0].node: names no other node with a particle system. The particle system is left out."
+ ]
+}

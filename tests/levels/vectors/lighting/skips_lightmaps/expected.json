@@ -1,0 +1,69 @@
+{
+ "error": null,
+ "levels": [
+  "Good"
+ ],
+ "skipped": [
+  [
+   "Missing",
+   "lighting.lightmaps.maps[0].color: the file light/gone.f45t is missing."
+  ],
+  [
+   "NoColor",
+   "lighting.lightmaps.maps[0].color: is required."
+  ],
+  [
+   "Ext",
+   "lighting.lightmaps.maps[0].color: must be a .f45t file."
+  ],
+  [
+   "Path",
+   "lighting.lightmaps.maps[0].color: must be a path inside the package, with forward slashes."
+  ],
+  [
+   "Mode",
+   "lighting.lightmaps.mode: must be one of nonDirectional or directional."
+  ],
+  [
+   "NoMaps",
+   "lighting.lightmaps.maps: is required."
+  ],
+  [
+   "DirFlat",
+   "lighting.lightmaps.maps[0].dir: a non-directional lightmap has no direction map."
+  ],
+  [
+   "DirMissing",
+   "lighting.lightmaps.maps[0].dir: is required."
+  ],
+  [
+   "TooMany",
+   "lighting.lightmaps.maps: a level has at most 32 lightmaps."
+  ],
+  [
+   "Index",
+   "nodes[1].lightmap.index: the level has 1 lightmap."
+  ],
+  [
+   "NoBake",
+   "nodes[1].lightmap.index: the level has 0 lightmaps."
+  ],
+  [
+   "Primitive",
+   "nodes[0].lightmap: a lightmapped node needs a mesh with its second UVs (uv1)."
+  ],
+  [
+   "NoUv1",
+   "nodes[1].lightmap: mesh 0 has no second UVs (uv1), which a lightmap needs."
+  ],
+  [
+   "ScaleOffset",
+   "nodes[1].lightmap.scaleOffset: must be 4 numbers."
+  ],
+  [
+   "IndexBig",
+   "nodes[1].lightmap.index: must be from 0 to 31."
+  ]
+ ],
+ "warnings": []
+}

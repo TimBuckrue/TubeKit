@@ -14,6 +14,9 @@
 //   "wrap": true       Wrap on every finger of the right hand, on the copy, before the picture
 //   "rings": "index"   the index finger's rings shown (HandHandles.Show)
 //   "state": "<ID>"    that state marked and its preview at 1 (HandTool.SetEditing and SetPreview)
+//   "grip": "<point>"  for a "Hands <grab point>" child Shape Hands does not make: Add Another Grip's own code for that
+//                      grab point of the template (HandMenus.AddFor)
+//   "wrist": [x, y, z] the right hand's main shape moved by that many meters, on the copy, before the picture
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -152,11 +155,11 @@ namespace TubeKit.Unity.DevTests
                 HandTool.SeeThrough = false;
             }
             HandHandles.Forget();
-            return AddHandShapes(target);
+            return AddHandShapes(target, Str(s, "grip"));
         }
 
         /// <summary>the TubeKit Hand Shapes a target names, put on the prefab for the shot when it has none</summary>
-        static string AddHandShapes(string target)
+        static string AddHandShapes(string target, string grip = null)
         {
             if (string.IsNullOrEmpty(target) || !target.StartsWith("item:", StringComparison.Ordinal) || !target.EndsWith(":TubeKitHandShapes", StringComparison.Ordinal)) return null;
             string rest = target.Substring(5, target.Length - 5 - ":TubeKitHandShapes".Length);
@@ -180,7 +183,7 @@ namespace TubeKit.Unity.DevTests
                         return id + " has no child " + child + " to put hand shapes on";
                     // Shape Hands on the kind's component, the menu's own code: a child named for the template's main grab
                     // point in the hand sheet, its TubeKit Hand Shapes naming that point
-                    var added = HandMenus.AddFor(kind, null);
+                    var added = HandMenus.AddFor(kind, string.IsNullOrEmpty(grip) ? null : grip);
                     if (added == null || added.gameObject.name != child)
                         return "Shape Hands on " + id + " made " + (added == null ? "nothing" : added.gameObject.name) + ", not " + child;
                     made = true;
@@ -289,6 +292,9 @@ namespace TubeKit.Unity.DevTests
                 string line = HandTool.Wrap(HandContext.Of(c), false, null);
                 if (!string.IsNullOrEmpty(line)) Note("  wrap: " + line);
             }
+            var wrist = Nums(s, "wrist");
+            if (wrist != null && wrist.Length == 3)
+                c.Hand(HandShape.Main, false).SetWrist(new Vector3(wrist[0], wrist[1], wrist[2]), Quaternion.identity);
             string state = Str(s, "state");
             if (!string.IsNullOrEmpty(state))
             {

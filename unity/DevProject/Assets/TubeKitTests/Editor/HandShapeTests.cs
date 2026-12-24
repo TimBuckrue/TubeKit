@@ -74,7 +74,7 @@ namespace TubeKit.Unity.DevTests
         {
             var go = new GameObject("Holder");
             var c = go.AddComponent<TubeKitHandShapes>();
-            T.Equal("", c.grabPoint, "Grab Point starts empty");
+            T.Equal("", c.grabPoint, "Grip starts empty");
             T.False(c.NamesTemplatePoint, "empty names no template point");
             T.Equal(0, c.shapes.Count, "no shapes");
 
@@ -267,7 +267,7 @@ namespace TubeKit.Unity.DevTests
             var nc = grip.gameObject.AddComponent<TubeKitHandShapes>();
             nc.grabPoint = "Grip";
             nc.SetJoint(HandShape.Main, false, "index2", Bend(10f));
-            var fixable = ExpectError(named, "a prop names a grab point", "Clear Grab Point");
+            var fixable = ExpectError(named, "a prop names a grab point", "Clear Grip");
             T.True(fixable != null && fixable.Fix != null, "it has a fix");
             fixable?.Fix?.Invoke();
             T.Equal("", nc.grabPoint, "the fix clears it");
@@ -338,6 +338,33 @@ namespace TubeKit.Unity.DevTests
                 T.True(st != null && st.Message.Contains("TRIGGER_TOUCH, TRIGGER_PRESS, and MAGRELEASE_TOUCH"), "it lists the states: " + st?.Message);
                 T.Equal(2, HandWarnings(v).Count, "nothing about the path or TRIGGER_PRESS: " + Issues.Text(v));
 
+                // hand shapes pointed at another grab point with their poses still on them: one line, with the way back
+                var moved = Pistol("MovedGun");
+                var hm = Holder(moved, "Slide/_SlideGrip");
+                hm.SetJoint(HandShape.Main, false, "ring2", Bend(10f));
+                hm.SetJoint("TRIGGER_PRESS", false, "index2", Bend(10f));
+                hm.SetJoint("TRIGGER_TOUCH", false, "index2", Bend(5f));
+                ExportCache.Bump();
+                var mv = ItemExporter.Validate(moved);
+                var back = Issues.Expect(mv, IssueLevel.Warning, "poses of another grab point", "hold poses of _MainGrip");
+                T.True(back != null && back.Message.Contains("Set Grip back to _MainGrip") && back.Message.Contains(HandMenus.AnotherLabel),
+                       "it says the way back and how to add the other grip: " + back?.Message);
+                T.Equal(0, HandWarnings(mv).Count, "one line, not one for each pose: " + Issues.Text(mv));
+                T.Need(back != null && back.Fix != null, "it has the fix");
+                T.Equal("Set Grip to _MainGrip", back.FixLabel, "the fix's name");
+                back.Fix();
+                T.Equal("_MainGrip", hm.grabPoint, "the fix sets the grab point back");
+                ExportCache.Bump();
+                T.Equal(0, ItemExporter.Validate(moved).Count(i => i.Level == IssueLevel.Warning && i.Message.Contains("hold poses of")), "and the warning is gone");
+                // with hand shapes of its own on that grab point already, there is no way back to offer
+                var both = Pistol("BothGun");
+                Holder(both, "_MainGrip").SetJoint(HandShape.Main, false, "ring2", Bend(10f));
+                Holder(both, "Slide/_SlideGrip").SetJoint("TRIGGER_PRESS", false, "index2", Bend(10f));
+                ExportCache.Bump();
+                var bw = Issues.Expect(ItemExporter.Validate(both), IssueLevel.Warning, "the other grab point is taken", "hold poses of _MainGrip");
+                T.True(bw != null && bw.Fix == null, "no fix when _MainGrip has its own hand shapes");
+                T.Equal("TRIGGER_PRESS, TRIGGER_TOUCH, MAGRELEASE_TOUCH, and 2 more", HandMenus.Few(new[] { "TRIGGER_PRESS", "TRIGGER_TOUCH", "MAGRELEASE_TOUCH", "A", "B" }), "a long list is cut");
+
                 // a prop's grab point: the states of the game item's grab point it copies
                 var prop = Prop("SheetProp", out var grip);
                 grip.copyFrom = "SamplePistol";
@@ -374,7 +401,7 @@ namespace TubeKit.Unity.DevTests
             var grip = Items.Find(cube, "Grip");
             var cc = grip != null ? grip.GetComponent<TubeKitHandShapes>() : null;
             T.Need(cc, "the prop's shapes sit on its grab point");
-            T.Equal("", cc.grabPoint, "with Grab Point empty");
+            T.Equal("", cc.grabPoint, "with Grip empty");
             T.Equal("main,TRIGGER_PRESS", string.Join(",", cc.shapes.Select(s => s.shape)), "its shapes");
             var right = cc.shapes[0].right;
             T.True(right.given && right.baseShape == HandBase.Game && right.joints.Count == 2, "the right hand");

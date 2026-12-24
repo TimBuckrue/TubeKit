@@ -23,12 +23,21 @@ namespace TubeKit.Unity.Editor
         internal const string ButtonsTemplate = "SelfTestButtons.cs.txt", ButtonsFile = "SelfTestButtons.cs";
         /// <summary>The sixth part of the suite: each glove worn on the player's hands.</summary>
         internal const string GlovesTemplate = "SelfTestGloves.cs.txt", GlovesFile = "SelfTestGloves.cs";
+        /// <summary>The seventh and eighth parts of the suite: each game item a skin names, and each node with a game part.</summary>
+        internal const string SkinsTemplate = "SelfTestSkins.cs.txt", SkinsFile = "SelfTestSkins.cs";
+        internal const string GamePartsTemplate = "SelfTestGameParts.cs.txt", GamePartsFile = "SelfTestGameParts.cs";
+        /// <summary>The ninth part of the suite: each item In The Hub And Facility, its unlock level and price by the game's lists.</summary>
+        internal const string HubTemplate = "SelfTestHub.cs.txt", HubFile = "SelfTestHub.cs";
+        /// <summary>The config Test in Game gives the game for a mod with a Hub part: ModItemsInVault on, as its players need.</summary>
+        internal const string TestConfigFolder = "selftest_config", TestConfigFile = "retubed.tubekit.cfg";
+        internal const string TestConfigText = "[Saves]\n\nModItemsInVault = true\n";
+        /// <summary>The placeholder of SelfTestGameParts.cs.txt that the package's game parts replace, a line of its own.</summary>
+        internal const string GamePartsMark = "{{GAME_PARTS}}";
         /// <summary>The placeholder of SelfTestHands.cs.txt that the shaped grab points replace, a line of its own.</summary>
         internal const string ShapedGripsMark = "{{SHAPED_GRIPS}}";
         /// <summary>The placeholder of Plugin.cs.txt that the profile's VendO buttons replace, a line of its own.</summary>
         internal const string VendoButtonsMark = "{{VENDO_BUTTONS}}";
         internal const string SuiteName = "items";
-        const string TemplatesAsset = "Packages/com.retubed.tubekit/Editor/Profile/Templates/";
 
         // tools\tk\common.py and project.py: the same rules, so the editor says no where the tools would
         internal static readonly Regex GuidRx = new Regex(@"^[A-Za-z0-9_.\-]{3,120}$");
@@ -105,11 +114,11 @@ namespace TubeKit.Unity.Editor
         /// levels, //!levels only for one without. Each part names TubeKit types and calls an older TubeKit lacks, so the
         /// generated code names them only when the mod has the part, and the profile's checks then ask for the TubeKit that
         /// has them.</summary>
-        internal const string Levels = "levels", Sounds = "sounds", Guns = "guns", Hands = "hands", Buttons = "buttons", Gloves = "gloves";
-        internal static readonly string[] Parts = { Levels, Sounds, Guns, Hands, Buttons, Gloves };
+        internal const string Levels = "levels", Sounds = "sounds", Guns = "guns", Hands = "hands", Buttons = "buttons", Gloves = "gloves", Skins = "skins", GameParts = "gameparts", Hub = "hub";
+        internal static readonly string[] Parts = { Levels, Sounds, Guns, Hands, Buttons, Gloves, Skins, GameParts, Hub };
 
         /// <summary>The parts a profile's mod has: levels in the profile, sound replacements, a round, a magazine, or a gun
-        /// in the package, a shaped grab point, VendO buttons the generated plugin makes, and a glove in the package.</summary>
+        /// in the package, a shaped grab point, VendO buttons the generated plugin makes, a glove in the package, and (format 8) a skin on the game's items or a node with a game part.</summary>
         internal static HashSet<string> PartsOf(TubeKitModProfile p, PkgDoc doc, bool shapedGrips)
         {
             var parts = new HashSet<string>(StringComparer.Ordinal);
@@ -117,6 +126,9 @@ namespace TubeKit.Unity.Editor
             if (p != null && p.soundReplacements != null && p.soundReplacements.Count > 0) parts.Add(Sounds);
             if (doc != null && doc.Items.Exists(it => it != null && TemplateModel.IsTemplateKind(it.Kind) && it.Kind != PackageReader.GlovesKind)) parts.Add(Guns);
             if (doc != null && doc.Items.Exists(it => it != null && it.Kind == PackageReader.GlovesKind)) parts.Add(Gloves);
+            if (doc != null && doc.Skins.Count > 0) parts.Add(Skins);
+            if (doc != null && GamePartLines(doc).Count > 0) parts.Add(GameParts);
+            if (doc != null && doc.Items.Exists(it => it != null && it.Hub != null)) parts.Add(Hub);
             if (shapedGrips) parts.Add(Hands);
             if (p != null && p.code == ModCodeMode.Generated && p.vendoButtons != null && p.vendoButtons.Exists(b => b != null)) parts.Add(Buttons);
             return parts;
@@ -126,11 +138,12 @@ namespace TubeKit.Unity.Editor
         /// A template filled: lines that start with //# left out, a line that starts with //?part kept without that mark
         /// only when parts holds the part, and one that starts with //!part only when it does not (Parts), {{NAMESPACE}}
         /// and {{CLASS}} replaced, a line holding {{SHAPED_GRIPS}} replaced by the entries of shapedGrips, and a line
-        /// holding {{VENDO_BUTTONS}} by the entries of vendoButtons, one per line at that line's indent (a comment when
-        /// there are none). Nothing else. tests\tools\test_unity_templates.py does the same.
+        /// holding {{VENDO_BUTTONS}} by the entries of vendoButtons, and a line holding {{GAME_PARTS}} by the entries of
+        /// gameParts, one per line at that line's indent (a comment when there are none). Nothing else.
+        /// tests\tools\test_unity_templates.py does the same.
         /// </summary>
         internal static string Fill(string template, string codeName, IList<string> shapedGrips = null, IList<string> vendoButtons = null,
-                                    ICollection<string> parts = null)
+                                    ICollection<string> parts = null, IList<string> gameParts = null)
         {
             var lines = (template ?? "").Replace("\r\n", "\n").Split('\n');
             var kept = new List<string>(lines.Length);
@@ -150,12 +163,31 @@ namespace TubeKit.Unity.Editor
                 string none;
                 if (ln.IndexOf(ShapedGripsMark, StringComparison.Ordinal) >= 0) { entries = shapedGrips; none = "// none: the package has no hand shapes"; }
                 else if (ln.IndexOf(VendoButtonsMark, StringComparison.Ordinal) >= 0) { entries = vendoButtons; none = "// none: the profile has no VendO buttons"; }
+                else if (ln.IndexOf(GamePartsMark, StringComparison.Ordinal) >= 0) { entries = gameParts; none = "// none: the package has no game parts"; }
                 else { kept.Add(ln); continue; }
                 string indent = ln.Substring(0, ln.Length - ln.TrimStart().Length);
                 if (entries == null || entries.Count == 0) kept.Add(indent + none);
                 else foreach (var g in entries) kept.Add(indent + g);
             }
             return string.Join("\n", kept).Replace("{{NAMESPACE}}", codeName).Replace("{{CLASS}}", codeName + "Plugin");
+        }
+
+        /// <summary>
+        /// format 8: the entries of GAME_PARTS in SelfTestGameParts.cs, one per node with a game part, from the package as
+        /// the reader read it: the item's ID, the node's name, the game item, and the part, as a C# array.
+        /// </summary>
+        internal static List<string> GamePartLines(PkgDoc doc)
+        {
+            var lines = new List<string>();
+            if (doc == null) return lines;
+            foreach (var it in doc.Items)
+            {
+                if (it == null) continue;
+                foreach (var n in it.Nodes)
+                    if (n != null && n.GamePart != null)
+                        lines.Add("new[] { " + CsString(it.Id) + ", " + CsString(n.Name) + ", " + CsString(n.GamePart.Item) + ", " + CsString(n.GamePart.Part ?? "") + " },");
+            }
+            return lines;
         }
 
         /// <summary>
@@ -252,18 +284,8 @@ namespace TubeKit.Unity.Editor
             return sb.Append('"').ToString();
         }
 
-        /// <summary>A template's text from the package, or null when it is missing.</summary>
-        internal static string Template(string name)
-        {
-            string pkg = TubeKitSettings.PackageFolder;
-            if (pkg != null)
-            {
-                string p = Path.Combine(pkg, "Editor", "Profile", "Templates", name);
-                if (File.Exists(p)) return File.ReadAllText(p, Encoding.UTF8);
-            }
-            var asset = AssetDatabase.LoadAssetAtPath<TextAsset>(TemplatesAsset + name);
-            return asset != null ? asset.text : null;
-        }
+        /// <summary>A template's text from this copy of the package, or null when it is missing (PackageCopy.Template).</summary>
+        internal static string Template(string name) => PackageCopy.Template(name);
 
         /// <summary>A file written whole, UTF-8 without a byte order mark, with \n line ends.</summary>
         internal static void WriteText(string path, string text)

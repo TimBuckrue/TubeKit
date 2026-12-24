@@ -171,6 +171,7 @@ namespace TubeKit.Unity.Editor
                 }
                 foreach (var b in Texts(v.Get("unbound"))) { it.NotBound++; it.Lines.Add("not bound: " + b); }
                 foreach (var b in Texts(v.Get("dropped"))) it.Lines.Add("dropped: " + b);
+                foreach (var b in Texts(v.Get("sounds"))) it.Lines.Add("sounds: " + b);
                 foreach (var b in Texts(v.Get("check"))) it.Lines.Add("check in the game: " + b);
                 r.Items.Add(it);
             }

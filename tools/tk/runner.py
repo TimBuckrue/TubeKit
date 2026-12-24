@@ -64,6 +64,7 @@ class Options:
         self.prefabs = True           # the listing reads the prefabs of rounds, magazines, and guns (templates, classes)
         self.sheets = None            # tubekit.py templates: the template IDs whose sheets are written instead of a suite
         self.hands = None             # tubekit.py hands: {"gloves": [IDs or "all"], "items": [IDs]} for the hand sheet
+        self.items = None             # item sheets: {"ids": [IDs], "out": folder, "noTextures": bool}, alone or with sheets or hands
         self.installed = False        # with the player's own installed mods (copied, never changed)
         self.without_tubekit = False  # the game with the mods given and without TubeKit (a check of saves the game alone reads)
         self.__dict__.update(kw)
@@ -264,7 +265,9 @@ def game_args(opts, preloader, userdata):
               if opts.sheets else
               hand_args(opts)
               if opts.hands is not None else
-              ["-tubekit-selftest", opts.request, "-tubekit-selftest-out", os.path.abspath(opts.out)]) + [
+              []
+              if opts.items is not None else
+              ["-tubekit-selftest", opts.request, "-tubekit-selftest-out", os.path.abspath(opts.out)]) + item_args(opts) + [
          "-screen-fullscreen", "0", "-screen-width", "1280", "-screen-height", "720"]
     if opts.keep:
         a.append("-tubekit-selftest-keep")
@@ -280,6 +283,16 @@ def hand_args(opts):
         a += ["-tubekit-hand-items", ",".join(opts.hands["items"])]
     if opts.hands.get("noTextures"):
         a.append("-tubekit-hand-no-textures")
+    return a
+
+
+def item_args(opts):
+    """the item sheet's switches, in any run that asks for item sheets: the folder, the IDs, and no pictures when asked"""
+    if opts.items is None:
+        return []
+    a = ["-tubekit-item-sheet", os.path.abspath(opts.items["out"]), "-tubekit-item-ids", ",".join(opts.items["ids"])]
+    if opts.items.get("noTextures"):
+        a.append("-tubekit-item-no-textures")
     return a
 
 
@@ -434,11 +447,14 @@ def run(opts, say=print):
     elif opts.hands is not None:
         opts.request = opts.request or "hand sheet"
         guid, suite = "hands", "sheet"
+    elif opts.items is not None:
+        opts.request = opts.request or "item sheet"
+        guid, suite = "items", "sheet"
     elif not opts.request or ":" not in opts.request:
         raise ToolError("Give the suite as <mod GUID>:<suite>.", 2)
     else:
         guid, suite = opts.request.rsplit(":", 1)
-    if not (opts.listing or opts.sheets or opts.hands is not None) and not SUITE_RX.match(suite):
+    if not (opts.listing or opts.sheets or opts.hands is not None or opts.items is not None) and not SUITE_RX.match(suite):
         raise ToolError(f"{suite}: a suite's name is letters, digits, hyphens, and underscores.", 2)
     if not opts.fake_game:
         if not os.path.isfile(r.game_exe):
@@ -451,11 +467,20 @@ def run(opts, say=print):
     from . import content as C
     from . import templates as T
     from . import hands as HK
-    # a document run (the content listing, the template sheets, the hand sheet) waits for its file instead of a suite's results
+    from . import itemsheet as IS
+    # a document run (the content listing, the template sheets, the hand sheet, the item sheet) waits for its file
+    # instead of a suite's results. Item sheets asked for with the template sheets or the hand sheet are written in the
+    # same start of the game, and the run waits for both files
     doc, doc_error = (C, C.ContentError) if opts.listing else (T, T.RunError) if opts.sheets else \
-        (HK, HK.RunError) if opts.hands is not None else (None, R.ResultsError)
-    res_path = os.path.join(out, doc.FILE) if doc else os.path.join(out, R.file_name(guid, suite))
-    for p in (res_path, os.path.splitext(res_path)[0] + ".txt", os.path.join(out, "run.json"), os.path.join(out, "LogOutput.log")):
+        (HK, HK.RunError) if opts.hands is not None else (IS, IS.RunError) if opts.items is not None else (None, R.ResultsError)
+    item_path = os.path.join(os.path.abspath(opts.items["out"]), IS.FILE) if opts.items is not None else None
+    if item_path:
+        os.makedirs(os.path.dirname(item_path), exist_ok=True)
+    res_path = item_path if doc is IS else os.path.join(out, doc.FILE) if doc else os.path.join(out, R.file_name(guid, suite))
+    for p in (res_path, os.path.splitext(res_path)[0] + ".txt", os.path.join(out, "run.json"), os.path.join(out, "LogOutput.log"),
+              item_path):
+        if not p:
+            continue
         try:
             os.remove(p)
         except OSError:
@@ -473,7 +498,7 @@ def run(opts, say=print):
         loader.place()
     cmd = command(opts, game_args(opts, preloader, userdata))
     env = environment(opts, logs)
-    say(f"{'the content listing' if opts.listing else 'the template sheets' if opts.sheets else 'the hand sheet' if opts.hands is not None else 'self-test ' + opts.request}: "
+    say(f"{'the content listing' if opts.listing else 'the template sheets' if opts.sheets else 'the hand sheet' if opts.hands is not None else 'the item sheet' if opts.items is not None else 'self-test ' + opts.request}: "
         "starting the game on the desktop "
         f"(results in {out})")
     t0 = time.time()
@@ -500,9 +525,9 @@ def run(opts, say=print):
                     break
                 if done_at is None:
                     try:
-                        if (doc.read(res_path) if doc else R.read(res_path).complete):
+                        if (doc.read(res_path) if doc else R.read(res_path).complete) and (doc is IS or not item_path or IS.read(item_path)):
                             done_at = now
-                    except (R.ResultsError, doc_error):
+                    except (R.ResultsError, doc_error, IS.RunError):
                         pass
                 elif now - done_at > GRACE and not opts.keep:
                     break
@@ -538,11 +563,15 @@ def run(opts, say=print):
                 reason = f"{n} IDs of {len(data.get('kinds') or {})} kinds"
             elif opts.hands is not None:
                 reason = HK.summary(data)
-            else:
+            elif opts.sheets:
                 reason = T.summary(data)
+            else:
+                reason = IS.summary(data)
+            if item_path and doc is not IS:
+                reason += ", " + IS.summary(IS.read(item_path))
             summary.update(passed=True, reason=reason, checks_passed=0, checks_failed=0)
-        except doc_error as e:
-            why = why_no_results(out, bep) if str(e) == "no " + doc.FILE else str(e)
+        except (doc_error, IS.RunError) as e:
+            why = why_no_results(out, bep) if str(e) in ("no " + doc.FILE, "no " + IS.FILE) else str(e)
             summary.update(passed=False, reason=(f"the game ran {seconds:.0f} s and was stopped by the runner, {why}"
                                                  if timed_out else why), checks_passed=0, checks_failed=0)
         write_json(os.path.join(out, "run.json"), summary)

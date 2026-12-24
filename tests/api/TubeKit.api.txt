@@ -307,6 +307,7 @@ TubeKit.ItemFeatures | field public static readonly TubeKit.Feature MountTypes
 TubeKit.ItemFeatures | field public static readonly TubeKit.Feature Rounds
 TubeKit.ItemFeatures | field public static readonly TubeKit.Feature Scopes
 TubeKit.ItemFeatures | field public static readonly TubeKit.Feature Sights
+TubeKit.ItemFeatures | field public static readonly TubeKit.Feature Skins
 TubeKit.ItemFeatures | static class
 TubeKit.ItemKind | enum
 TubeKit.ItemKind | value Attachment = 1
@@ -357,7 +358,9 @@ TubeKit.ItemNode | property string ShowWhen { get; set }
 TubeKit.ItemNode | sealed class
 TubeKit.ItemPackage | method TubeKit.PackageItem Item(string id)
 TubeKit.ItemPackage | property System.Collections.Generic.IReadOnlyDictionary<string, string> Skipped { get }
+TubeKit.ItemPackage | property System.Collections.Generic.IReadOnlyDictionary<string, string> SkippedSkins { get }
 TubeKit.ItemPackage | property System.Collections.Generic.IReadOnlyList<TubeKit.PackageItem> Items { get }
+TubeKit.ItemPackage | property System.Collections.Generic.IReadOnlyList<TubeKit.PackageSkin> Skins { get }
 TubeKit.ItemPackage | property TubeKit.Feature Status { get }
 TubeKit.ItemPackage | property int FormatVersion { get }
 TubeKit.ItemPackage | property string Folder { get }
@@ -464,6 +467,7 @@ TubeKit.LevelDefinition | property System.Func<TubeKit.LevelBuildContext, System
 TubeKit.LevelDefinition | property TubeKit.BaseScene BaseScene { get; set }
 TubeKit.LevelDefinition | property TubeKit.LevelSound Sound { get; set }
 TubeKit.LevelDefinition | property UnityEngine.Sprite Thumbnail { get; set }
+TubeKit.LevelDefinition | property bool Navigation { get; set }
 TubeKit.LevelDefinition | property bool OwnVaultScenes { get; set }
 TubeKit.LevelDefinition | property bool ReturnToHubButton { get; set }
 TubeKit.LevelDefinition | property float DrawDistance { get; set }
@@ -546,6 +550,7 @@ TubeKit.LootRule | property string Loot { get; set }
 TubeKit.LootRule | sealed class
 TubeKit.MaterialBlend | enum
 TubeKit.MaterialBlend | value Additive = 2
+TubeKit.MaterialBlend | value LitTransparent = 3
 TubeKit.MaterialBlend | value Opaque = 0
 TubeKit.MaterialBlend | value Transparent = 1
 TubeKit.MaterialDescription | ctor MaterialDescription()
@@ -563,6 +568,7 @@ TubeKit.MaterialDescription | property float Cutout { get; set }
 TubeKit.MaterialDescription | property float Metal { get; set }
 TubeKit.MaterialDescription | property float NormalScale { get; set }
 TubeKit.MaterialDescription | property float Roughness { get; set }
+TubeKit.MaterialDescription | property float VertexColors { get; set }
 TubeKit.MaterialDescription | property string Name { get; set }
 TubeKit.MaterialDescription | sealed class
 TubeKit.MeshLayout | ctor MeshLayout()
@@ -732,6 +738,12 @@ TubeKit.PackageRound | property float? VelocityScale { get }
 TubeKit.PackageRound | property int? Projectiles { get }
 TubeKit.PackageRound | property string Caliber { get }
 TubeKit.PackageRound | sealed class
+TubeKit.PackageSkin | property System.Collections.Generic.IReadOnlyDictionary<string, string> LeftOut { get }
+TubeKit.PackageSkin | property System.Collections.Generic.IReadOnlyList<string> Items { get }
+TubeKit.PackageSkin | property System.Collections.Generic.IReadOnlyList<string> Materials { get }
+TubeKit.PackageSkin | property string Id { get }
+TubeKit.PackageSkin | property string Name { get }
+TubeKit.PackageSkin | sealed class
 TubeKit.PreparingTile | method void Remove()
 TubeKit.PreparingTile | property bool IsShown { get }
 TubeKit.PreparingTile | property string Text { get }
@@ -773,6 +785,7 @@ TubeKit.SelfTestArms | method System.Collections.IEnumerator OpenAction(UnityEng
 TubeKit.SelfTestArms | method System.Collections.IEnumerator Release(UnityEngine.GameObject gun, System.Action<UnityEngine.GameObject> done = null, float seconds = 5)
 TubeKit.SelfTestArms | method System.Collections.IEnumerator Selector(UnityEngine.GameObject gun, TubeKit.SelfTestFireMode mode, System.Action<bool> done = null, float seconds = 5)
 TubeKit.SelfTestArms | method System.Collections.IEnumerator Unload(UnityEngine.GameObject gun, System.Action<TubeKit.ActionReport> done)
+TubeKit.SelfTestArms | method bool Carry(UnityEngine.GameObject item, UnityEngine.Vector3 position, UnityEngine.Quaternion rotation)
 TubeKit.SelfTestArms | method bool HasMode(string gunId, TubeKit.SelfTestFireMode mode)
 TubeKit.SelfTestArms | method bool IsChambered(UnityEngine.GameObject gun)
 TubeKit.SelfTestArms | method bool IsCocked(UnityEngine.GameObject gun)
@@ -1027,7 +1040,7 @@ TubeKit.TextureImportOptions | ctor TextureImportOptions()
 TubeKit.TextureImportOptions | property bool FollowTextureQuality { get; set }
 TubeKit.TextureImportOptions | property bool Readable { get; set }
 TubeKit.TextureImportOptions | sealed class
-TubeKit.TubeFeatures | field public const string NotYet = "not implemented yet in TubeKit 1.1.1"
+TubeKit.TubeFeatures | field public const string NotYet = "not implemented yet in TubeKit 1.2.0"
 TubeKit.TubeFeatures | field public static readonly TubeKit.Feature Bundles
 TubeKit.TubeFeatures | field public static readonly TubeKit.Feature Campaigns
 TubeKit.TubeFeatures | field public static readonly TubeKit.Feature Content
@@ -1063,7 +1076,7 @@ TubeKit.TubeKitInfo | field public const string BuiltForGameBuild = "v200599"
 TubeKit.TubeKitInfo | field public const string Guid = "retubed.tubekit"
 TubeKit.TubeKitInfo | field public const string MinRetubed = "0.2.15"
 TubeKit.TubeKitInfo | field public const string Name = "TubeKit"
-TubeKit.TubeKitInfo | field public const string Version = "1.1.1"
+TubeKit.TubeKitInfo | field public const string Version = "1.2.0"
 TubeKit.TubeKitInfo | static class
 TubeKit.TubeKitPlugin | ctor TubeKitPlugin()
 TubeKit.TubeKitPlugin | sealed class : BepInEx.BaseUnityPlugin

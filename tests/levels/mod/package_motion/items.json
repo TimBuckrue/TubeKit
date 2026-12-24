@@ -1,0 +1,27 @@
+{
+ "format": "tubekit.items",
+ "version": 1,
+ "producer": "make_package_motion",
+ "source": "TubeKit's motion test",
+ "materials": [
+  {
+   "id": "Gray",
+   "color": [
+    0.5,
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "id": "Steel",
+   "color": [
+    0.4,
+    0.4,
+    0.42
+   ],
+   "roughness": 0.3,
+   "metal": 1.0
+  }
+ ],
+ "items": []
+}

@@ -131,6 +131,41 @@ namespace TubeKit.Backend
             return go;
         }
 
+        /// <summary>
+        /// the picture's inert copy as a routine: the template's prefab loads over frames, so no frame waits for the disk,
+        /// then the copy is made as Inert makes it. A round or glove copies its prefab of the session at once
+        /// </summary>
+        internal static IEnumerator InertRoutine(TemplateItem t, IconModelRequest r)
+        {
+            if (t == null) { r.Fail("it was not read as a template item"); yield break; }
+            string why = TemplateDefs.Problem(t);
+            if (why != null) { r.Fail(why); yield break; }
+            if (t.Kind == ItemKind.Round || t.Kind == ItemKind.Gloves) { r.Done(Inert(t)); yield break; }
+            object req = Safe.Run(t.Mod.Log, "loading the template of " + t.Pi.Id, () => LoadAsync(t.TemplateDef), null);
+            float t0 = Time.realtimeSinceStartup;
+            int frames = 0;
+            while (req != null && !Completed(req) && Time.realtimeSinceStartup - t0 < 60f) { frames++; yield return null; }
+            float waited = Time.realtimeSinceStartup - t0;
+            var handle = req != null ? Safe.Run(t.Mod.Log, "loading the template of " + t.Pi.Id, () => HandleOf(req), null) : null;
+            if (handle == null || handle.Object == null)
+            {
+                Release(handle);
+                r.Fail("the template's prefab " + t.Asked + " did not load");
+                yield break;
+            }
+            long c0 = System.Diagnostics.Stopwatch.GetTimestamp();
+            var go = Make(t, handle, new Vector3(0f, -6000f, 0f), Quaternion.identity, true, out why);
+            double ms = (System.Diagnostics.Stopwatch.GetTimestamp() - c0) * 1000.0 / System.Diagnostics.Stopwatch.Frequency;
+            KitLog.Detail($"vendo picture timing: {t.Pi.Id}: the template's prefab loaded over {frames} frame(s) ({waited * 1000f:F0} ms), the copy made in {ms:F1} ms");
+            if (go == null)
+            {
+                if (why != null) t.Mod.Log.WarningOnce("tk-tplicon:" + t.Pi.Id, $"{t.What}: its picture could not be drawn: {why}.");
+                r.Fail(why ?? "the copy was not made");
+                yield break;
+            }
+            r.Done(go);
+        }
+
         /// <summary>what the kinds' changes see while they change the inactive copy</summary>
         internal sealed class Copy
         {
@@ -187,6 +222,8 @@ namespace TubeKit.Backend
                 else FirearmTemplates.Edit(c);
                 if (c.UseNodeColliders) SwapColliders(c);
                 ScaleMass(c);
+                // the package's own impact sound alone, the template's muted (ItemImpacts). Without one, the template's plays
+                if (!inert && ItemImpacts.HasOwn(spec)) copy.AddComponent<TemplateImpactSound>().Spec = spec;
                 // every grab point's blend settings of its own, and the package's hand shapes (Hands\HandShapes.cs)
                 if (!inert) HandShapes.Template(t.Mod, t.What, copy, t.Data.HandShapes);
 
@@ -282,6 +319,8 @@ namespace TubeKit.Backend
                 tr.localRotation = ItemBuilder.Norm(n.Rotation);
                 tr.localScale = n.Scale;
                 if (n.Mesh != null) ItemBuilder.AddRenderer(kv.Value, n.Mesh, n.Materials, n.CastShadows, c.Item.Pi.Id + "/" + n.Name, c.Item.Mod.Log);
+                // a game part draws only: an item made from a template takes its colliders from its nodes or its template
+                else if (n.GamePart != null) GameParts.Put(kv.Value, n.GamePart, false, c.Item.Mod.Log);
                 if (n.Light != null && !c.Inert) ItemBuilder.AddLight(kv.Value, n.Light);
                 if (!c.UseNodeColliders) continue;
                 int k = 0;

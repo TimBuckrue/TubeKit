@@ -7,8 +7,9 @@ The rows of converted rounds, magazines, and guns, their templates, and Convert 
 
 Your first-game pistol, its magazine, and its round, each made from one of the game's own as its template, lined up
 with that template's sheet and converted again, ready to test. A converted gun looks like your model and works like
-its template: the template gives the action, the trigger, recoil, the sounds, and the effects. The converter chooses
-each template and binds your gun's parts to the template's. You check its choices here and change one when it is wrong.
+its template: the template gives the action, the trigger, recoil, and the effects. Your gun's own sounds replace the
+template's where the template has a counterpart. The converter chooses each template and binds your gun's parts to the
+template's. You check its choices here and change one when it is wrong.
 
 The example is the first-game mod **OldPistol**, a pistol you made, with its magazine and its round.
 
@@ -87,6 +88,18 @@ The example is the first-game mod **OldPistol**, a pistol you made, with its mag
    `HANDWORK.md` opens: for each item, what was bound, what was dropped, and what to check in the game. **Convert
    Again**, beside it, runs the conversion again at any time, with the rows' templates and the project's sheets.
 
+   It also says what your gun took from the first game:
+
+   - **Each part's motion.** A bound trigger, hammer, safety, selector, slide stop, or magazine release moves by the
+     first game's own values where your gun gives them. Its TubeKit Part has **Own Motion** on with those values, see
+     [Own Motion](gun-parts-and-points.md#own-motion). The file says for each part what it takes.
+   - **The sounds.** Each of your gun's sounds that the template has a counterpart for, such as the shot, the slide,
+     the hammer, the safety, and the magazine, plays in place of the template's, for this gun and its magazines only.
+     They are lines in the profile's **Sound Replacements**, and converting again replaces those lines. They need the
+     template's sheet. The file says which sound went where.
+   - **The main grip and the well.** The hand sits where the template's hand sits on your grip, turned as the
+     template's is, and a magazine starts into the well along your model's own grip.
+
 10. Close the game, if it runs, and press **Test in Game**.
 
     The test loads, fires, and checks each gun, magazine, and round, as for a gun you made in Unity.
@@ -102,8 +115,8 @@ The example is the first-game mod **OldPistol**, a pistol you made, with its mag
 - In the game, check what the hand work file lists: the hand holds the gun at its grip, a magazine goes in along your
   model's well, and each bound part moves.
 
-What does not carry over: recoil tuning and sounds, which are the template's, fire modes the template does not have,
-and behavior of the first game's script libraries.
+What does not carry over: recoil tuning, which is the template's, sounds the template has no counterpart for, fire
+modes the template does not have, and behavior of the first game's script libraries.
 
 ## If it did not work
 

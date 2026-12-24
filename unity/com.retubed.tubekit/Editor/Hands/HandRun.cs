@@ -1,4 +1,5 @@
-// Read Hands: `tubekit.py hands` for the game items an item's hand shapes need, into the project's hand sheet folder.
+// Read Hands: `tubekit.py hands` for the game items an item's hand shapes need, into the project's hand sheet folder,
+// and their item sheets into the item sheet folder.
 // The game starts on the desktop for it. Run by the inspector, polled from the editor's update, one run at a time.
 using System;
 using System.Collections.Generic;
@@ -30,7 +31,8 @@ namespace TubeKit.Unity.Editor
         internal static List<string> Arguments(IList<string> ids)
         {
             var a = new List<string> { "hands" };
-            if (ids != null && ids.Count > 0) { a.Add("--items"); a.Add(string.Join(",", ids)); }
+            // the items' own item sheets in the same start of the game (docs\ITEM_SHEET.md)
+            if (ids != null && ids.Count > 0) { a.Add("--items"); a.Add(string.Join(",", ids)); a.Add("--item-sheets"); a.Add("--items-out"); a.Add(ItemSheets.Folder); }
             var sheet = HandSheets.Sheet();
             var gloves = new List<string>();
             if (sheet != null && sheet.Value != null)
@@ -98,6 +100,7 @@ namespace TubeKit.Unity.Editor
             else result = r.StartError ?? (r.TimedOut ? "The game took too long and was stopped." : "TubeKit's hands stopped with exit code " + r.ExitCode + ": " + (output.Count > 0 ? output[output.Count - 1] : "no output."));
             if (r != null && !r.Ok && r.Output != null) Debug.Log("[TubeKit] tubekit.py hands:\n" + r.Output);
             HandSheets.Changed();
+            ItemSheets.Changed();
             // the command ends with 1 when a part could not be read, and writes the rest: the sheet says which part
             var s = HandSheets.Sheet();
             if (r != null && !r.Ok && r.StartError == null && !r.TimedOut && s != null && s.Value != null && s.Value.Problems.Count > 0)

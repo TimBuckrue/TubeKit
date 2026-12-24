@@ -1,0 +1,111 @@
+{
+  "format": "tubekit.levels",
+  "version": 2,
+  "minReader": 1,
+  "producer": "TubeKit for Unity 1.2.0",
+  "levels": [
+    {
+      "id": "GateSky",
+      "name": "TubeKit Test Gate Sky",
+      "description": "A yard of Unity's shapes.",
+      "spawn": {
+        "pos": [0, 0, 0],
+        "rot": [0, 0, 0, 1]
+      },
+      "vendo": {
+        "pos": [-2.5, 0, 2.5],
+        "rot": [0, 0.92387956, 0, 0.38268346]
+      },
+      "drawDistance": 1000,
+      "sky": {
+        "color": [1, 1, 1]
+      },
+      "ambient": {
+        "color": [1, 1, 1],
+        "intensity": 1
+      },
+      "fog": {
+        "color": [0.75, 0.8, 0.85],
+        "density": 0
+      },
+      "surface": "Concrete_Solid",
+      "lighting": {
+        "sky": {
+          "cubemap": "light/GateSky_sky.f45c"
+        },
+        "ambient": {
+          "probe": [1.3495082, -0.4552434, -0.65701604, 0.51666826, -0.16626163, -0.055019867, 0.00000010430813, 0.0049589574, 0.00032940798, 1.3495082, -0.4552434, 0.6458914, -0.3559187, -0.14172523, -0.059720423, 9.872019E-08, 0.0049589574, 0.00032940798, 1.3495082, 0.6325038, -0.4307312, -0.57107896, 0.15634371, -0.045101944, 8.940697E-08, -0.0049589574, 0.0003294024]
+        }
+      },
+      "nodes": [
+        {
+          "name": "Floor",
+          "pos": [0, -0.5, 0],
+          "scale": [30, 1, 30],
+          "primitive": "cube",
+          "materials": ["Ground"],
+          "castShadows": true,
+          "colliders": [
+            {
+              "shape": "box",
+              "size": [1, 1, 1]
+            }
+          ]
+        },
+        {
+          "name": "Concrete Wall",
+          "pos": [-3, 2, 12],
+          "scale": [5, 4, 0.5],
+          "primitive": "cube",
+          "materials": ["Concrete"],
+          "castShadows": true,
+          "colliders": [
+            {
+              "shape": "box",
+              "size": [1, 1, 1]
+            }
+          ]
+        },
+        {
+          "name": "Steel Wall",
+          "pos": [3, 2, 12],
+          "scale": [5, 4, 0.5],
+          "primitive": "cube",
+          "materials": ["Steel"],
+          "castShadows": true,
+          "colliders": [
+            {
+              "shape": "box",
+              "size": [1, 1, 1]
+            }
+          ],
+          "surface": "MildSteel_10mm"
+        },
+        {
+          "name": "Pillar",
+          "pos": [-8, 1.5, 6],
+          "scale": [1, 1.5, 1],
+          "primitive": "cylinder",
+          "materials": ["Concrete"],
+          "castShadows": true,
+          "colliders": [
+            {
+              "shape": "capsule",
+              "radius": 0.5,
+              "height": 2
+            }
+          ]
+        },
+        {
+          "name": "Sun",
+          "rot": [0.40821794, -0.23456973, 0.10938166, 0.8754261],
+          "light": {
+            "type": "directional",
+            "color": [1, 0.96, 0.9],
+            "intensity": 1.1
+          }
+        }
+      ]
+    }
+  ]
+}

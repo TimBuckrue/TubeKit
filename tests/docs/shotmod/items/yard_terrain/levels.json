@@ -1,0 +1,737 @@
+{
+  "format": "tubekit.levels",
+  "version": 2,
+  "minReader": 1,
+  "producer": "TubeKit for Unity 1.2.0",
+  "levels": [
+    {
+      "id": "Yard",
+      "name": "Yard",
+      "description": "A yard with a concrete wall and a steel wall.",
+      "picture": "levels/Yard.png",
+      "spawn": {
+        "pos": [0, 0, 0],
+        "rot": [0, 0, 0, 1]
+      },
+      "vendo": {
+        "pos": [-2.5, 0, 2.5],
+        "rot": [0, 0.92387956, 0, 0.38268346]
+      },
+      "drawDistance": 1000,
+      "sky": {
+        "color": [0.45, 0.62, 0.85]
+      },
+      "ambient": {
+        "color": [0.5, 0.5, 0.55],
+        "intensity": 1
+      },
+      "fog": {
+        "color": [0.75, 0.8, 0.85],
+        "density": 0
+      },
+      "surface": "Concrete_Solid",
+      "nodes": [
+        {
+          "name": "Concrete Wall",
+          "pos": [-3, 2, 12],
+          "scale": [5, 4, 0.5],
+          "primitive": "cube",
+          "materials": ["Concrete"],
+          "castShadows": true,
+          "colliders": [
+            {
+              "shape": "box",
+              "size": [1, 1, 1]
+            }
+          ]
+        },
+        {
+          "name": "Steel Wall",
+          "pos": [3, 2, 12],
+          "scale": [5, 4, 0.5],
+          "primitive": "cube",
+          "materials": ["Steel"],
+          "castShadows": true,
+          "colliders": [
+            {
+              "shape": "box",
+              "size": [1, 1, 1]
+            }
+          ],
+          "surface": "MildSteel_10mm"
+        },
+        {
+          "name": "Pillar",
+          "pos": [-8, 1.5, 6],
+          "scale": [1, 1.5, 1],
+          "primitive": "cylinder",
+          "materials": ["Concrete"],
+          "castShadows": true,
+          "colliders": [
+            {
+              "shape": "capsule",
+              "radius": 0.5,
+              "height": 2
+            }
+          ]
+        },
+        {
+          "name": "Sun",
+          "rot": [0.40821794, -0.23456973, 0.10938166, 0.8754261],
+          "light": {
+            "type": "directional",
+            "color": [1, 0.96, 0.9],
+            "intensity": 1.1
+          }
+        },
+        {
+          "name": "Terrain",
+          "pos": [-64, 0, -64]
+        },
+        {
+          "name": "Terrain Trees",
+          "parent": 4
+        },
+        {
+          "name": "Pine",
+          "parent": 5,
+          "pos": [19, 3.9352522, 54],
+          "scale": [1, 0.9, 1],
+          "mesh": 0,
+          "materials": ["Bark"],
+          "colliders": [
+            {
+              "shape": "capsule",
+              "center": [0, 1.5, 0],
+              "radius": 0.25,
+              "height": 3
+            }
+          ]
+        },
+        {
+          "name": "Crown",
+          "parent": 6,
+          "pos": [0, 2, 0],
+          "mesh": 1,
+          "materials": ["Needles"]
+        },
+        {
+          "name": "Pine",
+          "parent": 5,
+          "pos": [23.5, 3.055037, 54],
+          "rot": [0, 0.43496552, 0, 0.90044713],
+          "mesh": 0,
+          "materials": ["Bark"],
+          "colliders": [
+            {
+              "shape": "capsule",
+              "center": [0, 1.5, 0],
+              "radius": 0.25,
+              "height": 3
+            }
+          ]
+        },
+        {
+          "name": "Crown",
+          "parent": 8,
+          "pos": [0, 2, 0],
+          "mesh": 1,
+          "materials": ["Needles"]
+        },
+        {
+          "name": "Pine",
+          "parent": 5,
+          "pos": [28, 2.0693042, 54],
+          "rot": [0, 0.7833269, 0, 0.62161],
+          "scale": [1, 1.1, 1],
+          "mesh": 0,
+          "materials": ["Bark"],
+          "colliders": [
+            {
+              "shape": "capsule",
+              "center": [0, 1.5, 0],
+              "radius": 0.25,
+              "height": 3
+            }
+          ]
+        },
+        {
+          "name": "Crown",
+          "parent": 10,
+          "pos": [0, 2, 0],
+          "mesh": 1,
+          "materials": ["Needles"]
+        },
+        {
+          "name": "Pine",
+          "parent": 5,
+          "pos": [32.5, 0.96526253, 54],
+          "rot": [0, 0.9757233, 0, 0.21900678],
+          "scale": [1, 1.1999999, 1],
+          "mesh": 0,
+          "materials": ["Bark"],
+          "colliders": [
+            {
+              "shape": "capsule",
+              "center": [0, 1.5, 0],
+              "radius": 0.25,
+              "height": 3
+            }
+          ]
+        },
+        {
+          "name": "Crown",
+          "parent": 12,
+          "pos": [0, 2, 0],
+          "mesh": 1,
+          "materials": ["Needles"]
+        },
+        {
+          "name": "Pine",
+          "parent": 5,
+          "pos": [37, 0.18135968, 54],
+          "rot": [0, 0.9738477, 0, -0.22720206],
+          "scale": [1, 0.9, 1],
+          "mesh": 0,
+          "materials": ["Bark"],
+          "colliders": [
+            {
+              "shape": "capsule",
+              "center": [0, 1.5, 0],
+              "radius": 0.25,
+              "height": 3
+            }
+          ]
+        },
+        {
+          "name": "Crown",
+          "parent": 14,
+          "pos": [0, 2, 0],
+          "mesh": 1,
+          "materials": ["Needles"]
+        },
+        {
+          "name": "Pine",
+          "parent": 5,
+          "pos": [41.5, 0, 54],
+          "rot": [0, 0.7780731, 0, -0.6281738],
+          "mesh": 0,
+          "materials": ["Bark"],
+          "colliders": [
+            {
+              "shape": "capsule",
+              "center": [0, 1.5, 0],
+              "radius": 0.25,
+              "height": 3
+            }
+          ]
+        },
+        {
+          "name": "Crown",
+          "parent": 16,
+          "pos": [0, 2, 0],
+          "mesh": 1,
+          "materials": ["Needles"]
+        },
+        {
+          "name": "Pine",
+          "parent": 5,
+          "pos": [21, 3.5321837, 60],
+          "rot": [0, 0.42738006, 0, -0.90407205],
+          "scale": [1, 1.1, 1],
+          "mesh": 0,
+          "materials": ["Bark"],
+          "colliders": [
+            {
+              "shape": "capsule",
+              "center": [0, 1.5, 0],
+              "radius": 0.25,
+              "height": 3
+            }
+          ]
+        },
+        {
+          "name": "Crown",
+          "parent": 18,
+          "pos": [0, 2, 0],
+          "mesh": 1,
+          "materials": ["Needles"]
+        },
+        {
+          "name": "Pine",
+          "parent": 5,
+          "pos": [25.5, 2.488077, 60],
+          "rot": [0, -0.008407105, 0, -0.99996465],
+          "scale": [1, 1.1999999, 1],
+          "mesh": 0,
+          "materials": ["Bark"],
+          "colliders": [
+            {
+              "shape": "capsule",
+              "center": [0, 1.5, 0],
+              "radius": 0.25,
+              "height": 3
+            }
+          ]
+        },
+        {
+          "name": "Crown",
+          "parent": 20,
+          "pos": [0, 2, 0],
+          "mesh": 1,
+          "materials": ["Needles"]
+        },
+        {
+          "name": "Pine",
+          "parent": 5,
+          "pos": [30, 1.3140614, 60],
+          "rot": [0, -0.44252038, 0, -0.8967585],
+          "scale": [1, 0.9, 1],
+          "mesh": 0,
+          "materials": ["Bark"],
+          "colliders": [
+            {
+              "shape": "capsule",
+              "center": [0, 1.5, 0],
+              "radius": 0.25,
+              "height": 3
+            }
+          ]
+        },
+        {
+          "name": "Crown",
+          "parent": 22,
+          "pos": [0, 2, 0],
+          "mesh": 1,
+          "materials": ["Needles"]
+        },
+        {
+          "name": "Pine",
+          "parent": 5,
+          "pos": [34.5, 0.25051644, 60],
+          "rot": [0, -0.7885251, 0, -0.61500263],
+          "mesh": 0,
+          "materials": ["Bark"],
+          "colliders": [
+            {
+              "shape": "capsule",
+              "center": [0, 1.5, 0],
+              "radius": 0.25,
+              "height": 3
+            }
+          ]
+        },
+        {
+          "name": "Crown",
+          "parent": 24,
+          "pos": [0, 2, 0],
+          "mesh": 1,
+          "materials": ["Needles"]
+        },
+        {
+          "name": "Pine",
+          "parent": 5,
+          "pos": [39, 0, 60],
+          "rot": [0, -0.97753024, 0, -0.21079533],
+          "scale": [1, 1.1, 1],
+          "mesh": 0,
+          "materials": ["Bark"],
+          "colliders": [
+            {
+              "shape": "capsule",
+              "center": [0, 1.5, 0],
+              "radius": 0.25,
+              "height": 3
+            }
+          ]
+        },
+        {
+          "name": "Crown",
+          "parent": 26,
+          "pos": [0, 2, 0],
+          "mesh": 1,
+          "materials": ["Needles"]
+        },
+        {
+          "name": "Pine",
+          "parent": 5,
+          "pos": [43.5, 0, 60],
+          "rot": [0, -0.97190315, 0, 0.23538128],
+          "scale": [1, 1.1999999, 1],
+          "mesh": 0,
+          "materials": ["Bark"],
+          "colliders": [
+            {
+              "shape": "capsule",
+              "center": [0, 1.5, 0],
+              "radius": 0.25,
+              "height": 3
+            }
+          ]
+        },
+        {
+          "name": "Crown",
+          "parent": 28,
+          "pos": [0, 2, 0],
+          "mesh": 1,
+          "materials": ["Needles"]
+        },
+        {
+          "name": "Pine",
+          "parent": 5,
+          "pos": [19, 3.696678, 66],
+          "rot": [0, -0.77276474, 0, 0.6346926],
+          "scale": [1, 0.9, 1],
+          "mesh": 0,
+          "materials": ["Bark"],
+          "colliders": [
+            {
+              "shape": "capsule",
+              "center": [0, 1.5, 0],
+              "radius": 0.25,
+              "height": 3
+            }
+          ]
+        },
+        {
+          "name": "Crown",
+          "parent": 30,
+          "pos": [0, 2, 0],
+          "mesh": 1,
+          "materials": ["Needles"]
+        },
+        {
+          "name": "Pine",
+          "parent": 5,
+          "pos": [23.5, 2.7873488, 66],
+          "rot": [0, -0.4197641, 0, 0.90763325],
+          "mesh": 0,
+          "materials": ["Bark"],
+          "colliders": [
+            {
+              "shape": "capsule",
+              "center": [0, 1.5, 0],
+              "radius": 0.25,
+              "height": 3
+            }
+          ]
+        },
+        {
+          "name": "Crown",
+          "parent": 32,
+          "pos": [0, 2, 0],
+          "mesh": 1,
+          "materials": ["Needles"]
+        },
+        {
+          "name": "Pine",
+          "parent": 5,
+          "pos": [28, 1.7557217, 66],
+          "rot": [0, 0.016813617, 0, 0.9998587],
+          "scale": [1, 1.1, 1],
+          "mesh": 0,
+          "materials": ["Bark"],
+          "colliders": [
+            {
+              "shape": "capsule",
+              "center": [0, 1.5, 0],
+              "radius": 0.25,
+              "height": 3
+            }
+          ]
+        },
+        {
+          "name": "Crown",
+          "parent": 34,
+          "pos": [0, 2, 0],
+          "mesh": 1,
+          "materials": ["Needles"]
+        },
+        {
+          "name": "Pine",
+          "parent": 5,
+          "pos": [32.5, 0.58567226, 66],
+          "rot": [0, 0.4500441, 0, 0.8930064],
+          "scale": [1, 1.1999999, 1],
+          "mesh": 0,
+          "materials": ["Bark"],
+          "colliders": [
+            {
+              "shape": "capsule",
+              "center": [0, 1.5, 0],
+              "radius": 0.25,
+              "height": 3
+            }
+          ]
+        },
+        {
+          "name": "Crown",
+          "parent": 36,
+          "pos": [0, 2, 0],
+          "mesh": 1,
+          "materials": ["Needles"]
+        },
+        {
+          "name": "Pine",
+          "parent": 5,
+          "pos": [37, 0, 66],
+          "rot": [0, 0.79366773, 0, 0.60835147],
+          "scale": [1, 0.9, 1],
+          "mesh": 0,
+          "materials": ["Bark"],
+          "colliders": [
+            {
+              "shape": "capsule",
+              "center": [0, 1.5, 0],
+              "radius": 0.25,
+              "height": 3
+            }
+          ]
+        },
+        {
+          "name": "Crown",
+          "parent": 38,
+          "pos": [0, 2, 0],
+          "mesh": 1,
+          "materials": ["Needles"]
+        },
+        {
+          "name": "Pine",
+          "parent": 5,
+          "pos": [41.5, 0, 66],
+          "rot": [0, 0.9792677, 0, 0.20257038],
+          "mesh": 0,
+          "materials": ["Bark"],
+          "colliders": [
+            {
+              "shape": "capsule",
+              "center": [0, 1.5, 0],
+              "radius": 0.25,
+              "height": 3
+            }
+          ]
+        },
+        {
+          "name": "Crown",
+          "parent": 40,
+          "pos": [0, 2, 0],
+          "mesh": 1,
+          "materials": ["Needles"]
+        },
+        {
+          "name": "Pine",
+          "parent": 5,
+          "pos": [21, 2.9340272, 72],
+          "rot": [0, 0.96988994, 0, -0.2435436],
+          "scale": [1, 1.1, 1],
+          "mesh": 0,
+          "materials": ["Bark"],
+          "colliders": [
+            {
+              "shape": "capsule",
+              "center": [0, 1.5, 0],
+              "radius": 0.25,
+              "height": 3
+            }
+          ]
+        },
+        {
+          "name": "Crown",
+          "parent": 42,
+          "pos": [0, 2, 0],
+          "mesh": 1,
+          "materials": ["Needles"]
+        },
+        {
+          "name": "Pine",
+          "parent": 5,
+          "pos": [25.5, 2.1747153, 72],
+          "rot": [0, 0.76740104, 0, -0.6411674],
+          "scale": [1, 1.1999999, 1],
+          "mesh": 0,
+          "materials": ["Bark"],
+          "colliders": [
+            {
+              "shape": "capsule",
+              "center": [0, 1.5, 0],
+              "radius": 0.25,
+              "height": 3
+            }
+          ]
+        },
+        {
+          "name": "Crown",
+          "parent": 44,
+          "pos": [0, 2, 0],
+          "mesh": 1,
+          "materials": ["Needles"]
+        },
+        {
+          "name": "Pine",
+          "parent": 5,
+          "pos": [30, 1.3754425, 72],
+          "rot": [0, 0.41211763, 0, -0.91113067],
+          "scale": [1, 0.9, 1],
+          "mesh": 0,
+          "materials": ["Bark"],
+          "colliders": [
+            {
+              "shape": "capsule",
+              "center": [0, 1.5, 0],
+              "radius": 0.25,
+              "height": 3
+            }
+          ]
+        },
+        {
+          "name": "Crown",
+          "parent": 46,
+          "pos": [0, 2, 0],
+          "mesh": 1,
+          "materials": ["Needles"]
+        },
+        {
+          "name": "Pine",
+          "parent": 5,
+          "pos": [34.5, 0.48611072, 72],
+          "rot": [0, -0.025219174, 0, -0.99968195],
+          "mesh": 0,
+          "materials": ["Bark"],
+          "colliders": [
+            {
+              "shape": "capsule",
+              "center": [0, 1.5, 0],
+              "radius": 0.25,
+              "height": 3
+            }
+          ]
+        },
+        {
+          "name": "Crown",
+          "parent": 48,
+          "pos": [0, 2, 0],
+          "mesh": 1,
+          "materials": ["Needles"]
+        },
+        {
+          "name": "Pine",
+          "parent": 5,
+          "pos": [39, 0.093737625, 72],
+          "rot": [0, -0.45753557, 0, -0.8891913],
+          "scale": [1, 1.1, 1],
+          "mesh": 0,
+          "materials": ["Bark"],
+          "colliders": [
+            {
+              "shape": "capsule",
+              "center": [0, 1.5, 0],
+              "radius": 0.25,
+              "height": 3
+            }
+          ]
+        },
+        {
+          "name": "Crown",
+          "parent": 50,
+          "pos": [0, 2, 0],
+          "mesh": 1,
+          "materials": ["Needles"]
+        },
+        {
+          "name": "Pine",
+          "parent": 5,
+          "pos": [43.5, 0.011144586, 72],
+          "rot": [0, -0.79875404, 0, -0.6016577],
+          "scale": [1, 1.1999999, 1],
+          "mesh": 0,
+          "materials": ["Bark"],
+          "colliders": [
+            {
+              "shape": "capsule",
+              "center": [0, 1.5, 0],
+              "radius": 0.25,
+              "height": 3
+            }
+          ]
+        },
+        {
+          "name": "Crown",
+          "parent": 52,
+          "pos": [0, 2, 0],
+          "mesh": 1,
+          "materials": ["Needles"]
+        },
+        {
+          "name": "Terrain Chunk 0 0",
+          "parent": 4,
+          "mesh": 2,
+          "materials": ["Grass"],
+          "castShadows": true,
+          "colliders": [
+            {
+              "shape": "mesh",
+              "mesh": 2
+            }
+          ],
+          "surface": "Sand_Solid"
+        },
+        {
+          "name": "Terrain Chunk 1 0",
+          "parent": 4,
+          "mesh": 3,
+          "materials": ["Grass"],
+          "castShadows": true,
+          "colliders": [
+            {
+              "shape": "mesh",
+              "mesh": 3
+            }
+          ],
+          "surface": "Sand_Solid"
+        },
+        {
+          "name": "Terrain Chunk 0 1",
+          "parent": 4,
+          "mesh": 4,
+          "materials": ["Grass"],
+          "castShadows": true,
+          "colliders": [
+            {
+              "shape": "mesh",
+              "mesh": 4
+            }
+          ],
+          "surface": "Sand_Solid"
+        },
+        {
+          "name": "Terrain Chunk 1 1",
+          "parent": 4,
+          "mesh": 5,
+          "materials": ["Grass"],
+          "castShadows": true
+        },
+        {
+          "name": "Terrain Chunk 1 1 Sand_Solid",
+          "parent": 57,
+          "colliders": [
+            {
+              "shape": "mesh",
+              "mesh": 6
+            }
+          ],
+          "surface": "Sand_Solid"
+        },
+        {
+          "name": "Terrain Chunk 1 1 Concrete_Solid",
+          "parent": 57,
+          "colliders": [
+            {
+              "shape": "mesh",
+              "mesh": 7
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

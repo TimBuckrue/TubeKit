@@ -2,6 +2,11 @@
 // item with a TubeKit Round, Magazine, or Firearm is selected, or its prefab is open, each object the template draws is
 // a wire box in its place, colored by what will happen to it, each point is small axes with its name, a magazine shows
 // its top round and the line of its stack, and a round the box of its live round. Shown or hidden per user.
+//
+// With the template's item sheet in the project (docs\ITEM_SHEET.md) the template's real model is drawn too, before the
+// camera draws, with the sheet's pictures of the game's textures: an object the template still draws dimmed, one a node
+// of the author's replaces see-through green, and one that is hidden faint gray (ItemDraw.Of). The wire boxes then stay
+// as a faint outline of each state. Nothing of it is selectable, saved in the scene, or exported.
 using System;
 using System.Collections.Generic;
 using UnityEditor;
@@ -26,7 +31,7 @@ namespace TubeKit.Unity.Editor
     internal static class TemplateGhost
     {
         const string ShownKey = "TubeKit.ShowTemplate";
-        internal const string Legend = "Draws the template's sheet behind the model: green where a node of yours replaces it, gray where it is hidden, and orange where the template is still drawn.";
+        internal const string Legend = "Draws the template's sheet behind the model: green where a node of yours replaces it, gray where it is hidden, and orange where the template is still drawn. With the template's item sheet, its real model is drawn too.";
 
         static readonly Color Replaced = new Color(0.3f, 0.85f, 0.45f);
         static readonly Color Hidden = new Color(0.62f, 0.62f, 0.62f, 0.55f);
@@ -39,6 +44,73 @@ namespace TubeKit.Unity.Editor
         {
             SceneView.duringSceneGui -= OnScene;
             SceneView.duringSceneGui += OnScene;
+            SceneView.beforeSceneGui -= BeforeScene;
+            SceneView.beforeSceneGui += BeforeScene;
+        }
+
+        /// <summary>The template's item sheet, when the project has one: the real model is drawn from it.</summary>
+        internal static ItemSheet RealSheet(Component kind)
+        {
+            string template = kind != null ? TemplateSheets.TemplateOf(kind) : null;
+            return string.IsNullOrWhiteSpace(template) ? null : Ui.Try(() => ItemSheets.Get(template), null);
+        }
+
+        /// <summary>
+        /// The template's real model as it is drawn: each renderer that is switched on in the prefab, its place in the
+        /// item's root frame (moved where a gun's points move its object, as the wire boxes are), and its look by its
+        /// object's state. The states come from the template sheet when there is one, else every object is still drawn.
+        /// </summary>
+        internal static List<KeyValuePair<int, KeyValuePair<Matrix4x4, GhostState>>> RealModel(Component kind, ItemSheet real, TemplateSheet sheet)
+        {
+            var list = new List<KeyValuePair<int, KeyValuePair<Matrix4x4, GhostState>>>();
+            if (kind == null || real == null) return list;
+            var states = sheet != null ? States(kind, sheet) : new Dictionary<string, GhostState>();
+            var gun = kind as TubeKitFirearm;
+            var itemPoints = gun != null && sheet != null ? TemplatePlaces.ItemPoints(gun) : null;
+            var moved = itemPoints != null ? TemplatePlaces.Move(sheet, itemPoints, TemplatePlaces.Pivots(gun, sheet)) : null;
+            for (int i = 0; i < real.Renderers.Count; i++)
+            {
+                var r = real.Renderers[i];
+                if (!r.Enabled || !ItemDraw.Active(real, r.Object)) continue;
+                var o = sheet != null ? sheet.ObjectAt(r.Path) : null;
+                Matrix4x4 place;
+                if (o != null && moved != null && moved.Objects.TryGetValue(o.Path, out var at))
+                    place = Matrix4x4.TRS(at.Pos, at.Rot, o.Scale != null ? SheetMath.V(o.Scale) : Vector3.one);
+                else place = o != null ? SheetMath.Place(o) : ItemSheets.Place(real, r);
+                var st = states.TryGetValue(r.Path, out var s) ? s : GhostState.Drawn;
+                list.Add(new KeyValuePair<int, KeyValuePair<Matrix4x4, GhostState>>(i, new KeyValuePair<Matrix4x4, GhostState>(place, st)));
+            }
+            return list;
+        }
+
+        /// <summary>Before the camera draws: the template's real model, lit as the scene, when its item sheet is there.</summary>
+        static void BeforeScene(SceneView sv)
+        {
+            if (!Shown || Event.current == null || Event.current.type != EventType.Repaint) return;
+            try
+            {
+                var kind = Target();
+                if (kind == null || sv == null || sv.camera == null) return;
+                if (!StageUtility.IsGameObjectRenderedByCamera(kind.gameObject, sv.camera)) return;
+                var real = RealSheet(kind);
+                if (real == null) return;
+                var sheet = TemplateSheets.Get(TemplateSheets.TemplateOf(kind), TemplateSheets.KindOf(kind));
+                var root = kind.transform;
+                var rootM = Matrix4x4.TRS(root.position, root.rotation, Vector3.one);
+                var pulled = PartPreview.TemplateFor(kind);      // the trigger where the hand tool's trigger state puts it
+                foreach (var kv in RealModel(kind, real, sheet))
+                {
+                    string path = real.Renderers[kv.Key].Path;
+                    if (RoundPreview.Moves(kind, path)) continue;      // Preview Rounds draws it where the game moves it
+                    var place = pulled != null && pulled.TryGetValue(path, out var move) ? move * kv.Value.Key : kv.Value.Key;
+                    ItemDraw.Draw(real, kv.Key, rootM * place, ItemDraw.Of(kv.Value.Value), sv.camera);
+                }
+            }
+            catch (Exception e)
+            {
+                // a drawing never breaks the Scene view
+                Debug.LogException(e);
+            }
         }
 
         /// <summary>Shown in the Scene view: kept per user, on by default.</summary>
@@ -250,11 +322,18 @@ namespace TubeKit.Unity.Editor
             var sheetAction = sheet.Point("action");
             bool ownLayout = itemPoints != null && sheetAction != null && itemPoints.TryGetValue("action", out var act)
                              && (act.Pos - SheetMath.V(sheetAction.Pos)).magnitude > 0.005f;
-            Matrix4x4 PlaceOf(TemplateSheetObject o) =>
-                moved != null && moved.Objects.TryGetValue(o.Path, out var at)
+            var pulled = PartPreview.TemplateFor(kind);
+            Matrix4x4 PlaceOf(TemplateSheetObject o)
+            {
+                var place = moved != null && moved.Objects.TryGetValue(o.Path, out var at)
                     ? Matrix4x4.TRS(at.Pos, at.Rot, o.Scale != null ? SheetMath.V(o.Scale) : Vector3.one)
                     : SheetMath.Place(o);
+                // the trigger where the hand tool's trigger state puts it
+                return pulled != null && pulled.TryGetValue(o.Path, out var move) ? move * place : place;
+            }
             var labels = new List<Label>();
+            // the real model drawn from the item sheet: the boxes stay as a faint outline of each state
+            float boxes = RealSheet(kind) != null ? 0.35f : 1f;
             var oldMatrix = Handles.matrix;
             var oldColor = Handles.color;
             var oldZ = Handles.zTest;
@@ -264,10 +343,10 @@ namespace TubeKit.Unity.Editor
                 foreach (var pass in new[] { CompareFunction.LessEqual, CompareFunction.Greater })
                 {
                     Handles.zTest = pass;
-                    float a = pass == CompareFunction.LessEqual ? 1f : 0.3f;
+                    float a = (pass == CompareFunction.LessEqual ? 1f : 0.3f) * boxes;
                     foreach (var o in sheet.Objects)
                     {
-                        if (!o.Drawn || o.Box == null) continue;
+                        if (!o.Drawn || o.Box == null || RoundPreview.Moves(kind, o.Path)) continue;
                         var st = states.TryGetValue(o.Path, out var s) ? s : GhostState.Drawn;
                         var c = ColorOf(st);
                         bool faint = ownLayout && st == GhostState.Hidden && !moved.Moved.Contains(o.Path);

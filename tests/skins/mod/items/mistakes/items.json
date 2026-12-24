@@ -1,0 +1,104 @@
+{
+  "format": "tubekit.items",
+  "version": 8,
+  "minReader": 1,
+  "producer": "make_package.py",
+  "source": "made up for TubeKit's in-game skin tests: each kind of mistake",
+  "items": [],
+  "skins": [
+    {
+      "id": "MissingFile",
+      "name": "Missing File",
+      "items": [
+        "Modern1911"
+      ],
+      "materials": [
+        {
+          "material": "Modern1911",
+          "base": "tex/none.f45t"
+        }
+      ]
+    },
+    {
+      "id": "NoSuchItem",
+      "name": "No Such Item",
+      "items": [
+        "NotAGameItem_TubeKitTest"
+      ],
+      "materials": [
+        {
+          "material": "Anything",
+          "color": [
+            1,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "NoSuchMaterial",
+      "name": "No Such Material",
+      "items": [
+        "Modern1911"
+      ],
+      "materials": [
+        {
+          "material": "NotAMaterial_TubeKitTest",
+          "color": [
+            1,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "OtherShader",
+      "name": "Other Shader",
+      "items": [
+        "Reflex_MicroT2"
+      ],
+      "materials": [
+        {
+          "material": "A_T2_Sight_Lens",
+          "color": [
+            1,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "StillLoads",
+      "name": "Still Loads",
+      "items": [
+        "Modern1911"
+      ],
+      "materials": [
+        {
+          "material": "Modern1911",
+          "color": [
+            0.3,
+            0.9,
+            0.3
+          ]
+        }
+      ]
+    },
+    {
+      "id": "TintOnlyNoBase",
+      "name": "Tint Only No Base",
+      "items": [
+        "Modern1911"
+      ],
+      "materials": [
+        {
+          "material": "Modern1911_EmissiveSights",
+          "base": "tex/paint.f45t"
+        }
+      ]
+    }
+  ]
+}

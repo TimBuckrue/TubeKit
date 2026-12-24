@@ -1,0 +1,29 @@
+{
+ "format": "tubekit.items",
+ "version": 9,
+ "producer": "make_package_joins",
+ "source": "TubeKit's level test",
+ "materials": [
+  {
+   "id": "Ground",
+   "color": [
+    0.42,
+    0.45,
+    0.38
+   ],
+   "roughness": 0.95
+  },
+  {
+   "id": "Spark",
+   "color": [
+    1.0,
+    0.6,
+    0.2,
+    1.0
+   ],
+   "blend": "additive",
+   "particle": {}
+  }
+ ],
+ "items": []
+}

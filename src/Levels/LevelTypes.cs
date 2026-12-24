@@ -15,21 +15,25 @@ namespace TubeKit
 
     /// <summary>
     /// A level's sound: the gunshot tail, the reverb, and the ambience. The names are the game's own classes, such as
-    /// "OutsideForest", "Forest", and "Forest1". Null leaves the base scene's.
+    /// "OutsideForest", "Forest", and "Forest1". Null is TubeKit's default: tail "OutsideOpen", no reverb, no ambience.
     /// </summary>
     public sealed class LevelSound
     {
-        /// <summary>The tail after a gunshot, such as "OutsideForest". Null leaves the base scene's.</summary>
+        /// <summary>The tail after a gunshot, such as "OutsideForest". Null is TubeKit's default, "OutsideOpen".</summary>
         public string Tail { get; set; }
 
-        /// <summary>The reverb, such as "Forest". Null leaves the base scene's.</summary>
+        /// <summary>The reverb, such as "Forest". Null is TubeKit's default, "None".</summary>
         public string Reverb { get; set; }
 
-        /// <summary>The game's ambience, such as "Forest1", or "None" for silence (a mod that plays its own). Null leaves the base scene's.</summary>
+        /// <summary>The game's ambience, such as "Forest1", or "None" for silence (a mod that plays its own). Null is TubeKit's default, "None".</summary>
         public string Ambience { get; set; }
     }
 
-    /// <summary>A new sandbox level. Fill it in and pass it to <see cref="ModLevels.Add"/>.</summary>
+    /// <summary>
+    /// A new sandbox level. Fill it in and pass it to <see cref="ModLevels.Add"/>. A level starts empty, with the game's
+    /// player, VendO, and systems: a light blue sky, a neutral gray ambient light, and TubeKit's sound until the level
+    /// sets its own.
+    /// </summary>
     public sealed class LevelDefinition
     {
         /// <summary>The mod's own ID for the level, such as "RailKit_Range". Letters, digits, and underscores.</summary>
@@ -58,8 +62,10 @@ namespace TubeKit
 
         /// <summary>
         /// Top-level objects of the base scene to switch off before they start, by name. Null means TubeKit's list for the
-        /// base scene: its walls, lights, decoration, targets, navigation mesh, ground, and exit terminal. The player, the
-        /// game's managers, the scene settings, the sound zones, and the VendO always stay.
+        /// base scene: its walls, lights, decoration, targets, navigation mesh, ground, and exit terminal, and any other
+        /// top-level object with something to draw or touch that the list does not know. The player, the game's
+        /// managers, the scene settings, the sound zones, and the VendO always stay. With a list of the mod's own, only
+        /// what it names goes off.
         /// </summary>
         public IList<string> StripRoots { get; set; }
 
@@ -92,19 +98,27 @@ namespace TubeKit
         public Action<LevelHandle> OnLeaving { get; set; }
 
         /// <summary>
-        /// Vault scenes saved in the level belong to it, not to the base scene. Default true. A save then names the level's
-        /// own scene ID and loads only with the mod.
+        /// Vault scenes saved in the level belong to it. Default true. A save then names the level's own scene ID and loads
+        /// only with the mod. Off: saves are filed under the scene the base scene's own data names, which in game build
+        /// v200599 is Proving Grounds, not the Indoor Range.
         /// </summary>
         public bool OwnVaultScenes { get; set; } = true;
 
         /// <summary>Adds "Return To Hub" to the pause menu, as the game's outdoor levels have. Default true.</summary>
         public bool ReturnToHubButton { get; set; } = true;
 
-        /// <summary>The head camera's far clip in meters. 0 leaves the base scene's.</summary>
+        /// <summary>The head camera's far clip in meters. 0 keeps the game's.</summary>
         public float DrawDistance { get; set; }
 
-        /// <summary>The level's sound. Null leaves the base scene's.</summary>
+        /// <summary>The level's sound. Null is TubeKit's default: tail "OutsideOpen", no reverb, no ambience.</summary>
         public LevelSound Sound { get; set; }
+
+        /// <summary>
+        /// Builds where enemies can walk, from the colliders under <see cref="LevelBuildContext.Root"/>, after the Build
+        /// routine and while the view is still black. The game's enemies and the VendO's Sosig spawner need it. Default
+        /// true. Triggers, mesh colliders whose mesh cannot be read, and colliders outside the root are left out.
+        /// </summary>
+        public bool Navigation { get; set; } = true;
 
         /// <summary>A full content ID to use instead of the one made from the mod's content module. Keep it between releases.</summary>
         public string ContentId { get; set; }
@@ -114,6 +128,21 @@ namespace TubeKit
         /// level by it: keep it between releases.
         /// </summary>
         public string SceneGuid { get; set; }
+
+        /// <summary>the package's level this definition was made from (ModLevels.AddPackage), or null for a level built in code</summary>
+        internal Backend.LvlLevel PackageLevel;
+
+        /// <summary>items.json beside the package's level, or null</summary>
+        internal Backend.PkgDoc PackageItems;
+
+        /// <summary>the item package's folder, or null: the level features read their own files from it (LevelContext.ReadFiles)</summary>
+        internal string PackageFolder;
+
+        /// <summary>
+        /// false for a level a feature builds elsewhere and lists itself, such as a shooting course (built on its stage of
+        /// the Dynamic Shooting scene, listed in that scene's course picker): it is never in the Hub's sandbox panel
+        /// </summary>
+        internal bool ListedInHub = true;
     }
 
     /// <summary>A level the mod added.</summary>

@@ -52,6 +52,27 @@ namespace TubeKit.Backend
 
         internal const string SandboxModeRef = "extref://footlong.base/GameMode/Sandbox";
 
+        // ---- what a level has when it sets none: TubeKit's defaults, never what the Indoor Range leaves behind
+
+        /// <summary>the sky of a level that sets none: a light blue, the starter level's (sRGB)</summary>
+        internal static readonly float[] DefaultSky = { 0.45f, 0.62f, 0.85f, 1f };
+
+        /// <summary>the ambient light of a level that sets none: a neutral gray (sRGB), intensity 1</summary>
+        internal static readonly float[] DefaultAmbient = { 0.5f, 0.5f, 0.5f, 1f };
+        internal const float DefaultAmbientIntensity = 1f;
+
+        /// <summary>the gunshot tail of a level that sets none: the game's open outdoor tail</summary>
+        internal const string DefaultTail = "OutsideOpen";
+
+        /// <summary>the reverb of a level that sets none: none</summary>
+        internal const string DefaultReverb = "None";
+
+        /// <summary>the ambience of a level that sets none: silence</summary>
+        internal const string DefaultAmbience = "None";
+
+        /// <summary>the sound class a level asked for, or the default when it gave none (null or empty)</summary>
+        internal static string SoundOr(string asked, string fallback) => string.IsNullOrEmpty(asked) ? fallback : asked;
+
         /// <summary>the default scene ID of a level: the MD5 of its content ID (UTF-8), as 32 lower-case hex digits</summary>
         internal static string MakeSceneGuid(string contentId)
         {

@@ -121,6 +121,7 @@ namespace TubeKit.Backend
                     t.localRotation = Norm(n.Rotation);
                     t.localScale = n.Scale;
                     if (n.Mesh != null) AddRenderer(kv.Value, n.Mesh, n.Materials, n.CastShadows, spec.Name + "/" + n.Name, log);
+                    else if (n.GamePart != null) GameParts.Put(kv.Value, n.GamePart, live, log);
                 }
                 int vi = 0;
                 foreach (var v in spec.Visuals ?? new List<ItemVisual>())
@@ -287,6 +288,8 @@ namespace TubeKit.Backend
                 var thr = root.AddComponent<Throwable>();
                 thr.distantGrabbable = grab != null && grab.DistanceGrab;
                 thr.canDistantGrabWhileKinematic = grab != null && grab.DistanceGrabWhileKinematic;
+                // it lands, holsters, and unholsters as the game item its first grab point copies (ItemImpacts)
+                ItemImpacts.FromDonor(mod, spec, thr);
                 state.Interactable = inter;
             }
 

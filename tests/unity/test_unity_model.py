@@ -379,7 +379,8 @@ class ModelHarness(unittest.TestCase):
         mod = os.path.join(ROOT, "tests", "templates", "mod", "items")
         files = [os.path.join(mod, "items.json"), os.path.join(mod, "own", "items.json"), os.path.join(mod, "format4", "items.json")]
         results = self.run_tool("templates", *files)[:-1]
-        self.assertEqual([(r["version"], r["minReader"]) for r in results], [(2, 1), (2, 2), (4, 1)])
+        # format4's package holds a gun with format 8's hands, so it is version 8 with minReader 1
+        self.assertEqual([(r["version"], r["minReader"]) for r in results], [(2, 1), (2, 2), (8, 1)])
         for r in results:
             with self.subTest(r["file"]):
                 self.assertIsNone(r["error"])

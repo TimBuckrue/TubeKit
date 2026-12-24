@@ -1,0 +1,10 @@
+{
+ "error": null,
+ "levels": [
+  "Sandbox"
+ ],
+ "skipped": [],
+ "warnings": [
+  "Sandbox: spawns[0]: a course target belongs in a course, and this level has none, so it is left out."
+ ]
+}

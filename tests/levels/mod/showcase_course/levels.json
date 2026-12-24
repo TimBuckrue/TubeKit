@@ -1,0 +1,598 @@
+{
+  "format": "tubekit.levels",
+  "version": 2,
+  "minReader": 2,
+  "producer": "TubeKit for Unity 1.2.0",
+  "levels": [
+    {
+      "id": "ShowcaseCourse",
+      "name": "Training Yard Bay",
+      "description": "The training yard's shooting bay as a course: two papers, a no-shoot, a popper that starts a runner, and a target on a rail.",
+      "picture": "levels/ShowcaseCourse.png",
+      "spawn": {
+        "pos": [0, 0.1, 0],
+        "rot": [0, 0, 0, 1]
+      },
+      "drawDistance": 1000,
+      "sky": {
+        "color": [0.56, 0.63, 0.76]
+      },
+      "ambient": {
+        "color": [0.34, 0.36, 0.43],
+        "intensity": 1
+      },
+      "fog": {
+        "color": [0.75, 0.8, 0.85],
+        "density": 0
+      },
+      "surface": "Concrete_Solid",
+      "motions": [
+        {
+          "node": 25,
+          "length": 5,
+          "plays": "pingPong",
+          "tracks": [
+            {
+              "node": 25,
+              "pos": [[0, -4.4, 1.8, 21], [5, 4.4, 1.8, 21]]
+            }
+          ],
+          "sweep": [-4.6499996, 0.89999986, 20.985, 4.6499996, 1.5, 21.015]
+        }
+      ],
+      "lighting": {
+        "lightmaps": {
+          "maps": [
+            {
+              "color": "light/ShowcaseCourse_lightmap0.f45t"
+            },
+            {
+              "color": "light/ShowcaseCourse_lightmap1.f45t"
+            }
+          ]
+        },
+        "probes": {
+          "file": "light/ShowcaseCourse_probes.bin",
+          "count": 117
+        }
+      },
+      "spawns": [
+        {
+          "kind": "courseTarget",
+          "pos": [-2.4, 1.3, 9],
+          "rot": [0, 1, 0, -4.371139E-08],
+          "type": "paper"
+        },
+        {
+          "kind": "courseTarget",
+          "pos": [0, 1.3, 10],
+          "rot": [0, 1, 0, -4.371139E-08],
+          "type": "noShoot"
+        },
+        {
+          "kind": "courseTarget",
+          "pos": [2.4, 1.3, 9],
+          "rot": [0, 1, 0, -4.371139E-08],
+          "type": "paper"
+        },
+        {
+          "kind": "courseTarget",
+          "pos": [-1.6, 0, 14],
+          "rot": [0, 1, 0, -4.371139E-08],
+          "type": "steel",
+          "send": "popper down"
+        },
+        {
+          "kind": "courseTarget",
+          "pos": [2, 1.3, 15],
+          "rot": [0, 1, 0, -4.371139E-08],
+          "type": "animated",
+          "on": "popper down"
+        }
+      ],
+      "course": {
+        "pack": "TubeKit Showcase",
+        "medals": [1750, 2620, 3500],
+        "start": {
+          "pos": [0, 0.1, 0]
+        },
+        "stops": [
+          {
+            "pos": [1.6, 1, 1.2]
+          }
+        ],
+        "areas": [
+          {
+            "pos": [0, 1.6, 0],
+            "size": [3, 3, 3]
+          }
+        ]
+      },
+      "nodes": [
+        {
+          "name": "Sun",
+          "pos": [0, 20, 0],
+          "rot": [0.1743127, 0.39926377, -0.07760902, 0.89676106]
+        },
+        {
+          "name": "Bay"
+        },
+        {
+          "name": "Bay Floor",
+          "parent": 1,
+          "pos": [0, -0.05, 0],
+          "mesh": 0,
+          "materials": ["Concrete"],
+          "colliders": [
+            {
+              "shape": "box",
+              "size": [12, 0.3, 8]
+            }
+          ],
+          "lightmap": {
+            "index": 1,
+            "scaleOffset": [0.5486723, 0.5450781, -0.00019012624, -0.00017608632]
+          }
+        },
+        {
+          "name": "Bench Top",
+          "parent": 1,
+          "pos": [0, 0.85, 1.2],
+          "mesh": 1,
+          "materials": ["Planks"],
+          "colliders": [
+            {
+              "shape": "box",
+              "size": [8, 0.099999964, 0.8]
+            }
+          ],
+          "surface": "WoodSpruce_48mm",
+          "lightmap": {
+            "index": 0,
+            "scaleOffset": [0.22833252, 0.23356332, 0.7666862, 0.0010407683]
+          }
+        },
+        {
+          "name": "Bench Leg",
+          "parent": 1,
+          "pos": [-3.8, 0.45, 0.9],
+          "mesh": 2,
+          "materials": ["Dark Metal"],
+          "colliders": [
+            {
+              "shape": "box",
+              "size": [0.08, 0.7, 0.08]
+            }
+          ],
+          "lightmap": {
+            "index": 0,
+            "scaleOffset": [0.01574707, 0.016742753, 0.93548536, 0.740169]
+          }
+        },
+        {
+          "name": "Bench Leg",
+          "parent": 1,
+          "pos": [-3.8, 0.45, 1.5],
+          "mesh": 2,
+          "materials": ["Dark Metal"],
+          "colliders": [
+            {
+              "shape": "box",
+              "size": [0.08, 0.7, 0.08]
+            }
+          ],
+          "lightmap": {
+            "index": 0,
+            "scaleOffset": [0.01574707, 0.016742753, 0.91986036, 0.111262724]
+          }
+        },
+        {
+          "name": "Bench Leg",
+          "parent": 1,
+          "pos": [3.8, 0.45, 0.9],
+          "mesh": 2,
+          "materials": ["Dark Metal"],
+          "colliders": [
+            {
+              "shape": "box",
+              "size": [0.08, 0.7, 0.08]
+            }
+          ],
+          "lightmap": {
+            "index": 0,
+            "scaleOffset": [0.01574707, 0.016742753, 0.95892286, 0.3456377]
+          }
+        },
+        {
+          "name": "Bench Leg",
+          "parent": 1,
+          "pos": [3.8, 0.45, 1.5],
+          "mesh": 2,
+          "materials": ["Dark Metal"],
+          "colliders": [
+            {
+              "shape": "box",
+              "size": [0.08, 0.7, 0.08]
+            }
+          ],
+          "lightmap": {
+            "index": 0,
+            "scaleOffset": [0.01574707, 0.016742753, 0.7675166, 0.677669]
+          }
+        },
+        {
+          "name": "Canopy Post",
+          "parent": 1,
+          "pos": [-5.8, 1.55, -3.8],
+          "mesh": 3,
+          "materials": ["Dark Metal"],
+          "colliders": [
+            {
+              "shape": "box",
+              "size": [0.2, 2.9, 0.2]
+            }
+          ],
+          "surface": "MildSteel_10mm",
+          "lightmap": {
+            "index": 0,
+            "scaleOffset": [0.07086182, 0.07265472, 0.8102701, 0.70479435]
+          }
+        },
+        {
+          "name": "Canopy Post",
+          "parent": 1,
+          "pos": [-5.8, 1.55, 2.6],
+          "mesh": 3,
+          "materials": ["Dark Metal"],
+          "colliders": [
+            {
+              "shape": "box",
+              "size": [0.2, 2.9, 0.2]
+            }
+          ],
+          "surface": "MildSteel_10mm",
+          "lightmap": {
+            "index": 0,
+            "scaleOffset": [0.07086182, 0.07265472, 0.8141763, 0.38838807]
+          }
+        },
+        {
+          "name": "Canopy Post",
+          "parent": 1,
+          "pos": [5.8, 1.55, -3.8],
+          "mesh": 3,
+          "materials": ["Dark Metal"],
+          "colliders": [
+            {
+              "shape": "box",
+              "size": [0.2, 2.9, 0.2]
+            }
+          ],
+          "surface": "MildSteel_10mm",
+          "lightmap": {
+            "index": 0,
+            "scaleOffset": [0.07086182, 0.07265472, 0.9157388, 0.23213807]
+          }
+        },
+        {
+          "name": "Canopy Post",
+          "parent": 1,
+          "pos": [5.8, 1.55, 2.6],
+          "mesh": 3,
+          "materials": ["Dark Metal"],
+          "colliders": [
+            {
+              "shape": "box",
+              "size": [0.2, 2.9, 0.2]
+            }
+          ],
+          "surface": "MildSteel_10mm",
+          "lightmap": {
+            "index": 0,
+            "scaleOffset": [0.07086182, 0.07265472, 0.8571451, 0.54073185]
+          }
+        },
+        {
+          "name": "Canopy",
+          "parent": 1,
+          "pos": [0, 3.075, -0.5999999],
+          "mesh": 4,
+          "materials": ["Roofing"],
+          "colliders": [
+            {
+              "shape": "box",
+              "size": [12.4, 0.1500001, 7.2]
+            }
+          ],
+          "surface": "MildSteel_5mm",
+          "lightmap": {
+            "index": 1,
+            "scaleOffset": [0.4754898, 0.47184944, 0.38290826, 0.00010996312]
+          }
+        },
+        {
+          "name": "Baffle West",
+          "parent": 1,
+          "pos": [-6.1, 1.1999999, 2],
+          "mesh": 5,
+          "materials": ["Planks"],
+          "colliders": [
+            {
+              "shape": "box",
+              "size": [0.19999981, 2.2, 12]
+            }
+          ],
+          "surface": "WoodSpruce_96mm",
+          "lightmap": {
+            "index": 1,
+            "scaleOffset": [0.35430908, 0.35629445, 0.4458816, 0.6685301]
+          }
+        },
+        {
+          "name": "Baffle East",
+          "parent": 1,
+          "pos": [6.1, 1.1999999, 2],
+          "mesh": 5,
+          "materials": ["Planks"],
+          "colliders": [
+            {
+              "shape": "box",
+              "size": [0.19999981, 2.2, 12]
+            }
+          ],
+          "surface": "WoodSpruce_96mm",
+          "lightmap": {
+            "index": 1,
+            "scaleOffset": [0.35430908, 0.35629445, 0.5865066, 0.49274886]
+          }
+        },
+        {
+          "name": "Bay Lamp Shade",
+          "parent": 1,
+          "pos": [-3, 2.95, -0.2],
+          "mesh": 6,
+          "materials": ["Lamp Glow"],
+          "lightmap": {
+            "index": 0,
+            "scaleOffset": [0.02271688, 0.019727945, 0.8338956, 0.7635948]
+          }
+        },
+        {
+          "name": "Bay Lamp West",
+          "parent": 1,
+          "pos": [-3, 2.75, -0.2]
+        },
+        {
+          "name": "Bay Lamp Shade",
+          "parent": 1,
+          "pos": [3, 2.95, -0.2],
+          "mesh": 6,
+          "materials": ["Lamp Glow"],
+          "lightmap": {
+            "index": 0,
+            "scaleOffset": [0.02271688, 0.019727945, 0.8495206, 0.4510948]
+          }
+        },
+        {
+          "name": "Bay Lamp East",
+          "parent": 1,
+          "pos": [3, 2.75, -0.2]
+        },
+        {
+          "name": "Lane 1",
+          "parent": 1,
+          "pos": [-2.5, 0.1, 2.5],
+          "rot": [0.7071068, 0, 0, 0.7071068],
+          "mesh": 7,
+          "materials": ["decal:Lane 1"]
+        },
+        {
+          "name": "Lane 2",
+          "parent": 1,
+          "pos": [0, 0.1, 2.5],
+          "rot": [0.7071068, 0, 0, 0.7071068],
+          "mesh": 8,
+          "materials": ["decal:Lane 2"]
+        },
+        {
+          "name": "Lane 3",
+          "parent": 1,
+          "pos": [2.5, 0.1, 2.5],
+          "rot": [0.7071068, 0, 0, 0.7071068],
+          "mesh": 9,
+          "materials": ["decal:Lane 3"]
+        },
+        {
+          "name": "Rail Post",
+          "parent": 1,
+          "pos": [-5.2, 0.95, 21],
+          "mesh": 10,
+          "materials": ["Dark Metal"],
+          "colliders": [
+            {
+              "shape": "box",
+              "size": [0.1, 1.9, 0.1]
+            }
+          ],
+          "surface": "MildSteel_10mm",
+          "lightmap": {
+            "index": 0,
+            "scaleOffset": [0.04724121, 0.058674786, 0.7673936, 0.51734895]
+          }
+        },
+        {
+          "name": "Rail Post",
+          "parent": 1,
+          "pos": [5.2, 0.95, 21],
+          "mesh": 10,
+          "materials": ["Dark Metal"],
+          "colliders": [
+            {
+              "shape": "box",
+              "size": [0.1, 1.9, 0.1]
+            }
+          ],
+          "surface": "MildSteel_10mm",
+          "lightmap": {
+            "index": 0,
+            "scaleOffset": [0.04724121, 0.058674786, 0.8142686, 0.23609893]
+          }
+        },
+        {
+          "name": "Rail",
+          "parent": 1,
+          "pos": [0, 1.86, 21],
+          "mesh": 11,
+          "materials": ["Steel"],
+          "colliders": [
+            {
+              "shape": "box",
+              "size": [10.5, 0.08, 0.08]
+            }
+          ],
+          "surface": "MildSteel_10mm",
+          "lightmap": {
+            "index": 0,
+            "scaleOffset": [0.22439575, 0.24078777, 0.25498283, 0.9658563]
+          }
+        },
+        {
+          "name": "Rail Target",
+          "parent": 1,
+          "pos": [-4.4, 1.8, 21]
+        },
+        {
+          "name": "Rail Hanger",
+          "parent": 25,
+          "pos": [0, -0.15, 0],
+          "mesh": 12,
+          "materials": ["Dark Metal"]
+        },
+        {
+          "name": "Rail Target Board",
+          "parent": 25,
+          "pos": [0, -0.6, 0],
+          "mesh": 13,
+          "materials": ["Target Face"],
+          "colliders": [
+            {
+              "shape": "box",
+              "size": [0.5, 0.6, 0.03]
+            }
+          ],
+          "surface": "Target_Cardboard"
+        },
+        {
+          "name": "Backstop",
+          "parent": 1,
+          "pos": [0, 1.75, 28.2],
+          "mesh": 14,
+          "materials": ["Planks"],
+          "colliders": [
+            {
+              "shape": "box",
+              "size": [13, 3.5, 0.39999962]
+            }
+          ],
+          "surface": "WoodSpruce_500mm",
+          "lightmap": {
+            "index": 1,
+            "scaleOffset": [0.38580322, 0.38719118, 0.05122733, 0.65669066]
+          }
+        },
+        {
+          "name": "Backstop Cap",
+          "parent": 1,
+          "pos": [0, 3.575, 28.2],
+          "mesh": 15,
+          "materials": ["Dark Metal"],
+          "colliders": [
+            {
+              "shape": "box",
+              "size": [13.2, 0.1500001, 0.6000004]
+            }
+          ],
+          "lightmap": {
+            "index": 1,
+            "scaleOffset": [0.35430908, 0.37841985, 0.5552566, 0.8403187]
+          }
+        },
+        {
+          "name": "Range Floor",
+          "parent": 1,
+          "pos": [0, -0.15, 16.25],
+          "mesh": 16,
+          "materials": ["Concrete"],
+          "colliders": [
+            {
+              "shape": "box",
+              "size": [12.8, 0.3, 24.5]
+            }
+          ],
+          "lightmap": {
+            "index": 0,
+            "scaleOffset": [0.85275847, 0.85124624, -0.0013779628, -0.0013720556]
+          }
+        },
+        {
+          "name": "Side Wall West",
+          "parent": 1,
+          "pos": [-6.3, 0.65, 18.25],
+          "mesh": 17,
+          "materials": ["Planks"],
+          "colliders": [
+            {
+              "shape": "box",
+              "size": [0.20000029, 1.3, 20.5]
+            }
+          ],
+          "surface": "WoodSpruce_96mm",
+          "lightmap": {
+            "index": 1,
+            "scaleOffset": [0.57476807, 0.5941089, 0.0036141872, 0.5504136]
+          }
+        },
+        {
+          "name": "Side Wall East",
+          "parent": 1,
+          "pos": [6.3, 0.65, 18.25],
+          "mesh": 17,
+          "materials": ["Planks"],
+          "colliders": [
+            {
+              "shape": "box",
+              "size": [0.20000029, 1.3, 20.5]
+            }
+          ],
+          "surface": "WoodSpruce_96mm",
+          "lightmap": {
+            "index": 0,
+            "scaleOffset": [0.57476807, 0.5941089, -0.00029206276, 0.85119486]
+          }
+        },
+        {
+          "name": "Back Wall",
+          "parent": 1,
+          "pos": [0, 1.1999999, -4.1],
+          "mesh": 18,
+          "materials": ["Planks"],
+          "colliders": [
+            {
+              "shape": "box",
+              "size": [12.4, 2.2, 0.19999981]
+            }
+          ],
+          "surface": "WoodSpruce_96mm",
+          "lightmap": {
+            "index": 0,
+            "scaleOffset": [0.36611939, 0.36763796, 0.5864605, 0.828642]
+          }
+        },
+        {
+          "name": "Course Area",
+          "pos": [0, 0.1, 0]
+        }
+      ]
+    }
+  ]
+}

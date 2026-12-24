@@ -1,0 +1,84 @@
+{
+  "format": "tubekit.items",
+  "version": 8,
+  "minReader": 8,
+  "producer": "make_format8.py",
+  "source": "Rail Kit 1.0.0 by yourname",
+  "materials": [
+    {
+      "id": "Prop_Body",
+      "color": [
+        0.55,
+        0.42,
+        0.3
+      ],
+      "roughness": 0.7
+    }
+  ],
+  "items": [
+    {
+      "id": "Prop",
+      "kind": "prop",
+      "name": "Prop",
+      "mass": 0.6,
+      "nodes": [
+        {
+          "name": "Body",
+          "pos": [
+            0,
+            0.04,
+            0
+          ],
+          "scale": [
+            0.12,
+            0.08,
+            0.18
+          ],
+          "primitive": "cube",
+          "materials": [
+            "Prop_Body"
+          ],
+          "colliders": [
+            {
+              "shape": "box",
+              "size": [
+                1,
+                1,
+                1
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Game Part",
+          "pos": [
+            0,
+            0.08,
+            0
+          ],
+          "gamePart": {
+            "item": "G17Gen3",
+            "part": "G17Gen3_Slide"
+          }
+        }
+      ],
+      "grab": {
+        "points": [
+          {
+            "name": "Grip",
+            "node": "Body",
+            "copyFrom": "LootItem_JuiceGlass"
+          }
+        ]
+      },
+      "vendo": {
+        "name": "Prop",
+        "type": "misc",
+        "folders": [
+          "game:ToolsAndToys"
+        ],
+        "description": "A box with the slide of a Glock 17 on it."
+      }
+    }
+  ]
+}

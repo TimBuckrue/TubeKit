@@ -44,7 +44,14 @@ namespace TubeKit.Unity.Editor
         readonly Dictionary<string, Material> materials = new Dictionary<string, Material>(StringComparer.Ordinal);
         readonly Dictionary<string, string> matBroken = new Dictionary<string, string>(StringComparer.Ordinal);
         readonly Dictionary<string, string> prefabAsset = new Dictionary<string, string>(StringComparer.Ordinal);
+        /// <summary>format 8: each skin's prefab, by its ID</summary>
+        readonly Dictionary<string, string> skinAsset = new Dictionary<string, string>(StringComparer.Ordinal);
         readonly List<string> changedFiles = new List<string>();
+        // the converter's sounds.json beside items.json: a converted gun's own sounds, which become the profile's sound
+        // replacements, with their files copied in as clips
+        SoundDoc replaceDoc;
+        readonly Dictionary<string, string> replaceAsset = new Dictionary<string, string>(StringComparer.Ordinal);
+        readonly Dictionary<string, AudioClip> replaceClips = new Dictionary<string, AudioClip>(StringComparer.Ordinal);
 
         ImportRun(string packageFolder, string assetFolder, ImportOptions options, string sourceName, ImportResult result)
         {
@@ -85,6 +92,7 @@ namespace TubeKit.Unity.Editor
             doc = ReadPackage(pkg, issues);
             if (doc == null) return;
             foreach (var kv in doc.Skipped) result.Skipped.Add(kv);
+            foreach (var kv in doc.SkippedSkins) result.Skipped.Add(kv);
             foreach (var d in doc.Definitions)
                 if (d.Kind == "mountType")          // format 6: the profile keeps them in a list of their own
                     result.MountTypes.Add(new TubeKitMountType { id = d.Id ?? "", displayName = d.Name ?? "", template = d.Template ?? "", contentId = d.ContentId ?? "" });
@@ -102,7 +110,7 @@ namespace TubeKit.Unity.Editor
                             + PackageReader.ReaderVersion + ", so it skips kinds and ignores fields it does not know.");
 
             var items = new List<PkgItem>(doc.Items);
-            if (items.Count == 0)
+            if (items.Count == 0 && doc.Skins.Count == 0)
             {
                 issues.Warning("The package has no item that can be imported.");
                 return;
@@ -125,7 +133,7 @@ namespace TubeKit.Unity.Editor
                 if (why == null) keep.Add(it);
                 else result.Skipped.Add(new KeyValuePair<string, string>(it.Id, why));
             }
-            if (keep.Count == 0)
+            if (keep.Count == 0 && doc.Skins.Count == 0)
             {
                 issues.Warning("No item of the package could be imported. The skipped items list says why.");
                 return;
@@ -137,6 +145,14 @@ namespace TubeKit.Unity.Editor
             foreach (var it in keep)
             {
                 var prefab = ItemPrefab.Save(it, prefabAsset[it.Id], this, issues);
+                if (prefab != null) result.Prefabs.Add(prefab);
+            }
+            // format 8: each skin on the game's items as a prefab of its own with TubeKit Skin
+            foreach (var s in doc.Skins)
+            {
+                string why = WhyBroken(s);
+                if (why != null) { result.Skipped.Add(new KeyValuePair<string, string>(s.Id, why)); continue; }
+                var prefab = SkinPrefab(s, skinAsset[s.Id]);
                 if (prefab != null) result.Prefabs.Add(prefab);
             }
             AddToProfile();
@@ -327,6 +343,11 @@ namespace TubeKit.Unity.Editor
                 foreach (var p in GloveMaps(it))
                     if (!texAsset.ContainsKey(p))
                         texAsset[p] = Sub("Textures") + "/" + Unique(SafeName(Path.GetFileNameWithoutExtension(p)), names) + ".f45t";
+            // format 8: a skin's maps
+            foreach (var s in doc.Skins)
+                foreach (var p in SkinMaps(s))
+                    if (!texAsset.ContainsKey(p))
+                        texAsset[p] = Sub("Textures") + "/" + Unique(SafeName(Path.GetFileNameWithoutExtension(p)), names) + ".f45t";
             names.Clear();
             foreach (var m in doc.Materials)
             {
@@ -342,6 +363,7 @@ namespace TubeKit.Unity.Editor
             names.Clear();
             foreach (var s in doc.Sounds)
                 if (usedSounds.Contains(s.Id)) soundAsset[s.Id] = Sub("Sounds") + "/" + Unique(SafeName(s.Id), names) + ".wav";
+            PlanReplacements(names);
             names.Clear();
             var prefabNames = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
             foreach (var it in items)
@@ -350,6 +372,46 @@ namespace TubeKit.Unity.Editor
                     iconAsset[it.Id] = Sub("Icons") + "/" + Unique(SafeName(it.Id), names) + ".png";
                 prefabAsset[it.Id] = Sub("Items") + "/" + Unique(SafeName(it.Id), prefabNames) + ".prefab";
             }
+            foreach (var s in doc.Skins) skinAsset[s.Id] = Sub("Items") + "/" + Unique(SafeName(s.Id), prefabNames) + ".prefab";
+        }
+
+        /// <summary>
+        /// The package's sounds.json, when it has one: read as TubeKit reads it, and each file a replacement names gets an
+        /// asset path beside the package's sounds. A file that cannot be read leaves the replacements out, with a warning.
+        /// </summary>
+        void PlanReplacements(HashSet<string> names)
+        {
+            string path = Path.Combine(pkg, SoundFile.FileName);
+            if (!File.Exists(path)) return;
+            string text;
+            try { text = File.ReadAllText(path); }
+            catch (Exception e)
+            {
+                issues.Warning(SoundFile.FileName + " could not be read (" + e.Message.TrimEnd('.') + "), so its sound replacements are left out.");
+                return;
+            }
+            var d = SoundFile.Read(text, rel =>
+            {
+                string full = FilePath(pkg, rel);
+                if (!File.Exists(full)) return null;
+                var all = File.ReadAllBytes(full);
+                var head = new byte[Math.Min(all.Length, SoundFile.HeadBytes)];
+                Array.Copy(all, head, head.Length);
+                return SoundFile.Inspect(Path.GetFileName(full), head, all.LongLength);
+            });
+            if (d.Error != null)
+            {
+                issues.Warning(d.Error.TrimEnd('.') + ". Its sound replacements are left out.");
+                return;
+            }
+            foreach (var m in d.Messages)
+                if (m.Severity == SoundSeverity.Error) issues.Warning(SoundFile.FileName + ": " + m.Text);
+            replaceDoc = d;
+            foreach (var s in d.Specs)
+                if (s.Valid)
+                    foreach (var f in s.Files)
+                        if (!replaceAsset.ContainsKey(f))
+                            replaceAsset[f] = Sub("Sounds") + "/" + Unique(SafeName(Path.GetFileNameWithoutExtension(f)), names) + Path.GetExtension(f).ToLowerInvariant();
         }
 
         internal static string[] Slots(PkgMaterial m) => new[] { m.Base, m.Normal, m.Packed, m.EmissionMap };
@@ -360,6 +422,17 @@ namespace TubeKit.Unity.Editor
             var list = new List<string>();
             if (it?.Gloves == null) return list;
             foreach (var p in new[] { it.Gloves.Base, it.Gloves.Normal, it.Gloves.Packed }) if (!string.IsNullOrEmpty(p)) list.Add(p);
+            return list;
+        }
+
+        /// <summary>format 8: the map files a skin names, each once, in its materials' order</summary>
+        internal static List<string> SkinMaps(PkgSkin s)
+        {
+            var list = new List<string>();
+            if (s == null) return list;
+            foreach (var m in s.Materials)
+                foreach (var p in new[] { m.Base, m.Normal, m.Packed })
+                    if (!string.IsNullOrEmpty(p) && !list.Contains(p)) list.Add(p);
             return list;
         }
 
@@ -376,10 +449,12 @@ namespace TubeKit.Unity.Editor
         {
             foreach (var p in texAsset.Values) yield return p;
             foreach (var p in soundAsset.Values) yield return p;
+            foreach (var p in replaceAsset.Values) yield return p;
             foreach (var p in iconAsset.Values) yield return p;
             foreach (var p in meshAsset.Values) yield return p;
             foreach (var p in matAsset.Values) yield return p;
             foreach (var p in prefabAsset.Values) yield return p;
+            foreach (var p in skinAsset.Values) yield return p;
             yield return Sub(RecordFile);
         }
 
@@ -400,7 +475,7 @@ namespace TubeKit.Unity.Editor
             if (texAsset.Count > 0) want.Add(Sub("Textures"));
             if (meshAsset.Count > 0) want.Add(Sub("Meshes"));
             if (matAsset.Count > 0) want.Add(Sub("Materials"));
-            if (soundAsset.Count > 0) want.Add(Sub("Sounds"));
+            if (soundAsset.Count > 0 || replaceAsset.Count > 0) want.Add(Sub("Sounds"));
             if (iconAsset.Count > 0) want.Add(Sub("Icons"));
             want.Add(Sub("Items"));
             foreach (var f in want)
@@ -431,6 +506,13 @@ namespace TubeKit.Unity.Editor
                 var s = doc.Sound(kv.Key);
                 string why = CopyIn(s.File, kv.Value);
                 if (why != null) soundBroken[kv.Key] = "the sound " + s.File + " could not be copied (" + why.TrimEnd('.') + ")";
+            }
+            foreach (var kv in new Dictionary<string, string>(replaceAsset))
+            {
+                string why = CopyIn(kv.Key, kv.Value);
+                if (why == null) continue;
+                replaceAsset.Remove(kv.Key);
+                issues.Warning("The sound " + kv.Key + " of " + SoundFile.FileName + " could not be copied (" + why.TrimEnd('.') + "), so the replacements that name it play without it.");
             }
             foreach (var kv in new Dictionary<string, string>(iconAsset))
             {
@@ -485,6 +567,7 @@ namespace TubeKit.Unity.Editor
             {
                 foreach (var p in iconAsset.Values) IconSettings(p);
                 foreach (var p in soundAsset.Values) SoundSettings(p);
+                foreach (var p in replaceAsset.Values) SoundSettings(p);
             }
             finally { AssetDatabase.StopAssetEditing(); }
         }
@@ -534,6 +617,12 @@ namespace TubeKit.Unity.Editor
                 var c = AssetDatabase.LoadAssetAtPath<AudioClip>(kv.Value);
                 if (c != null) clips[kv.Key] = c;
                 else soundBroken[kv.Key] = "the sound " + doc.Sound(kv.Key).File + " could not be imported. Check that it is a WAV file";
+            }
+            foreach (var kv in replaceAsset)
+            {
+                var c = AssetDatabase.LoadAssetAtPath<AudioClip>(kv.Value);
+                if (c != null) replaceClips[kv.Key] = c;
+                else issues.Warning("The sound " + kv.Key + " of " + SoundFile.FileName + " could not be imported, so the replacements that name it play without it.");
             }
             foreach (var kv in iconAsset)
             {
@@ -622,6 +711,49 @@ namespace TubeKit.Unity.Editor
             return null;
         }
 
+        /// <summary>format 8: the first reason a skin cannot be made from what this import made, or null</summary>
+        string WhyBroken(PkgSkin s)
+        {
+            for (int k = 0; k < s.Materials.Count; k++)
+            {
+                var m = s.Materials[k];
+                foreach (var kv in new[] { new KeyValuePair<string, string>("base", m.Base), new KeyValuePair<string, string>("normal", m.Normal), new KeyValuePair<string, string>("packed", m.Packed) })
+                    if (kv.Value != null && texBroken.TryGetValue(kv.Value, out var why)) return "materials[" + k + "]." + kv.Key + ": " + why + ".";
+            }
+            return null;
+        }
+
+        /// <summary>format 8: a skin as a prefab with TubeKit Skin at path, its maps the textures this import made. Null on a failure, with one error</summary>
+        GameObject SkinPrefab(PkgSkin s, string path)
+        {
+            var root = new GameObject(Path.GetFileNameWithoutExtension(path));
+            try
+            {
+                var c = root.AddComponent<TubeKitSkin>();
+                c.id = s.Id ?? "";
+                c.skinName = s.Name ?? "";
+                c.items = new List<string>(s.Items);
+                foreach (var m in s.Materials)
+                {
+                    var row = new TubeKitSkinMaterial
+                    {
+                        material = m.Material ?? "",
+                        mode = m.Mode == PackageReader.Replace ? SkinMode.Replace : SkinMode.Overlay,
+                        baseMap = TextureOf(m.Base),
+                        normalMap = TextureOf(m.Normal),
+                        packedMap = TextureOf(m.Packed),
+                    };
+                    if (m.Color != null) row.tint = new OptionalColor(new Color(m.Color[0], m.Color[1], m.Color[2], m.Color.Length > 3 ? m.Color[3] : 1f));
+                    if (m.NormalScale.HasValue) row.normalStrength = new OptionalFloat(m.NormalScale.Value);
+                    c.materials.Add(row);
+                }
+                var saved = PrefabUtility.SaveAsPrefabAsset(root, path);
+                if (saved == null) issues.Error("The skin " + s.Id + " could not be saved at " + path + ".", null, s.Id);
+                return saved;
+            }
+            finally { Object.DestroyImmediate(root); }
+        }
+
         void SaveMeshes(List<PkgItem> keep)
         {
             var used = new HashSet<int>();
@@ -706,6 +838,9 @@ namespace TubeKit.Unity.Editor
         void AddToProfile()
         {
             var p = options.AddTo;
+            if (p == null && replaceDoc != null && replaceDoc.Specs.Count > 0)
+                issues.Info("The package has " + replaceDoc.Specs.Count + " sound replacements in " + SoundFile.FileName
+                            + ". Import it into a profile to add them to its Sound Replacements.");
             if (p == null || result.Prefabs.Count == 0) return;
             Undo.RecordObject(p, "Add imported items");
             if (p.items == null) p.items = new List<GameObject>();
@@ -740,7 +875,52 @@ namespace TubeKit.Unity.Editor
                 }
                 else p.definitions.Add(copy);
             }
+            AddReplacements(p);
             EditorUtility.SetDirty(p);
+        }
+
+        /// <summary>
+        /// The package's sound replacements as the profile's Sound Replacements, each with its clips. One of an earlier
+        /// import, the same sound kept to the same items, is replaced in place, so importing again adds no second line.
+        /// </summary>
+        void AddReplacements(TubeKitModProfile p)
+        {
+            if (replaceDoc == null || replaceDoc.Specs.Count == 0) return;
+            if (p.soundReplacements == null) p.soundReplacements = new List<TubeKitSoundReplacement>();
+            int added = 0, replaced = 0;
+            foreach (var s in replaceDoc.Specs)
+            {
+                if (!s.Valid) continue;
+                var row = new TubeKitSoundReplacement
+                {
+                    sound = s.Sound ?? "",
+                    items = string.Join(", ", s.Items.ToArray()),
+                    levels = string.Join(", ", s.Levels.ToArray()),
+                    surfaces = string.Join(", ", s.Surfaces.ToArray()),
+                    line = s.Line ?? "",
+                    mode = s.Mode == SoundSpec.Layer ? TubeKitSoundMode.Layer : s.Mode == SoundSpec.Mute ? TubeKitSoundMode.Mute : TubeKitSoundMode.Replace,
+                    loop = s.Loop == SoundSpec.LoopOn ? TubeKitSoundLoop.Loop : s.Loop == SoundSpec.LoopOff ? TubeKitSoundLoop.Once : TubeKitSoundLoop.Auto,
+                    volume = new Vector2(s.VolumeMin, s.VolumeMax),
+                    pitch = new Vector2(s.PitchMin, s.PitchMax),
+                    priority = s.Priority,
+                };
+                foreach (var f in s.Files) if (replaceClips.TryGetValue(f, out var c) && c != null) row.clips.Add(c);
+                if (row.clips.Count == 0 && row.mode != TubeKitSoundMode.Mute) continue;
+                string key = SameRowKey(row);
+                int at = p.soundReplacements.FindIndex(x => x != null && SameRowKey(x) == key);
+                if (at >= 0) { p.soundReplacements[at] = row; replaced++; }
+                else { p.soundReplacements.Add(row); added++; }
+            }
+            if (added + replaced > 0)
+                issues.Info("The profile's Sound Replacements have the converted items' own sounds: " + added + " added"
+                            + (replaced > 0 ? ", " + replaced + " replaced from an earlier import" : "") + ".", p);
+        }
+
+        static string SameRowKey(TubeKitSoundReplacement r)
+        {
+            var items = SoundExport.Split(r.items);
+            items.Sort(StringComparer.Ordinal);
+            return (r.sound ?? "").Trim() + "|" + string.Join(",", items.ToArray());
         }
 
         // ------------------------------------------------------------------------------------------ for ItemPrefab

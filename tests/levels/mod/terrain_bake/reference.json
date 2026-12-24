@@ -1,0 +1,10 @@
+{
+  "terrain": {"scaleOffset": [0.79688, 0.60156, 0.00391, 0.00391]},
+  "points": [
+    {"object": "Ground", "pos": [-6, 0, 6], "normal": [0, 1, 0], "lightmap": [3.33643, 0.06843, 0.03649]},
+    {"object": "Ground", "pos": [-3, 0, 4], "normal": [0, 1, 0], "lightmap": [0.18473, 0.00664, 0.0049]},
+    {"object": "Ground", "pos": [0, 0, 8], "normal": [0, 1, 0], "lightmap": [0.01733, 0.00443, 0.02426]},
+    {"object": "Ground", "pos": [3, 0, 4], "normal": [0, 1, 0], "lightmap": [0.00582, 0.01696, 0.27563]},
+    {"object": "Ground", "pos": [6, 0, 6], "normal": [0, 1, 0], "lightmap": [0.05321, 0.2574, 5.00423]}
+  ]
+}

@@ -1,7 +1,8 @@
 # A VendO item with a drawn picture
 
 No picture to make: TubeKit draws one from the item itself, in the game's style, with a gray ground and a soft shadow.
-It is drawn the first time the VendO shows the item, kept in the mod's cache, and loaded from there at later starts.
+It is drawn a few seconds after the Hub or a sandbox level loads, or when the VendO first shows the item if that comes
+first. It is kept in the mod's cache and loaded from there at later starts.
 
 ## The code
 

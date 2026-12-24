@@ -17,7 +17,7 @@ namespace TubeKit
         public const string Name = "TubeKit";
 
         /// <summary>This TubeKit's version, in semantic version form.</summary>
-        public const string Version = "1.1.1";
+        public const string Version = "1.2.0";
 
         /// <summary>The game build this TubeKit was made and tested for, as RETUBED names it.</summary>
         public const string BuiltForGameBuild = "v200599";

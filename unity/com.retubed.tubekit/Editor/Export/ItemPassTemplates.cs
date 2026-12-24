@@ -88,6 +88,10 @@ namespace TubeKit.Unity.Editor
             foreach (var c in new MonoBehaviour[] { go.GetComponent<TubeKitRound>(), go.GetComponent<TubeKitMagazine>(), go.GetComponent<TubeKitFirearm>(), go.GetComponent<TubeKitGloves>() })
                 if (c != null)
                     Error(Who(go) + " has a " + ComponentTitle(c) + ", which works only on the item's root. Move it to the root.", c);
+            // format 8: a skin is a prefab of its own
+            var skin = go.GetComponent<TubeKitSkin>();
+            if (skin != null)
+                Error(Who(go) + " has a TubeKit Skin, which goes on the root of a prefab of its own. Move it to a new prefab.", skin);
         }
 
         /// <summary>
@@ -150,6 +154,8 @@ namespace TubeKit.Unity.Editor
                 string id = s.Substring(4);
                 if (!TemplateModel.IsId(id))
                     Error("The " + field + " " + s + " must be own:<ID>, with an ID of letters, digits, and underscores.", KindComponent);
+                else if (!Defs.Has(kind, id) && Defs.NoProfile)
+                    Error("The " + field + " " + s + " names a " + word + " of the mod's own, but no profile lists the " + KindLabel + ", so it has none. Add the " + KindLabel + " to the Items of the profile with that " + word + ", or change the " + field + ".", KindComponent);
                 else if (!Defs.Has(kind, id))
                     Error("The " + field + " " + s + " names no " + word + " of the profile's definitions. Add a " + word + " with the ID " + id + " to the profile, or change the " + field + ".", KindComponent);
                 return s;
@@ -174,6 +180,11 @@ namespace TubeKit.Unity.Editor
                     Error("The " + word + " " + s + " in " + field + " must be template, own:<ID>, or a game " + word + "'s ID.", KindComponent);
                     continue;
                 }
+                if (form == RefForm.Own && !Defs.Has(kind, id) && Defs.NoProfile)
+                {
+                    Error("The " + word + " " + s + " in " + field + " is one of the mod's own, but no profile lists the " + KindLabel + ", so it has none. Add the " + KindLabel + " to the Items of the profile with that " + word + ", or change the line.", KindComponent);
+                    continue;
+                }
                 if (form == RefForm.Own && !Defs.Has(kind, id))
                 {
                     Error("The " + word + " " + s + " in " + field + " names no " + word + " of the profile's definitions. Add a " + word + " with the ID " + id + " to the profile, or change the line.", KindComponent);
@@ -191,11 +202,15 @@ namespace TubeKit.Unity.Editor
             return null;
         }
 
-        /// <summary>The node draws: an enabled Mesh Renderer with a mesh. Its own material problems are reported by DoMesh.</summary>
+        /// <summary>
+        /// The node draws: an enabled Mesh Renderer with a mesh, or (format 8) a game part. Its own material problems are
+        /// reported by DoMesh.
+        /// </summary>
         static bool Draws(Node n)
         {
             if (n.Renderer != null) return true;
             var go = n.Go;
+            if (go.GetComponent<TubeKitGamePart>() != null && go.GetComponent<MeshRenderer>() == null) return true;
             if (go.GetComponent<SkinnedMeshRenderer>() != null) return false;
             var mr = go.GetComponent<MeshRenderer>();
             var mf = go.GetComponent<MeshFilter>();
@@ -203,6 +218,9 @@ namespace TubeKit.Unity.Editor
         }
 
         static bool Finite(float f) => !float.IsNaN(f) && !float.IsInfinity(f);
+
+        internal const string LeanRange = "The stack's Lean must be from -20 to 20 degrees.";
+        internal const string LeanAlong = "Lean is left out: the stack runs along the top round. Turn it off.";
 
         float? Above0(OptionalFloat o, string field, string unit)
         {
@@ -391,10 +409,15 @@ namespace TubeKit.Unity.Editor
                     if (!(len > 1e-6f) || !Finite(len)) Error("The stack's Top Rotation is not a rotation. Set it again.", m);
                     ps.TopRot = Rot(q);
                 }
-                // the reader's rule and words: a template's fit keeps the template's top round
-                if ((s.topPosition.set || s.topRotation.set) && pm.Fit == "template")
-                    Warn("The template's fit keeps the template's top round, so " + (s.topPosition.set ? "Top Position" : "Top Rotation")
-                         + " is ignored. Give the magazine a fit of its own, or turn it off.", m);
+                // format 9: a top round on the template's fit is used, so the package is written as version 9 (TemplateModel)
+                ps.TopAnyFit = true;
+                // format 9: the lean of the stack's line, in degrees
+                if (s.lean.set)
+                {
+                    if (!Finite(s.lean.value) || s.lean.value < -PackageReader.MaxLean || s.lean.value > PackageReader.MaxLean)
+                        Error(LeanRange, m);
+                    else if (s.lean.value != 0f) ps.Lean = s.lean.value;
+                }
                 // format 4: the top steps, each above 0, at most the rounds below the top one
                 if (s.topSteps != null && s.topSteps.Count > 0)
                 {
@@ -434,6 +457,38 @@ namespace TubeKit.Unity.Editor
                 if (s.Length == 0) { Error("Hide Template Names line " + (k + 1) + " is empty. Fill in an object's name, or remove the line.", KindComponent); continue; }
                 into.Add(s);
             }
+        }
+
+        /// <summary>
+        /// A part's own motion (format 8): all of its role's positions, or null with a warning for Object Name or a role
+        /// that takes none. A value out of the reader's range is an error.
+        /// </summary>
+        PkgMotion OwnMotion(Node n, TubeKitPart tp, string role)
+        {
+            var names = role != null ? PackageReader.PositionsOf(role) : null;
+            if (names == null)
+            {
+                var wi = Warn(Who(n.Go) + ": " + (tp.role == PartRole.ObjectName ? "a part bound by object name" : "the " + Nice(tp.role.ToString()).ToLowerInvariant())
+                              + " takes no own motion, so Own Motion is not written. Turn Own Motion off.", tp);
+                var part = tp;
+                wi.FixLabel = "Turn Own Motion off";
+                wi.Fix = () => ExportFix.Change("Turn Own Motion off", part, () => part.ownMotion = false);
+                return null;
+            }
+            bool linear = tp.motionType == PartMotionType.Linear;
+            float max = linear ? PackageReader.MaxMotionMove : PackageReader.MaxMotionTurn;
+            var m = new PkgMotion { Type = linear ? "linear" : "rotation", Axis = tp.motionAxis.ToString().ToLowerInvariant(), At = new float[names.Length] };
+            for (int k = 0; k < names.Length; k++)
+            {
+                float v = tp.MotionAt(k);
+                if (float.IsNaN(v) || float.IsInfinity(v) || Math.Abs(v) > max)
+                {
+                    Error(Who(n.Go) + ": Own Motion's " + Nice(names[k]) + " must be from -" + (linear ? "0.5 to 0.5 meters" : "360 to 360 degrees") + ".", tp);
+                    return null;
+                }
+                m.At[k] = v;
+            }
+            return m;
         }
 
         // ------------------------------------------------------------------------------------------ a gun
@@ -488,6 +543,7 @@ namespace TubeKit.Unity.Editor
                     pi.Fix = () => ExportFix.Change("Turn Pivot off", part, () => part.pivot = false);
                 }
                 pp.Pivot = tp.pivot;
+                if (tp.ownMotion) pp.Motion = OwnMotion(n, tp, pp.Role);
                 bound[n] = tp;
                 pf.Parts.Add(pp);
                 writtenParts.Add(tp);
@@ -555,6 +611,8 @@ namespace TubeKit.Unity.Editor
             pf.KeepTags = g.keepTags;
             pf.Calibers = RefList(g.calibers, DefinitionKind.Caliber, "Calibers");
             pf.Fits = RefList(g.fits, DefinitionKind.MagazineFit, "Fits");
+            DoMuzzle(pf, g);                        // format 8 (ItemPassMuzzle.cs)
+            DoControlHands(pf, g);                  // format 8 (ItemPassControlHands.cs)
             Pkg.Firearm = pf;
         }
 

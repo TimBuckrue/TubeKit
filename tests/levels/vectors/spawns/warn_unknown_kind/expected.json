@@ -1,0 +1,10 @@
+{
+ "error": null,
+ "levels": [
+  "Future"
+ ],
+ "skipped": [],
+ "warnings": [
+  "Future: spawns[0].kind: \"hologram\" is not a kind of spawn this TubeKit knows, so the spawn is left out."
+ ]
+}

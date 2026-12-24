@@ -1,0 +1,25 @@
+{
+ "error": null,
+ "levels": [
+  "Room",
+  "NotList"
+ ],
+ "skipped": [],
+ "warnings": [
+  "Room: lighting.reflections[1]: must be an object. The level loads without this reflection probe.",
+  "Room: lighting.reflections[2].pos: is required. The level loads without this reflection probe.",
+  "Room: lighting.reflections[3].size: must be 3 numbers above 0. The level loads without this reflection probe.",
+  "Room: lighting.reflections[4].resolution: must be 16, 32, 64, 128, 256, 512, or 1024. The level loads without this reflection probe.",
+  "Room: lighting.reflections[5].resolution: must be 16, 32, 64, 128, 256, 512, or 1024. The level loads without this reflection probe.",
+  "Room: lighting.reflections[6].near: must be above 0. The level loads without this reflection probe.",
+  "Room: lighting.reflections[7].far: must be above near. The level loads without this reflection probe.",
+  "Room: lighting.reflections[8].importance: must be from 0 to 1000. The level loads without this reflection probe.",
+  "Room: lighting.reflections[9].importance: must be a whole number. The level loads without this reflection probe.",
+  "Room: lighting.reflections[10].blendDistance: must be 0 or more. The level loads without this reflection probe.",
+  "Room: lighting.reflections[11].boxProjection: must be true or false. The level loads without this reflection probe.",
+  "Room: lighting.reflections[12].background: must be numbers from 0 to 1. The level loads without this reflection probe.",
+  "Room: lighting.reflections[13].rot: must be a rotation: 4 numbers of length 1. The level loads without this reflection probe.",
+  "Room: lighting.reflections[14].resolution: must be 1 or more. The level loads without this reflection probe.",
+  "NotList: lighting.reflections: must be a list. The level loads without its reflection probes."
+ ]
+}

@@ -1,0 +1,1174 @@
+{
+ "format": "tubekit.levels",
+ "version": 2,
+ "producer": "make_vectors",
+ "levels": [
+  {
+   "id": "Good",
+   "name": "Level Good",
+   "spawn": {
+    "pos": [
+     0,
+     0,
+     0
+    ]
+   },
+   "nodes": [
+    {
+     "name": "Floor",
+     "primitive": "cube",
+     "materials": [
+      "Gray"
+     ],
+     "pos": [
+      0,
+      -0.5,
+      0
+     ],
+     "scale": [
+      20,
+      1,
+      20
+     ],
+     "colliders": [
+      {
+       "shape": "box",
+       "size": [
+        1,
+        1,
+        1
+       ]
+      }
+     ]
+    }
+   ],
+   "course": {
+    "medals": [
+     1000,
+     2000,
+     3000
+    ],
+    "start": {
+     "pos": [
+      0,
+      0,
+      0
+     ],
+     "yaw": 0
+    },
+    "stops": [
+     {
+      "pos": [
+       1,
+       1,
+       1
+      ],
+      "yaw": 0
+     }
+    ],
+    "areas": [
+     {
+      "pos": [
+       0,
+       1.5,
+       0
+      ],
+      "yaw": 0,
+      "size": [
+       4,
+       3,
+       4
+      ]
+     }
+    ]
+   },
+   "spawns": [
+    {
+     "kind": "courseTarget",
+     "type": "paper",
+     "pos": [
+      0,
+      1.2,
+      8
+     ],
+     "rot": [
+      0,
+      1,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "NoType",
+   "name": "Level NoType",
+   "spawn": {
+    "pos": [
+     0,
+     0,
+     0
+    ]
+   },
+   "nodes": [
+    {
+     "name": "Floor",
+     "primitive": "cube",
+     "materials": [
+      "Gray"
+     ],
+     "pos": [
+      0,
+      -0.5,
+      0
+     ],
+     "scale": [
+      20,
+      1,
+      20
+     ],
+     "colliders": [
+      {
+       "shape": "box",
+       "size": [
+        1,
+        1,
+        1
+       ]
+      }
+     ]
+    }
+   ],
+   "course": {
+    "medals": [
+     1000,
+     2000,
+     3000
+    ],
+    "start": {
+     "pos": [
+      0,
+      0,
+      0
+     ],
+     "yaw": 0
+    },
+    "stops": [
+     {
+      "pos": [
+       1,
+       1,
+       1
+      ],
+      "yaw": 0
+     }
+    ],
+    "areas": [
+     {
+      "pos": [
+       0,
+       1.5,
+       0
+      ],
+      "yaw": 0,
+      "size": [
+       4,
+       3,
+       4
+      ]
+     }
+    ]
+   },
+   "spawns": [
+    {
+     "kind": "courseTarget",
+     "pos": [
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "TypeBad",
+   "name": "Level TypeBad",
+   "spawn": {
+    "pos": [
+     0,
+     0,
+     0
+    ]
+   },
+   "nodes": [
+    {
+     "name": "Floor",
+     "primitive": "cube",
+     "materials": [
+      "Gray"
+     ],
+     "pos": [
+      0,
+      -0.5,
+      0
+     ],
+     "scale": [
+      20,
+      1,
+      20
+     ],
+     "colliders": [
+      {
+       "shape": "box",
+       "size": [
+        1,
+        1,
+        1
+       ]
+      }
+     ]
+    }
+   ],
+   "course": {
+    "medals": [
+     1000,
+     2000,
+     3000
+    ],
+    "start": {
+     "pos": [
+      0,
+      0,
+      0
+     ],
+     "yaw": 0
+    },
+    "stops": [
+     {
+      "pos": [
+       1,
+       1,
+       1
+      ],
+      "yaw": 0
+     }
+    ],
+    "areas": [
+     {
+      "pos": [
+       0,
+       1.5,
+       0
+      ],
+      "yaw": 0,
+      "size": [
+       4,
+       3,
+       4
+      ]
+     }
+    ]
+   },
+   "spawns": [
+    {
+     "kind": "courseTarget",
+     "type": "bullseye",
+     "pos": [
+      0,
+      1.2,
+      8
+     ],
+     "rot": [
+      0,
+      1,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "VariantBad",
+   "name": "Level VariantBad",
+   "spawn": {
+    "pos": [
+     0,
+     0,
+     0
+    ]
+   },
+   "nodes": [
+    {
+     "name": "Floor",
+     "primitive": "cube",
+     "materials": [
+      "Gray"
+     ],
+     "pos": [
+      0,
+      -0.5,
+      0
+     ],
+     "scale": [
+      20,
+      1,
+      20
+     ],
+     "colliders": [
+      {
+       "shape": "box",
+       "size": [
+        1,
+        1,
+        1
+       ]
+      }
+     ]
+    }
+   ],
+   "course": {
+    "medals": [
+     1000,
+     2000,
+     3000
+    ],
+    "start": {
+     "pos": [
+      0,
+      0,
+      0
+     ],
+     "yaw": 0
+    },
+    "stops": [
+     {
+      "pos": [
+       1,
+       1,
+       1
+      ],
+      "yaw": 0
+     }
+    ],
+    "areas": [
+     {
+      "pos": [
+       0,
+       1.5,
+       0
+      ],
+      "yaw": 0,
+      "size": [
+       4,
+       3,
+       4
+      ]
+     }
+    ]
+   },
+   "spawns": [
+    {
+     "kind": "courseTarget",
+     "type": "paper",
+     "pos": [
+      0,
+      1.2,
+      8
+     ],
+     "rot": [
+      0,
+      1,
+      0,
+      0
+     ],
+     "variant": "round"
+    }
+   ]
+  },
+  {
+   "id": "VariantOfOther",
+   "name": "Level VariantOfOther",
+   "spawn": {
+    "pos": [
+     0,
+     0,
+     0
+    ]
+   },
+   "nodes": [
+    {
+     "name": "Floor",
+     "primitive": "cube",
+     "materials": [
+      "Gray"
+     ],
+     "pos": [
+      0,
+      -0.5,
+      0
+     ],
+     "scale": [
+      20,
+      1,
+      20
+     ],
+     "colliders": [
+      {
+       "shape": "box",
+       "size": [
+        1,
+        1,
+        1
+       ]
+      }
+     ]
+    }
+   ],
+   "course": {
+    "medals": [
+     1000,
+     2000,
+     3000
+    ],
+    "start": {
+     "pos": [
+      0,
+      0,
+      0
+     ],
+     "yaw": 0
+    },
+    "stops": [
+     {
+      "pos": [
+       1,
+       1,
+       1
+      ],
+      "yaw": 0
+     }
+    ],
+    "areas": [
+     {
+      "pos": [
+       0,
+       1.5,
+       0
+      ],
+      "yaw": 0,
+      "size": [
+       4,
+       3,
+       4
+      ]
+     }
+    ]
+   },
+   "spawns": [
+    {
+     "kind": "courseTarget",
+     "type": "steel",
+     "pos": [
+      0,
+      1.2,
+      8
+     ],
+     "rot": [
+      0,
+      1,
+      0,
+      0
+     ],
+     "variant": "tuxedo"
+    }
+   ]
+  },
+  {
+   "id": "MotionBad",
+   "name": "Level MotionBad",
+   "spawn": {
+    "pos": [
+     0,
+     0,
+     0
+    ]
+   },
+   "nodes": [
+    {
+     "name": "Floor",
+     "primitive": "cube",
+     "materials": [
+      "Gray"
+     ],
+     "pos": [
+      0,
+      -0.5,
+      0
+     ],
+     "scale": [
+      20,
+      1,
+      20
+     ],
+     "colliders": [
+      {
+       "shape": "box",
+       "size": [
+        1,
+        1,
+        1
+       ]
+      }
+     ]
+    }
+   ],
+   "course": {
+    "medals": [
+     1000,
+     2000,
+     3000
+    ],
+    "start": {
+     "pos": [
+      0,
+      0,
+      0
+     ],
+     "yaw": 0
+    },
+    "stops": [
+     {
+      "pos": [
+       1,
+       1,
+       1
+      ],
+      "yaw": 0
+     }
+    ],
+    "areas": [
+     {
+      "pos": [
+       0,
+       1.5,
+       0
+      ],
+      "yaw": 0,
+      "size": [
+       4,
+       3,
+       4
+      ]
+     }
+    ]
+   },
+   "spawns": [
+    {
+     "kind": "courseTarget",
+     "type": "animated",
+     "pos": [
+      0,
+      1.2,
+      8
+     ],
+     "rot": [
+      0,
+      1,
+      0,
+      0
+     ],
+     "motion": "popUp"
+    }
+   ]
+  },
+  {
+   "id": "OnEmpty",
+   "name": "Level OnEmpty",
+   "spawn": {
+    "pos": [
+     0,
+     0,
+     0
+    ]
+   },
+   "nodes": [
+    {
+     "name": "Floor",
+     "primitive": "cube",
+     "materials": [
+      "Gray"
+     ],
+     "pos": [
+      0,
+      -0.5,
+      0
+     ],
+     "scale": [
+      20,
+      1,
+      20
+     ],
+     "colliders": [
+      {
+       "shape": "box",
+       "size": [
+        1,
+        1,
+        1
+       ]
+      }
+     ]
+    }
+   ],
+   "course": {
+    "medals": [
+     1000,
+     2000,
+     3000
+    ],
+    "start": {
+     "pos": [
+      0,
+      0,
+      0
+     ],
+     "yaw": 0
+    },
+    "stops": [
+     {
+      "pos": [
+       1,
+       1,
+       1
+      ],
+      "yaw": 0
+     }
+    ],
+    "areas": [
+     {
+      "pos": [
+       0,
+       1.5,
+       0
+      ],
+      "yaw": 0,
+      "size": [
+       4,
+       3,
+       4
+      ]
+     }
+    ]
+   },
+   "spawns": [
+    {
+     "kind": "courseTarget",
+     "type": "animated",
+     "pos": [
+      0,
+      1.2,
+      8
+     ],
+     "rot": [
+      0,
+      1,
+      0,
+      0
+     ],
+     "on": " "
+    }
+   ]
+  },
+  {
+   "id": "OnLong",
+   "name": "Level OnLong",
+   "spawn": {
+    "pos": [
+     0,
+     0,
+     0
+    ]
+   },
+   "nodes": [
+    {
+     "name": "Floor",
+     "primitive": "cube",
+     "materials": [
+      "Gray"
+     ],
+     "pos": [
+      0,
+      -0.5,
+      0
+     ],
+     "scale": [
+      20,
+      1,
+      20
+     ],
+     "colliders": [
+      {
+       "shape": "box",
+       "size": [
+        1,
+        1,
+        1
+       ]
+      }
+     ]
+    }
+   ],
+   "course": {
+    "medals": [
+     1000,
+     2000,
+     3000
+    ],
+    "start": {
+     "pos": [
+      0,
+      0,
+      0
+     ],
+     "yaw": 0
+    },
+    "stops": [
+     {
+      "pos": [
+       1,
+       1,
+       1
+      ],
+      "yaw": 0
+     }
+    ],
+    "areas": [
+     {
+      "pos": [
+       0,
+       1.5,
+       0
+      ],
+      "yaw": 0,
+      "size": [
+       4,
+       3,
+       4
+      ]
+     }
+    ]
+   },
+   "spawns": [
+    {
+     "kind": "courseTarget",
+     "type": "animated",
+     "pos": [
+      0,
+      1.2,
+      8
+     ],
+     "rot": [
+      0,
+      1,
+      0,
+      0
+     ],
+     "on": "sssssssssssssssssssssssssssssssssssssssss"
+    }
+   ]
+  },
+  {
+   "id": "OnBadChars",
+   "name": "Level OnBadChars",
+   "spawn": {
+    "pos": [
+     0,
+     0,
+     0
+    ]
+   },
+   "nodes": [
+    {
+     "name": "Floor",
+     "primitive": "cube",
+     "materials": [
+      "Gray"
+     ],
+     "pos": [
+      0,
+      -0.5,
+      0
+     ],
+     "scale": [
+      20,
+      1,
+      20
+     ],
+     "colliders": [
+      {
+       "shape": "box",
+       "size": [
+        1,
+        1,
+        1
+       ]
+      }
+     ]
+    }
+   ],
+   "course": {
+    "medals": [
+     1000,
+     2000,
+     3000
+    ],
+    "start": {
+     "pos": [
+      0,
+      0,
+      0
+     ],
+     "yaw": 0
+    },
+    "stops": [
+     {
+      "pos": [
+       1,
+       1,
+       1
+      ],
+      "yaw": 0
+     }
+    ],
+    "areas": [
+     {
+      "pos": [
+       0,
+       1.5,
+       0
+      ],
+      "yaw": 0,
+      "size": [
+       4,
+       3,
+       4
+      ]
+     }
+    ]
+   },
+   "spawns": [
+    {
+     "kind": "courseTarget",
+     "type": "animated",
+     "pos": [
+      0,
+      1.2,
+      8
+     ],
+     "rot": [
+      0,
+      1,
+      0,
+      0
+     ],
+     "on": "go!"
+    }
+   ]
+  },
+  {
+   "id": "SendNumber",
+   "name": "Level SendNumber",
+   "spawn": {
+    "pos": [
+     0,
+     0,
+     0
+    ]
+   },
+   "nodes": [
+    {
+     "name": "Floor",
+     "primitive": "cube",
+     "materials": [
+      "Gray"
+     ],
+     "pos": [
+      0,
+      -0.5,
+      0
+     ],
+     "scale": [
+      20,
+      1,
+      20
+     ],
+     "colliders": [
+      {
+       "shape": "box",
+       "size": [
+        1,
+        1,
+        1
+       ]
+      }
+     ]
+    }
+   ],
+   "course": {
+    "medals": [
+     1000,
+     2000,
+     3000
+    ],
+    "start": {
+     "pos": [
+      0,
+      0,
+      0
+     ],
+     "yaw": 0
+    },
+    "stops": [
+     {
+      "pos": [
+       1,
+       1,
+       1
+      ],
+      "yaw": 0
+     }
+    ],
+    "areas": [
+     {
+      "pos": [
+       0,
+       1.5,
+       0
+      ],
+      "yaw": 0,
+      "size": [
+       4,
+       3,
+       4
+      ]
+     }
+    ]
+   },
+   "spawns": [
+    {
+     "kind": "courseTarget",
+     "type": "steel",
+     "pos": [
+      0,
+      1.2,
+      8
+     ],
+     "rot": [
+      0,
+      1,
+      0,
+      0
+     ],
+     "send": 5
+    }
+   ]
+  },
+  {
+   "id": "RidesFar",
+   "name": "Level RidesFar",
+   "spawn": {
+    "pos": [
+     0,
+     0,
+     0
+    ]
+   },
+   "nodes": [
+    {
+     "name": "Floor",
+     "primitive": "cube",
+     "materials": [
+      "Gray"
+     ],
+     "pos": [
+      0,
+      -0.5,
+      0
+     ],
+     "scale": [
+      20,
+      1,
+      20
+     ],
+     "colliders": [
+      {
+       "shape": "box",
+       "size": [
+        1,
+        1,
+        1
+       ]
+      }
+     ]
+    }
+   ],
+   "course": {
+    "medals": [
+     1000,
+     2000,
+     3000
+    ],
+    "start": {
+     "pos": [
+      0,
+      0,
+      0
+     ],
+     "yaw": 0
+    },
+    "stops": [
+     {
+      "pos": [
+       1,
+       1,
+       1
+      ],
+      "yaw": 0
+     }
+    ],
+    "areas": [
+     {
+      "pos": [
+       0,
+       1.5,
+       0
+      ],
+      "yaw": 0,
+      "size": [
+       4,
+       3,
+       4
+      ]
+     }
+    ]
+   },
+   "spawns": [
+    {
+     "kind": "courseTarget",
+     "type": "paper",
+     "pos": [
+      0,
+      1.2,
+      8
+     ],
+     "rot": [
+      0,
+      1,
+      0,
+      0
+     ],
+     "rides": 3
+    }
+   ]
+  },
+  {
+   "id": "RidesHalf",
+   "name": "Level RidesHalf",
+   "spawn": {
+    "pos": [
+     0,
+     0,
+     0
+    ]
+   },
+   "nodes": [
+    {
+     "name": "Floor",
+     "primitive": "cube",
+     "materials": [
+      "Gray"
+     ],
+     "pos": [
+      0,
+      -0.5,
+      0
+     ],
+     "scale": [
+      20,
+      1,
+      20
+     ],
+     "colliders": [
+      {
+       "shape": "box",
+       "size": [
+        1,
+        1,
+        1
+       ]
+      }
+     ]
+    }
+   ],
+   "course": {
+    "medals": [
+     1000,
+     2000,
+     3000
+    ],
+    "start": {
+     "pos": [
+      0,
+      0,
+      0
+     ],
+     "yaw": 0
+    },
+    "stops": [
+     {
+      "pos": [
+       1,
+       1,
+       1
+      ],
+      "yaw": 0
+     }
+    ],
+    "areas": [
+     {
+      "pos": [
+       0,
+       1.5,
+       0
+      ],
+      "yaw": 0,
+      "size": [
+       4,
+       3,
+       4
+      ]
+     }
+    ]
+   },
+   "spawns": [
+    {
+     "kind": "courseTarget",
+     "type": "animated",
+     "pos": [
+      0,
+      1.2,
+      8
+     ],
+     "rot": [
+      0,
+      1,
+      0,
+      0
+     ],
+     "rides": 0.5
+    }
+   ]
+  }
+ ],
+ "minReader": 2
+}

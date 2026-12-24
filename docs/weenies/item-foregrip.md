@@ -46,9 +46,11 @@ of the game's foregrips makes the attachment a foregrip by itself.
 
 ### Make it a foregrip
 
-6. Click **Grip** in the Hierarchy, and set its **Position** to `0`, `0.05`, `0`, the middle of the post.
+6. Click **Grip** in the Hierarchy, and set its **Position** to `0`, `-0.01`, `0.02`, where the post meets the rail.
 
-   ![The TubeKit Grab Point inspector of the Foregrip's Grip, with Copy From marked 1 and Copy Point marked 2](img/item-foregrip-grab-point.png)
+   The game's foregrip has its grip at the rail. Step 9 turns it as the game's.
+
+   ![The TubeKit Grab Point inspector of the Foregrip's Grip, with Copy From marked 1, Copy Point marked 2, and the game's grab point with Copy and Turn as the Game's marked 3](img/item-foregrip-grab-point.png)
 
 7. Press the search button beside **Copy From** (1 in the picture), type `Foregrip`, and choose
    `Foregrip_KVertForegrip`.
@@ -61,15 +63,29 @@ of the game's foregrips makes the attachment a foregrip by itself.
    The starter filled it with `_MainGrip`, the name of the laser's grab point it copied before. Empty, it copies the
    foregrip's first grab point, which is its grip. A grab point copied from a main grip makes no foregrip.
 
-9. Press the left arrow at the top left of the Hierarchy, and **Save** when Unity asks.
+9. Under the fields, the inspector says `No hand sheet of Foregrip_KVertForegrip yet. Read Hands reads it.` Close the
+   game, if it runs, press **Read Hands** beside the line, and wait until the game closes. Then press **Turn as the
+   Game's** (3 in the picture of step 6).
+
+   The game's foregrip turns its grip over, so the hand reaches down the post. **Copy From** copies the hold but not the
+   turn, so the button turns **Grip** as the game turns its own, from the attach point. The line above it gives the
+   game's place and turn, and **Copy** copies them. Once **Grip** is turned as the game's, the button is grayed out,
+   as in the picture.
+
+   To see and shape the hand on the post, press **Shape Hands** on the grab point, as
+   [Shape the hand on a prop](hand-shape-prop.md) shows. Place the hand by moving **Grip**, not the hand: the game
+   holds the gun at **Grip**. A hand moved far gets a line under **Main**, such as
+   `The right hand is moved 13 cm off its grip.`, and **Move Grip to Hand** beside it moves **Grip** to the hand.
+
+10. Press the left arrow at the top left of the Hierarchy, and **Save** when Unity asks.
 
 ### Test it
 
-10. Close the game, if it runs, and press **Test in Game** in the TubeKit window.
+11. Close the game, if it runs, and press **Test in Game** in the TubeKit window.
 
     The test puts the foregrip on a rail of a game M4A1, takes its pictures, and takes it off again.
 
-11. Build and install the mod, put **Foregrip** on the bottom rail of a gun in a headset, hold the gun by its grip, and
+12. Build and install the mod, put **Foregrip** on the bottom rail of a gun in a headset, hold the gun by its grip, and
     take the foregrip with the other hand.
 
     Both hands hold the gun, and it aims from the foregrip as with the game's foregrips.
@@ -87,6 +103,8 @@ of the game's foregrips makes the attachment a foregrip by itself.
 | The second hand holds the foregrip, but the gun does not follow it | **Copy Point** still names `_MainGrip`, or **Copy From** another item. Do steps 7 and 8 again. |
 | `The attach point's y axis points away from the item, so the item would sit inside the gun. ...` | The post stands down along y in the prefab, or **RailPoint** is turned. Set **Body**'s **Position** as in step 5, and **RailPoint**'s **Rotation** to `0`, `0`, `0`. |
 | The hand holds the foregrip in the laser's small hold | **Copy From** still says `Laser_Nstar`. Do step 7 again. |
+| The hand closes above the rail or around the gun's handguard, not on the foregrip | Set the **Position** of **Grip** as in step 6, and press **Turn as the Game's** as in step 9. **Copy From** copies the hold, not the turn. |
+| In the headset the hand floats off the foregrip | Its hand shape moves the hand far from **Grip**. Press **Move Grip to Hand** under **Main** in its hand shapes. |
 
 ## Next
 

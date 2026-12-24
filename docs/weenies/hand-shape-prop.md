@@ -81,7 +81,7 @@ grab point.
    **Spread**, and **Twist** fields for it in the Inspector.
 
    **Joint Limits** keeps every slider and handle from bending a joint the way a finger cannot. Turn it off only for
-   an odd grip. **Edit > Undo** takes back one change at a time, and **Clear** beside **Main** takes the hand drawn back
+   an odd grip. **Edit > Undo** takes back one change at a time, and **Reset** beside **Main** takes the hand drawn back
    to the game's hold.
 
 ### The left hand and the rest

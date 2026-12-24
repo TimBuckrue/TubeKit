@@ -1,8 +1,9 @@
 # TubeKit 4 Weenies
 
 Step by step guides to making mods for RETUBED with TubeKit, with pictures. You need no code for items, guns, hand
-shapes, and levels: you make them in the Unity editor. Code is for settings pages, buttons, campaigns, and anything of
-your own.
+shapes, and levels: you make them in the Unity editor. A level can have baked light and shadows, targets, enemies,
+doors and lifts, sounds, decals, fire and smoke, terrain, and a shooting course of its own. Code is for settings
+pages, buttons, campaigns, and anything of your own.
 
 New here? Read **Start here** in order, up to [Your first mod, start to finish](start-first-mod.md). Looking for one
 thing? Use the [I want to...](#i-want-to) table at the bottom, or the [glossary](glossary.md) for a word you do not
@@ -46,6 +47,9 @@ The rest of TubeKit's documentation, for when you need every detail, is in
 | [A mount on an item](item-mount-on-item.md) <!-- page: item-mount-on-item.md --> | A riser that carries a rail of its own for other attachments. |
 | [A mount type of your own](item-mount-type.md) <!-- page: item-mount-type.md --> | A rail only your own attachments fit, such as a dovetail. |
 | [A glove skin](item-glove-skin.md) <!-- page: item-glove-skin.md --> | Gloves of your own look on a game glove, worn on both hands. |
+| [A gun skin](item-gun-skin.md) <!-- page: item-gun-skin.md --> | Your own paint on one of the game's guns, on every copy of it. |
+| [Use a game part in your item](item-game-part.md) <!-- page: item-game-part.md --> | A part of one of the game's items, such as a slide, drawn by an item of your own. |
+| [Put a game item beside your model](item-reference.md) <!-- page: item-reference.md --> | One of the game's items drawn in the Scene view beside your model, to compare, never in your mod. |
 | [Checks and how to fix them](item-checks.md) <!-- page: item-checks.md --> | What the Problems list says, and the buttons that fix it for you. |
 
 ## Change the game's sounds
@@ -71,7 +75,8 @@ The rest of TubeKit's documentation, for when you need every detail, is in
 | [A magazine](gun-magazine.md) <!-- page: gun-magazine.md --> | A magazine with its own look, capacity, and rounds you see. |
 | [A round](gun-round.md) <!-- page: gun-round.md --> | A cartridge with its own look, speed, and damage. |
 | [A cartridge of your own](gun-own-cartridge.md) <!-- page: gun-own-cartridge.md --> | A caliber and a magazine fit that only your round, magazine, and gun use. |
-| [Parts and points](gun-parts-and-points.md) <!-- page: gun-parts-and-points.md --> | Which of your parts moves as the slide, the bolt, or the cylinder, where the muzzle is, and a rail of the gun's own. |
+| [Parts and points](gun-parts-and-points.md) <!-- page: gun-parts-and-points.md --> | Which of your parts moves as the slide, the bolt, or the cylinder, a part that moves its own way, which hand works each control, where the muzzle is, and a rail of the gun's own. |
+| [Muzzle devices and thread protectors](gun-muzzle-devices.md) <!-- page: gun-muzzle-devices.md --> | The muzzle devices your gun takes, chosen with a checkbox each, and a thread protector that is gone while one is on. |
 | [Sell it in the Hub and the Facility](gun-hub-facility.md) <!-- page: gun-hub-facility.md --> | A price, an unlock level, and a chance to find it on a chip in Facility runs. |
 
 ## Shape the hands
@@ -87,12 +92,24 @@ The rest of TubeKit's documentation, for when you need every detail, is in
 | Page | What it does |
 | --- | --- |
 | [Your first level](level-first.md) <!-- page: level-first.md --> | A level of your own in the Hub's sandbox panel, made in Unity with no code, tested, and walked in. |
-| [Light, sky, and fog](level-light-sky-fog.md) <!-- page: level-light-sky-fog.md --> | The sun, the sky, the light from every side, fog, lamps, and how many lamps the game draws. |
 | [Floors, walls, and what bullets hit](level-floors-colliders.md) <!-- page: level-floors-colliders.md --> | Your own shapes and models in a level, their colliders, and their surfaces. |
 | [Where the player starts and the VendO stands](level-start-and-vendo.md) <!-- page: level-start-and-vendo.md --> | The Player Start and the VendO Place, and the floor under them. |
+| [Light, sky, and fog](level-light-sky-fog.md) <!-- page: level-light-sky-fog.md --> | The sun, the sky, the light from every side, fog, lamps, reflections, and lighting baked with its shadows. |
 | [Sound, draw distance, and the pause menu](level-sound-and-distance.md) <!-- page: level-sound-and-distance.md --> | How far the player sees, Return To Hub, and the level's gunshot tail, reverb, and ambience. |
-| [The level's checks and their fixes](level-checks.md) <!-- page: level-checks.md --> | Every message about a level, and the buttons that fix it for you. |
-| [What a level cannot have yet](level-cannot-have.md) <!-- page: level-cannot-have.md --> | Baked light, enemies, moving parts, and what to do meanwhile. |
+| [Targets and items in a level](level-items.md) <!-- page: level-items.md --> | Steel targets, a gun on a table, or a crate of your own, there each time the level loads. |
+| [Enemies in a level](level-enemies.md) <!-- page: level-enemies.md --> | Enemies that guard, wander, or patrol, their teams, and enemies that come back after a while. |
+| [Where enemies can walk](level-enemy-navigation.md) <!-- page: level-enemy-navigation.md --> | Enemy Navigation: what counts as ground for the game's enemies, how to see it, and when to turn it off. |
+| [Parts that move](level-moving-parts.md) <!-- page: level-moving-parts.md --> | Doors, targets on rails, lifts, and blinking lights, animated in Unity's Animation window. |
+| [Doors, buttons, and signals](level-signals.md) <!-- page: level-signals.md --> | Triggers and signals: a door that opens as you walk up, a button, a lift, a pop-up target, and an alarm. |
+| [Sounds of your level](level-sounds.md) <!-- page: level-sounds.md --> | Audio Sources that hum from the start or sound on a signal, under the game's volume settings. |
+| [Decals](level-decals.md) <!-- page: level-decals.md --> | Stickers, signs, stains, and paths on your floors and walls, from URP Decal Projectors. |
+| [Particle systems](level-particles.md) <!-- page: level-particles.md --> | Fire, smoke, sparks, and fountains from Unity's Particle System: what the game draws and what it leaves out. |
+| [Terrain in a level](level-terrain.md) <!-- page: level-terrain.md --> | Hills, holes, and trees made with Unity's Terrain tools: what the game draws of them, and what to do in place of painted layers. |
+| [Make a dynamic shooting course](level-course.md) <!-- page: level-course.md --> | A course of your own in the game's Dynamic Shooting picker, run by the game's own runner and scored on a board of your best runs. |
+| [Every course target](level-course-targets.md) <!-- page: level-course-targets.md --> | Paper, no-shoots, animated paper, steel, spinners, plate racks, plinths, and climb handles. |
+| [A whole level](level-showcase.md) <!-- page: level-showcase.md --> | A training yard that uses every level feature at once, and the page that teaches each part. |
+| [The level's checks and their fixes](level-checks.md) <!-- page: level-checks.md --> | Every message about a level, word for word, and the buttons that fix it for you. |
+| [What a level cannot have yet](level-cannot-have.md) <!-- page: level-cannot-have.md --> | What no level can have yet, such as shadows of lights in real time, water, and logic in its signals, why, and what to do instead. |
 
 ## Convert a mod from H3VR
 
@@ -186,6 +203,7 @@ The rest of TubeKit's documentation, for when you need every detail, is in
 | make a shotgun, a bolt-action rifle, or a revolver | [How guns are made: templates](gun-templates.md) <!-- find: gun-templates.md --> |
 | give my gun a magazine of its own | [A magazine](gun-magazine.md) <!-- find: gun-magazine.md --> |
 | make ammunition only my gun takes | [A cartridge of your own](gun-own-cartridge.md) <!-- find: gun-own-cartridge.md --> |
+| put a suppressor on my gun, or hide a thread protector | [Muzzle devices and thread protectors](gun-muzzle-devices.md) <!-- find: gun-muzzle-devices.md --> |
 | put a thing I can pick up in the game | [A prop from your own model](item-prop-from-model.md) <!-- find: item-prop-from-model.md --> |
 | put a flashlight or a scope mount on a rail | [A rail attachment](item-rail-attachment.md) <!-- find: item-rail-attachment.md --> |
 | put a laser on a gun | [A rail laser](item-rail-laser.md) <!-- find: item-rail-laser.md --> |
@@ -194,7 +212,24 @@ The rest of TubeKit's documentation, for when you need every detail, is in
 | make a rail only my attachments fit | [A mount type of your own](item-mount-type.md) <!-- find: item-mount-type.md --> |
 | give my item a texture or make it glow | [Materials and textures](item-materials.md) <!-- find: item-materials.md --> |
 | make gloves of my own look | [A glove skin](item-glove-skin.md) <!-- find: item-glove-skin.md --> |
+| paint one of the game's guns | [A gun skin](item-gun-skin.md) <!-- find: item-gun-skin.md --> |
+| compare my model with a game item | [Put a game item beside your model](item-reference.md) <!-- find: item-reference.md --> |
+| put a slide or a magazine of the game on my item | [Use a game part in your item](item-game-part.md) <!-- find: item-game-part.md --> |
 | change how the hand holds my item | [Shape the hand on a prop](hand-shape-prop.md) <!-- find: hand-shape-prop.md --> |
+| shape the hand on my gun's grip and trigger | [Shape the hand on a gun](hand-shape-gun.md) <!-- find: hand-shape-gun.md --> |
+| make my gun's trigger or safety move its own way | [Own Motion](gun-parts-and-points.md#own-motion) <!-- find: gun-parts-and-points.md --> |
+| make a control of my gun work for one hand only | [One hand or both](gun-parts-and-points.md#one-hand-or-both) <!-- find: gun-parts-and-points.md --> |
+| see my magazine's rounds in Unity | [See its rounds](gun-magazine.md#see-its-rounds) <!-- find: gun-magazine.md --> |
+| fit my magazine's rounds to its feed lips, or raise rounds that sit too low | [Fit the rounds to your model](gun-magazine.md#fit-the-rounds-to-your-model) <!-- find: gun-magazine.md --> |
+| move my magazine's top round, or lean its stack | [Fit the rounds to your model](gun-magazine.md#fit-the-rounds-to-your-model) <!-- find: gun-magazine.md --> |
+| see where the template's points and parts are, with their numbers | [The template's numbers](gun-parts-and-points.md#the-templates-numbers) <!-- find: gun-parts-and-points.md --> |
+| see my magazine in my gun | [See your magazine in the well](gun-parts-and-points.md#see-your-magazine-in-the-well) <!-- find: gun-parts-and-points.md --> |
+| my magazine sticks out of the top | [See your magazine in the well](gun-parts-and-points.md#see-your-magazine-in-the-well) <!-- find: gun-parts-and-points.md --> |
+| put my rifle's grips where my model has them, as on a bullpup | [A rifle](gun-rifle.md) <!-- find: gun-rifle.md --> |
+| stop a hand floating off my gun's grip, fore grip, or foregrip | [Shape the hand on a gun](hand-shape-gun.md) <!-- find: hand-shape-gun.md --> |
+| show a second magazine palmed in the hand | [Shape the hand on a gun](hand-shape-gun.md) <!-- find: hand-shape-gun.md --> |
+| copy a hand pose to another state, grip, or gun | [Shape the hand on a gun](hand-shape-gun.md) <!-- find: hand-shape-gun.md --> |
+| turn my grab point so the hand holds it as the game's item | [Grab points](item-grab-points.md) <!-- find: item-grab-points.md --> |
 | change a sound of the game | [Replace a game sound](sound-replace.md) <!-- find: sound-replace.md --> |
 | give my gun a shot of its own | [A sound for one gun only](sound-one-gun.md) <!-- find: sound-one-gun.md --> |
 | bring my H3VR mod over | [Open an H3VR mod in Unity](convert-h3vr-mod.md) <!-- find: convert-h3vr-mod.md --> |
@@ -203,8 +238,35 @@ The rest of TubeKit's documentation, for when you need every detail, is in
 | fix what the Problems list says | [Checks and how to fix them](item-checks.md) <!-- find: item-checks.md --> |
 | add a settings page to my mod | [A settings page](code-settings-page.md) <!-- find: code-settings-page.md --> |
 | add a button to the wrist menu | [The wrist menu](code-wrist-menu.md) <!-- find: code-wrist-menu.md --> |
+| use TubeKit for Unity in a Unity project I already have | [A Unity project you already have](start-unity-project.md#a-unity-project-you-already-have) <!-- find: start-unity-project.md --> |
 | make a level, with no code | [Your first level](level-first.md) <!-- find: level-first.md --> |
 | make a level in code | [A sandbox level](code-sandbox-level.md) <!-- find: code-sandbox-level.md --> |
+| build walls, ramps, and floors bullets can hit | [Floors, walls, and what bullets hit](level-floors-colliders.md) <!-- find: level-floors-colliders.md --> |
+| choose where the player starts and where the VendO stands | [Where the player starts and the VendO stands](level-start-and-vendo.md) <!-- find: level-start-and-vendo.md --> |
+| make my level dark, give it a sunset, or a sky with clouds | [Light, sky, and fog](level-light-sky-fog.md) <!-- find: level-light-sky-fog.md --> |
+| add lamps with soft shadows | [Bake the lighting](level-light-sky-fog.md#bake-the-lighting) <!-- find: level-light-sky-fog.md --> |
+| make metal reflect the room | [Reflections](level-light-sky-fog.md#reflections) <!-- find: level-light-sky-fog.md --> |
+| give my level fog | [Fog](level-light-sky-fog.md#fog) <!-- find: level-light-sky-fog.md --> |
+| change how gunshots echo, or the hum of the place | [Sound, draw distance, and the pause menu](level-sound-and-distance.md) <!-- find: level-sound-and-distance.md --> |
+| put steel targets or a gun on a table in my level | [Targets and items in a level](level-items.md) <!-- find: level-items.md --> |
+| add enemies that guard, wander, or patrol | [Enemies in a level](level-enemies.md) <!-- find: level-enemies.md --> |
+| make enemies come back after they die | [Enemies in a level](level-enemies.md#the-enemy-fields) <!-- find: level-enemies.md --> |
+| see where enemies can walk | [Where enemies can walk](level-enemy-navigation.md) <!-- find: level-enemy-navigation.md --> |
+| make a door slide, a lift rise, or a target run on a rail | [Parts that move](level-moving-parts.md) <!-- find: level-moving-parts.md --> |
+| make a light blink | [Parts that move](level-moving-parts.md#what-a-clip-may-animate) <!-- find: level-moving-parts.md --> |
+| open a door when the player walks up, or with a button | [Doors, buttons, and signals](level-signals.md) <!-- find: level-signals.md --> |
+| make a target that pops up again after it is shot | [The seven examples](level-signals.md#the-seven-examples) <!-- find: level-signals.md --> |
+| set off an alarm when the player crosses a line | [The seven examples](level-signals.md#the-seven-examples) <!-- find: level-signals.md --> |
+| drop in a crate when the player presses a button | [Later, on a signal](level-items.md#later-on-a-signal) <!-- find: level-items.md --> |
+| play a hum or an alarm in my level | [Sounds of your level](level-sounds.md) <!-- find: level-sounds.md --> |
+| put a sign, a stain, or a path on a level's floor | [Decals](level-decals.md) <!-- find: level-decals.md --> |
+| add fire, smoke, sparks, or rain to a level | [Particle systems](level-particles.md) <!-- find: level-particles.md --> |
+| make hills, holes, and trees | [Terrain in a level](level-terrain.md) <!-- find: level-terrain.md --> |
+| make a timed shooting course with a score | [Make a dynamic shooting course](level-course.md) <!-- find: level-course.md --> |
+| put steel, a Texas star, or a no-shoot in my course | [Every course target](level-course-targets.md) <!-- find: level-course-targets.md --> |
+| fix what a level's checks say | [The level's checks and their fixes](level-checks.md) <!-- find: level-checks.md --> |
+| see a whole level with every feature | [A whole level](level-showcase.md) <!-- find: level-showcase.md --> |
+| know what a level cannot have | [What a level cannot have yet](level-cannot-have.md) <!-- find: level-cannot-have.md --> |
 | make my own campaign | [What a custom campaign is](campaign-about.md) <!-- find: campaign-about.md --> |
 | change the loot or the enemies of a Facility level | [A stage's loot](campaign-loot.md) <!-- find: campaign-loot.md --> |
 | test my mod without a headset | [Test in Game from Unity](test-in-game-unity.md) <!-- find: test-in-game-unity.md --> |

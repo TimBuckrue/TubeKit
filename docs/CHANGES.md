@@ -3,7 +3,287 @@
 What each version of TubeKit added, changed, and fixed. The newest comes first. Each version names its game build and the oldest RETUBED
 it runs on.
 
-## 1.1.1 (not released yet)
+## 1.2.0 (not released yet)
+
+Made for game build v200599 (Update 2 - Patch 3) and RETUBED 0.2.20, as 1.1.1 is.
+
+New:
+
+- Skins on the game's own items: a mod changes how a game item looks, and every copy of it draws with the skin, the
+  one from the VendO, the one found in the Facility, and the one a save brings back. A skin names the item's materials
+  by the game's names and lays its own paint over the game's base map by its alpha, or replaces it, with a normal map,
+  a packed map, a tint, and a normal strength. Item package format 8, a list `skins` beside `items`
+  (`docs\ITEM_PACKAGE.md`, "Skins"). A TubeKit that reads format 7 ignores the list.
+- The **Skins** page in ConfiguR and on the wrist menu: one row for each game item that has a skin, with Default and
+  each skin. One skin installed is enough, the item has it. The choice is kept in `retubed.tubekit.cfg`, never in a save.
+- TubeKit for Unity: **TubeKit Skin**, on a prefab of its own listed with the mod's items, with its starter
+  (**GameObject > TubeKit > Skin**), **Read Item**, a Materials list that fills itself from the item sheet, a preview of
+  the item with the skin laid over the game's texture, **Write UV Layout** for each base map, and its checks. A Base Map
+  that is mostly the game's own texture is an error: a mod may not ship the game's art.
+- Game parts: a node of any mod item may draw a part of a game item, or the whole item, by reference. The game supplies
+  the meshes and materials when it runs, and the part's colliders when asked. Format 8, a node's `gamePart`
+  (`docs\ITEM_PACKAGE.md`, "Game parts"). A package with one sets `minReader` 8, so a TubeKit that reads format 7
+  refuses it.
+- TubeKit for Unity: **TubeKit Game Part**, on a child of an item, with its starter (**GameObject > TubeKit > Game
+  Part**), the part as a choice from the item sheet with **Whole item** first, and the real part drawn in the Scene view
+  at the object's place.
+- The item sheet: one game item read from the author's own game, its objects, each renderer's mesh with its UVs, each
+  material by its name with its shader, and each base map as a picture (`docs\ITEM_SHEET.md`). `tubekit.py items`
+  writes it, and `templates` and `hands` with `--item-sheets` write it in the same start of the game. It stays in a Unity
+  project's `UserSettings\TubeKit\items`, and **Make Zip** and `tubekit.py package` refuse every file of it.
+- TubeKit for Unity: with the template's item sheet in the project, the Scene view draws a template's real model behind
+  the model, dimmed where the template still draws, see-through green where a node of yours replaces it, and faint gray
+  where it is hidden. **Make Sheets** and **Read Hands** read the item sheets too.
+- TubeKit for Unity: **Test in Game** spawns each game item a skin names and checks its materials draw the skin, and
+  checks each node with a game part draws it. A package's skins and game parts import, and export again the same.
+- **TubeKit Reference** (**GameObject > TubeKit > Reference Item**): one of the game's items drawn in the Scene view
+  beside the model from its item sheet, to compare. It holds only the item's ID, and the export leaves it out with
+  everything under it.
+- Muzzle mounts a gun chooses itself: a gun on a template takes the game's muzzle devices of the mount types it names,
+  not only its template's. On a template with a muzzle mount the mount gets the types, on one without, such as a
+  revolver, a muzzle mount is built at the Muzzle point, and an empty list takes every type away. The shot leaves from
+  the mounted device's muzzle, and its sound, flash, and mass count, as on the game's guns. The VendO lists the muzzle
+  devices of the chosen types beside the gun. Format 8, `firearm.muzzleMounts` and `firearm.muzzleThreadLength`
+  (`docs\ITEM_PACKAGE.md`, "Muzzle mounts"). A TubeKit that reads format 7 gives the gun its template's muzzle.
+- Mount covers: a part of a gun's model hides while something is on a mount of the gun, such as a thread protector, or
+  shows only then, such as a longer barrel. It follows the muzzle mount, the template's or the one TubeKit builds, or a
+  rail by its name. Format 8, a node's `mountCover`. A TubeKit that reads format 7 always draws the part.
+- TubeKit for Unity: **Muzzle Mounts** on TubeKit Firearm, a checkbox for each of the game's muzzle mount types by its
+  shown name with the template's marked, **Takes No Muzzle Device**, and **Muzzle Thread Length**. **TubeKit Mount
+  Cover**, with **Mount** and **While Mounted**. Their checks, export, and import.
+- The content list says which mount types are a muzzle's and their shape, and each gun's muzzle mount types. A template
+  sheet has its gun's in `firearm.muzzleMounts`.
+- Hands: a gun on a template says which hand works each of its controls, for a gun that is not ambidextrous: the
+  magazine release, the slide release and slide lock, the safety, the fire selector, an action lock, and a revolver's
+  cylinder release, ejector, and hammer, each either hand, the left only, the right only, or no hand. The hand is the
+  one holding the gun, as the game's own setting on each control means it. Format 8, `firearm.hands`
+  (`docs\ITEM_PACKAGE.md`, "Hands"). A TubeKit that reads format 7 lets the controls work as the template's do. A
+  template sheet has the template's in `firearm.hands`.
+- TubeKit for Unity: **Hands** on TubeKit Firearm, one row for each control of the template with **As the template**
+  showing the template's own, its check of a control the template does not have with a fix, its export, and its import.
+- A part's own motion: a gun's trigger, hammer, safety, selector, slide stop, or magazine catch bound to the template's
+  part turns or slides by values of its own, at each of the control's positions, in place of the template's. The game
+  moves it as it moves the template's part, and the gun shows the position it is in from the start. Format 8,
+  `firearm.parts[].motion` (`docs\ITEM_PACKAGE.md`, "A part's own motion"). A TubeKit that reads format 7 moves the
+  part as the template's.
+- TubeKit for Unity: **Own Motion** on TubeKit Part, with **Type**, **Axis**, and one value for each position of the
+  role, a line with the template's own motion when there is a sheet, its checks, export, and import.
+- A template sheet's `firearm.motions` says how the game moves the trigger, the hammer, the safety, the selector, the
+  slide stop, and the magazine catch, and each motion names its positions (`positions`) (`docs\TEMPLATE_SHEET.md`).
+  Make Sheets again for it.
+- **Template's Points and Parts** on TubeKit Firearm: each point and part of the template with its position and
+  rotation, **Copy**, and **Add Point** to make a point exactly there. A point's inspector gives the template's turn
+  too, and a template sheet's page writes its turns from -180 to 180.
+- TubeKit for Unity: **Preview Rounds** on TubeKit Magazine draws the magazine's rounds in the Scene view where the game
+  puts them, for a number of rounds loaded, with the template's follower and dummy rounds where the game moves them.
+  What the magazine's own model hides shows as faint outlines through it. A template sheet gets `magazine.column`, the
+  numbers it places them from (`docs\TEMPLATE_SHEET.md`). Make Sheets again for it.
+- A magazine's top round on the template's fit, and a leaned stack (item package format 9): TubeKit Magazine shows
+  **Top Position** and **Top Rotation**, which start at the template's top round, and **Lean**, and with Preview Rounds
+  on a box at the top round moves and turns it in the Scene view. Every gun feeds the round from where it is drawn.
+- **Preview Magazine** on TubeKit Firearm and its Well points: the Scene view draws the mod's magazine, or the game's,
+  seated in the well where the game puts it, with its top round, faint at the Well Entry, and says when it reaches
+  above the gun's top.
+- TubeKit for Unity: **Shape Hands** is a button at the end of TubeKit Firearm, TubeKit Magazine, and TubeKit Round. It
+  adds the hands of the template's main grip as a child, or selects them. It was only in the component's menu.
+- TubeKit for Unity: **Add Another Grip** under **Grip** of TubeKit Hand Shapes lists the item's grips that have no hand
+  shapes yet and makes them for the one chosen.
+- TubeKit for Unity: a change of **Grip** that would leave poses behind asks first, with **Add Another Grip**,
+  **Cancel**, and **Change Anyway**. Hand shapes whose Grip was changed with their poses still on them get one warning
+  with **Set Grip to ...**, in place of one for each pose.
+- TubeKit for Unity: once the hand is moved on a grip with states, a box says that moving the hand changes every pose of
+  that grip. It has a box to tick before **OK**, **Do not remind me again in this project**, and **Undo**, which takes
+  the move back.
+- TubeKit for Unity: the hand tool draws a gun's own trigger pulled while `TRIGGER_PRESS` is previewed or marked, as
+  far as its slider, so the finger has the pulled trigger to lie on. Wrap closes on it. Nothing of the model moves. A
+  trigger with Own Motion on is drawn by its own motion, any other from the template sheet's `firearm.motions`.
+  **Pulled Trigger** under the hands' view turns it off.
+- TubeKit for Unity: a TubeKit Grab Point on a gun, a magazine, or a round says at once that it is left out, as the
+  item keeps the template's grab points. Its inspector and the check's line replace it with TubeKit Hand Shapes, to
+  shape the hand on one of the template's grips, or on a gun with a TubeKit Point of Role Fore Grip or Main Grip, to
+  move that grip there. The GameObject and its children stay, and one undo takes it back. On a glove skin they offer
+  **Remove Grab Point**.
+- TubeKit for Unity: **Same as Main** on a marked state of TubeKit Hand Shapes, for a control the item does not have.
+  The state gets a shape of its own equal to the main shape on the fingers it moves, for the hands shown, and the
+  states the game mixes into it the same, so the hand stays still when the game plays it. **Reset** makes it follow again.
+- TubeKit for Unity's hand tool: **Copy Pose** and **Paste Pose** in each shape's options button, from one shape onto
+  another of any grip or item, the pasted hand sitting on its grip as the copied one sat on its own, and **Reset Both
+  Hands**. **Drop** and **Clear** are both named **Reset** now, and a long state's name is never cut.
+- TubeKit for Unity's hand tool: **Move Grip to Hand** moves a gun's main or fore grip, or a foregrip's grab point, to a
+  hand moved far off it, so the hand no longer floats off the player's own, and **Palmed Magazine** draws the second
+  magazine a hand holds on a magazine's palm grip, from the hand sheet's new `palm` points.
+- **Turn as the Game's** on TubeKit Grab Point: a grab point that copies a game item's hold is turned as the game's
+  grab point is, from the attach point on an attachment, and the inspector gives the game's place and turn with
+  **Copy**. The hand sheet's grab points carry their place from an attachment's attach point (`attach`).
+- Import H3VR Mod: a converted gun's own sounds come over. Each sound of its first-game audio set that the template
+  has a counterpart for, such as the shot, the slide, the hammer, the safety, and the magazine, becomes a sound
+  replacement kept to that gun and its magazines, in the profile's Sound Replacements, or in `sounds.json` beside
+  `items.json` from the command line. Importing again replaces those lines. Hand Work says which sound went where. The
+  recipe's `"sounds": false` keeps the template's.
+- A template sheet of a gun or magazine names the game's sounds its parts play (`sounds`).
+- Baked lighting and the sky in mod levels, made with Unity's own Lighting window, Reflection Probes, Light Probe
+  Groups, and skybox, with no new component: lightmaps, directional or not,
+  with the Baked lights' shadows, light probes that light hands, items, and enemies where they stand, reflection probes
+  the game renders when the level loads, and a skybox of any material, drawn into a cubemap and shown by the game's own sky
+  shader, with its ambient light. Every level, an older one and a level built in code too, gets an environment probe,
+  so shiny metal no longer reflects black. The checks hold a bake to what the
+  game draws, each with its fix.
+- Enemy navigation in every mod level: the game builds where enemies walk from the level's colliders while the view is
+  black, so the VendO's Sosig spawner and the game's enemies work in mod levels. On by default: the TubeKit Level's
+  **Enemy Navigation**, a level's `navigation` in levels.json (a level of format 1 has it), and
+  `LevelDefinition.Navigation` for a level built in code. It goes with the level and leaves nothing in the Hub.
+  **Show Enemy Navigation** draws where enemies can walk in the Scene view.
+- Targets, items, and enemies placed in a level made in Unity: **TubeKit Spawn**, a level's `spawns` in levels.json.
+  An item spawn places any game item or an item of the mod while the view is black, a normal item from then on. An
+  enemy spawn places the game's enemies of a Sosig profile after the fade-in, with a team, Guard, Wander, or Patrol from
+  the game's own behaviors, a count, and a respawn. Level enemies stay out of vault scene saves and come back after a
+  restore. A spawn that waits for a signal starts on a TubeKit On Signal set to **Spawn** (the listeners' `spawn`).
+  TubeKit for Unity has search lists of the mod's and the game's items and of the game's enemies, boxes of each
+  item's size and drawings of each enemy group in the Scene view, and the checks with their fixes. The game content list holds each item's size and each Sosig
+  profile's shown name, family, role, and spawner flag.
+- Moving parts, signals, and sounds in levels made in Unity, with no code. A clip made in Unity's Animation window plays
+  in the game on the game's clock: doors, targets on rails, lifts that carry the player straight up and down, blinking
+  lights, and parts that show and hide. **TubeKit Motion** says when and how it plays. **TubeKit Trigger** sends a
+  signal when the player enters or leaves a zone, a hand touches a part, a part is shot, the level loads, another
+  signal arrives, or a motion reaches its end. **TubeKit On Signal** plays, stops, shows, hides, moves the player, or
+  plays a sound. A plain Audio Source with a .wav or .ogg clip is a sound of the level, under the game's volume
+  settings. levels.json `motions`, `triggers`, `listeners`, `sounds`, and a node's `hidden`.
+- Decals in levels: a URP Decal Projector becomes a lit transparent mesh clipped from the level's meshes inside its box,
+  lifted off the surface, in the draw order of its Priority, matte or shiny as its material says, with no normal
+  map, and nothing where its picture is clear.
+- Particle systems in levels: Unity's Particle System, rebuilt by the game on its own particle shader, every module but
+  Lights, Triggers, External Forces, and Custom Data, with sub emitters, trails, collision with the level, and
+  flip-book blending. A node's `particles` in levels.json. A TubeKit On Signal set to **Play Particles** or **Stop
+  Particles** starts or stops it (the listeners' `playParticles` and `stopParticles`).
+- Terrain in levels: a Unity Terrain is exported as meshes in chunks of 64 x 64 quads with its heights, holes, and
+  Mesh Colliders, one ground material for the whole terrain, and a game surface per terrain layer. Neighbor terrains
+  are joined along their edges, and a terrain baked in the Lighting window keeps its lightmap. The new **TubeKit
+  Terrain** component sets Mesh Detail, Ground Material, Surfaces, and Trees, and **Tint From Layers** tints the ground
+  with the painted layers' colors (item package format 9). A terrain without it exports with the defaults. Before, a
+  terrain was an error.
+- Terrain trees in levels: each tree is its prefab's first level of detail and its root's colliders, placed, turned,
+  and scaled as the terrain has it. Every tree of a prototype shares one mesh and one material. At most 2,000 trees.
+  Tree shaders, wind, and billboards are not drawn.
+- Skinned meshes in levels: a Skinned Mesh Renderer is drawn in the pose it has in the scene, with its blend shapes as
+  set, as a plain mesh with its materials. A Mesh Collider beside it that uses the same mesh takes the same pose. It
+  does not move. Before, it was an error.
+- Dynamic shooting courses made in Unity: a level with **TubeKit Course** is listed in the game's Dynamic Shooting
+  picker in a pack of the mod's own, built on a stage of its own above the hall when the player starts it, and run by
+  the game's own course runner: the start panel, the kit, the timer, the hits, the stop buttons, the card, and Return To
+  Menu. **Make It a Course** on the TubeKit Level turns a level into one. Course targets are TubeKit Spawns of the kind
+  Course target: paper of every shape, no-shoots, animated paper, steel, spinners, plate racks, hand plinths, and climb
+  handles, drawn at their true size. Paper may ride a moving part, steel and plinths send signals, and a course sends
+  `run started` and `run ended`. Every run is kept on a board on the player's PC, headed Best and Latest on the game's
+  score panel, and never in the game's save or online (`docs\weenies\level-course.md`, `docs\COURSES.md`).
+- TubeKit 4 Weenies: **A gun skin**, **Use a game part in your item**, **Muzzle devices and thread protectors**, and a
+  page for each level feature, from light, sky, and fog to a dynamic shooting course, with pictures. **A whole level**
+  is a training yard that uses every feature at once and links the page that teaches each. **Parts and points** has Own
+  Motion and which hand works each control, and **The level's checks and their fixes** quotes every level check word for
+  word.
+- Item package format 9: a material's `lit` draws a transparent surface lit, as glass, a visor, or a sticker,
+  `vertexColors` tints it by the mesh's vertex colors, `decal` gives a decal its draw order, and `particle` makes a
+  material for a level's particle system on the game's particle shader. `MaterialBlend.LitTransparent` and
+  `MaterialDescription.VertexColors` for materials made in code. An older TubeKit ignores the fields, so a mod with them
+  sets its TubeKit Version to 1.2.0.
+- Level file format 2 (`docs\LEVEL_PACKAGE.md`). TubeKit 1.2.0 reads every format 1 file as before. A file sets
+  `minReader` 2 only when a level would be wrong without a field of format 2, such as lightmaps, moving parts, signals,
+  particle systems, or a course.
+- Level features: the level system is a pipeline of named features, each in files of its own and added with one line
+  on each side, with steps at defined points of a level's life, a guard that keeps a failing feature from failing the
+  level, and costs added up across features (`docs\LEVEL_FEATURES.md`).
+- `ItemFeatures.Skins`, `ItemPackage.Skins`, `ItemPackage.SkippedSkins`, and `PackageSkin`.
+- `run.Arms.Carry(item, position, rotation)` in a self-test: holds an item at a place and moves a held item there, to
+  carry a magazine up to a well as a hand does.
+- TubeKit's own test mods: suites for skins (`skins`, `skins-overlay`, `skins-page`, `skins-mistakes`), game parts
+  (`parts`), muzzle mounts (`muzzle`, `muzzle-unknowns`, `muzzle-covers`), a gun's hands (`templates-hands`), a part's
+  own motion (`templates-motion`), a magazine's rounds (`templates-preview`), and the VendO's first showing of a mod
+  item (`templates-vendolag`), and control suites (`skins-control`, `parts-control`, `muzzle-control`) where the game's
+  own items must stay as they are.
+
+Changed:
+
+- TubeKit for Unity: the field **Grab Point** of TubeKit Hand Shapes is now named **Grip**, as it was easy to take for
+  the component TubeKit Grab Point. Its fix buttons are **Clear Grip** and **Set Grip to ...**. Saved prefabs and item
+  packages are unchanged.
+- What the Indoor Range left behind no longer reaches a mod level, made in Unity or in code. These change how today's
+  levels look and sound, on purpose:
+  - A level with no sky of its own has TubeKit's light blue (0.45, 0.62, 0.85), not the range's leftover blue, and the
+    head camera always clears to the level's sky.
+  - A level with no ambient light of its own has a neutral gray (0.5, 0.5, 0.5 at intensity 1), written into the
+    ambient probe and every light probe of the scene. Items, hands, and the VendO are no longer lit by the range's baked
+    light, and never black.
+  - A level that names no sound has TubeKit's: the gunshot tail `OutsideOpen`, no reverb, and no ambience, not the
+    range's indoor ambience. A class name the game does not have is one warning, and the default.
+  - Bullets fly over the whole of a level built in code too, 50 m around its colliders.
+  - The VendO's game mode is the sandbox's in every mod level, set before the VendO starts.
+  - A top-level object of the base scene that TubeKit's list does not know and that draws or collides is switched off,
+    with one warning. A mod's own `StripRoots` list still decides alone. An object another mod put into the scene
+    always stays.
+- TubeKit for Unity: a transparent URP Lit or Simple Lit material is now lit transparent in the game, as Unity shows
+  it, not an unlit glow. An item exported again with one changes its look on purpose, and the first export says so once.
+  A package exported before keeps its look. TubeKit/Item Preview has the blend **Lit Transparent**, **Vertex Colors**,
+  and **Decal Order**.
+- TubeKit for Unity: the value **Base Scene** of a level's Sky, Ambient, and Fog is now **Game Default**. Older scenes
+  open as they were saved.
+- Vault scenes of a level with `OwnVaultScenes` off are filed under the scene the base scene's own data names, which in
+  game build v200599 is Proving Grounds. The docs and the warning now say so.
+- TubeKit 4 Weenies: **Shape the hand on a gun** starts with how hands work on a gun, and has the Same as Main step.
+
+Fixed:
+
+- Import H3VR Mod: a converted gun's safety showed its fire look on safe, and on fire it turned only halfway toward
+  safe. A bound part moved by its template's amounts, never by its own, and the trigger, hammer, and slide stop moved
+  wrongly too, only less visibly. Each part now gets the first game's own motion where its gun gives one, and Hand
+  Work says for each part what it takes.
+- Import H3VR Mod: a magazine is straight or curved by all its display rounds, not the top three, so a straight
+  pistol magazine with a hand-placed wobble no longer draws its rounds in a tight curve. The spacing comes from all the
+  rounds too.
+- Import H3VR Mod: a converted gun's main grip sat half a round too far forward. On a handgun whose first-game hold
+  point puts the hand ahead of the magazine, under the barrel, the hand now goes on the magazine's line, and Hand
+  Work says so.
+- Import H3VR Mod: a converted handgun pointed higher or lower in the hand than its template. Its grip now turns as
+  the template's does.
+- Import H3VR Mod: a converted gun's magazine was hard to start into the well, because the game caught it with its top
+  already inside the grip. The well's path is now long enough that the magazine's top meets the well's mouth when the
+  game takes over.
+- A gun with a Well Entry point takes a magazine from the hand at the start of its path, as a game gun does. The
+  well's trigger was turned and scaled with the path, which put it beside the line a magazine's top travels, so a
+  magazine had to be pushed around before the game took it. Since 1.0.0.
+- A magazine or gun of a caliber its package has no round for comes with the game's round of that caliber, so its
+  magazine is full from the VendO in a sandbox level. It came empty.
+- A gun whose slide does not travel far enough to get behind its magazine's top round no longer chambers a round the
+  moment a magazine is in, and the round is fed with the stroke. The game picks a round up where the breech face
+  passes its base, and a base the face never passes counted as passed with the slide closed. TubeKit now sets where
+  the slide pushes the round for such a gun, the game's own setting, so the slide's drawn travel and the magazine's
+  drawn rounds stay as the model has them. A converted gun is where this showed.
+- A muzzle device no longer hangs a few millimeters off the muzzle of a gun that hides all of its template's model. The
+  M1911A1 and the G17Gen3 have their mount ahead of the muzzle, on a piece of threaded barrel they draw when a device
+  goes on, and a gun that hides the template does not draw it. The mount now sits at the Muzzle point there. On such a
+  gun with no part of its own as the barrel, the mount also stands still while the slide moves. It rode the template's
+  hidden barrel, so a suppressor slid back into the muzzle with the slide.
+- The game no longer hitches when the VendO first shows a mod item. TubeKit draws the pictures it has not kept yet a
+  few seconds after the Hub or a sandbox level loads, one at a time, and spreads each drawing over frames: a template's
+  model loads over frames, and the picture's averaging, shadow, and file are made off the main thread. The pictures
+  look the same. Since 1.0.0.
+- `SelfTestArms.AttachToMuzzle` screws a threaded device all the way home. It used to leave it at the thread's start,
+  where the shot's pressure unscrewed it.
+- TubeKit for Unity: a caliber or magazine fit of the mod's own on an item that no profile lists said the profile had
+  no such definition and to add one there. It now says that no profile lists the item.
+- TubeKit for Unity copied into `Assets` builds and tests: the code templates are read beside the scripts that run, a
+  mod needs only its own parts' templates, a missing one is named with its folder, and the checklist offers **Use
+  RETUBED's Copy** when the project's copy differs from RETUBED's or is there twice (`tubekit.py unity-use`).
+- A magazine made on a template spawn locks as its template does: a locked pocket or quick belt slot hands out the
+  mod's magazine with the same rounds, and a game gun's copy keeps a mod magazine in its well. It harnesses as its
+  template does, as before.
+- A prop or an attachment that a hand holds lands, goes into a pocket, and comes out of it with the sounds of the game
+  item its grab point copies, where it was silent. An item's own Impact Sound now plays on a gun, a magazine, or a round
+  too, where it was left out, and on every item it plays in place of the game's impact.
+- TubeKit for Unity: Test in Game checks each item In The Hub And Facility, its unlock level and price by the game's own
+  lists in the Hub, with `ModItemsInVault` on in the test's own config (`SelfTestHub.cs`). A note says where unlock levels
+  act when the chosen RETUBED keeps mod items sandbox only.
+- TubeKit 4 Weenies: **A foregrip** and **Grab points** place and turn the grab point as the game's own foregrip and
+  coffee mug have it, since **Copy From** copies the hold but not the turn. The hand closed around the gun's handguard
+  above the foregrip, and off the mug's handle.
 
 ## 1.1.1 (2026-12-22)
 

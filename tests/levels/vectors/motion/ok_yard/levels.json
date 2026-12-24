@@ -1,0 +1,563 @@
+{
+ "format": "tubekit.levels",
+ "version": 2,
+ "producer": "make_vectors",
+ "levels": [
+  {
+   "id": "MotionYard",
+   "name": "Test Motion Yard",
+   "description": "Moving parts for TubeKit's motion test.",
+   "spawn": {
+    "pos": [
+     0,
+     0,
+     0
+    ]
+   },
+   "vendo": {
+    "pos": [
+     -4,
+     0,
+     -3
+    ]
+   },
+   "surface": "Concrete_Solid",
+   "nodes": [
+    {
+     "name": "Floor",
+     "primitive": "cube",
+     "materials": [
+      "Gray"
+     ],
+     "pos": [
+      0,
+      -0.5,
+      0
+     ],
+     "scale": [
+      40,
+      1,
+      40
+     ],
+     "colliders": [
+      {
+       "shape": "box",
+       "size": [
+        1,
+        1,
+        1
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Slider",
+     "primitive": "cube",
+     "materials": [
+      "Gray"
+     ],
+     "pos": [
+      -6,
+      1,
+      6
+     ],
+     "scale": [
+      0.5,
+      0.5,
+      0.5
+     ],
+     "colliders": [
+      {
+       "shape": "box",
+       "size": [
+        1,
+        1,
+        1
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Shuttle",
+     "primitive": "cube",
+     "materials": [
+      "Gray"
+     ],
+     "pos": [
+      6,
+      1,
+      6
+     ],
+     "scale": [
+      0.5,
+      0.5,
+      0.5
+     ]
+    },
+    {
+     "name": "Spinner",
+     "primitive": "cube",
+     "materials": [
+      "Gray"
+     ],
+     "pos": [
+      -4,
+      2,
+      10
+     ],
+     "scale": [
+      1,
+      0.2,
+      0.2
+     ]
+    },
+    {
+     "name": "Rail",
+     "primitive": "cube",
+     "materials": [
+      "Gray"
+     ],
+     "pos": [
+      0,
+      1.3,
+      6
+     ],
+     "scale": [
+      2.4,
+      1.5,
+      0.1
+     ],
+     "colliders": [
+      {
+       "shape": "box",
+       "size": [
+        1,
+        1,
+        1
+       ]
+      }
+     ],
+     "surface": "MildSteel_10mm"
+    },
+    {
+     "name": "Fast",
+     "primitive": "cube",
+     "materials": [
+      "Gray"
+     ],
+     "pos": [
+      10,
+      1,
+      6
+     ],
+     "scale": [
+      0.5,
+      0.5,
+      0.5
+     ]
+    },
+    {
+     "name": "Lift",
+     "primitive": "cube",
+     "materials": [
+      "Gray"
+     ],
+     "pos": [
+      8,
+      -0.1,
+      -6
+     ],
+     "scale": [
+      3,
+      0.2,
+      3
+     ],
+     "colliders": [
+      {
+       "shape": "box",
+       "size": [
+        1,
+        1,
+        1
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Secret",
+     "primitive": "sphere",
+     "materials": [
+      "Gray"
+     ],
+     "pos": [
+      -2,
+      1,
+      3
+     ],
+     "scale": [
+      0.5,
+      0.5,
+      0.5
+     ],
+     "hidden": true
+    },
+    {
+     "name": "Blinker",
+     "pos": [
+      -8,
+      0,
+      0
+     ]
+    },
+    {
+     "name": "Bulb",
+     "parent": 8,
+     "primitive": "sphere",
+     "materials": [
+      "Gray"
+     ],
+     "pos": [
+      0,
+      1.5,
+      0
+     ],
+     "scale": [
+      0.3,
+      0.3,
+      0.3
+     ]
+    },
+    {
+     "name": "Lamp",
+     "pos": [
+      -8,
+      3,
+      0
+     ],
+     "light": {
+      "type": "point",
+      "range": 6,
+      "intensity": 2
+     }
+    },
+    {
+     "name": "Flyer",
+     "primitive": "cube",
+     "materials": [
+      "Gray"
+     ],
+     "pos": [
+      12,
+      1,
+      -12
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ],
+     "colliders": [
+      {
+       "shape": "box",
+       "size": [
+        1,
+        1,
+        1
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Backstop",
+     "primitive": "cube",
+     "materials": [
+      "Gray"
+     ],
+     "pos": [
+      14,
+      1.3,
+      0
+     ],
+     "scale": [
+      2,
+      2,
+      0.3
+     ],
+     "colliders": [
+      {
+       "shape": "box",
+       "size": [
+        1,
+        1,
+        1
+       ]
+      }
+     ],
+     "surface": "MildSteel_10mm"
+    }
+   ],
+   "motions": [
+    {
+     "node": 1,
+     "length": 2,
+     "sweep": [
+      -6.25,
+      0.75,
+      5.75,
+      -3.75,
+      1.25,
+      6.25
+     ],
+     "tracks": [
+      {
+       "node": 1,
+       "pos": [
+        [
+         0,
+         -6,
+         1,
+         6
+        ],
+        [
+         2,
+         -4,
+         1,
+         6
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "node": 2,
+     "length": 1,
+     "plays": "thereAndBack",
+     "tracks": [
+      {
+       "node": 2,
+       "pos": [
+        [
+         0,
+         6,
+         1,
+         6
+        ],
+        [
+         1,
+         8,
+         1,
+         6
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "node": 3,
+     "length": 4,
+     "plays": "loop",
+     "tracks": [
+      {
+       "node": 3,
+       "rot": [
+        [
+         0,
+         0,
+         0,
+         0,
+         1
+        ],
+        [
+         1,
+         0,
+         0.7071068,
+         0,
+         0.7071068
+        ],
+        [
+         2,
+         0,
+         1,
+         0,
+         0
+        ],
+        [
+         3,
+         0,
+         0.7071068,
+         0,
+         -0.7071068
+        ],
+        [
+         4,
+         0,
+         0,
+         0,
+         -1
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "node": 4,
+     "length": 2,
+     "plays": "pingPong",
+     "tracks": [
+      {
+       "node": 4,
+       "pos": [
+        [
+         0,
+         -1,
+         1.3,
+         6
+        ],
+        [
+         2,
+         1,
+         1.3,
+         6
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "node": 5,
+     "length": 2,
+     "speed": 2,
+     "tracks": [
+      {
+       "node": 5,
+       "pos": [
+        [
+         0,
+         10,
+         1,
+         6
+        ],
+        [
+         2,
+         12,
+         1,
+         6
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "node": 6,
+     "length": 8,
+     "plays": "loop",
+     "tracks": [
+      {
+       "node": 6,
+       "pos": [
+        [
+         0,
+         8,
+         -0.1,
+         -6
+        ],
+        [
+         2,
+         8,
+         -0.1,
+         -6
+        ],
+        [
+         4,
+         8,
+         1.9,
+         -6
+        ],
+        [
+         6,
+         8,
+         1.9,
+         -6
+        ],
+        [
+         8,
+         8,
+         -0.1,
+         -6
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "node": 8,
+     "length": 1,
+     "plays": "loop",
+     "tracks": [
+      {
+       "node": 9,
+       "active": [
+        [
+         0,
+         1
+        ],
+        [
+         0.5,
+         0
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "node": 10,
+     "length": 2,
+     "plays": "loop",
+     "tracks": [
+      {
+       "node": 10,
+       "lightIntensity": [
+        [
+         0,
+         1
+        ],
+        [
+         1,
+         5
+        ],
+        [
+         2,
+         1
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "node": 11,
+     "length": 10,
+     "tracks": [
+      {
+       "node": 11,
+       "pos": [
+        [
+         0,
+         12,
+         1,
+         -12
+        ],
+        [
+         10,
+         12,
+         150,
+         -12
+        ]
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "minReader": 2
+}

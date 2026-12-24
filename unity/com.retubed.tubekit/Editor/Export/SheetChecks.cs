@@ -6,7 +6,7 @@
 // - SheetMath: a sheet's places as Unity's types.
 // - ItemPass.SheetChecks: a part, a role, a rail, or a point the template does not have, a hidden name it does not
 //   have, a gun template of another class, a round far from its template's size, a magazine whose model does not
-//   reach the template's body.
+//   reach the template's body, and a top round moved far from the template's on the template's fit.
 using System;
 using System.Collections.Generic;
 using System.Globalization;
@@ -314,6 +314,8 @@ namespace TubeKit.Unity.Editor
             if (refused != null)
                 Warn("The template " + sheet.Id + " " + refused + ". Choose another template.", KindComponent);
             string kind = sf != null ? TemplateSheets.GunKind(sf.Class, sf.Action, sf.Kind) : null;
+            SheetMuzzle(sheet);                     // format 8 (ItemPassMuzzle.cs)
+            SheetControlHands(sheet);               // format 8 (ItemPassControlHands.cs)
             if (gun.slideTravel.set && TemplateSheets.Manual(kind))
             {
                 var i = Warn("The template " + sheet.Id + " is " + TemplateSheets.KindWords(kind) + ", which has no slide travel to draw, so Slide Travel is not used. Turn Slide Travel off.", gun);
@@ -379,6 +381,8 @@ namespace TubeKit.Unity.Editor
             if (magazine.follower != null && sm != null && sm.Follower == null)
                 Warn("The template " + sheet.Id + " has no follower, so the follower node stays where it is.", magazine);
             if (magazine.hideTemplate == MagazineHide.Listed) SheetHidden(sheet, magazine.hideTemplateNames);
+            SheetTopRound(sheet);
+            SheetLean(sheet);
             if (!anyDrawn) return;
 
             // the body: what the template draws but the follower, the spring, and what is under them
@@ -398,6 +402,38 @@ namespace TubeKit.Unity.Editor
             if (gap > 0.005f)
                 Warn("The model is " + SheetMath.Mm(gap) + " mm from the body of the template " + sheet.Id
                      + ", so it does not sit in the well. Build it where the template's magazine is: the root is the point that meets the well.", Root);
+        }
+
+        /// <summary>the top round moved far on the template's fit: every gun of that fit feeds it from there, the game's too</summary>
+        internal const float FarTopMeters = 0.005f, FarTopDegrees = 10f;
+
+        void SheetTopRound(TemplateSheet sheet)
+        {
+            var s = magazine.stack;
+            var top = sheet.Magazine?.TopRound;
+            if (!magazine.ownStack || s == null || top == null || (!s.topPosition.set && !s.topRotation.set) || RoundPreview.OwnFit(magazine, sheet)) return;
+            float move = s.topPosition.set ? Vector3.Distance(s.topPosition.value, SheetMath.V(top.Pos)) : 0f;
+            float turn = s.topRotation.set ? Quaternion.Angle(Quaternion.Normalize(s.topRotation.value), SheetMath.Q(top.Rot)) : 0f;
+            if (move <= FarTopMeters && turn <= FarTopDegrees) return;
+            FarTop(move, turn);
+        }
+
+        /// <summary>a Lean the game leaves out, because the stack runs along the top round</summary>
+        void SheetLean(TemplateSheet sheet)
+        {
+            var s = magazine.stack;
+            if (!magazine.ownStack || s == null || !s.lean.set || s.lean.value == 0f || Mathf.Abs(s.lean.value) > PackageReader.MaxLean) return;
+            var plan = RoundPreview.Plan(magazine, sheet);
+            if (plan.Notes.Contains(RoundPreview.LeanAlongNote)) Warn(LeanAlong, magazine);
+        }
+
+        void FarTop(float move, float turn)
+        {
+            int deg = Mathf.RoundToInt(turn);
+            string far = move >= 0.0001f && deg > 0 ? SheetMath.Mm(move) + " mm and " + deg + " degrees"
+                       : deg > 0 ? deg + " degrees" : SheetMath.Mm(move) + " mm";
+            Warn("The top round is " + far + " from the template's, and every gun of the template's fit feeds it from there, "
+                 + "so it may show through a game gun's slide. Give the magazine a fit of its own if only your guns take it.", magazine);
         }
 
         void SheetRound(TemplateSheet sheet)

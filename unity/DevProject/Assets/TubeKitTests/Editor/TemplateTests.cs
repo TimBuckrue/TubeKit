@@ -531,7 +531,16 @@ namespace TubeKit.Unity.DevTests
             Issues.NoErrors(ItemExporter.Validate(fits), "Validate of an item no profile lists does not check own:<ID>");
             var rf = Exp.Build(fits);
             T.False(rf.Ok, "Build does not pass a fit the definitions do not have");
-            Issues.Expect(rf.Issues, IssueLevel.Error, "a fit of the mod's own that the definitions do not have", "own:Nowhere");
+            var nowhere = Issues.Expect(rf.Issues, IssueLevel.Error, "a fit of the mod's own that the definitions do not have", "own:Nowhere");
+            // the item is in no profile: the line says so, not to add a fit to a profile it is not in
+            T.True(nowhere.Message.Contains("no profile lists the gun"), "the line says no profile lists the gun: " + nowhere.Message);
+            T.False(nowhere.Message.Contains("of the profile's definitions"), "and not that the profile lacks the fit");
+            T.True(nowhere.Fix == null, "and offers no fix");
+            var lone = Round("LoneRound");
+            lone.GetComponent<TubeKitRound>().caliber = "own:Nowhere";
+            var lr = Exp.Build(lone);
+            var loneLine = Issues.Expect(lr.Issues, IssueLevel.Error, "a caliber of the mod's own on a round in no profile", "own:Nowhere");
+            T.True(loneLine.Message.Contains("no profile lists the round") && !loneLine.Message.Contains("Add a caliber"), "a round's caliber in no profile says so: " + loneLine.Message);
 
             // a gun's points and parts on another kind
             var prop = Items.SimpleProp("PropWithGunBits");
@@ -689,6 +698,7 @@ namespace TubeKit.Unity.DevTests
             var v = ItemExporter.Validate(round);
             var i = Issues.Expect(v, IssueLevel.Error, "a caliber the profile does not have", "own:Long10");
             Issues.ContextIs(i, round, "the round");
+            T.True(i.Message.Contains("of the profile's definitions"), "a round in a profile: the profile has no such caliber");
             c.caliber = "own:Long9";
 
             // an unused definition: the reader's sentence, once, on the profile
@@ -874,15 +884,36 @@ namespace TubeKit.Unity.DevTests
             Exp.NearRot(Exp.Q(Quaternion.Euler(-8f, 0f, 0f)), it.Magazine.Stack.TopRot, 1e-5f, "top rotation");
             T.False(r.Issues.Any(i => i.Level == IssueLevel.Warning && i.Message.Contains("top round")), "no warning on a fit of its own");
 
-            // the template's fit: one warning, on the magazine
+            T.False(ItemJson(r).Contains("\"version\": 9,"), "a top round on a fit of its own needs no format 9");
+
+            // the template's fit: used from format 9, so no warning, and the package is version 9
             c.fit = "";
             ExportCache.Bump();
             var v = ItemExporter.Validate(mag);
             Issues.NoErrors(v, "top on the template's fit is no error");
-            var w = Issues.Expect(v, IssueLevel.Warning, "top on the template's fit", "keeps the template's top round");
-            Issues.ContextIs(w, mag, "the magazine");
-            var rb = Exp.Build(options, mag);
-            T.Equal(1, rb.Issues.Count(i => i.Level == IssueLevel.Warning && i.Message.Contains("top round")), "said once: " + Issues.Text(rb.Issues));
+            T.False(v.Any(i => i.Level == IssueLevel.Warning && i.Message.Contains("keeps the template's top round")), "no warning: " + Issues.Text(v));
+            var itTpl = Built(mag, options, out var rb);
+            T.False(rb.Issues.Any(i => i.Level == IssueLevel.Warning && i.Message.Contains("keeps the template's top round")), "no warning on the build: " + Issues.Text(rb.Issues));
+            T.True(ItemJson(rb).Contains("\"version\": 9,"), "a top round on the template's fit writes version 9");
+            T.Near(new[] { 0f, -0.005f, 0.012f }, itTpl.Magazine.Stack.TopPos, 1e-7f, "top position on the template's fit");
+            T.True(itTpl.Magazine.Stack.TopAnyFit, "the reader uses it on the template's fit");
+
+            // the lean: written from -20 to 20 degrees, an error past them, version 9 on a fit of its own too
+            c.fit = "own:TopFit";
+            c.stack.lean = new OptionalFloat(6f);
+            var itLean = Built(mag, options, out var rl);
+            T.True(itLean.Magazine.Stack.Lean.HasValue && Mathf.Abs(itLean.Magazine.Stack.Lean.Value - 6f) < 1e-6f, "lean written and read back");
+            T.True(ItemJson(rl).Contains("\"lean\": 6"), "the text has the lean");
+            T.True(ItemJson(rl).Contains("\"version\": 9,"), "a lean writes version 9");
+            c.stack.lean = new OptionalFloat(21f);
+            ExportCache.Bump();
+            var vl = ItemExporter.Validate(mag);
+            Issues.Expect(vl, IssueLevel.Error, "a lean past 20 degrees", ItemPass.LeanRange);
+            c.stack.lean = new OptionalFloat(0f);
+            var itZero = Built(mag, options, out _);
+            T.False(itZero.Magazine.Stack.Lean.HasValue, "a lean of 0 is not written");
+            c.stack.lean = new OptionalFloat(-4f);
+            ExportCache.Bump();
 
             // import and the round trip, with the fit of its own
             c.fit = "own:TopFit";
@@ -894,7 +925,8 @@ namespace TubeKit.Unity.DevTests
             var ic = imp.Prefabs[0].GetComponent<TubeKitMagazine>();
             T.True(ic.ownStack && ic.stack.topPosition.set && ic.stack.topRotation.set, "the imported stack has its top");
             T.True(Vector3.Distance(ic.stack.topPosition.value, new Vector3(0f, -0.005f, 0.012f)) < 1e-6f, "top position imported");
-            T.Empty(PackageImporter.RoundTripDiff(pkg, Ctx.AssetDir + "/Again"), "round trip with the top round");
+            T.True(ic.stack.lean.set && Mathf.Abs(ic.stack.lean.value + 4f) < 1e-6f, "lean imported");
+            T.Empty(PackageImporter.RoundTripDiff(pkg, Ctx.AssetDir + "/Again"), "round trip with the top round and the lean");
         }
 
         [TkTest]

@@ -1,13 +1,13 @@
 // COPY of src\Items\Backend\PackageReader.cs (TubeKit). Do not edit here: edit the original and run tools\sync_unity_shared.py.
-// Reads and checks items.json, formats 1 to 7 (docs\ITEM_PACKAGE.md). Unity-free, with Hands\HandJoints.cs for the
+// Reads and checks items.json, formats 1 to 9 (docs\ITEM_PACKAGE.md). Unity-free, with Hands\HandJoints.cs for the
 // joints' names:
 // the offline test compiles it on .NET, and the Python reference validator (python\tubekit_py\itempkg.py) follows the
 // same rules and passes the same vectors (tests\items\vectors\). Keep the two in step: a rule changed here is changed
 // there.
 //
 // A mistake in the top level, a material, a mesh, a sound, or a definition fails the whole package. A mistake in an item
-// skips only that item. Each message is "<path>: <what>." with the path in JSON terms, such as
-// "nodes[1].colliders[0].size". A field a kind does not use is ignored with a warning.
+// skips only that item, and one in a skin (format 8) only that skin. Each message is "<path>: <what>." with the path in
+// JSON terms, such as "nodes[1].colliders[0].size". A field a kind does not use is ignored with a warning.
 using System;
 using System.Collections.Generic;
 using System.Globalization;
@@ -19,7 +19,7 @@ namespace TubeKit.Backend
     {
         internal const string FormatName = "tubekit.items";
         /// <summary>the newest format this reader knows</summary>
-        internal const int ReaderVersion = 7;
+        internal const int ReaderVersion = 9;
         internal const string MeshFile = "meshes.bin";
         internal const string NotSupported = "This kind is not supported by this TubeKit version.";
 
@@ -34,6 +34,56 @@ namespace TubeKit.Backend
         internal static readonly string[] GloveMaterialFields = { "base", "normal", "packed", "color", "normalScale" };
         /// <summary>format 7: the fields of a format 1 material a glove keeps its template's for: ignored with a warning</summary>
         internal static readonly string[] GloveMaterialIgnored = { "emissionMap", "roughness", "metal", "emission", "cutout", "twoSided", "blend", "tiling", "offset" };
+        /// <summary>format 8: the version a package with skins on the game's items needs</summary>
+        internal const int SkinsVersion = 8;
+        /// <summary>format 8: how a skin's base map meets the game's: laid over it by its alpha, or in its place</summary>
+        internal static readonly string[] SkinModes = { "overlay", "replace" };
+        internal const string Overlay = "overlay", Replace = "replace";
+        /// <summary>format 8: the minReader a package with a game part on a node needs (an older TubeKit cannot draw it)</summary>
+        internal const int GamePartsVersion = 8;
+        /// <summary>format 8: the fields of a node's game part, in this order</summary>
+        internal static readonly string[] GamePartFields = { "item", "part", "colliders" };
+        /// <summary>format 8: the fields of a skin's material entry, in this order</summary>
+        internal static readonly string[] SkinMaterialFields = { "material", "mode", "base", "normal", "packed", "color", "normalScale" };
+        /// <summary>format 8: the version a gun's muzzleMounts and muzzleThreadLength and a node's mountCover need</summary>
+        internal const int MuzzleMountsVersion = 8;
+        /// <summary>format 8: a mount cover's word for the gun's muzzle mount (else rail:&lt;name&gt;)</summary>
+        internal const string MuzzleMount = "muzzle";
+        /// <summary>format 8: the fields of a node's mount cover, in this order</summary>
+        internal static readonly string[] MountCoverFields = { "mount", "whileMounted" };
+        /// <summary>format 8: what a mount cover's node does while something is on its mount</summary>
+        internal static readonly string[] CoverStates = { "hide", "show" };
+        /// <summary>format 8: the longest muzzle thread, in meters</summary>
+        internal const float MaxThreadLength = 0.1f;
+        /// <summary>format 8: the version a gun's hands (which hand may work each control) need</summary>
+        internal const int ControlHandsVersion = 8;
+        /// <summary>format 8: the controls of firearm.hands, in this order</summary>
+        internal static readonly string[] HandControls = { "magazineRelease", "slideRelease", "slideLock", "safety", "selector", "actionLock", "cylinderRelease", "ejector", "hammer" };
+        /// <summary>format 8: which hand may work a control: either, the left only, the right only, or none</summary>
+        internal static readonly string[] HandChoices = { "both", "left", "right", "none" };
+        /// <summary>format 8: the version a bound part's own motion needs</summary>
+        internal const int PartMotionVersion = 8;
+        internal static readonly string[] MotionTypes = { "rotation", "linear" };
+        internal static readonly string[] MotionAxes = { "x", "y", "z" };
+        /// <summary>format 8: the roles that take a motion of their own, and each one's positions, in this order</summary>
+        internal static readonly KeyValuePair<string, string[]>[] MotionPositions =
+        {
+            new KeyValuePair<string, string[]>("trigger", new[] { "rest", "pulled" }),
+            new KeyValuePair<string, string[]>("hammer", new[] { "down", "back" }),
+            new KeyValuePair<string, string[]>("safety", new[] { "fire", "safe" }),
+            new KeyValuePair<string, string[]>("selector", new[] { "safe", "semi", "burst", "auto" }),
+            new KeyValuePair<string, string[]>("slideStop", new[] { "down", "up" }),
+            new KeyValuePair<string, string[]>("magazineCatch", new[] { "rest", "pressed" }),
+        };
+        /// <summary>the largest turn (degrees) and move (meters) of a part's own motion</summary>
+        internal const float MaxMotionTurn = 360f, MaxMotionMove = 0.5f;
+
+        /// <summary>a role's positions, or null for a role that takes no motion of its own</summary>
+        internal static string[] PositionsOf(string role)
+        {
+            foreach (var kv in MotionPositions) if (kv.Key == role) return kv.Value;
+            return null;
+        }
         /// <summary>kinds named for a later format: none now</summary>
         internal static readonly string[] ReservedKinds = { };
         internal static readonly string[] DefinitionKinds = { "caliber", "magazineFit", "mountType" };
@@ -62,6 +112,18 @@ namespace TubeKit.Backend
         internal static readonly string[] Roles = { "attachPoint", "mountTrigger", "muzzle", "magazine", "ejection" };
         internal static readonly string[] SoundEvents = { "attach", "detach", "impact" };
         internal static readonly string[] Blends = { "opaque", "transparent", "additive" };
+        /// <summary>format 9: the version a material's lit, vertexColors, decal, and particle need</summary>
+        internal const int MaterialsVersion = 9;
+        /// <summary>format 9: a material's fields of format 9, in this order, and what each is in a warning</summary>
+        internal static readonly string[] MaterialNineFields = { "lit", "vertexColors", "decal", "particle" };
+        internal static readonly string[] MaterialNineWhat = { "a lit transparent material", "vertex colors", "a decal's draw order", "a particle material" };
+        /// <summary>format 9: the highest decal draw order (the queue 2460 + order stays below the transparent queues)</summary>
+        internal const int MaxDecalOrder = 30;
+        /// <summary>format 9: a magazine's top round on the template's fit, and its stack's lean (degrees, at most this either way)</summary>
+        internal const int TopAndLeanVersion = 9;
+        internal const float MaxLean = 20f;
+        /// <summary>format 9: the fields of a material's particle object, in this order</summary>
+        internal static readonly string[] ParticleLookFields = { "flipbookBlending", "cameraFade" };
         internal static readonly string[] Shapes = { "box", "sphere", "capsule", "convexMesh" };
         internal static readonly string[] GrabShapes = { "point", "edge" };
         internal static readonly string[] HandSides = { "both", "left", "right" };
@@ -141,6 +203,7 @@ namespace TubeKit.Backend
                 }
             }
             UnusedDefinitions(doc);
+            Skins(doc, root, fileSize);
             return doc;
         }
 
@@ -151,7 +214,94 @@ namespace TubeKit.Backend
             doc.Items.Clear();
             doc.Skipped.Clear();
             doc.Definitions.Clear();
+            doc.Skins.Clear();
+            doc.SkippedSkins.Clear();
             return doc;
+        }
+
+        // ------------------------------------------------------------------------------------------ format 8: skins
+        /// <summary>
+        /// the skins on the game's items, each read on its own: a mistake skips only that skin. A package below version 8
+        /// has them ignored with one warning
+        /// </summary>
+        static void Skins(PkgDoc doc, JValue root, Func<string, long> fileSize)
+        {
+            var sv = root.Get("skins");
+            if (sv == null || sv.IsNull || sv.Kind != JKind.Array) return;
+            if (doc.Version < SkinsVersion)
+            {
+                if (sv.Items.Count > 0) doc.Warnings.Add("skins: skins need \"version\": " + SkinsVersion + " or more, so they were ignored.");
+                return;
+            }
+            var used = new HashSet<string>(StringComparer.Ordinal);
+            for (int n = 0; n < sv.Items.Count; n++)
+            {
+                var jv = sv.Items[n];
+                string key = "skins[" + n + "]";
+                string id = null;
+                if (jv.Kind == JKind.Object)
+                {
+                    var idv = jv.Get("id");
+                    if (idv != null && idv.Kind == JKind.String && IdChars.IsMatch(idv.String)) id = idv.String;
+                }
+                if (id != null && !used.Add(id))
+                {
+                    doc.SkippedSkins.Add(new KeyValuePair<string, string>(key, "id: another skin already has the id " + id + "."));
+                    continue;
+                }
+                try { doc.Skins.Add(Skin(doc, jv, n, fileSize)); }
+                catch (Mistake m) { doc.SkippedSkins.Add(new KeyValuePair<string, string>(id ?? key, m.Path + ": " + m.What)); }
+            }
+        }
+
+        static PkgSkin Skin(PkgDoc doc, JValue v, int index, Func<string, long> fileSize)
+        {
+            if (v.Kind != JKind.Object) throw new Mistake("skin", "must be an object.");
+            var idv = v.Get("id");
+            if (idv == null || idv.IsNull) throw new Mistake("id", "is required.");
+            if (idv.Kind != JKind.String || !IdChars.IsMatch(idv.String)) throw new Mistake("id", "must be letters, digits, and underscores.");
+            var s = new PkgSkin { Index = index, Id = idv.String, Name = ReqText(v, "name", "name") };
+            var items = ReqList(v, "items", "items");
+            if (items.Count == 0) throw new Mistake("items", "must name at least one game item.");
+            for (int k = 0; k < items.Count; k++)
+            {
+                string p = "items[" + k + "]";
+                var e = items[k];
+                if (e == null || e.Kind != JKind.String || e.String.Trim().Length == 0 || e.String.IndexOf(' ') >= 0)
+                    throw new Mistake(p, "must be a game item's ID, such as G17Gen3, or its full content ID.");
+                if (s.Items.Contains(e.String)) throw new Mistake(p, "the item " + e.String + " is named twice.");
+                s.Items.Add(e.String);
+            }
+            var mats = ReqList(v, "materials", "materials");
+            if (mats.Count == 0) throw new Mistake("materials", "must have at least one entry.");
+            for (int k = 0; k < mats.Count; k++)
+            {
+                string p = "materials[" + k + "]";
+                var mv = mats[k];
+                Obj(mv, p);
+                var m = new PkgSkinMaterial { Material = ReqText(mv, "material", p + ".material") };
+                foreach (var have in s.Materials)
+                    if (have.Material == m.Material) throw new Mistake(p + ".material", "another entry already names the material " + m.Material + ".");
+                m.Mode = OptEnum(mv, "mode", p + ".mode", SkinModes, Overlay);
+                m.Base = OptPath(mv, "base", p + ".base", ".f45t");
+                m.Normal = OptPath(mv, "normal", p + ".normal", ".f45t");
+                m.Packed = OptPath(mv, "packed", p + ".packed", ".f45t");
+                var cv = mv.Get("color");
+                if (cv != null && !cv.IsNull) m.Color = ColorValue(cv, p + ".color", 1f);
+                m.NormalScale = OptNumN(mv, "normalScale", p + ".normalScale", float.MinValue, float.MaxValue, false);
+                if (m.Base == null && m.Normal == null && m.Packed == null && m.Color == null && !m.NormalScale.HasValue)
+                    throw new Mistake(p, "must give at least one of base, normal, packed, color, and normalScale.");
+                if (fileSize != null)
+                    foreach (var kv in new[] { new KeyValuePair<string, string>("base", m.Base), new KeyValuePair<string, string>("normal", m.Normal), new KeyValuePair<string, string>("packed", m.Packed) })
+                        if (kv.Value != null && fileSize(kv.Value) < 0) throw new Mistake(p + "." + kv.Key, "the file " + kv.Value + " is missing.");
+                if (m.Packed != null && m.Mode == Overlay)
+                {
+                    doc.Warnings.Add("skin " + s.Id + ": " + p + ".packed: a packed map is used only in replace mode, so it was ignored.");
+                    m.Packed = null;
+                }
+                s.Materials.Add(m);
+            }
+            return s;
         }
 
         // ------------------------------------------------------------------------------------------ the top level
@@ -184,6 +334,10 @@ namespace TubeKit.Backend
             for (int n = 0; n < defs.Count; n++) doc.Definitions.Add(Definition(doc, defs[n], "definitions[" + n + "]"));
             if (doc.Definitions.Exists(d => d.Kind == "mountType") && doc.MinReader < PartsVersion)
                 throw new Mistake("minReader", "must be " + PartsVersion + " or more in a package with a mountType definition.");
+            var skins = root.Get("skins");
+            if (skins != null && !skins.IsNull && doc.Version >= SkinsVersion && skins.Kind != JKind.Array) throw new Mistake("skins", "must be a list.");
+            if (doc.MinReader < GamePartsVersion && HasGamePart(items))
+                throw new Mistake("minReader", "must be " + GamePartsVersion + " or more in a package with a game part.");
         }
 
         static PkgDefinition Definition(PkgDoc doc, JValue v, string p)
@@ -229,10 +383,56 @@ namespace TubeKit.Backend
             m.Blend = OptEnum(v, "blend", p + ".blend", Blends, "opaque");
             m.Tiling = OptVec(v, "tiling", p + ".tiling", 2, m.Tiling);
             m.Offset = OptVec(v, "offset", p + ".offset", 2, m.Offset);
+            MaterialNine(doc, v, p, m);
             if (fileSize != null)
                 foreach (var f in new[] { m.Base, m.Normal, m.Packed, m.EmissionMap })
                     if (f != null && fileSize(f) < 0 && m.Broken == null) m.Broken = "material " + m.Id + ": the file " + f + " is missing.";
             return m;
+        }
+
+        /// <summary>
+        /// format 9: a material's lit, vertexColors, decal, and particle. Below version 9 each is ignored with a warning.
+        /// A field that does not apply to the material's kind is ignored with a warning
+        /// </summary>
+        static void MaterialNine(PkgDoc doc, JValue v, string p, PkgMaterial m)
+        {
+            if (doc.Version < MaterialsVersion)
+            {
+                for (int k = 0; k < MaterialNineFields.Length; k++)
+                {
+                    var f = v.Get(MaterialNineFields[k]);
+                    if (f != null && !f.IsNull)
+                        doc.Warnings.Add(p + "." + MaterialNineFields[k] + ": " + MaterialNineWhat[k] + " needs \"version\": " + MaterialsVersion + " or more, so it was ignored.");
+                }
+                return;
+            }
+            m.Lit = OptBool(v, "lit", p + ".lit", false);
+            m.VertexColors = OptNum(v, "vertexColors", p + ".vertexColors", 0f, 1f, 0f);
+            m.Decal = OptIntN(v, "decal", p + ".decal", 0, MaxDecalOrder);
+            var pv = v.Get("particle");
+            if (pv != null && !pv.IsNull)
+            {
+                Obj(pv, p + ".particle");
+                var look = new PkgParticleLook { FlipbookBlending = OptBool(pv, "flipbookBlending", p + ".particle.flipbookBlending", false) };
+                var fv = pv.Get("cameraFade");
+                if (fv != null && !fv.IsNull)
+                {
+                    var f = Vec(fv, p + ".particle.cameraFade", 2);
+                    if (f[0] < 0f || f[1] <= f[0]) throw new Mistake(p + ".particle.cameraFade", "must be [near, far] in meters, 0 or more, with far beyond near.");
+                    look.CameraFade = f;
+                }
+                m.Particle = look;
+            }
+            if (m.Particle != null)
+            {
+                if (m.Lit) { doc.Warnings.Add(p + ".lit: a particle material is never lit, so it was ignored."); m.Lit = false; }
+                if (m.Decal.HasValue) { doc.Warnings.Add(p + ".decal: a particle material has no decal draw order, so it was ignored."); m.Decal = null; }
+                if (m.VertexColors > 0f) { doc.Warnings.Add(p + ".vertexColors: a particle material always takes the particles' colors, so it was ignored."); m.VertexColors = 0f; }
+                return;
+            }
+            if (m.Lit && m.Blend != "transparent") { doc.Warnings.Add(p + ".lit: only a material of blend transparent is drawn lit transparent, so it was ignored."); m.Lit = false; }
+            if (m.Decal.HasValue && m.Blend == "opaque") { doc.Warnings.Add(p + ".decal: only a transparent or additive material has a decal draw order, so it was ignored."); m.Decal = null; }
+            if (m.VertexColors > 0f && m.Blend != "opaque" && !m.Lit) { doc.Warnings.Add(p + ".vertexColors: a glow takes the mesh's vertex colors as they are, so it was ignored."); m.VertexColors = 0f; }
         }
 
         /// <summary>the bytes a mesh's sections take</summary>
@@ -414,6 +614,16 @@ namespace TubeKit.Backend
                 }
                 if (node.ShowWhen != null && !tnames.Contains(node.ShowWhen))
                     throw new Mistake(p + ".showWhen", "no toggle of the item is named " + node.ShowWhen + ".");
+                if (node.MountCover != null && doc.Version < MuzzleMountsVersion)
+                {
+                    doc.Warnings.Add(it.Id + ": " + p + ".mountCover: a mount cover needs \"version\": " + MuzzleMountsVersion + " or more, so it was ignored.");
+                    node.MountCover = null;
+                }
+                else if (node.MountCover != null && it.Kind != "firearm_from_template")
+                {
+                    doc.Warnings.Add(it.Id + ": " + p + ".mountCover: a mount cover is only for a gun on a template, so it was ignored.");
+                    node.MountCover = null;
+                }
                 if (node.Mesh.HasValue)
                 {
                     var mesh = doc.Mesh(node.Mesh.Value);
@@ -425,6 +635,14 @@ namespace TubeKit.Backend
                 else if (node.Primitive != null)
                 {
                     if (node.Materials.Count != 1) throw new Mistake(p + ".materials", "must name one material per submesh (1).");
+                }
+                else if (node.GamePart != null)
+                {
+                    if (node.Materials.Count > 0)
+                    {
+                        doc.Warnings.Add(it.Id + ": " + p + ".materials: a game part draws with the game's own materials, so they were ignored.");
+                        node.Materials.Clear();
+                    }
                 }
                 else if (node.Materials.Count > 0)
                     doc.Warnings.Add(it.Id + ": " + p + ".materials: a node with no mesh draws nothing, so its materials were ignored.");
@@ -878,8 +1096,17 @@ namespace TubeKit.Backend
                     if (tp != null && !tp.IsNull) st.TopPos = Vec(tp, "magazine.stack.top.pos", 3);
                     var tr = tv.Get("rot");
                     if (tr != null && !tr.IsNull) st.TopRot = OptRot(tv, "rot", "magazine.stack.top.rot", new float[] { 0, 0, 0, 1 });
-                    if (m.Fit == "template")
+                    // format 9: the top round on any fit. Before it, the template's fit kept the template's top round
+                    if (doc.Version >= TopAndLeanVersion) st.TopAnyFit = true;
+                    else if (m.Fit == "template")
                         doc.Warnings.Add(it.Id + ": magazine.stack.top: the template's fit keeps the template's top round, so it was ignored.");
+                }
+                var lv = sv.Get("lean");
+                if (lv != null && !lv.IsNull)
+                {
+                    float lean = Num(lv, "magazine.stack.lean", -MaxLean, MaxLean, false);
+                    if (doc.Version < TopAndLeanVersion) doc.Warnings.Add(it.Id + ": magazine.stack.lean: a lean needs \"version\": 9 or more, so it was ignored.");
+                    else st.Lean = lean;
                 }
                 var ts = sv.Get("topSteps");
                 if (ts != null && !ts.IsNull)
@@ -950,6 +1177,7 @@ namespace TubeKit.Backend
                 part.Pivot = OptBool(e, "pivot", q + ".pivot", false);
                 if (part.Pivot && Array.IndexOf(ActionRoles, part.Role) >= 0)
                     doc.Warnings.Add(it.Id + ": " + q + ".pivot: the action point places the " + part.Role + ", so it was ignored.");
+                part.Motion = PartMotion(doc, e, it, part, q);
                 f.Parts.Add(part);
             }
             f.HideTemplate = Hide(fv, "hideTemplate", "firearm.hideTemplate", FirearmHides, f.HideTemplateNames, "all");
@@ -979,6 +1207,8 @@ namespace TubeKit.Backend
                 }
             }
             Rails(doc, fv, it, f, names);
+            MuzzleMounts(doc, fv, it, f);
+            Hands(doc, fv, it, f);
             f.SlideTravel = OptNumN(fv, "slideTravel", "firearm.slideTravel", 0f, float.MaxValue, false);
             f.RecoilFactor = OptNumN(fv, "recoilFactor", "firearm.recoilFactor", 0f, float.MaxValue, true);
             f.InaccuracyMOA = OptNumN(fv, "inaccuracyMOA", "firearm.inaccuracyMOA", 0f, float.MaxValue, false);
@@ -988,6 +1218,51 @@ namespace TubeKit.Backend
             f.Calibers = RefList(doc, fv, "calibers", "firearm.calibers", "caliber");
             f.Fits = RefList(doc, fv, "fits", "firearm.fits", "magazineFit");
             return f;
+        }
+
+        // ------------------------------------------------------------------------------------------ format 8: own motion
+        /// <summary>
+        /// firearm.parts[].motion: the node's own motion in place of the template part's, a turn about the node's own
+        /// axis or a move along it at each of the role's positions. A position left out is 0, one the role does not have
+        /// is ignored with a warning. A motion on a role that takes none, on a part bound by name, or in a package below
+        /// version 8 is ignored with a warning
+        /// </summary>
+        static PkgMotion PartMotion(PkgDoc doc, JValue e, PkgItem it, PkgPart part, string q)
+        {
+            var mv = e.Get("motion");
+            if (mv == null || mv.IsNull) return null;
+            string p = q + ".motion";
+            Obj(mv, p);
+            var m = new PkgMotion { Type = ReqEnum(mv, "type", p + ".type", MotionTypes), Axis = ReqEnum(mv, "axis", p + ".axis", MotionAxes) };
+            var av = Need(mv, "at", p + ".at");
+            Obj(av, p + ".at");
+            var names = part.Role != null ? PositionsOf(part.Role) : null;
+            float max = m.Type == "rotation" ? MaxMotionTurn : MaxMotionMove;
+            var at = new float[names != null ? names.Length : 0];
+            var unknown = new List<string>();
+            foreach (var kv in av.Fields)
+            {
+                float x = Num(kv.Value, p + ".at." + kv.Key, -max, max, false);
+                int i = names != null ? Array.IndexOf(names, kv.Key) : -1;
+                if (i >= 0) at[i] = x;
+                else unknown.Add(kv.Key);
+            }
+            if (names == null)
+            {
+                doc.Warnings.Add(it.Id + ": " + p + ": " + (part.Role != null ? "the role " + part.Role + " takes no motion of its own"
+                                                                               : "only a part bound by role takes a motion of its own")
+                                 + ", so it was ignored.");
+                return null;
+            }
+            foreach (var u in unknown)
+                doc.Warnings.Add(it.Id + ": " + p + ".at." + u + ": the " + part.Role + " has no position " + u + ", so it was ignored.");
+            if (doc.Version < PartMotionVersion)
+            {
+                doc.Warnings.Add(it.Id + ": " + p + ": a part's own motion needs \"version\": " + PartMotionVersion + " or more, so it was ignored.");
+                return null;
+            }
+            m.At = at;
+            return m;
         }
 
         // ------------------------------------------------------------------------------------------ format 4: rails
@@ -1023,6 +1298,90 @@ namespace TubeKit.Backend
             if (rails.Count == 0) return;
             if (doc.Version < StepsAndRailsVersion) doc.Warnings.Add(it.Id + ": firearm.rails: rails of a gun's own need \"version\": 4 or more, so they were ignored.");
             else f.Rails.AddRange(rails);
+        }
+
+        // ------------------------------------------------------------------------------------------ format 8: muzzle mounts
+        /// <summary>
+        /// firearm.muzzleMounts, the mount types the gun's muzzle takes (null: the template's, empty: none), and
+        /// firearm.muzzleThreadLength. A package below version 8 has both ignored with one warning
+        /// </summary>
+        static void MuzzleMounts(PkgDoc doc, JValue fv, PkgItem it, PkgFirearm f)
+        {
+            var mv = fv.Get("muzzleMounts");
+            bool hasList = mv != null && !mv.IsNull;
+            List<string> list = null;
+            if (hasList)
+            {
+                if (mv.Kind != JKind.Array) throw new Mistake("firearm.muzzleMounts", "must be a list.");
+                list = new List<string>();
+                for (int k = 0; k < mv.Items.Count; k++)
+                {
+                    string q = "firearm.muzzleMounts[" + k + "]";
+                    var e = mv.Items[k];
+                    if (e.Kind != JKind.String || !MountTypeName(e.String))
+                        throw new Mistake(q, "must be template, a game mount type's ID, such as MuzzleThreaded_Narrow, or its full content ID.");
+                    if (list.Contains(e.String)) throw new Mistake(q, "the mount type " + e.String + " is named twice.");
+                    list.Add(e.String);
+                }
+            }
+            var len = OptNumN(fv, "muzzleThreadLength", "firearm.muzzleThreadLength", 0f, MaxThreadLength, true);
+            if (!hasList && !len.HasValue) return;
+            if (doc.Version < MuzzleMountsVersion)
+            {
+                doc.Warnings.Add(it.Id + ": firearm." + (hasList ? "muzzleMounts" : "muzzleThreadLength") + ": muzzle mounts need \"version\": "
+                                 + MuzzleMountsVersion + " or more, so they were ignored.");
+                return;
+            }
+            f.MuzzleMounts = list;
+            f.MuzzleThreadLength = len;
+        }
+
+        // ------------------------------------------------------------------------------------------ format 8: hands
+        /// <summary>
+        /// firearm.hands: for each control the gun names, which hand may work it (both, left, right, or none). A control
+        /// left out or null keeps the template's. A control TubeKit does not know is ignored with a warning, so a later
+        /// format may add one. A package below version 8 has the whole object ignored with one warning
+        /// </summary>
+        static void Hands(PkgDoc doc, JValue fv, PkgItem it, PkgFirearm f)
+        {
+            var hv = fv.Get("hands");
+            if (hv == null || hv.IsNull) return;
+            Obj(hv, "firearm.hands");
+            var hands = new Dictionary<string, string>(StringComparer.Ordinal);
+            foreach (var kv in hv.Fields)
+            {
+                string q = "firearm.hands." + kv.Key;
+                if (Array.IndexOf(HandControls, kv.Key) < 0)
+                {
+                    doc.Warnings.Add(it.Id + ": " + q + ": TubeKit knows no control " + kv.Key + ", so it was ignored.");
+                    continue;
+                }
+                if (kv.Value.IsNull) continue;
+                if (kv.Value.Kind != JKind.String || Array.IndexOf(HandChoices, kv.Value.String) < 0)
+                    throw new Mistake(q, "must be both, left, right, or none.");
+                hands[kv.Key] = kv.Value.String;
+            }
+            if (hands.Count == 0) return;
+            if (doc.Version < ControlHandsVersion)
+            {
+                doc.Warnings.Add(it.Id + ": firearm.hands: the hands of a gun's controls need \"version\": " + ControlHandsVersion + " or more, so they were ignored.");
+                return;
+            }
+            f.Hands = hands;
+        }
+
+        /// <summary>a muzzle mount's name: template, a game ID of letters, digits, and underscores, or a full content ID</summary>
+        static bool MountTypeName(string s) =>
+            s == "template" || IdChars.IsMatch(s) || (s.StartsWith("extref://", StringComparison.Ordinal) && s.Length > 9 && s.IndexOf(' ') < 0);
+
+        /// <summary>format 8: a node's mount cover: the mount it follows, and whether the node hides or shows while something is on it</summary>
+        static PkgMountCover MountCover(JValue v, string p)
+        {
+            Obj(v, p);
+            var mc = new PkgMountCover { Mount = OptText(v, "mount", p + ".mount") ?? MuzzleMount };
+            if (mc.Mount != MuzzleMount && !Prefixed(mc.Mount, RailPoint)) throw new Mistake(p + ".mount", "must be muzzle or rail:<name>.");
+            mc.WhileMounted = OptEnum(v, "whileMounted", p + ".whileMounted", CoverStates, "hide");
+            return mc;
         }
 
         // ------------------------------------------------------------------------------------------ format 3: hand shapes
@@ -1124,6 +1483,12 @@ namespace TubeKit.Backend
                 n.Primitive = Enum(pv, p + ".primitive", Primitives);
                 if (n.Mesh.HasValue) throw new Mistake(p + ".primitive", "a node has a mesh or a primitive, not both.");
             }
+            var gv = v.Get("gamePart");
+            if (gv != null && !gv.IsNull)
+            {
+                if (n.Mesh.HasValue || n.Primitive != null) throw new Mistake(p + ".gamePart", "a node draws a mesh of its own, a primitive, or a game part, only one.");
+                n.GamePart = GamePart(gv, p + ".gamePart");
+            }
             if ((n.Mesh.HasValue || n.Primitive != null) && ml.Count == 0 && (v.Get("materials") == null || v.Get("materials").IsNull))
                 throw new Mistake(p + ".materials", "is required with a mesh or a primitive.");
             n.CastShadows = OptBool(v, "castShadows", p + ".castShadows", false);
@@ -1141,7 +1506,41 @@ namespace TubeKit.Backend
             if (x != null && !x.IsNull) n.Scope = Scope(x, p + ".scope", fileSize);
             x = v.Get("mount");
             if (x != null && !x.IsNull) n.Mount = Mount(x, p + ".mount");
+            x = v.Get("mountCover");
+            if (x != null && !x.IsNull) n.MountCover = MountCover(x, p + ".mountCover");
             return n;
+        }
+
+        // ------------------------------------------------------------------------------------------ format 8: game parts
+        /// <summary>a node's game part: a game item by ID, the path of an object in its prefab ("" the whole item), and its colliders</summary>
+        static PkgGamePart GamePart(JValue v, string p)
+        {
+            Obj(v, p);
+            var g = new PkgGamePart { Item = ReqText(v, "item", p + ".item") };
+            if (g.Item.Trim().Length == 0 || g.Item.IndexOf(' ') >= 0) throw new Mistake(p + ".item", "must be a game item's ID, such as G17Gen3, or its full content ID.");
+            g.Part = OptText(v, "part", p + ".part") ?? "";
+            if (g.Part.StartsWith("/", StringComparison.Ordinal) || g.Part.EndsWith("/", StringComparison.Ordinal) || g.Part.Contains("//"))
+                throw new Mistake(p + ".part", "must be the path of an object in the item, such as Slide/Barrel, or empty for the whole item.");
+            g.Colliders = OptBool(v, "colliders", p + ".colliders", false);
+            return g;
+        }
+
+        /// <summary>true when a node of an item of the file has a game part (the top level's minReader rule)</summary>
+        static bool HasGamePart(JValue items)
+        {
+            foreach (var it in items.Items)
+            {
+                if (it == null || it.Kind != JKind.Object) continue;
+                var nodes = it.Get("nodes");
+                if (nodes == null || nodes.Kind != JKind.Array) continue;
+                foreach (var n in nodes.Items)
+                {
+                    if (n == null || n.Kind != JKind.Object) continue;
+                    var g = n.Get("gamePart");
+                    if (g != null && !g.IsNull) return true;
+                }
+            }
+            return false;
         }
 
         // ------------------------------------------------------------------------------------------ format 6: working parts

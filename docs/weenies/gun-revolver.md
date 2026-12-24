@@ -96,11 +96,15 @@ the hammer back as on the Python.
 10. Click **Revolver** at the top of the Hierarchy. On **TubeKit Firearm**, set **Hide Template** to **Bound** and
     **Colliders** to **Template**.
 
-    ![The TubeKit Firearm inspector of the revolver: Template on PythonRevolver marked 1, Hide Template on Bound and Colliders on Template marked 2, and Parts and Points with the cylinder's, the hammer's, and the trigger's lines marked 3](img/gun-revolver-parts.png)
+    ![The TubeKit Firearm inspector of the revolver: Template on PythonRevolver marked 1, and Hide Template on Bound and Colliders on Template marked 2](img/gun-revolver-parts.png)
 
     **Template** says `PythonRevolver` (1 in the picture). With **Bound** and **Template** (2 in the picture), the
-    Python draws every part you have not made, with its own colliders. **Parts and Points** (3 in the picture) lists
-    `Cylinder: cylinder`, `Hammer: hammer`, and `Trigger: trigger`, each with the Python's part in brackets.
+    Python draws every part you have not made, with its own colliders.
+
+    ![The end of the revolver's TubeKit Firearm inspector: Parts and Points with the cylinder's, the hammer's, and the trigger's lines marked 1](img/gun-revolver-points.png)
+
+    **Parts and Points** (1 in the picture), at the end of the inspector, lists `Cylinder: cylinder`, `Hammer: hammer`,
+    and `Trigger: trigger`, each with the Python's part in brackets.
 
     ![The Scene view on the revolver's prefab: the cylinder's green box marked 1, the hammer's green box marked 2, and the Python's parts it still draws, in orange, marked 3](img/gun-revolver-scene.png)
 

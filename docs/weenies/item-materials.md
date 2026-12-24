@@ -71,8 +71,11 @@ values when it builds, so you make ordinary URP materials and the game shows the
 
 9. For glass, set **Surface Type** to **Transparent** at the top of the material, under **Surface Options**.
 
-   The game draws a transparent material as an unlit glow, not as lit glass, and a note in **Problems** says so. Keep
-   it for lenses and glowing parts.
+   The game lights it as Unity does. The base map's alpha times the color's alpha is how much of it shows: lower
+   the color's alpha for clearer glass. A transparent part does not glow and is not cut out.
+
+   For a glowing see-through part, such as a lamp's lens, use the shader **Universal Render Pipeline/Unlit** with
+   Surface Type **Transparent** instead. The game draws it as an unlit glow.
 
 10. For a part with holes in its texture, such as a grate, check **Alpha Clipping** under **Surface Options** and set
     its **Threshold**.
@@ -114,7 +117,9 @@ Items you import, from an item package or from a first-game mod, come with mater
 | **Normal Map (game layout)** (2 in the picture) | A normal map already in the game's layout: y in the color channels, x in alpha. Its scale shows beside it once a map is set. |
 | **Packed Map (occlusion, roughness, metal)** (3 in the picture) | Occlusion in red, roughness in green, metal in blue. Without it, **Roughness** and **Metal** set the values. |
 | **Emission** (4 in the picture) | The glow, a map and a color. |
-| **Cutout**, **Two Sided**, **Blend** | Cut away below this alpha (0 is off), drawn from both sides, and **Opaque**, **Transparent**, or **Additive**. |
+| **Cutout**, **Two Sided**, **Blend** | Cut away below this alpha (0 is off), drawn from both sides, and **Opaque**, **Transparent**, **Additive**, or **Lit Transparent**. Transparent and Additive are unlit glows. Lit Transparent is lit, as glass. |
+| **Vertex Colors** | How much the mesh's vertex colors tint the surface, 0 to 1. Opaque and Lit Transparent only. |
+| **Decal Order** | -1 for a part that is not a decal. 0 to 30: a see-through part drawn after the solid ones, a higher order over a lower one. |
 
 Use it to change an imported material, not for your own textures: ordinary normal maps and metallic maps belong on
 URP Lit, which converts them.

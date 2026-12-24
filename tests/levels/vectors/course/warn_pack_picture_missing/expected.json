@@ -1,0 +1,10 @@
+{
+ "error": null,
+ "levels": [
+  "Cover"
+ ],
+ "skipped": [],
+ "warnings": [
+  "Cover: course.packPicture: the file covers/pack.png is missing, so the pack shows the game's cover."
+ ]
+}

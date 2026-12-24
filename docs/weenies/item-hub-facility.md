@@ -67,6 +67,8 @@ a rail light or a scope, is sold the same way, and stays on a gun's rail when th
 ## Check it worked
 
 - **Problems** has no line about the crate's price or its unlock.
+- **Test in Game** passes `<id> unlocks at level 2` and `<id> costs its Hub part's price` for the crate. The Indoor
+  Range's VendO lists every item free, so the test checks the unlock in the Hub, with `ModItemsInVault` on for its run.
 - In the game, with `ModItemsInVault = true` and a player of level 2 or more, the Hub's VendO lists the crate in its
   folder with its price, and charges it.
 - A crate bought there stays with the player in the hands, the pockets, the InVentO, and the vault, across a level

@@ -21,6 +21,13 @@ The level file (levels.json, docs\\LEVEL_PACKAGE.md):
 - the vectors are what make_vectors.py writes, and the test level of the in-game suite (tests\\levels\\mod\\package)
   reads with no skip and no warning
 
+The level features (docs\\LEVEL_FEATURES.md):
+- their vectors (tests\\levels\\vectors\\<feature>\\) go through all of the above, and each digest holds what every
+  feature read
+- the C# list (src\\Levels\\Backend\\LevelFeatureList.cs) and the Python list (python\\tubekit_py\\levelfeatures) hold the
+  same features in the same order, and every feature folder has its line in both and its cases
+- the budget's sentences, and the shared files name no Unity or game type
+
 It needs a RETUBED folder that has been set up once, named in the environment (TUBEKIT_RETUBED), as tests\\test_api.py
 does. Without it the compiled part is skipped. Nothing here runs the game.
 """
@@ -49,6 +56,8 @@ VECTORS = os.path.join(HERE, "vectors")
 TEST_PACKAGE = os.path.join(HERE, "mod", "package")
 READER = os.path.join(ROOT, "src", "Levels", "Backend", "LevelReader.cs")
 HARNESS = os.path.join(HERE, "LevelHarness.cs")
+BACKEND = os.path.join(ROOT, "src", "Levels", "Backend")
+FEATURE_SRC = os.path.join(ROOT, "src", "Levels", "Features")
 ITEMS_FREE = ["PackageJson.cs", "PackageModel.cs", "PackageReader.cs", os.path.join("Hands", "HandJoints.cs"),
               os.path.join("Hands", "HandChange.cs")]
 
@@ -64,6 +73,17 @@ KNOWN = {
 
 def retubed():
     return os.environ.get("TUBEKIT_RETUBED")
+
+
+def shared_feature_sources():
+    """the level features' Unity-free files: LevelFeature.cs, LevelFeatureList.cs, and each feature's part that every
+    reader shares (src\\Levels\\Features\\<Name>\\*.cs, not the .Game.cs part)"""
+    own = sorted(f for f in glob.glob(os.path.join(FEATURE_SRC, "*", "*.cs")) if not f.endswith(".Game.cs"))
+    return [os.path.join(BACKEND, "LevelFeature.cs"), os.path.join(BACKEND, "LevelFeatureList.cs")] + own
+
+
+def feature_folders():
+    return sorted(os.path.basename(d) for d in glob.glob(os.path.join(FEATURE_SRC, "*")) if os.path.isdir(d))
 
 
 def run_check(r, work):
@@ -99,6 +119,28 @@ class SourceTest(unittest.TestCase):
         for bad in ("using UnityEngine", "using Footlong", "using HarmonyLib", "Footlong."):
             self.assertNotIn(bad, src, "LevelRules.cs must stay free of Unity and game types: " + bad)
 
+    def test_shared_feature_files_name_no_unity_or_game_type(self):
+        for path in shared_feature_sources():
+            with open(path, encoding="utf-8") as f:
+                src = f.read()
+            for bad in ("using UnityEngine", "using Footlong", "using HarmonyLib", "Footlong.", "UnityEngine."):
+                self.assertNotIn(bad, src, os.path.relpath(path, ROOT) + " is read by every reader, so it names no Unity or game type: " + bad)
+
+    def test_every_feature_is_registered(self):
+        """each folder of src\\Levels\\Features has its line in both lists and its cases"""
+        with open(os.path.join(BACKEND, "LevelFeatureList.cs"), encoding="utf-8") as f:
+            cs_list = f.read()
+        from tubekit_py import levelfeatures
+        for folder in feature_folders():
+            name = folder[0].lower() + folder[1:]
+            with self.subTest(feature=folder):
+                self.assertIn("new " + folder + "Feature(),", cs_list, "LevelFeatureList.cs has no line for " + folder)
+                self.assertIn(name, levelfeatures.NAMES, "python\\tubekit_py\\levelfeatures has no line for " + name)
+                self.assertTrue(os.path.isfile(os.path.join(HERE, "features", name, "cases.py")), "tests\\levels\\features\\" + name + "\\cases.py")
+                self.assertTrue(os.path.isfile(os.path.join(FEATURE_SRC, folder, folder + "Feature.cs")), folder + "Feature.cs")
+        self.assertEqual(sorted(levelfeatures.NAMES), levelfeatures.NAMES, "the Python list is sorted by name")
+        self.assertEqual(len(levelfeatures.NAMES), len(feature_folders()), "one Python module per feature folder")
+
     def test_public_layer_names_no_game_type(self):
         for name in ("LevelTypes.cs", "ModLevels.cs"):
             with open(os.path.join(ROOT, "src", "Levels", name), encoding="utf-8") as f:
@@ -133,7 +175,9 @@ class RulesTest(unittest.TestCase):
 
 # ---------------------------------------------------------------------------------------------- the level file
 def vector_folders():
-    return sorted(d for d in glob.glob(os.path.join(VECTORS, "*")) if os.path.isfile(os.path.join(d, "levels.json")))
+    """the core vectors (vectors\\<case>) and every feature's (vectors\\<feature>\\<case>)"""
+    found = glob.glob(os.path.join(VECTORS, "*")) + glob.glob(os.path.join(VECTORS, "*", "*"))
+    return sorted(d for d in found if os.path.isfile(os.path.join(d, "levels.json")))
 
 
 def f32(x):
@@ -156,7 +200,8 @@ def b(x):
 
 
 def digest(lv):
-    """the same text as LevelHarness.cs's Digest, from the Python reader's level"""
+    """the same text as LevelHarness.cs's Digest, from the Python reader's level, with what each feature read"""
+    from tubekit_py import levelfeatures
     parts = [lv["id"], lv["name"], lv["description"], lv["gridDescription"], lv["contentId"] or "-", lv["sceneGuid"] or "-",
              lv["picture"] or "-", b(lv["pictureMissing"]), vec(lv["spawnPos"]), vec(lv["spawnRot"]),
              vec(lv["vendoPos"]) + " " + vec(lv["vendoRot"]) if lv["vendoPos"] is not None else "-", num(lv["drawDistance"]), b(lv["returnToHub"]),
@@ -174,6 +219,14 @@ def digest(lv):
             n["name"], str(n["parent"]) if n["parent"] is not None else "-", vec(n["pos"]), vec(n["rot"]), vec(n["scale"]),
             str(n["mesh"]) if n["mesh"] is not None else "-", n["primitive"] or "-", " ".join(n["materials"]), b(n["castShadows"]),
             n["surface"] or "-", cols, light))
+        for m in levelfeatures.ALL:
+            d = m.digest_node(n) if hasattr(m, "digest_node") else None
+            if d is not None:
+                parts.append("  " + m.NAME + " " + d)
+    for m in levelfeatures.ALL:
+        d = m.digest(lv) if hasattr(m, "digest") else None
+        if d is not None:
+            parts.append(m.NAME + " " + d)
     return "\n".join(parts)
 
 
@@ -280,12 +333,12 @@ class ReaderTest(unittest.TestCase):
         rt, ver = os.path.join(base, vers[-1]), vers[-1]
         refs = [f for f in sorted(glob.glob(os.path.join(rt, "*.dll"))) if build.is_managed(f)]
         tool = os.path.join(cls.work, "LevelHarness.dll")
-        srcs = [HARNESS, READER] + [os.path.join(ROOT, "src", "Items", "Backend", f) for f in ITEMS_FREE]
+        srcs = [HARNESS, READER] + shared_feature_sources() + [os.path.join(ROOT, "src", "Items", "Backend", f) for f in ITEMS_FREE]
         ok, errs, warns, text = build.compile_dll(refs, srcs, tool, build.find_csc(os.path.join(r, "app", "tools", "roslyn")), dotnet,
                                                   extra=["-target:exe", "-langversion:9.0", "-nullable:disable"])
         if not ok:
             raise AssertionError("the harness does not compile:\n" + ("\n".join(errs[:40]) or text))
-        cls.warnings = [w for w in warns if "LevelReader" in w]
+        cls.warnings = [w for w in warns if "LevelReader" in w or "\\Levels\\" in w or "LevelHarness" in w]
         with open(os.path.join(cls.work, "LevelHarness.runtimeconfig.json"), "w", encoding="utf-8") as f:
             json.dump({"runtimeOptions": {"tfm": "net" + ver.split(".")[0] + ".0", "framework": {"name": "Microsoft.NETCore.App", "version": ver}}}, f)
         env = dict(os.environ, DOTNET_ROOT=os.path.dirname(dotnet), DOTNET_MULTILEVEL_LOOKUP="0", DOTNET_ROLL_FORWARD="Major",
@@ -297,6 +350,11 @@ class ReaderTest(unittest.TestCase):
         cls.results = {}
         for ln, folder in zip([x for x in res.stdout.splitlines() if x.strip()], folders):
             cls.results[folder] = json.loads(ln)
+        res = subprocess.run([dotnet, tool, "--features"], capture_output=True, encoding="utf-8", errors="replace", env=env)
+        if res.returncode != 0:
+            raise AssertionError(res.stdout + res.stderr)
+        cls.features = json.loads(res.stdout.strip().splitlines()[-1])
+        cls.dotnet, cls.tool, cls.env = dotnet, tool, env
 
     @classmethod
     def tearDownClass(cls):
@@ -304,6 +362,42 @@ class ReaderTest(unittest.TestCase):
 
     def test_reader_compiles_without_warnings(self):
         self.assertEqual(self.warnings, [])
+
+    def test_features_match_python(self):
+        """the same features in the same order on both sides"""
+        from tubekit_py import levelfeatures
+        self.assertEqual([[n, o] for n, o in self.features["features"]], [[m.NAME, m.ORDER] for m in levelfeatures.ALL])
+        self.assertEqual(self.features["minReaderNone"], 1, "no level needs no newer reader")
+
+    def test_feature_files_refuse_paths_outside_the_package(self):
+        """LevelFiles (LevelContext.ReadFiles): only safe paths inside the package are read, a level built in code reads nothing"""
+        work = tempfile.mkdtemp(prefix="tubekit_levelfiles_")
+        try:
+            pkg = os.path.join(work, "pkg")
+            os.makedirs(os.path.join(pkg, "light"))
+            with open(os.path.join(pkg, "light", "good.bin"), "wb") as f:
+                f.write(b"good")
+            with open(os.path.join(work, "outside.bin"), "wb") as f:
+                f.write(b"secret")
+            res = subprocess.run([self.dotnet, self.tool, "--files", pkg], capture_output=True, encoding="utf-8", errors="replace", env=self.env)
+            self.assertEqual(res.returncode, 0, res.stdout + res.stderr)
+            got = json.loads(res.stdout.strip().splitlines()[-1])
+            self.assertEqual(got["read"], ["light/good.bin"])
+            self.assertEqual(got["codeLevel"], 0)
+            self.assertIn("The file missing.bin is missing, so it is left out.", got["problems"])
+            refused = [p for p in got["problems"] if "must be a path inside the package" in p]
+            self.assertEqual(len(refused), 8, got["problems"])
+            self.assertIn("The file ../outside.bin: must be a path inside the package, with forward slashes. It is left out.", got["problems"])
+            self.assertIn("The file C:/Windows/win.ini: must be a path inside the package, with forward slashes. It is left out.", got["problems"])
+        finally:
+            shutil.rmtree(work, ignore_errors=True)
+
+    def test_budget_sentences(self):
+        self.assertEqual(self.features["memory"], 1100 * 1024 * 1024)
+        self.assertEqual(self.features["budget"], [
+            "The level's data takes 1100 MB in all, above 1024 MB. The most: lightmaps 700 MB, meshes 400 MB.",
+            "The level's build takes about 12.5 s while the view is black, above 10 s. The most: reflection probes 12.5 s.",
+        ])
 
     def test_reader_matches_expected_and_python(self):
         self.assertEqual(len(self.results), len(vector_folders()) + 1)

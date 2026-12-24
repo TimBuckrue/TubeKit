@@ -26,9 +26,16 @@ namespace TubeKitTemplatesTest
             Mod.SelfTest.Suite("templates-pivot", PivotSuite.Run, new SelfTestOptions { TimeLimitSeconds = 900f });
             Mod.SelfTest.Suite("templates-well", WellSuite.Run, new SelfTestOptions { TimeLimitSeconds = 900f });
             Mod.SelfTest.Suite("templates-vendo", VendoSuite.Run, new SelfTestOptions { TimeLimitSeconds = 1200f });
+            Mod.SelfTest.Suite("templates-vendolag", VendoLagSuite.Run, new SelfTestOptions { TimeLimitSeconds = 1200f, FrameRate = 90 });
             Mod.SelfTest.Suite("templates-steps", StepsSuite.Run, new SelfTestOptions { TimeLimitSeconds = 1200f });
+            Mod.SelfTest.Suite("templates-preview", PreviewSuite.Run, new SelfTestOptions { TimeLimitSeconds = 1500f });
+            Mod.SelfTest.Suite("templates-topround", TopRoundSuite.Run, new SelfTestOptions { TimeLimitSeconds = 1800f });
+            Mod.SelfTest.Suite("templates-pockets", PocketsSuite.Run, new SelfTestOptions { TimeLimitSeconds = 1500f });
+            Mod.SelfTest.Suite("templates-impacts", ImpactsSuite.Run, new SelfTestOptions { TimeLimitSeconds = 600f });
             Mod.SelfTest.Suite("templates-rails", RailsSuite.Run, new SelfTestOptions { TimeLimitSeconds = 900f });
             Mod.SelfTest.Suite("templates-entry", EntrySuite.Run, new SelfTestOptions { TimeLimitSeconds = 900f });
+            Mod.SelfTest.Suite("templates-hands", HandsSuite.Run, new SelfTestOptions { TimeLimitSeconds = 600f });
+            Mod.SelfTest.Suite("templates-motion", MotionSuite.Run, new SelfTestOptions { TimeLimitSeconds = 600f });
             Mod.SelfTest.Suite("templates-player", PlayerSuite.Run, new SelfTestOptions { TimeLimitSeconds = 1500f });
             Mod.SelfTest.Suite("templates-player-restart", PlayerSuite.Restart, new SelfTestOptions { TimeLimitSeconds = 900f });
             Mod.SelfTest.Suite("templates-pump", ActionSuites.Pump, new SelfTestOptions { TimeLimitSeconds = 900f, FrameRate = 90 });
@@ -68,7 +75,7 @@ namespace TubeKitTemplatesTest
         internal static TemplatesTestMod Plugin => TemplatesTestMod.I;
         internal static TubeMod Mod => TemplatesTestMod.I.Mod;
 
-        internal static PackageItem Item(string id) => Plugin.Package.Item(id) ?? Plugin.Own.Item(id) ?? Plugin.Pivot?.Item(id) ?? Plugin.Well?.Item(id) ?? Plugin.Format4?.Item(id) ?? Plugin.Actions?.Item(id);
+        internal static PackageItem Item(string id) => Plugin.Package.Item(id) ?? Plugin.Own.Item(id) ?? Plugin.Pivot?.Item(id) ?? Plugin.Well?.Item(id) ?? Plugin.Format4?.Item(id) ?? Plugin.Actions?.Item(id) ?? Plugin.Preview?.Item(id) ?? Plugin.TopRound?.Item(id);
 
         /// <summary>the content ID of a package item, or of a game item by its name</summary>
         internal static string Id(string id)

@@ -39,7 +39,7 @@ def rx(deg):
     return (math.sin(h), 0.0, 0.0, math.cos(h))
 
 
-def pistol(b, family=39, cls="Handgun", hold_rot=rx(-60), hammer=True, eject=None):
+def pistol(b, family=39, cls="Handgun", hold_rot=rx(-60), hammer=True, eject=None, hold_pos=(0, 0.02, -0.03), audio=0, fields=None):
     fired_by_hammer = hammer
     """a made-up first-game handgun: a frame, a slide with its stops, a trigger, a hammer and a safety (or, with
     hammer False, a striker-fired gun with neither), a slide catch, a magazine release, a chamber, a muzzle, a hold
@@ -62,7 +62,7 @@ def pistol(b, family=39, cls="Handgun", hold_rot=rx(-60), hammer=True, eject=Non
     cc = b.script(chamber, "FVRFireArmChamber", {"RoundType": 18})
     muzzle = b.go("Point_Muzzle", parent=root, pos=(0, 0.03, 0.16))
     magpos = b.go("Point_Mag_MountPos", parent=root, pos=(0, -0.03, -0.01))
-    hold = b.go("PoseOverride", parent=root, pos=(0, 0.02, -0.03), rot=hold_rot)
+    hold = b.go("PoseOverride", parent=root, pos=hold_pos, rot=hold_rot)
     fg = b.go("_ForeGrip", parent=root, pos=(0, 0.02, 0.15))
     fgp = b.go("PoseOverride", parent=fg, pos=(0, 0.01, 0.0))
     b.script(fg, "FVRAlternateGrip", {"PoseOverride": pptr(fgp), "PrimaryObject": pptr(root)})
@@ -75,13 +75,13 @@ def pistol(b, family=39, cls="Handgun", hold_rot=rx(-60), hammer=True, eject=Non
     if eject is not None:
         extra["MagazineEjectPos"] = pptr(b.go("Point_Mag_EjectPos", parent=root, pos=eject))
         extra["ReloadTriggerWell"] = pptr(b.go("ReloadWell", parent=root, pos=(0, -0.04, -0.015), rot=rx(15)))
-    b.script(root, cls, {"ObjectWrapper": pptr(0), "SpawnLockable": 1, "AudioClipSet": pptr(0), "RecoilProfile": pptr(0),
+    b.script(root, cls, {"ObjectWrapper": pptr(0), "SpawnLockable": 1, "AudioClipSet": pptr(audio), "RecoilProfile": pptr(0),
                          "RoundType": 18, "MagazineType": family, "MuzzlePos": pptr(muzzle), "MagazineMountPos": pptr(magpos),
                          "PoseOverride": pptr(hold), "Foregrip": pptr(fg), "Slide": pptr(sc), "Chamber": pptr(cc),
                          "Trigger": pptr(trigger), "Hammer": pptr(hammer), "Safety": pptr(safety),
                          "SlideRelease": pptr(catch), "MagazineReleaseButton": pptr(release), "HasSafety": int(fired_by_hammer),
                          "HasHammer": int(fired_by_hammer), "HasSlideRelease": 1, "HasMagReleaseButton": 1, "FireSelectorModes": [{"ModeType": 1}],
-                         "AttachmentMounts": [pptr(um), pptr(sm)], **extra})
+                         "AttachmentMounts": [pptr(um), pptr(sm)], **extra, **(fields or {})})
     return root
 
 
@@ -218,15 +218,18 @@ class GunTest(unittest.TestCase):
         self.assertEqual(pts["rail:_RailMount"], "Rail_RailMount")
         self.assertEqual(nodes["Rail_RailMount"]["pos"], [0.0, -0.01, 0.08])
         self.assertNotIn("stock", pts)
-        # the main grip: the hold point moved by the fixed step of GRIP_FROM_FIRST_GAME, in the hold point's frame
+        # the main grip: the hold point moved by the fixed step of GRIP_FROM_FIRST_GAME, in the hold point's frame, and
+        # turned as the game's handguns hold (22 degrees down from the bore) without the template's sheet
         c = T.GRIP_FROM_FIRST_GAME["handgun"]
         m = umath.mul(umath.trs((0, 0.02, -0.03), rx(-60), (1, 1, 1)), umath.trs(c["pos"], c["rot"], (1, 1, 1)))
         p, q, _ = umath.decompose(m)
         g = nodes[pts["mainGrip"]]
         for a, b2 in zip(g["pos"], p):
             self.assertAlmostEqual(a, b2, places=4)
-        for a, b2 in zip(g["rot"], q):
+        for a, b2 in zip(g["rot"], rx(T.HANDGUN_GRIP_TURN)):
             self.assertAlmostEqual(a, b2, places=4)
+        self.assertIn("the grip's turn: 22.0 degrees down from the bore, as the game's handguns hold. The template's "
+                      "sheet gives its own. The first game's hold point gave 25.5", notes)
         self.assertIn("check in the game: held at its grip", notes)
         self.assertIn("dropped: its recoil profile", notes)
         self.assertNotIn("_SuppressorMount", notes)           # the muzzle point moves the template's muzzle mount
@@ -262,6 +265,88 @@ class GunTest(unittest.TestCase):
         g = next(n for n in it["nodes"] if n["name"] == f["points"]["mainGrip"])
         self.assertEqual(g["pos"], [0.0, 0.02, -0.03])
         self.assertIn("your choice", "\n".join(it["_notes"]))
+
+    def grip_of(self, cls="Handgun", hold_pos=(0, 0.045, 0.06), eject=None, spec=None):
+        spec = spec or {"source": "s", "prefab": "Pistol"}
+        cv, _ = converter(self, items=[spec])
+        b = _support.Prefabs()
+        root = pistol(b, cls=cls, hammer=False, hold_rot=rx(-57), hold_pos=hold_pos, eject=eject)
+        it, why = cv.item(L.Level(b.finish()), root, spec)
+        self.assertIsNone(why)
+        nodes = {n["name"]: n for n in it["nodes"]}
+        step = umath.mul(umath.trs(hold_pos, rx(-57), (1, 1, 1)),
+                         umath.trs(T.GRIP_FROM_FIRST_GAME["handgun" if cls == "Handgun" else "long"]["pos"],
+                                   T.GRIP_FROM_FIRST_GAME["handgun" if cls == "Handgun" else "long"]["rot"], (1, 1, 1)))
+        p, q, _ = umath.decompose(step)
+        return nodes[it["firearm"]["points"]["mainGrip"]], p, q, "\n".join(it["_notes"])
+
+    def test_a_hold_point_ahead_of_the_magazine_puts_the_hand_on_the_magazines_line(self):
+        # a made-up hold point above and ahead of the chamber: the step would put the hand under the barrel, 80 mm ahead
+        # of the magazine. The hand goes on the magazine's line (the mount's up here) 70.1 mm under the case head
+        # (0, 0.03, 0.0351) and 3.8 mm ahead, turned as the game's handguns hold without the template's sheet
+        g, p, q, notes = self.grip_of()
+        self.assertGreater(p[2], 0.05)
+        head_y = 0.03
+        for a, b2 in zip(g["pos"], (0.0, head_y - T.GRIP_ON_MAGAZINE["below"], -0.01 + T.GRIP_ON_MAGAZINE["ahead"])):
+            self.assertAlmostEqual(a, b2, places=4)
+        for a, b2 in zip(g["rot"], rx(T.HANDGUN_GRIP_TURN)):
+            self.assertAlmostEqual(a, b2, places=4)
+        self.assertIn("the grip: the first game's hold point puts the hand 39 mm ahead of the chambered round's case "
+                      "head, 80 mm ahead of the magazine, where no hand holds a handgun. The hand is placed on the "
+                      "magazine's line instead, 70 mm under the case head and 41 mm behind it\n", notes)
+        self.assertIn("The grip point is on the magazine's line under the chamber, since the hold point put the hand "
+                      "ahead of the magazine. It turns 22 degrees down from the bore, as the game's handguns hold", notes)
+
+    def test_a_handguns_grip_turns_as_its_templates_sheet_has_it(self):
+        cv, d = converter(self)
+        cv.sheets = os.path.join(d, "sheets")
+        made_up_sheets(cv.sheets)
+        p = os.path.join(cv.sheets, "G17Gen3.template.json")
+        with open(p, encoding="utf-8") as fh:
+            sh = json.load(fh)
+        sh["points"]["mainGrip"]["rot"] = list(rx(24))
+        with open(p, "w", encoding="utf-8") as fh:
+            json.dump(sh, fh)
+        cv.arms = A.Plan(cv)
+        b = _support.Prefabs()
+        root = pistol(b, hammer=False)
+        it, _ = cv.item(L.Level(b.finish()), root, {"source": "s", "prefab": "Pistol"})
+        g = next(n for n in it["nodes"] if n["name"] == it["firearm"]["points"]["mainGrip"])
+        for a, b2 in zip(g["rot"], rx(24)):
+            self.assertAlmostEqual(a, b2, places=5)
+        self.assertIn("the grip's turn: 24.0 degrees down from the bore, as the template's sheet has it, so the gun points "
+                      "as the template does in the hand. The first game's hold point gave 25.5", "\n".join(it["_notes"]))
+        self.assertIn("It turns as the template's grip does, so the gun points as the template does in the hand",
+                      "\n".join(it["_notes"]))
+
+    def test_the_magazines_line_follows_the_eject_point(self):
+        # an eject point 100 mm down a line leaning 15 degrees: the hand follows that line down from the mount
+        eject = (0.0, -0.03 - 0.1 * math.cos(math.radians(15)), -0.01 - 0.1 * math.sin(math.radians(15)))
+        g, _, _, _ = self.grip_of(eject=eject)
+        drop = 0.03 - T.GRIP_ON_MAGAZINE["below"] + 0.03
+        want = (0.0, 0.03 - T.GRIP_ON_MAGAZINE["below"],
+                -0.01 + drop * math.tan(math.radians(15)) + T.GRIP_ON_MAGAZINE["ahead"])
+        for a, b2 in zip(g["pos"], want):
+            self.assertAlmostEqual(a, b2, places=4)
+
+    def test_a_hold_point_behind_the_magazine_and_a_long_gun_keep_the_step(self):
+        # a hand behind its magazine is a gun whose magazine sits ahead of its grip: the hold point is kept
+        for cls, hold in (("Handgun", (0, 0.02, -0.09)), ("ClosedBoltWeapon", (0, 0.045, 0.06))):
+            with self.subTest(cls):
+                g, p, q, notes = self.grip_of(cls=cls, hold_pos=hold)
+                for a, b2 in zip(g["pos"], p):
+                    self.assertAlmostEqual(a, b2, places=4)
+                # a long gun keeps the step's turn: the game's long guns hold from 28 to 45 degrees
+                for a, b2 in zip(g["rot"], q if cls != "Handgun" else rx(T.HANDGUN_GRIP_TURN)):
+                    self.assertAlmostEqual(a, b2, places=4)
+                self.assertNotIn("the grip: the first game's hold point puts the hand", notes)
+                self.assertIn("The grip point is the first game's hold point moved by a fixed step", notes)
+
+    def test_a_copied_hold_point_is_kept_where_it_is(self):
+        spec = {"source": "s", "prefab": "Pistol", "mainGrip": "copied"}
+        g, _, _, notes = self.grip_of(spec=spec)
+        self.assertEqual(g["pos"], [0.0, 0.045, 0.06])
+        self.assertIn("The grip point is the first game's hold point as it is", notes)
 
     def test_a_lever_action_is_not_converted(self):
         cv, _ = converter(self)
@@ -301,6 +386,109 @@ class GunTest(unittest.TestCase):
                 # its own 9x19 caliber against a template of another: the gun names it
                 if "RoundType_9x19mmParabellum" not in row["calibers"]:
                     self.assertEqual(f["calibers"], ["RoundType_9x19mmParabellum"])
+
+
+def ry(deg):
+    h = math.radians(deg) / 2
+    return (0.0, math.sin(h), 0.0, math.cos(h))
+
+
+class PartMotionTest(unittest.TestCase):
+    """a bound part moves as the first game moved it: its interp style, axis, and values become the item package's part
+    motion in the node's own frame"""
+
+    # a safety that turns 22 degrees to safe, a trigger that turns 15 degrees, a hammer that turns back 60, and a slide
+    # catch and a magazine release whose values do not move them
+    TURNS = {"Safety_Interp": 1, "SafetyAxis": 0, "SafetyOff": 0.0, "SafetyOn": 22.0,
+             "TriggerInterp": 1, "TriggerAxis": 0, "TriggerUnheld": 0.0, "TriggerHeld": 15.0,
+             "Hammer_Interp": 1, "HammerAxis": 0, "HammerForward": 0.0, "HammerRearward": -60.0,
+             "SlideReleaseInterp": 1, "SlideReleaseAxis": 0, "SlideReleaseDown": 0.0, "SlideReleaseUp": 0.0}
+
+    def gun(self, fields):
+        cv, _ = converter(self)
+        b = _support.Prefabs()
+        root = pistol(b, fields=fields)
+        it, why = cv.item(L.Level(b.finish()), root, {"source": "s", "prefab": "Pistol"})
+        self.assertIsNone(why)
+        return {p["role"]: p for p in it["firearm"]["parts"]}, "\n".join(it["_notes"])
+
+    def test_a_safety_and_a_trigger_that_turn(self):
+        parts, notes = self.gun(self.TURNS)
+        self.assertEqual(parts["safety"]["motion"], {"type": "rotation", "axis": "x", "at": {"fire": 0.0, "safe": 22.0}})
+        self.assertEqual(parts["trigger"]["motion"], {"type": "rotation", "axis": "x", "at": {"rest": 0.0, "pulled": 15.0}})
+        self.assertEqual(parts["hammer"]["motion"], {"type": "rotation", "axis": "x", "at": {"down": 0.0, "back": -60.0}})
+        self.assertTrue(parts["safety"]["pivot"])
+        # one plain line a part: the motion it takes, or why it keeps the template's
+        self.assertIn("motion: safety Safety: turns about its own x, fire 0 and safe 22 degrees, as the first game moved it "
+                      "(firearm.parts[].motion)", notes)
+        self.assertIn("motion: slideStop Catch: moves as the template's slideStop, since the first game gives it no motion", notes)
+        self.assertIn("motion: magazineCatch Release: moves as the template's magazineCatch, since the first game's Handgun "
+                      "does not say how it moves it", notes)
+        self.assertNotIn("motion", parts["slideStop"])
+        self.assertIn("check in the game: each part that moves as the first game moved it reaches both ends in the right "
+                      "place: trigger, hammer, safety", notes)
+        self.assertIn("check in the game: each bound part moves with its part of the template: slide, slideStop, magazineCatch", notes)
+
+    def test_a_trigger_that_slides(self):
+        parts, notes = self.gun({"TriggerInterp": 0, "TriggerAxis": 2, "TriggerUnheld": 0.0, "TriggerHeld": -0.0096})
+        self.assertEqual(parts["trigger"]["motion"], {"type": "linear", "axis": "z", "at": {"rest": 0.0, "pulled": -0.0096}})
+        self.assertIn("motion: trigger Trigger: moves along its own z, rest 0 and pulled -9.6 mm", notes)
+
+    def test_a_part_with_no_motion_fields_keeps_the_templates(self):
+        parts, notes = self.gun({})
+        for role in ("trigger", "hammer", "safety", "slideStop", "magazineCatch"):
+            self.assertNotIn("motion", parts[role], role)
+            self.assertIn(f"moves as the template's {role}, since the first game's Handgun does not say how it moves it", notes)
+        self.assertIn("check in the game: each bound part moves with its part of the template", notes)
+        self.assertNotIn("as the first game moved it", notes)
+
+    def test_the_package_has_format_8_and_passes_the_reference_validator(self):
+        cv, d = converter(self)
+        b = _support.Prefabs()
+        root = pistol(b, fields=self.TURNS)
+        it, _ = cv.item(L.Level(b.finish()), root, {"source": "s", "prefab": "Pistol"})
+        cv.writer.add_item(clean(it))
+        cv.writer.definitions = cv.arms.definitions
+        doc = cv.writer.write()
+        self.assertEqual(doc["version"], 8)
+        r = itempkg.read_folder(cv.out.root)
+        self.assertIsNone(r["error"])
+        self.assertEqual((r["skipped"], r["items"]), ([], ["Pistol"]))
+        self.assertEqual(I.check_folder(cv.out.root), [])
+        motions = {p["role"]: p["motion"] for p in r["itemData"][0]["firearm"]["parts"]}
+        self.assertEqual((motions["safety"]["type"], motions["safety"]["axis"], motions["safety"]["at"]), ("rotation", "x", [0.0, 22.0]))
+        self.assertIsNone(motions["slideStop"])
+
+    def test_the_node_frame(self):
+        m = A.motion_in_own_frame
+        # modeled at its rest: the values as they are
+        self.assertEqual(m(1, 0, {"fire": 0.0, "safe": 22.0}, [0, 0, 0], [0, 0, 0, 1]),
+                         {"type": "rotation", "axis": "x", "at": {"fire": 0.0, "safe": 22.0}})
+        # modeled turned 5 degrees about the axis: measured from there
+        self.assertEqual(m(1, 0, {"fire": 5.0, "safe": 27.0}, [0, 0, 0], rx(5))["at"], {"fire": 0.0, "safe": 22.0})
+        # modeled cocked: the hammer's values from its modeled turn, so down is a turn back to the first game's 0
+        self.assertEqual(m(1, 0, {"down": 0.0, "back": -60.0}, [0, 0, 0], rx(-60))["at"], {"down": 60.0, "back": 0.0})
+        # a move along the parent's z, the node modeled at z 0.01: from there
+        self.assertEqual(m(0, 2, {"rest": 0.01, "pulled": 0.0004}, [0, 0, 0.01], [0, 0, 0, 1]),
+                         {"type": "linear", "axis": "z", "at": {"rest": 0.0, "pulled": -0.0096}})
+        # a node turned half round about y: the parent's z is its own -z, so the values change sign
+        self.assertEqual(m(0, 2, {"rest": 0.0, "pulled": -0.0096}, [0, 0, 0], ry(180)),
+                         {"type": "linear", "axis": "z", "at": {"rest": 0.0, "pulled": 0.0096}})
+        # a node turned a quarter round about y: the parent's x is its own z
+        self.assertEqual(m(1, 0, {"fire": 0.0, "safe": 22.0}, [0, 0, 0], ry(90))["axis"], "z")
+        # turned 45 degrees about y: the parent's x is none of its own axes, so the part keeps the template's motion
+        self.assertIn("none of its own axes", m(1, 0, {"fire": 0.0, "safe": 22.0}, [0, 0, 0], ry(45)))
+        # further than a part's motion may go
+        self.assertIn("further", m(0, 2, {"rest": 0.0, "pulled": 0.9}, [0, 0, 0], [0, 0, 0, 1]))
+
+    def test_a_selector_takes_its_modes_positions(self):
+        f = {"FireSelectorInterpStyle": 1, "FireSelectorAxis": 0,
+             "FireSelectorModes": [{"ModeType": 3, "SelectorPosition": 0.0}, {"ModeType": 1, "SelectorPosition": 30.0},
+                                   {"ModeType": 2, "SelectorPosition": 60.0}]}
+        got = A.first_motion(f, A.MOTION_FIELDS["Handgun"]["selector"], "Handgun")
+        self.assertEqual(got, (1, 0, {"safe": 0.0, "semi": 30.0, "auto": 60.0}))
+        self.assertEqual(A.first_motion({"FireSelectorInterpStyle": 1, "FireSelectorAxis": 0, "FireSelectorModes": [{"ModeType": 1}]},
+                                        A.MOTION_FIELDS["Handgun"]["selector"], "Handgun"), "the first game gives it no motion")
 
 
 class MagazineAndRoundTest(unittest.TestCase):
@@ -579,6 +767,79 @@ class AdditionsTest(unittest.TestCase):
         self.assertIsNone(r["error"])
         self.assertEqual(r["skipped"], [])
 
+    def test_the_wells_path_is_long_enough_to_start_below_the_grip(self):
+        """with its own magazine converted with it, the well's path starts where the magazine's top is at the mouth of
+        the gun's grip: the grip's wall around the magazine reaches 60 mm under the seat, the magazine's top is 55 mm
+        above its root, the path leans 15 degrees. A rear grip wall well behind the magazine does not count"""
+        cv, _ = converter(self, items=[{"source": "s", "prefab": "Pistol"}, {"source": "s", "prefab": "Mag"}])
+        b = _support.Prefabs()
+        eject = (0.0, -0.03 - 0.1 * math.cos(math.radians(15)), -0.01 - 0.1 * math.sin(math.radians(15)))
+        root = pistol(b, hammer=False, eject=eject, family=4100)
+        wall = b.go("GripWall", parent=root, pos=(0, -0.06, -0.027))
+        collider(b, wall, (0.024, 0.06, 0.003))
+        far = b.go("FarGrip", parent=root, pos=(0, -0.12, -0.09))
+        collider(b, far, (0.024, 0.06, 0.02))
+        mag = magazine(b, family=4100)
+        lv = L.Level(b.finish())
+        old = A._subtree_bounds
+        A._subtree_bounds = lambda lv2, cache, g, r: [-0.01, -0.05, -0.015, 0.01, 0.055, 0.015] if g == mag else old(lv2, cache, g, r)
+        self.addCleanup(setattr, A, "_subtree_bounds", old)
+        for spec, g in (({"source": "s", "prefab": "Pistol"}, root), ({"source": "s", "prefab": "Mag"}, mag)):
+            cv.arms.add(spec, lv, g, None)
+        it, why = cv.item(lv, root, {"source": "s", "prefab": "Pistol"})
+        self.assertIsNone(why)
+        c, s = math.cos(math.radians(15)), math.sin(math.radians(15))
+        reach = 0.06 * c + 0.0185 * s            # the wall's bottom back edge, 60 mm under the seat, 18.5 mm behind it
+        top = 0.055 * c + 0.015 * s              # the magazine's top front corner
+        nodes = {n["name"]: n for n in it["nodes"]}
+        entry = nodes[it["firearm"]["points"]["wellEntry"]]["pos"]
+        self.assertAlmostEqual(math.dist(entry, (0.0, -0.03, -0.01)), reach + top, places=4)
+        notes = "\n".join(it["_notes"])
+        self.assertIn(f"the well's path is {(reach + top) * 1000:.0f} mm long, so the game catches a magazine as its top "
+                      f"reaches the well's mouth: the gun reaches {reach * 1000:.0f} mm below the seat around the "
+                      f"magazine, and its magazine's top is {top * 1000:.0f} mm above its root", notes)
+        self.assertIn("check in the game: a magazine slides into the well along the model's grip, from below it, and seats",
+                      notes)
+
+    def test_without_its_magazine_the_wells_path_measures_the_template_magazine(self):
+        # no magazine converted with it: the template magazine's sheet gives the magazine's top, 60 mm above its root
+        cv, d = converter(self)
+        cv.sheets = os.path.join(d, "sheets")
+        made_up_sheets(cv.sheets)
+        p = os.path.join(cv.sheets, "GPistol_9mm_17rd_Magazine.template.json")
+        with open(p, encoding="utf-8") as fh:
+            sh = json.load(fh)
+        sh["objects"].append({"name": "Body", "path": "Body", "parent": "", "drawn": True,
+                              "box": {"center": [0, 0.0, 0], "size": [0.02, 0.12, 0.03]}})
+        with open(p, "w", encoding="utf-8") as fh:
+            json.dump(sh, fh)
+        cv.arms = A.Plan(cv)
+        b = _support.Prefabs()
+        root = pistol(b, hammer=False, eject=(0.0, -0.08, -0.01))
+        it, _ = cv.item(L.Level(b.finish()), root, {"source": "s", "prefab": "Pistol"})
+        self.assertIn("the well's path is 60 mm long, so the game catches a magazine as its top reaches the well's mouth: "
+                      "the gun reaches 0 mm below the seat around the magazine, and the top of the template magazine "
+                      "GPistol_9mm_17rd_Magazine is 60 mm above its root, by its sheet", "\n".join(it["_notes"]))
+
+    def test_a_wells_path_is_never_shorter_than_the_first_games(self):
+        cv, _ = converter(self, items=[{"source": "s", "prefab": "Pistol"}, {"source": "s", "prefab": "Mag"}])
+        b = _support.Prefabs()
+        eject = (0.0, -0.03 - 0.15, -0.01)
+        root = pistol(b, hammer=False, eject=eject, family=4100)
+        mag = magazine(b, family=4100)
+        lv = L.Level(b.finish())
+        old = A._subtree_bounds
+        A._subtree_bounds = lambda lv2, cache, g, r: [-0.01, -0.05, -0.015, 0.01, 0.055, 0.015] if g == mag else old(lv2, cache, g, r)
+        self.addCleanup(setattr, A, "_subtree_bounds", old)
+        for spec, g in (({"source": "s", "prefab": "Pistol"}, root), ({"source": "s", "prefab": "Mag"}, mag)):
+            cv.arms.add(spec, lv, g, None)
+        it, _ = cv.item(lv, root, {"source": "s", "prefab": "Pistol"})
+        nodes = {n["name"]: n for n in it["nodes"]}
+        self.assertAlmostEqual(nodes[it["firearm"]["points"]["wellEntry"]]["pos"][1], -0.18, places=5)
+        self.assertIn("the well's path keeps the first game's eject distance, 150 mm, longer than 55 mm, where the gun "
+                      "reaches 0 mm below the seat around the magazine, and its magazine's top is 55 mm above its root",
+                      "\n".join(it["_notes"]))
+
     def test_the_wells_path_from_the_eject_point(self):
         # the first game drops an ejected magazine at its eject point: the line from it to the mount is the well's path
         cv, _ = converter(self)
@@ -592,7 +853,10 @@ class AdditionsTest(unittest.TestCase):
             self.assertAlmostEqual(a, b2, places=5)
         self.assertEqual(nodes[pts["well"]]["pos"], [0.0, -0.03, -0.01])
         notes = "\n".join(it["_notes"])
-        self.assertIn("the well's path: from the first game's magazine eject point", notes)
+        self.assertIn("the well's path: from the mount toward the first game's magazine eject point", notes)
+        # with no magazine of its own and no sheet of the template's magazine, the first game's distance is kept
+        self.assertIn("the well's path keeps the first game's eject distance, 100 mm: no magazine of its own is "
+                      "converted with it, and no sheet of a template magazine measures one", notes)
         self.assertIn("100 mm, running up and forward 15.0 degrees from the gun's up", notes)
         self.assertIn("the magazine trigger's up axis 0.0", notes)
         # a well entry and nothing else of format 4 (the rail is the template's): the package is version 4

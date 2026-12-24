@@ -1,0 +1,113 @@
+{
+ "error": null,
+ "levels": [
+  "Good"
+ ],
+ "skipped": [
+  [
+   "TrigNotList",
+   "triggers: must be a list."
+  ],
+  [
+   "When",
+   "triggers[0].when: must be one of enter, leave, touch, shot, load, signal, end, or start."
+  ],
+  [
+   "NoSend",
+   "triggers[0].send: is required."
+  ],
+  [
+   "BadName",
+   "triggers[0].send: must be a signal's name: 1 to 40 letters, digits, spaces, hyphens, or underscores."
+  ],
+  [
+   "LongName",
+   "triggers[0].send: must be a signal's name: 1 to 40 letters, digits, spaces, hyphens, or underscores."
+  ],
+  [
+   "NoIn",
+   "triggers[0].in: is required."
+  ],
+  [
+   "Delay",
+   "triggers[0].delay: must be from 0 to 3600."
+  ],
+  [
+   "RepeatSmall",
+   "triggers[0].repeat: must be 0, or from 0.1 to 3600."
+  ],
+  [
+   "RepeatKind",
+   "triggers[0].repeat: repeats only for load and signal."
+  ],
+  [
+   "Once",
+   "triggers[0].once: must be true or false."
+  ],
+  [
+   "NoZone",
+   "triggers[0].zone: is required."
+  ],
+  [
+   "ZoneShape",
+   "triggers[0].zone.shape: must be one of box, sphere, or capsule."
+  ],
+  [
+   "ZoneSize",
+   "triggers[0].zone.size: must be 3 numbers above 0."
+  ],
+  [
+   "ZoneRadius",
+   "triggers[0].zone.radius: must be above 0."
+  ],
+  [
+   "ZoneAxis",
+   "triggers[0].zone.axis: must be from 0 to 2."
+  ],
+  [
+   "TrigNode",
+   "triggers[0].node: must be the index of a node."
+  ],
+  [
+   "ShotNothing",
+   "triggers[0].when: nodes[2] has no collider to shoot."
+  ],
+  [
+   "TouchNothing",
+   "triggers[0].when: nodes[2] has no collider to touch."
+  ],
+  [
+   "EndNoMotion",
+   "triggers[0].when: nodes[1] has no motion."
+  ],
+  [
+   "TooManyTriggers",
+   "triggers: a level has at most 256 triggers, and this one has 257."
+  ],
+  [
+   "ListenNode",
+   "listeners[0].node: must be the index of a node."
+  ],
+  [
+   "ListenName",
+   "listeners[0].signal: must be a signal's name: 1 to 40 letters, digits, spaces, hyphens, or underscores."
+  ],
+  [
+   "ListenWord",
+   "listeners[0].do: must be an action's word, such as play or show."
+  ],
+  [
+   "ListenNoDo",
+   "listeners[0].do: is required."
+  ],
+  [
+   "PlayNoMotion",
+   "listeners[0].do: nodes[2] has no motion to play."
+  ],
+  [
+   "TooManyListeners",
+   "listeners: a level has at most 512 listeners, and this one has 513."
+  ]
+ ],
+ "warnings": []
+}

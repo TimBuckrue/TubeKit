@@ -1,0 +1,174 @@
+{
+  "format": "tubekit.levels",
+  "version": 1,
+  "producer": "make_surface",
+  "levels": [
+    {
+      "id": "Decals",
+      "name": "Test Decals",
+      "description": "Two decals, on a floor and on a wall, for TubeKit's decal test.",
+      "spawn": {
+        "pos": [
+          0,
+          0,
+          -2
+        ]
+      },
+      "sky": {
+        "color": [
+          0.45,
+          0.62,
+          0.85
+        ]
+      },
+      "ambient": {
+        "color": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "intensity": 1
+      },
+      "nodes": [
+        {
+          "name": "Floor",
+          "primitive": "cube",
+          "materials": [
+            "Floor"
+          ],
+          "pos": [
+            0,
+            -0.5,
+            0
+          ],
+          "scale": [
+            40,
+            1,
+            40
+          ],
+          "colliders": [
+            {
+              "shape": "box",
+              "size": [
+                1,
+                1,
+                1
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Wall",
+          "primitive": "cube",
+          "materials": [
+            "Wall"
+          ],
+          "pos": [
+            0,
+            1.5,
+            6
+          ],
+          "scale": [
+            6,
+            3,
+            0.5
+          ],
+          "colliders": [
+            {
+              "shape": "box",
+              "size": [
+                1,
+                1,
+                1
+              ]
+            }
+          ]
+        },
+        {
+          "name": "FloorDecal",
+          "primitive": "quad",
+          "materials": [
+            "decal:Disc"
+          ],
+          "pos": [
+            0.0,
+            0.002,
+            2.0
+          ],
+          "rot": [
+            0.70710678,
+            0,
+            0,
+            0.70710678
+          ]
+        },
+        {
+          "name": "WallDecal",
+          "primitive": "quad",
+          "materials": [
+            "decal:Disc"
+          ],
+          "pos": [
+            0.0,
+            1.5,
+            5.748
+          ]
+        },
+        {
+          "name": "HalfDecal",
+          "primitive": "quad",
+          "materials": [
+            "decal:Half"
+          ],
+          "pos": [
+            2.5,
+            0.002,
+            2.0
+          ],
+          "rot": [
+            0.70710678,
+            0,
+            0,
+            0.70710678
+          ]
+        },
+        {
+          "name": "GlossyDecal",
+          "primitive": "quad",
+          "materials": [
+            "decal:Glossy"
+          ],
+          "pos": [
+            -2.5,
+            0.002,
+            2.0
+          ],
+          "rot": [
+            0.70710678,
+            0,
+            0,
+            0.70710678
+          ]
+        },
+        {
+          "name": "Sun",
+          "rot": [
+            0.4161977,
+            0.1573787,
+            -0.0733869,
+            0.8925389
+          ],
+          "light": {
+            "type": "directional",
+            "color": [
+              1,
+              1,
+              1
+            ],
+            "intensity": 1
+          }
+        }
+      ]
+    }
+  ]
+}

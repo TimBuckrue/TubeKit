@@ -66,6 +66,20 @@ namespace TubeKit.Backend
         internal HandGrabSettings Settings;
         internal HandShapeData Main;
         internal readonly List<HandAlternateData> Alternates = new List<HandAlternateData>();
+        internal HandPalmData Palm;                    // null unless a magazine's palming uses this grab point
+        internal HandPlace Attach;                     // its place from an attachment's attach point, null for another kind
+    }
+
+    /// <summary>
+    /// where a magazine's palming puts a second magazine when the hand holds this grab point: the palming component's
+    /// place in the root's frame, and its two points per hand in that component's frame. The hand holds the first
+    /// magazine, and the second one's component sits at the first one's times secondary times inverse(reference)
+    /// </summary>
+    internal sealed class HandPalmData
+    {
+        internal HandPlace Frame = new HandPlace();
+        internal HandPlace ReferenceLeft = new HandPlace(), ReferenceRight = new HandPlace();
+        internal HandPlace SecondaryLeft = new HandPlace(), SecondaryRight = new HandPlace();
     }
 
     /// <summary>one game item's grab points: &lt;item&gt;.handitem.json</summary>
@@ -140,6 +154,8 @@ namespace TubeKit.Backend
                     w.Close('}');
                 }
                 w.Close(']');
+                if (g.Palm != null) { w.Key("palm"); Palm(w, g.Palm); }
+                w.Key("attach"); Place(w, g.Attach);
                 w.Close('}');
             }
             w.Close(']');
@@ -193,6 +209,21 @@ namespace TubeKit.Backend
             w.Key("useGrabVolume"); OptBool(w, s.UseGrabVolume);
             w.Key("grabVolumeFilter").Str(s.GrabVolumeFilter);
             w.Key("isolateInteraction"); OptBool(w, s.IsolateInteraction);
+            w.Close('}');
+        }
+
+        static void Palm(JsonOut w, HandPalmData p)
+        {
+            w.Inline('{');
+            w.Key("frame"); Place(w, p.Frame);
+            w.Key("reference").Inline('{');
+            w.Key("left"); Place(w, p.ReferenceLeft);
+            w.Key("right"); Place(w, p.ReferenceRight);
+            w.Close('}');
+            w.Key("secondary").Inline('{');
+            w.Key("left"); Place(w, p.SecondaryLeft);
+            w.Key("right"); Place(w, p.SecondaryRight);
+            w.Close('}');
             w.Close('}');
         }
 

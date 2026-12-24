@@ -1,0 +1,18 @@
+{
+  "package": "ok",
+  "items": [
+    "FineMotion"
+  ],
+  "skipped": {
+    "MotionNotObject": "firearm.parts[3].motion",
+    "MotionNoType": "firearm.parts[3].motion.type",
+    "MotionScale": "firearm.parts[3].motion.type",
+    "MotionAxisList": "firearm.parts[3].motion.axis",
+    "MotionNoAt": "firearm.parts[3].motion.at",
+    "MotionAtList": "firearm.parts[3].motion.at",
+    "MotionText": "firearm.parts[3].motion.at.safe",
+    "MotionTooFar": "firearm.parts[3].motion.at.safe",
+    "MotionTooLong": "firearm.parts[3].motion.at.safe"
+  },
+  "warnings": 0
+}

@@ -8,7 +8,7 @@ Every word these pages use that you may not know, in one plain sentence each.
 | Ambient light | Light from every side, on the level and on everything in it. |
 | Attach point | The point of an attachment that sits on the mount. |
 | Attachment | An item that goes on a mount, such as a flashlight on a gun's rail. |
-| Baked lighting | Light Unity computes ahead into lightmaps and probes. The game does not load it: a level is lit in real time. |
+| Baked lighting | Light Unity computes ahead into lightmaps and probes, with the shadows of its lamps. The game shows it as Unity baked it. |
 | BepInEx | The program that loads mods into the game. RETUBED downloads it when you turn mods on. |
 | Bolt | The part that closes the chamber behind the round. A bolt action's is worked by hand. |
 | Bolt action | A rifle worked by turning its bolt up, drawing it back, pushing it forward, and turning it down between shots. |
@@ -28,8 +28,11 @@ Every word these pages use that you may not know, in one plain sentence each.
 | Content ID | The full ID of an item, folder, or level in the game, such as `extref://yourname.railkit/Item/Crate`. |
 | Content listing | The pages `tubekit.py content` writes about your own game: the IDs of its items, levels, surfaces, sound classes, and Facility content. |
 | Copy of a prefab | A prefab placed in a scene, which Unity calls a prefab instance. Its name is blue in the Hierarchy. Changes to it stay on the copy until **Apply to Prefab**. |
+| Course | A dynamic shooting course: a level with **TubeKit Course**, listed in the game's Dynamic Shooting picker and scored by the game's own runner. |
+| Course target | A target of a course, placed with a TubeKit Spawn of the kind **Course Target**: paper, steel, a spinner, and more. |
 | Crane | The arm a revolver's cylinder swings out on. |
 | Cylinder | A revolver's turning drum of chambers. |
+| Decal | A picture laid on the level's surfaces, such as a sign or a stain, made with a URP Decal Projector. |
 | Definitions | The profile's list of calibers and magazine fits of the mod's own, which its items name as `own:<ID>`. |
 | Display name | The name the game shows for an item. |
 | `.dll` | A file of compiled code. A plugin is one. |
@@ -38,6 +41,7 @@ Every word these pages use that you may not know, in one plain sentence each.
 | Ejector | The part that pushes or throws the cases out: a revolver's rod, a break action's or a rolling block's ejector. |
 | Emission | The glow of a material, as on a lamp's lens. |
 | Encounter | A group of enemies a Facility room or hall spawns. |
+| Enemy Navigation | Where the game's enemies can walk in a level, built from its colliders when it loads. |
 | Extract rule | What a stage lets the player take home: what is in the container, everything they carry, or no way home at all. |
 | Eye relief | How far from the eye a scope's picture is seen whole. The game brings a scope to that distance when you shoulder the gun. |
 | The Facility | The game's campaign of levels you fight through, started from a panel in the Hub. |
@@ -49,8 +53,10 @@ Every word these pages use that you may not know, in one plain sentence each.
 | Game build | The version of the game itself, such as v200599. A mod made for one game build may need an update after the next. |
 | Game content list | The IDs of the game's items, folders, surfaces, and mount types, read from your own game into your Unity project. |
 | GameObject | One object in Unity: a model, a light, an empty point, or a group of them. |
+| Game part | A part of a game item, such as a slide, drawn by a node of a mod's item. The mod holds only the reference, and the game supplies the part. See [Use a game part in your item](item-game-part.md). |
 | Glove skin | Gloves of a mod's own look: a game glove's mesh drawn with the mod's texture. See [A glove skin](item-glove-skin.md). |
-| Grab point | A place a hand holds an item. |
+| Grab point | A place a hand holds an item. A prop or an attachment gets one from a TubeKit Grab Point. A gun, a magazine, or a round keeps its template's. |
+| Grip | The field of TubeKit Hand Shapes that names the grab point its hands are for. On a gun it is one of the template's grab points, such as `_MainGrip`. |
 | GUID | A mod's ID for BepInEx, such as `yourname.railkit`. It never changes once the mod is released. |
 | H3VR | The first game, Hot Dogs, Horseshoes and Hand Grenades, on PC. Its mods do not run in H3VR2. |
 | H3VR2 | The game RETUBED runs, first made for the Quest. |
@@ -63,6 +69,7 @@ Every word these pages use that you may not know, in one plain sentence each.
 | Indoor Range | One of the game's sandbox levels, with a VendO and targets. TubeKit's tests run there. |
 | Inspector | Unity's panel, on the right, with the settings of what you selected. |
 | InVentO | The game's inventory of the items a player keeps. |
+| Item sheet | One game item read from your own game by **Read Item**: its meshes, its materials by name, and pictures of its textures, so Unity can draw it. It stays on your PC. |
 | Item package | Your items written as data, `items\items.json` and its files, which TubeKit reads in the game to build them. |
 | Key card door | A door of a Facility level's extraction room, opened by a key card such as L2. In a custom campaign it leads to a later stage. |
 | Kind of action | How a gun loads and fires, which its template decides: self-loading, pump, bolt action, break action, rolling block, or revolver. |
@@ -71,6 +78,8 @@ Every word these pages use that you may not know, in one plain sentence each.
 | Level scene | A Unity scene with a **TubeKit Level** in it: one level of your mod. |
 | `levels.json` | The file TubeKit for Unity writes for your levels, beside `items.json`. You never write it by hand. |
 | Library | A mod other mods use, such as TubeKit. Players install it once. |
+| Light probe | A point that holds baked light for moving things: hands, items, and enemies take the light of the probes near them. |
+| Lightmap | A texture of baked light that lies on the level's surfaces. |
 | Loadout | What the player starts a Facility run with, found in the first level's container. |
 | `LogOutput.log` | BepInEx's log of the last start of the game, in `C:\RETUBED\recompdata\mods\BepInEx`. Every mod writes its lines there. |
 | Loot table | The game's list of what a Facility level's VendOs and rooms can hold, by weight. |
@@ -100,6 +109,7 @@ Every word these pages use that you may not know, in one plain sentence each.
 | Pump gun | A gun worked by sliding its fore-end back and forward between shots, such as the Model37 shotgun. |
 | Quad | Unity's flat square shape, one side only. A lens is one. |
 | RecyclR | The game's machine that takes an item back and pays out part of its price. |
+| Reflection probe | A point the game renders the level from, so shiny surfaces near it mirror what is around them. |
 | Reflex sight | A sight that draws its reticle far ahead, so it stays on the aim point as the head moves. A **TubeKit Reflex Sight** on the lens. |
 | Repopulation | Enemies coming back into a Facility level after a while. |
 | Reticle | The mark a sight shows on the aim point, such as a dot or a ring. |
@@ -115,6 +125,8 @@ Every word these pages use that you may not know, in one plain sentence each.
 | Seed | The number a floor is generated from. The same seed gives the same floor, on one game build. |
 | Self-loading gun | A gun that loads the next round itself as it fires, such as a pistol with a slide or the M4A1. |
 | Self-test | A test of your mod that runs in the game on the desktop, without a headset. **Test in Game** runs one. |
+| Signal | A name a TubeKit Trigger sends and a TubeKit On Signal listens for, such as `door open`. |
+| Skin | A mod's look for one of the game's own items, on every copy of it. The player picks one on ConfiguR's **Skins** page. See [A gun skin](item-gun-skin.md). |
 | Slide | The part of a pistol that runs back and forward as it fires. A pump gun's fore-end and carrier have the same role. |
 | Sosig | One of the game's enemies. A Sosig profile is one kind, such as a Greydog. |
 | Sound name | The game's name for one of its sounds, starting with `event:/`. The game's sound system calls a sound an event. |
@@ -130,6 +142,7 @@ Every word these pages use that you may not know, in one plain sentence each.
 | Template | The game's own gun, magazine, round, or glove that yours is made from. The game's code runs it with your look and numbers. |
 | Template sheet | Where a template's parts and points are, read from your own game by **Make Sheets**. |
 | Template's | What a value left off says. The item keeps the template's number for it. |
+| Terrain layer | A texture painted on a Unity terrain. The game draws the first one and takes the others for surfaces and Tint From Layers. |
 | Texture | A picture a material uses, such as a color map or a normal map. |
 | Tools and Toys | A folder of SPAWNR. Your items go there unless you choose another folder. |
 | TubeKit | The library these pages are about, with its tools and TubeKit for Unity. |
@@ -149,6 +162,7 @@ Every word these pages use that you may not know, in one plain sentence each.
 | Well | The opening in a gun that a magazine goes into. |
 | Wrist menu | The menu on the player's wrist. Its MODS tab shows the mods' settings pages. |
 | Zip | One file that holds other files, packed. Players install mods as zips on the Mods page. |
+| Zone | The box, sphere, or capsule of a TubeKit Trigger that sends when the player enters or leaves it. |
 | Zoom ring | The part of a scope a hand twists to change the zoom. |
 
 ## Next

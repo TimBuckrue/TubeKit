@@ -8,7 +8,7 @@ background sound of the level sound.
 ## Draw Distance
 
 **Draw Distance** (1 in the picture) is how far the player sees, in meters: what is farther is not drawn. The starter
-sets `1000`. `0` keeps the Indoor Range's. A large level needs a large draw distance, and a short one with fog hides
+sets `1000`. `0` keeps the game's. A large level needs a large draw distance, and a short one with fog hides
 where the level ends.
 
 ## Return To Hub
@@ -18,8 +18,8 @@ Leave it on, so the player can leave the level from the pause menu.
 
 ## The sound of the level
 
-The game sounds a level with three of its own sound classes. You give each by its name, and an empty field keeps the
-Indoor Range's (3 in the picture):
+The game sounds a level with three of its own sound classes. You give each by its name (3 in the picture). An empty
+field is TubeKit's default: the tail `OutsideOpen`, no reverb, and no ambience.
 
 | Field | What it is | An example |
 | --- | --- | --- |
@@ -37,9 +37,11 @@ It starts the game on the desktop, without sound, reads its content, and writes 
 **Sound classes** lists the tail, reverb, and ambience classes. The pages describe your own game: keep them on your
 PC. [Game IDs](ref-game-ids.md) has more on the listing.
 
-A level cannot play sounds of its own yet. See [What a level cannot have yet](level-cannot-have.md).
+For sounds of the level's own, such as a hum or an alarm, see [Sounds of your level](level-sounds.md).
 
 ## Next
 
+- [Targets and items in a level](level-items.md): steel, a gun on a table, and crates.
+- [Sounds of your level](level-sounds.md): a hum or an alarm of the level's own.
 - [The level's checks and their fixes](level-checks.md): every message and every fix button.
 - [TubeKit Level](../UNITY.md#tubekit-level) in TubeKit for Unity's manual: every field.

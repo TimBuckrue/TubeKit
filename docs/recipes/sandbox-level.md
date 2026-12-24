@@ -94,7 +94,7 @@ beside the DLL and the zip has it there.
 
 **Flat Range** is in the Hub's sandbox panel with its picture and "Sandbox Scene" under its name. Pick it. The view
 stays black while the base scene loads and your routine runs, then fades in. You stand at the spawn point on a green
-plane with a row of posts. The VendO is where the Indoor Range has it. **Return To Hub** is in the pause menu.
+plane with a row of posts. The VendO is where the game puts it. **Return To Hub** is in the pause menu.
 
 ## Notes
 

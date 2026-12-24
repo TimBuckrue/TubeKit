@@ -1,5 +1,5 @@
-// Reads and checks levels.json, level file format 1 (docs\LEVEL_PACKAGE.md): the sandbox levels of an item package,
-// made in the Unity editor or written by any other tool. Unity-free, with PackageJson.cs and PackageModel.cs: the offline
+// Reads and checks levels.json, level file format 2 (docs\LEVEL_PACKAGE.md): the sandbox levels of an item package,
+// made in the Unity editor or written by any other tool. A format 1 file reads as it always did. Unity-free, with PackageJson.cs and PackageModel.cs: the offline
 // test (tests\levels\test_levels.py) compiles it on .NET, and the Python reference validator
 // (python\tubekit_py\levelpkg.py) follows the same rules and passes the same vectors (tests\levels\vectors\). Keep the
 // two in step: a rule changed here is changed there. TubeKit for Unity runs this reader on what it exported, and the
@@ -8,6 +8,10 @@
 // A level names the materials and meshes of items.json beside it, so levels.json is read after items.json. A mistake in
 // the top level fails the whole file. A mistake in a level skips only that level. Each message is "<path>: <what>." with
 // the path in JSON terms, such as "nodes[1].colliders[0].size".
+//
+// The level features (LevelFeatureList.cs) read their own fields here too: a level's after the level's own fields and
+// before its nodes, a node's after the node's own fields, and their checks of the whole level after the last node, each
+// in the features' order. Their parts go into LvlLevel.Parts and LvlNode.Parts. docs\LEVEL_FEATURES.md.
 using System;
 using System.Collections.Generic;
 using System.Globalization;
@@ -56,6 +60,8 @@ namespace TubeKit.Backend
         internal float[] FogColor;
         internal float FogDensity;
         internal readonly List<LvlNode> Nodes = new List<LvlNode>();
+        /// <summary>what the level features read of the level, by the part's type</summary>
+        internal readonly LvlParts Parts = new LvlParts();
     }
 
     internal sealed class LvlNode
@@ -72,6 +78,8 @@ namespace TubeKit.Backend
         /// <summary>the surface of the node's colliders: its own, else the level's, else null for the game's default</summary>
         internal string Surface;
         internal LvlLight Light;
+        /// <summary>what the level features read of the node, by the part's type</summary>
+        internal readonly LvlParts Parts = new LvlParts();
     }
 
     internal sealed class LvlCollider
@@ -96,8 +104,8 @@ namespace TubeKit.Backend
     {
         internal const string FormatName = "tubekit.levels";
         internal const string FileName = "levels.json";
-        /// <summary>the newest level file format this reader knows</summary>
-        internal const int ReaderVersion = 1;
+        /// <summary>the newest level file format this reader knows. One number for a whole release of TubeKit: 2 for 1.2.0</summary>
+        internal const int ReaderVersion = 2;
         internal const string DefaultGridDescription = "Sandbox Scene";
         /// <summary>the Indoor Range's scene ID: a level may not take it (LevelRules.IndoorRangeGuid)</summary>
         internal const string IndoorRangeGuid = "9970b863e61673f4cb1a96a8180fdb72";
@@ -133,6 +141,7 @@ namespace TubeKit.Backend
             catch (Mistake m) { return Fail(doc, m.Path, m.What); }
             var levels = root.Get("levels");
             var used = new HashSet<string>(StringComparer.Ordinal);
+            var read = new LevelRead(doc, items, fileSize);
             for (int n = 0; n < levels.Items.Count; n++)
             {
                 var jv = levels.Items[n];
@@ -148,7 +157,7 @@ namespace TubeKit.Backend
                     doc.Skipped.Add(new KeyValuePair<string, string>(key, "id: another level already has the id " + id + "."));
                     continue;
                 }
-                try { doc.Levels.Add(Level(doc, jv, n, items, fileSize)); }
+                try { doc.Levels.Add(Level(doc, read, jv, n, items, fileSize)); }
                 catch (Mistake m) { doc.Skipped.Add(new KeyValuePair<string, string>(id ?? key, m.Path + ": " + m.What)); }
             }
             return doc;
@@ -183,13 +192,14 @@ namespace TubeKit.Backend
         }
 
         // ------------------------------------------------------------------------------------------ a level
-        static LvlLevel Level(LvlDoc doc, JValue v, int index, PkgDoc items, Func<string, long> fileSize)
+        static LvlLevel Level(LvlDoc doc, LevelRead read, JValue v, int index, PkgDoc items, Func<string, long> fileSize)
         {
             if (v.Kind != JKind.Object) throw new Mistake("level", "must be an object.");
             var idv = v.Get("id");
             if (idv == null || idv.IsNull) throw new Mistake("id", "is required.");
             if (idv.Kind != JKind.String || !IdChars.IsMatch(idv.String)) throw new Mistake("id", "must be letters, digits, and underscores.");
             var l = new LvlLevel { Index = index, Id = idv.String };
+            read.Level = l;
             l.ContentId = OptContentId(v, "contentId", "contentId");
             var g = OptText(v, "sceneGuid", "sceneGuid");
             if (g != null)
@@ -253,13 +263,14 @@ namespace TubeKit.Backend
             }
             l.Surface = OptText(v, "surface", "surface");
             if (l.Surface != null && l.Surface.Length == 0) l.Surface = null;
+            foreach (var f in LevelFeatureList.All) f.ReadLevel(read, v, l);
 
             var nodes = ReqList(v, "nodes", "nodes");
             if (nodes.Count == 0) throw new Mistake("nodes", "must have at least one node.");
             int directional = -1;
             for (int n = 0; n < nodes.Count; n++)
             {
-                var node = Node(nodes[n], "nodes[" + n + "]", n, l, items);
+                var node = Node(read, nodes[n], "nodes[" + n + "]", n, l, items);
                 if (node.Light != null && node.Light.Type == "directional")
                 {
                     if (directional >= 0)
@@ -268,10 +279,11 @@ namespace TubeKit.Backend
                 }
                 l.Nodes.Add(node);
             }
+            foreach (var f in LevelFeatureList.All) f.CheckLevel(read, l);
             return l;
         }
 
-        static LvlNode Node(JValue v, string p, int index, LvlLevel level, PkgDoc items)
+        static LvlNode Node(LevelRead read, JValue v, string p, int index, LvlLevel level, PkgDoc items)
         {
             Obj(v, p);
             var n = new LvlNode { Name = OptText(v, "name", p + ".name") ?? "Node" };
@@ -329,6 +341,7 @@ namespace TubeKit.Backend
 
             var lv = v.Get("light");
             if (lv != null && !lv.IsNull) n.Light = Light(lv, p + ".light");
+            foreach (var f in LevelFeatureList.All) f.ReadNode(read, v, p, index, level, n);
             return n;
         }
 
@@ -376,7 +389,7 @@ namespace TubeKit.Backend
             return l;
         }
 
-        static string Picture(JValue o, string key, string p)
+        internal static string Picture(JValue o, string key, string p)
         {
             var v = o.Get(key);
             if (v == null || v.IsNull) return null;
@@ -390,21 +403,21 @@ namespace TubeKit.Backend
 
         // ------------------------------------------------------------------------------------------ values
         // The same rules and words as PackageReader's helpers, so a message reads the same in both files.
-        static void Obj(JValue v, string p)
+        internal static void Obj(JValue v, string p)
         {
             if (v == null || v.Kind != JKind.Object) throw new Mistake(p, "must be an object.");
         }
 
-        static bool IsWhole(JValue v) => v != null && v.Kind == JKind.Number && v.IsInteger;
+        internal static bool IsWhole(JValue v) => v != null && v.Kind == JKind.Number && v.IsInteger;
 
-        static JValue Need(JValue o, string key, string p)
+        internal static JValue Need(JValue o, string key, string p)
         {
             var v = o.Get(key);
             if (v == null || v.IsNull) throw new Mistake(p, "is required.");
             return v;
         }
 
-        static string ReqText(JValue o, string key, string p)
+        internal static string ReqText(JValue o, string key, string p)
         {
             var v = Need(o, key, p);
             if (v.Kind != JKind.String) throw new Mistake(p, "must be text.");
@@ -412,7 +425,7 @@ namespace TubeKit.Backend
             return v.String;
         }
 
-        static string OptText(JValue o, string key, string p)
+        internal static string OptText(JValue o, string key, string p)
         {
             var v = o.Get(key);
             if (v == null || v.IsNull) return null;
@@ -420,7 +433,7 @@ namespace TubeKit.Backend
             return v.String;
         }
 
-        static string OptContentId(JValue o, string key, string p)
+        internal static string OptContentId(JValue o, string key, string p)
         {
             var cid = o.Get(key);
             if (cid == null || cid.IsNull) return null;
@@ -429,16 +442,16 @@ namespace TubeKit.Backend
             return cid.String;
         }
 
-        static int ReqInt(JValue o, string key, string p, int min, int max) => Int(Need(o, key, p), p, min, max);
+        internal static int ReqInt(JValue o, string key, string p, int min, int max) => Int(Need(o, key, p), p, min, max);
 
-        static int OptInt(JValue o, string key, string p, int min, int max, int dflt)
+        internal static int OptInt(JValue o, string key, string p, int min, int max, int dflt)
         {
             var v = o.Get(key);
             if (v == null || v.IsNull) return dflt;
             return Int(v, p, min, max);
         }
 
-        static int Int(JValue v, string p, int min, int max)
+        internal static int Int(JValue v, string p, int min, int max)
         {
             if (!IsWhole(v)) throw new Mistake(p, "must be a whole number.");
             if (v.Number < min || v.Number > max)
@@ -446,16 +459,16 @@ namespace TubeKit.Backend
             return (int)v.Number;
         }
 
-        static float ReqNum(JValue o, string key, string p, float min, float max, bool above = false) => Num(Need(o, key, p), p, min, max, above);
+        internal static float ReqNum(JValue o, string key, string p, float min, float max, bool above = false) => Num(Need(o, key, p), p, min, max, above);
 
-        static float OptNum(JValue o, string key, string p, float min, float max, float dflt, bool above = false)
+        internal static float OptNum(JValue o, string key, string p, float min, float max, float dflt, bool above = false)
         {
             var v = o.Get(key);
             if (v == null || v.IsNull) return dflt;
             return Num(v, p, min, max, above);
         }
 
-        static float Num(JValue v, string p, float min, float max, bool above)
+        internal static float Num(JValue v, string p, float min, float max, bool above)
         {
             if (v.Kind != JKind.Number) throw new Mistake(p, "must be a number.");
             double d = v.Number;
@@ -467,9 +480,9 @@ namespace TubeKit.Backend
             return (float)d;
         }
 
-        static string F(float f) => f.ToString("0.###", CultureInfo.InvariantCulture);
+        internal static string F(float f) => f.ToString("0.###", CultureInfo.InvariantCulture);
 
-        static bool OptBool(JValue o, string key, string p, bool dflt)
+        internal static bool OptBool(JValue o, string key, string p, bool dflt)
         {
             var v = o.Get(key);
             if (v == null || v.IsNull) return dflt;
@@ -477,22 +490,22 @@ namespace TubeKit.Backend
             return v.Bool;
         }
 
-        static string ReqEnum(JValue o, string key, string p, string[] choices) => Enum(Need(o, key, p), p, choices);
+        internal static string ReqEnum(JValue o, string key, string p, string[] choices) => Enum(Need(o, key, p), p, choices);
 
-        static string Enum(JValue v, string p, string[] choices)
+        internal static string Enum(JValue v, string p, string[] choices)
         {
             if (v.Kind != JKind.String || Array.IndexOf(choices, v.String) < 0) throw new Mistake(p, "must be one of " + PackageReader.Join(choices) + ".");
             return v.String;
         }
 
-        static List<JValue> ReqList(JValue o, string key, string p)
+        internal static List<JValue> ReqList(JValue o, string key, string p)
         {
             var v = Need(o, key, p);
             if (v.Kind != JKind.Array) throw new Mistake(p, "must be a list.");
             return v.Items;
         }
 
-        static List<JValue> OptList(JValue o, string key, string p)
+        internal static List<JValue> OptList(JValue o, string key, string p)
         {
             var v = o.Get(key);
             if (v == null || v.IsNull) return new List<JValue>();
@@ -500,7 +513,7 @@ namespace TubeKit.Backend
             return v.Items;
         }
 
-        static float[] Vec(JValue v, string p, int n)
+        internal static float[] Vec(JValue v, string p, int n)
         {
             if (v.Kind != JKind.Array || v.Items.Count != n) throw new Mistake(p, "must be " + n + " numbers.");
             var r = new float[n];
@@ -513,16 +526,16 @@ namespace TubeKit.Backend
             return r;
         }
 
-        static float[] ReqVec(JValue o, string key, string p, int n) => Vec(Need(o, key, p), p, n);
+        internal static float[] ReqVec(JValue o, string key, string p, int n) => Vec(Need(o, key, p), p, n);
 
-        static float[] OptVec(JValue o, string key, string p, int n, float[] dflt)
+        internal static float[] OptVec(JValue o, string key, string p, int n, float[] dflt)
         {
             var v = o.Get(key);
             if (v == null || v.IsNull) return (float[])dflt.Clone();
             return Vec(v, p, n);
         }
 
-        static float[] OptRot(JValue o, string key, string p, float[] dflt)
+        internal static float[] OptRot(JValue o, string key, string p, float[] dflt)
         {
             var v = o.Get(key);
             if (v == null || v.IsNull) return (float[])dflt.Clone();
@@ -534,16 +547,16 @@ namespace TubeKit.Backend
         }
 
         /// <summary>3 or 4 numbers from 0 to max; a missing alpha is 1</summary>
-        static float[] OptColor(JValue o, string key, string p, float[] dflt, float max)
+        internal static float[] OptColor(JValue o, string key, string p, float[] dflt, float max)
         {
             var v = o.Get(key);
             if (v == null || v.IsNull) return (float[])dflt.Clone();
             return Color(v, p, max);
         }
 
-        static float[] ReqColor(JValue o, string key, string p) => Color(Need(o, key, p), p, 1f);
+        internal static float[] ReqColor(JValue o, string key, string p) => Color(Need(o, key, p), p, 1f);
 
-        static float[] Color(JValue v, string p, float max)
+        internal static float[] Color(JValue v, string p, float max)
         {
             if (v.Kind != JKind.Array || (v.Items.Count != 3 && v.Items.Count != 4)) throw new Mistake(p, "must be 3 or 4 numbers.");
             var c = Vec(v, p, v.Items.Count);

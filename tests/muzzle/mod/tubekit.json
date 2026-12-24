@@ -1,0 +1,24 @@
+{
+  "guid": "tubekit.test.muzzle",
+  "name": "TubeKit Muzzle Test",
+  "version": "0.1.0",
+  "author": "TubeKit_Tests",
+  "namespace": "TubeKit_Tests",
+  "description": "TubeKit's own test mod for the muzzle devices a gun takes and the parts that hide while something is mounted. Developer use only.",
+  "retubed": "C:\\RETUBED",
+  "tubekit": "1.2.0",
+  "assembly": "TubeKitMuzzleTest",
+  "package": {
+    "name": "TubeKit_Muzzle_Test",
+    "files": []
+  },
+  "bundles": [],
+  "items": "items",
+  "suites": [
+    "muzzle-unknowns",
+    "muzzle",
+    "muzzle-covers",
+    "muzzle-control"
+  ],
+  "website": ""
+}

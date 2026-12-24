@@ -417,6 +417,29 @@ class DocsStaticTest(unittest.TestCase):
         _, p = compile_units()
         self.assertEqual(p, [], "\n".join(p))
 
+    def test_level_checks_word_for_word(self):
+        """docs\\weenies\\level-checks.md quotes every level check of TubeKit for Unity once, as the code words it"""
+        sys.path.insert(0, HERE)
+        import level_messages
+        lacks, extra, twice = level_messages.missing()
+        self.assertEqual(lacks, [], "level-checks.md lacks these messages (python tests\\docs\\level_messages.py --missing):\n"
+                         + "\n".join(lacks))
+        self.assertEqual(extra, [], "level-checks.md quotes messages TubeKit for Unity does not give:\n" + "\n".join(extra))
+        self.assertEqual(twice, [], "level-checks.md quotes these twice:\n" + "\n".join(twice))
+
+    def test_level_messages_reader(self):
+        """the reader of the level checks' messages: literals kept, what the code fills in as ..., choices each"""
+        sys.path.insert(0, HERE)
+        import level_messages as L
+        self.assertEqual(L.templates('"The level has " + n + " lights. Keep " + k + ".", level'), ["The level has ... lights. Keep ...."])
+        self.assertEqual(L.templates('who + " sends " + (a ? "no signal." : "\\"" + s + "\\", a bad name."), t'),
+                         ["... sends no signal.", '... sends "...", a bad name.'])
+        self.assertEqual(L.templates('$"The material {m.name} uses {(b == 1 ? "Premultiply" : "Multiply")} blending."'),
+                         ["The material ... uses ... blending."])
+        self.assertEqual(L.templates('"The spawn " + (x?.name ?? "none") + " stands here."'), ["The spawn ... stands here."])
+        page = "## A\n\n| `The level has ... lights.` | Error | Do. |\n- `The game's check:` A warning.\n"
+        self.assertEqual(L.page_messages(page), [("A", "The level has ... lights."), ("A", "The game's check:")])
+
 
 @unittest.skipUnless(retubed(), "set TUBEKIT_RETUBED to a RETUBED folder")
 class DocsCompileTest(unittest.TestCase):

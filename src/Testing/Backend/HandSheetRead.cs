@@ -9,12 +9,16 @@
 //                 not read, SkinnedMeshRenderer.BakeMesh gives the triangles (its vertices are posed, so only its
 //                 indices are kept). Materials: plain values only, no texture
 //   an item       every GrabPoint under the prefab, in the root's frame, with its settings, its main shape, and each
-//                 alternate with its blend settings and subpose links. The prefab is only read, never instantiated
+//                 alternate with its blend settings and subpose links, and on a magazine the palming points of the
+//                 grab point the hand takes to hold a second magazine, and on an attachment each grab point's place from
+//                 its attach point. The prefab is only read, never instantiated
 //
 // Game side (v200596): HandPose (defaultPositionsLeft/Right, defaultRotationsLeft/Right, BoneParentIndices, Valid),
 // HandPoseAsset (leftHandPose, rightHandPose), Gloves (GetRoot, GetBones, wearableDef), GloveSwitcher (defaultGloves,
 // handAnimLeft, handAnimRight), HandAnimator.WearingGloves, ItemWearableDef (slot, gloveWornPrefab), GrabPoint (mainPose,
-// alternatePoses and its settings), GrabPoint.AlternatePose, GrabPoint.BlendBehaviour, FirearmBase.mainGrip.
+// alternatePoses and its settings), GrabPoint.AlternatePose, GrabPoint.BlendBehaviour, FirearmBase.mainGrip,
+// MagazinePalming (MagPalmingInteractions), MagazinePalming.MagPalmInteraction (MagazinePalmGrabPoint, ReferencePoint,
+// SecondaryMagPosition), LocalPoint (localPosition, localRotation), Attachment.AttachPoints (AttachPoint.Point).
 using System;
 using System.Collections.Generic;
 using System.Runtime.CompilerServices;
@@ -281,8 +285,14 @@ namespace TubeKit.Backend
         static bool Unit(Vector3 v) => Mathf.Abs(v.x - 1f) < 1e-4f && Mathf.Abs(v.y - 1f) < 1e-4f && Mathf.Abs(v.z - 1f) < 1e-4f;
 
         // ------------------------------------------------------------------------------------------------ vertices
-        /// <summary>positions, normals, UV 0, and 4 bone weights per vertex -> how they were read, or null and why not</summary>
-        static string Vertices(Mesh mesh, HandMeshSide s, out string why)
+        static string Vertices(Mesh mesh, HandMeshSide s, out string why) => Vertices(mesh, s, true, out why);
+
+        /// <summary>
+        /// positions, normals, UV 0, and 4 bone weights per vertex -> how they were read, or null and why not. Without
+        /// weights (an item sheet's mesh, docs\ITEM_SHEET.md) the mesh's own are not read: every vertex has weight 1 on
+        /// bone 0
+        /// </summary>
+        internal static string Vertices(Mesh mesh, HandMeshSide s, bool weights, out string why)
         {
             why = null;
             int n = mesh.vertexCount;
@@ -292,7 +302,7 @@ namespace TubeKit.Backend
                 var p = mesh.vertices;
                 var nm = mesh.normals;
                 var uv = mesh.uv;
-                var bw = mesh.boneWeights;
+                var bw = weights ? mesh.boneWeights : null;
                 s.Positions = new float[n * 3];
                 for (int i = 0; i < n; i++) { s.Positions[i * 3] = p[i].x; s.Positions[i * 3 + 1] = p[i].y; s.Positions[i * 3 + 2] = p[i].z; }
                 if (nm != null && nm.Length == n)
@@ -305,6 +315,7 @@ namespace TubeKit.Backend
                     s.Uvs = new float[n * 2];
                     for (int i = 0; i < n; i++) { s.Uvs[i * 2] = uv[i].x; s.Uvs[i * 2 + 1] = uv[i].y; }
                 }
+                if (!weights) { OneBone(s, n); return "the mesh"; }
                 if (bw == null || bw.Length != n) { why = "the mesh has no bone weights"; return null; }
                 s.BoneIndices = new ushort[n * 4];
                 s.Weights = new float[n * 4];
@@ -343,6 +354,7 @@ namespace TubeKit.Backend
             if (s.Positions == null) { why = "the mesh's positions could not be read from the graphics card"; return null; }
             if (nor != null) s.Normals = Decode(mesh, nor.Value, Stream(nor.Value.stream), n, 3);
             if (tex != null) s.Uvs = Decode(mesh, tex.Value, Stream(tex.Value.stream), n, 2);
+            if (!weights) { OneBone(s, n); return "the graphics buffers"; }
 
             float[] w = null, ix = null;
             if (ind != null)
@@ -368,6 +380,14 @@ namespace TubeKit.Backend
             for (int i = 0; i < n; i++)
                 for (int k = 0; k < 4; k++) SetWeight(s, i, k, (int)ix[i * 4 + k], w[i * 4 + k]);
             return how;
+        }
+
+        /// <summary>every vertex's first weight 1 on bone 0, the others 0</summary>
+        static void OneBone(HandMeshSide s, int n)
+        {
+            s.BoneIndices = new ushort[n * 4];
+            s.Weights = new float[n * 4];
+            for (int i = 0; i < n; i++) s.Weights[i * 4] = 1f;
         }
 
         static void SetWeight(HandMeshSide s, int v, int k, int bone, float weight)
@@ -498,9 +518,13 @@ namespace TubeKit.Backend
         }
 
         // ------------------------------------------------------------------------------------------------ triangles
-        /// <summary>each submesh's triangles (base vertex added) -> how they were read, or null and why not</summary>
-        static string Indices(Mesh mesh, SkinnedMeshRenderer smr, HandMeshSide s, out string why)
+        /// <summary>
+        /// each submesh's triangles (base vertex added) -> how they were read, or null and why not. The renderer is baked
+        /// for its triangles only when it is a skinned one and the graphics buffers give none
+        /// </summary>
+        internal static string Indices(Mesh mesh, Renderer renderer, HandMeshSide s, out string why)
         {
+            var smr = renderer as SkinnedMeshRenderer;
             why = null;
             int subs = mesh.subMeshCount, n = s.VertexCount;
             if (subs < 1 || subs > 64) { why = $"the mesh has {subs} submeshes"; return null; }
@@ -531,6 +555,7 @@ namespace TubeKit.Backend
                 if (s.Submeshes.Count == subs && Whole(s)) return "the graphics buffers";
                 s.Submeshes.Clear();
             }
+            if (smr == null) { why = "the triangles could not be read from the graphics card"; return null; }
             // the renderer baked: its triangles are the mesh's own (its vertices are posed, and are not kept)
             Mesh baked = null;
             try
@@ -594,7 +619,7 @@ namespace TubeKit.Backend
         // (occlusion in red, roughness in green, metal in blue) with its multiplier _OccRoughMetal. It has no metallic or
         // smoothness float. Unity's own names come after them, for a glove on another shader. A value no name finds is
         // a problem line that lists the shader's properties, once per shader.
-        static readonly string[] ColorNames = { "_BaseColor", "_Color" }, BaseMapNames = { "_BaseMap", "_MainTex" };
+        internal static readonly string[] ColorNames = { "_BaseColor", "_Color" }, BaseMapNames = { "_BaseMap", "_MainTex" };
         static readonly string[] NormalNames = { "_BumpMap", "_NormalMap" }, NormalScaleNames = { "_BumpScale" };
         static readonly string[] PackedNames = { "_PbrMap" }, PackedScaleNames = { "_OccRoughMetal" };
         static readonly string[] MetallicNames = { "_Metallic" }, SmoothnessNames = { "_Smoothness", "_Glossiness" };
@@ -647,7 +672,7 @@ namespace TubeKit.Backend
 
         static KeyValuePair<string, string> Kv(string k, string v) => new KeyValuePair<string, string>(k, v);
 
-        static string Flagged(Shader sh, ShaderPropertyFlags flag, ShaderPropertyType type)
+        internal static string Flagged(Shader sh, ShaderPropertyFlags flag, ShaderPropertyType type)
         {
             if (sh == null) return null;
             for (int i = 0; i < sh.GetPropertyCount(); i++)
@@ -656,7 +681,7 @@ namespace TubeKit.Backend
         }
 
         /// <summary>the first of the names the shader has, of the type (a float or a range when type is null)</summary>
-        static string First(Material m, Shader sh, string[] names, ShaderPropertyType? type)
+        internal static string First(Material m, Shader sh, string[] names, ShaderPropertyType? type)
         {
             foreach (var n in names)
             {
@@ -707,7 +732,68 @@ namespace TubeKit.Backend
                 try { Alternates(gp, g, f); }
                 catch (Exception e) { f.Problem(g.Path + ": the alternates could not be read (" + Why(e) + ")"); }
             }
+            try { Palming(prefab, f); }
+            catch (Exception e) { f.Problem("the magazine's palming could not be read (" + Why(e) + ")"); }
+            try { Attach(prefab, f); }
+            catch (Exception e) { f.Problem("the attachment's attach point could not be read (" + Why(e) + ")"); }
         }
+
+        /// <summary>
+        /// on an attachment, each grab point's place from its attach point (Attachment.AttachPoints[0].Point, in the root's
+        /// frame), so TubeKit for Unity's Turn as the Game's puts a mod's grab point where the hand lands on the game's
+        /// </summary>
+        static void Attach(GameObject prefab, HandItemFile f)
+        {
+            var att = prefab.GetComponent<Attachment>();
+            if (att == null || att.AttachPoints == null || att.AttachPoints.Length == 0) return;
+            var ap = att.AttachPoints[0].Point;
+            float[] apPos = ap != null ? V(ap.localPosition) : new float[] { 0, 0, 0 };
+            float[] apRot = ap != null ? Q(ap.localRotation) : new float[] { 0, 0, 0, 1 };
+            foreach (var g in f.GrabPoints)
+            {
+                HandGrabTurn.Relative(apPos, apRot, g.Pos, g.Rot, out var pos, out var rot);
+                g.Attach = new HandPlace { Pos = pos, Rot = rot };
+            }
+        }
+
+        /// <summary>
+        /// each palming interaction of a magazine on the grab point the hand takes for it: where the component is, and its
+        /// reference and secondary points per hand (MagazinePalming.MagPalmInteraction). The game puts a second magazine's
+        /// reference point on the held one's secondary point
+        /// </summary>
+        static void Palming(GameObject prefab, HandItemFile f)
+        {
+            var root = prefab.transform;
+            foreach (var mp in prefab.GetComponentsInChildren<MagazinePalming>(true))
+            {
+                if (mp == null || mp.MagPalmingInteractions == null) continue;
+                var frame = new HandPlace
+                {
+                    Pos = V(root.InverseTransformPoint(mp.transform.position)),
+                    Rot = Q(Quaternion.Inverse(root.rotation) * mp.transform.rotation),
+                };
+                foreach (var it in mp.MagPalmingInteractions)
+                {
+                    var gp = it != null ? it.MagazinePalmGrabPoint : null;
+                    if (gp == null) continue;
+                    string path = PathOf(gp.transform, root);
+                    var g = f.GrabPoints.Find(x => x.Path == path);
+                    if (g == null) { f.Problem("the palming grab point " + path + " is not one of the item's grab points"); continue; }
+                    if (g.Palm != null) { f.Problem(path + ": two palming interactions use it, so the first is kept"); continue; }
+                    g.Palm = new HandPalmData
+                    {
+                        Frame = frame,
+                        ReferenceLeft = Place(it.ReferencePoint(XRHand.Left)),
+                        ReferenceRight = Place(it.ReferencePoint(XRHand.Right)),
+                        SecondaryLeft = Place(it.SecondaryMagPosition(XRHand.Left)),
+                        SecondaryRight = Place(it.SecondaryMagPosition(XRHand.Right)),
+                    };
+                }
+            }
+        }
+
+        static HandPlace Place(LocalPoint p) =>
+            p == null ? new HandPlace() : new HandPlace { Pos = V(p.localPosition), Rot = Q(p.localRotation) };
 
         static void Alternates(GrabPoint gp, HandGrabPointData g, HandItemFile f)
         {

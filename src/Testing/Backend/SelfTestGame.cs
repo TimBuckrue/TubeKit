@@ -36,7 +36,7 @@ namespace TubeKit.Backend
         {
             var need = new (Type type, string[] members)[]
             {
-                (typeof(Pause), new[] { "IsPaused", "PauseGame", "ForceUnpauseGame" }),
+                (typeof(Pause), new[] { "IsPaused", "PauseGame", "ForceUnpauseGame", "BlockPauseUnpause" }),
                 (typeof(FLSceneManager), new[] { "IsLoadingNewScene", "_loadingScreen", "SceneTransitionAsync" }),
                 (typeof(SceneSettings), new[] { "Current", "SceneDef" }),
                 (typeof(Player), new[] { "Head", "PauseMenu" }),
@@ -57,6 +57,20 @@ namespace TubeKit.Backend
 
         [MethodImpl(MethodImplOptions.NoInlining)]
         internal static void ForceUnpause() => Pause.ForceUnpauseGame();
+
+        /// <summary>
+        /// Takes a pause off inside a scene change. While the game loads a scene it refuses every pause and unpause
+        /// (Pause.BlockPauseUnpause), so a pause that slipped in just before, as a window losing focus gives, would hold
+        /// the scene change at time scale 0 for good. The block is lifted for this one call and put back.
+        /// </summary>
+        [MethodImpl(MethodImplOptions.NoInlining)]
+        internal static void ForceUnpauseInTransition()
+        {
+            bool blocked = Pause.BlockPauseUnpause;
+            Pause.BlockPauseUnpause = false;
+            try { Pause.ForceUnpauseGame(); }
+            finally { Pause.BlockPauseUnpause = blocked; }
+        }
 
         [MethodImpl(MethodImplOptions.NoInlining)]
         internal static void PauseGame() => Pause.PauseGame();

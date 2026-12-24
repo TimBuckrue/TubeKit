@@ -1,5 +1,5 @@
 // COPY of src\Items\Backend\PackageModel.cs (TubeKit). Do not edit here: edit the original and run tools\sync_unity_shared.py.
-// items.json, formats 1 to 7, as plain data after the checks (docs\ITEM_PACKAGE.md). Unity-free:
+// items.json, formats 1 to 8, as plain data after the checks (docs\ITEM_PACKAGE.md). Unity-free:
 // the offline test compiles it on .NET. Arrays of floats stand for vectors: 3 for a position or scale, 4 for a
 // quaternion (x, y, z, w) or a color (r, g, b, a), 6 for bounds.
 using System.Collections.Generic;
@@ -26,6 +26,10 @@ namespace TubeKit.Backend
         internal string Error;
         /// <summary>the JSON path of the error, for the tests</summary>
         internal string ErrorPath;
+        /// <summary>format 8: the skins on the game's items, in file order</summary>
+        internal readonly List<PkgSkin> Skins = new List<PkgSkin>();
+        /// <summary>format 8: in file order, the skin's ID (or skins[N]) and the reason</summary>
+        internal readonly List<KeyValuePair<string, string>> SkippedSkins = new List<KeyValuePair<string, string>>();
 
         internal PkgMaterial Material(string id) { foreach (var m in Materials) if (m.Id == id) return m; return null; }
         internal PkgMesh Mesh(int id) { foreach (var m in Meshes) if (m.Id == id) return m; return null; }
@@ -42,8 +46,24 @@ namespace TubeKit.Backend
         internal bool TwoSided;
         internal string Blend = "opaque";
         internal float[] Tiling = { 1, 1 }, Offset = { 0, 0 };
+        /// <summary>format 9: a transparent material drawn lit on the game's standard shader, not as a glow</summary>
+        internal bool Lit;
+        /// <summary>format 9: how much the mesh's vertex colors tint the surface, 0 to 1</summary>
+        internal float VertexColors;
+        /// <summary>format 9: a decal's draw order, 0 to 30, or null for a material that is not a decal</summary>
+        internal int? Decal;
+        /// <summary>format 9: a material of a level's particle system, on the game's particle shader, or null</summary>
+        internal PkgParticleLook Particle;
         /// <summary>a file it names is missing: the reason, else null</summary>
         internal string Broken;
+    }
+
+    /// <summary>format 9: a material's particle object</summary>
+    internal sealed class PkgParticleLook
+    {
+        internal bool FlipbookBlending;
+        /// <summary>[near, far] in meters, or null: no fading near the camera</summary>
+        internal float[] CameraFade;
     }
 
     internal sealed class PkgMesh
@@ -150,6 +170,28 @@ namespace TubeKit.Backend
         internal float? NormalScale;
     }
 
+    /// <summary>format 8: a skin on the game's own items, by item ID. Every copy of each item it names draws with it</summary>
+    internal sealed class PkgSkin
+    {
+        internal int Index;
+        internal string Id, Name;
+        /// <summary>the game items by ID or full content ID, as the package names them</summary>
+        internal readonly List<string> Items = new List<string>();
+        internal readonly List<PkgSkinMaterial> Materials = new List<PkgSkinMaterial>();
+    }
+
+    /// <summary>format 8: one of the item's materials by the game's name, and what the skin changes on it. Null is the game's</summary>
+    internal sealed class PkgSkinMaterial
+    {
+        internal string Material;
+        /// <summary>"overlay": Base is laid over the game's base map by its alpha. "replace": Base is the base map</summary>
+        internal string Mode = PackageReader.Overlay;
+        internal string Base, Normal, Packed;
+        internal float[] Color;
+        internal float? NormalScale;
+        internal bool IsOverlay => Mode == PackageReader.Overlay;
+    }
+
     internal sealed class PkgProjectile
     {
         internal float? Mass, Diameter, Length, DamageScale, DragScale;
@@ -192,6 +234,10 @@ namespace TubeKit.Backend
         internal float[] TopPos;
         /// <summary>the top round's rotation, or null: the template's</summary>
         internal float[] TopRot;
+        /// <summary>format 9: the top round is used on the template's fit too, not only on a fit of the package's own</summary>
+        internal bool TopAnyFit;
+        /// <summary>format 9: degrees the stack's line leans toward the top round's forward, or null: the template's line</summary>
+        internal float? Lean;
         /// <summary>format 4: the steps along the stack from the top round down, in meters, or null: the game's steps</summary>
         internal float[] TopSteps;
     }
@@ -232,6 +278,27 @@ namespace TubeKit.Backend
         /// definitions), or a full content ID of a game fit. Null: the template's
         /// </summary>
         internal List<string> Fits = null;
+        /// <summary>
+        /// format 8: the mount types the gun's muzzle takes, each "template" (the template's), a game mount type's ID, or
+        /// its full content ID. Null: the template's. Empty: none, so no muzzle device goes on
+        /// </summary>
+        internal List<string> MuzzleMounts = null;
+        /// <summary>format 8: the length of each thread of the gun's muzzle mount, in meters. Null: the template's, or 15.75 mm</summary>
+        internal float? MuzzleThreadLength;
+        /// <summary>
+        /// format 8: a control's name (PackageReader.HandControls) to the hand that may work it: "both", "left", "right",
+        /// or "none". A control not in it keeps the template's. Null: every control the template's
+        /// </summary>
+        internal Dictionary<string, string> Hands = null;
+    }
+
+    /// <summary>format 8: a node of a gun drawn or not by whether something is on a mount of the gun</summary>
+    internal sealed class PkgMountCover
+    {
+        /// <summary>"muzzle" (the gun's muzzle mount) or "rail:&lt;name&gt;" (a mount of that object name)</summary>
+        internal string Mount = "muzzle";
+        /// <summary>"hide": the node hides while something is on the mount. "show": it shows only then</summary>
+        internal string WhileMounted = "hide";
     }
 
     internal sealed class PkgPart
@@ -243,6 +310,23 @@ namespace TubeKit.Backend
         internal string Node;
         /// <summary>true: the template's part is first moved to the node's origin (position only), so it turns about it</summary>
         internal bool Pivot;
+        /// <summary>format 8: the node's own motion in place of the template part's, or null</summary>
+        internal PkgMotion Motion;
+    }
+
+    /// <summary>
+    /// format 8: how a bound node moves of its own (firearm.parts[].motion): a turn in degrees about the node's own axis
+    /// or a move in meters along it, at each of its role's positions (PackageReader.MotionPositions), measured from the
+    /// node's own pose. A position the package leaves out is 0
+    /// </summary>
+    internal sealed class PkgMotion
+    {
+        /// <summary>"rotation" or "linear"</summary>
+        internal string Type;
+        /// <summary>"x", "y", or "z"</summary>
+        internal string Axis;
+        /// <summary>one value for each of the role's positions, in PackageReader.MotionPositions order</summary>
+        internal float[] At;
     }
 
     internal sealed class PkgDefinition
@@ -269,6 +353,21 @@ namespace TubeKit.Backend
         internal PkgReflex Reflex;
         internal PkgScope Scope;
         internal PkgMount Mount;
+        /// <summary>format 8: a part of a game item the node draws in place of a mesh of its own, or null</summary>
+        internal PkgGamePart GamePart;
+        /// <summary>format 8: on a gun's node, the mount whose state draws the node or not, or null</summary>
+        internal PkgMountCover MountCover;
+    }
+
+    /// <summary>format 8: a game item's part by reference. The game supplies its meshes and materials at run time</summary>
+    internal sealed class PkgGamePart
+    {
+        /// <summary>the game item by ID or full content ID</summary>
+        internal string Item;
+        /// <summary>the path of an object in the item's prefab below its root, "" for the whole item</summary>
+        internal string Part = "";
+        /// <summary>its plain Unity colliders come too</summary>
+        internal bool Colliders;
     }
 
     // ---- format 6: working parts of props and attachments, each the game's own copied from a game item

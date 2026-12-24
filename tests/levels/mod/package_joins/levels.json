@@ -1,0 +1,216 @@
+{
+ "format": "tubekit.levels",
+ "version": 2,
+ "minReader": 2,
+ "producer": "make_package_joins",
+ "levels": [
+  {
+   "id": "JoinYard",
+   "name": "Test Join Yard",
+   "description": "The joins between level features, for TubeKit's tests.",
+   "spawn": {
+    "pos": [
+     0,
+     0,
+     0
+    ]
+   },
+   "vendo": {
+    "pos": [
+     -4.0,
+     0.0,
+     -3.0
+    ]
+   },
+   "sky": {
+    "color": [
+     0.45,
+     0.62,
+     0.85
+    ]
+   },
+   "nodes": [
+    {
+     "name": "Floor",
+     "primitive": "cube",
+     "materials": [
+      "Ground"
+     ],
+     "pos": [
+      0,
+      -0.5,
+      0
+     ],
+     "scale": [
+      40,
+      1,
+      40
+     ],
+     "colliders": [
+      {
+       "shape": "box",
+       "size": [
+        1,
+        1,
+        1
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Drop Spot",
+     "pos": [
+      -2.0,
+      0.05,
+      5.0
+     ]
+    },
+    {
+     "name": "Timed Spot",
+     "pos": [
+      0.0,
+      0.05,
+      5.0
+     ]
+    },
+    {
+     "name": "Quiet Spot",
+     "pos": [
+      2.0,
+      0.05,
+      5.0
+     ]
+    },
+    {
+     "name": "Empty Spot",
+     "pos": [
+      4.0,
+      0.05,
+      5.0
+     ]
+    },
+    {
+     "name": "Campfire",
+     "pos": [
+      0.0,
+      0.2,
+      9.0
+     ],
+     "particles": {
+      "main": {
+       "duration": 1.0,
+       "loop": true,
+       "playOnAwake": false,
+       "maxParticles": 200,
+       "startLifetime": {
+        "c": 1.5
+       },
+       "startSpeed": {
+        "c": 1.5
+       },
+       "startSize": {
+        "c": 0.2
+       }
+      },
+      "emission": {
+       "rateOverTime": {
+        "c": 40
+       }
+      },
+      "renderer": {
+       "material": "Spark"
+      }
+     }
+    }
+   ],
+   "spawns": [
+    {
+     "kind": "item",
+     "id": "extref://footlong.base/Item/Target_PopSteelPlate20cm",
+     "pos": [
+      -2.0,
+      0.05,
+      5.0
+     ],
+     "rot": [
+      0.0,
+      1.0,
+      0.0,
+      0.0
+     ],
+     "starts": "signal",
+     "node": 1
+    },
+    {
+     "kind": "item",
+     "id": "extref://footlong.base/Item/Target_PopSteelPlate20cm",
+     "pos": [
+      0.0,
+      0.05,
+      5.0
+     ],
+     "rot": [
+      0.0,
+      1.0,
+      0.0,
+      0.0
+     ],
+     "starts": "signal",
+     "node": 2
+    },
+    {
+     "kind": "item",
+     "id": "extref://footlong.base/Item/Target_PopSteelPlate20cm",
+     "pos": [
+      2.0,
+      0.05,
+      5.0
+     ],
+     "rot": [
+      0.0,
+      1.0,
+      0.0,
+      0.0
+     ],
+     "starts": "signal",
+     "node": 3
+    }
+   ],
+   "triggers": [
+    {
+     "node": 0,
+     "when": "load",
+     "send": "Timed",
+     "delay": 2
+    }
+   ],
+   "listeners": [
+    {
+     "node": 1,
+     "signal": "Drop",
+     "do": "spawn"
+    },
+    {
+     "node": 2,
+     "signal": "Timed",
+     "do": "spawn"
+    },
+    {
+     "node": 4,
+     "signal": "Drop",
+     "do": "spawn"
+    },
+    {
+     "node": 5,
+     "signal": "Light",
+     "do": "playParticles"
+    },
+    {
+     "node": 5,
+     "signal": "Douse",
+     "do": "stopParticles"
+    }
+   ]
+  }
+ ]
+}

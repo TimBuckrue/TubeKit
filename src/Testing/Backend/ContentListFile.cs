@@ -95,6 +95,19 @@ namespace TubeKit.Backend
             return SetField(kind, id, name, sb.Append(']').ToString());
         }
 
+        /// <summary>a list of numbers, in the order given. False, and nothing written, when one is NaN or infinite</summary>
+        internal bool Field(string kind, string id, string name, IList<double> values)
+        {
+            if (values == null) return false;
+            var parts = new string[values.Count];
+            for (int i = 0; i < values.Count; i++)
+            {
+                if (double.IsNaN(values[i]) || double.IsInfinity(values[i])) return false;
+                parts[i] = values[i].ToString("R", CultureInfo.InvariantCulture);
+            }
+            return SetField(kind, id, name, "[" + string.Join(", ", parts) + "]");
+        }
+
         bool SetField(string kind, string id, string name, string json)
         {
             if (string.IsNullOrEmpty(name) || name == "id" || name == "name" || name == "source" || name == "parent") return false;

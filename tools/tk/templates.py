@@ -185,8 +185,12 @@ def _v(a):
 
 
 def _deg(rot, euler):
-    """a rotation as Euler angles in degrees, to a tenth"""
-    return ", ".join(f"{round(x, 1) % 360.0:.1f}" for x in euler(rot))
+    """a rotation as Euler angles in degrees from -180 to 180, to a tenth, as TubeKit for Unity's fields show them"""
+    def signed(x):
+        a = round(x, 1) % 360.0
+        a = a - 360.0 if a > 180.0 else a
+        return 0.0 if abs(a) < 0.05 else a
+    return ", ".join(f"{signed(x):.1f}" for x in euler(rot))
 
 
 def _num(x):
@@ -228,7 +232,7 @@ def page(s, sm):
     lines = [MD_MARKER + " a sheet of your own game. Do not publish it. -->",
              f"# {_cell(s['id'])}: {_cell(s['name']) or 'no name'} ({kind})", "", head, "",
              f"Content ID `{_cell(s['contentId'])}`. Meters, kilograms, and degrees. Places are in the template's root frame "
-             "(x right, y up, z forward), rotations as Euler angles (z, then x, then y). A box is the drawn mesh's bounds in "
+             "(x right, y up, z forward), rotations as Euler angles from -180 to 180 (z, then x, then y), as Unity shows them. A box is the drawn mesh's bounds in "
              "the object's own frame: place it with the object's position, rotation, and scale.", ""]
     roles = {}
     for k, p in s["roles"].items():
@@ -254,7 +258,7 @@ def page(s, sm):
                          f"{_deg(p['rot'], e)} | {_cell(field)} |")
         m = s["magazine"]
         if m is not None and m["topRound"] is not None:
-            lines.append(f"| top round | | {_v(m['topRound']['pos'])} | {_deg(m['topRound']['rot'], e)} | read only: a template fit keeps it |")
+            lines.append(f"| top round | | {_v(m['topRound']['pos'])} | {_deg(m['topRound']['rot'], e)} | magazine.stack.top moves it |")
     lines += ["", "## Values", "", "The template's present value of each number a package can change.", "",
               "| Field | Value | Unit | What it is |", "| --- | --- | --- | --- |"]
     for k, x in s["values"].items():
@@ -269,6 +273,10 @@ def page(s, sm):
                   f"- The action point moves: {', '.join('`' + _cell(x) + '`' for x in f['actionMoves']) or 'nothing listed'} "
                   "(the muzzle and its mount go to the muzzle point instead when there is one)",
                   f"- The muzzle point moves: {', '.join('`' + _cell(x) + '`' for x in f['muzzleMoves']) or 'nothing listed'}"]
+        if f.get("muzzleMounts") is not None:
+            lines.append(f"- Muzzle mounts: {_ids(f['muzzleMounts']) if f['muzzleMounts'] else 'none, so it takes no muzzle device'}")
+        if f.get("hands") is not None:
+            lines.append(f"- Hands: {', '.join('`' + k + '` ' + x for k, x in f['hands'].items()) or 'no control a hand works by a button'}")
     if m is not None:
         per = m["perRound"]
         lines += ["", "## The magazine", "", f"- Fit: {_ids([m['fit']] if m['fit'] else [])}", f"- Calibers: {_ids(m['calibers'])}",

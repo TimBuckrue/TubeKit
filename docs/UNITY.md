@@ -50,6 +50,21 @@ The first mod is named after `--name`: the folder `Assets\Rail Kit`, the profile
 box (`Box`), a rail cover (`RailCover`), and a rail light with a switch (`RailLight`). Build and test it once to try the
 whole path, then change the items or add your own.
 
+**A project you already have.** In **Window > Package Manager**, press **+**, choose **Install package from disk...**,
+and choose `package.json` in `unity\com.retubed.tubekit` of TubeKit's folder in RETUBED. The project then follows each
+TubeKit update, as one made by `unity-new` does. Never copy the package into `Assets`. A copy there, an embedded copy
+(`--embed`), or a manifest that names an old install stays at its version.
+
+**The package's own copy.** The build reads the generated code's templates from `Editor\Profile\Templates` beside the
+scripts that run, wherever Unity found them, and never from another copy. A mod needs only its own parts' templates: the
+plugin and the items suite always, and the guns, hands, levels, buttons, gloves, skins, and game parts templates only
+when it has them. The checklist has a line when the project's copy differs from RETUBED's: another version, a missing
+template, or two copies in one project. **Use RETUBED's Copy** on that line writes TubeKit's line in
+`Packages\manifest.json` as `unity-new` does, then sends the project's copy under `Assets` or `Packages` to the
+Recycle Bin. A package from elsewhere only gets its line changed. Nothing is written into RETUBED's folder. The button
+is not offered when RETUBED has no TubeKit, when its TubeKit is older, when the project holds two copies, or when Unity
+gave the project's copy its own script IDs, which the project's items then use.
+
 ## The TubeKit window
 
 **TubeKit > TubeKit Window** opens it. It shows one mod profile at a time.
@@ -57,7 +72,7 @@ whole path, then change the items or add your own.
 | Part | What it is |
 | --- | --- |
 | The profile row | The profile shown. The small list beside it holds every profile of the project. **New** makes one. |
-| The checklist | The RETUBED folder, with **Change...** to choose another, and the game content list with its number of items and **Refresh**. The content list's line is marked and names both game builds when the list was made on another game build than the RETUBED folder runs. A line about TubeKit's tools shows only when they are missing. A line with a problem has its button, such as **Choose...** or **Refresh**. |
+| The checklist | The RETUBED folder, with **Change...** to choose another, and the game content list with its number of items and **Refresh**. The content list's line is marked and names both game builds when the list was made on another game build than the RETUBED folder runs. A line about TubeKit's tools shows only when they are missing. A line about TubeKit for Unity shows only when the project's copy differs from RETUBED's (see [The package's own copy](#make-a-project)). A line with a problem has its button, such as **Choose...**, **Refresh**, or **Use RETUBED's Copy**. |
 | Mod | The profile's fields, each with its messages under it. |
 | Items | The profile's item prefabs, each with a mark for its state. Click one to select it and see only its problems. The minus button takes it out of the mod. Drop item prefabs on the box to add them. |
 | Problems | Errors first, then warnings, then notes. The heading is **Notes** when there are only notes. Click a line to select the object it is about. A button on the line repairs it when the check has a fix. **Show All** goes back from one item to all of them. |
@@ -134,7 +149,9 @@ on, lists its content IDs and its sounds into `<project>\UserSettings\TubeKit\co
 rounds, magazines, and guns to tell which can be templates, and closes the game. It takes about half a minute, at most 15 minutes. The game must be
 closed. Every ID
 field then has a search button beside it: game items, surfaces, mount types, and VendO folders, each with the name the
-game shows. Every ID field also takes typed text. Refresh the list after a game update.
+game shows. Every ID field also takes typed text. Refresh the list after a game update. From TubeKit 1.2.0 the list
+also holds each item's size and each Sosig profile's shown name, family, role, and whether the game's own spawner
+offers it, for TubeKit Spawn: it reads the prefab of every item, a few seconds more.
 
 ## An item prefab
 
@@ -161,6 +178,8 @@ An item is a prefab whose root has a **TubeKit Item**. Everything under the root
 | TubeKit Part | On a gun: the part of the template this part is drawn as |
 | TubeKit Point | On a gun: where the template's muzzle, chamber, grips, stock, or a rail moves to |
 | TubeKit Hand Shapes | How the hands sit and close on a grab point. See [Hand shapes](#hand-shapes) |
+| TubeKit Game Part | The part draws a part of a game item, or the whole item, in place of a mesh of its own. See [Game parts](#game-parts) |
+| TubeKit Mount Cover | On a gun: the part and everything under it hide while something is on a mount of the gun, or show only then. See [Muzzle mounts and mount covers](#muzzle-mounts-and-mount-covers) |
 
 Every component is under **Add Component > TubeKit**, and its inspector header carries the same name.
 
@@ -196,7 +215,8 @@ the scene to look at. Edits made on that copy are not in the mod until they are 
 **GameObject > TubeKit > Pistol**, **Rifle**, **Magazine**, and **Round** (also under **TubeKit > Create**) start the
 kinds made from a template, always of Unity's shapes, whatever is selected. See
 [Rounds, magazines, and guns](#rounds-magazines-and-guns). **GameObject > TubeKit > Gloves** starts a glove skin: see
-[Gloves](#gloves).
+[Gloves](#gloves). **GameObject > TubeKit > Skin** starts a skin on a game item: see [Skins](#skins). **GameObject >
+TubeKit > Game Part** adds a part of a game item under the selected object of an item: see [Game parts](#game-parts).
 
 ### TubeKit Item
 
@@ -248,6 +268,14 @@ Muzzle, Magazine, or Ejection is kept in the package and used for nothing.
 
 See [Gloves](#gloves).
 
+### TubeKit Game Part
+
+See [Game parts](#game-parts). A TubeKit Skin is not on an item: see [Skins](#skins).
+
+### TubeKit Mount Cover
+
+See [Muzzle mounts and mount covers](#muzzle-mounts-and-mount-covers).
+
 ## Materials and textures
 
 The game draws every item with its own standard shader. A package material is a short description of it: color,
@@ -257,7 +285,7 @@ Unity materials.
 | Shader | What the export does |
 | --- | --- |
 | **Universal Render Pipeline/Lit** | Converts it. Use it with ordinary PBR textures. |
-| **Universal Render Pipeline/Simple Lit**, **Universal Render Pipeline/Unlit** | Converts the base map, color, smoothness (Simple Lit), alpha clipping, render face, and surface type. A note says the game lights it with its standard shader, so it can look different there. |
+| **Universal Render Pipeline/Simple Lit**, **Universal Render Pipeline/Unlit** | Converts the base map, color, smoothness (Simple Lit), alpha clipping, render face, and surface type. A note says the game lights it with its standard shader, so it can look different there. A transparent Unlit material is an unlit glow. |
 | **TubeKit/Item Preview** | Writes its values as they are. Imported items use it. |
 | Any other shader | An error: "Change it to URP Lit, Simple Lit, or Unlit, or to TubeKit/Item Preview." |
 
@@ -268,7 +296,16 @@ From URP Lit, the export takes:
 - the metallic map, the occlusion map, and the smoothness (from the metallic map's alpha, or the base map's alpha),
   packed into one map, or the Metallic and Smoothness values when there are no maps
 - the emission color and map, when Emission is on
-- alpha clipping as cutout, Render Face Both as two-sided, and a transparent surface type as transparent or additive
+- alpha clipping as cutout, and Render Face Both as two-sided
+- Surface Type **Transparent** with Blending Mode **Alpha** or **Premultiply** as lit transparent: the game lights it
+  as Unity does, and the base map's alpha times the color's alpha is how much of it shows. Emission and alpha clipping
+  do not apply to it. Blending Mode **Multiply** is drawn as Alpha, with a warning. Blending Mode **Additive** is an
+  unlit glow. Simple Lit follows the same rules.
+
+Exports of TubeKit 1.1.1 and older drew a transparent URP Lit or Simple Lit material as an unlit glow. Since 1.2.0 it is
+lit transparent (item package format 9), so an item exported again with one looks as Unity shows it. The first export
+of a project with such a material says so once, and names the materials. For the old glow, use URP Unlit, or TubeKit/Item
+Preview's **Transparent** blend. A package exported before keeps its look in the game.
 
 Textures:
 
@@ -281,8 +318,10 @@ Textures:
 **TubeKit/Item Preview** shows a package material in the editor: an approximation of the game's look, built on URP.
 Its fields are the description one to one: **Base Map** with the color beside it, **Normal Map (game layout)** with
 its scale beside it once a map is set, **Packed Map (occlusion, roughness, metal)**, **Roughness**, **Metal**,
-**Emission** with its map and color, **Cutout**, **Two Sided**, **Blend** (Opaque, Transparent, or Additive), and the
-base map's Tiling and Offset. Its textures are taken as they are, so they must already be in the game's layout: a normal
+**Emission** with its map and color, **Cutout**, **Two Sided**, **Blend** (Opaque, Transparent, Additive, or Lit
+Transparent), **Vertex Colors** (opaque and Lit Transparent: how much the mesh's vertex colors tint the surface),
+**Decal Order** (the see-through blends: -1 for none, or a decal's draw order from 0 to 30), and the base map's Tiling
+and Offset. Transparent and Additive are unlit glows. Its textures are taken as they are, so they must already be in the game's layout: a normal
 map with y in the color channels and x in alpha, and a packed map with occlusion in red, roughness in green, and metal
 in blue. Use URP Lit for ordinary textures. The pictures of [Test in Game](#testing-in-the-game) show the item as the
 game draws it.
@@ -293,7 +332,10 @@ Not supported, each with a message:
 - Render Face Back. Use Front or Both.
 - Detail maps and height maps. They are left out.
 - A material that is cut out and emissive. The game has no such variant, so it does not glow.
-- A transparent or additive material is drawn by the game as an unlit glow, not as lit glass.
+- An additive material, or a transparent URP Unlit one, is drawn by the game as an unlit glow.
+- A transparent material that is emissive. The game has no such variant for a lit transparent material, so it does not
+  glow.
+- Vertex Colors above 0 on a mesh with no vertex colors. Use a mesh with vertex colors, or set Vertex Colors to 0.
 
 ## Colliders and surfaces
 
@@ -471,11 +513,18 @@ An item with no grab point is held where the hand takes it. Grabbable off leaves
 The Scene view draws each grab point as pink rings with its name. **Show Hand Size** on the item adds a 9 cm sphere for
 the hand's size. **Shape Hands** in the grab point's inspector shapes the hand on it: see [Hand shapes](#hand-shapes).
 
+With **Copy From** set and the game item's hand sheet read (**Read Hands**), a line under the fields gives the game's
+grab point in this item's frame, such as `The game's grab point: 0, -0.0111, 0.0219, turned -20, 0, 180, from the attach
+point.`, with **Copy**. **Turn as the Game's** turns the grab point as the game's grab point is turned, in one undo step:
+a copied hold brings the hand's shape, not the turn the game gives its grip. On an attachment the turn is carried from
+the game item's attach point to the item's TubeKit Attach Point, on a prop it is the game's in the root's frame. The place
+stays yours: the game's place belongs to the game's model.
+
 ## Sounds
 
 | Where | Field | When it plays |
 | --- | --- | --- |
-| TubeKit Item | Impact Sound | The item hits something. |
+| TubeKit Item | Impact Sound | The item hits something, in place of the game's impact. Empty: a gun, a magazine, or a round lands as its template, and an item a hand holds lands, holsters, and unholsters as the game item its first grab point copies. |
 | TubeKit Item, attachments | Attach Sound, Detach Sound | The item goes on or comes off a mount. On a prop they are left out with a warning. |
 | TubeKit Toggle | Sound On, Sound Off | The switch flips. |
 
@@ -562,6 +611,13 @@ is off shows the template's number from the sheet. The checks then also warn abo
 template does not have, a round far from its template's size, and a magazine whose model does not reach the template's
 body.
 
+**The template's real model.** **Make Sheets** also reads the item sheet of each template (see
+[The item sheet](#the-item-sheet)). With it, the Scene view draws the template's real model too, its meshes with the
+pictures of the game's textures: dimmed where the template still draws it, see-through green where a part of yours
+replaces it, and faint gray where it is hidden. The wire boxes stay as a faint outline. Without an item sheet the wire
+boxes are drawn alone, and the Template Sheet group says `No item sheet of ... yet, so wire boxes stand in for the real
+model. Make Sheets reads it.` Nothing of the real model is selectable, saved in the scene, or exported.
+
 **A value left off.** A number such as **Capacity** or **Velocity Scale** has a switch before it. Off, the line says
 `template's`, and the package leaves the value out. On, the item uses the value beside it.
 
@@ -591,7 +647,9 @@ submesh, or one of Unity's built-in meshes, and one material.
 ### A magazine
 
 TubeKit Magazine. The root is the point that meets the well: your model hangs below it as the template's does. The
-template's top round, feed, and grab points are used.
+template's top round, feed, and grab points are used, unless Top Position or Top Rotation moves the top round. In the
+game it goes into pockets and quick belt slots, spawn locks, and harnesses as its template does. A locked slot hands
+out your magazine with the same rounds. Guns made on a template are not spawn locked.
 
 | Field | What it is |
 | --- | --- |
@@ -603,13 +661,40 @@ template's top round, feed, and grab points are used.
 | Hide Template | Auto (Body when a part of yours draws, else None), Body (every renderer of the template but the follower, the spring, and the rounds), All, None, or Listed, with **Hide Template Names**. |
 | Follower | The part drawn as the follower. Empty: the template's. |
 | Spring | Whether the template's spring is kept. Off: kept when Follower is empty. |
-| Own Stack | On: a stack of its own, with Spacing, Straight, Curve (Template, Straight, or Radius), Curve Radius, Per Round Position, Per Round Rotation, and Top Steps. Off: the template's. |
+| Own Stack | On: a stack of its own, with Top Position, Top Rotation, Spacing, Straight, Lean, Curve (Template, Straight, or Radius), and Curve Radius, and under **Drums and Witness Holes** Per Round Position, Per Round Rotation, and Top Steps. That group folds away, and stays open while one of them is set. Each value left off keeps the template's. Off: the template's. |
+| Top Position, Top Rotation | Under Own Stack: the top round's place and turn in the magazine's own frame. Turned on, each starts at the template's top round from its sheet. Top Rotation shows its angles in degrees from -180 to 180, so a round tilted 22 degrees nose up reads -22. The rounds below, the follower, and the spring move and turn with it, and every gun that takes the magazine feeds the round from there, the game's guns too. See [ITEM_PACKAGE.md](ITEM_PACKAGE.md#the-top-round). |
+| Lean | Under Own Stack: degrees from -20 to 20 the stack's line leans from the template's, about the top round. Above 0 the lower rounds sit further forward, toward the bullet. The rounds keep their turn, and the follower rides under the last round as before. |
 | Top Steps | Under Own Stack: meters along the stack from the top round to each of the next rounds in turn, for a model with witness holes. The game draws the first rounds under the top one further apart than the rest, so holes cut for the model's own stack read high. The rounds below keep the game's steps. Empty: the game's. A converted magazine gets them from its holes. See [ITEM_PACKAGE.md](ITEM_PACKAGE.md#top-steps). |
 | Colliders | Auto (yours when a part has a collider, else the template's), Nodes (yours replace the template's), or Template. |
 | Calibers | The calibers it takes: `template`, `own:<ID>`, or a game caliber's ID. Empty: the template's. |
 | In Loot | The magazine may turn up as loot. |
 
 [A magazine](weenies/gun-magazine.md) goes through it, step by step.
+
+#### Preview Rounds
+
+**Preview Rounds**, under the fields of TubeKit Magazine, draws the magazine's rounds in the Scene view where the game puts
+them, while the magazine is selected or its prefab is open. **Rounds** sets how many are loaded, from 0 to the capacity,
+full at first. Each round is drawn at its place and turn by the same rule the game side uses: the template's stack, or
+your own with Own Stack, with Capacity, Visible Rounds, Top Position, Top Rotation, Lean, Top Steps, and the per round
+values. The template's follower and its dummy rounds are drawn where the
+game moves them, and a Follower part of yours rides with the follower. The spring is drawn where the template has it.
+Your own model hides what is inside it, so the rounds, the follower, and the dummy rounds there show as faint outlines
+through it.
+
+A round is drawn as the game round of the magazine's first caliber when the project has its item sheet, else at the
+size of its live round from its template sheet, else as a box of the stack's spacing. A line under the slider says
+which, and **Read Item** reads the round's item sheet. The template's sheet must be one TubeKit 1.2.0 or newer made:
+an older one says `The template's sheet is older than Preview Rounds. Make Sheets again.`
+
+With Own Stack on, a small box marks the top round. Click it to pick it, and click it again to drop it. A click alone
+never moves the round. While it is picked, Unity's Move tool moves the top round and the Rotate tool turns it, the
+magazine's own handle is hidden, and a drag turns on Top Position or Top Rotation and sets it. Undo takes a drag back.
+With Preview Rounds or Own Stack off, or more than one object selected, there is no box.
+
+The switch and the count are your own view, kept in Unity's preferences on your PC. Nothing of the preview is
+selectable, saved in a prefab or a scene, exported, or packed, and it costs nothing while it is off. A template that
+places its rounds at places of its own is not drawn.
 
 ### A gun
 
@@ -641,6 +726,8 @@ rifle (`Trapdoor1884`) are not templates in this version: the check warns about 
 | Shot Sound From | A game gun whose shot sound it uses. Empty: the template's. |
 | Keep Tags | On: the template's classification tags are copied, so goals that ask for its action count this gun. |
 | Calibers, Fits | What its chamber and its well take: `template`, `own:<ID>`, or a game caliber's or fit's ID. Empty: the template's. |
+| Muzzle Mounts, Takes No Muzzle Device, Muzzle Thread Length | The muzzle devices it takes. See [Muzzle mounts and mount covers](#muzzle-mounts-and-mount-covers). |
+| Hands | Which hand works each control, for a gun that is not ambidextrous. See [Hands](#hands). |
 
 **TubeKit Part** on a part of yours draws it as a part of the template. The part keeps where you put it in the gun's
 frame, and from then on moves with the template's part, its children with it. Parts without a TubeKit Part are fixed to
@@ -651,6 +738,10 @@ the frame.
 | Role | The part of the template it is drawn as, from the roles of the template's kind in the table below: TubeKit finds the template's object for it. A role the template does not have is skipped with a warning, and with a sheet the check names it. Object Name: the template's object named below. |
 | Object Name | For Object Name: the template's object, such as `G17Gen3_Slide`. With a sheet, the search button lists them. |
 | Pivot | Off: the part turns about the template's own pivot. Leave it off for a model built on the template's layout. On: the template's part is first moved to this node's origin, so it turns where your model has it. Turn it on for a trigger, a hammer, or a lever of a layout of your own. Not shown for Slide, Bolt, Barrel, Breech Block, Cylinder, and Crane, which the Action point places or which hold the action's parts. The check warns when it is on for one of them, with **Turn Pivot off**. With a sheet, a line says how far the template's pivot is from the node while Pivot is off. |
+| Own Motion | Off: the node moves as the template's part moves. On: it moves by the values below instead, for a part that turns or slides another way than the template's. For Trigger, Hammer, Safety, Selector, Slide Stop, and Magazine Catch only. The check warns when it is on for another role or for Object Name, with **Turn Own Motion off**, and the motion is not written. With a sheet, a line says how the template moves the part, such as `Template: turns 11° about X from safe to fire.` |
+| Type | Rotation: the node turns, in degrees. Linear: it slides, in meters. |
+| Axis | The node's own axis it turns about or slides along. |
+| Positions | One field for each position of the role, named for it with its unit, such as **Rest (°)** or **Rest (m)**, measured from the node's pose as you modeled it: Rest and Pulled for a trigger, Down and Back for a hammer, Fire and Safe for a safety, Safe, Semi, Burst, and Auto for a selector, Down and Up for a slide stop, and Rest and Pressed for a magazine catch. Model the part at one of them and give that one 0. A turn is from -360 to 360, a slide from -0.5 to 0.5. Own Motion needs TubeKit 1.2.0 or newer. An older TubeKit moves the part as the template's moves. |
 
 The roles of each kind:
 
@@ -670,7 +761,7 @@ Object Name.
 
 | Role | What moves to it |
 | --- | --- |
-| Muzzle | The muzzle and its mount, +z along the bore. The mount keeps its place against the muzzle as the template has it, so a flash hider or a suppressor ends at the point as on the game's gun. |
+| Muzzle | The muzzle and its mount, +z along the bore. The mount keeps its place against the muzzle as the template has it, so a flash hider or a suppressor ends at the point as on the game's gun. On a gun that hides all of the template's model, a mount the template has ahead of its muzzle sits at the point, and a mount on the template's moving barrel stands still unless a part of yours is the Barrel. |
 | Action | The chamber. The slide or bolt, the barrel, and the well move with it by the same offset, so the template's magazines still feed. On a bolt action the bolt, its magazine, and its clip guide move with it. On a break action the chambers move in the barrels. On a rolling block the block and its ejector move with it. On a revolver it is the chamber in line with the barrel, and the cylinder with its crane and its speedloader place moves with it. |
 | Main Grip, Fore Grip | The template's grab point of that meaning. |
 | Stock | The template's stock point. |
@@ -688,6 +779,25 @@ See [ITEM_PACKAGE.md](ITEM_PACKAGE.md#rails-of-a-guns-own).
 
 One child may hold several points. TubeKit Firearm's inspector lists the parts and points under **Parts and Points**,
 each a line that selects it, and **Add Point** adds a Muzzle point, at the template's muzzle when there is a sheet.
+**Template's Points and Parts**, a foldout below it, lists each point of the template and each part by its role with its
+position in meters and its rotation in degrees from -180 to 180, in the gun's frame, where the game puts them once the
+gun's points move them. **Copy** copies a row, and **Add Point** on a point's row makes a TubeKit Point of that role
+exactly there, in one undo step. A point's inspector gives the template's point with its turn, and how far from it the
+point is in millimeters and degrees.
+
+#### Preview Magazine
+
+**Preview Magazine**, at the end of TubeKit Firearm and in a Well or Well Entry point's inspector, draws a magazine
+seated in the well in the Scene view, where the game puts it, while the gun or one of its points is selected or its
+prefab is open. The game seats a locked magazine with its root on the well: the Well point, else the template's well,
+moved with the Action point. With a Well Entry, the same magazine is drawn faint at the path's start, turned as the
+well. The magazine is the mod's own magazine the gun takes when the profile has one, chosen with **Magazine** when it has
+several, else the game's magazine of the gun's fit, from its item sheet, or as wire boxes from its template sheet. A
+magazine of the mod is drawn from its prefab, with the template magazine's parts it keeps and its top round, and every
+round while Preview Rounds is on. A change to the prefab shows once it is saved. The line under the switch says what is
+drawn. When the magazine's own meshes reach above the gun's own meshes, a warning says
+`The magazine's top is ... mm above the gun's top.` The switch and the choice are your own view, kept in Unity's
+preferences on your PC. Nothing of the preview is selectable, saved in a prefab or a scene, exported, or packed.
 
 [Your first pistol](weenies/gun-first-pistol.md) goes through it, step by step, and a page for each other kind:
 [a rifle](weenies/gun-rifle.md), [a pump shotgun](weenies/gun-pump.md), [a bolt-action rifle](weenies/gun-bolt-action.md),
@@ -801,6 +911,219 @@ layout.
 - Emission, transparency, or a cutout on the hands. The material keeps the template's settings, and only the maps and
   values above are yours.
 
+## The item sheet
+
+A skin, the template behind a gun, and a game part all need to see a game item, and the project holds nothing of the
+game. The **item sheet** is one game item read from your own game: its objects, each renderer's mesh with its UVs, each
+material by its name with its shader, and each base map as a picture. [ITEM_SHEET.md](ITEM_SHEET.md) has the format.
+
+- **Read Item**, in the inspectors of TubeKit Skin and TubeKit Game Part, starts the game on the desktop for a minute or
+  two and reads the items they name. **Make Sheets** reads the item sheets of the templates, and **Read Hands** those of
+  the items it reads, in the same start of the game. The game must be closed.
+- The sheets go to `UserSettings\TubeKit\items`, which Unity keeps out of a repository. TubeKit draws them from memory
+  and never writes any of them into `Assets`.
+- An item sheet holds the game's art, so it stays on your PC. **Make Zip** and `tubekit.py package` refuse every file of
+  it.
+- Read an item again after a game update.
+
+## Skins
+
+A skin changes how one of the game's own items looks. It is not an item: every copy of each item it names draws with
+it, the one from the VendO, the one found in the Facility, and the one a save brings back. The player chooses between
+the skins of an item, or **Default**, on the **Skins** page in ConfiguR. Skins need TubeKit 1.2.0 or newer: the check
+warns, with **Set TubeKit Version to 1.2.0**, and the starter raises it.
+
+**GameObject > TubeKit > Skin** (also under **TubeKit > Create**) makes a prefab of its own with TubeKit Skin for
+`G17Gen3`, and lists it with the profile's items. A skin's prefab has no TubeKit Item. The TubeKit window lists it with
+`(skin)` after its name.
+
+| Field | What it is |
+| --- | --- |
+| ID | Unique among the mod's skins. Letters, digits, and underscores. |
+| Name | The name players see on the Skins page. |
+| Items | The game items it is for, with the search button. Items that share a UV layout, such as `G17Gen3` and `G22Gen3`, can share a skin. A skin of one does not change the other. |
+| Materials | One line for each of the item's materials, by the game's name. A line that changes nothing is not exported, and the material stays the game's. |
+
+Each line of **Materials**:
+
+| Field | What it is |
+| --- | --- |
+| Material | The game's name of the material, from the item sheet. |
+| Mode | **Overlay**, the default: your Base Map is laid over the game's base map by its alpha. **Replace**: your Base Map is the base map. |
+| Base Map | Your paint on the item's UV layout. Empty: the game's. |
+| Normal Map | Optional. Imported as a normal map. Empty: the game's. |
+| Packed Map | Optional, Replace only. Occlusion in red, roughness in green, and metal in blue, imported with sRGB off. Empty: the game's. |
+| Tint | On: the base map is multiplied by this color, from 0 to 1. Off: the game's. A material with no base map takes only a tint. |
+| Normal Strength | On: the normal map's strength. Off: the game's. |
+
+**Read the item.** The **Item Sheet** group offers **Read Item** while an item of **Items** has no item sheet. After the
+read, the **Materials** list fills itself with the item's own materials, each `unchanged`. A material of an item of its
+own, such as a sight that comes on a gun, is that item's, and is not listed. A line notes a material on another
+shader (`another shader, left as it is`) and one with no base map (`no base map, tint only`).
+
+**Preview and UV layout.** The **Preview** draws the item with the skin: an overlay is laid over the item sheet's
+picture of the game's base map, as the game lays it, and the materials the skin leaves are drawn as the game's. Drag in
+it to turn the item. **Write UV Layout** writes a picture for each base map of the item, `UserSettings\TubeKit\UV Layout
+<item> <material>.png`, the item's own renderers that draw with that material as black lines on clear, at the game's
+size, and opens its folder. Paint on a clear layer over it.
+
+**Paint your own layer.** In Overlay mode your texture holds only your own paint, and the game's texture shows where it
+is clear. A Base Map that is mostly the game's own texture is an error, in either mode: a mod may not ship the game's
+art. The check compares your texture with the item sheet's picture on a grid of 64 by 64 points.
+
+**What a skin costs.** A skin in Replace mode adds only its own textures. An overlay makes one new base map for each game
+base map it covers when the first copy of the item spawns, about 21 MB for a 2048 x 2048 map.
+
+### The checks of a skin
+
+- No ID, no name, no item, two skins of one ID, or a line of Items that is empty or twice: an error.
+- An item with no item sheet: a warning, with **Read Item**. The materials are then not checked here, and TubeKit checks
+  them in the game.
+- A material the item does not have, one on another shader than the game's standard shader, or a map on one with no
+  base map: an error. The last has **Keep only the Tint**.
+- A Base Map that is mostly the game's own texture: an error.
+- A Replace Base Map of another size than the game's: a warning.
+- A packed map in Overlay mode: a warning, with **Remove the Packed Map**. A normal map not imported as one, a packed
+  map imported as sRGB, and a base map imported with sRGB off: warnings, with their fixes.
+- The profile's TubeKit Version below 1.2.0: a warning, with **Set TubeKit Version to 1.2.0**. An older TubeKit ignores
+  the skins and reads the rest of the package.
+
+### What a skin cannot have yet
+
+- A skin on an enemy's gun. An enemy's gun is an item of its own.
+- A skin for one copy of an item. A skin is the same on every copy.
+- A skin on a game part inside a mod's item.
+- A mesh of its own. A skin changes maps and values, never the item's mesh.
+
+## Muzzle mounts and mount covers
+
+A gun takes the game's muzzle devices of the mount types its muzzle mount has: flash hiders, brakes, and thread-on
+suppressors on a thread, and a suppressor on the quick-detach mount a flash hider carries. TubeKit Firearm chooses the
+types under **Muzzle Mounts**, one checkbox for each of the game's muzzle mount types by its shown name, from the game's
+content list. Nothing checked is the template's, and the template's are marked `(template's)` and checked while
+nothing is chosen, with a line that names them, such as `template's: Narrow Muzzle Thread`. The first box changed starts
+from the template's, so the rest stay checked. **Template's** clears the choice. Unchecking the last box turns on
+**Takes No Muzzle Device**. Without a content list of TubeKit 1.2.0 or newer the inspector asks for **Refresh** and
+shows the list as text, where a full content ID still works.
+
+| Field | What it is |
+| --- | --- |
+| Muzzle Mounts | The mount types its muzzle takes, as full content IDs. Empty: the template's. On a template with a muzzle mount, the mount gets these types. On one without, such as a revolver, a muzzle mount is built at the Muzzle point, pointing along it. A template with more than one barrel has its first barrel's muzzle changed. |
+| Takes No Muzzle Device | On: no muzzle device goes on. The template's muzzle mount keeps no type. |
+| Muzzle Thread Length | Meters, above 0 and at most 0.1: the length of each thread of the muzzle mount, which sets how many turns screw a device home. Off: the template's, or 15.75 mm on a thread the template does not have. |
+
+A device on the muzzle works as on the game's guns: the shot leaves from its muzzle, it changes the sound and the
+flash, and its mass counts toward the gun's. The VendO lists the muzzle devices of the chosen types beside the gun.
+
+**TubeKit Mount Cover**, on a part of the gun's model, draws that part and everything under it or not by whether
+something is on a mount of the gun. Its colliders stay.
+
+| Field | What it is |
+| --- | --- |
+| Mount | Muzzle: the gun's muzzle mount, the template's or the one TubeKit builds. Rail: a mount by its name. |
+| Rail Name | For Rail: the template's rail or a rail of the gun's own, with the search button. |
+| While Mounted | Hide: hidden while something is on the mount, such as a thread protector. Show: drawn only then, such as bare threads or a longer barrel. |
+
+A device on another, such as a suppressor on a flash hider, leaves the muzzle mount taken by the flash hider, so the
+mount counts as taken. Muzzle mounts and mount covers need TubeKit 1.2.0 or newer. An older TubeKit gives the gun its
+template's muzzle and always draws its covers, so the check warns, with **Set TubeKit Version to 1.2.0**. The tutorial
+[Muzzle devices and thread protectors](weenies/gun-muzzle-devices.md) goes through it, and
+[ITEM_PACKAGE.md](ITEM_PACKAGE.md#muzzle-mounts) has the package's fields.
+
+### The checks of muzzle mounts and mount covers
+
+- A muzzle mount that is `own:<ID>` or not an ID: an error. A type the content list has that is not a muzzle mount type,
+  or one it does not have: a warning.
+- Takes No Muzzle Device with types checked: a warning.
+- Muzzle Thread Length at 0 or below, or above 0.1: an error.
+- With the template's sheet: a template with no muzzle, with types or a length: a warning.
+- A mount cover on an item that is not a gun: a warning. On the gun's root, or on a rail with no name: an error.
+- With the sheet: a cover on the muzzle of a gun that takes no muzzle device, or on a rail the gun does not have: a
+  warning.
+- The profile's TubeKit Version below 1.2.0: a warning, with **Set TubeKit Version to 1.2.0**.
+
+## Hands
+
+**Hands** on TubeKit Firearm says which hand works each control a hand works by a button, for a gun that is not
+ambidextrous. The hand is the player's left or right hand that holds the gun where the control is worked from, the
+main grip for most controls. A control set to **Right hand only** works while the right hand holds the gun. Held in the
+left hand, its button does nothing, and the hand shows no pose for it.
+
+There is one row for each control the template's sheet lists. Each row is **As the template**, **Either hand**, **Left
+hand only**, **Right hand only**, or **No hand**. **As the template** shows the template's own beside it, such as
+`As the template (either hand)`. With no sheet of the template every control has a row, and **Make Sheets** reads which
+the template has.
+
+| Row | The control |
+| --- | --- |
+| Magazine Release | The magazine release. |
+| Slide Release | Dropping the slide or bolt from its catch. |
+| Slide Lock | Locking the slide or bolt back on its catch. |
+| Safety | A selector with a safe position and one way to fire, such as the M1911A1's thumb safety. |
+| Selector | Any other fire selector, such as the M4A1's. |
+| Action Lock | An action lock worked by a button. |
+| Cylinder Release | A revolver's cylinder release. |
+| Ejector | A revolver's ejector worked by a button. |
+| Hammer | A revolver's hammer cocked by a button. |
+
+A hand shape or a hand pose is only a look. **Hands** is what decides which hand works a control. Racking the slide by
+hand is not changed. A template with a part for each hand, such as a release on each side, keeps the part of the hand
+asked for. Hands need TubeKit 1.2.0 or newer. An older TubeKit lets the controls work as the template's do, so the check
+warns, with **Set TubeKit Version to 1.2.0**. [ITEM_PACKAGE.md](ITEM_PACKAGE.md#hands) has the package's field.
+
+### The checks of hands
+
+- With the template's sheet: a control set that the template does not have: a warning, with a fix that sets it to
+  **As the template**.
+- The profile's TubeKit Version below 1.2.0: a warning, with **Set TubeKit Version to 1.2.0**.
+
+## A reference item
+
+**GameObject > TubeKit > Reference Item** makes a child **Reference** with **TubeKit Reference**, tagged EditorOnly:
+one of the game's items drawn in the Scene view at the GameObject, from its item sheet, to compare a model with it.
+**Item** is the game item, chosen with the search button. **See Through** draws it faint. The line under them says
+what is drawn, and **Read Item** reads the item's sheet when the project has none. The game item's root sits at the
+GameObject, unscaled, and Unity's own tools move it. Outside prefab mode it is made at the Scene view's pivot.
+
+It is your own view. The component holds only the item's ID, the meshes and pictures are drawn in memory from the item
+sheet in `UserSettings`, and the export leaves the GameObject out with everything under it, with the note
+`The reference ... is left out of the mod.` The checks count nothing under it, and the mod builds the same with the item
+sheet there or not, so a teammate without the sheets builds the same files.
+
+## Game parts
+
+A node of any item may draw a part of a game item, such as a slide, or the whole item, in place of a mesh of its own.
+The package holds only the reference: the game item and the part's path. The game supplies the meshes and materials when
+it runs, in the pose the game item has them below the part, at the node's place. None of the game item's scripts come,
+so nothing of the part moves. Game parts need TubeKit 1.2.0 or newer: an older TubeKit refuses the whole package, since
+it would build the item with a hole where the part goes. The check warns, with **Set TubeKit Version to 1.2.0**, and
+the starter raises it.
+
+**GameObject > TubeKit > Game Part**, on the selected object of an item, adds a child with TubeKit Game Part that draws
+the whole `G17Gen3`.
+
+| Field | What it is |
+| --- | --- |
+| Item | The game item the part comes from, with the search button. |
+| Part | The part: the path of an object in the item, from its item sheet, with **Whole item** first. Empty: the whole item. |
+| Colliders | On: the part's boxes, spheres, capsules, and mesh colliders come too, mesh colliders made convex. Off: only your own colliders. An item made from a template takes its colliders from its nodes or its template, never from a game part. |
+
+**See it in the Scene view.** With the item's sheet in the project, the Scene view draws the real part at the object's
+place, as the game puts it, so you can line your own model up with it. Without one it draws a box of the part's size
+when the item is a template with a sheet, and its name, and the inspector offers **Read Item**.
+
+A part with a skinned mesh is drawn without it, and a skin the player chose for the game item does not show on its part.
+
+### The checks of a game part
+
+- No item: an error.
+- With the item's sheet: a part the item does not have, a part the game cannot find by its path (a second object of
+  one name), and a part that draws nothing: errors that list the parts that draw. Without a sheet: a warning, with
+  **Read Item**.
+- A mesh of your own on the same object, or the game part on the item's root: an error.
+- Colliders on an item made from a template: a warning.
+- The profile's TubeKit Version below 1.2.0: a warning, with **Set TubeKit Version to 1.2.0**.
+
 ## Hand shapes
 
 The game draws the player's hand on a grab point in the shape the grab point gives it, and blends in other shapes as
@@ -831,14 +1154,28 @@ with `tubekit.py hands --gloves <ID>,<ID>`. Read Hands keeps the gloves already 
 
 - **On a prop or an attachment,** press **Shape Hands** in the TubeKit Grab Point's inspector. It adds a TubeKit Hand
   Shapes on the grab point's GameObject and selects it. It shapes the grab point it sits on.
-- **On a round, a magazine, or a gun,** choose **Shape Hands** in the menu of TubeKit Round, TubeKit Magazine, or
-  TubeKit Firearm: a right click on the component's header. It makes a child named after the template's main grip, such
-  as `Hands MainGrip`, with a TubeKit Hand Shapes on it, and selects it. **Grab Point** lists the template's grab points
-  from the hand sheet, the main grip marked `(main grip)`. For another grab point, add an empty child with **Add
-  Component > TubeKit > TubeKit Hand Shapes** and choose its Grab Point. A grab point has one TubeKit Hand Shapes.
+- **On a round, a magazine, or a gun,** press **Shape Hands** at the end of the inspector of TubeKit Round, TubeKit
+  Magazine, or TubeKit Firearm. It is also in the component's menu, a right click on its header. It makes a child named
+  after the template's main grip, such as `Hands MainGrip`, with a TubeKit Hand Shapes on it, and selects it. When the
+  child is there, it selects it. **Grip** lists the template's grab points from the hand sheet, the main grip marked
+  `(main grip)`. For another grab point, press **Add Another Grip** under **Grip** and choose it from the grab points
+  that have no hand shapes yet. A grab point has one TubeKit Hand Shapes.
+- **Not TubeKit Grab Point on these kinds.** A round, a magazine, or a gun keeps the template's grab points, and a
+  TubeKit Grab Point on one is left out. Its inspector says so, and its buttons replace it: **Replace With Hand Shapes**
+  to shape the hand on one of the template's grips (Grip is set when the object's name matches one grab point, else
+  left to choose), and on a gun **Replace With Fore Grip Point** or **Replace With Main Grip Point** to move that grip to
+  the object, for a role the gun has no TubeKit Point of yet. The GameObject and its children stay, and one undo takes
+  it back. The check's line has the same fixes. A glove skin has no grab points: there the button is **Remove Grab
+  Point**.
 
 On a round, a magazine, or a gun, the hand is drawn where the template's grab point is, moved with your TubeKit Points.
 The child's own place is not exported.
+
+**Change the grip.** A TubeKit Hand Shapes holds the poses of its grip. A change of **Grip** to a grab point that does
+not have all of them asks first, in a box that names the poses the game would skip there: **Add Another Grip** keeps
+these hand shapes and makes new ones for the grab point chosen, **Cancel** keeps the grip, and **Change Anyway** changes
+it. Hand shapes whose Grip was changed with their poses still on them get one warning, with **Set Grip to ...** back to
+the grip whose poses they hold.
 
 ### See the hand
 
@@ -852,6 +1189,8 @@ the Project window shows only its changes: `Open the prefab, or put it in a scen
 | Model | The hand model drawn: **Gloves Worn** (the gloves your hands wear in the game, else the bare hand), **Bare Hand**, or a glove you read. |
 | See Through | Draws the hand clear, so the item shows through it. |
 | Joint Limits | Keeps each joint within the way a finger bends. Turn it off for an odd grip. |
+| Pulled Trigger | On a gun's grip with a trigger state, on by default: draws your trigger pulled while `TRIGGER_PRESS` is previewed or marked. See [The trigger, pulled](#the-trigger-pulled). |
+| Palmed Magazine | On a magazine's palm grip: the second magazine the hand holds, drawn where the game puts it. **Yours** (the default), **Template's**, or **Off**. See [A palmed magazine](#a-palmed-magazine). |
 | Sliders Change | With Both: the hand the sliders, Wrap, and Mirror change. The handles change the hand they are on. |
 
 ### Shape the hand
@@ -867,7 +1206,22 @@ changes against the game's shape. **Edit > Undo** takes each one back.
 - **The fingertip handles.** Each fingertip has a yellow dot. Drag it, and the finger follows to reach it, its bones
   keeping their length.
 - **The wrist handle.** Click the blue square on the wrist for a move and turn handle, and place the whole hand on the
-  grip with it. Click the square again, or press Escape, to put it away.
+  grip with it. Click the square again, or press Escape, to put it away. The hand has one place on a grip, so on a grip
+  with states a move of it changes every pose of that grip. Once the move ends, the box **Moving the hand** says so: set
+  the place once on Main, then shape only the fingers. Tick `I understand that moving the hand changes every pose` to
+  press **OK**. **Do not remind me again in this project** turns the box off for the project. **Undo** takes the move
+  back. A grip whose only alternate has no blend ID, as the M4A1's handguard, has no states, and no box.
+- **Move Grip to Hand.** The game holds an item at its grip, not at the hand. On a gun's main and fore grips the hold
+  comes from the controller, so a hand moved far off its grip floats off the player's own hand, and a gun aims from
+  the grip. When Main's wrist is moved 2 cm or more, or turned 20 degrees or more, a line under **Main** says so, such
+  as `The right hand is moved 30 cm off its grip.`, with **Move Grip to Hand** beside it. The press moves the grip to
+  where the hand is drawn: on a gun the TubeKit Point of **Role** **Main Grip** or **Fore Grip**, made at the
+  template's point when the gun has none, and on a prop or an attachment, such as a foregrip, the TubeKit Grab Point's
+  own GameObject. Its children keep their place. The wrist of the hand the sliders change loses the move on Main and
+  on each state with changes of its own, so each draws where it did. The other hand keeps its changes and moves with
+  the grip: **Mirror All to Left** sets it again. One undo takes it back. A TubeKit Grab Point on the item's root
+  cannot move: `Put the TubeKit Grab Point on a child of its own to move the grip.` A gun's grip that no point moves,
+  such as the slide's, has no line.
 - **Wrap.** **Wrap** beside a finger closes it until the hand model touches the item's meshes, and Wrap in the Hand row
   closes every finger. A line names the fingers that closed without touching. Wrap goes by what the item draws in the
   editor, never by its colliders. On a gun it touches only your own parts, as the template is not in the project.
@@ -880,7 +1234,7 @@ changes against the game's shape. **Edit > Undo** takes each one back.
 `TRIGGER_PRESS`. Mark one to shape it.
 
 - **Main** is the hand when no state is set. The list beside it chooses what its changes start from: **Game**, the grab
-  point's shape in the game, or **Open Hand**, for a hand made from nothing. **Clear** takes this hand back to the
+  point's shape in the game, or **Open Hand**, for a hand made from nothing. **Reset** takes this hand back to the
   game's main shape.
 - **A state's slider** previews it: the hand as the game mixes it when the item's scripts set that state to the
   slider's value. A state moves only some fingers. When it is marked, a line names them, such as `TRIGGER_PRESS moves
@@ -890,7 +1244,74 @@ changes against the game's shape. **Edit > Undo** takes each one back.
   of its own and keeps them, with nothing of the main shape's. **game's**: the state is the game's, as the main shape
   has no changes for it to take.
 - **Own** gives a state changes of its own, starting from what is drawn. Changing a state that follows does the same.
-  **Drop** takes its changes away, and it follows the main shape again.
+  **Reset** takes its changes away, and it follows the main shape again. **Own** and **Reset** act on the hand the
+  sliders change.
+- **The options button** at the end of each row, and a right-click on the shape's name, open its menu:
+  - **Copy Pose** keeps the hand the shape draws, for the hand the sliders change: the main shape, or a state at 1 with
+    nothing else mixed in. The clipboard lasts until Unity closes, so another grip, another item, or another prefab can
+    take it.
+  - **Paste Pose** gives the shape changes that draw the copied hand, for the same hand. The hand sits on this grab
+    point as it sat on the one it was copied from, whichever way each grab point is turned. On Main it takes every
+    joint and the wrist, keeps Main's **Game** or **Open Hand**, and the states that follow take it. On a state it takes
+    the fingers the state moves, the wrist only when the state moves the palm, and the state becomes own. A right hand's
+    pose goes on a right hand: `Paste a right hand's pose on the right hand. Mirror fills the other hand.` Where the
+    target's game shape places the joints apart, `Close to the copied pose, not exact: up to ... mm and ... degrees off,
+    ...` says how close it got. One undo takes it back.
+  - **Reset Both Hands** resets both hands of the shape at once.
+- **Removing a pose.** **Reset** removes your changes from one hand of a shape, and **Reset Both Hands** from both. A
+  state itself cannot be removed, as the game plays every state of the grip: **Same as Main** keeps the hand still
+  when it plays. Removing TubeKit Hand Shapes removes every pose of its grip.
+- **Same as Main**, under the states while one is marked, is for a control the item does not have. A state cannot be
+  removed: the game plays every state of the grip, and a state that follows still adds the game's own finger move. Same
+  as Main gives the marked state, for the hands shown, a shape of its own equal to what Main draws on the fingers it
+  moves, from the game's shape of the state or from the open hand, whichever draws Main exactly. The states the game
+  mixes into it, such as `TRIGGER_TOUCH` into `TRIGGER_PRESS`, are made the same, and a line names them. Where the
+  game's shape of the state places the joints apart from Main's, a line says how close it got. A state that plays at the
+  same time as another, earlier in the grip's list, on the same fingers still pulls those fingers back to Main.
+
+### The trigger, pulled
+
+On a gun, the Scene view draws your trigger where the game moves it while `TRIGGER_PRESS` (a bolt action's `TRIGGER`)
+shows: as far as its slider is up, and pulled through while it is marked. The game sets that state to the trigger's
+travel, so the finger and the trigger meet as they will in the game. `TRIGGER_TOUCH` is the finger on the trigger at
+rest, so the trigger stays where it is.
+
+The node bound to the trigger (TubeKit Part, Role Trigger) is drawn pulled with everything under it, and the resting
+one is hidden only while the Scene view draws. Nothing of yours moves, and nothing of it is saved or exported. **Wrap**
+and the fingertip snap close on the pulled trigger. With **Show in Scene View** on TubeKit Firearm, the
+template's own trigger moves too.
+
+A trigger node whose TubeKit Part has **Own Motion** on is drawn by its own motion: from its Rest value to its Pulled
+value, turned about or slid along its own axis, as the game moves it. It needs no template sheet. Every other node
+bound to a part the trigger moves is drawn as the template's sheet moves that part (`firearm.motions` in
+[TEMPLATE_SHEET.md](TEMPLATE_SHEET.md)). When nothing of the gun is drawn pulled, a line under the states says why:
+
+- `The pulled trigger needs the template's sheet. Make Sheets reads it.`
+- `The template's sheet is older than the pulled trigger. Make Sheets again.`: a sheet of TubeKit 1.1.1 or older.
+- `The template's sheet has no motion for its trigger.`
+- `No node is bound to the trigger.`
+
+Turn **Pulled Trigger** off to shape the hand with the trigger at rest.
+
+### A palmed magazine
+
+The game lets one hand hold two magazines, so a player reloads with the second right after the first. The hand holds
+the first magazine by its palm grip, such as `_MagPalm_Grab` of `GPistol_9mm_17rd_Magazine`, and the game puts the
+second where the template's palming points say: the second magazine's reference point on the first one's secondary
+point, one pair for each hand. Both magazines are yours, so both have your model at the template's numbers.
+
+On that grip of a magazine, **Palmed Magazine** draws the second magazine in the hand while the hand shapes are
+selected, for each hand shown: **Yours** draws your magazine's meshes, **Template's** the template's real model from its
+item sheet, and **Off** nothing. It is drawn where it rests in the hand, before either magazine goes into a gun. Nothing
+of it is selectable, saved, or exported. Its lines:
+
+- `The hand sheet is older than Palmed Magazine. Read Hands again.`: a sheet read before TubeKit 1.2.0 has no palming
+  points. Press **Read Hands**.
+- `Template's needs the item sheet of .... Make Sheets reads it.`: press **Make Sheets**, or choose **Yours**.
+
+The second magazine's place is the template's and cannot be moved yet. A model much larger than the template's, or
+far from where the template's body sits, may cut into the second magazine. Keep your model close to the template's
+outline where the two meet.
 
 ### Mirror
 
@@ -1011,10 +1432,10 @@ gun's rail, across a level change, a Facility run, and a restart.
 
 ## Levels
 
-A level is a scene: a new level in the Hub's sandbox panel, made of your models or Unity's shapes, with no code. The
-game loads the Indoor Range for it, switches the Indoor Range's walls, lights, and decoration off, and builds your
-scene there, while the view is black. The player, the VendO, and the game's systems stay. One project holds items and
-levels, and one profile ships both.
+A level is a scene: a new level in the Hub's sandbox panel, made of your models or Unity's shapes, with no code. A
+level starts empty, with the game's player, VendO, and systems: the game loads the Indoor Range for them, switches
+everything else of it off, and builds your scene there, while the view is black. One project holds items and levels,
+and one profile ships both.
 
 **TubeKit > Create > Level** makes a level to start from: a scene in the `Levels` folder beside the profile open in the
 TubeKit window, added to that profile's **Levels** list and opened. It holds a floor, a concrete wall, a steel wall, a
@@ -1032,6 +1453,14 @@ scene. With no profile open, you choose a folder. **New Level** under the profil
 | TubeKit Surface, or the level's Default Surface | The game surface those colliders hit as: bullet impacts, holes, and their sounds |
 | A Light of type Directional | The level's sun. One per level |
 | A Light of type Point or Spot | A light of the level |
+| A Light on Baked, and the bake of the Lighting window | The level's lightmaps, with the light's shadows. The light itself is not a light of the level |
+| A Light Probe Group, baked | The level's light probes: they light the player's hands, items, and enemies where they stand |
+| A Reflection Probe | A reflection probe the game renders from its place when the level loads |
+| The Lighting window's Skybox Material, with Sky on Skybox | The level's sky, drawn into a cubemap at the export |
+| A Skinned Mesh Renderer | A mesh drawn in the pose it has in the scene, with its blend shapes as set. It does not move. See [Skinned meshes](#skinned-meshes) |
+| A Terrain | Its shape, holes, colliders, and trees, drawn in one material. See [Terrain](#terrain) |
+| A URP Decal Projector, with a material on Shader Graphs/Decal | A decal: the level's meshes inside its box, cut to it, lifted 2 to 10 mm, drawn lit transparent in the draw order of its Priority. See [Decals](weenies/level-decals.md) |
+| A Particle System, with a material on Universal Render Pipeline/Particles/Unlit | A particle system rebuilt by the game, module by module. See [Particle systems](weenies/level-particles.md) |
 
 **GameObject > TubeKit > Player Start** and **VendO Place** add the two markers. The Scene view draws the player at 1.8
 m and the VendO at its size, each with its arrow.
@@ -1043,8 +1472,7 @@ Rules:
 - **Inactive GameObjects and GameObjects tagged `EditorOnly` are left out**, with everything under them. So are
   GameObjects with nothing to draw, collide, or shine below them.
 - **Shared assets are written once.** A mesh or material used by a level and by an item is in the package once.
-- **Left out, with one note per level:** rigidbodies, cameras, audio sources, animators, particle systems, light probe
-  groups, reflection probes, and scripts that are not TubeKit's.
+- **Left out, with one note per level:** rigidbodies, cameras, and scripts that are not TubeKit's.
 
 ### TubeKit Level
 
@@ -1054,12 +1482,56 @@ level's ambient light and fog in the Scene view.
 | Group | Fields |
 | --- | --- |
 | Identity | **ID**: letters, digits, and underscores, unique in the mod. Keep it between releases: vault scenes saved in the level name it. **Display Name**: the name in the Hub's panel. **Description**: the level's own page in the panel. **Grid Description**: the short text under the name, `Sandbox Scene` as the game's levels. **Picture**: a PNG or JPG, about twice as wide as high. **Content ID** and **Scene ID**: only to keep those of an earlier release. |
-| Sky and Light | **Sky**: Base Scene (the Indoor Range's) or Color, with **Sky Color**. **Ambient**: Base Scene or Color, with its **Color** and **Intensity** (0 to 8): the light from every side, on the level, the player's hands, and every item. **Fog**: Base Scene, None, or Fog, with its **Color** and **Density** (0.005 hides things about 250 m away). |
+| Sky and Light | **Sky**: Game Default (TubeKit's light blue), Color, with **Sky Color**, or Skybox, the Lighting window's **Skybox Material**, with **Sky Size** (512 or 1024 a face). **Ambient**: Game Default (a neutral gray), Color, with its **Color** and **Intensity** (0 to 8), or Environment, the Lighting window's **Environment Lighting** as Unity computes it: the light from every side, on the level, the player's hands, and every item. **Fog**: Game Default (no fog of the level's own), None, or Fog, with its **Color** and **Density** (0.005 hides things about 250 m away). |
 | Surfaces | **Default Surface**: the game surface of every collider without a TubeKit Surface, such as `Concrete_Solid`. Its search button lists the game's surfaces, as a TubeKit Surface's does. |
-| Game | **Draw Distance** in meters (0 leaves the Indoor Range's). **Return To Hub** in the pause menu. **Gunshot Tail**, **Reverb**, and **Ambience**: the game's sound class names, such as `OutsideForest`, `Forest`, and `Forest1`, or `None` for no ambience. Empty leaves the Indoor Range's. |
+| Game | **Draw Distance** in meters (0 keeps the game's). **Return To Hub** in the pause menu. **Enemy Navigation**, on by default: the game builds where enemies walk from the level's colliders (see [Where enemies can walk](weenies/level-enemy-navigation.md)). **Gunshot Tail**, **Reverb**, and **Ambience**: the game's sound class names, such as `OutsideForest`, `Forest`, and `Forest1`, or `None` for no ambience. Empty is TubeKit's default: tail `OutsideOpen`, no reverb, no ambience. |
 
 The buttons: **Check** runs the level's checks again. **Take Picture** makes the picture from the Scene view as it looks
 now, 512 x 256, with the level's sky behind, saves it beside the scene as `<scene> Picture.png`, and sets it.
+
+Under **Enemy Navigation**, **Show Enemy Navigation** draws where the game's enemies can walk in the Scene view,
+translucent blue, worked out as the game works it out when the level loads: the level's solid colliders, an agent 0.4 m
+round and 1.7 m high, slopes up to 45 degrees, and steps up to 0.55 m, with Unity's own NavMeshBuilder. It follows
+every change of the colliders, is for this editor session only, and is never exported. The enemy spawns' checks use the
+same ground.
+
+### TubeKit Spawn
+
+Places a game item, an item of the mod, or the game's enemies at its GameObject's place when the level loads (or when
+a signal starts it, with **Starts** on **Waits For A Signal** and a TubeKit On Signal set to **Spawn** on the same
+GameObject, which is then a node a signal names). Add it
+with **GameObject > TubeKit > Item Spawn** or **Enemy Spawn**, or **Add Component > TubeKit > TubeKit Spawn**. A level
+has at most 256 spawns. The inspector shows **Kind**, the kind's fields, **Starts**, and the level's problems about
+this spawn.
+
+| Kind | Fields | In the game |
+| --- | --- | --- |
+| Item | **Item**: a game item's full content ID, or an item of the mod by its ID. Its search button lists the mod's items first, then the game's, targets marked. | Spawned through the game's own spawning while the view is black, turned as the spawn. From then on a normal item: taken, saved in vault scenes, removed by Clear Everything. An item of the mod is placed only when the VendO lists it. |
+| Enemy | **Enemy**: a Sosig profile's full content ID, its search button listing the game spawner's own first. **Team**: Auto (Infected for Greydogs, Friendly for the Hub's people, Hostile for the rest), Hostile, Friendly, or Infected. **Behavior**: Guard, Wander (with **Radius**, 1 to 50 m), or Patrol (with **Loop**, Loop or Back And Forth, along the spawn's child objects in order, 2 to 32). **Count**: 1 to 8. **Respawn**: 0, or 5 to 3600 s after one dies, while the player is 15 m or more away. **Neutral Security** (SoSec only). **No Loot**. | Placed after the fade-in with the game's own idle behaviors. Kept out of vault scene saves, and placed again after a vault scene restore. At most 64 in a level, counted with Count. |
+
+The Scene view draws every spawn: an item as a box of its size with its name (the size comes from the game content
+list of TubeKit 1.2.0 or newer), an enemy as a figure colored by team (red Hostile, purple Infected, green Friendly)
+with its facing, its count, a Guard's view, a Wander's circle, and a Patrol's route. A spawn drawn red has a problem.
+See [Targets and items in a level](weenies/level-items.md) and [Enemies in a level](weenies/level-enemies.md).
+
+### Dynamic shooting courses
+
+A level with **TubeKit Course** on its root is a dynamic shooting course: it is in the game's Dynamic Shooting picker,
+not in the Hub's sandbox panel. **Make It a Course** in the TubeKit Level's **Course** group adds the component, a
+**TubeKit Course Area** at the Player Start, and a stop button. The course's name, description, and picture are the
+TubeKit Level's, and its start is the **TubeKit Player Start**.
+
+| Component | Fields | In the game |
+| --- | --- | --- |
+| TubeKit Course | **Pack** (empty: the mod's name), **Pack Picture** (PNG or JPG, about 600 x 900), **Kit** (None, Glock, 1911, 1911 climbing, 1911 light, Mosin-Nagant, Python), **Bronze**, **Silver**, **Gold** (scores: the hit factor times 1000, rising), **Stop Button**, **Second Stop Button**. **Par Time** and **Suggest Medals** set the medals from the most points. | The course's pack, its medals on the picker's button and the card, the kit of the Predefined mode, and the buttons that end a run when pressed or shot. |
+| TubeKit Course Area | none. Its Box Collider, with Is Trigger on, is its shape. Up to 16. Add one with **GameObject > TubeKit > Course Area**. | A shot fired while the head is outside every area costs 10 points. A fault line shows on its floor. |
+| TubeKit Spawn, Kind Course Target | **Type** (Paper, No-Shoot, Animated Paper, Steel, Spinner, Plate Rack, Hand Plinth, Climb Handle), **Shape** (the type's own), **Motion** and **Starts On Signal** (animated paper), **Sends When Down** (steel), **Sends While Held** and **Sends When Let Go** (hand plinth). Add one with **GameObject > TubeKit > Course Target**. Its front, the white arrow, faces the shooter. | The game's own element, placed into the course at each build and reset at each start of a run. Paper under a moving part rides it. |
+
+A course fits in 160 x 40 x 160 m round the level's origin. It has no enemies and no navigation, and its lightmaps
+are Non-Directional. Item spawns are placed again at each start of a run. The Scene view draws each target at its true
+size with its zones and its front, the areas as green boxes, the start with its panel, the stop buttons in red, and the
+stage's limit while TubeKit Course is selected. See [Make a dynamic shooting course](weenies/level-course.md) and
+[Every course target](weenies/level-course-targets.md).
 
 ### The level's checks
 
@@ -1076,18 +1548,44 @@ scene**.
 | No TubeKit Player Start, or more than one | Error | **Add a player start** |
 | No collider of the level below the start, from 3 m above it to 20 m below | Error | **Add a floor under the start** |
 | The start more than 0.5 m above the floor | Warning | |
-| No TubeKit VendO Place: the VendO stands where the Indoor Range has it | Warning | **Add a VendO place** |
+| No TubeKit VendO Place: the VendO stands where the game puts it | Warning | **Add a VendO place** |
 | More than one VendO place, or a tilted one | Error, Warning | |
 | A material on a shader the export does not know | Error | |
-| A Skinned Mesh Renderer, a Terrain, a Wheel or Terrain Collider | Error | |
+| A Wheel Collider, or a Terrain Collider without a Terrain | Error | |
+| A skinned mesh: drawn in its scene pose, it does not move | Note | |
+| A skinned mesh with no mesh, or missing some of its bones | Error | |
+| A terrain's triangles above 1,500,000 for the level, or more than 16 terrains | Error | **Set Mesh Detail to Half** (or Quarter) |
+| A terrain without a Terrain Collider: not solid | Note | **Add a Terrain Collider** |
+| Neighbor terrains that do not meet, or whose height samples do not line up | Warning | |
+| A terrain under parents that turn and scale it unevenly | Error | |
+| A terrain with no layer and no Ground Material: drawn gray | Warning | |
+| Painted layers (only the ground material is drawn), grass and details (left out) | Note | **Turn on Tint From Layers** for painted layers |
+| Tint From Layers on with only the first layer painted | Note | |
+| Tint From Layers with a painted layer lighter than the first in red, green, or blue: it adds nothing in that color | Warning | **Make ... the first layer** (its painted weights and surface move with it) |
+| More than 2,000 trees, or more than 1,500,000 tree triangles | Error | **Turn off Trees** for 2,000 |
+| More than 500 trees | Warning | |
+| A tree material on a tree shader, a tree with no prefab or nothing Unity's terrain draws | Error, Warning | |
 | A collider marked Is Trigger | Warning | |
 | Colliders with no surface: bullets hit them as the game's default | Warning | **Use Concrete_Solid as the default** |
 | More than one directional light | Error | |
-| An area light, or a light set to Baked | Error | **Set to Realtime** for a Baked light |
-| A Mixed light: the game uses its real-time part only | Warning | **Set to Realtime** |
+| An area light | Error | |
+| A Mixed light before a bake: the game uses its real-time part only | Warning | **Set to Realtime** |
 | More than 24 point and spot lights: the game draws at most 32 at once, and keeps 8 for its own (muzzle flashes, lights on carried items, the VendO) | Warning | |
-| A light with shadows: the game draws none of a level's lights | Note | |
-| Objects with baked lightmaps: the game does not load them | Warning | |
+| A light with shadows: the game draws no shadows of lights in real time | Note | |
+| Enemy Navigation off: enemies cannot walk in the level | Note | **Turn on Enemy Navigation** |
+| A spawn with no item or enemy, or with a name that is not a full content ID | Error | **Choose an item**, **Choose an enemy**, **Use the game's ...** |
+| A spawn's ID that the game content list lacks | Warning | **Use ...** when the list has that name under another path |
+| An item named as an enemy, or an enemy as an item | Error | **Make it an Item Spawn**, **Make it an Enemy Spawn** |
+| An item of the mod that the VendO does not list | Warning | **List it in the VendO** |
+| An item spawn inside a collider, or with no ground within 5 m below | Warning | **Lift it onto the ground below** |
+| An enemy spawn with Enemy Navigation off | Error | **Turn on Enemy Navigation** |
+| An enemy spawn or a patrol point more than 1 m from walkable ground | Warning | **Move it onto the nearest walkable point** |
+| A patrol with fewer than 2 points | Error | **Add points from the spawn** |
+| A respawn other than 0 or 5 to 3600 s | Error | **Set it to 5 s**, **Set it to 3600 s** |
+| A hostile enemy within 10 m of the Player Start with nothing between | Warning | |
+| More than 24 enemies, or more than 64, counted with Count | Warning, Error | |
+| More than 256 spawns | Error | |
+| A spawn that waits for a signal with no TubeKit On Signal set to Spawn on it | Warning | **Add a TubeKit On Signal** |
 | No sun and little ambient light: the level is dark | Warning | |
 | More than 3,000,000 triangles, or more than 256 MB of meshes | Warning | |
 | More than 2 GB of meshes, the most an item package holds | Error | |
@@ -1097,8 +1595,65 @@ scene**.
 | Two levels of the profile with one ID | Error | |
 | The profile's TubeKit Version below 1.0.0 | Warning | |
 
+The checks of baked lighting, light probes, reflection probes, and the sky, each with its fix, are in
+[The level's checks and their fixes](weenies/level-checks.md#baked-lighting-and-the-sky). They hold a bake to what the
+game draws: Linear color space, the High Quality lightmap encoding, Lighting Mode Baked Indirect, no Realtime Global
+Illumination, and Light Probe Groups. A Baked light before the first bake, a lightmapped object that moves (an
+Animator or an Animation on it or above it), a lightmapped mesh without second UVs, more than 32 lightmaps, lightmaps
+above 4096 on a side or 256 MB in all, more than 4,604 light probes, and more than 64 reflection probes are each a
+problem with its fix.
+
 Then TubeKit's own level reader reads what the export wrote, as the game does, and its messages start with `The game
 cannot read the levels.`, `The game leaves this level out.`, or `The game's check:`.
+
+### Moving parts, signals, and sounds
+
+Unity's own tools make them, and three small TubeKit components say how they play and what starts what. The guide's
+pages are [Parts that move](weenies/level-moving-parts.md), [Doors, buttons, and signals](weenies/level-signals.md),
+and [Sounds of your level](weenies/level-sounds.md).
+
+**Moving parts.** Every object of the level with an **Animator** (its Controller's default state on the first layer)
+or a legacy **Animation** is a moving part. The export samples its clip with Unity's own animation code, at 60 samples
+a second, at every key, and just before every Constant key, so Euler and quaternion curves, weighted tangents, and
+legacy clips play as Unity plays them. Then it keeps only the keys a straight line between them cannot reproduce
+within 0.5 mm, 0.05 degrees, 0.1 % of a scale, and 0.5 % of a light value. A clip plays Position, Rotation, and Scale
+of its object and of any object under it, the active box, and a Light's Enabled, Intensity, and Color. Anything else
+is left out with a warning that names it. An inactive object that its clip switches on, or that a TubeKit On Signal
+shows, is exported hidden.
+
+**TubeKit Motion** (optional, beside the Animator): **Starts** (When The Level Loads, Waits For A Signal), **Plays**
+(As The Clip Says, Once, There And Back, Loop, Ping Pong), and **Speed** (0.05 to 20, times the state's own speed).
+Without it, a clip plays when the level loads, in a loop when its Loop Time is on.
+
+In the game, parts play on the game's clock, so slow motion slows them and the pause stops them, from the moment the
+view fades in. A part with colliders is a kinematic body moved in the physics step: it carries items resting on it,
+and the player on a floor that moves straight up or down at most 1 m/s. The player is not carried sideways or turned.
+Bullets leave no holes on moving parts, so none is left hanging in the air, and the impact sound still plays. Moving
+parts are left out of the enemies' navigation.
+
+**TubeKit Trigger** sends a signal: **When** (The Player Enters, The Player Leaves, A Hand Touches It, It Is Shot, The
+Level Loads, A Signal Arrives, Its Motion Reaches The End, Its Motion Reaches The Start), **Signal In**, **Send**,
+**Delay** (0 to 3600 s), **Repeat Every** (for The Level Loads and A Signal Arrives, 0.1 to 3600 s), and **Only Once**.
+The zone of The Player Enters and The Player Leaves is a Box, Sphere, or Capsule Collider with Is Trigger on the same
+object, drawn green in the Scene view. The game checks the player's head and feet (0.15 m above the ground, so a zone
+flush with a floor holds a player on it) against it each frame, and once in, the player leaves only 0.1 m past it. A hand
+touches by its fingertip within 1.5 cm of the object's colliders, as the game's own buttons are pressed. Without Only
+Once, the player's and the hands' triggers rest half a second between sends. Several triggers may sit on one object.
+
+**TubeKit On Signal** does one thing when its **Signal** arrives: **Do** Play, Play Backward, Toggle Direction, Stop
+(its clip), Show, Hide, Toggle Shown, Move The Player Here, Play Sound, Stop Sound, Spawn (the object's TubeKit
+Spawn that waits for a signal), Play Particles, or Stop Particles (the object's Particle System). The menu lists only what the object can do. A signal's name is 1 to 40 letters, digits, spaces, hyphens, and underscores, and case does not count.
+A signal arrives the frame after it is sent. Several On Signals may sit on one object.
+
+**Sounds.** A plain **Audio Source** with a `.wav` or `.ogg` clip is a sound of the level, its file copied into the
+package under `snd`. The game plays it through its own sound system, under its sound effects volume, and pauses it
+with the game. It plays its clip (the field Audio Generator in Unity 6000.3), Play On Awake (on load, and whenever its
+object is shown), Loop, Volume, Pitch (0.1 to 3), Spatial Blend, Min and Max Distance, Logarithmic and Linear rolloff, and Spread. A mixer group, Reverb Zone Mix,
+Custom rolloff (played as Logarithmic), Spatialize, Doppler, and filters are named in one note per source. There is no
+game reverb on a level's own sounds.
+
+Limits: 200 animated objects, 256 objects per clip, 200,000 keys after the reduction, 256 triggers, 512 On Signals, and
+64 sounds. No logic: no counters, conditions, random choices, or scores. A level built in code has them.
 
 ### How a level is shipped
 
@@ -1111,20 +1666,69 @@ of levels alone has an `items.json` with no item in it.
 The generated plugin adds the levels with `mod.Levels.AddPackage`. With Own Source, call it yourself after
 `mod.Items.LoadPackage("items")`. Levels need TubeKit 1.0.0 or newer: set the profile's **TubeKit Version** to 1.0.0.
 
-In the game, the level's sky is one color behind everything, and its ambient light also lights the items, the player's
-hands, and the VendO. A collider on a surface the game does not have is one warning in the log, and hits as the game's
+In the game, the level's sky is one color or its skybox behind everything, and its ambient light also lights the items,
+the player's hands, and the VendO. A bake's lightmaps (full HDR, BC6H) and its light probes go into the package's
+`light` folder. Reflection probes go as places only: the game renders each when the level loads, and adds the
+environment probe to every level, so shiny metal never reflects black. A collider on a surface the game does not have is one warning in the log, and hits as the game's
 default. Bullets fly over the whole level and 50 m around it. When the player leaves, everything the level made is
 destroyed after the Hub has loaded.
 
+### Skinned meshes
+
+A Skinned Mesh Renderer is drawn in the pose it has in the scene: its bones where they stand, its blend shapes at
+their weights. The export bakes it into a plain mesh with its materials, under the renderer's own GameObject. A Mesh
+Collider on the same GameObject that uses the same mesh takes the same pose, so the player and bullets meet what they
+see. A Mesh Collider elsewhere keeps the mesh as modeled. Nothing about it moves in the game: pose a character or a
+statue in the scene, and it stands so. A note on the TubeKit Level says so for each one.
+
+### Terrain
+
+A Unity Terrain is exported as meshes: its shape in squares of 64 x 64 height samples, its holes, its trees, and its
+colliders, under the terrain's own part. Unity draws a terrain unturned and unscaled at its position, and so does the
+game. See [Terrain in a level](weenies/level-terrain.md) for the steps.
+
+| On the terrain | In the game |
+| --- | --- |
+| Heights, holes | The same, at the Mesh Detail. A square is a hole when at least half of it is a hole |
+| Terrain Collider | Mesh Colliders of the same shape. Without one the terrain is not solid, as in Unity |
+| Painted terrain layers | Not drawn. Each square hits as the surface of the layer painted most there. With **Tint From Layers**, they tint the ground |
+| The terrain's look | One material: TubeKit Terrain's **Ground Material**, else URP Lit made from the first terrain layer (its color, normal, and mask maps, its tile size as tiling) |
+| Trees | Each tree as its prefab's first level of detail (or the Mesh Renderer on its root) and its root's colliders, placed, turned, and scaled as on the terrain. Every tree of a prototype shares one mesh and one material |
+| Neighbor terrains | Joined: each shared edge sample takes the mean of their heights |
+| Grass, details, tree wind, billboards, SpeedTree and Nature shaders | Left out |
+
+**TubeKit Terrain** (**Add Component > TubeKit > TubeKit Terrain**) is not needed: a terrain without it exports with
+its defaults.
+
+| Field | What it does |
+| --- | --- |
+| **Mesh Detail** | Full, Half, or Quarter: every height sample, every second, or every fourth. Default Full |
+| **Ground Material** | The one material of the terrain, a URP Lit material. At Tiling 1 its texture repeats once a meter. Empty: made from the first terrain layer |
+| **Tint From Layers** | Each vertex takes the painted layers' colors as a ratio to the first layer's (in linear light, each channel at most 1), softened between alphamap texels, on a copy of the ground material that draws vertex colors. White where the first layer is alone. It can only darken: make the first layer the lightest. Needs item package format 9. Default off |
+| **Surfaces** | A game surface for each terrain layer, a row per layer with the surface search. Empty: the terrain's TubeKit Surface, else the level's Default Surface |
+| **Trees** | Exports the terrain's trees. Default on |
+
+The UV0 of the ground is in meters from the terrain's corner. The UV1 is Unity's own lightmap UV of a terrain, 0 to 1
+over it, so a terrain baked in the Lighting window keeps its lightmap: every chunk takes the terrain's place in it.
+Trees and skinned meshes are not lightmapped, in Unity or in the game: light probes light them. The limits: 1,500,000 terrain triangles and 16 terrains in a level, 2,000 trees (a warning above 500), and
+1,500,000 tree triangles.
+
 ### What a level cannot have yet
 
-- Baked lighting: lightmaps, light probes, and reflection probes. The level is lit in real time by its lights and its
-  ambient light. Shiny metal reflects nothing of the level and looks darker than in Unity.
-- Shadows of its lights. The game's shaders have no shadow pass for them.
-- Enemies, navigation for them, targets, and spawners.
-- Scripted events, moving or animated parts, triggers, doors, and sounds of its own.
-- Water, decals, terrain, particle systems, and skinned meshes.
-- A sky other than one color, and a base scene other than the Indoor Range.
+- Shadows of lights in real time. The game's shaders draw none. Set the light to Baked and bake: its shadows are in
+  the lightmaps.
+- Shadowmask and Subtractive lighting, Realtime Global Illumination, and Adaptive Probe Volumes.
+- Squads of enemies that call each other, alarms, Facility encounters, rolled loot, Weenies, and turrets. Placed
+  items and enemies are TubeKit Spawn's.
+- Enemies that jump gaps, climb ladders, or open doors.
+- Logic in its signals (counters, conditions, random choices), floors that carry the player sideways or turn them,
+  doors pushed open by hand, and the game's reverb on its own sounds. Moving parts, triggers, doors, and sounds of
+  its own are in [Moving parts, signals, and sounds](#moving-parts-signals-and-sounds).
+- Water. A see-through plane reads as a faint tint in the game, bullets pass through it, and there is no swimming, so
+  it is not built. A lit transparent plane over a floor gives a puddle's look, and only its look.
+- A terrain's painted layers, grass, and details. A skinned mesh that moves.
+- In a dynamic shooting course: scoring numbers of its own, enemies, steel or spinners on a moving part, a kit of its
+  own, and the pop-up motion.
 
 ## Checks
 
@@ -1137,7 +1741,8 @@ Checks run while you work. Their messages appear:
 A message says what is wrong and what to do, and names fields as the inspector shows them. Errors stop a build.
 Warnings ask once. Notes are for your information. Click a line in the Problems list to select its object. A button on
 the line repairs it when the check has a fix: **Make an ID from the name**, **Fix the ID**, **Use the GameObject's
-name**, **Move the scale into the children**, **Make names unique**, **Set the scale to 1**, and **Clear Grab Point**.
+name**, **Move the scale into the children**, **Make names unique**, **Set the scale to 1**, **Clear Grip**, **Set Grip to ...**, **Replace With Hand Shapes**,
+**Replace With Fore Grip Point**, **Replace With Main Grip Point**, and **Remove Grab Point**.
 
 **A scene copy with changes.** The build reads the item's prefab, never a copy of it in a scene. When a copy in an open
 scene has changes its prefab does not have, a warning says "The scene copy of `<prefab>` has changes its prefab does not
@@ -1237,7 +1842,18 @@ Then, when the mod has [gloves](#gloves), each glove is worn:
   mesh draws the glove's own base map
 - taken off the slot, both hands are the game's again
 
-At the end it clears every spawned item with Clear Everything and checks that none is left. Items with Listed off are
+Each node that draws a [game part](#game-parts) is checked once its item is pictured: the node is there, and under it
+the game supplied the part, at least one switched on mesh with every material set. A part TubeKit left out fails, and
+the mod's log says why.
+
+Then, when the mod has [skins](#skins), each game item a skin names is spawned in a row behind the items:
+
+- TubeKit makes skins on this game build (the feature `Items.Skins`), and no skin was left out of the package
+- the item spawns as the VendO spawns it
+- each material of the package's first skin of that item by ID draws TubeKit's copy with the skin's maps, none the
+  game's own. A skin TubeKit leaves out on the item fails with its reason
+
+A mod of skins alone loads the Indoor Range for them. At the end it clears every spawned item with Clear Everything and checks that none is left. Items with Listed off are
 not tested. Nothing of the test is saved.
 
 **The pictures.** The test takes pictures as the game draws the item, so you see your item in the game without a
@@ -1254,6 +1870,7 @@ picture that cannot be taken is a line in the log, not a failed check. A hand's 
 | `items_<ID>_<toggle>_on.png` | While that toggle is on |
 | `items_<ID>_fired.png` | A gun after its shots, from its right side |
 | `items_<ID>_worn.png` | Both hands wearing a glove, from in front of them |
+| `items_<item>_<skin ID>.png` | A game item a skin names, with the skin |
 | `items_levels_<level ID>_view.png` | A level, from the player's head at its start |
 | `items_levels_<level ID>_sky.png` | A level's sky, from the start |
 
@@ -1267,7 +1884,10 @@ The test shows that each item is built, draws, lies still, fits a rail, switches
 sit on it. How it feels in the hand needs a headset: **Build and Install**, then press **Play** in RETUBED.
 
 The test's code is in the build folder's `src`: `SelfTestItems.cs`, `SelfTestGuns.cs` for rounds, magazines, and guns,
-`SelfTestGloves.cs` for gloves, `SelfTestLevels.cs` for levels, and `SelfTestHands.cs` for hand shapes, with the list of the mod's shaped grips at its
+`SelfTestGloves.cs` for gloves, `SelfTestSkins.cs` for skins, `SelfTestHub.cs` for items In The Hub And Facility (each
+one's unlock level and price, read in the Hub from the game's level rewards, with `ModItemsInVault` on in the test's own
+config, `selftest_config\retubed.tubekit.cfg` in the build folder), `SelfTestGameParts.cs` for game parts, with the list of the
+mod's nodes with a game part at its top, `SelfTestLevels.cs` for levels, and `SelfTestHands.cs` for hand shapes, with the list of the mod's shaped grips at its
 top, each written only for a mod that has those. Read it to learn the test calls, as
 [firearm-test.md](recipes/firearm-test.md) and [hand-shape-test.md](recipes/hand-shape-test.md) explain them. It is written
 again at every build. The plugin, `Plugin.cs`, names levels and sound replacements only for a mod that has them, so a mod
@@ -1329,11 +1949,12 @@ name>` (the parent's name when the folder is named `items`):
 | `Materials` | Materials on TubeKit/Item Preview |
 | `Sounds` | The sounds |
 | `Icons` | The VendO pictures |
-| `Items` | One prefab per item, named by its ID |
+| `Items` | One prefab per item and per skin, named by its ID |
 
 It also writes `Import Record.asset`: where the items came from. The prefabs are added to the profile open in the
 TubeKit window. A round, a magazine, or a gun gets its kind's component, its parts their TubeKit Parts, and its points
-their TubeKit Points. The package's definitions go to the profile's Definitions. The output says what was made and
+their TubeKit Points. A skin becomes a prefab of its own with TubeKit Skin, its maps the imported textures, and a node
+with a game part gets a TubeKit Game Part. The package's definitions go to the profile's Definitions. The output says what was made and
 which items were not imported, with the reason, such as an item the game's reader skips. An import over an earlier one
 replaces the assets in place, so references to them hold. Exporting what was imported gives the same package.
 
@@ -1411,11 +2032,16 @@ first: Unity opens a project once.
 | `-tubekitProfile` | The profile: its asset path, file name, mod name, or GUID. |
 | `-tubekitStep` | `check` (the checks, nothing written), `export`, `build`, `install`, `zip`, or `test`. |
 | `-tubekitSetup` | Runs Set Up Project first. Without `-tubekitProfile`, it then uses the project's only profile. |
+| `-tubekitResult` | A file the last line, the summary, is added to, as a line of its own. |
 
 Every line in the log starts with `[TubeKit] `. The last is `[TubeKit] <step>: ok` or
 `[TubeKit] <step>: failed at <step>, N errors`. `zip` also names the zip, and `test` gives the count and each picture.
 Unity exits with 0 when the step worked, 1 when it failed, and 2 for bad arguments. A project made with `unity-new`,
 set up with `-tubekitSetup`, and tested this way passes with its three sample items. See TubeKit's `tools\README.md`.
+
+`-executeMethod TubeKit.Unity.Editor.TubeKitCommandLine.UseRetubedCopy` does what **Use RETUBED's Copy** does, without
+its question, and takes `-tubekitResult` too. Its last line is `[TubeKit] use-retubed-copy: ok`,
+`[TubeKit] use-retubed-copy: ok, already RETUBED's copy`, or `[TubeKit] use-retubed-copy: failed` after the reason.
 
 ## What is not supported yet
 
@@ -1423,13 +2049,16 @@ set up with `-tubekitSetup`, and tested this way passes with its three sample it
 - Muzzle devices and suppressors of your own, stocks, and bipods. Lasers, sights, scopes, foregrips, and mounts are
   supported: see [Lasers](#lasers), [Sights and scopes](#sights-and-scopes), and
   [Mounts and mount types](#mounts-and-mount-types).
-- Baked lighting, enemies, scripted events, and moving parts in a level. See [What a level cannot have yet](#what-a-level-cannot-have-yet).
+- Logic in a level's signals, water, and a terrain's blended layers. See [What a level cannot have yet](#what-a-level-cannot-have-yet).
 - A campaign editor. A campaign of your own is written in `campaigns.json` or in code: see
   [CAMPAIGNS.md](CAMPAIGNS.md).
 - Mod code compiled inside Unity. Own Source is compiled by TubeKit's tools.
 - Trying an item in Unity's play mode. Use **Test in Game**.
 - Skinned meshes, animations, particle systems, and audio sources on an item.
 - A glove with a mesh of its own. See [What a glove cannot have yet](#what-a-glove-cannot-have-yet).
+- A skin on an enemy's gun, on one copy of an item, or on a game part. See [What a skin cannot have yet](#what-a-skin-cannot-have-yet).
+- A game item's meshes and textures copied into the project as files to change. Paint a [skin](#skins), or use a
+  [game part](#game-parts) by reference.
 - A toggle's state in saves. A kept light comes back with its switch as the item starts.
 - New hand states and finger tracking. See [Hand shapes](#what-this-version-does-not-do-1).
 - Shaders other than URP Lit, Simple Lit, Unlit, and TubeKit/Item Preview.
@@ -1446,6 +2075,12 @@ set up with `-tubekitSetup`, and tested this way passes with its three sample it
 | `The project has no render pipeline. Run TubeKit > Set Up Project.` | The same. |
 | `<name> is inside a prefab. Unpack the prefab first, or select nothing to make the item from shapes.` | Unpack the prefab instance, or select its root. |
 | `Build stopped: N errors. Fix them and try again.`, or the same with `Build and Install`, `Make Zip`, or `Test in Game` | Fix the errors in the Problems list. A click selects the object. |
+| `TubeKit for Unity is missing <file> in <folder>. Press Use RETUBED's Copy in the checklist.` | The project's own copy of the package lacks a template the mod needs. Press **Use RETUBED's Copy**. |
+| `TubeKit for Unity is missing <file> in <folder>. Install TubeKit again on RETUBED's Mods page.` | RETUBED's copy lacks it. Install TubeKit again. |
+| `TubeKit for Unity's own folder was not found. Close Unity and open the project again.` | Do that. |
+| `TubeKit for Unity in this project is <version>. TubeKit in RETUBED is <version>.` | Press **Use RETUBED's Copy**. |
+| `TubeKit for Unity in this project is missing <files>.` | Press **Use RETUBED's Copy**, or install TubeKit again when the copy is RETUBED's. |
+| `Two copies of TubeKit for Unity are in this project, in <folder> and <folder>. Delete the one in <folder>.` | Delete that folder. Unity's Console also says `Assembly with name 'TubeKit.Unity.Editor' already exists`. |
 | `The scene copy of <prefab> has changes its prefab does not have. Only the prefab goes into the mod.` | Press **Apply to Prefab** to keep the changes, or **Revert** to drop them. |
 | `The game from <RETUBED> is running (process N). Close it, then ... again.` | Close the game. |
 | `Another copy of this mod is installed (...). BepInEx would load both.` | On the Mods page, select the other copy and press **Uninstall** beside it. See the two install folders under [The TubeKit window](#the-tubekit-window). |
@@ -1463,10 +2098,11 @@ set up with `-tubekitSetup`, and tested this way passes with its three sample it
 | The converter stops: `The converter could not find the mod or a file it names.` | Choose the mod's zip or folder, or a bundle with its `late_` partner beside it. |
 | `The page is not found.` after **TubeKit > Documentation** or **TubeKit > Unity Manual** | Choose the RETUBED folder in the TubeKit window so TubeKit is found. |
 | `No hand sheet in this project.`, `No hand sheet of <ID> in this project.` | Press **Read Hands** in the inspector of TubeKit Hand Shapes, with the game closed. |
-| `Choose the template's grab point.` | Choose one in **Grab Point** of TubeKit Hand Shapes. |
-| `The item is not made from a template. Leave Grab Point empty and put this on a TubeKit Grab Point.` | On a prop or an attachment, use **Shape Hands** in the grab point's inspector. |
+| `Choose one of the template's grab points in Grip.` | Choose one in **Grip** of TubeKit Hand Shapes. |
+| `The item is not made from a template. Leave Grip empty and put this on a TubeKit Grab Point.` | On a prop or an attachment, use **Shape Hands** in the grab point's inspector. |
 | `Open the prefab, or put it in a scene, to shape the hands.` | Open the prefab, then select the GameObject with TubeKit Hand Shapes. |
 | `The hand shapes on ... are both for the grab point ...` | A grab point has one TubeKit Hand Shapes. Remove the other. |
+| `A gun keeps the template's grab points, so the TubeKit Grab Point ... is left out. ...` | Press **Replace With Hand Shapes**, or on a gun **Replace With Fore Grip Point**. TubeKit Grab Point is for props and attachments. |
 | `The grab point ... has no state ..., so the game skips ...` | The state is not one of the grab point's. The message lists its states. |
 | `Index closed without touching the item.` after **Wrap** | The finger did not reach the item's meshes. Move the wrist closer, or shape the finger by hand. |
 | A box named **Packages with Errors** when a project opens | Unity 6000.3 shows it on some PCs, also for projects without TubeKit's package. **Dismiss** closes it. |

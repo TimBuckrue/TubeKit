@@ -28,8 +28,15 @@ player walks on, so Unity's layers in the scene do not matter. One unit in Unity
 
 Left out: GameObjects that are inactive or tagged `EditorOnly`, with everything under them, and GameObjects with
 nothing to draw, collide, or shine below them. A note on the TubeKit Level lists what else is left out: rigidbodies,
-cameras, audio sources, animators, particle systems, light probe groups, reflection probes, and scripts that are not
-TubeKit's. Use `EditorOnly` for helpers you want in the editor only.
+cameras, audio listeners (the player hears through the game's own), renderers other than mesh, skinned mesh, and
+particle renderers, and scripts that are not TubeKit's. Use `EditorOnly` for helpers you want in the editor only.
+
+### Skinned meshes
+
+A model with a Skinned Mesh Renderer, such as a character or a statue, is drawn in the pose it has in the scene: its
+bones where you posed them, its blend shapes as set. It does not move in the game. A Mesh Collider on the same
+GameObject that uses the same mesh takes the same pose. The level's problems show a note for each one:
+`... is a skinned mesh. It is drawn in the pose it has in the scene. It does not move.`
 
 Materials go by the same rules as an item's: URP Lit, Simple Lit, Unlit, or TubeKit/Item Preview. A level never draws
 pink in the game, as the game draws it with its own shaders. See
@@ -85,6 +92,12 @@ pink in the game, as the game draws it with its own shaders. See
    The collider takes the part's own mesh. Leave **Convex** off for floors and walls: a level's mesh colliders may be
    concave, which an item's may not.
 
+   Bullets stop at a mesh's faces, and a face stops shots on its front only: a shot from behind goes through it. A
+   mesh with faces both ways at the same place does not fix that, as it lets a shot through now and then. Give a wall
+   the player can get behind a thickness: a Box Collider, or a mesh closed all round. A floor of one face, facing up,
+   is fine where nobody shoots it from below. The level's checks point out flat walls of one face, and faces both ways,
+   and for a flat rectangle their button **Use a Box Collider** puts a box in its place.
+
 10. Click **Level** and read its problems.
 
     A message names the part and what to change. The most common: a material on a shader the export does not know.
@@ -110,6 +123,7 @@ and rings as steel, and the walls and floor puff concrete dust.
 | `... has a TubeKit Surface with no surface ID, so the level's default surface is used.` | Pick a surface with the search button, or remove the TubeKit Surface. |
 | `... has a scale of 0 on an axis.` | Give the GameObject a **Scale** other than 0 on every axis. |
 | The player falls through the model in the game | The part has no collider, or its collider is off. Add a **Mesh Collider** to it. |
+| A shot goes through a wall | A face stops shots on its front only, and faces both ways at the same place let a shot through now and then. Give the wall a thickness: a Box Collider, or a mesh closed all round. |
 
 ## Next
 

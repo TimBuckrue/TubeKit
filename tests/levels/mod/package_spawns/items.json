@@ -1,0 +1,66 @@
+{
+ "format": "tubekit.items",
+ "version": 1,
+ "producer": "make_package_spawns",
+ "source": "TubeKit's level test",
+ "materials": [
+  {
+   "id": "Ground",
+   "color": [
+    0.42,
+    0.45,
+    0.38
+   ],
+   "roughness": 0.95
+  },
+  {
+   "id": "Wood",
+   "color": [
+    0.62,
+    0.45,
+    0.25
+   ],
+   "roughness": 0.8
+  }
+ ],
+ "items": [
+  {
+   "id": "Crate",
+   "kind": "prop",
+   "name": "Spawn Test Crate",
+   "mass": 2.0,
+   "nodes": [
+    {
+     "name": "Box",
+     "primitive": "cube",
+     "materials": [
+      "Wood"
+     ],
+     "scale": [
+      0.5,
+      0.5,
+      0.5
+     ],
+     "colliders": [
+      {
+       "shape": "box",
+       "size": [
+        1,
+        1,
+        1
+       ]
+      }
+     ]
+    }
+   ],
+   "vendo": {
+    "name": "Spawn Test Crate",
+    "type": "misc",
+    "folders": [
+     "game:ToolsAndToys"
+    ],
+    "description": "A crate for TubeKit's spawn test."
+   }
+  }
+ ]
+}

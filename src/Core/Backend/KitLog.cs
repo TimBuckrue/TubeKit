@@ -38,5 +38,11 @@ namespace TubeKit.Backend
             lock (once) if (!once.Add(key)) return;
             Source.LogWarning(text);
         }
+
+        internal static void InfoOnce(string key, string text)
+        {
+            lock (once) if (!once.Add(key)) return;
+            Source.LogInfo(text);
+        }
     }
 }

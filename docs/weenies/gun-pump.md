@@ -86,12 +86,16 @@ To the game, a pump gun is a self-loading gun worked by its fore-end, so it has 
 10. Click **Shotgun** at the top of the Hierarchy. On **TubeKit Firearm**, set **Hide Template** to **Bound** and
     **Colliders** to **Template**.
 
-    ![The TubeKit Firearm inspector of the shotgun: Template on Model37 marked 1, Hide Template on Bound and Colliders on Template marked 2, and Parts and Points with the fore-end's line marked 3](img/gun-pump-parts.png)
+    ![The TubeKit Firearm inspector of the shotgun: Template on Model37 marked 1, and Hide Template on Bound and Colliders on Template marked 2](img/gun-pump-parts.png)
 
     **Template** says `Model37` (1 in the picture). With **Bound** (2 in the picture), the Model37 hides only the
     parts yours stand for, and draws the rest: its receiver, barrel, stock, and trigger. With **Template**, the
     shotgun has the Model37's colliders. When your model has every part, set **Hide Template** to **All**.
-    **Parts and Points** (3 in the picture) lists `ForeEnd: slide`, with the Model37's part in brackets.
+
+    ![The end of the shotgun's TubeKit Firearm inspector: Parts and Points with the fore-end's line marked 1](img/gun-pump-points.png)
+
+    **Parts and Points** (1 in the picture), at the end of the inspector, lists `ForeEnd: slide`, with the Model37's
+    part in brackets.
 
     ![The Scene view on the shotgun's prefab: the fore-end's green box marked 1 and the Model37's parts it still draws, in orange, marked 2](img/gun-pump-scene.png)
 

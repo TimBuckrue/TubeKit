@@ -58,12 +58,16 @@ This page uses the shapes the Pistol starter makes. With a model of your own, th
    1 sheet in C:\RailKit\UserSettings\TubeKit\templates: G17Gen3.md. They describe your own game: keep them on your PC.
    ```
 
-   ![The TubeKit Firearm inspector of the pistol after Make Sheets: Template with its search button marked 1, Parts and Points naming the G17Gen3's parts marked 2, and the Template Sheet group with the game build and Make Sheets marked 3](img/gun-first-pistol-firearm.png)
+   ![The top of the TubeKit Firearm inspector of the pistol after Make Sheets: Template with its search button marked 1, and Mass with the G17's own number marked 2](img/gun-first-pistol-firearm.png)
 
    **TubeKit Firearm** now shows the G17's own numbers beside each value left off, such as `template's: 0.625 kg` for
-   **Mass**. **Template** (1 in the picture) is unchanged. Each part's line in **Parts and Points** (2 in the picture)
-   names, in brackets, the part of the G17 it stands for, such as `Slide: slide (G17Gen3_Slide)`. The **Template
-   Sheet** group (3 in the picture) says the game build and the date it was read.
+   **Mass** (2 in the picture). **Template** (1 in the picture) is unchanged.
+
+   ![The end of the pistol's TubeKit Firearm inspector: Parts and Points naming the G17Gen3's parts marked 1, and the Template Sheet group with the game build and Make Sheets marked 2](img/gun-first-pistol-sheet.png)
+
+   At the end of the inspector, each part's line in **Parts and Points** (1 in the picture) names, in brackets, the
+   part of the G17 it stands for, such as `Slide: slide (G17Gen3_Slide)`. The **Template Sheet** group (2 in the
+   picture) says the game build and the date it was read.
 
 6. Double-click the **Pistol** prefab in the Project window.
 

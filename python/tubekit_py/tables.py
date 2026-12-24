@@ -523,12 +523,63 @@ FIRE_MODES = {
 
 # Where the hand holds a gun. The first game keeps the place of the hand's controller (its hold point), the game keeps
 # the place of the hand itself (its main grip). The step from one to the other, in the first game's hold point's own
-# frame: measured on guns both games have (a G17 for handguns, an M4A1 for long guns), each pair lined up at its
-# chamber. pos in meters, rot a quaternion [x, y, z, w]. A recipe can copy the hold point as it is instead.
+# frame: measured on guns both games have (a G17 for handguns, an M4A1 for long guns), each pair lined up at the case
+# head of its chambered round, where the converter puts the action point (the round's length from the game's round
+# sheets). pos in meters, rot a quaternion [x, y, z, w]. A recipe can copy the hold point as it is instead.
 GRIP_FROM_FIRST_GAME = {
-    "handgun": {"pos": [0.0, -0.0559, -0.0334], "rot": [0.6790, 0.0, 0.0, 0.7341]},
-    "long": {"pos": [0.0, -0.0478, -0.0778], "rot": [0.5893, 0.0, 0.0, 0.8079]},
+    "handgun": {"pos": [0.0, -0.0429, -0.0404], "rot": [0.6789, 0.0, 0.0, 0.7343]},
+    "long": {"pos": [0.0, -0.0251, -0.0954], "rot": [0.5894, 0.0, 0.0, 0.8079]},
 }
+# The first game's hold points are no rule for a handgun's grip: measured on 92 of its own handguns, the step above
+# puts the hand anywhere from 63 mm behind the chambered round's case head to 7 mm ahead of it (the middle 80 percent),
+# and on 27 of them more than 20 mm ahead of the magazine, on 18 more than 35 mm, under the barrel. The magazine runs
+# inside the grip, so the hand is placed on the magazine's line: the place on the line from the magazine eject point to
+# the magazine mount (or along the mount's up) that is "below" meters under the case head, moved "ahead" meters along
+# the bore, as the sheet of the game's G17Gen3 has its grip against its well (the M1911A1's: 74.6 mm under, 3.3 mm
+# behind). On the first game's handguns that place is 25 to 49 mm behind the case head (the middle 80 percent). It is
+# used when the step puts the hand more than "slack" meters ahead of it, where no hand holds a handgun
+GRIP_ON_MAGAZINE = {"below": 0.0701, "ahead": 0.0038, "slack": 0.02}
+# A handgun's main grip turns as its template's (from the template's sheet). Without the sheet: this many degrees down
+# from the bore. The game's own handguns hold between 20 and 24 (the G17 family 24, the M1911 family 22), while the
+# first game's hold points with the step above spread 7 degrees either way
+HANDGUN_GRIP_TURN = 22.0
+
+# A converted gun's own sounds: each sound of the first game's audio set (FVRFirearmAudioSet, its field) -> the words
+# Hand Work uses, the kind of the game's sound set that plays it on the template (as its template sheet's sounds name
+# it, with ":safety" or ":selector" telling a safety's selector sound from a fire selector's), and that sound set's
+# fields it replaces. The first game plays one sound where the game tells loaded from empty, or chambering from not:
+# the one sound replaces each. A magazine's sounds are its magazine template's (AudioProfileMagazine and
+# AudioProfileMagazineRoundInsertion). The game plays the magazine going in before it seats, and a round touching the
+# lips before it goes in: only the seat and the going in are replaced
+FIRST_GUN_SOUNDS = [
+    ("Shots_Main", "the shot", "AudioProfileGunShot", ["shots"]),
+    ("Shots_Suppressed", "the suppressed shot", "AudioProfileGunShot", ["shotsSuppressed"]),
+    ("BoltSlideBack", "the slide or bolt going back", "AudioProfileGunReceiver",
+     ["boltSlideBackEmpty", "boltSlideBackExtracting", "boltSlideBackEmptyLoadedMagazine", "boltSlideBackExtractingLoadedMagazine"]),
+    ("BoltSlideForward", "the slide or bolt going forward", "AudioProfileGunReceiver",
+     ["boltSlideForwardEmpty", "boltSlideForwardChambering"]),
+    ("BoltSlideBackLocked", "the slide or bolt locking back", "AudioProfileGunReceiver", ["boltSlideHitBoltCatch"]),
+    ("CatchOnSear", "the bolt catching on the sear", "AudioProfileGunReceiver", ["boltSlideCatchOnSear"]),
+    ("HammerHit", "the hammer falling", "AudioProfileGunHammer", ["drop", "dropEmpty"]),
+    ("TriggerReset", "the trigger resetting", "AudioProfileGunTrigger", ["reset"]),
+    ("Safety", "the safety", "AudioProfileGunSelector:safety", ["forward", "back"]),
+    ("FireSelector", "the fire selector", "AudioProfileGunSelector:selector", ["forward", "back"]),
+    ("HandleBack", "the charging handle going back", "AudioProfileGunChargingHandle", ["back"]),
+    ("HandleForward", "the charging handle going forward", "AudioProfileGunChargingHandle", ["forward"]),
+    ("MagazineIn", "the magazine seating", "AudioProfileMagazine", ["magazineSeatEmpty", "magazineSeatLoaded"]),
+    ("MagazineOut", "the magazine coming out", "AudioProfileMagazine", ["magazineReleaseEmpty", "magazineReleaseLoaded"]),
+    ("MagazineInsertRound", "a round going into the magazine", "AudioProfileMagazineRoundInsertion",
+     ["cartridgeLoadFirstInsert", "cartridgeLoadOneThirdInsert", "cartridgeLoadTwoThirdsInsert",
+      "cartridgeLoadThreeThirdsInsert", "cartridgeLoadLastInsert"]),
+    ("MagazineEjectRound", "a round coming out of the magazine", "AudioProfileMagazineRoundInsertion",
+     ["cartridgeUnloadFirst", "cartridgeUnloadOneThird", "cartridgeUnloadTwoThirds", "cartridgeUnloadThreeThirds",
+      "cartridgeUnloadLast"]),
+]
+# the game's sound sets a converted gun's sounds can replace, in the words Hand Work uses for the template's own
+SOUND_SET_WORDS = {"AudioProfileGunShot": "shot", "AudioProfileGunReceiver": "slide or bolt", "AudioProfileGunHammer": "hammer",
+                   "AudioProfileGunTrigger": "trigger", "AudioProfileGunSelector": "safety or selector",
+                   "AudioProfileGunChargingHandle": "charging handle", "AudioProfileMagazine": "magazine",
+                   "AudioProfileMagazineRoundInsertion": "rounds in the magazine"}
 
 
 def first_caliber(number):

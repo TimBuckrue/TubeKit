@@ -62,7 +62,7 @@ Every public type and member of TubeKit, with its signature and doc comment. One
 | [`ImportFormats.TextureHeader`](import.md#importformatstextureheader) | Import | A texture file's header. |
 | [`ItemButton`](items.md#itembutton) | Items | The buttons a held item can read. |
 | [`ItemCollider`](items.md#itemcollider) | Items | One collider of an item, in the space of the item or of the node it is on. |
-| [`ItemFeatures`](items.md#itemfeatures) | Items | The Items module's features for the kinds made from a game item as a template, rounds, magazines, guns, and gloves, and for hand shapes. Each is available when this game build has everything it needs, and unavailable with the reason otherwise. A package item of an unavailable kind is not built and not listed, with one line in the mod's log. |
+| [`ItemFeatures`](items.md#itemfeatures) | Items | The Items module's features for the kinds made from a game item as a template, rounds, magazines, guns, and gloves, for skins on the game's items, and for hand shapes. Each is available when this game build has everything it needs, and unavailable with the reason otherwise. A package item of an unavailable kind is not built and not listed, with one line in the mod's log. |
 | [`ItemKind`](items.md#itemkind) | Items | What an item of an item package is. More kinds come in later format versions. |
 | [`ItemLaser`](items.md#itemlaser) | Items | A laser on a node of an item, the game's own: its beam leaves the node's origin along the node's z axis, a dot sits where it meets the world, and the hand that holds the item by its first grab point switches it with the game's laser button (B or Y), as the game's lasers. The beam's look, its dot, its reach, what it stops on, and its switch sounds are copied from a game laser. In pockets, quick belt slots, and storage grids it does what the game's lasers do. The item needs a grab point: without one the laser is left out with a warning. |
 | [`ItemLight`](items.md#itemlight) | Items | A light on a node of an item: the game's own lights (Unity's, in the game's pipeline). |
@@ -80,10 +80,10 @@ Every public type and member of TubeKit, with its signature and doc comment. One
 | [`Keycard`](campaigns.md#keycard) | Campaigns | The game's key cards. |
 | [`KeycardDoor`](campaigns.md#keycarddoor) | Campaigns | A stage's key card door: the stage it leads to, and the card that opens it. |
 | [`LevelBuildContext`](levels.md#levelbuildcontext) | Levels | What a level's [`LevelDefinition.Build`](levels.md#leveldefinitionbuild) routine works with. |
-| [`LevelDefinition`](levels.md#leveldefinition) | Levels | A new sandbox level. Fill it in and pass it to [`ModLevels.Add`](levels.md#modlevelsadd). |
+| [`LevelDefinition`](levels.md#leveldefinition) | Levels | A new sandbox level. Fill it in and pass it to [`ModLevels.Add`](levels.md#modlevelsadd). A level starts empty, with the game's player, VendO, and systems: a light blue sky, a neutral gray ambient light, and TubeKit's sound until the level sets its own. |
 | [`LevelHandle`](levels.md#levelhandle) | Levels | A level the mod added. |
 | [`LevelPackage`](levels.md#levelpackage) | Levels | The levels of an item package's `levels.json`, added with [`ModLevels.AddPackage`](levels.md#modlevelsaddpackage). A level made in TubeKit for Unity is one of these. |
-| [`LevelSound`](levels.md#levelsound) | Levels | A level's sound: the gunshot tail, the reverb, and the ambience. The names are the game's own classes, such as "OutsideForest", "Forest", and "Forest1". Null leaves the base scene's. |
+| [`LevelSound`](levels.md#levelsound) | Levels | A level's sound: the gunshot tail, the reverb, and the ambience. The names are the game's own classes, such as "OutsideForest", "Forest", and "Forest1". Null is TubeKit's default: tail "OutsideOpen", no reverb, no ambience. |
 | [`LoadoutItem`](campaigns.md#loadoutitem) | Campaigns | An item of a loadout, given [`LoadoutItem.Count`](campaigns.md#loadoutitemcount) times. |
 | [`LootEntry`](campaigns.md#lootentry) | Campaigns | An entry of a stage's loot table: one item ([`LootEntry.Item`](campaigns.md#lootentryitem)), one of a weighted list of items ([`LootEntry.Items`](campaigns.md#lootentryitems)), or a game loot asset ([`LootEntry.Loot`](campaigns.md#lootentryloot)) with an item source of the game's ([`LootEntry.ItemSource`](campaigns.md#lootentryitemsource)) or a list of items ([`LootEntry.Items`](campaigns.md#lootentryitems)). |
 | [`LootPlaces`](campaigns.md#lootplaces) | Campaigns | The place words of a loot entry, as campaigns.json writes them. |
@@ -115,6 +115,7 @@ Every public type and member of TubeKit, with its signature and doc comment. One
 | [`PackageItem`](items.md#packageitem) | Items | One item of an item package, as read from its file. |
 | [`PackageMagazine`](items.md#packagemagazine) | Items | A magazine's values as its package gives them (docs\ITEM_PACKAGE.md, "A magazine"). A value the package leaves out is null or empty: the template's holds. Read only. |
 | [`PackageRound`](items.md#packageround) | Items | A round's values as its package gives them (docs\ITEM_PACKAGE.md, "A round"). A value the package leaves out is null: the template's holds. Read only. |
+| [`PackageSkin`](items.md#packageskin) | Items | A skin on the game's own items as its package gives it (docs\ITEM_PACKAGE.md, "Skins"). Every copy of each item it names draws with it, unless the player chose another on the Skins page in ConfiguR. |
 | [`PreparingTile`](levels.md#preparingtile) | Levels | The placeholder tile in the Hub's sandbox panel while a mod prepares its levels. |
 | [`PythonRun`](tasks.md#pythonrun) | Tasks | A Python script run on RETUBED's own Python, isolated from any Python the player has. TubeKit's `tubekit_py` package is on its path. |
 | [`ResourcePrice`](vendo.md#resourceprice) | Vendo | A price in the game's three resources. Each is 0 to 30,000. Null is the template's, or 0 for a prop or an attachment. |

@@ -32,6 +32,14 @@ namespace TubeKit.Backend
             return h;
         }
 
+        /// <summary>holds the item at another pose from now on, and puts it there</summary>
+        internal void MoveTo(Vector3 position, Quaternion rotation)
+        {
+            pos = position;
+            rot = rotation;
+            ArmsGame.Restore(gameObject, pos, rot);
+        }
+
         internal void Reset()
         {
             MaxDrift = 0f;

@@ -1,0 +1,10 @@
+{
+ "error": null,
+ "levels": [
+  "NoEnemies"
+ ],
+ "skipped": [],
+ "warnings": [
+  "NoEnemies: spawns[1]: a course has no enemies, so the spawn is left out."
+ ]
+}

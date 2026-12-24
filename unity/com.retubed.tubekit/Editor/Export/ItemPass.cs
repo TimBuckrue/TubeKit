@@ -164,6 +164,7 @@ namespace TubeKit.Unity.Editor
             DoGrab();
             DoAttachment();
             DoTemplateKind();
+            DoMountCovers();                        // format 8 (ItemPassMuzzle.cs)
             DoParts();                              // format 6: lasers, sights, scopes, and mounts (ItemPassParts.cs)
             DoHandShapes();
             DoSounds();
@@ -181,7 +182,7 @@ namespace TubeKit.Unity.Editor
                    || (r.GetComponent<MeshFilter>() != null && r.GetComponent<MeshFilter>().sharedMesh != null)
                    || r.GetComponent<Collider>() != null || r.GetComponent<Light>() != null
                    || r.GetComponent<TubeKitAttachPoint>() != null || r.GetComponent<TubeKitMountSensor>() != null
-                   || r.GetComponent<TubeKitPoint>() != null;
+                   || r.GetComponent<TubeKitPoint>() != null || r.GetComponent<TubeKitGamePart>() != null;
         }
 
         void Walk(Transform t, Node parent, Matrix4x4 parentToItem)
@@ -190,6 +191,13 @@ namespace TubeKit.Unity.Editor
             {
                 var c = t.GetChild(i);
                 var go = c.gameObject;
+                // a reference item is the author's own view: left out with all under it, said once, tagged or not
+                var reference = go.GetComponent<TubeKitReference>();
+                if (reference != null)
+                {
+                    Note(ReferenceItem.LeftOutLine(reference), reference);
+                    continue;
+                }
                 if (!go.activeSelf || go.CompareTag("EditorOnly")) continue;
                 var toItem = parentToItem * Matrix4x4.TRS(c.localPosition, c.localRotation, c.localScale);
                 if (go.GetComponent<TubeKitItem>() != null)
@@ -394,7 +402,7 @@ namespace TubeKit.Unity.Editor
                 }
             }
             DoRole(node);
-            DoMesh(node);
+            if (!DoGamePart(node)) DoMesh(node);
             DoColliders(node);
             DoLight(node);
         }
@@ -545,6 +553,10 @@ namespace TubeKit.Unity.Editor
                         if (d != null && !string.IsNullOrEmpty(d.Normal)) { layout.Flags |= ComputeTangents; break; }
                     }
             }
+            // format 9: vertex colors need a mesh that has them
+            string noColors = MaterialBridge.VertexColorsWithout(build.Doc, n.Mesh, n.Materials);
+            if (noColors != null)
+                Warn(Who(go) + " has no vertex colors, so Vertex Colors on the material " + noColors + " has nothing to tint with. Use a mesh with vertex colors, or set Vertex Colors to 0.", mr);
         }
 
         bool IsSupported(Material m)
@@ -803,14 +815,40 @@ namespace TubeKit.Unity.Editor
         }
 
         // ------------------------------------------------------------------------------------------ grabbing
+        /// <summary>
+        /// TubeKit Grab Points on a template item are left out (GunGrips). The fixes: each to TubeKit Hand Shapes, and on a
+        /// gun with one of them, that one to a TubeKit Point of a grip role the gun has no point of yet, Fore Grip first.
+        /// </summary>
+        void GripsOnTemplate()
+        {
+            var kind = KindComponent;
+            var i = Warn(GunGrips.CheckText(kind, KindLabel, Who(Grips[0].Go), Grips.Count > 1), Grips[0].Point);
+            var points = new List<TubeKitGrabPoint>();
+            foreach (var g in Grips) points.Add(g.Point);
+            if (kind is TubeKitGloves)
+            {
+                i.FixLabel = GunGrips.RemoveLabel;
+                i.Fix = () => { foreach (var p in points) GunGrips.Remove(p); };
+                return;
+            }
+            i.FixLabel = GunGrips.HandShapesLabel;
+            i.Fix = () => GunGrips.AllToHandShapes(points);
+            var roles = GunGrips.Roles(kind);
+            if (points.Count == 1 && roles.Count > 0)
+            {
+                var role = roles[0];
+                i.Fix2Label = GunGrips.PointLabel(role);
+                i.Fix2 = () => GunGrips.ToPoint(points[0], role);
+            }
+        }
+
         void DoGrab()
         {
             if (template)
             {
                 // the template's grab points are used
                 Pkg.Grab = null;
-                if (Grips.Count > 0)
-                    Warn("A " + KindLabel + " keeps the template's grab points, so the TubeKit Grab Point " + Who(Grips[0].Go) + (Grips.Count > 1 ? " and the others are" : " is") + " left out. Remove them.", Grips[0].Point);
+                if (Grips.Count > 0) GripsOnTemplate();
                 return;
             }
             bool grabbable = Item.grabbable;

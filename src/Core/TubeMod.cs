@@ -105,6 +105,17 @@ namespace TubeKit
             return mod;
         }
 
+        /// <summary>
+        /// TubeKit's own context, for the pages TubeKit adds itself (the Skins page): its config is TubeKit's, and it is
+        /// not in <see cref="All"/>. Made once
+        /// </summary>
+        internal static TubeMod Own(BaseUnityPlugin plugin)
+        {
+            lock (all) return own ?? (own = new TubeMod(plugin, new ModOptions()));
+        }
+
+        static TubeMod own;
+
         /// <summary>The <see cref="TubeMod"/> of a plugin, or null when it has not registered.</summary>
         /// <param name="plugin">The plugin.</param>
         /// <returns>The mod, or null.</returns>

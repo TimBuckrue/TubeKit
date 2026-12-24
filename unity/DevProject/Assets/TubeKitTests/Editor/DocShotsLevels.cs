@@ -16,6 +16,11 @@
 //               moved-start   yard, then level-start-and-vendo.md steps 2 and 4: the start at (0, 0, -6), the VendO
 //                             place at (-2.5, 0, -3.5) turned 135 degrees
 //               broken        yard without its Player Start and its picture (the level-checks.md picture)
+//               decal         yard, then level-decals.md: the arrow and the caution sign, each a Decal Projector, with
+//                             Unity's Decal renderer feature on for the shot only (PageStuff.cs)
+//               particles     yard, then level-particles.md: the campfire Particle System; particles-lights with its
+//                             Lights module on
+//               showcase      the showcase level of level-showcase.md (ShowcaseScene.Yard), baked, its decals drawn
 //             A shot without "level" has the level closed and out of the profile.
 //   "target": "level:<scene>" is the GameObject with the TubeKit Level, "level:<scene>/<root object>" one of the scene's
 //             root objects by name, each with an optional ":<component type name>"
@@ -45,6 +50,7 @@ namespace TubeKit.Unity.DevTests
         static void LevelFixture(string state)
         {
             var p = Profile();
+            PageStuff.EndDecalPreview();
             var open = SceneManager.GetSceneByPath(LevelScene);
             if (open.IsValid() && open.isLoaded) EditorSceneManager.CloseScene(open, true);
             if (SessionState.GetBool(LevelInProfile, false))
@@ -56,9 +62,21 @@ namespace TubeKit.Unity.DevTests
                 AssetDatabase.SaveAssetIfDirty(p);
             }
             if (string.IsNullOrEmpty(state)) return;
+            CloseOtherLevels();
 
             if (AssetDatabase.IsValidFolder(LevelFolder)) AssetDatabase.DeleteAsset(LevelFolder);
+            // the showcase level of level-showcase.md, built and baked as ShowcaseBatch makes it, in the docs level's place
+            if (state == "showcase")
+            {
+                var sc = ShowcaseScene.Yard(LevelFolder, Path.GetFileNameWithoutExtension(LevelScene));
+                if (!ShowcaseBatch.Bake(sc, LevelFolder, ShowcaseScene.YardId, true)) throw new InvalidOperationException("the showcase's bake did not run");
+                PageStuff.DecalPreview();
+                ExportCache.Bump();
+                return;
+            }
             PageLevel.Make(LevelScene, state);
+            // Unity draws a Decal Projector only with the Decal renderer feature: on for the decal shots, in memory only
+            if (state == "decal") PageStuff.DecalPreview();
             if (state == "in-profile")
             {
                 SessionState.SetString(LevelVersionWas, p.tubeKitVersion ?? "");
@@ -92,6 +110,41 @@ namespace TubeKit.Unity.DevTests
 
         static GameObject In(Scene scene, string name) => PageLevel.In(scene, name);
 
+        /// <summary>
+        /// closes every other loaded scene that holds a level or a terrain, unsaved changes dropped: Unity opens at its
+        /// start the scenes it had open last, such as a fixture's terrain level, and a Scene view draws every loaded
+        /// scene, so that terrain lay under the docs level in each picture (first retake of the level pictures)
+        /// </summary>
+        static void CloseOtherLevels()
+        {
+            var close = new System.Collections.Generic.List<Scene>();
+            for (int i = 0; i < SceneManager.sceneCount; i++)
+            {
+                var s = SceneManager.GetSceneAt(i);
+                if (!s.isLoaded || s.path == LevelScene) continue;
+                if (s.GetRootGameObjects().Any(g => g.GetComponentInChildren<TubeKitLevel>(true) != null || g.GetComponentInChildren<Terrain>(true) != null))
+                    close.Add(s);
+            }
+            if (close.Count == 0) return;
+            if (close.Count >= SceneManager.sceneCount) EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Additive);
+            foreach (var s in close)
+            {
+                Note("closed the scene " + s.path + ", which holds a level or a terrain, so it draws in no picture");
+                EditorSceneManager.CloseScene(s, true);
+            }
+        }
+
+        /// <summary>Unity's 3D Icons setting as the run found it, while a level scene shot has it off</summary>
+        static bool? iconsWere;
+
+        /// <summary>Unity's 3D Icons setting put back, after a level scene shot and when the run ends</summary>
+        static void PutBackIcons()
+        {
+            if (iconsWere == null) return;
+            GizmoUtility.use3dIcons = iconsWere.Value;
+            iconsWere = null;
+        }
+
         /// <summary>"level:Level", "level:Level/Steel Plate", each with an optional ":Type" -> the object in the open docs level</summary>
         static UnityEngine.Object LevelTarget(string spec)
         {
@@ -120,6 +173,9 @@ namespace TubeKit.Unity.DevTests
             sv.Show();
             shotScene = sv;
             sv.drawGizmos = true;
+            // icons at one small size: with Unity's 3D icons, a light's icon near the camera covers what the page shows
+            if (iconsWere == null) iconsWere = GizmoUtility.use3dIcons;
+            GizmoUtility.use3dIcons = false;
             try
             {
                 var oc = typeof(EditorWindow).GetProperty("overlayCanvas", Flags)?.GetValue(sv);

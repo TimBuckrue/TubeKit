@@ -87,11 +87,15 @@ layout, turn on **Pivot** on its TubeKit Part and put its node's origin on your 
 9. Click **BlockRifle** at the top of the Hierarchy. On **TubeKit Firearm**, set **Hide Template** to **Bound** and
    **Colliders** to **Template**. Leave **Slide Travel** off.
 
-   ![The TubeKit Firearm inspector of the block rifle: Template on RollingBlockRifle8x50 marked 1, Hide Template on Bound and Colliders on Template marked 2, and Parts and Points with the block's and the hammer's lines marked 3](img/gun-rolling-block-parts.png)
+   ![The TubeKit Firearm inspector of the block rifle: Template on RollingBlockRifle8x50 marked 1, and Hide Template on Bound and Colliders on Template marked 2](img/gun-rolling-block-parts.png)
 
    **Template** says `RollingBlockRifle8x50` (1 in the picture). With **Bound** and **Template** (2 in the picture),
-   the template draws every part you have not made, with its own colliders. **Parts and Points** (3 in the picture)
-   lists `BreechBlock: breech block` and `Hammer: hammer`, each with the template's part in brackets.
+   the template draws every part you have not made, with its own colliders.
+
+   ![The end of the block rifle's TubeKit Firearm inspector: Parts and Points with the block's and the hammer's lines marked 1](img/gun-rolling-block-points.png)
+
+   **Parts and Points** (1 in the picture), at the end of the inspector, lists `BreechBlock: breech block` and
+   `Hammer: hammer`, each with the template's part in brackets.
 
    ![The Scene view on the block rifle's prefab: the block's green box marked 1, the hammer's green box marked 2, and the template's parts it still draws, in orange, marked 3](img/gun-rolling-block-scene.png)
 

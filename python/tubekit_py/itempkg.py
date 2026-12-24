@@ -1,4 +1,4 @@
-"""The reference validator of TubeKit's item package format, versions 1 to 7 (docs\\ITEM_PACKAGE.md).
+"""The reference validator of TubeKit's item package format, versions 1 to 9 (docs\\ITEM_PACKAGE.md).
 
 It follows src\\Items\\Backend\\PackageReader.cs rule by rule and writes the same messages, so a converter can check a
 package exactly as TubeKit will read it. tests\\items\\test_items.py runs both on the same vectors and fails when they
@@ -10,7 +10,7 @@ call it on every package it writes: tubekit_py.itempkg.read_folder).
 As a module: read(json_text, file_size) returns a dict:
     {"error": None or "items.json: <path>: <what>", "errorPath": None or path, "version": int,
      "items": [ids], "skipped": [[key, reason], ...], "warnings": [text, ...], "definitions": [dicts],
-     "itemData": [the items read, as dicts]}
+     "itemData": [the items read, as dicts], "skins": [the skins read, as dicts], "skippedSkins": [[key, reason], ...]}
 file_size(rel_path) gives a file's size in bytes, or -1 when it is missing. None means files are not checked.
 
 Pure Python 3.8 or newer, standard library only.
@@ -22,7 +22,7 @@ import re
 import sys
 
 FORMAT_NAME = "tubekit.items"
-READER_VERSION = 7
+READER_VERSION = 9
 MESH_FILE = "meshes.bin"
 NOT_SUPPORTED = "This kind is not supported by this TubeKit version."
 KINDS = ["prop", "attachment", "round", "magazine", "firearm_from_template", "gloves"]
@@ -32,6 +32,30 @@ GLOVES_KIND = "gloves"
 GLOVES_VERSION = 7
 GLOVE_MATERIAL_FIELDS = ["base", "normal", "packed", "color", "normalScale"]
 GLOVE_MATERIAL_IGNORED = ["emissionMap", "roughness", "metal", "emission", "cutout", "twoSided", "blend", "tiling", "offset"]
+# format 8: skins on the game's items
+SKINS_VERSION = 8
+SKIN_MODES = ["overlay", "replace"]
+GAME_PARTS_VERSION = 8
+GAME_PART_FIELDS = ["item", "part", "colliders"]
+SKIN_MATERIAL_FIELDS = ["material", "mode", "base", "normal", "packed", "color", "normalScale"]
+# format 8: a gun's muzzleMounts and muzzleThreadLength, and a node's mountCover
+MUZZLE_MOUNTS_VERSION = 8
+MUZZLE_MOUNT = "muzzle"
+MOUNT_COVER_FIELDS = ["mount", "whileMounted"]
+COVER_STATES = ["hide", "show"]
+MAX_THREAD_LENGTH = 0.1
+# format 8: a gun's hands, which hand may work each of its controls
+CONTROL_HANDS_VERSION = 8
+HAND_CONTROLS = ["magazineRelease", "slideRelease", "slideLock", "safety", "selector", "actionLock", "cylinderRelease", "ejector", "hammer"]
+HAND_CHOICES = ["both", "left", "right", "none"]
+# format 8: a bound part's own motion, the roles that take one, and each one's positions in this order
+PART_MOTION_VERSION = 8
+MOTION_TYPES = ["rotation", "linear"]
+MOTION_AXES = ["x", "y", "z"]
+MOTION_POSITIONS = {"trigger": ["rest", "pulled"], "hammer": ["down", "back"], "safety": ["fire", "safe"],
+                    "selector": ["safe", "semi", "burst", "auto"], "slideStop": ["down", "up"], "magazineCatch": ["rest", "pressed"]}
+MAX_MOTION_TURN = 360.0
+MAX_MOTION_MOVE = 0.5
 RESERVED_KINDS = []
 DEFINITION_KINDS = ["caliber", "magazineFit", "mountType"]
 PART_ROLES = ["frame", "slide", "bolt", "barrel", "trigger", "hammer", "safety", "selector", "slideStop", "magazineCatch",
@@ -48,6 +72,15 @@ TEMPLATE_IGNORED = ["recoilMass", "drag", "angularDrag", "gravity", "kinematic",
 ROLES = ["attachPoint", "mountTrigger", "muzzle", "magazine", "ejection"]
 SOUND_EVENTS = ["attach", "detach", "impact"]
 BLENDS = ["opaque", "transparent", "additive"]
+# format 9: a material's lit, vertexColors, decal, and particle, what each is in a warning, and the particle object's fields
+MATERIALS_VERSION = 9
+MATERIAL_NINE_FIELDS = ["lit", "vertexColors", "decal", "particle"]
+MATERIAL_NINE_WHAT = ["a lit transparent material", "vertex colors", "a decal's draw order", "a particle material"]
+MAX_DECAL_ORDER = 30
+# format 9: a magazine's top round on the template's fit, and its stack's lean (degrees, at most this either way)
+TOP_AND_LEAN_VERSION = 9
+MAX_LEAN = 20.0
+PARTICLE_LOOK_FIELDS = ["flipbookBlending", "cameraFade"]
 SHAPES = ["box", "sphere", "capsule", "convexMesh"]
 GRAB_SHAPES = ["point", "edge"]
 HAND_SIDES = ["both", "left", "right"]
@@ -140,7 +173,7 @@ def _kind_name(v):
 def read(text, file_size=None):
     doc = {"error": None, "errorPath": None, "version": 0, "minReader": 1, "producer": "", "source": "",
            "materials": [], "meshes": [], "sounds": [], "items": [], "skipped": [], "warnings": [], "itemData": [],
-           "definitions": []}
+           "definitions": [], "skins": [], "skippedSkins": []}
     try:
         root = _parse(text)
     except _JsonMistake as e:
@@ -172,6 +205,7 @@ def read(text, file_size=None):
         except Mistake as m:
             doc["skipped"].append([iid if iid is not None else key, m.path + ": " + m.what])
     _unused_definitions(doc)
+    _skins(doc, root, file_size)
     return doc
 
 
@@ -182,6 +216,8 @@ def _fail(doc, path, what):
     doc["itemData"] = []
     doc["skipped"] = []
     doc["definitions"] = []
+    doc["skins"] = []
+    doc["skippedSkins"] = []
     return doc
 
 
@@ -221,6 +257,36 @@ def _top(doc, root, file_size):
         doc["definitions"].append(_definition(doc, d, "definitions[%d]" % n))
     if any(d["kind"] == "mountType" for d in doc["definitions"]) and doc["minReader"] < PARTS_VERSION:
         raise Mistake("minReader", "must be %d or more in a package with a mountType definition." % PARTS_VERSION)
+    skins = root.get("skins")
+    if skins is not None and doc["version"] >= SKINS_VERSION and not isinstance(skins, list):
+        raise Mistake("skins", "must be a list.")
+    if doc["minReader"] < GAME_PARTS_VERSION and _has_game_part(items):
+        raise Mistake("minReader", "must be %d or more in a package with a game part." % GAME_PARTS_VERSION)
+
+
+def _has_game_part(items):
+    """true when a node of an item of the file has a game part (the top level's minReader rule)"""
+    for it in items:
+        nodes = it.get("nodes") if isinstance(it, dict) else None
+        if not isinstance(nodes, list):
+            continue
+        for n in nodes:
+            if isinstance(n, dict) and n.get("gamePart") is not None:
+                return True
+    return False
+
+
+def _game_part(v, p):
+    """a node's game part: a game item by ID, the path of an object in its prefab ("" the whole item), and its colliders"""
+    _obj(v, p)
+    g = {"item": _req_text(v, "item", p + ".item")}
+    if not g["item"].strip() or " " in g["item"]:
+        raise Mistake(p + ".item", "must be a game item's ID, such as G17Gen3, or its full content ID.")
+    g["part"] = _opt_text(v, "part", p + ".part") or ""
+    if g["part"].startswith("/") or g["part"].endswith("/") or "//" in g["part"]:
+        raise Mistake(p + ".part", "must be the path of an object in the item, such as Slide/Barrel, or empty for the whole item.")
+    g["colliders"] = _opt_bool(v, "colliders", p + ".colliders", False)
+    return g
 
 
 def _definition(doc, v, p):
@@ -275,11 +341,57 @@ def _material(doc, v, p, file_size):
     m["blend"] = _opt_enum(v, "blend", p + ".blend", BLENDS, "opaque")
     m["tiling"] = _opt_vec(v, "tiling", p + ".tiling", 2, [1.0, 1.0])
     m["offset"] = _opt_vec(v, "offset", p + ".offset", 2, [0.0, 0.0])
+    _material_nine(doc, v, p, m)
     if file_size is not None:
         for f in (m["base"], m["normal"], m["packed"], m["emissionMap"]):
             if f is not None and file_size(f) < 0 and m["broken"] is None:
                 m["broken"] = "material " + m["id"] + ": the file " + f + " is missing."
     return m
+
+
+def _material_nine(doc, v, p, m):
+    """format 9: a material's lit, vertexColors, decal, and particle. Below version 9 each is ignored with a warning. A
+    field that does not apply to the material's kind is ignored with a warning"""
+    m["lit"], m["vertexColors"], m["decal"], m["particle"] = False, 0.0, None, None
+    if doc["version"] < MATERIALS_VERSION:
+        for k, what in zip(MATERIAL_NINE_FIELDS, MATERIAL_NINE_WHAT):
+            if v.get(k) is not None:
+                doc["warnings"].append(p + "." + k + ": " + what + ' needs "version": %d or more, so it was ignored.' % MATERIALS_VERSION)
+        return
+    m["lit"] = _opt_bool(v, "lit", p + ".lit", False)
+    m["vertexColors"] = _opt_num(v, "vertexColors", p + ".vertexColors", 0.0, 1.0, 0.0)
+    m["decal"] = _opt_int_n(v, "decal", p + ".decal", 0, MAX_DECAL_ORDER)
+    pv = v.get("particle")
+    if pv is not None:
+        _obj(pv, p + ".particle")
+        look = {"flipbookBlending": _opt_bool(pv, "flipbookBlending", p + ".particle.flipbookBlending", False), "cameraFade": None}
+        if pv.get("cameraFade") is not None:
+            f = _vec(pv["cameraFade"], p + ".particle.cameraFade", 2)
+            if f[0] < 0 or f[1] <= f[0]:
+                raise Mistake(p + ".particle.cameraFade", "must be [near, far] in meters, 0 or more, with far beyond near.")
+            look["cameraFade"] = f
+        m["particle"] = look
+    w = doc["warnings"]
+    if m["particle"] is not None:
+        if m["lit"]:
+            w.append(p + ".lit: a particle material is never lit, so it was ignored.")
+            m["lit"] = False
+        if m["decal"] is not None:
+            w.append(p + ".decal: a particle material has no decal draw order, so it was ignored.")
+            m["decal"] = None
+        if m["vertexColors"] > 0:
+            w.append(p + ".vertexColors: a particle material always takes the particles' colors, so it was ignored.")
+            m["vertexColors"] = 0.0
+        return
+    if m["lit"] and m["blend"] != "transparent":
+        w.append(p + ".lit: only a material of blend transparent is drawn lit transparent, so it was ignored.")
+        m["lit"] = False
+    if m["decal"] is not None and m["blend"] == "opaque":
+        w.append(p + ".decal: only a transparent or additive material has a decal draw order, so it was ignored.")
+        m["decal"] = None
+    if m["vertexColors"] > 0 and m["blend"] != "opaque" and not m["lit"]:
+        w.append(p + ".vertexColors: a glow takes the mesh's vertex colors as they are, so it was ignored.")
+        m["vertexColors"] = 0.0
 
 
 def mesh_bytes(v, i, flags):
@@ -468,6 +580,12 @@ def _item(doc, v, index, file_size):
             node["showWhen"] = None
         if node["showWhen"] is not None and node["showWhen"] not in tnames:
             raise Mistake(p + ".showWhen", "no toggle of the item is named " + node["showWhen"] + ".")
+        if node["mountCover"] is not None and doc["version"] < MUZZLE_MOUNTS_VERSION:
+            doc["warnings"].append(it["id"] + ": " + p + '.mountCover: a mount cover needs "version": %d or more, so it was ignored.' % MUZZLE_MOUNTS_VERSION)
+            node["mountCover"] = None
+        elif node["mountCover"] is not None and kv != "firearm_from_template":
+            doc["warnings"].append(it["id"] + ": " + p + ".mountCover: a mount cover is only for a gun on a template, so it was ignored.")
+            node["mountCover"] = None
         if node["mesh"] is not None:
             mesh = _find(doc["meshes"], "id", node["mesh"])
             if mesh is None:
@@ -479,6 +597,10 @@ def _item(doc, v, index, file_size):
         elif node["primitive"] is not None:
             if len(node["materials"]) != 1:
                 raise Mistake(p + ".materials", "must name one material per submesh (1).")
+        elif node["gamePart"] is not None:
+            if node["materials"]:
+                doc["warnings"].append(it["id"] + ": " + p + ".materials: a game part draws with the game's own materials, so they were ignored.")
+                node["materials"] = []
         elif node["materials"]:
             doc["warnings"].append(it["id"] + ": " + p + ".materials: a node with no mesh draws nothing, so its materials were ignored.")
         for k, mid in enumerate(node["materials"]):
@@ -835,6 +957,83 @@ def _gloves(doc, v, it, file_size):
     return g
 
 
+# ---------------------------------------------------------------------------------------------- format 8: skins
+def _skins(doc, root, file_size):
+    """the skins on the game's items, each read on its own: a mistake skips only that skin. A package below version 8
+    has them ignored with one warning"""
+    sv = root.get("skins")
+    if not isinstance(sv, list):
+        return
+    if doc["version"] < SKINS_VERSION:
+        if sv:
+            doc["warnings"].append('skins: skins need "version": %d or more, so they were ignored.' % SKINS_VERSION)
+        return
+    used = set()
+    for n, jv in enumerate(sv):
+        key = "skins[%d]" % n
+        sid = None
+        if isinstance(jv, dict):
+            idv = jv.get("id")
+            if isinstance(idv, str) and ID_CHARS.match(idv):
+                sid = idv
+        if sid is not None:
+            if sid in used:
+                doc["skippedSkins"].append([key, "id: another skin already has the id " + sid + "."])
+                continue
+            used.add(sid)
+        try:
+            doc["skins"].append(_skin(doc, jv, n, file_size))
+        except Mistake as m:
+            doc["skippedSkins"].append([sid if sid is not None else key, m.path + ": " + m.what])
+
+
+def _skin(doc, v, index, file_size):
+    if not isinstance(v, dict):
+        raise Mistake("skin", "must be an object.")
+    idv = v.get("id")
+    if idv is None:
+        raise Mistake("id", "is required.")
+    if not isinstance(idv, str) or not ID_CHARS.match(idv):
+        raise Mistake("id", "must be letters, digits, and underscores.")
+    s = {"index": index, "id": idv, "name": _req_text(v, "name", "name"), "items": [], "materials": []}
+    items = _req_list(v, "items", "items")
+    if not items:
+        raise Mistake("items", "must name at least one game item.")
+    for k, e in enumerate(items):
+        p = "items[%d]" % k
+        if not isinstance(e, str) or not e.strip() or " " in e:
+            raise Mistake(p, "must be a game item's ID, such as G17Gen3, or its full content ID.")
+        if e in s["items"]:
+            raise Mistake(p, "the item " + e + " is named twice.")
+        s["items"].append(e)
+    mats = _req_list(v, "materials", "materials")
+    if not mats:
+        raise Mistake("materials", "must have at least one entry.")
+    for k, mv in enumerate(mats):
+        p = "materials[%d]" % k
+        _obj(mv, p)
+        m = {"material": _req_text(mv, "material", p + ".material")}
+        if any(h["material"] == m["material"] for h in s["materials"]):
+            raise Mistake(p + ".material", "another entry already names the material " + m["material"] + ".")
+        m["mode"] = _opt_enum(mv, "mode", p + ".mode", SKIN_MODES, "overlay")
+        m["base"] = _opt_path(mv, "base", p + ".base", ".f45t")
+        m["normal"] = _opt_path(mv, "normal", p + ".normal", ".f45t")
+        m["packed"] = _opt_path(mv, "packed", p + ".packed", ".f45t")
+        m["color"] = _color_value(mv["color"], p + ".color", 1.0) if mv.get("color") is not None else None
+        m["normalScale"] = _opt_num_n(mv, "normalScale", p + ".normalScale", None, None, False)
+        if m["base"] is None and m["normal"] is None and m["packed"] is None and m["color"] is None and m["normalScale"] is None:
+            raise Mistake(p, "must give at least one of base, normal, packed, color, and normalScale.")
+        if file_size is not None:
+            for key in ("base", "normal", "packed"):
+                if m[key] is not None and file_size(m[key]) < 0:
+                    raise Mistake(p + "." + key, "the file " + m[key] + " is missing.")
+        if m["packed"] is not None and m["mode"] == "overlay":
+            doc["warnings"].append("skin " + s["id"] + ": " + p + ".packed: a packed map is used only in replace mode, so it was ignored.")
+            m["packed"] = None
+        s["materials"].append(m)
+    return s
+
+
 # ---------------------------------------------------------------------------------------------- format 2: rounds
 def _round(doc, v, it):
     rv = v.get("round")
@@ -990,7 +1189,7 @@ def _magazine(doc, v, it, names):
         st = {"spacing": _opt_num_n(sv, "spacing", "magazine.stack.spacing", 0.0, None, True),
               "straight": _opt_num_n(sv, "straight", "magazine.stack.straight", 0.0, None, False),
               "curveRadius": None, "straighten": False, "perRoundPos": None, "perRoundRot": None,
-              "topPos": None, "topRot": None}
+              "topPos": None, "topRot": None, "topAnyFit": False, "lean": None}
         if "curveRadius" in sv and sv["curveRadius"] is None:
             st["straighten"] = True
         else:
@@ -1009,8 +1208,18 @@ def _magazine(doc, v, it, names):
                 st["topPos"] = _vec(tv["pos"], "magazine.stack.top.pos", 3)
             if tv.get("rot") is not None:
                 st["topRot"] = _opt_rot(tv, "rot", "magazine.stack.top.rot", [0.0, 0.0, 0.0, 1.0])
-            if m["fit"] == "template":
+            # format 9: the top round on any fit. Before it, the template's fit kept the template's top round
+            if doc["version"] >= TOP_AND_LEAN_VERSION:
+                st["topAnyFit"] = True
+            elif m["fit"] == "template":
                 doc["warnings"].append(it["id"] + ": magazine.stack.top: the template's fit keeps the template's top round, so it was ignored.")
+        lv = sv.get("lean")
+        if lv is not None:
+            lean = _num(lv, "magazine.stack.lean", -MAX_LEAN, MAX_LEAN, False)
+            if doc["version"] < TOP_AND_LEAN_VERSION:
+                doc["warnings"].append(it["id"] + ': magazine.stack.lean: a lean needs "version": 9 or more, so it was ignored.')
+            else:
+                st["lean"] = lean
         st["topSteps"] = None
         ts = sv.get("topSteps")
         if ts is not None:
@@ -1081,6 +1290,7 @@ def _firearm(doc, v, it, names):
         part["pivot"] = _opt_bool(e, "pivot", q + ".pivot", False)
         if part["pivot"] and part["role"] in ACTION_ROLES:
             doc["warnings"].append(it["id"] + ": " + q + ".pivot: the action point places the " + part["role"] + ", so it was ignored.")
+        part["motion"] = _part_motion(doc, e, it, part, q)
         f["parts"].append(part)
     f["hideTemplate"] = _hide(fv, "hideTemplate", "firearm.hideTemplate", FIREARM_HIDES, f["hideTemplateNames"], "all")
     f["colliders"] = _opt_enum(fv, "colliders", "firearm.colliders", COLLIDER_SOURCES, None)
@@ -1104,6 +1314,8 @@ def _firearm(doc, v, it, names):
                 raise Mistake(q, "no node of the item is named " + val + ".")
             f["points"][key] = val
     f["rails"] = _rails(doc, fv, it, names)
+    f["muzzleMounts"], f["muzzleThreadLength"] = _muzzle_mounts(doc, fv, it)
+    f["hands"] = _hands(doc, fv, it)
     f["slideTravel"] = _opt_num_n(fv, "slideTravel", "firearm.slideTravel", 0.0, None, False)
     f["recoilFactor"] = _opt_num_n(fv, "recoilFactor", "firearm.recoilFactor", 0.0, None, True)
     f["inaccuracyMOA"] = _opt_num_n(fv, "inaccuracyMOA", "firearm.inaccuracyMOA", 0.0, None, False)
@@ -1158,6 +1370,112 @@ def _rails(doc, fv, it, names):
     return rails
 
 
+# ---------------------------------------------------------------------------------------------- format 8: muzzle mounts
+def _muzzle_mounts(doc, fv, it):
+    """firearm.muzzleMounts (None: the template's, empty: none) and firearm.muzzleThreadLength, as (list, length)"""
+    mv = fv.get("muzzleMounts")
+    lst = None
+    if mv is not None:
+        if not isinstance(mv, list):
+            raise Mistake("firearm.muzzleMounts", "must be a list.")
+        lst = []
+        for k, e in enumerate(mv):
+            q = "firearm.muzzleMounts[%d]" % k
+            if not isinstance(e, str) or not _mount_type_name(e):
+                raise Mistake(q, "must be template, a game mount type's ID, such as MuzzleThreaded_Narrow, or its full content ID.")
+            if e in lst:
+                raise Mistake(q, "the mount type " + e + " is named twice.")
+            lst.append(e)
+    length = _opt_num_n(fv, "muzzleThreadLength", "firearm.muzzleThreadLength", 0.0, MAX_THREAD_LENGTH, True)
+    if lst is None and length is None:
+        return None, None
+    if doc["version"] < MUZZLE_MOUNTS_VERSION:
+        doc["warnings"].append(it["id"] + ": firearm." + ("muzzleMounts" if lst is not None else "muzzleThreadLength")
+                               + ': muzzle mounts need "version": %d or more, so they were ignored.' % MUZZLE_MOUNTS_VERSION)
+        return None, None
+    return lst, length
+
+
+# ---------------------------------------------------------------------------------------------- format 8: own motion
+def _part_motion(doc, e, it, part, q):
+    """firearm.parts[].motion: {"type", "axis", "at": one value for each of the role's positions, in MOTION_POSITIONS order},
+    or None. A position left out is 0, one the role does not have is ignored with a warning. A motion on a role that takes
+    none, on a part bound by name, or in a package below version 8 is ignored with a warning"""
+    mv = e.get("motion")
+    if mv is None:
+        return None
+    p = q + ".motion"
+    _obj(mv, p)
+    m = {"type": _req_enum(mv, "type", p + ".type", MOTION_TYPES), "axis": _req_enum(mv, "axis", p + ".axis", MOTION_AXES)}
+    av = _need(mv, "at", p + ".at")
+    _obj(av, p + ".at")
+    names = MOTION_POSITIONS.get(part["role"]) if part["role"] is not None else None
+    hi = MAX_MOTION_TURN if m["type"] == "rotation" else MAX_MOTION_MOVE
+    at = [0.0] * (len(names) if names else 0)
+    unknown = []
+    for key, val in av.items():
+        x = _num(val, p + ".at." + key, -hi, hi, False)
+        if names and key in names:
+            at[names.index(key)] = x
+        else:
+            unknown.append(key)
+    if names is None:
+        why = ("the role " + part["role"] + " takes no motion of its own") if part["role"] is not None else "only a part bound by role takes a motion of its own"
+        doc["warnings"].append(it["id"] + ": " + p + ": " + why + ", so it was ignored.")
+        return None
+    for u in unknown:
+        doc["warnings"].append(it["id"] + ": " + p + ".at." + u + ": the " + part["role"] + " has no position " + u + ", so it was ignored.")
+    if doc["version"] < PART_MOTION_VERSION:
+        doc["warnings"].append(it["id"] + ": " + p + ': a part\'s own motion needs "version": %d or more, so it was ignored.' % PART_MOTION_VERSION)
+        return None
+    m["at"] = at
+    return m
+
+
+# ---------------------------------------------------------------------------------------------- format 8: hands
+def _hands(doc, fv, it):
+    """firearm.hands: a control's name to the hand that may work it (both, left, right, or none), or None for every
+    control the template's. A control left out or null keeps the template's, one TubeKit does not know is ignored with a
+    warning, and below version 8 the whole object is ignored with one warning"""
+    hv = fv.get("hands")
+    if hv is None:
+        return None
+    _obj(hv, "firearm.hands")
+    hands = {}
+    for key, val in hv.items():
+        q = "firearm.hands." + key
+        if key not in HAND_CONTROLS:
+            doc["warnings"].append(it["id"] + ": " + q + ": TubeKit knows no control " + key + ", so it was ignored.")
+            continue
+        if val is None:
+            continue
+        if not isinstance(val, str) or val not in HAND_CHOICES:
+            raise Mistake(q, "must be both, left, right, or none.")
+        hands[key] = val
+    if not hands:
+        return None
+    if doc["version"] < CONTROL_HANDS_VERSION:
+        doc["warnings"].append(it["id"] + ': firearm.hands: the hands of a gun\'s controls need "version": %d or more, so they were ignored.' % CONTROL_HANDS_VERSION)
+        return None
+    return hands
+
+
+def _mount_type_name(s):
+    """template, a game ID of letters, digits, and underscores, or a full content ID"""
+    return s == "template" or bool(ID_CHARS.match(s)) or (s.startswith("extref://") and len(s) > 9 and " " not in s)
+
+
+def _mount_cover(v, p):
+    """a node's mount cover: the mount it follows, and whether the node hides or shows while something is on it"""
+    _obj(v, p)
+    m = _opt_text(v, "mount", p + ".mount")
+    mc = {"mount": m if m is not None else MUZZLE_MOUNT}
+    if mc["mount"] != MUZZLE_MOUNT and not _prefixed(mc["mount"], RAIL_POINT):
+        raise Mistake(p + ".mount", "must be muzzle or rail:<name>.")
+    mc["whileMounted"] = _opt_enum(v, "whileMounted", p + ".whileMounted", COVER_STATES, "hide")
+    return mc
+
+
 def _node(v, p, file_size=None):
     _obj(v, p)
     n = {"name": _req_text(v, "name", p + ".name")}
@@ -1183,6 +1501,11 @@ def _node(v, p, file_size=None):
         n["primitive"] = _enum(v["primitive"], p + ".primitive", PRIMITIVES)
         if n["mesh"] is not None:
             raise Mistake(p + ".primitive", "a node has a mesh or a primitive, not both.")
+    n["gamePart"] = None
+    if v.get("gamePart") is not None:
+        if n["mesh"] is not None or n["primitive"] is not None:
+            raise Mistake(p + ".gamePart", "a node draws a mesh of its own, a primitive, or a game part, only one.")
+        n["gamePart"] = _game_part(v["gamePart"], p + ".gamePart")
     if (n["mesh"] is not None or n["primitive"] is not None) and not n["materials"] and v.get("materials") is None:
         raise Mistake(p + ".materials", "is required with a mesh or a primitive.")
     n["castShadows"] = _opt_bool(v, "castShadows", p + ".castShadows", False)
@@ -1201,6 +1524,9 @@ def _node(v, p, file_size=None):
         n["scope"] = _scope(v["scope"], p + ".scope", file_size)
     if v.get("mount") is not None:
         n["mount"] = _mount(v["mount"], p + ".mount")
+    n["mountCover"] = None
+    if v.get("mountCover") is not None:
+        n["mountCover"] = _mount_cover(v["mountCover"], p + ".mountCover")
     return n
 
 
@@ -1745,28 +2071,57 @@ def safe_path(s):
 
 # ---------------------------------------------------------------------------------------------- material rules
 def material_plan(has_base=False, has_normal=False, has_packed=False, has_emission_map=False, emission=(0, 0, 0),
-                  cutout=0.0, two_sided=False, blend="opaque"):
+                  cutout=0.0, two_sided=False, blend="opaque", lit=False, vertex_colors=0.0, decal=None, particle=None):
     """what ModItems.GameMaterial makes of a material record (src\\Items\\Backend\\MaterialRules.cs, the same rules):
-    {"shader", "keywords", "queue", "renderType", "flatNormal", "madePacked", "droppedEmission", "floats"}. The floats
-    are the ones the rules decide; the opaque ones are set from the game's own materials first."""
+    {"shader", "keywords", "queue", "renderType", "flatNormal", "madePacked", "droppedEmission", "roughMetalVector", "floats"}. The floats
+    are the ones the rules decide; the opaque ones are set from the game's own materials first. Format 9: lit (with blend
+    transparent), vertex_colors, decal (a draw order or None), and particle (None or {"flipbookBlending", "cameraFade"}).
+    roughMetalVector: a lit decal reads no packed map, so _OccRoughMetal is (1, roughness, metal) of its own values."""
+    emits = any(e > 0 for e in list(emission)[:3])
+    cull = 0 if two_sided else 2
+    if particle is not None:
+        add, see, cut = blend == "additive", blend != "opaque", cutout > 0
+        fade = particle.get("cameraFade")
+        flip = bool(particle.get("flipbookBlending"))
+        kw = (["_ALPHATEST_ON"] if cut else []) + (["_EMISSION"] if emits else []) + (["_FADING_ON"] if fade else []) \
+            + (["_FLIPBOOKBLENDING_ON"] if flip else []) + (["_SURFACE_TYPE_TRANSPARENT"] if see else [])
+        floats = {"_Surface": 1 if see else 0, "_Blend": 2 if add else 0, "_SrcBlend": 5 if see else 1,
+                  "_DstBlend": 0 if not see else 1 if add else 10, "_SrcBlendAlpha": 1, "_DstBlendAlpha": 0 if not see else 1 if add else 10,
+                  "_ZWrite": 0 if see else 1, "_AlphaClip": 1 if cut else 0, "_Cutoff": cutout if cut else 0.5, "_Cull": cull,
+                  "_ColorMode": 0, "_CameraFadingEnabled": 1 if fade else 0, "_SoftParticlesEnabled": 0, "_DistortionEnabled": 0,
+                  "_FlipbookBlending": 1 if flip else 0}
+        if fade:
+            floats["_CameraNearFadeDistance"], floats["_CameraFarFadeDistance"] = fade[0], fade[1]
+        return {"shader": "particle", "keywords": kw, "queue": 3000 if see else 2450 if cut else 2000,
+                "renderType": "Transparent" if see else "TransparentCutout" if cut else "Opaque",
+                "flatNormal": False, "madePacked": False, "droppedEmission": False, "roughMetalVector": False, "floats": floats}
+    if blend == "transparent" and lit:
+        # glass keeps its shine where it is clear (premultiplied), a decal adds nothing there (plain alpha blending)
+        kw = ["_BASEALPHAMODE_ALPHAROUGH", "_SURFACE_TYPE_TRANSPARENT"] if decal is not None else \
+            ["_ALPHAPREMULTIPLY_ON", "_BASEALPHAMODE_PBRMAP", "_NORMALMAP", "_SURFACE_TYPE_TRANSPARENT"]
+        return {"shader": "standard", "keywords": kw,
+                "queue": 2460 + decal if decal is not None else 3000, "renderType": "Transparent",
+                "flatNormal": not has_normal, "madePacked": not has_packed, "droppedEmission": emits, "roughMetalVector": decal is not None,
+                "floats": {"_BASEALPHAMODE": 2, "_Surface": 1, "_SrcBlend": 5 if decal is not None else 1, "_DstBlend": 10, "_SrcBlendAlpha": 1, "_DstBlendAlpha": 10,
+                           "_ZWrite": 0, "_Cull": cull, "_EMISSION": 0, "_AlphaClip": 0, "_VertexColorStrength": vertex_colors}}
     if blend in ("transparent", "additive"):
         add = blend == "additive"
-        return {"shader": "glow", "keywords": ["_SURFACE_TYPE_TRANSPARENT"], "queue": 3000, "renderType": "Transparent",
-                "flatNormal": False, "madePacked": False, "droppedEmission": False,
+        return {"shader": "glow", "keywords": ["_SURFACE_TYPE_TRANSPARENT"], "queue": 2460 + decal if decal is not None else 3000,
+                "renderType": "Transparent", "flatNormal": False, "madePacked": False, "droppedEmission": False, "roughMetalVector": False,
                 "floats": {"_Surface": 1, "_Blend": 2 if add else 0, "_SrcBlend": 5, "_DstBlend": 1 if add else 10, "_SrcBlendAlpha": 1,
-                           "_DstBlendAlpha": 1 if add else 10, "_ZWrite": 0, "_AlphaClip": 0, "_Cull": 0 if two_sided else 2,
+                           "_DstBlendAlpha": 1 if add else 10, "_ZWrite": 0, "_AlphaClip": 0, "_Cull": cull,
                            "_ColorMode": 0, "_CameraFadingEnabled": 0, "_SoftParticlesEnabled": 0, "_DistortionEnabled": 0, "_FlipbookBlending": 0}}
-    emissive = any(e > 0 for e in list(emission)[:3])
+    emissive = emits
     cut = cutout > 0
     dropped = cut and emissive
     if dropped:
         emissive = False
     kw = (["_ALPHATEST_ON"] if cut else []) + ["_BASEALPHAMODE_PBRMAP"] + (["_EMISSION"] if emissive else []) + ["_NORMALMAP"]
-    floats = {"_BASEALPHAMODE": 2, "_Cull": 0 if two_sided else 2, "_EMISSION": 1 if emissive else 0, "_EmissionIntensity": 1 if emissive else 0,
+    floats = {"_BASEALPHAMODE": 2, "_Cull": cull, "_EMISSION": 1 if emissive else 0, "_EmissionIntensity": 1 if emissive else 0,
               "_AlphaClip": 1 if cut else 0, "_AlphaToMask": 1 if cut else 0, "_QueueControl": 1 if cut else -1,
-              "_Cutoff": cutout if cut else 0.5, "_ZWrite": 1}
+              "_Cutoff": cutout if cut else 0.5, "_ZWrite": 1, "_VertexColorStrength": vertex_colors}
     return {"shader": "standard", "keywords": kw, "queue": 2450 if cut else 2000, "renderType": "TransparentCutout" if cut else "Opaque",
-            "flatNormal": not has_normal, "madePacked": not has_packed, "droppedEmission": dropped, "floats": floats}
+            "flatNormal": not has_normal, "madePacked": not has_packed, "droppedEmission": dropped, "roughMetalVector": False, "floats": floats}
 
 
 # ---------------------------------------------------------------------------------------------- folders
@@ -1797,6 +2152,10 @@ def main(argv):
     print("format %d: %d item(s) read, %d skipped" % (d["version"], len(d["items"]), len(d["skipped"])))
     for key, why in d["skipped"]:
         print("  skipped %s: %s" % (key, why))
+    if d["skins"] or d["skippedSkins"]:
+        print("%d skin(s) read, %d skipped" % (len(d["skins"]), len(d["skippedSkins"])))
+    for key, why in d["skippedSkins"]:
+        print("  skipped skin %s: %s" % (key, why))
     for w in d["warnings"]:
         print("  warning: " + w)
     return 0

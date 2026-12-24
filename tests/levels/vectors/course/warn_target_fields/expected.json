@@ -1,0 +1,16 @@
+{
+ "error": null,
+ "levels": [
+  "Fields"
+ ],
+ "skipped": [],
+ "warnings": [
+  "Fields: spawns[0].motion: is only for the type animated, so it is ignored.",
+  "Fields: spawns[0].on: is only for the type animated, so it is ignored.",
+  "Fields: spawns[0].send: is only for the type steel and plinth, so it is ignored.",
+  "Fields: spawns[0].sendOff: is only for the type plinth, so it is ignored.",
+  "Fields: spawns[1].sendOff: is only for the type plinth, so it is ignored.",
+  "Fields: spawns[1].rides: is only for the type paper, noShoot, and animated, so it is ignored.",
+  "Fields: spawns[2].starts: a course target is placed when the course is built, so it does not wait for a signal."
+ ]
+}

@@ -11,13 +11,15 @@ Three steps, all on data read from the mod's bundles:
 - choose: a template and a caliber and magazine fit for each, from tubekit_py.tables. Each choice is recorded. A
   recipe item or the recipe's choices file overrides it, and a second run keeps what the author wrote there.
 - write: the item. The look as for a prop, the parts bound by role, the points, the numbers the format has. The
-  first game's hold point gives the place of the gun's main grip, and nothing else."""
+  first game's hold point gives the place and turn of the gun's main grip, and nothing else. A hold point that puts
+  the hand ahead of a handgun's magazine gives the turn only: the hand then sits on the magazine's line."""
 import json
 import math
 import os
 import re
 
 from . import items as I, sheet as SH, tables, witness as WH
+from .unity import audio as AU
 from .unity import math as umath
 from .unity import meshes as MS
 
@@ -47,6 +49,26 @@ AXIS_FIELDS = {
     "ClosedBoltWeapon": {"trigger": "TriggerAxis", "selector": "FireSelector_Axis"},
     "OpenBoltReceiver": {"selector": "FireSelector_Axis"},
 }
+
+# how the first game moves each part a class binds (Unity's own frames, read from the first game's guns): (the field of
+# its interp style, 0 a move along an axis of the part's parent and 1 a turn about it, the field of its axis, 0 x, 1 y,
+# 2 z, or the axis itself for a class that always uses one, then each position of the role, as the item package names
+# them, to the field of its value). The first game sets the part's local place or turn to the value itself, not an
+# offset, and its own guns are modeled at the value of their rest. A selector's values are its modes' SelectorPosition
+MOTION_FIELDS = {
+    "Handgun": {"trigger": ("TriggerInterp", "TriggerAxis", {"rest": "TriggerUnheld", "pulled": "TriggerHeld"}),
+                "hammer": ("Hammer_Interp", "HammerAxis", {"down": "HammerForward", "back": "HammerRearward"}),
+                "safety": ("Safety_Interp", "SafetyAxis", {"fire": "SafetyOff", "safe": "SafetyOn"}),
+                "slideStop": ("SlideReleaseInterp", "SlideReleaseAxis", {"down": "SlideReleaseDown", "up": "SlideReleaseUp"}),
+                "magazineCatch": ("MagReleaseInterp", "MagReleaseAxis", {"rest": "MagReleaseUnpressed", "pressed": "MagReleasePressed"}),
+                "selector": ("FireSelectorInterpStyle", "FireSelectorAxis", "FireSelectorModes")},
+    "ClosedBoltWeapon": {"trigger": ("TriggerInterpStyle", "TriggerAxis", {"rest": "Trigger_ForwardValue", "pulled": "Trigger_RearwardValue"}),
+                         "selector": ("FireSelector_InterpStyle", "FireSelector_Axis", "FireSelector_Modes")},
+    "OpenBoltReceiver": {"trigger": ("TriggerInterpStyle", 0, {"rest": "Trigger_ForwardValue", "pulled": "Trigger_RearwardValue"}),
+                         "selector": ("FireSelector_InterpStyle", "FireSelector_Axis", "FireSelector_Modes")},
+}
+# the item package's limits of a part's own motion (itempkg.MAX_MOTION_TURN and MAX_MOTION_MOVE)
+MOTION_LIMITS = {"rotation": 360.0, "linear": 0.5}
 
 # where a class keeps the forward and rear stops of its slide or bolt
 TRAVEL = {"Handgun": ("Point_Slide_Forward", "Point_Slide_Rear"), "ClosedBoltWeapon": ("Point_Bolt_Forward", "Point_Bolt_Rear"),
@@ -128,19 +150,68 @@ def _fmt_mm(p):
     return "(" + ", ".join(f"{x * 1000:.1f}" for x in p) + ") mm"
 
 
-def _circle_radius(pts):
-    """the radius of the circle through three points of a plane, or None when they lie on a line (within 0.5 mm)"""
-    (ax, ay), (bx, by), (cx, cy) = pts
-    d = 2 * (ax * (by - cy) + bx * (cy - ay) + cx * (ay - by))
-    ab = ((ax - bx) ** 2 + (ay - by) ** 2) ** 0.5
-    bc = ((bx - cx) ** 2 + (by - cy) ** 2) ** 0.5
-    ca = ((cx - ax) ** 2 + (cy - ay) ** 2) ** 0.5
-    if abs(d) < 1e-12:
+# a stack's curve: the radii a magazine can have, and how far the rounds must bow before a curve counts
+CURVE_RADII = (0.03, 3.0)
+CURVE_MIN_BOW = 0.001
+
+
+def _line_fit(pts):
+    """(middle, unit direction, residuals) of the straight line that fits points of a plane best: each residual is a
+    point's signed distance from the line"""
+    n = len(pts)
+    mx, my = sum(p[0] for p in pts) / n, sum(p[1] for p in pts) / n
+    sxx = sum((p[0] - mx) ** 2 for p in pts)
+    syy = sum((p[1] - my) ** 2 for p in pts)
+    sxy = sum((p[0] - mx) * (p[1] - my) for p in pts)
+    a = 0.5 * math.atan2(2 * sxy, sxx - syy)
+    d = (math.cos(a), math.sin(a))
+    return (mx, my), d, [-(p[0] - mx) * d[1] + (p[1] - my) * d[0] for p in pts]
+
+
+def _circle_fit(pts):
+    """(center, radius, residuals) of the circle that fits points of a plane best (least squares on the circle's
+    equation), or None when they give no circle"""
+    n = len(pts)
+    mx, my = sum(p[0] for p in pts) / n, sum(p[1] for p in pts) / n
+    u = [(p[0] - mx, p[1] - my) for p in pts]
+    suu = sum(a * a for a, _ in u)
+    svv = sum(b * b for _, b in u)
+    suv = sum(a * b for a, b in u)
+    r1 = sum(a * (a * a + b * b) for a, b in u) / 2
+    r2 = sum(b * (a * a + b * b) for a, b in u) / 2
+    det = suu * svv - suv * suv
+    if abs(det) < 1e-18:
         return None
-    r = ab * bc * ca / abs(d)
-    # the middle point's distance from the line through the other two
-    dev = abs(d) / 2 / max(ca, 1e-9)
-    return None if dev < 0.0005 else r
+    uc, vc = (r1 * svv - r2 * suv) / det, (r2 * suu - r1 * suv) / det
+    r = math.sqrt(uc * uc + vc * vc + (suu + svv) / n)
+    c = (uc + mx, vc + my)
+    return c, r, [math.hypot(p[0] - c[0], p[1] - c[1]) - r for p in pts]
+
+
+def _rms(v):
+    return math.sqrt(sum(x * x for x in v) / len(v)) if v else 0.0
+
+
+def _stack_curve(pts):
+    """the radius of a curved stack from all its display rounds' case heads (y, z in the magazine's frame), or None for
+    a straight one. A curve counts only with four rounds or more, when the rounds bow to one side by at least 1 mm and
+    by three times their scatter about the circle, the circle fits them at least twice as well as a line, and its
+    radius is one a magazine can have. Three points cannot tell a curve from a hand-placed wobble"""
+    if len(pts) < 4:
+        return None
+    _, _, lres = _line_fit(pts)
+    got = _circle_fit(pts)
+    if got is None:
+        return None
+    _, r, cres = got
+    chord = math.dist(pts[0], pts[-1])
+    if not (CURVE_RADII[0] <= r <= CURVE_RADII[1]) or chord >= 2 * r:
+        return None
+    bow = r - math.sqrt(r * r - chord * chord / 4)
+    scatter = _rms(cres)
+    if bow < max(CURVE_MIN_BOW, 3 * scatter) or scatter > 0.5 * _rms(lres):
+        return None
+    return r
 
 
 def _from_to(a, b):
@@ -324,6 +395,114 @@ def _words_prefix(names):
     return " ".join(out)
 
 
+# how far a seated magazine's cross-section is grown, each way, when the gun's geometry around it is measured
+WELL_GROW = 0.004
+# a triangle is split until its longest edge is this short, so a large face counts only where it is around the magazine
+WELL_STEP = 0.004
+# the well's path is measured only when it runs within this many degrees of the seated magazine's own up: a magazine
+# that goes in sideways, from above, or rocks in (a first-game eject point close to the mount) keeps the first game's
+WELL_LEAN = 15.0
+
+
+def _well_reach(tris, d, cross):
+    """how far the gun's geometry reaches below the seat along the well's path, in meters, taken over what surrounds the
+    magazine: tris are triangles in the well's frame (the seated magazine's), d the path's direction there (from the
+    path's start to the seat), cross the seated magazine's cross-section (x from, x to, z from, z to), grown. A face is
+    split until it is small, and only its corners inside the cross-section count. 0 when nothing is below the seat"""
+    best = 0.0
+    x0, x1, z0, z1 = cross
+
+    def inside(p):
+        return x0 <= p[0] <= x1 and z0 <= p[2] <= z1
+
+    def walk(a, b, c, depth):
+        nonlocal best
+        if max(a[0], b[0], c[0]) < x0 or min(a[0], b[0], c[0]) > x1 or max(a[2], b[2], c[2]) < z0 or min(a[2], b[2], c[2]) > z1:
+            return
+        if min(sum(p[i] * d[i] for i in range(3)) for p in (a, b, c)) > -best:
+            return                                  # nowhere on it is deeper than what was found
+        edge = max(math.dist(a, b), math.dist(b, c), math.dist(c, a))
+        if edge <= WELL_STEP or depth >= 8:
+            for p in (a, b, c):
+                if inside(p):
+                    best = max(best, -sum(p[i] * d[i] for i in range(3)))
+            return
+        ab, bc, ca = [[(u[i] + v[i]) / 2 for i in range(3)] for u, v in ((a, b), (b, c), (c, a))]
+        for tri in ((a, ab, ca), (ab, b, bc), (ca, bc, c), (ab, bc, ca)):
+            walk(*tri, depth + 1)
+    for tri in tris:
+        walk(*tri, 0)
+    return best
+
+
+def _box_tris(lo, hi, m):
+    """the 12 triangles of a box from lo to hi in an object's frame, placed by the matrix m"""
+    c = [umath.point(m, (x, y, z)) for x in (lo[0], hi[0]) for y in (lo[1], hi[1]) for z in (lo[2], hi[2])]
+    faces = [(0, 1, 3, 2), (4, 6, 7, 5), (0, 4, 5, 1), (2, 3, 7, 6), (0, 2, 6, 4), (1, 5, 7, 3)]
+    out = []
+    for a, b, cc, dd in faces:
+        out += [(c[a], c[b], c[cc]), (c[a], c[cc], c[dd])]
+    return out
+
+
+def _gun_tris(lv, cache, root, frame):
+    """the triangles of a gun's solid geometry in another frame (frame: root's space -> that frame): its drawn meshes,
+    its mesh colliders, and its box, sphere, and capsule colliders as boxes. Trigger colliders are no geometry"""
+    out = []
+    for g in lv.walk(root):
+        if not lv.active(g, upto=root):
+            continue
+        m = umath.mul(frame, lv.relative(g, root))
+        meshes = []
+        mr, mf = lv.component(g, "MeshRenderer"), lv.component(g, "MeshFilter")
+        if mr is not None and mf is not None and lv.tt(mr).get("m_Enabled", 1):
+            meshes.append(lv.tt(mf).get("m_Mesh"))
+        for o in lv.components(g):
+            name = o.type.name
+            if name not in ("BoxCollider", "SphereCollider", "CapsuleCollider", "MeshCollider"):
+                continue
+            f = lv.tt(o)
+            if f.get("m_IsTrigger") or not f.get("m_Enabled", 1):
+                continue
+            if name == "MeshCollider":
+                meshes.append(f.get("m_Mesh"))
+                continue
+            cen = f.get("m_Center") or {"x": 0, "y": 0, "z": 0}
+            cen = (cen["x"], cen["y"], cen["z"])
+            if name == "BoxCollider":
+                s = f.get("m_Size") or {"x": 0, "y": 0, "z": 0}
+                half = (s["x"] / 2, s["y"] / 2, s["z"] / 2)
+            else:
+                r = float(f.get("m_Radius") or 0)
+                half = [r, r, r]
+                if name == "CapsuleCollider":
+                    half[int(f.get("m_Direction", 1)) % 3] = max(r, float(f.get("m_Height") or 0) / 2)
+            out += _box_tris([cen[i] - half[i] for i in range(3)], [cen[i] + half[i] for i in range(3)], m)
+        for pp in meshes:
+            mo = lv.res(pp) if isinstance(pp, dict) else None
+            if mo is None:
+                continue
+            try:
+                md = MS.extract(cache, mo)
+            except Exception:
+                continue
+            pts = [umath.point(m, v) for v in md.pos]
+            for lst in md.subs:
+                for i in range(0, len(lst) - 2, 3):
+                    out.append((pts[lst[i]], pts[lst[i + 1]], pts[lst[i + 2]]))
+    return out
+
+
+def _down_deg(q):
+    """how far a turn points its forward (+z) down from the bore, in degrees"""
+    f = umath.quat_rotate(umath.normalize(q), (0.0, 0.0, 1.0))
+    return math.degrees(math.atan2(-f[1], f[2]))
+
+
+def _box_corners(lo, hi):
+    return [(x, y, z) for x in (lo[0], hi[0]) for y in (lo[1], hi[1]) for z in (lo[2], hi[2])]
+
+
 # ----------------------------------------------------------------------------------------------------- recognize
 def recognize(lv, root, cache, wrapper=None):
     """what a first-game round, magazine, or gun is: a dict with "kind" (round, magazine, or gun), or None"""
@@ -339,7 +518,7 @@ def recognize(lv, root, cache, wrapper=None):
     if f is None:
         c, mb, f = _script(lv, root, "RecoilProfile")
     if f is not None:
-        return _gun_info(lv, root, c, f, wrapper)
+        return _gun_info(lv, root, c, f, wrapper, mb)
     return None
 
 
@@ -379,7 +558,7 @@ def _magazine_info(lv, root, cls, f):
                 capacity=cap if isinstance(cap, int) and cap > 0 else None, display=disp, follower=follower)
 
 
-def _gun_info(lv, root, cls, f, wrapper):
+def _gun_info(lv, root, cls, f, wrapper, mb=None):
     w = wrapper or {}
     fam = tables.FIRST_GUN_CLASSES.get(cls)
     info = dict(kind="gun", cls=cls, family=fam[0] if fam else None, action=fam[1] if fam else
@@ -388,7 +567,14 @@ def _gun_info(lv, root, cls, f, wrapper):
                 familyNumber=f.get("MagazineType"),
                 familyName=tables.FIRST_MAGAZINES.get(f.get("MagazineType"), (None, None))[0],
                 size=tables.FIRST_SIZES.get(w.get("TagFirearmSize")), modes=[], parts=[], points={}, travel=None,
-                mounts=[], notConverted=None)
+                mounts=[], notConverted=None, audio=None)
+    # its audio set (FVRFirearmAudioSet): the object and its fields, its clips resolved from its own file. "missing"
+    # when it names one in a file the mod does not hold, such as the first game's own
+    pp = f.get("AudioClipSet")
+    if isinstance(pp, dict) and pp.get("m_PathID"):
+        ao = lv.res(pp, mb.assets_file if mb is not None else None)
+        af = lv.fields(ao) if ao is not None else None
+        info["audio"] = dict(obj=ao, fields=af) if af else "missing"
     if fam is None:
         info["notConverted"] = (f"It is {info['action']} ({cls}), and the game has no gun of that action that TubeKit "
                                 "builds on.")
@@ -461,6 +647,83 @@ def _gun_info(lv, root, cls, f, wrapper):
             continue
         info["mounts"].append(dict(go=g, type=mf.get("Type"), front=_ref(lv, mf, "Point_Front"), rear=_ref(lv, mf, "Point_Rear")))
     return info
+
+
+# ----------------------------------------------------------------------------------------------------- part motions
+def first_motion(f, spec, cls):
+    """(interp, axis, {position: value}) of a first-game part from its gun's fields, or why there is none, as text"""
+    interp_field, axis_field, vals = spec
+    interp = f.get(interp_field)
+    axis = axis_field if isinstance(axis_field, int) else f.get(axis_field)
+    if interp not in (0, 1) or axis not in (0, 1, 2):
+        return f"the first game's {cls} does not say how it moves it"
+    if isinstance(vals, str):
+        names = tables.FIRE_MODES.get(cls, {})
+        values = {}
+        for mode in f.get(vals) or []:
+            n = names.get(mode.get("ModeType")) if isinstance(mode, dict) else None
+            v = mode.get("SelectorPosition") if isinstance(mode, dict) else None
+            if n and isinstance(v, (int, float)) and n not in values:
+                values[n] = float(v)
+    else:
+        values = {k: float(f[v]) for k, v in vals.items() if isinstance(f.get(v), (int, float))}
+    if len(values) < 2 or max(values.values()) - min(values.values()) < (1e-5 if interp == 0 else 0.01):
+        return f"the first game gives it no motion"
+    return interp, axis, values
+
+
+def _qrot(q, v):
+    """a vector turned by a quaternion [x, y, z, w]"""
+    x, y, z, w = q
+    tx, ty, tz = 2 * (y * v[2] - z * v[1]), 2 * (z * v[0] - x * v[2]), 2 * (x * v[1] - y * v[0])
+    return [v[0] + w * tx + (y * tz - z * ty), v[1] + w * ty + (z * tx - x * tz), v[2] + w * tz + (x * ty - y * tx)]
+
+
+def motion_in_own_frame(interp, axis, values, pos, rot):
+    """the item package's part motion ({"type", "axis", "at"}) for a first-game part modeled at pos and rot (its local
+    place and turn), or why it cannot be one, as text. The first game sets the part's local place along its parent's
+    axis, or its local turn about it, to each value. The package's motion turns or moves the node about or along an axis
+    of its own, by values from its modeled pose. So the parent's axis must be one of the node's own axes, and each value
+    is measured from the modeled pose: its turn about the axis when it is modeled turned about that axis alone, else the
+    first game's rest (its own guns are modeled at their rest)"""
+    rot = umath.normalize(rot)
+    e = [0.0, 0.0, 0.0]
+    e[axis] = 1.0
+    inv = [-rot[0], -rot[1], -rot[2], rot[3]]
+    own = _qrot(inv, e)                       # the parent's axis in the node's own frame
+    k = max(range(3), key=lambda i: abs(own[i]))
+    if abs(own[k]) < math.cos(math.radians(1.0)):
+        return (f"the first game {'turns it about' if interp else 'moves it along'} its parent's {'xyz'[axis]} axis, which is "
+                "none of its own axes")
+    sign = 1.0 if own[k] > 0 else -1.0
+    if interp == 0:
+        base = pos[axis]
+    else:
+        # the modeled turn about the parent's axis, when the node is turned about that axis alone
+        ang = 2 * math.degrees(math.atan2(rot[axis], rot[3]))
+        alone = all(abs(rot[i]) < 0.005 for i in range(3) if i != axis)
+        rest = values.get("rest", values.get("down", values.get("fire", values.get("safe", next(iter(values.values()))))))
+        base = ang if alone else rest
+    typ = "rotation" if interp else "linear"
+    at = {}
+    for n, v in values.items():
+        d = v - base
+        if interp:
+            d = (d + 180.0) % 360.0 - 180.0 if abs(d) > 180.0 else d
+        x = round(sign * d, 5 if interp == 0 else 3)
+        if abs(x) > MOTION_LIMITS[typ]:
+            return f"the first game {'turns' if interp else 'moves'} it further than a part's motion may"
+        at[n] = 0.0 if x == 0 else x
+    return {"type": typ, "axis": "xyz"[k], "at": at}
+
+
+def motion_words(m):
+    """a part motion in words, such as: turns about its own x, fire 0 and safe 22 degrees"""
+    unit = "degrees" if m["type"] == "rotation" else "mm"
+    vals = [(n, v if m["type"] == "rotation" else v * 1000.0) for n, v in m["at"].items()]
+    parts = [f"{n} {v:g}" for n, v in vals]
+    said = parts[0] if len(parts) == 1 else ", ".join(parts[:-1]) + (", and " if len(parts) > 2 else " and ") + parts[-1]
+    return f"{'turns about' if m['type'] == 'rotation' else 'moves along'} its own {m['axis']}, {said} {unit}"
 
 
 # ----------------------------------------------------------------------------------------------------- choices
@@ -537,6 +800,8 @@ class Plan:
         self.sheets = {}           # template ID -> its sheet, or None
         self.wanted = []           # templates whose sheet would line a model up better
         self.geo = {}              # first-game family number -> how its magazines sit in its gun's template
+        self.replacements = []     # sound replacements of converted guns' own sounds, for sounds.json
+        self.sound_files = {}      # a clip's key -> its file in the package's sounds folder
 
     def peek(self, tid):
         """the sheet of a game item when the sheets folder has it, without asking for it when it does not"""
@@ -882,6 +1147,26 @@ class Plan:
             return "own:" + I.item_id(res["own"]["id"])
         return res.get("game")
 
+    @staticmethod
+    def item_id_of(e):
+        """the package ID an entry's item gets, as Writer.base makes it"""
+        return I.item_id(e["spec"].get("id") or e["wrapper"].get("ItemID") or e["lv"].gos[e["root"]]["m_Name"])
+
+    def sounds_doc(self, ids=None):
+        """sounds.json of the converted guns' own sounds, or None when none came over. ids: a package ID -> the ID it
+        was renamed to (a duplicate)"""
+        if not self.replacements:
+            return None
+        ids = ids or {}
+        reps = []
+        for r in self.replacements:
+            r = dict(r)
+            r["items"] = ["own:" + ids.get(x, x) for x in r["items"]]
+            reps.append(r)
+        return {"format": "tubekit.sounds", "version": 1, "producer": "tubekit_py",
+                "note": "Sounds of the converted guns, each kept to its gun and its magazines. Written by TubeKit's converter.",
+                "replace": reps}
+
     # ------------------------------------------------------------------ writing
     def item(self, spec, lv, root, wrapper, notes):
         """(item dict, None) or (None, why) for a round, magazine, or gun"""
@@ -1201,8 +1486,16 @@ class Writer:
             m["stack"] = stack
         it["magazine"] = m
         n = len(info["display"])
-        self.summary["stack"] = (f"{n} display round{'s' if n != 1 else ''} in the model: visibleRounds {m.get('visibleRounds', 0)}"
-                                 + (", the stack's top at the topmost, centered between the columns" if stack else ""))
+        shape_words = ""
+        if stack:
+            two = self.plan.columns(self.e) == "two columns"
+            curve = stack.get("curveRadius")
+            shape_words = (f", {'curved' if curve else 'straight'} in {'two columns' if two else 'one column'}"
+                           + (f" of {curve * 1000:.0f} mm radius" if curve else "")
+                           + (f", {stack['spacing'] * 1000:.2f} mm a round" if stack.get("spacing") else "")
+                           + ", the top at the topmost round" + (", centered between the columns" if two else ""))
+        self.summary["stack"] = (f"{n} display round{'s' if n != 1 else ''} in the model: visibleRounds "
+                                 f"{m.get('visibleRounds', 0)}{shape_words}")
         self.check("the rounds drawn sit inside the model, the top one where the model shows it, and the follower rides "
                    "under them")
         self.check("the magazine's root is the first game's: it sits on the gun's well point as in the first game")
@@ -1287,19 +1580,26 @@ class Writer:
         xs = [r[0][0] for r in rounds]
         top = [(max(xs) + min(xs)) / 2.0] + list(rounds[0][0][1:])
         st = {"top": {"pos": r5(top), "rot": r5(rounds[0][1], 6)}}
+        two = any(x > 0.001 for x in xs) and any(x < -0.001 for x in xs)
+        r = _stack_curve([(x[0][1], x[0][2]) for x in rounds]) if len(rounds) >= 3 else None
         if len(rounds) >= 2:
-            # the distance from one round to the next, as the game counts it (in two columns, across the zigzag)
-            a, b = rounds[0][0], rounds[1][0]
-            st["spacing"] = round(max(1e-4, _dist_mm(a, b) / 1000.0), 5)
+            # the distance from one round to the next, as the game counts it, from all the rounds: in two columns the
+            # mean step across the zigzag, in one the run from the top round to the bottom one (along the curve when
+            # it curves) over the steps between them, so a hand-placed wobble evens out
+            n = len(rounds) - 1
+            if two:
+                d = sum(_dist_mm(rounds[k][0], rounds[k + 1][0]) for k in range(n)) / n / 1000.0
+            else:
+                chord = _dist_mm(rounds[0][0], rounds[-1][0]) / 1000.0
+                d = (2 * r * math.asin(min(1.0, chord / (2 * r))) if r else chord) / n
+            st["spacing"] = round(max(1e-4, d), 5)
             rel = _qmul(_qinv(rounds[0][1]), rounds[1][1])
             if abs(rel[3]) < 0.99995:
                 st["perRound"] = {"rot": r5(rel, 6)}
         if len(rounds) >= 3:
-            r = _circle_radius([(x[0][1], x[0][2]) for x in rounds[:3]])
             st["straight"] = 0.0
+        if len(rounds) >= 2:
             st["curveRadius"] = round(r, 4) if r else None
-        elif len(rounds) == 2:
-            st["curveRadius"] = None
         sh = self.plan.sheet(self.e["choice"]["template"])
         mg = (sh or {}).get("magazine") or {}
         col = _template_column(((mg.get("stacks") or [[]])[0]))
@@ -1410,7 +1710,11 @@ class Writer:
                 if role not in ACTION_ROLES:
                     # the first game turns a part about its own transform, which is this node's origin
                     b["pivot"] = True
-                    self.axis_check(role, g, node_of[g])
+                    motion = self.part_motion(role, g, node_of[g])
+                    if motion is not None:
+                        b["motion"] = motion
+                    else:
+                        self.axis_check(role, g, node_of[g])
                 parts.append(b)
                 self.summary["bound"].append(f"{role}: {node_of[g]} (the first game's {field})")
         f["parts"] = parts
@@ -1455,19 +1759,43 @@ class Writer:
         grip_mode = said.get("mainGrip") or "converted"
         if "hold" in pg and pg["hold"] in node_of:
             m = lv.relative(pg["hold"], root)
+            how = "the first game's hold point as it is"
             if grip_mode == "copied":
                 p, q, _ = _place(m)
             else:
                 cls = "handgun" if hand else "long"
                 c = tables.GRIP_FROM_FIRST_GAME[cls]
                 p, q, _ = _place(umath.mul(m, umath.trs(c["pos"], c["rot"], (1, 1, 1))))
+                how = "the first game's hold point moved by a fixed step measured on guns both games have"
+                on = self.grip_on_magazine(pg) if hand and info["family"] == "handgun" and "well" in pts else None
+                if on is not None and p[2] - on[2] > tables.GRIP_ON_MAGAZINE["slack"]:
+                    head = on[3]
+                    self.note(f"the grip: the first game's hold point puts the hand {(p[2] - head[2]) * 1000:.0f} mm "
+                              f"{'ahead of' if p[2] >= head[2] else 'behind'} the chambered round's case head, "
+                              f"{(p[2] - on[2]) * 1000:.0f} mm ahead of the magazine, where no hand holds a handgun. The "
+                              f"hand is placed on the magazine's line instead, {(head[1] - on[1]) * 1000:.0f} mm under "
+                              f"the case head and {(head[2] - on[2]) * 1000:.0f} mm behind it")
+                    p = r5(on[:3])
+                    how = ("on the magazine's line under the chamber, since the hold point put the hand ahead of the "
+                           "magazine")
+                if hand:
+                    # the game's handguns hold within a few degrees of each other, the first game's hold points
+                    # spread far wider: a handgun points in the hand as its template does
+                    was = _down_deg(q)
+                    q, sheet = self.template_grip_turn(tid)
+                    self.note(f"the grip's turn: {_down_deg(q):.1f} degrees down from the bore, "
+                              + ("as the template's sheet has it, so the gun points as the template does in the hand"
+                                 if sheet else "as the game's handguns hold. The template's sheet gives its own")
+                              + f". The first game's hold point gave {was:.1f}")
+                    how += (". It turns as the template's grip does, so the gun points as the template does in the hand"
+                            if sheet else f". It turns {tables.HANDGUN_GRIP_TURN:.0f} degrees down from the bore, as the "
+                            "game's handguns hold")
             pts["mainGrip"] = self.point_node(nodes, "MainGrip", p, q)
             gs = self.plan.sheets.get(tid)
             if al and gs and "mainGrip" in gs["points"]:
                 al["distances"]["grip"] = _dist_mm(p, gs["points"]["mainGrip"]["pos"])
-            self.check("held at its grip: the hand sits on the grip, and the gun points where the hand points"
-                       + (". The grip point is the first game's hold point moved by a fixed step measured on guns both "
-                          "games have" if grip_mode == "converted" else ". The grip point is the first game's hold point as it is"))
+            self.check("held at its grip: the hand sits on the grip, and the gun points where the hand points. The grip "
+                       "point is " + how)
         else:
             self.note("it has no first-game hold point: the hand holds it at the template's grip")
         if not hand and "foregrip" in pg and pg["foregrip"] in node_of:
@@ -1499,25 +1827,37 @@ class Writer:
             f["calibers"] = [Plan.ref_of(cal)]
         if fit is not None and (fit.get("own") or (row and fit.get("game") != row["fit"])):
             f["fits"] = [Plan.ref_of(fit)]
-        # the shot sound: a template of another caliber sounds like its own caliber
+        # the shot sound: the gun's own from the first game, else a template of another caliber sounds like its own
+        # caliber. A choices file of an earlier run names the gun that run chose (or null for the template's): with the
+        # gun's own shot, that is no choice of the author's. The recipe's own "shotSoundFrom" always is
         want = (cal or {}).get("game") or ((cal or {}).get("own") or {}).get("template")
-        if "shotSoundFrom" in said:
-            if said["shotSoundFrom"]:
-                f["shotSoundFrom"] = said["shotSoundFrom"]
-                self.summary["sound"] = f"the shot sound of {said['shotSoundFrom']} (your choice)"
-            else:
-                self.summary["sound"] = f"the template's shot sound (your choice)"
-        elif row and want and want not in row["calibers"]:
+        auto = None
+        if row and want and want not in row["calibers"]:
             others = [g for g in self.plan.cat.rows if want in g["calibers"] and g["id"] != tid]
             others.sort(key=lambda g: (g["family"] != row["family"], g["size"] != row["size"],
                                        g["family"] not in tables.AUTO_FAMILIES))
-            if others:
-                f["shotSoundFrom"] = others[0]["id"]
-                self.summary["sound"] = (f"the shot sound of {others[0]['id']}, a game gun of its caliber {want}: "
-                                         f"{tid} fires {', '.join(row['calibers'])}")
+            auto = others[0]["id"] if others else None
+        snd = self.own_sounds(tid)
+        chosen = said.get("shotSoundFrom", "own")
+        if chosen != "own" and snd["shot"] and "shotSoundFrom" not in self.e["spec"] and chosen in (None, auto):
+            chosen = "own"
+        if chosen != "own":
+            if chosen:
+                f["shotSoundFrom"] = chosen
+                self.summary["sound"] = f"the shot sound of {chosen} (your choice)"
             else:
-                self.summary["sound"] = f"the template's shot sound: no game gun fires {want}"
-        self.e["record"]["shotSoundFrom"] = f.get("shotSoundFrom")
+                self.summary["sound"] = f"the template's shot sound (your choice)"
+            snd["shot"] = False
+        elif snd["shot"]:
+            self.summary["sound"] = "its own shot from the first game, in place of the template's (sounds.json)"
+        elif auto:
+            f["shotSoundFrom"] = auto
+            self.summary["sound"] = (f"the shot sound of {auto}, a game gun of its caliber {want}: "
+                                     f"{tid} fires {', '.join(row['calibers'])}")
+        elif row and want and want not in row["calibers"]:
+            self.summary["sound"] = f"the template's shot sound: no game gun fires {want}"
+        self.add_sounds(snd)
+        self.e["record"]["shotSoundFrom"] = f.get("shotSoundFrom") if not snd["shot"] else "own"
         it["firearm"] = f
         # what does not carry over
         if row:
@@ -1526,7 +1866,6 @@ class Writer:
                 self.drop(f"its fire mode{'s' if len(missing) > 1 else ''} {', '.join(missing)}: {tid} offers "
                           + ", ".join(row["modes"]))
         self.drop("its recoil profile: recoil follows the template")
-        self.drop("its sounds: the template's sounds play")
         if al:
             d = al["distances"]
             words = {"grip": "grip", "chamber": "chamber", "muzzle": "muzzle", "well": "magazine well"}
@@ -1540,12 +1879,204 @@ class Writer:
                        "a magazine can sit apart from the model's well")
         if f.get("slideTravel"):
             self.check(f"the slide's drawn travel of {f['slideTravel'] * 1000:.1f} mm")
-        if parts:
-            self.check("each bound part moves with its part of the template: " + ", ".join(p.get("role") or p.get("part") for p in parts))
+        own = [p["role"] for p in parts if p.get("motion")]
+        rest = [p.get("role") or p.get("part") for p in parts if not p.get("motion")]
+        if own:
+            self.check("each part that moves as the first game moved it reaches both ends in the right place: " + ", ".join(own))
+        if rest:
+            self.check("each bound part moves with its part of the template: " + ", ".join(rest))
         self.check("it fires, feeds, ejects, and holds open as the template does")
         self.e["record"].update(mainGrip=grip_mode, parts=parts, points=pts)
         self.summary.update(caliber=cal["why"] if cal else None, fit=fit["why"] if fit else None)
         return it
+
+    def template_grip_turn(self, tid):
+        """(the turn of the template's main grip, True when from its sheet): else tables.HANDGUN_GRIP_TURN"""
+        gs = self.plan.peek(tid)
+        rot = (((gs or {}).get("points") or {}).get("mainGrip") or {}).get("rot")
+        if rot:
+            return list(umath.normalize(rot)), True
+        h = math.radians(tables.HANDGUN_GRIP_TURN) / 2
+        return [math.sin(h), 0.0, 0.0, math.cos(h)], False
+
+    def grip_on_magazine(self, pg):
+        """[x, y, z, case head] of the place on a handgun's magazine line where the hand holds it, or None without a
+        chamber or magazine mount: on the line from the first game's magazine eject point to its mount (the way a
+        magazine runs in the grip), else along the mount's up, tables.GRIP_ON_MAGAZINE "below" under the chambered
+        round's case head, moved "ahead" along the bore"""
+        lv, root = self.lv, self.root
+        if "chamber" not in pg or "magazine" not in pg:
+            return None
+        head = _case_head(lv, pg["chamber"], root, self.plan.round_length(self.info["caliberNumber"]))
+        seat, q, _ = umath.decompose(lv.relative(pg["magazine"], root))
+        up = umath.normalize(umath.quat_rotate(q, (0.0, 1.0, 0.0)))
+        if pg.get("magazineEject") is not None:
+            e = umath.decompose(lv.relative(pg["magazineEject"], root))[0]
+            run = _add(seat, e, -1.0)
+            if sum(x * x for x in run) ** 0.5 >= 0.005:
+                up = umath.normalize(run)
+        if up[1] < 0.5:
+            return None         # a magazine that does not run up into the gun is in no grip
+        g = tables.GRIP_ON_MAGAZINE
+        t = (head[1] - g["below"] - seat[1]) / up[1]
+        out = _add(list(seat), up, t)
+        out[2] += g["ahead"]
+        return [0.0, out[1], out[2], head]
+
+    # ------------------------------------------------------------------ its own sounds
+    def own_sounds(self, tid):
+        """which of the gun's first-game sounds have a counterpart on its template (tables.FIRST_GUN_SOUNDS), from the
+        template sheet's sound sets and its magazines' sheets: {"shot": its own shot comes over, "jobs": one per sound
+        that comes over, "left": first-game sounds with no counterpart, "nomag": a magazine's sounds with no magazine
+        of its own converted with the gun, "kept": the template's sounds that stay,
+        "dropped": why none come over, or None}. Nothing is written here (add_sounds)"""
+        out = {"shot": False, "jobs": [], "left": [], "nomag": [], "kept": [], "dropped": None}
+        info = self.info
+        audio = info.get("audio")
+        if self.e["spec"].get("sounds", True) is False:
+            out["dropped"] = "its sounds: left out by the recipe (\"sounds\": false), so the template's sounds play"
+        elif audio is None:
+            out["dropped"] = "its sounds: it names no audio set, so the template's sounds play"
+        elif audio == "missing":
+            out["dropped"] = "its sounds: its audio set is not in the mod, so the template's sounds play"
+        if out["dropped"]:
+            return out
+        have = [(k, v) for k, v in audio["fields"].items() if isinstance(v, dict) and isinstance(v.get("Clips"), list)
+                and any(isinstance(c, dict) and c.get("m_PathID") for c in v["Clips"])]
+        if not have:
+            out["dropped"] = "its sounds: its audio set holds no sound, so the template's sounds play"
+            return out
+        gs = self.plan.sheet(tid)
+        if gs is None:
+            out["dropped"] = (f"its sounds: they need the template sheet of {tid}. Make it and convert again with --sheets, "
+                              "and its own sounds come over")
+            return out
+        sets = list(gs.get("sounds") or [])
+        if not sets:
+            out["dropped"] = (f"its sounds: the sheet of {tid} names no sounds. Make it again with this TubeKit and convert "
+                              "again, and its own sounds come over")
+            return out
+        gun_id = Plan.item_id_of(self.e)
+        mags, mag_sets = [], []
+        for m in self.plan.entries.values():
+            if m["info"]["kind"] == "magazine" and m["info"]["family"] == info["familyNumber"] and m["choice"].get("template"):
+                mags.append(Plan.item_id_of(m))
+                ms = self.plan.sheet(m["choice"]["template"])
+                mag_sets += [s for s in (ms or {}).get("sounds") or [] if s not in mag_sets]
+        table = {k: (w, kind, fields) for k, w, kind, fields in tables.FIRST_GUN_SOUNDS}
+        claimed = set()
+        for k, ev in have:
+            if k not in table:
+                out["left"].append(k)
+                continue
+            words, kind, fields = table[k]
+            base, _, sub = kind.partition(":")
+            if base.startswith("AudioProfileMagazine") and not mags:
+                out["nomag"].append(k)
+                continue
+            if base.startswith("AudioProfileMagazine"):
+                cands, scope = [s for s in mag_sets if s["kind"] == base], [gun_id] + mags
+            else:
+                cands, scope = [s for s in sets if s["kind"] == base], [gun_id]
+            if sub:
+                named = [s for s in cands if ("safety" in (s["field"] + s["component"]).lower()) == (sub == "safety")]
+                cands = named or [s for s in cands if id(s) not in claimed]
+            events = []
+            for s in cands:
+                for fld in fields:
+                    name = s["events"].get(fld)
+                    if name and name not in events:
+                        events.append(name)
+            if not events:
+                out["left"].append(k)
+                continue
+            claimed.update(id(s) for s in cands)
+            out["jobs"].append(dict(field=k, words=words, ev=ev, events=events, scope=scope,
+                                    shot=k in ("Shots_Main", "Shots_Suppressed")))
+            out["shot"] = out["shot"] or k == "Shots_Main"
+        used = {n for j in out["jobs"] for n in j["events"]}
+        kept = {}
+        for s in sets + mag_sets:
+            words = tables.SOUND_SET_WORDS.get(s["kind"])
+            if words is None:
+                continue
+            for fld, name in s["events"].items():
+                if name not in used and fld not in kept.setdefault(words, []):
+                    kept[words].append(fld)
+        out["kept"] = [(w, f) for w, f in kept.items() if f]
+        return out
+
+    def add_sounds(self, snd):
+        """the jobs of own_sounds written: each job's clips into the package's sounds folder and one sound replacement
+        per template sound it replaces, kept to the gun (and to its magazines for a magazine's sound), with the lines
+        Hand Work shows"""
+        if not snd["jobs"]:
+            if snd["dropped"]:
+                self.drop(snd["dropped"])
+            elif self.info.get("audio") not in (None, "missing"):
+                self.drop("its sounds: none of them has a counterpart on the template, so the template's sounds play")
+            return
+        lines = []
+        for job in snd["jobs"]:
+            if job["shot"] and not snd["shot"]:
+                lines.append(f"{job['words']}: your choice of shotSoundFrom plays, so the first game's {job['field']} is not used")
+                continue
+            files = self.clip_files(job["ev"])
+            if not files:
+                lines.append(f"{job['words']}: the clips of the first game's {job['field']} could not be read, so the "
+                             "template's play")
+                continue
+            rep = {"files": files, "items": list(job["scope"])}
+            for key, name, lo, hi in (("volume", "VolumeRange", 0.0, 4.0), ("pitch", "PitchRange", 0.25, 4.0)):
+                r = job["ev"].get(name)
+                if isinstance(r, dict) and isinstance(r.get("x"), (int, float)) and isinstance(r.get("y"), (int, float)):
+                    a, b = sorted((min(hi, max(lo, float(r["x"]))), min(hi, max(lo, float(r["y"])))))
+                    if abs(a - 1.0) > 1e-3 or abs(b - 1.0) > 1e-3:
+                        rep[key] = [round(a, 3), round(b, 3)] if abs(a - b) > 1e-3 else round(a, 3)
+            for name in job["events"]:
+                self.plan.replacements.append(dict({"sound": name}, **rep))
+            n = len(files)
+            lines.append(f"{job['words']}: {n} clip{'s' if n != 1 else ''} of the first game's {job['field']} in place of "
+                         f"the template's {', '.join(job['events'])}"
+                         + (", and on its magazines" if len(job["scope"]) > 1 else ""))
+        if snd["left"]:
+            lines.append("no counterpart on the template, so left out: " + ", ".join(snd["left"]))
+        if snd["nomag"]:
+            lines.append("no magazine of its own converted with it, so its magazine sounds are left out: "
+                         + ", ".join(snd["nomag"]))
+        if snd["kept"]:
+            lines.append("the template's own still play for " + "; ".join(f"the {w} ({', '.join(f)})" for w, f in snd["kept"]))
+        if snd["shot"]:
+            lines.append("the shot: your clips play in place of the template's whole shot, which also holds the game's echo "
+                         "of the room. Put an echo in the clips if you want one")
+        self.summary["sounds"] = lines
+        self.check("its own sounds: each plays when it should, as loud as the game's guns, and the shot neither doubled "
+                   "nor silent")
+
+    def clip_files(self, ev):
+        """the clips of a first-game AudioEvent written as WAV files into the package's sounds folder: their paths"""
+        lv, audio = self.lv, self.info["audio"]
+        out = []
+        for pp in ev.get("Clips") or []:
+            o = lv.res(pp, audio["obj"].assets_file) if isinstance(pp, dict) else None
+            if o is None or o.type.name != "AudioClip":
+                continue
+            key = lv.key(o)
+            if key not in self.plan.sound_files:
+                try:
+                    wav, inf = AU.clip_to_wav(o.read())
+                except Exception as e:
+                    self.note(f"a sound of its audio set could not be decoded ({e}). It is left out")
+                    continue
+                taken = set(self.plan.sound_files.values())
+                base = AU.safe_name(inf.get("name"))
+                name, k = base, 2
+                while f"sounds/{name}.wav" in taken:
+                    name, k = f"{base}_{k}", k + 1
+                self.plan.sound_files[key] = self.cv.out.write_bytes(f"sounds/{name}.wav", wav)
+            if self.plan.sound_files[key] not in out:
+                out.append(self.plan.sound_files[key])
+        return out
 
     def well_entry(self, pg, seat, q, nodes):
         """the well's insertion path from the first game: the first game drops an ejected magazine at its eject point
@@ -1581,12 +2112,91 @@ class Writer:
         near = [w for w, a in found if a <= 5.0]
         sure = (f"{' and '.join(near)} agree{'s' if len(near) == 1 else ''} within 5 degrees" if near
                 else "no other measure agrees within 5 degrees, so check it in the game")
+        full, why = self.well_length(seat, q, d, length)
+        e = _add(seat, d, -full)
         name = self.point_node(nodes, "WellEntry", e, [0.0, 0.0, 0.0, 1.0])
-        self.summary["bound"].append(f"the well's path: from the first game's magazine eject point ({_fmt_mm(e)}) to the "
-                                     f"mount, {length * 1000:.0f} mm, running up and {'forward' if d[2] >= 0 else 'back'} "
+        self.summary["bound"].append(f"the well's path: from the mount toward the first game's magazine eject point, "
+                                     f"{full * 1000:.0f} mm, running up and {'forward' if d[2] >= 0 else 'back'} "
                                      f"{tilt:.1f} degrees from the gun's up (degrees from it: {said}. {sure[0].upper() + sure[1:]})")
+        self.note(why)
         self.check("a magazine slides into the well along the model's grip, from below it, and seats")
         return name
+
+    def well_length(self, seat, q, d, first):
+        """(the well's path length, the hand-work line that says why): long enough that at the path's start the
+        magazine's top is at the mouth of the gun's well, as on the game's guns, where the game catches it. That is how
+        far the gun reaches below the seat around the seated magazine (_well_reach) plus how far the magazine's top is
+        above its root along the path: the package's own magazine of the gun's family, else the template magazine's
+        sheet. Never shorter than the first game's eject distance (first), and that distance as it is when the path runs
+        more than WELL_LEAN off the seated magazine's up"""
+        lv, root, info = self.lv, self.root, self.info
+        frame = umath.inverse(umath.trs(seat, q, (1, 1, 1)))
+        dw = umath.normalize(umath.quat_rotate(_qinv(umath.normalize(q)), d))
+        lean = math.degrees(math.acos(max(-1.0, min(1.0, dw[1]))))
+        if lean > WELL_LEAN:
+            return first, (f"the well's path keeps the first game's eject distance, {first * 1000:.0f} mm: it runs "
+                           f"{lean:.0f} degrees off the magazine's own up, so the magazine is not measured along it")
+        box, whose = None, None
+        for m in self.plan.entries.values():
+            if m["info"]["kind"] == "magazine" and m["info"]["family"] == info["familyNumber"]:
+                b = _subtree_bounds(m["lv"], self.cv.mcache, m["root"], m["root"])
+                if b:
+                    box, whose = b, "its magazine's top is {t} mm above its root"
+                    break
+        if box is None:
+            fit = self.plan.fits.get(info["familyNumber"]) or {}
+            fname = fit.get("game") or (fit.get("own") or {}).get("template")
+            mid = self.plan.cat.magazine_for_fit(fname, None) if fname else None
+            ms = self.plan.peek(mid) if mid else None
+            corners = []
+            for o in (ms or {}).get("objects") or []:
+                if not o.get("drawn") or not o.get("box"):
+                    continue
+                c, s = o["box"]["center"], o["box"]["size"]
+                om = umath.trs(o.get("pos") or (0, 0, 0), o.get("rot") or (0, 0, 0, 1), o.get("scale") or (1, 1, 1))
+                corners += [umath.point(om, p) for p in _box_corners([c[i] - s[i] / 2 for i in range(3)],
+                                                                    [c[i] + s[i] / 2 for i in range(3)])]
+            if corners:
+                box = [min(p[i] for p in corners) for i in range(3)] + [max(p[i] for p in corners) for i in range(3)]
+                whose = f"the top of the template magazine {mid} is {{t}} mm above its root, by its sheet"
+        if box is None:
+            return first, (f"the well's path keeps the first game's eject distance, {first * 1000:.0f} mm: no magazine of "
+                           "its own is converted with it, and no sheet of a template magazine measures one")
+        top = max(sum(p[i] * dw[i] for i in range(3)) for p in _box_corners(box[:3], box[3:]))
+        cross = (box[0] - WELL_GROW, box[3] + WELL_GROW, box[2] - WELL_GROW, box[5] + WELL_GROW)
+        reach = _well_reach(_gun_tris(lv, self.cv.mcache, root, frame), dw, cross)
+        want = reach + top
+        said = (f"the gun reaches {reach * 1000:.0f} mm below the seat around the magazine, and "
+                + whose.format(t=f"{top * 1000:.0f}"))
+        if want < first:
+            return first, (f"the well's path keeps the first game's eject distance, {first * 1000:.0f} mm, longer than "
+                           f"{want * 1000:.0f} mm, where {said}")
+        return want, (f"the well's path is {want * 1000:.0f} mm long, so the game catches a magazine as its top reaches "
+                      f"the well's mouth: {said}")
+
+    def part_motion(self, role, g, name):
+        """the first game's own motion of a bound part, as the item package's part motion in the node's own frame, or None
+        when the part keeps the template's motion. One plain line a part either way (summary "motion")"""
+        cls = self.info["cls"]
+        f = _script(self.lv, self.root, "AudioClipSet")[2] or {}
+        lines = self.summary.setdefault("motion", [])
+        spec = MOTION_FIELDS.get(cls, {}).get(role)
+        if spec is None:
+            lines.append(f"{role} {name}: moves as the template's {role}, since the first game's {cls} gives no motion for it")
+            return None
+        got = first_motion(f, spec, cls)
+        if isinstance(got, str):
+            lines.append(f"{role} {name}: moves as the template's {role}, since {got}")
+            return None
+        interp, axis, values = got
+        t = self.lv.trs[self.lv.go2tr[g]]
+        lp, lr = t["m_LocalPosition"], t["m_LocalRotation"]
+        m = motion_in_own_frame(interp, axis, values, [lp["x"], lp["y"], lp["z"]], [lr["x"], lr["y"], lr["z"], lr["w"]])
+        if isinstance(m, str):
+            lines.append(f"{role} {name}: moves as the template's {role}, since {m}")
+            return None
+        lines.append(f"{role} {name}: {motion_words(m)}, as the first game moved it (firearm.parts[].motion)")
+        return m
 
     def axis_check(self, role, g, name):
         """a check in the game when the axis the first game turns the part about is not the gun's side-to-side axis,

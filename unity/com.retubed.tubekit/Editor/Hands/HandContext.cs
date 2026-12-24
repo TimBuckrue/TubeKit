@@ -58,7 +58,7 @@ namespace TubeKit.Unity.Editor
                 if (c.Kind == null)
                 {
                     c.Missing = c.Item == null ? "This is not part of an item. Put it under a GameObject with a TubeKit Item."
-                                               : "The item is not made from a template. Leave Grab Point empty and put this on a TubeKit Grab Point.";
+                                               : "The item is not made from a template. Leave Grip empty and put this on a TubeKit Grab Point.";
                     return c;
                 }
                 c.ItemId = TemplateSheets.IdOf(TemplateSheets.TemplateOf(c.Kind));
@@ -99,7 +99,7 @@ namespace TubeKit.Unity.Editor
             c.SheetPoint = Find(c.ItemSheet, c.PointName, !template);
             if (c.SheetPoint == null)
             {
-                c.Missing = template && c.PointName.Length == 0 ? "Choose the template's grab point."
+                c.Missing = template && c.PointName.Length == 0 ? "Choose one of the template's grab points in Grip."
                           : c.PointName.Length == 0 ? c.ItemId + " has no grab point." : c.ItemId + " has no grab point " + c.PointName + ".";
                 return c;
             }

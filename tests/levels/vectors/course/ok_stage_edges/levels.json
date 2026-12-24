@@ -1,0 +1,87 @@
+{
+ "format": "tubekit.levels",
+ "version": 2,
+ "producer": "make_vectors",
+ "levels": [
+  {
+   "id": "Edges",
+   "name": "Level Edges",
+   "spawn": {
+    "pos": [
+     0,
+     0,
+     0
+    ]
+   },
+   "nodes": [
+    {
+     "name": "Floor",
+     "primitive": "cube",
+     "materials": [
+      "Gray"
+     ],
+     "pos": [
+      0,
+      -0.5,
+      0
+     ],
+     "scale": [
+      20,
+      1,
+      20
+     ],
+     "colliders": [
+      {
+       "shape": "box",
+       "size": [
+        1,
+        1,
+        1
+       ]
+      }
+     ]
+    }
+   ],
+   "course": {
+    "medals": [
+     1000,
+     2000,
+     3000
+    ],
+    "start": {
+     "pos": [
+      -80,
+      -4,
+      80
+     ]
+    },
+    "stops": [
+     {
+      "pos": [
+       80,
+       36,
+       -80
+      ]
+     }
+    ],
+    "areas": [
+     {
+      "pos": [
+       0,
+       1.5,
+       0
+      ],
+      "yaw": 0,
+      "size": [
+       4,
+       3,
+       4
+      ]
+     }
+    ]
+   },
+   "spawns": []
+  }
+ ],
+ "minReader": 2
+}

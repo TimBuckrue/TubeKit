@@ -60,19 +60,35 @@ static class SheetHarness
         if (s.Firearm != null)
         {
             var f = s.Firearm;
-            d.Add($"firearm {T(f.Class)} {T(f.Action)} {T(f.Kind)} {L(f.FireModes)} {L(f.Calibers)} {L(f.Fits)} {L(f.ActionMoves)} {L(f.MuzzleMoves)}");
+            d.Add($"firearm {T(f.Class)} {T(f.Action)} {T(f.Kind)} {L(f.FireModes)} {L(f.Calibers)} {L(f.Fits)} {L(f.ActionMoves)} {L(f.MuzzleMoves)} {(f.MuzzleMounts == null ? "-" : L(f.MuzzleMounts))} {(f.Hands == null ? "-" : string.Join(",", f.Hands.Select(kv => kv.Key + "=" + kv.Value)))}");
+            if (f.Motions == null) d.Add("motions -");
+            else
+                foreach (var kv in f.Motions)
+                {
+                    d.Add($"motions {kv.Key} {kv.Value.Count}");
+                    foreach (var m in kv.Value)
+                        d.Add($"motion {m.Path}|{m.Type} {V(m.End)} {B(m.Additive)} " + string.Join(" ", m.Keys.Select(k => N(k.At) + "=" + V(k.Move)))
+                              + " positions " + (m.Positions == null ? "-" : string.Join(",", m.Positions)));
+                }
         }
         if (s.Magazine != null)
         {
             var m = s.Magazine;
             d.Add($"magazine {T(m.Fit)} {L(m.Calibers)} {T(m.Container)} {T(m.Arrangement)} {m.Containers} {Place(m.TopRound)} {Place(m.PerRound)} {T(m.Follower)} {T(m.Spring)} {L(m.ShownRounds)}");
             for (int i = 0; i < m.Stacks.Count; i++) d.Add($"stack {i} " + string.Join(" ", m.Stacks[i].Select(Place)));
+            var c = m.Column;
+            if (c != null)
+                d.Add($"column {N(c.Spacing)} {V(c.Axis)} {V(c.CurveAxis)} {N(c.Curvature)} {N(c.Straight)} {B(c.RoundLength)} {N(c.DoubleAngle)} {B(c.StartSide)} "
+                      + $"{c.StraightRounds} {c.BlendRounds} {c.Capacity} {c.VisibleRounds} {B(c.FollowerMoves)} {Place(c.FollowerRest)} {Place(c.FollowerParent)} "
+                      + $"{N(c.FollowerOffset)} {Place(c.FollowerPose)} {B(c.FollowerByLastRound)} {c.Dummies} {c.DummyStart}");
         }
         if (s.Round != null)
         {
             var r = s.Round;
             d.Add($"round {T(r.Caliber)} {T(r.Projectile)} {L(r.Live)} {L(r.Spent)} {Box(r.LiveBox)} {Box(r.SpentBox)} {D(r.PressurePsi)} {D(r.RecoilMultiplier)} {D(r.DamageMultiplier)} {D(r.DragMultiplier)}");
         }
+        foreach (var x in s.Sounds)
+            d.Add($"sound {x.Path}|{x.Component}|{x.Field}|{x.Kind}|{x.Profile} " + string.Join(" ", x.Events.Select(kv => kv.Key + "=" + kv.Value)));
         foreach (var p in s.Problems) d.Add("problem " + p);
         return d;
     }
@@ -127,7 +143,24 @@ static class SheetHarness
         gun.Firearm.Calibers.Add("extref://footlong.base/RoundType_Sample9");
         gun.Firearm.ActionMoves.AddRange(new[] { "Slide", "_Muzzle" });
         gun.Firearm.MuzzleMoves.Add("_Muzzle");
+        var pull = new SheetMotion { Path = "Slide/Slide", Type = "rotation", End = new[] { 18f, 0f, 0f }, Positions = new List<string> { "rest", "pulled" } };
+        pull.Keys.Add(new SheetMotionKey { At = 0.3f, Move = new[] { 1.5f, 0f, 0f } });
+        var bar = new SheetMotion { Path = "Slide", Type = "linear", End = new[] { 0f, 0f, -0.0015f }, Additive = true };
+        gun.Firearm.Motions = new List<KeyValuePair<string, List<SheetMotion>>>
+        {
+            new KeyValuePair<string, List<SheetMotion>>("trigger", new List<SheetMotion> { pull, bar }),
+            new KeyValuePair<string, List<SheetMotion>>("hammer", new List<SheetMotion>()),
+            new KeyValuePair<string, List<SheetMotion>>("selector", new List<SheetMotion>
+            {
+                new SheetMotion { Path = "Slide", Type = "rotation", End = new[] { 0f, 90f, 0f }, Positions = new List<string> { "safe", "semi", "auto" } },
+            }),
+        };
+        gun.Firearm.Hands = new List<KeyValuePair<string, string>> { new KeyValuePair<string, string>("magazineRelease", "right"), new KeyValuePair<string, string>("slideRelease", "both") };
         gun.Problem("the role hammer could not be read (a test: \\ and \u2028)");
+        var shot = new SheetSound { Path = "", Component = "SelfLoadingFirearm", Field = "audio_shot", Kind = "AudioProfileGunShot", Profile = "Audio_\"Written\"" };
+        shot.Events.Add(new KeyValuePair<string, string>("shots", "event:/Example/Written/Shot"));
+        shot.Events.Add(new KeyValuePair<string, string>("shotsSuppressed", "{01234567-89ab-cdef-0123-456789abcdef}"));
+        gun.Sounds.Add(shot);
         files.Add(Put(folder, gun));
 
         var mag = new TemplateSheetFile("1.0.0", "0.2.15", "v000000", "6000.3.3f1")
@@ -143,6 +176,14 @@ static class SheetHarness
         mag.Magazine.Stacks.Add(new List<SheetPoint> { new SheetPoint { Pos = new[] { 0f, 0.024f, -0.013f } }, new SheetPoint { Pos = new[] { 0.004f, 0.016f, -0.013f } } });
         mag.Magazine.Stacks.Add(new List<SheetPoint>());
         mag.Magazine.PerRound = new SheetPoint { Pos = new[] { 0f, -0.001f, 0f }, Rot = new[] { 0.0436194f, 0f, 0f, 0.9990482f } };
+        mag.Magazine.Column = new SheetColumn
+        {
+            Spacing = 0.0099f, Curvature = -2.5f, Straight = 0.03f, DoubleAngle = 32f, StartSide = true, StraightRounds = 1, BlendRounds = 2,
+            Capacity = 33, VisibleRounds = 33, FollowerMoves = true, FollowerOffset = 0.001f, Dummies = 1, DummyStart = 2, RoundLength = true, FollowerByLastRound = true,
+            FollowerParent = new SheetPoint { Pos = new[] { 0f, 0.001f, 0f } },
+            FollowerRest = new SheetPoint { Pos = new[] { 0f, 0.02f, 0f } },
+            FollowerPose = new SheetPoint { Pos = new[] { 0f, 0.002f, 0f }, Rot = new[] { 0.0436194f, 0f, 0f, 0.9990482f } },
+        };
         files.Add(Put(folder, mag));
 
         var round = new TemplateSheetFile(null, null, null, null)

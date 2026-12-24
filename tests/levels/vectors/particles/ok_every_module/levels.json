@@ -1,0 +1,811 @@
+{
+ "format": "tubekit.levels",
+ "version": 2,
+ "producer": "make_vectors",
+ "levels": [
+  {
+   "id": "Yard",
+   "name": "Level Yard",
+   "spawn": {
+    "pos": [
+     0,
+     0,
+     0
+    ]
+   },
+   "nodes": [
+    {
+     "name": "Floor",
+     "primitive": "cube",
+     "materials": [
+      "Gray"
+     ],
+     "pos": [
+      0,
+      -0.5,
+      0
+     ],
+     "scale": [
+      20,
+      1,
+      20
+     ],
+     "colliders": [
+      {
+       "shape": "box",
+       "size": [
+        1,
+        1,
+        1
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Fountain",
+     "pos": [
+      0,
+      1,
+      0
+     ],
+     "particles": {
+      "main": {
+       "duration": 0.425,
+       "loop": true,
+       "prewarm": true,
+       "startDelay": {
+        "c2": [
+         0.25,
+         0.75
+        ]
+       },
+       "startLifetime": {
+        "c2": [
+         0.25,
+         0.75
+        ]
+       },
+       "startSpeed": {
+        "c2": [
+         0.25,
+         0.75
+        ]
+       },
+       "startSize3D": true,
+       "startSize": {
+        "c2": [
+         0.25,
+         0.75
+        ]
+       },
+       "startSizeX": {
+        "c2": [
+         0.25,
+         0.75
+        ]
+       },
+       "startSizeY": {
+        "c2": [
+         0.25,
+         0.75
+        ]
+       },
+       "startSizeZ": {
+        "c2": [
+         0.25,
+         0.75
+        ]
+       },
+       "startRotation3D": true,
+       "startRotation": {
+        "c2": [
+         0.25,
+         0.75
+        ]
+       },
+       "startRotationX": {
+        "c2": [
+         0.25,
+         0.75
+        ]
+       },
+       "startRotationY": {
+        "c2": [
+         0.25,
+         0.75
+        ]
+       },
+       "startRotationZ": {
+        "c2": [
+         0.25,
+         0.75
+        ]
+       },
+       "flipRotation": 0.37,
+       "startColor": {
+        "color2": [
+         [
+          1,
+          0,
+          0,
+          1
+         ],
+         [
+          0,
+          0,
+          1,
+          1
+         ]
+        ]
+       },
+       "gravityModifier": {
+        "c2": [
+         0.25,
+         0.75
+        ]
+       },
+       "simulationSpace": "Local",
+       "simulationSpeed": 0.375,
+       "scalingMode": "Hierarchy",
+       "playOnAwake": true,
+       "maxParticles": 500,
+       "emitterVelocityMode": "Transform",
+       "cullingMode": "Automatic",
+       "ringBufferMode": "Disabled",
+       "ringBufferLoopRange": [
+        0.25,
+        0.75
+       ],
+       "useAutoRandomSeed": true,
+       "randomSeed": 1
+      },
+      "emission": {
+       "rateOverTime": {
+        "c2": [
+         0.25,
+         0.75
+        ]
+       },
+       "rateOverDistance": {
+        "c2": [
+         0.25,
+         0.75
+        ]
+       },
+       "bursts": [
+        {
+         "time": 0.5,
+         "count": {
+          "c2": [
+           3,
+           7
+          ]
+         },
+         "cycles": 2,
+         "interval": 0.25,
+         "probability": 0.5
+        }
+       ]
+      },
+      "shape": {
+       "shapeType": "Mesh",
+       "angle": 0.375,
+       "radius": 0.375,
+       "radiusThickness": 0.37,
+       "radiusMode": "Random",
+       "radiusSpread": 0.37,
+       "radiusSpeed": {
+        "c2": [
+         0.25,
+         0.75
+        ]
+       },
+       "arc": 0.375,
+       "arcMode": "Random",
+       "arcSpread": 0.37,
+       "arcSpeed": {
+        "c2": [
+         0.25,
+         0.75
+        ]
+       },
+       "length": 0.375,
+       "boxThickness": [
+        0.25,
+        0.5,
+        0.75
+       ],
+       "donutRadius": 0.375,
+       "meshShapeType": "Vertex",
+       "meshSpawnMode": "Random",
+       "meshSpawnSpread": 0.37,
+       "meshSpawnSpeed": {
+        "c2": [
+         0.25,
+         0.75
+        ]
+       },
+       "useMeshColors": true,
+       "normalOffset": -0.375,
+       "position": [
+        0.25,
+        0.5,
+        0.75
+       ],
+       "rotation": [
+        0.25,
+        0.5,
+        0.75
+       ],
+       "scale": [
+        0.25,
+        0.5,
+        0.75
+       ],
+       "alignToDirection": true,
+       "randomDirectionAmount": 0.37,
+       "sphericalDirectionAmount": 0.37,
+       "randomPositionAmount": 0.375,
+       "mesh": 0
+      },
+      "velocityOverLifetime": {
+       "x": {
+        "c2": [
+         0.25,
+         0.75
+        ]
+       },
+       "y": {
+        "c2": [
+         0.25,
+         0.75
+        ]
+       },
+       "z": {
+        "c2": [
+         0.25,
+         0.75
+        ]
+       },
+       "orbitalX": {
+        "c2": [
+         0.25,
+         0.75
+        ]
+       },
+       "orbitalY": {
+        "c2": [
+         0.25,
+         0.75
+        ]
+       },
+       "orbitalZ": {
+        "c2": [
+         0.25,
+         0.75
+        ]
+       },
+       "orbitalOffsetX": {
+        "c2": [
+         0.25,
+         0.75
+        ]
+       },
+       "orbitalOffsetY": {
+        "c2": [
+         0.25,
+         0.75
+        ]
+       },
+       "orbitalOffsetZ": {
+        "c2": [
+         0.25,
+         0.75
+        ]
+       },
+       "radial": {
+        "c2": [
+         0.25,
+         0.75
+        ]
+       },
+       "speedModifier": {
+        "c2": [
+         0.25,
+         0.75
+        ]
+       },
+       "space": "Local"
+      },
+      "limitVelocityOverLifetime": {
+       "separateAxes": true,
+       "limit": {
+        "c2": [
+         0.25,
+         0.75
+        ]
+       },
+       "limitX": {
+        "c2": [
+         0.25,
+         0.75
+        ]
+       },
+       "limitY": {
+        "c2": [
+         0.25,
+         0.75
+        ]
+       },
+       "limitZ": {
+        "c2": [
+         0.25,
+         0.75
+        ]
+       },
+       "space": "Local",
+       "dampen": 0.37,
+       "drag": {
+        "c2": [
+         0.25,
+         0.75
+        ]
+       },
+       "multiplyDragByParticleSize": true,
+       "multiplyDragByParticleVelocity": true
+      },
+      "inheritVelocity": {
+       "mode": "Initial",
+       "curve": {
+        "c2": [
+         0.25,
+         0.75
+        ]
+       }
+      },
+      "lifetimeByEmitterSpeed": {
+       "curve": {
+        "c2": [
+         0.25,
+         0.75
+        ]
+       },
+       "range": [
+        0.25,
+        0.75
+       ]
+      },
+      "forceOverLifetime": {
+       "x": {
+        "c2": [
+         0.25,
+         0.75
+        ]
+       },
+       "y": {
+        "c2": [
+         0.25,
+         0.75
+        ]
+       },
+       "z": {
+        "c2": [
+         0.25,
+         0.75
+        ]
+       },
+       "space": "Local",
+       "randomized": true
+      },
+      "colorOverLifetime": {
+       "color": {
+        "color2": [
+         [
+          1,
+          0,
+          0,
+          1
+         ],
+         [
+          0,
+          0,
+          1,
+          1
+         ]
+        ]
+       }
+      },
+      "colorBySpeed": {
+       "color": {
+        "color2": [
+         [
+          1,
+          0,
+          0,
+          1
+         ],
+         [
+          0,
+          0,
+          1,
+          1
+         ]
+        ]
+       },
+       "range": [
+        0.25,
+        0.75
+       ]
+      },
+      "sizeOverLifetime": {
+       "separateAxes": true,
+       "size": {
+        "c2": [
+         0.25,
+         0.75
+        ]
+       },
+       "x": {
+        "c2": [
+         0.25,
+         0.75
+        ]
+       },
+       "y": {
+        "c2": [
+         0.25,
+         0.75
+        ]
+       },
+       "z": {
+        "c2": [
+         0.25,
+         0.75
+        ]
+       }
+      },
+      "sizeBySpeed": {
+       "separateAxes": true,
+       "size": {
+        "c2": [
+         0.25,
+         0.75
+        ]
+       },
+       "x": {
+        "c2": [
+         0.25,
+         0.75
+        ]
+       },
+       "y": {
+        "c2": [
+         0.25,
+         0.75
+        ]
+       },
+       "z": {
+        "c2": [
+         0.25,
+         0.75
+        ]
+       },
+       "range": [
+        0.25,
+        0.75
+       ]
+      },
+      "rotationOverLifetime": {
+       "separateAxes": true,
+       "x": {
+        "c2": [
+         0.25,
+         0.75
+        ]
+       },
+       "y": {
+        "c2": [
+         0.25,
+         0.75
+        ]
+       },
+       "z": {
+        "c2": [
+         0.25,
+         0.75
+        ]
+       }
+      },
+      "rotationBySpeed": {
+       "separateAxes": true,
+       "x": {
+        "c2": [
+         0.25,
+         0.75
+        ]
+       },
+       "y": {
+        "c2": [
+         0.25,
+         0.75
+        ]
+       },
+       "z": {
+        "c2": [
+         0.25,
+         0.75
+        ]
+       },
+       "range": [
+        0.25,
+        0.75
+       ]
+      },
+      "noise": {
+       "separateAxes": true,
+       "strength": {
+        "c2": [
+         0.25,
+         0.75
+        ]
+       },
+       "strengthX": {
+        "c2": [
+         0.25,
+         0.75
+        ]
+       },
+       "strengthY": {
+        "c2": [
+         0.25,
+         0.75
+        ]
+       },
+       "strengthZ": {
+        "c2": [
+         0.25,
+         0.75
+        ]
+       },
+       "frequency": 0.375,
+       "scrollSpeed": {
+        "c2": [
+         0.25,
+         0.75
+        ]
+       },
+       "damping": true,
+       "octaveCount": 2,
+       "octaveMultiplier": 0.37,
+       "octaveScale": 2.11,
+       "quality": "Low",
+       "remapEnabled": true,
+       "remap": {
+        "c2": [
+         0.25,
+         0.75
+        ]
+       },
+       "remapX": {
+        "c2": [
+         0.25,
+         0.75
+        ]
+       },
+       "remapY": {
+        "c2": [
+         0.25,
+         0.75
+        ]
+       },
+       "remapZ": {
+        "c2": [
+         0.25,
+         0.75
+        ]
+       },
+       "positionAmount": {
+        "c2": [
+         0.25,
+         0.75
+        ]
+       },
+       "rotationAmount": {
+        "c2": [
+         0.25,
+         0.75
+        ]
+       },
+       "sizeAmount": {
+        "c2": [
+         0.25,
+         0.75
+        ]
+       }
+      },
+      "collision": {
+       "dampen": {
+        "c2": [
+         0.25,
+         0.75
+        ]
+       },
+       "bounce": {
+        "c2": [
+         0.25,
+         0.75
+        ]
+       },
+       "lifetimeLoss": {
+        "c2": [
+         0.25,
+         0.75
+        ]
+       },
+       "minKillSpeed": 0.375,
+       "maxKillSpeed": 0.375,
+       "radiusScale": 0.375,
+       "quality": "Medium",
+       "voxelSize": 0.375,
+       "maxCollisionShapes": 1,
+       "colliderForce": 0.375,
+       "multiplyColliderForceByCollisionAngle": true,
+       "multiplyColliderForceByParticleSpeed": true,
+       "multiplyColliderForceByParticleSize": true
+      },
+      "subEmitters": [
+       {
+        "node": 2,
+        "type": "Death",
+        "inherit": [
+         "Color",
+         "Size"
+        ],
+        "probability": 0.5
+       }
+      ],
+      "textureSheetAnimation": {
+       "numTilesX": 2,
+       "numTilesY": 2,
+       "animation": "WholeSheet",
+       "rowMode": "Custom",
+       "rowIndex": 1,
+       "frameOverTime": {
+        "c2": [
+         0.25,
+         0.75
+        ]
+       },
+       "startFrame": {
+        "c2": [
+         0.25,
+         0.75
+        ]
+       },
+       "cycleCount": 2,
+       "timeMode": "Lifetime",
+       "fps": 0.375,
+       "speedRange": [
+        0.25,
+        0.75
+       ]
+      },
+      "trails": {
+       "mode": "PerParticle",
+       "ratio": 0.37,
+       "lifetime": {
+        "c2": [
+         0.25,
+         0.75
+        ]
+       },
+       "minVertexDistance": 0.375,
+       "textureMode": "Stretch",
+       "textureScale": [
+        0.25,
+        0.75
+       ],
+       "worldSpace": true,
+       "dieWithParticles": true,
+       "sizeAffectsWidth": true,
+       "sizeAffectsLifetime": true,
+       "inheritParticleColor": true,
+       "colorOverLifetime": {
+        "color2": [
+         [
+          1,
+          0,
+          0,
+          1
+         ],
+         [
+          0,
+          0,
+          1,
+          1
+         ]
+        ]
+       },
+       "widthOverTrail": {
+        "c2": [
+         0.25,
+         0.75
+        ]
+       },
+       "colorOverTrail": {
+        "color2": [
+         [
+          1,
+          0,
+          0,
+          1
+         ],
+         [
+          0,
+          0,
+          1,
+          1
+         ]
+        ]
+       },
+       "ribbonCount": 2,
+       "splitSubEmitterRibbons": true,
+       "attachRibbonsToTransform": true
+      },
+      "renderer": {
+       "renderMode": "Mesh",
+       "cameraVelocityScale": -0.375,
+       "velocityScale": -0.375,
+       "lengthScale": -0.375,
+       "normalDirection": 0.37,
+       "sortMode": "None",
+       "sortingFudge": -0.375,
+       "minParticleSize": 0.375,
+       "maxParticleSize": 0.375,
+       "alignment": "View",
+       "flip": [
+        0.25,
+        0.5,
+        0.75
+       ],
+       "allowRoll": true,
+       "pivot": [
+        0.25,
+        0.5,
+        0.75
+       ],
+       "freeformStretching": true,
+       "rotateWithStretchDirection": true,
+       "mesh": 0,
+       "material": "Spark",
+       "trailMaterial": "Trail",
+       "activeVertexStreams": [
+        "Position",
+        "Color",
+        "UV",
+        "UV2",
+        "AnimBlend"
+       ]
+      }
+     }
+    },
+    {
+     "name": "Splash",
+     "pos": [
+      0,
+      1,
+      0
+     ],
+     "particles": {
+      "main": {
+       "maxParticles": 100
+      },
+      "renderer": {
+       "material": "Spark"
+      }
+     }
+    }
+   ]
+  }
+ ]
+}

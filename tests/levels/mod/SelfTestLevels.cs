@@ -4,6 +4,8 @@
 //                floor level entered (callback ran, player on its floor), left (tracked assets destroyed, the Hub's
 //                own lighting there), entered a second time, the slow level entered, and nothing left in the Hub
 //   levels-fail  a level whose build throws sends the player back to the Hub with one error line
+//   levels-defaults  a level that sets nothing gets TubeKit's defaults (SelfTestLevelsDefaults.cs)
+// Each level feature's suites are in a file of its own, with a method AddFeatureSuites_<Name>(), found by itself.
 //
 // Start one with: RETUBED.exe --play --desktop -- -tubekit-selftest tubekit.test.levels:levels
 using System.Collections;
@@ -20,6 +22,12 @@ namespace TubeKitLevelsTest
             Mod.SelfTest.Suite("levels", Levels, new SelfTestOptions { TimeLimitSeconds = 1200f });
             Mod.SelfTest.Suite("levels-fail", LevelsFail, new SelfTestOptions { TimeLimitSeconds = 600f });
             AddLoopSuites();
+            AddDefaultsSuite();
+            // each level feature's suites (SelfTestLevel<Name>.cs): a method of this class named AddFeatureSuites_<Name>
+            var methods = new List<System.Reflection.MethodInfo>(GetType().GetMethods(System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic));
+            methods.Sort((a, b) => string.CompareOrdinal(a.Name, b.Name));
+            foreach (var m in methods)
+                if (m.Name.StartsWith("AddFeatureSuites_", System.StringComparison.Ordinal) && m.GetParameters().Length == 0) m.Invoke(this, null);
         }
 
         static bool HasPicture(GameObject item, System.Func<Sprite, bool> match)

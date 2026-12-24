@@ -190,6 +190,18 @@ class PagesTest(unittest.TestCase):
                       page("items.md"))
         self.assertNotIn("Problems", page("index.md"))
 
+    def test_spawn_columns(self):
+        """TubeKit 1.2.0: an item's size, and a Sosig profile's shown name, family, role, and spawner flag"""
+        kinds = {"items": [{"id": G + "Item/Target_PopSteelPlate20cm", "name": "Target_PopSteelPlate20cm", "source": "game",
+                            "bounds": [0, 0.3, 0, 0.3, 0.6, 0.2]}],
+                 "sosig-profiles": [{"id": G + "SosigProfile/SProfile_Greydog_Fast", "name": "SProfile_Greydog_Fast", "source": "game",
+                                     "asset": "SProfile_Greydog_Fast", "killPoints": 10, "displayName": "Greydog", "family": "Greydog",
+                                     "role": "None", "spawnable": True}]}
+        names, page = self.listing(kinds)
+        self.assertIn("| Size (m) |", page("items.md"))
+        self.assertIn("| 0.3 x 0.6 x 0.2 |", page("items.md"))
+        self.assertIn("| Greydog | Greydog | yes |", page("sosig-profiles.md"))
+
     def test_odd_values(self):
         """fields of the wrong type are shown empty, never an error"""
         kinds = {"items": [{"id": "x", "name": "x", "source": "game", "kind": "magazine", "fit": 5, "calibers": "no",

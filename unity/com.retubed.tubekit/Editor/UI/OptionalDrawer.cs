@@ -2,6 +2,7 @@
 // and the value. Off, the line shows "template's" in place of the value, with the template's number when a sheet gives
 // it, or what the caller says stands there, such as 0 for the price of a prop that has no template. One drawer serves
 // all five optional types.
+using System;
 using System.Globalization;
 using UnityEditor;
 using UnityEngine;
@@ -70,12 +71,31 @@ namespace TubeKit.Unity.Editor
                 case SerializedPropertyType.Integer: return value.intValue.ToString(CultureInfo.InvariantCulture);
                 case SerializedPropertyType.Boolean: return value.boolValue ? "on" : "off";
                 case SerializedPropertyType.Vector3: return Vec(value.vector3Value);
-                case SerializedPropertyType.Quaternion: return Vec(value.quaternionValue.eulerAngles);
+                case SerializedPropertyType.Quaternion: return Vec(Angles(value.quaternionValue));
                 default: return null;
             }
         }
 
         internal static string Num(double v) => v.ToString("0.#####", CultureInfo.InvariantCulture);
+
+        /// <summary>
+        /// A rotation as the field shows it: Euler angles in degrees, each from -180 to 180, rounded to a thousandth of a
+        /// degree, finer than a quaternion of six decimals holds, so 338.0001 shows as -22 and -0 as 0.
+        /// </summary>
+        internal static Vector3 Angles(Quaternion q)
+        {
+            var e = q.eulerAngles;
+            return new Vector3(Angle(e.x), Angle(e.y), Angle(e.z));
+        }
+
+        internal static float Angle(float degrees)
+        {
+            double a = Math.Round(degrees, 3);
+            a = a - 360.0 * Math.Floor((a + 180.0) / 360.0);
+            if (a == -180.0) a = 180.0;
+            a = Math.Round(a, 3);
+            return a == 0.0 ? 0f : (float)a;
+        }
 
         static string Vec(Vector3 v) => Num(v.x) + ", " + Num(v.y) + ", " + Num(v.z);
 
@@ -160,8 +180,8 @@ namespace TubeKit.Unity.Editor
                 }
                 case SerializedPropertyType.Quaternion:
                 {
-                    // shown as Euler angles in degrees, as the Transform shows a rotation
-                    var e = EditorGUI.Vector3Field(field, GUIContent.none, value.quaternionValue.eulerAngles);
+                    // shown as Euler angles in degrees from -180 to 180, as the Transform shows a rotation
+                    var e = EditorGUI.Vector3Field(field, GUIContent.none, Angles(value.quaternionValue));
                     if (EditorGUI.EndChangeCheck()) value.quaternionValue = Quaternion.Euler(e);
                     break;
                 }

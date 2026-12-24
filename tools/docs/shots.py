@@ -37,7 +37,7 @@ A shot (one entry of "shots"):
     kind       unity, game, or launcher
     pages      the weenies pages that show it
     what       one sentence: what the picture shows (the page's alt text says it again in its own words)
-    setup      kind "unity":    see unity\\DevProject\\Assets\\TubeKitTests\\Editor\\DocShots.cs and DocShotsGuns.cs (open, target, size,
+    setup      kind "unity":    see unity\\DevProject\\Assets\\TubeKitTests\\Editor\\DocShots.cs, DocShotsGuns.cs, and DocShotsFeatures.cs (open, target, size,
                                 view, select, fixture). size is in points, at most 800 x 840 (what fits above the taskbar at 150 percent)
                kind "game":     {"suite": "<suite of tests\\docs\\shotmod>", "picture": "<name the suite gives it>"}
                kind "launcher": {"auto": "<RETUBED.exe --auto steps>", "picture": "<the launcher's picture name>",
@@ -68,9 +68,12 @@ TUBEKIT_PY = os.path.join(ROOT, "tools", "tubekit.py")
 sys.path.insert(0, HERE)
 import annotate  # noqa: E402
 
-UNITY_OPEN = ("tubekit-window", "properties", "picture-window", "import-h3vr", "scene")
+UNITY_OPEN = ("tubekit-window", "properties", "picture-window", "import-h3vr", "scene", "lighting-window", "spawn-search", "animation")
 # the states of the docs level a unity shot may ask for (setup.level), as DocShots.LevelFixture makes them
-LEVEL_STATES = ("new", "yard", "in-profile", "dusk", "lamp-shadows", "plate", "moved-start", "broken")
+LEVEL_STATES = ("new", "yard", "in-profile", "dusk", "lamp-shadows", "plate", "moved-start", "broken",
+                "light-sky", "light-probe", "light-bake", "light-nobake", "items", "enemies", "navigation",
+                "motion", "terrain", "terrain-big", "terrain-no-collider", "terrain-tint",
+                "decal", "particles", "particles-lights", "course-made", "course", "course-targets", "showcase")
 UNITY_VERSION = "6000.3.3f1"
 UNITY_PLACES = (r"C:\Program Files\Unity " + UNITY_VERSION + r"\Editor\Unity.exe",
                 r"C:\Program Files\Unity\Hub\Editor" + "\\" + UNITY_VERSION + r"\Editor\Unity.exe")
@@ -123,9 +126,51 @@ def setup_problems(shot):
         if s.get("open") not in UNITY_OPEN:
             out.append("setup.open must be one of " + ", ".join(UNITY_OPEN))
         t = s.get("target", "profile")
-        if not (t == "profile" or t.startswith("item:") or t.startswith("level:") or (t.startswith("material:") and len(t) > 9)):
-            out.append("setup.target is profile, item:<ID>[/<child>][:<component>], material:<name>, or "
+        if not (t == "profile" or t.startswith("item:") or t.startswith("level:") or (t.startswith("material:") and len(t) > 9)
+                or (t.startswith("skin:") and len(t) > 5)):
+            out.append("setup.target is profile, item:<ID>[/<child>][:<component>], material:<name>, skin:<ID>, or "
                        "level:<scene>[/<child>][:<component>]")
+        # the 1.2.0 pages' setups (DocShotsFeatures.cs)
+        if "itemSheet" in s and not (isinstance(s["itemSheet"], str) and s["itemSheet"]):
+            out.append('setup.itemSheet is a game item\'s ID, or "none"')
+        if s.get("skinPaint") and not (t.startswith("skin:") and s.get("itemSheet") not in (None, "none")):
+            out.append("setup.skinPaint needs a skin: target and setup.itemSheet")
+        if "gamePart" in s and (s["gamePart"] != "slide" or s.get("open") != "scene"):
+            out.append('setup.gamePart is "slide", with open scene')
+        if "previewRounds" in s and not (isinstance(s["previewRounds"], int) and s["previewRounds"] >= 0 and s.get("open") == "scene"):
+            out.append("setup.previewRounds is a number of rounds, with open scene")
+        if "topRound" in s and not (isinstance(s["topRound"], list) and 3 <= len(s["topRound"]) <= 4
+                                    and all(isinstance(n, (int, float)) for n in s["topRound"]) and t.startswith("item:")):
+            out.append("setup.topRound is [up, forward, degrees] or [up, forward, degrees, lean], on an item target (DocShotsFeatures.MoveTopRound)")
+        if "reference" in s and not (isinstance(s["reference"], list) and len(s["reference"]) == 3 and isinstance(s["reference"][0], str)
+                                     and (isinstance(s["reference"][1], (int, float)) or (isinstance(s["reference"][1], list) and len(s["reference"][1]) == 3
+                                          and all(isinstance(x, (int, float)) for x in s["reference"][1])))
+                                     and isinstance(s["reference"][2], bool) and t.startswith("item:")):
+            out.append("setup.reference is [game item, side in meters or [x, y, z], see through], on an item target (DocShotsFeatures)")
+        if "templateList" in s and not (s["templateList"] is True and s.get("open") == "properties"):
+            out.append("setup.templateList is true, on a properties shot (DocShotsFeatures)")
+        if "previewMagazine" in s and not (s["previewMagazine"] is True and s.get("open") == "scene" and t.startswith("item:")):
+            out.append("setup.previewMagazine is true, on a scene shot of a gun (DocShotsFeatures)")
+        if "pickTop" in s and not (s["pickTop"] is True and s.get("open") == "scene" and "previewRounds" in s and "topRound" in s):
+            out.append("setup.pickTop is true, on a scene shot with previewRounds and topRound")
+        if "seeThrough" in s and not isinstance(s["seeThrough"], bool):
+            out.append("setup.seeThrough is true or false")
+        if "template" in s and s["template"] is not False:
+            out.append("setup.template is false (the template's drawing off for the shot), or left out")
+        if "gizmos" in s and (s["gizmos"] is not False or s.get("open") != "scene"):
+            out.append("setup.gizmos is false, with open scene, or left out")
+        if "hideParts" in s and not (isinstance(s["hideParts"], list) and s["hideParts"] and all(isinstance(x, str) and x for x in s["hideParts"])
+                                     and s.get("open") == "scene" and t.startswith("item:")):
+            out.append("setup.hideParts is a list of the item's children to switch off for the shot, on a scene shot of an item")
+        if "faintParts" in s and not (isinstance(s["faintParts"], list) and s["faintParts"] and all(isinstance(x, str) and x for x in s["faintParts"])
+                                      and s.get("open") == "scene" and t.startswith("item:")):
+            out.append("setup.faintParts is a list of the item's children drawn see-through for the shot, on a scene shot of an item")
+        if "frameOn" in s and not (isinstance(s["frameOn"], str) and s["frameOn"] and s.get("open") == "scene"):
+            out.append("setup.frameOn is a child of the item, with open scene")
+        if "frameSize" in s and not ("frameOn" in s and isinstance(s["frameSize"], (int, float)) and s["frameSize"] > 0.01):
+            out.append("setup.frameSize is meters above 0.01, with setup.frameOn")
+        if "grabPoint" in s and not (isinstance(s["grabPoint"], str) and s["grabPoint"] and t.startswith("item:")):
+            out.append("setup.grabPoint is a child's name, with an item target")
         if t.startswith("level:") and "level" not in s:
             out.append("setup.level names the docs level's state for a level target (DocShots.LevelFixture)")
         if "level" in s and s["level"] not in LEVEL_STATES:
@@ -177,6 +222,11 @@ def setup_problems(shot):
             out.append('setup.definitions is "long9" (DocShotsGuns.Definitions)')
         if "well" in s and not (s["well"] is True and s.get("open") == "scene"):
             out.append("setup.well is true, on a scene shot (DocShotsGuns.GunScene)")
+        if "scrollBack" in s and not (s.get("scroll") == "bottom" and isinstance(s["scrollBack"], (int, float)) and s["scrollBack"] > 0):
+            out.append("setup.scrollBack is a number of points above the end, with scroll bottom (DocShots.ScrollToEnd)")
+        if "wellAt" in s and not (s.get("well") is True and isinstance(s["wellAt"], list) and len(s["wellAt"]) == 3
+                                  and all(isinstance(x, (int, float)) and not isinstance(x, bool) for x in s["wellAt"])):
+            out.append("setup.wellAt is [x, y, z] in meters, with setup.well (DocShotsGuns.GunScene)")
         if "frame" in s and not (s["frame"] in ("sheet", "parts") and s.get("open") == "scene"):
             out.append('setup.frame is "sheet" or "parts", on a scene shot (DocShotsGuns.GunScene)')
         if "tools" in s and not (s["tools"] == "hidden" and s.get("open") == "scene"):

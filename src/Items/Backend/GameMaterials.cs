@@ -1,5 +1,5 @@
 // ModItems.GameMaterial: a MaterialDescription made into a material on the game's "Shader Graphs/Footlong Standard",
-// or, for a glow, on the URP particle shader the game has loaded. The decisions are MaterialRules.Decide (Unity-free,
+// or, for a glow or a particle material (format 9), on the URP particle shader the game has loaded. The decisions are MaterialRules.Decide (Unity-free,
 // tested offline); this file applies them to a Unity material. No game type is named here: only the shader's name and
 // its property names.
 using System;
@@ -70,6 +70,10 @@ namespace TubeKit.Backend
             return null;
         }
 
+        /// <summary>a package material's blend (format 9: lit, a transparent material drawn lit)</summary>
+        internal static MaterialBlend BlendOf(PkgMaterial m) =>
+            m.Blend == "additive" ? MaterialBlend.Additive : m.Blend != "transparent" ? MaterialBlend.Opaque : m.Lit ? MaterialBlend.LitTransparent : MaterialBlend.Transparent;
+
         internal static Material Make(TubeMod mod, MaterialDescription d)
         {
             if (d == null) return null;
@@ -82,21 +86,31 @@ namespace TubeKit.Backend
                 Emission = new[] { d.Emission.r, d.Emission.g, d.Emission.b },
                 Cutout = d.Cutout,
                 TwoSided = d.TwoSided,
-                Blend = d.Blend == MaterialBlend.Additive ? "additive" : d.Blend == MaterialBlend.Transparent ? "transparent" : "opaque",
+                Blend = d.Blend == MaterialBlend.Additive ? "additive" : d.Blend == MaterialBlend.Opaque ? "opaque" : "transparent",
+                Lit = d.Blend == MaterialBlend.LitTransparent,
+                VertexColors = Mathf.Clamp01(d.VertexColors),
+                Decal = d.DecalOrder.HasValue ? Mathf.Clamp(d.DecalOrder.Value, 0, PackageReader.MaxDecalOrder) : -1,
+                Particle = d.Particle != null,
+                FlipbookBlending = d.Particle != null && d.Particle.FlipbookBlending,
+                CameraFade = d.Particle?.CameraFade,
             };
             var plan = MaterialRules.Decide(input);
             string name = string.IsNullOrEmpty(d.Name) ? "Material" : d.Name;
-            if (plan.Shader == "glow")
+            if (plan.Shader == "glow" || plan.Shader == "particle")
             {
                 var gs = Glow();
                 if (gs != null) return SceneAssets.Track(MakeGlow(gs, plan, d, name));
                 mod?.Log.WarningOnce("tk-noglow", $"The game's particle shader is not loaded in this scene, so the glow material {name} is drawn opaque.");
                 input.Blend = "opaque";
+                input.Particle = false;
                 plan = MaterialRules.Decide(input);
             }
             var shader = Standard(mod);
             if (shader == null) return null;
-            if (plan.DroppedEmission) mod?.Log.WarningOnce("tk-cutemit:" + name, $"The material {name} is cut out and emissive. The game has no such variant, so it does not glow.");
+            if (plan.DroppedEmission)
+                mod?.Log.WarningOnce("tk-cutemit:" + name, input.Lit
+                    ? $"The material {name} is lit transparent and emissive. The game has no such variant, so it does not glow."
+                    : $"The material {name} is cut out and emissive. The game has no such variant, so it does not glow.");
             var mat = new Material(shader) { name = name };
             foreach (var kv in plan.Floats) if (mat.HasProperty(kv.Key)) mat.SetFloat(kv.Key, kv.Value);
             mat.shaderKeywords = plan.Keywords;
@@ -117,7 +131,9 @@ namespace TubeKit.Backend
                 packed = SceneAssets.Solid("packed " + r + " " + m, new Color32(255, r, m, 255), true);
             }
             mat.SetTexture("_PbrMap", packed);
-            if (mat.HasProperty("_OccRoughMetal")) mat.SetColor("_OccRoughMetal", Color.white);
+            // a lit decal reads no packed map: its roughness and metal are the material's own values
+            if (mat.HasProperty("_OccRoughMetal"))
+                mat.SetColor("_OccRoughMetal", plan.RoughMetalVector ? new Color(1f, Mathf.Clamp01(d.Roughness), Mathf.Clamp01(d.Metal), 1f) : Color.white);
             if (plan.Emissive)
             {
                 mat.SetColor("_EmissionColor", new Color(d.Emission.r, d.Emission.g, d.Emission.b, 1f));
@@ -136,9 +152,19 @@ namespace TubeKit.Backend
             if (m.HasProperty("_BaseColor")) m.SetColor("_BaseColor", d.Color);
             if (m.HasProperty("_Color")) m.SetColor("_Color", d.Color);
             foreach (var k in GlowKeywordsOff) m.DisableKeyword(k);
+            // format 9: an opaque particle material made from the game's transparent one
+            m.DisableKeyword("_SURFACE_TYPE_TRANSPARENT");
             foreach (var kv in plan.Floats) if (m.HasProperty(kv.Key)) m.SetFloat(kv.Key, kv.Value);
-            if (m.HasProperty("_CameraFadeParams")) m.SetVector("_CameraFadeParams", new Vector4(0f, 1e6f, 0f, 0f));
+            var fade = d.Particle?.CameraFade;
+            if (m.HasProperty("_CameraFadeParams"))
+                m.SetVector("_CameraFadeParams", fade != null && fade.Length >= 2 && fade[1] > fade[0]
+                    ? new Vector4(fade[0], 1f / (fade[1] - fade[0]), 0f, 0f) : new Vector4(0f, 1e6f, 0f, 0f));
             if (m.HasProperty("_SoftParticleFadeParams")) m.SetVector("_SoftParticleFadeParams", Vector4.zero);
+            if (plan.Emissive)
+            {
+                if (m.HasProperty("_EmissionColor")) m.SetColor("_EmissionColor", new Color(d.Emission.r, d.Emission.g, d.Emission.b, 1f));
+                if (m.HasProperty("_EmissionMap")) m.SetTexture("_EmissionMap", d.EmissionMap != null ? (Texture)d.EmissionMap : Texture2D.whiteTexture);
+            }
             foreach (var k in plan.Keywords) m.EnableKeyword(k);
             m.SetOverrideTag("RenderType", plan.RenderType);
             m.renderQueue = plan.Queue;

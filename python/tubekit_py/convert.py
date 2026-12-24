@@ -84,7 +84,8 @@ def inner_angle(outer, profile):
     ci = min(0.99999, co + (c50 - co) / math.sqrt(0.5))
     inner = 2 * math.degrees(math.acos(ci))
     return min(max(inner, 0.0), outer - 0.01)
-OWN_OUTPUTS = ("items.json", "meshes.bin", "manifest.json", "report.json", "HANDWORK.md", "choices.json", origin.MARKER)
+OWN_OUTPUTS = ("items.json", "meshes.bin", "manifest.json", "report.json", "HANDWORK.md", "choices.json", "sounds.json",
+               origin.MARKER)
 
 
 class SourceNotFound(Exception):
@@ -269,7 +270,7 @@ class Converter:
                 self.warn(f"item {spec.get('id') or spec.get('prefab') or spec.get('itemId')}: it could not be read "
                           f"({e.__class__.__name__}: {e})")
         self.arms.resolve()
-        ids = set()
+        ids, renamed = set(), {}
         for n, spec in enumerate(specs):
             src = rc.sources[spec["source"]]
             op = self.open(src)
@@ -296,6 +297,8 @@ class Converter:
             base, k = item["id"], 2
             while item["id"] in ids:
                 item["id"], k = f"{base}_{k}", k + 1
+            if item["id"] != base:
+                renamed.setdefault(base, item["id"])
             first, related, notes = item.pop("_first", None), item.pop("_related", None), item.pop("_notes", [])
             scripts = item.pop("_scripts", None)
             ak = item.pop("_armsKey", None)
@@ -341,6 +344,11 @@ class Converter:
                 self.handwork.append(("", "the choices this run made are in choices.json. To change one and keep it, "
                                           "name a choices file in the recipe (\"choices\": \"<file>.json\"), copy them "
                                           "there, and edit it"))
+        # the converted guns' own sounds: sound replacements kept to each gun, read by TubeKit by itself
+        sdoc = self.arms.sounds_doc(renamed)
+        if sdoc:
+            sdoc["producer"] = PRODUCER
+            self.out.write_json("sounds.json", sdoc)
         self.link_related()
         self.scripts_summary()
         self.log("textures and meshes")
@@ -351,7 +359,9 @@ class Converter:
         self.write_handwork()
         self.report["seconds"] = round(time.time() - t0, 1)
         self.report["counts"] = dict(items=len(doc["items"]), materials=len(doc["materials"]), meshes=len(doc["meshes"]),
-                                     sounds=len(doc["sounds"]), textures=len([f for f in self.out.written if f.startswith("tex/")]))
+                                     sounds=len(doc["sounds"]), textures=len([f for f in self.out.written if f.startswith("tex/")]),
+                                     soundReplacements=len((sdoc or {}).get("replace") or []),
+                                     replacementClips=len([f for f in self.out.written if f.startswith("sounds/")]))
         self.out.write_json("report.json", self.report)
         note = None if marker["shippable"] else marker["reason"]
         src_desc = {s.id: {"kind": s.kind, "own": s.own, "what": s.what()} for s in rc.used_sources()}
@@ -458,8 +468,10 @@ class Converter:
             if s.get(k):
                 lines.append(f"{k}: {s[k]}")
         lines += ["bound " + b for b in s.get("bound", [])]
+        lines += ["motion: " + b for b in s.get("motion", [])]
         lines += ["not bound: " + b for b in s.get("unbound", [])]
         lines += ["dropped: " + b for b in s.get("dropped", [])]
+        lines += ["sounds: " + b for b in s.get("sounds", [])]
         lines += notes
         lines += ["check in the game: " + b for b in s.get("check", [])]
         it["_notes"] = lines
@@ -1009,7 +1021,7 @@ def prepare_out(out, force=False):
         p = os.path.join(out, n)
         if os.path.isfile(p) and n != "convert_log.txt":
             os.remove(p)
-    for d, ext in (("tex", ".f45t"), ("sfx", ".wav")):
+    for d, ext in (("tex", ".f45t"), ("sfx", ".wav"), ("sounds", ".wav")):
         dd = os.path.join(out, d)
         if os.path.isdir(dd):
             for f in os.listdir(dd):

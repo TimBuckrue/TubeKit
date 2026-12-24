@@ -1,0 +1,65 @@
+{
+ "format": "tubekit.items",
+ "version": 9,
+ "producer": "make_particles",
+ "source": "TubeKit's particle test",
+ "materials": [
+  {
+   "id": "Floor",
+   "color": [
+    0.45,
+    0.45,
+    0.45
+   ],
+   "roughness": 0.9
+  },
+  {
+   "id": "Wall",
+   "color": [
+    0.08,
+    0.08,
+    0.09
+   ],
+   "roughness": 0.9
+  },
+  {
+   "id": "particle:Water",
+   "base": "tex/dot.f45t",
+   "blend": "transparent",
+   "particle": {}
+  },
+  {
+   "id": "particle:Smoke",
+   "base": "tex/dot.f45t",
+   "color": [
+    0.6,
+    0.6,
+    0.6,
+    0.7
+   ],
+   "blend": "transparent",
+   "particle": {}
+  },
+  {
+   "id": "particle:Spark",
+   "base": "tex/dot.f45t",
+   "color": [
+    1,
+    0.55,
+    0.15,
+    1
+   ],
+   "blend": "additive",
+   "particle": {}
+  },
+  {
+   "id": "particle:Fire",
+   "base": "tex/sheet.f45t",
+   "blend": "additive",
+   "particle": {
+    "flipbookBlending": true
+   }
+  }
+ ],
+ "items": []
+}

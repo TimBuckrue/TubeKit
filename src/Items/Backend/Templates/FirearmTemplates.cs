@@ -60,6 +60,8 @@ namespace TubeKit.Backend
             t.OwnFits = !TemplateOwn.Same(t.Fits, tplFit);
             if (t.OwnCalibers) ContentTables.SetField(fd, "_roundTypes", TemplateOwn.Refs<RoundTypeDef>(t.Calibers));
             if (t.OwnFits) ContentTables.SetField(fd, "_compatibleContainers", TemplateOwn.Refs<RoundContainerTypeDef>(t.Fits));
+            try { MuzzleMounts.Define(t, def); }
+            catch (Exception e) { KitLog.Debug($"items: {t.What}: its definition's mount types were not changed: {e.GetType().Name}: {e.Message}"); }
         }
 
         // ------------------------------------------------------------------------------------------------ the check
@@ -275,6 +277,7 @@ namespace TubeKit.Backend
             var root = c.Root.transform;
             var slf = c.Root.GetComponent<SelfLoadingFirearm>();
             if (slf == null) { ActionTemplates.Edit(c); return; }
+            FeedReach.Ensure();
             var bolt = slf.GetCyclicBolt(0);
             var barrels = slf.GetBarrels();
             var barrel = slf.GetBarrel(0);
@@ -331,7 +334,19 @@ namespace TubeKit.Backend
                 {
                     m.SetPositionAndRotation(muzzleNode.position, muzzleNode.rotation);
                     if (muzzleMount != null && !muzzleMount.IsChildOf(m))
-                        muzzleMount.SetPositionAndRotation(m.TransformPoint(mountPos), m.rotation * mountRot);
+                    {
+                        // a template whose mount is ahead of its muzzle draws a piece of threaded barrel up to it when
+                        // a device goes on (the M1911A1 4 mm, the G17Gen3 6 mm). With the template's model hidden that
+                        // piece is not drawn, and a device would hang that far off the model's muzzle. The mount then
+                        // sits at the muzzle point, so a device ends at the point
+                        var at = mountPos;
+                        if (HidesAll(f) && at.z > 0f)
+                        {
+                            KitLog.Detail($"items: {c.Item.What}: the muzzle mount sits at the muzzle point, not {at.z * 1000f:F1} mm ahead of it as on the template, whose model is hidden");
+                            at.z = 0f;
+                        }
+                        muzzleMount.SetPositionAndRotation(m.TransformPoint(at), m.rotation * mountRot);
+                    }
                 }
             }
             var grip = Node("mainGrip");
@@ -363,6 +378,23 @@ namespace TubeKit.Backend
                 var mount = Point(c.Root, kv.Key);
                 if (mount == null) c.Warn("rail:" + name, "the template has no mount " + name + ", so the point " + kv.Key + " is not used");
                 else mount.SetPositionAndRotation(n.position, n.rotation);
+            }
+
+            // a mount on the template's moving barrel moves back with the slide's first travel. With the template's model
+            // hidden and no part of the gun's own bound as the barrel, the drawn barrel stands still, so a device on
+            // the mount would slide into it. The mount then stands still with the gun
+            if (muzzleMount != null && HidesAll(f) && !f.Parts.Exists(p => p != null && p.Role == "barrel"))
+            {
+                var mt = muzzleMount.GetComponent<AttachmentMount>();
+                bool rides = false;
+                foreach (var tr in bolt?.BarrelAnimTransforms ?? new CyclicBolt.AnimationTransform[0])
+                    if (tr?.Transform != null && muzzleMount.IsChildOf(tr.Transform)) rides = true;
+                if (rides && mt != null)
+                {
+                    muzzleMount.SetParent(root, true);
+                    mt.dynamic = false;
+                    KitLog.Detail($"items: {c.Item.What}: the muzzle mount stands still with the gun, since no part of its own moves as the barrel");
+                }
             }
 
             // 2. the bindings. First the parts bound with pivot are moved to their node's origin (position only, parents
@@ -397,11 +429,17 @@ namespace TubeKit.Backend
                 if (!bound.Contains(part)) bound.Add(part);
             }
 
-            // 2b. format 4: rails of the gun's own, on their nodes, where the nodes now are
+            // 2b. format 4: rails of the gun's own, on their nodes, where the nodes now are, then format 8's muzzle mounts
+            // and mount covers (MuzzleMounts.cs)
             AddRails(c, bound);
+            MuzzleMounts.Edit(c);
+            // format 8: which hand may work each control (ControlHands.cs)
+            ControlHands.Edit(c);
 
             // 3. the template's look
             HideTemplate(c, f, bound);
+            // format 8: a bound node's own motion in place of its part's (PartMotions.cs), once the parts are found and hidden
+            PartMotions.Edit(c, pairs);
 
             // 4. values: the drawn slide travel (never the simulated travel), recoil, accuracy, the shot sound
             if (f.SlideTravel.HasValue && bolt?.AnimTransform != null) DrawnTravel(bolt, f.SlideTravel.Value, c);
@@ -424,6 +462,9 @@ namespace TubeKit.Backend
                 foreach (var w in slf.GetMagazineWells() ?? new MagazineWell[0])
                     if (w != null) ContentTables.SetField(w, "_compatibleContainerTypes", TemplateOwn.Refs<RoundContainerTypeDef>(t.Fits));
         }
+
+        /// <summary>whether the gun hides all of the template's model</summary>
+        internal static bool HidesAll(PkgFirearm f) => (f.HideTemplate ?? "all") == "all";
 
         /// <summary>the template's renderers hidden as firearm.hideTemplate says: all, the bound parts' (bound), or a list</summary>
         internal static void HideTemplate(TemplateCopy.Copy c, PkgFirearm f, List<Transform> bound)
@@ -462,9 +503,11 @@ namespace TubeKit.Backend
         /// format 4's wellEntry point: the first well's linear insertion runs from the entry node to the well, so a
         /// magazine slides in along the model's own well. The game places an inserting magazine at the seated pose less
         /// the insertion direction times the distance still to go, in the well's frame (MagazineWell._linearInsertionDirection
-        /// and _linearInsertionDistance), with the seated rotation all the way. The well's triggers, which catch a magazine
-        /// near the mouth, are turned about the well with the path and moved along it by the change of length, so they
-        /// stay at the mouth. A well that snaps or hinges a magazine in keeps its own way, with a warning
+        /// and _linearInsertionDistance), with the seated rotation all the way. The game starts an insertion when the
+        /// trigger at a magazine's top is inside the well's trigger, which on a game gun happens with the magazine at the
+        /// path's start. So the well's triggers keep their place against a magazine at the path's start: they move by
+        /// the change of that pose, the old direction times the old length less the new, and are not turned, since the
+        /// magazine is not. A well that snaps or hinges a magazine in keeps its own way, with a warning
         /// </summary>
         [MethodImpl(MethodImplOptions.NoInlining)]
         internal static void WellPath(TemplateCopy.Copy c, MagazineWell well, Transform entry)
@@ -484,17 +527,12 @@ namespace TubeKit.Backend
             var newDir = run / length;
             ContentTables.SetField(well, "_linearInsertionDirection", wt.InverseTransformDirection(newDir).normalized);
             ContentTables.SetField(well, "_linearInsertionDistance", length);
-            // the triggers: turned with the path about the well, and their distance along it scaled to the new length
-            var turn = Quaternion.FromToRotation(oldDir, newDir);
-            float scale = oldLength > 1e-4f ? length / oldLength : 1f;
+            // the triggers: where a magazine at the old path's start met them, a magazine at the new path's start does
+            var shift = oldDir * oldLength - newDir * length;
             foreach (var trg in c.Root.GetComponentsInChildren<MagazineWellTrigger>(true))
             {
                 if (trg == null || trg.magazineWell != well) continue;
-                var tr = trg.transform;
-                var rel = tr.position - wt.position;
-                float along = Vector3.Dot(rel, oldDir);
-                var across = rel - oldDir * along;
-                tr.SetPositionAndRotation(wt.position + turn * across + newDir * along * scale, turn * tr.rotation);
+                trg.transform.position += shift;
             }
             KitLog.Detail($"items: {c.Item.What}: the well's path {length * 1000f:F0} mm, {Vector3.Angle(oldDir, newDir):F1} degrees from the template's, {oldLength * 1000f:F0} mm");
         }

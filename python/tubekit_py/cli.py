@@ -197,7 +197,9 @@ def cmd_convert(a):
                 return PG.EXIT_FAILED
             rep = conv.report
             log(f"{len(doc['items'])} item(s), {len(doc['materials'])} materials, {len(doc['meshes'])} meshes, "
-                f"{len(doc['sounds'])} sounds, {rep['counts']['textures']} textures")
+                f"{len(doc['sounds'])} sounds, {rep['counts']['textures']} textures"
+                + (f", {rep['counts']['soundReplacements']} sound replacements of {rep['counts']['replacementClips']} "
+                   "clips in sounds.json" if rep["counts"].get("soundReplacements") else ""))
             if rep["skipped"]:
                 log(f"{len(rep['skipped'])} not converted: " + ", ".join(rep["skipped"]))
             log("verifying")

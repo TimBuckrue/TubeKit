@@ -143,6 +143,20 @@ namespace TubeKit.Backend
             if (depth > 0 && full == 0) touched = true;
         }
 
+        /// <summary>
+        /// Whether a vault scene saved through the vault page keeps this object: the game's pass keeps an object whose save
+        /// component is on (a game item), and the full pass keeps a mod item whose component is switched off (a built
+        /// item naming its definition, a template item) only while the vault part is installed (SaveSwitch). False for an
+        /// object with no save component. For a level's placed items (SpawnsFeature)
+        /// </summary>
+        [MethodImpl(MethodImplOptions.NoInlining)]
+        internal static bool KeptInVaultScenes(GameObject go)
+        {
+            if (go == null || !go.TryGetComponent<SerializableObjectRoot>(out var s)) return false;
+            if (s.enabled) return true;
+            return SaveSwitch.VaultBooted && IsSwitchedOffModRoot(s);
+        }
+
         static bool IsSwitchedOffModRoot(SerializableObjectRoot s)
         {
             if (s == null || s.enabled) return false;

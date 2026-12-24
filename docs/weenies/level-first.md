@@ -8,9 +8,9 @@ A level of your own in the Hub's sandbox panel, made in the Unity editor with no
 ## What you will make
 
 **Yard**, a level of your mod **Rail Kit**: a floor, a concrete wall, a steel wall, and a pillar under a blue sky, with
-the VendO beside the place you start. You pick it in the Hub's sandbox panel, as you pick the game's Indoor Range. The
-game loads the Indoor Range for it, switches the Indoor Range's walls, lights, and decoration off, and builds your
-level there while the view is black. The player, the VendO, and the game's systems stay.
+the VendO beside the place you start. You pick it in the Hub's sandbox panel, as you pick the game's Indoor Range. A
+level starts empty, with the game's player, VendO, and systems: the game loads the Indoor Range for them, switches
+everything else of it off, and builds your level there while the view is black.
 
 A level is a scene. Three TubeKit components make a scene a level: **TubeKit Level** names it and sets its sky and
 light, **TubeKit Player Start** marks where the player stands, and **TubeKit VendO Place** marks where the VendO
@@ -20,7 +20,9 @@ stands. Everything else in the scene that draws, collides, or shines becomes a p
 
 - [Your first mod, start to finish](start-first-mod.md), done: the project `C:\RailKit` with **Rail Kit** open in the
   TubeKit window.
-- TubeKit 1.0.0 or newer, in RETUBED and in your project. Levels made in Unity need it.
+- TubeKit 1.0.0 or newer, in RETUBED and in your project. Levels made in Unity need it. The level features of the
+  next pages, such as baked light, enemies, and moving parts, need 1.2.0: the TubeKit window says so when a level
+  uses one, with a button that sets **TubeKit Version**.
 - The game closed, for steps 13 to 16.
 - For steps 17 to 20: your headset and its VR app running, as for playing. Without a headset, step 15 shows the level
   on the desktop.
@@ -147,8 +149,8 @@ stands. Everything else in the scene that draws, collides, or shines becomes a p
 19. Pick **Yard** as you pick the game's levels.
 
     The view stays black while the level is built, then it fades in. You stand at the Player Start, facing the walls,
-    with the VendO at your left, as in the picture at the top of this page. Its SPAWNR lists every mod item, as the
-    Indoor Range's does.
+    with the VendO at your left, as in the picture at the top of this page. Its SPAWNR lists every mod item, as in the
+    game's own sandbox levels.
 
 20. Open the pause menu and press **Return To Hub**.
 
@@ -172,7 +174,21 @@ stands. Everything else in the scene that draws, collides, or shines becomes a p
 
 ## Next
 
-- [Light, sky, and fog](level-light-sky-fog.md): the sun, lamps of your own, and the light limit.
-- [Floors, walls, and what bullets hit](level-floors-colliders.md): your own models in the level.
+Make the yard your own, in this order:
+
+- [Floors, walls, and what bullets hit](level-floors-colliders.md): your own models, ramps, and walls.
 - [Where the player starts and the VendO stands](level-start-and-vendo.md): the two markers.
-- [Levels](../UNITY.md#levels) in TubeKit for Unity's manual: every rule, for every detail.
+- [Light, sky, and fog](level-light-sky-fog.md): a sunset, a dark night, lamps with soft shadows, and reflections.
+
+Then give it life:
+
+- [Targets and items in a level](level-items.md) and [Enemies in a level](level-enemies.md): steel, guns on a table,
+  and enemies that guard, wander, or patrol.
+- [Parts that move](level-moving-parts.md) and [Doors, buttons, and signals](level-signals.md): doors, lifts, pop-up
+  targets, and alarms, with [Sounds of your level](level-sounds.md).
+- [Decals](level-decals.md), [Particle systems](level-particles.md), and [Terrain in a level](level-terrain.md):
+  signs, fire, hills, and trees.
+- [Make a dynamic shooting course](level-course.md): a timed course with a score.
+- [A whole level](level-showcase.md): all of it together in one training yard, to see what each feature looks like.
+
+[Levels](../UNITY.md#levels) in TubeKit for Unity's manual has every rule, for every detail.

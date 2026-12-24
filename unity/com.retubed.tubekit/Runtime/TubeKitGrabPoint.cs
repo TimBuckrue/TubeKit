@@ -10,7 +10,8 @@ namespace TubeKit.Unity
 
     /// <summary>
     /// A place a hand holds the item. It copies the hold of a game item. Put it on an empty child of the node it hangs
-    /// on. Its own position and rotation place it. It is not a node: it has no mesh, collider, or children.
+    /// on. Its own position and rotation place it. It is not a node: it has no mesh, collider, or children. It is for a prop
+    /// or an attachment. A round, a magazine, or a gun made from a template keeps the template's grab points.
     /// </summary>
     [DisallowMultipleComponent]
     [AddComponentMenu("TubeKit/TubeKit Grab Point")]

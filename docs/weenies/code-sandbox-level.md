@@ -9,7 +9,8 @@ A level of your own in the Hub's sandbox panel.
 
 **My Range**, a wide green field with a row of posts, picked from the Hub's sandbox panel like the game's own levels.
 TubeKit loads the game's Indoor Range for it, keeps its player, its VendO, and the game's systems, switches off its
-walls and decoration, and runs your code while the view is black. Your code makes the field.
+walls and decoration, and runs your code while the view is black. Your code makes the field. The level starts with a
+light blue sky, a neutral gray light from every side, and TubeKit's sound, and your code may set its own.
 
 A level needs no code: [Your first level](level-first.md) makes one in the Unity editor, of your own models, with its
 sky, light, start, and VendO set in the inspector. Write a level in code when it must do something of its own while it is

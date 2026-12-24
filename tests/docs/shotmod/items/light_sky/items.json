@@ -1,0 +1,34 @@
+{
+  "format": "tubekit.items",
+  "version": 1,
+  "minReader": 1,
+  "producer": "TubeKit for Unity 1.2.0",
+  "source": "TubeKit's guide",
+  "materials": [
+    {
+      "id": "Yard ground",
+      "color": [0.35999999, 0.33999997, 0.28999996],
+      "roughness": 0.9
+    },
+    {
+      "id": "Yard concrete",
+      "color": [0.62, 0.61, 0.58],
+      "roughness": 0.9
+    }
+  ],
+  "meshes": [
+    {
+      "id": 0,
+      "name": "Docs cube",
+      "off": 0,
+      "len": 936,
+      "v": 24,
+      "i": 36,
+      "flags": 15,
+      "sub": [[0, 36]],
+      "bounds": [-0.5, -0.5, -0.5, 0.5, 0.5, 0.5]
+    }
+  ],
+  "sounds": [],
+  "items": []
+}

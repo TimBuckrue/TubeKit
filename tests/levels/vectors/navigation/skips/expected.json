@@ -1,0 +1,17 @@
+{
+ "error": null,
+ "levels": [
+  "Good"
+ ],
+ "skipped": [
+  [
+   "Text",
+   "navigation: must be true or false."
+  ],
+  [
+   "Number",
+   "navigation: must be true or false."
+  ]
+ ],
+ "warnings": []
+}

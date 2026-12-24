@@ -87,12 +87,16 @@ The other bolt actions work the same way: `M24A2` takes a magazine of its own fi
 10. Click **BoltRifle** at the top of the Hierarchy. On **TubeKit Firearm**, set **Hide Template** to **Bound** and
     **Colliders** to **Template**. Leave **Slide Travel** off.
 
-    ![The TubeKit Firearm inspector of the bolt rifle: Template on M24A1 marked 1, Hide Template on Bound and Colliders on Template marked 2, and Parts and Points with the bolt's and the trigger's lines marked 3](img/gun-bolt-action-parts.png)
+    ![The TubeKit Firearm inspector of the bolt rifle: Template on M24A1 marked 1, and Hide Template on Bound and Colliders on Template marked 2](img/gun-bolt-action-parts.png)
 
     **Template** says `M24A1` (1 in the picture). With **Bound** and **Template** (2 in the picture), the M24A1 draws
-    every part you have not made, with its own colliders. **Parts and Points** (3 in the picture) lists `Bolt: bolt`
-    and `Trigger: trigger`, each with the M24A1's part in brackets. A bolt action has no slide to draw: with **Slide
-    Travel** on, the check warns and offers **Turn Slide Travel off**.
+    every part you have not made, with its own colliders. A bolt action has no slide to draw: with **Slide Travel**
+    on, the check warns and offers **Turn Slide Travel off**.
+
+    ![The end of the bolt rifle's TubeKit Firearm inspector: Parts and Points with the bolt's and the trigger's lines marked 1](img/gun-bolt-action-points.png)
+
+    **Parts and Points** (1 in the picture), at the end of the inspector, lists `Bolt: bolt` and `Trigger: trigger`,
+    each with the M24A1's part in brackets.
 
     ![The Scene view on the bolt rifle's prefab: the bolt's green box marked 1, the trigger's green box marked 2, and the M24A1's parts it still draws, in orange, marked 3](img/gun-bolt-action-scene.png)
 

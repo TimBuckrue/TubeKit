@@ -110,6 +110,7 @@ other mods know them by it.
 | You see | Do this |
 | --- | --- |
 | `The Caliber own:Long9 names no caliber of the profile's definitions. ...` | The profile has no caliber with that ID. Check the line in **Definitions**: its **Kind** must be **Caliber**, and its **ID** written the same. |
+| `The Caliber own:Long9 names a caliber of the mod's own, but no profile lists the round, so it has none. ...` | The round is in no profile, so its calibers are not known. Drag its prefab onto **Items** in the TubeKit window, with this profile open. |
 | A warning on the profile that no round has the caliber `Long9` | Set **Caliber** on `Long9Round` to `own:Long9`, as in step 6. |
 | `Long9Pistol: a magazine it takes and a round that magazine holds` fails | The pistol's **Fits** and the magazine's **Fit**, or the pistol's and the magazine's **Calibers**, do not name the same definitions. |
 

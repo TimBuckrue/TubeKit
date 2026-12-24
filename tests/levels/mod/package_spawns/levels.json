@@ -1,0 +1,385 @@
+{
+ "format": "tubekit.levels",
+ "version": 2,
+ "producer": "make_package_spawns",
+ "levels": [
+  {
+   "id": "SpawnYard",
+   "name": "Test Spawn Yard",
+   "description": "Placed items for TubeKit's spawn test.",
+   "spawn": {
+    "pos": [
+     0,
+     0,
+     0
+    ]
+   },
+   "vendo": {
+    "pos": [
+     -4.0,
+     0.0,
+     3.0
+    ],
+    "rot": [
+     0.0,
+     0.7071068,
+     0.0,
+     0.7071068
+    ]
+   },
+   "sky": {
+    "color": [
+     0.45,
+     0.62,
+     0.85
+    ]
+   },
+   "spawns": [
+    {
+     "kind": "item",
+     "id": "extref://footlong.base/Item/Target_PopSteelPlate20cm",
+     "pos": [
+      0.0,
+      0.05,
+      5.0
+     ],
+     "rot": [
+      0.0,
+      1.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "item",
+     "id": "Crate",
+     "pos": [
+      2.0,
+      0.26,
+      4.0
+     ]
+    },
+    {
+     "kind": "item",
+     "id": "extref://footlong.base/TubeKitTestNoSuchItem",
+     "pos": [
+      -2.0,
+      0.1,
+      4.0
+     ]
+    },
+    {
+     "kind": "item",
+     "id": "Crate",
+     "pos": [
+      3.0,
+      0.26,
+      6.0
+     ],
+     "starts": "signal",
+     "node": 1
+    }
+   ],
+   "nodes": [
+    {
+     "name": "Floor",
+     "primitive": "cube",
+     "materials": [
+      "Ground"
+     ],
+     "pos": [
+      0,
+      -0.5,
+      0
+     ],
+     "scale": [
+      40,
+      1,
+      40
+     ],
+     "colliders": [
+      {
+       "shape": "box",
+       "size": [
+        1,
+        1,
+        1
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Signal Crate",
+     "pos": [
+      3.0,
+      0.26,
+      6.0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "EnemyArena",
+   "name": "Test Enemy Arena",
+   "description": "Enemies for TubeKit's spawn test.",
+   "spawn": {
+    "pos": [
+     0,
+     0,
+     0
+    ]
+   },
+   "vendo": {
+    "pos": [
+     -4.0,
+     0.0,
+     -3.0
+    ]
+   },
+   "sky": {
+    "color": [
+     0.5,
+     0.55,
+     0.65
+    ]
+   },
+   "spawns": [
+    {
+     "kind": "enemy",
+     "id": "extref://footlong.base/SosigProfile/SProfile_Worker_Scientist",
+     "pos": [
+      12.0,
+      0.0,
+      0.0
+     ],
+     "team": "friendly",
+     "behavior": "wander",
+     "radius": 4.0
+    },
+    {
+     "kind": "enemy",
+     "id": "extref://footlong.base/SosigProfile/SProfile_SoSecGuard_T0",
+     "pos": [
+      -12.0,
+      0.0,
+      2.0
+     ],
+     "team": "friendly",
+     "behavior": "patrol",
+     "points": [
+      [
+       -12.0,
+       0.0,
+       4.0
+      ],
+      [
+       -12.0,
+       0.0,
+       12.0
+      ],
+      [
+       -6.0,
+       0.0,
+       12.0
+      ]
+     ]
+    },
+    {
+     "kind": "enemy",
+     "id": "extref://footlong.base/SosigProfile/SProfile_Worker_Office",
+     "pos": [
+      4.0,
+      0.0,
+      6.0
+     ],
+     "team": "friendly",
+     "respawn": 5.0
+    },
+    {
+     "kind": "enemy",
+     "id": "extref://footlong.base/SosigProfile/SProfile_Worker_Engineer",
+     "pos": [
+      8.0,
+      0.0,
+      12.0
+     ],
+     "team": "friendly",
+     "behavior": "wander",
+     "starts": "signal",
+     "node": 5
+    },
+    {
+     "kind": "enemy",
+     "id": "extref://footlong.base/SosigProfile/SProfile_Greydog_Basic_Melee",
+     "pos": [
+      0.0,
+      0.0,
+      14.0
+     ],
+     "rot": [
+      0.0,
+      1.0,
+      0.0,
+      0.0
+     ],
+     "team": "hostile",
+     "starts": "signal",
+     "node": 6
+    }
+   ],
+   "nodes": [
+    {
+     "name": "Floor",
+     "primitive": "cube",
+     "materials": [
+      "Ground"
+     ],
+     "pos": [
+      0,
+      -0.5,
+      0
+     ],
+     "scale": [
+      40,
+      1,
+      40
+     ],
+     "colliders": [
+      {
+       "shape": "box",
+       "size": [
+        1,
+        1,
+        1
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Wall North",
+     "primitive": "cube",
+     "materials": [
+      "Wood"
+     ],
+     "pos": [
+      0,
+      1.5,
+      20
+     ],
+     "scale": [
+      40,
+      3,
+      0.5
+     ],
+     "colliders": [
+      {
+       "shape": "box",
+       "size": [
+        1,
+        1,
+        1
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Wall South",
+     "primitive": "cube",
+     "materials": [
+      "Wood"
+     ],
+     "pos": [
+      0,
+      1.5,
+      -20
+     ],
+     "scale": [
+      40,
+      3,
+      0.5
+     ],
+     "colliders": [
+      {
+       "shape": "box",
+       "size": [
+        1,
+        1,
+        1
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Wall East",
+     "primitive": "cube",
+     "materials": [
+      "Wood"
+     ],
+     "pos": [
+      20,
+      1.5,
+      0
+     ],
+     "scale": [
+      0.5,
+      3,
+      40
+     ],
+     "colliders": [
+      {
+       "shape": "box",
+       "size": [
+        1,
+        1,
+        1
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Wall West",
+     "primitive": "cube",
+     "materials": [
+      "Wood"
+     ],
+     "pos": [
+      -20,
+      1.5,
+      0
+     ],
+     "scale": [
+      0.5,
+      3,
+      40
+     ],
+     "colliders": [
+      {
+       "shape": "box",
+       "size": [
+        1,
+        1,
+        1
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Fallback Spawn",
+     "pos": [
+      8.0,
+      0.0,
+      12.0
+     ]
+    },
+    {
+     "name": "Guard Spawn",
+     "pos": [
+      0.0,
+      0.0,
+      14.0
+     ]
+    }
+   ]
+  }
+ ]
+}

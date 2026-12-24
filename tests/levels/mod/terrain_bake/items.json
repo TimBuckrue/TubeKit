@@ -1,0 +1,30 @@
+{
+  "format": "tubekit.items",
+  "version": 1,
+  "minReader": 1,
+  "producer": "TubeKit for Unity 1.2.0",
+  "source": "TubeKit's terrain bake",
+  "materials": [
+    {
+      "id": "Bake pale",
+      "base": "tex/Bake_pale_Color.f45t",
+      "roughness": 1,
+      "tiling": [0.25, 0.25]
+    }
+  ],
+  "meshes": [
+    {
+      "id": 0,
+      "name": "Ground Chunk 0 0",
+      "off": 0,
+      "len": 51492,
+      "v": 1089,
+      "i": 6144,
+      "flags": 15,
+      "sub": [[0, 6144]],
+      "bounds": [0, 0, 0, 32, 0, 24]
+    }
+  ],
+  "sounds": [],
+  "items": []
+}

@@ -1,6 +1,12 @@
 // One level scene, walked once: the editor's checks and, when a package is being built, the level's part of it (its
 // meshes and materials into items.json by the same rules as items, its nodes into levels.json). Validate runs it without
 // a PackageBuild: the same checks, and nothing is added. docs\UNITY.md, "Levels", says what each component becomes.
+//
+// The level features (LevelFeatureList, LevelFeature.Editor.cs) take part in the walk: a GameObject a feature counts is
+// a node, each node's GameObject goes to every feature after the node's own parts (ExportNode), a component a feature
+// exports is not "left out", and after the walk each feature exports its part of the level (Export). A feature that
+// throws is one error naming it, and the other features still run. Then every feature's costs are added up
+// (LevelBudget).
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -14,7 +20,7 @@ using UnityEngine.SceneManagement;
 
 namespace TubeKit.Unity.Editor
 {
-    internal sealed class LevelPass
+    internal sealed partial class LevelPass
     {
         static readonly Regex IdChars = new Regex("^[A-Za-z0-9_]+$");
         static readonly Regex HexGuid = new Regex("^[0-9A-Fa-f]{32}$");
@@ -79,7 +85,43 @@ namespace TubeKit.Unity.Editor
 
         Issue Note(string message, UnityEngine.Object context) => issues.Info(message, context, Id);
 
-        static bool Exported(GameObject go) => go != null && go.activeInHierarchy && !go.CompareTag("EditorOnly") && !UnderEditorOnly(go.transform);
+        // for the level features (LevelExport)
+        internal Issue ErrorOf(string message, UnityEngine.Object context) => Error(message, context);
+        internal Issue WarnOf(string message, UnityEngine.Object context) => Warn(message, context);
+        internal Issue NoteOf(string message, UnityEngine.Object context) => Note(message, context);
+        internal PackageBuild Build => build;
+        internal List<T> FindExported<T>() where T : Component => Find<T>();
+
+        /// <summary>runs one feature's part inside a guard: a throw is one error that names the feature</summary>
+        void Feature(LevelFeature f, string what, Action run)
+        {
+            try { run(); }
+            catch (Exception e)
+            {
+                Error("The level feature " + f.Name + " stopped on an unexpected problem " + what + ": " + e.Message.TrimEnd('.') + ". See the Console for details.", Level);
+                Debug.LogException(e);
+            }
+        }
+
+        static bool Exported(GameObject go) => go != null && (go.activeInHierarchy || ExportedHidden(go)) && !go.CompareTag("EditorOnly") && !UnderEditorOnly(go.transform);
+
+        /// <summary>an inactive GameObject that is exported hidden: every inactive object from it up is one a level feature exports hidden (ExportsHidden)</summary>
+        static bool ExportedHidden(GameObject go)
+        {
+            for (var t = go.transform; t != null; t = t.parent)
+            {
+                if (t.gameObject.activeSelf) continue;
+                bool hides = false;
+                foreach (var f in LevelFeatureList.All)
+                {
+                    try { hides = f.ExportsHidden(t.gameObject); }
+                    catch (Exception e) { Debug.LogException(e); }
+                    if (hides) break;
+                }
+                if (!hides) return false;
+            }
+            return true;
+        }
 
         static bool UnderEditorOnly(Transform t)
         {
@@ -141,6 +183,12 @@ namespace TubeKit.Unity.Editor
             Size();
             StaticLighting();
             Picture();
+            foreach (var f in LevelFeatureList.All)
+            {
+                var feature = f;
+                Feature(feature, "in the level", () => feature.Export(new LevelExport(this, feature)));
+            }
+            Budget();
             if (ignored.Count > 0)
                 Note("Left out, as the game's levels do not take them from a mod: " + ExportText.List(new List<string>(ignored)) + ".", Level);
         }
@@ -186,7 +234,7 @@ namespace TubeKit.Unity.Editor
             }
             Lvl.Description = l.description ?? "";
             Lvl.GridDescription = l.gridDescription ?? "";
-            if (!(l.drawDistance >= 0f)) Error("The draw distance must be 0 or more. 0 leaves the Indoor Range's.", l);
+            if (!(l.drawDistance >= 0f)) Error("The draw distance must be 0 or more. 0 keeps the game's.", l);
             else Lvl.DrawDistance = l.drawDistance;
             Lvl.ReturnToHub = l.returnToHub;
             Lvl.Tail = Text(l.soundTail);
@@ -200,7 +248,7 @@ namespace TubeKit.Unity.Editor
                     Error("The ambient intensity must be from 0 to 8.", l);
                 Lvl.AmbientIntensity = Mathf.Clamp(l.ambientIntensity, 0f, LevelReader.MaxAmbientIntensity);
             }
-            if (l.fog != LevelFog.BaseScene)
+            if (l.fog != LevelFog.GameDefault)
             {
                 Lvl.FogColor = Color01(l.fogColor);
                 if (l.fog == LevelFog.Fog && !(l.fogDensity > 0f && l.fogDensity <= 1f))
@@ -240,9 +288,11 @@ namespace TubeKit.Unity.Editor
                 startT = t;
             }
             var places = Find<TubeKitVendoPlace>();
-            if (places.Count == 0)
+            // a course has no VendO (CourseFeature notes a VendO place in one)
+            if (places.Count == 0 && CourseFeature.IsCourseScene(Scene)) { }
+            else if (places.Count == 0)
             {
-                var i = Warn("The level has no TubeKit VendO Place, so the VendO stands where the Indoor Range has it, which may be outside the level. Add one.", Level);
+                var i = Warn("The level has no TubeKit VendO Place, so the VendO stands where the game puts it, which may be outside the level. Add one.", Level);
                 var scene = Scene;
                 var at = startT != null ? startT.position + startT.rotation * new Vector3(-2.5f, 0f, 2.5f) : new Vector3(-2.5f, 0f, 2.5f);
                 var face = startT != null ? Quaternion.LookRotation(Vector3.ProjectOnPlane(startT.position - at, Vector3.up).normalized + new Vector3(0f, 0f, 1e-4f), Vector3.up) : Quaternion.identity;
@@ -284,6 +334,16 @@ namespace TubeKit.Unity.Editor
                 Error("The level has nothing to draw or stand on. Add a floor with a collider, such as with TubeKit > Create > Level.", Level);
         }
 
+        bool FeatureCounts(LevelFeature f, GameObject go)
+        {
+            try { return f.IsContent(go); }
+            catch (Exception e)
+            {
+                Debug.LogException(e);
+                return false;
+            }
+        }
+
         bool HasContent(GameObject go)
         {
             bool has = false;
@@ -291,6 +351,8 @@ namespace TubeKit.Unity.Editor
             {
                 has = go.GetComponent<MeshRenderer>() != null || go.GetComponent<SkinnedMeshRenderer>() != null || go.GetComponent<Collider>() != null
                       || go.GetComponent<Light>() != null || go.GetComponent<Terrain>() != null;
+                foreach (var f in LevelFeatureList.All)
+                    if (!has && FeatureCounts(f, go)) has = true;
                 for (int k = 0; k < go.transform.childCount; k++)
                     has |= HasContent(go.transform.GetChild(k).gameObject);
             }
@@ -318,21 +380,41 @@ namespace TubeKit.Unity.Editor
             Mesh(go, n);
             Colliders(go, n);
             LightOf(go, n);
+            foreach (var f in LevelFeatureList.All)
+            {
+                var feature = f;
+                Feature(feature, "on " + go.name, () => feature.ExportNode(new LevelExport(this, feature), go, n, index));
+            }
             Ignored(go);
             for (int k = 0; k < t.childCount; k++) Node(t.GetChild(k).gameObject, index);
         }
 
         static string Who(GameObject go) => go.name;
 
+        /// <summary>the fix Use a Box Collider on a flat mesh's issue, when a box is safe there (MeshFaces.BoxFor)</summary>
+        static void UseABox(Issue issue, GameObject go, MeshCollider mc)
+        {
+            var box = MeshFaces.BoxFor(mc.sharedMesh);
+            if (issue == null || !box.HasValue) return;
+            issue.FixLabel = "Use a Box Collider";
+            issue.Fix = () =>
+            {
+                UnityEditor.Undo.SetCurrentGroupName("Use a Box Collider");
+                var bc = UnityEditor.Undo.AddComponent<BoxCollider>(go);
+                bc.center = box.Value.center;
+                bc.size = box.Value.size;
+                UnityEditor.Undo.DestroyObjectImmediate(mc);
+                ExportCache.Bump();
+            };
+        }
+
         void Mesh(GameObject go, LvlNode n)
         {
-            if (go.GetComponent<SkinnedMeshRenderer>() != null)
-            {
-                Error(Who(go) + " has a Skinned Mesh Renderer, which a level cannot have. Use a Mesh Filter and a Mesh Renderer.", go.GetComponent<SkinnedMeshRenderer>());
-                return;
-            }
-            if (go.GetComponent<Terrain>() != null)
-                Error(Who(go) + " is a Terrain, which a level cannot have. Make the ground a mesh with a Mesh Collider.", go.GetComponent<Terrain>());
+            // a skinned mesh: LevelPassSkinned.cs
+            var smr = go.GetComponent<SkinnedMeshRenderer>();
+            if (smr != null) { Skinned(go, n, smr); return; }
+            // a terrain: LevelPassTerrain.cs
+            if (go.GetComponent<Terrain>() != null) TerrainNode(go, n);
             var mr = go.GetComponent<MeshRenderer>();
             var mf = go.GetComponent<MeshFilter>();
             if (mr == null) return;
@@ -356,7 +438,8 @@ namespace TubeKit.Unity.Editor
             }
             if (!ok) return;
             renderers.Add(mr);
-            if (mr.lightmapIndex >= 0 && mr.lightmapIndex < 65534) lightmapped.Add(go);
+            // a level feature that takes baked lighting (lighting) handles a lightmapped renderer, and says what it needs
+            if (mr.lightmapIndex >= 0 && mr.lightmapIndex < 65534 && !HandledByFeature(mr)) lightmapped.Add(go);
             if (!counted.ContainsKey(mesh))
             {
                 counted[mesh] = true;
@@ -374,6 +457,10 @@ namespace TubeKit.Unity.Editor
                 shared.MeshContext[id] = mesh;
             }
             foreach (var m in mats) n.Materials.Add(MaterialId(m));
+            // item package format 9: vertex colors need a mesh that has them
+            string noColors = MaterialBridge.VertexColorsWithout(build.Doc, n.Mesh, n.Materials);
+            if (noColors != null)
+                Warn(Who(go) + " has no vertex colors, so Vertex Colors on the material " + noColors + " has nothing to tint with. Use a mesh with vertex colors, or set Vertex Colors to 0.", mr);
         }
 
         bool Supported(Material m)
@@ -416,6 +503,8 @@ namespace TubeKit.Unity.Editor
             {
                 if (col == null) continue;
                 string kind = ObjectNames.NicifyVariableName(col.GetType().Name);
+                // a terrain's collider: its chunks' Mesh Colliders take its place (LevelPassTerrain.cs)
+                if (col is TerrainCollider && go.GetComponent<Terrain>() != null) { if (col.enabled) colliders.Add(col); continue; }
                 if (col is TerrainCollider || col is WheelCollider)
                 {
                     Error(Who(go) + " has a " + kind + ", which a level cannot have. Use box, sphere, capsule, or mesh colliders.", col);
@@ -429,6 +518,8 @@ namespace TubeKit.Unity.Editor
                 if (!col.enabled) { Note(Who(go) + " has a disabled " + kind + ", so it is left out.", col); continue; }
                 if (col.isTrigger)
                 {
+                    // a feature's own trigger collider (a zone, for one) is its to export
+                    if (HandledByFeature(col)) continue;
                     Warn(Who(go) + " has a " + kind + " marked Is Trigger, so it is left out. A level's colliders are solid. Turn off Is Trigger, or remove it.", col);
                     continue;
                 }
@@ -451,10 +542,20 @@ namespace TubeKit.Unity.Editor
                     default:
                         var mc = (MeshCollider)col;
                         if (mc.sharedMesh == null) { Error(Who(go) + " has a Mesh Collider with no mesh. Set its mesh, or remove it.", col); continue; }
+                        // what stops the game's bullets (MeshFaces.cs, measured by the suite levels-walls): a face stops shots
+                        // on its front only, and faces both ways at the same place let one through now and then
+                        if (!mc.convex)
+                        {
+                            int pairs = MeshFaces.DoubledPairs(mc.sharedMesh);
+                            if (pairs > 0)
+                                UseABox(Warn(Who(go) + "'s Mesh Collider has faces both ways at the same place (" + pairs + (pairs == 1 ? " pair" : " pairs") + "). The game's bullets go through such faces now and then. Give the wall a thickness: a Box Collider, or a mesh closed all round.", col), go, mc);
+                            else if (MeshFaces.UprightFlat(mc.sharedMesh, go.transform))
+                                UseABox(Note(Who(go) + "'s Mesh Collider is a flat wall of one face. It stops shots on its face only. If the player can get behind it, give it a thickness: a Box Collider, or a mesh closed all round.", col), go, mc);
+                        }
                         c.Shape = mc.convex ? "convexMesh" : "mesh";
                         if (build != null)
                         {
-                            int id = build.AddMesh(mc.sharedMesh, col);
+                            int id = build.AddMesh(ColliderMesh(go, mc.sharedMesh), col);
                             if (id < 0) { Errors++; continue; }
                             c.Mesh = id;
                             shared.MeshContext[id] = mc.sharedMesh;
@@ -486,6 +587,8 @@ namespace TubeKit.Unity.Editor
                 Error("The light on " + Who(go) + " is an area light, which only baked lighting has, and the game has none. Use a Point, Spot, or Directional light.", l);
                 return;
             }
+            // a Baked light whose light a level feature carries (lighting's lightmaps) is not a light of the level: it is in the bake
+            if (l.lightmapBakeType == LightmapBakeType.Baked && HandledByFeature(l)) return;
             if (l.lightmapBakeType == LightmapBakeType.Baked)
             {
                 var i = Error("The light on " + Who(go) + " is Baked, which the game does not load. Set its Mode to Realtime.", l);
@@ -493,7 +596,7 @@ namespace TubeKit.Unity.Editor
                 i.Fix = () => ExportFix.Change("Set light to Realtime", l, () => l.lightmapBakeType = LightmapBakeType.Realtime);
                 return;
             }
-            if (l.lightmapBakeType == LightmapBakeType.Mixed)
+            if (l.lightmapBakeType == LightmapBakeType.Mixed && !HandledByFeature(l))
             {
                 var i = Warn("The light on " + Who(go) + " is Mixed. The game uses only its real-time part. Set its Mode to Realtime to see in Unity what the game shows.", l);
                 i.FixLabel = "Set to Realtime";
@@ -541,18 +644,40 @@ namespace TubeKit.Unity.Editor
             foreach (var c in go.GetComponents<Component>())
             {
                 if (c == null) { ignored.Add("missing scripts"); continue; }
+                if (HandledByFeature(c)) continue;
+                // URP's own data of a Light or a Camera: URP adds it to every light it touches (a bake, the inspector), so it
+                // is not a script of the maker's. It goes with the Light, or with the Camera's own note
+                if (IsPipelineData(c)) continue;
                 if (c is Transform || c is MeshFilter || c is MeshRenderer || c is Collider || c is Light || c is TubeKitSurface
-                    || c is TubeKitLevel || c is TubeKitPlayerStart || c is TubeKitVendoPlace || c is SkinnedMeshRenderer || c is Terrain) continue;
+                    || c is TubeKitLevel || c is TubeKitPlayerStart || c is TubeKitVendoPlace || c is SkinnedMeshRenderer || c is Terrain || c is TubeKitTerrain) continue;
                 if (c is LightProbeGroup || c is ReflectionProbe) { probes.Add(c); continue; }
                 if (c is Rigidbody) ignored.Add("rigidbodies (a level does not move)");
                 else if (c is Camera) ignored.Add("cameras");
-                else if (c is AudioSource || c is AudioListener) ignored.Add("audio sources");
+                else if (c is AudioListener) ignored.Add("audio listeners (the player hears through the game's own)");
+                else if (c is AudioSource) ignored.Add("audio sources");
                 else if (c is Animator || c is Animation) ignored.Add("animators");
                 else if (c is ParticleSystem || c is ParticleSystemRenderer) ignored.Add("particle systems");
                 else if (c is Renderer) ignored.Add(ObjectNames.NicifyVariableName(c.GetType().Name) + "s");
                 else if (c is MonoBehaviour) ignored.Add("scripts");
                 else ignored.Add(ObjectNames.NicifyVariableName(c.GetType().Name) + "s");
             }
+        }
+
+        /// <summary>URP's data component of a Light or a Camera (UniversalAdditionalLightData, UniversalAdditionalCameraData), read by name: the package does not reference URP</summary>
+        internal static bool IsPipelineData(Component c)
+        {
+            var t = c.GetType();
+            return t.Namespace == "UnityEngine.Rendering.Universal" && (t.Name == "UniversalAdditionalLightData" || t.Name == "UniversalAdditionalCameraData");
+        }
+
+        bool HandledByFeature(Component c)
+        {
+            foreach (var f in LevelFeatureList.All)
+            {
+                try { if (f.Handles(c)) return true; }
+                catch (Exception e) { Debug.LogException(e); }
+            }
+            return false;
         }
 
         // ------------------------------------------------------------------------------------------ the floor under the start
@@ -636,6 +761,34 @@ namespace TubeKit.Unity.Editor
                 if (Mathf.Max(Mathf.Abs(b.min.x), Mathf.Abs(b.max.x), Mathf.Abs(b.min.z), Mathf.Abs(b.max.z), Mathf.Abs(b.min.y), Mathf.Abs(b.max.y)) <= FarFromMiddle) continue;
                 Warn(Who(c.gameObject) + " reaches more than 5 km from the scene's middle. There, positions lose precision and held items shake. Keep the level within 5 km.", c.gameObject);
                 break;
+            }
+        }
+
+        // ------------------------------------------------------------------------------------------ the budget
+        /// <summary>
+        /// every feature's costs added to the level's own (its triangles, and its meshes when building). A total above its
+        /// limit is one warning, only when a feature adds to it: the level's own sizes have their own warnings (Size)
+        /// </summary>
+        void Budget()
+        {
+            var features = new LevelBudget();
+            foreach (var f in LevelFeatureList.All)
+            {
+                var feature = f;
+                Feature(feature, "adding up its costs", () => feature.Budget(Lvl, features));
+            }
+            var all = new LevelBudget();
+            all.Add(LevelBudget.Kind.Triangles, triangles, "meshes");
+            if (build != null) all.Add(LevelBudget.Kind.Memory, build.MeshesBin.LongLength, "meshes");
+            foreach (var f in LevelFeatureList.All)
+            {
+                var feature = f;
+                Feature(feature, "adding up its costs", () => feature.Budget(Lvl, all));
+            }
+            foreach (var k in new[] { LevelBudget.Kind.Memory, LevelBudget.Kind.Triangles, LevelBudget.Kind.LoadTime })
+            {
+                string line = features.Total(k) > 0 ? all.Over(k) : null;
+                if (line != null) Warn(line + " The level may load slowly or not hold the frame rate in a headset.", Level);
             }
         }
 

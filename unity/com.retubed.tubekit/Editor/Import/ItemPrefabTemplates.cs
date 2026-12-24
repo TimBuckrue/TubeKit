@@ -91,9 +91,13 @@ namespace TubeKit.Unity.Editor
                     }
                     if (s.PerRoundPos != null) c.stack.perRoundPosition = new OptionalVector3(V3(s.PerRoundPos));
                     if (s.PerRoundRot != null) c.stack.perRoundRotation = new OptionalRotation(Q(s.PerRoundRot));
-                    if (s.TopPos != null) c.stack.topPosition = new OptionalVector3(V3(s.TopPos));
-                    if (s.TopRot != null) c.stack.topRotation = new OptionalRotation(Q(s.TopRot));
+                    // a top round a package before format 9 set on the template's fit was ignored in the game: left out, so
+                    // the magazine exported again looks as it did
+                    bool topUsed = s.TopAnyFit || c.fit.Length > 0;
+                    if (s.TopPos != null && topUsed) c.stack.topPosition = new OptionalVector3(V3(s.TopPos));
+                    if (s.TopRot != null && topUsed) c.stack.topRotation = new OptionalRotation(Q(s.TopRot));
                     if (s.TopSteps != null) c.stack.topSteps = new List<float>(s.TopSteps);
+                    if (s.Lean.HasValue) c.stack.lean = new OptionalFloat(s.Lean.Value);
                 }
                 c.colliders = Colliders(m.Colliders);
                 c.calibers = m.Calibers != null ? new List<string>(m.Calibers) : new List<string>();
@@ -120,6 +124,14 @@ namespace TubeKit.Unity.Editor
                 c.keepTags = f.KeepTags;
                 c.calibers = f.Calibers != null ? new List<string>(f.Calibers) : new List<string>();
                 c.fits = f.Fits != null ? new List<string>(f.Fits) : new List<string>();
+                // format 8: an empty list is no muzzle device
+                c.noMuzzleDevice = f.MuzzleMounts != null && f.MuzzleMounts.Count == 0;
+                c.muzzleMounts = f.MuzzleMounts != null ? new List<string>(f.MuzzleMounts) : new List<string>();
+                Set(ref c.muzzleThreadLength, f.MuzzleThreadLength);
+                // format 8: which hand works each control, As the template for one the package leaves out
+                c.hands = new FirearmHands();
+                if (f.Hands != null)
+                    foreach (var kv in f.Hands) ControlHandsGui.Set(c.hands, kv.Key, ControlHandsGui.Of(kv.Value));
 
                 // the reader allows one binding per node, and the component one per GameObject
                 foreach (var p in f.Parts)
@@ -134,6 +146,7 @@ namespace TubeKit.Unity.Editor
                     }
                     else tp.role = PartRoleOf(p.Role);
                     tp.pivot = p.Pivot;
+                    if (p.Motion != null && p.Part == null) SetMotion(tp, p.Motion);
                 }
                 foreach (var kv in f.Points)
                 {
@@ -195,6 +208,17 @@ namespace TubeKit.Unity.Editor
         }
 
         static ColliderSource Colliders(string s) => s == "nodes" ? ColliderSource.Nodes : s == "template" ? ColliderSource.Template : ColliderSource.Auto;
+
+        /// <summary>A part's own motion onto its TubeKit Part: each of the role's positions into its slot, in the package's order.</summary>
+        static void SetMotion(TubeKitPart tp, PkgMotion m)
+        {
+            if (m.At == null) return;
+            tp.ownMotion = true;
+            tp.motionType = m.Type == "linear" ? PartMotionType.Linear : PartMotionType.Rotation;
+            tp.motionAxis = m.Axis == "y" ? PartMotionAxis.Y : m.Axis == "z" ? PartMotionAxis.Z : PartMotionAxis.X;
+            tp.motionAt = new float[TubeKitPart.MotionSlots];
+            for (int k = 0; k < m.At.Length && k < TubeKitPart.MotionSlots; k++) tp.motionAt[k] = m.At[k];
+        }
 
         static PartRole PartRoleOf(string role)
         {

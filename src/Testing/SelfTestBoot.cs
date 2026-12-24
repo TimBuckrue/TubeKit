@@ -14,6 +14,8 @@ namespace TubeKit.Backend
             TemplateSheets.Arm();
             // the hand sheet (tools\tubekit.py hands) by its own, -tubekit-hand-sheet
             HandSheets.Arm();
+            // the item sheet (tools\tubekit.py items, or templates and hands with --item-sheets) by its own, -tubekit-item-sheet
+            ItemSheets.Arm();
             if (!SelfTestRunner.Arm())
             {
                 TubeFeatures.SelfTest.Set(FeatureState.Off, "The game was not started for a self-test.");

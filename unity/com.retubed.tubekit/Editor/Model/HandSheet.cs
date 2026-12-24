@@ -127,6 +127,28 @@ namespace TubeKit.Unity.Editor
         internal JValue Settings;
         internal HandItemShape Main;
         internal readonly List<HandItemAlternate> Alternates = new List<HandItemAlternate>();
+        /// <summary>A magazine's palming on this grab point, or null.</summary>
+        internal HandItemPalm Palm;
+        /// <summary>On an attachment, the place from its attach point, or null.</summary>
+        internal HandItemPlace Attach;
+        /// <summary>False for a sheet written before attach: it cannot say whether the item is an attachment.</summary>
+        internal bool AttachKnown;
+    }
+
+    /// <summary>A place: a position and a rotation.</summary>
+    internal sealed class HandItemPlace
+    {
+        internal float[] Pos, Rot;
+    }
+
+    /// <summary>
+    /// Where a magazine's palming puts a second magazine while the hand holds this grab point: the palming component's
+    /// place in the root's frame, and its reference and secondary points per hand in that frame. The hand holds the first
+    /// magazine, and the second one's component sits at the first one's times secondary times inverse(reference).
+    /// </summary>
+    internal sealed class HandItemPalm
+    {
+        internal HandItemPlace Frame, ReferenceLeft, ReferenceRight, SecondaryLeft, SecondaryRight;
     }
 
     internal sealed class HandItemSheet
@@ -680,8 +702,36 @@ namespace TubeKit.Unity.Editor
                     alt.Shape = Shape(a.Get("shape"), pa + ".shape");
                     o.Alternates.Add(alt);
                 }
+                o.Palm = Palm(g.Get("palm"), p + ".palm");
+                var at = g.Get("attach");
+                o.AttachKnown = at != null;
+                if (at != null && at.Kind != JKind.Null) o.Attach = Place(at, p + ".attach");
                 s.GrabPoints.Add(o);
             }
+        }
+
+        static HandItemPlace Place(JValue v, string path)
+        {
+            if (v == null || v.Kind != JKind.Object) throw new Fail(path, "must be an object");
+            if (!Nums(v.Get("pos"), 3)) throw new Fail(path + ".pos", "must be 3 numbers");
+            if (!Unit(v.Get("rot"))) throw new Fail(path + ".rot", "must be 4 numbers of length 1");
+            return new HandItemPlace { Pos = ToFloats(v.Get("pos")), Rot = ToFloats(v.Get("rot")) };
+        }
+
+        static HandItemPalm Palm(JValue v, string path)
+        {
+            if (Missing(v)) return null;
+            if (v.Kind != JKind.Object) throw new Fail(path, "must be an object or null");
+            var o = new HandItemPalm { Frame = Place(v.Get("frame"), path + ".frame") };
+            var r = v.Get("reference");
+            if (r == null || r.Kind != JKind.Object) throw new Fail(path + ".reference", "must be an object");
+            o.ReferenceLeft = Place(r.Get("left"), path + ".reference.left");
+            o.ReferenceRight = Place(r.Get("right"), path + ".reference.right");
+            var sp = v.Get("secondary");
+            if (sp == null || sp.Kind != JKind.Object) throw new Fail(path + ".secondary", "must be an object");
+            o.SecondaryLeft = Place(sp.Get("left"), path + ".secondary.left");
+            o.SecondaryRight = Place(sp.Get("right"), path + ".secondary.right");
+            return o;
         }
 
         static HandItemShape Shape(JValue v, string path)

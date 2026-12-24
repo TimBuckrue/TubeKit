@@ -56,8 +56,8 @@ namespace TubeKit.Backend
             });
         }
 
-        /// <summary>the VendO's picture: an inert copy with the template's look and the package's model</summary>
-        internal static GameObject Picture(TemplateItem t) => TemplateCopy.Inert(t);
+        /// <summary>the VendO's picture: an inert copy with the template's look and the package's model, its prefab loaded over frames</summary>
+        internal static IEnumerator Picture(TemplateItem t, IconModelRequest r) => TemplateCopy.InertRoutine(t, r);
 
         /// <summary>true when the VendO lists the item and may spawn it</summary>
         internal static bool Available(TemplateItem t) => t != null && TemplateDefs.Problem(t) == null && t.Probe != 3;

@@ -1,0 +1,53 @@
+{
+ "error": null,
+ "levels": [
+  "Good"
+ ],
+ "skipped": [
+  [
+   "NoType",
+   "spawns[0].type: is required."
+  ],
+  [
+   "TypeBad",
+   "spawns[0].type: must be one of paper, noShoot, animated, steel, spinner, plateRack, plinth, or climb."
+  ],
+  [
+   "VariantBad",
+   "spawns[0].variant: must be one of full, diagonalLeft, diagonalRight, halfLeft, halfRight, halfUp, or tuxedo."
+  ],
+  [
+   "VariantOfOther",
+   "spawns[0].variant: must be one of popper, popperMini, plate20, plate30, pepper, or pepperMini."
+  ],
+  [
+   "MotionBad",
+   "spawns[0].motion: must be one of slideUp, slideLeft, slideRight, swingLeft, or swingRight."
+  ],
+  [
+   "OnEmpty",
+   "spawns[0].on: must be a signal's name: 1 to 40 letters, digits, spaces, hyphens, or underscores."
+  ],
+  [
+   "OnLong",
+   "spawns[0].on: must be a signal's name: 1 to 40 letters, digits, spaces, hyphens, or underscores."
+  ],
+  [
+   "OnBadChars",
+   "spawns[0].on: must be a signal's name: 1 to 40 letters, digits, spaces, hyphens, or underscores."
+  ],
+  [
+   "SendNumber",
+   "spawns[0].send: must be text."
+  ],
+  [
+   "RidesFar",
+   "spawns[0].rides: the level has no node 3."
+  ],
+  [
+   "RidesHalf",
+   "spawns[0].rides: must be a whole number."
+  ]
+ ],
+ "warnings": []
+}

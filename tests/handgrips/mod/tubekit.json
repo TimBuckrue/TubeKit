@@ -1,0 +1,23 @@
+{
+  "guid": "tubekit.test.handgrips",
+  "name": "TubeKit Hand Grips Test",
+  "version": "0.1.0",
+  "author": "TubeKit_Tests",
+  "namespace": "TubeKit_Tests",
+  "description": "TubeKit's own test mod for a grip moved to the hand, on a gun and on a foregrip, and for a magazine palmed by the game. Developer use only.",
+  "retubed": "C:\\RETUBED",
+  "tubekit": "1.2.0",
+  "assembly": "TubeKitHandGripsTest",
+  "package": {
+    "name": "TubeKit_Hand_Grips_Test",
+    "files": []
+  },
+  "bundles": [],
+  "items": "items",
+  "suites": [
+    "hand-grips",
+    "hand-palm",
+    "hand-sheet-turn"
+  ],
+  "website": ""
+}

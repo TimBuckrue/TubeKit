@@ -561,6 +561,45 @@ namespace TubeKit.Unity.DevTests
         }
 
         [TkTest]
+        static void HandMoveWarningAndItsUndo()
+        {
+            bool off = HandMoveWarning.Off;
+            var shown = HandTool.Shown;
+            try
+            {
+                HandTool.Shown = HandsShown.Right;
+                var c = Prop(out var ctx);
+                HandTool.SetEditing(c, HandShape.Main);
+                HandMoveWarning.Off = false;
+                T.Equal(ctx.Grip.BlendIds().Count > 0, HandMoveWarning.Wanted(ctx), "wanted on a grip with states, and only there");
+                HandMoveWarning.Off = true;
+                T.False(HandMoveWarning.Wanted(ctx), "not wanted once the project turned it off");
+                T.True(HandMoveWarning.Off, "the project keeps the choice");
+                HandMoveWarning.Off = false;
+                T.False(HandMoveWarning.Off, "and gives it up again");
+                T.False(HandMoveWarning.Wanted(null), "no grip, no warning");
+
+                // Undo takes a move of the hand back, in as many steps as the drag made
+                Undo.IncrementCurrentGroup();
+                var before = HandTool.Drawn(ctx, false).World(ctx.Place)[HandJoints.Wrist].P;
+                int group = Undo.GetCurrentGroup();
+                HandTool.MoveWrist(ctx, false, new Vector3(0.01f, 0f, 0f), Q4.Identity);
+                HandTool.MoveWrist(ctx, false, new Vector3(0f, 0.005f, 0f), Q4.Identity);
+                var moved = HandTool.Drawn(ctx, false).World(ctx.Place)[HandJoints.Wrist].P;
+                T.True((HandContext.Vec(moved) - HandContext.Vec(before)).magnitude > 0.009f, "the hand moved");
+                Undo.IncrementCurrentGroup();
+                HandMoveWarning.UndoMove(group);
+                var back = HandTool.Drawn(ctx, false).World(ctx.Place)[HandJoints.Wrist].P;
+                T.True((HandContext.Vec(back) - HandContext.Vec(before)).magnitude < 1e-5f, "Undo puts the hand where it was before the move");
+            }
+            finally
+            {
+                HandMoveWarning.Off = off;
+                HandTool.Shown = shown;
+            }
+        }
+
+        [TkTest]
         static void UndoRestores()
         {
             bool limits = HandTool.Limits;

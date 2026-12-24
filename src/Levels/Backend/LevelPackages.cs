@@ -9,10 +9,14 @@
 //      mesh, texture, and material made is tracked by the build (LevelBuildContext.Track), so it is destroyed when
 //      LevelTeardown says, and kept out of SceneAssets, which would destroy it at the scene's unload
 //   3. the sun, the ambient light (with the base scene's light probes, so items and hands match the level), the sky
-//      (the head camera's background), and the fog (a fog volume the game's FogManager keeps)
-//   4. the player's start (LevelBuildContext.SetSpawn, which fails the build without ground), the VendO, and the box
-//      outside which bullets vanish, widened to the level's colliders
-// OnLeaving puts back what outlasts the scene: the head camera's background and the bullets' box.
+//      (the head camera's background), and the fog (a fog volume the game's FogManager keeps). What the level does
+//      not set keeps TubeKit's defaults, which LevelBuilder sets for every level
+//   4. the player's start (LevelBuildContext.SetSpawn, which fails the build without ground) and the VendO
+// LevelBuilder widens the bullets' box for every level, and puts it back with the head camera's sky.
+//
+// The level features see the package's level (LevelDefinition.PackageLevel, LevelContext.Package), its files, and its
+// nodes by index (LevelContext.Node), set here as the build reads and makes them. Each feature's Define copies what it
+// read into the definition once, when the package is added.
 using System;
 using System.Collections;
 using System.Collections.Generic;
@@ -26,8 +30,6 @@ namespace TubeKit.Backend
     {
         /// <summary>the game's Environment layer: the player stands on it and bullets hit it</summary>
         internal const int EnvironmentLayer = 3;
-        /// <summary>meters around the level's colliders that bullets still fly in</summary>
-        internal const float BulletMargin = 50f;
 
         internal static LevelPackage Unavailable(TubeMod mod, ItemPackage pkg, string why)
         {
@@ -87,8 +89,15 @@ namespace TubeKit.Backend
                     ContentId = l.ContentId,
                     SceneGuid = l.SceneGuid,
                     Build = ctx => run.Build(ctx),
-                    OnLeaving = h => run.Leave(),
+                    PackageLevel = l,
+                    PackageItems = st.Doc,
+                    PackageFolder = pkg.Folder,
                 };
+                foreach (var f in LevelFeatureList.All)
+                {
+                    var feature = f;
+                    Safe.Run(mod.Log, $"the level feature {feature.Name} of the level {l.Id}", () => feature.Define(l, def));
+                }
                 lp.LevelList.Add(levels.Add(def));
             }
             string from = doc.Producer.Length > 0 ? ", written by " + doc.Producer : "";
@@ -109,22 +118,11 @@ namespace TubeKit.Backend
             internal PackageState Package;
             internal LvlLevel Level;
 
-            // what OnLeaving puts back: the camera and the bullets' box outlast the scene
-            Camera head;
-            bool cameraSet;
-            CameraClearFlags clearWas;
-            Color backgroundWas;
-            UnityEngine.Object bulletHolder;
-            Bounds? bulletsWas;
-
             ModLog Log => Mod.Log;
             string Label => Level.Name;
 
             internal IEnumerator Build(LevelBuildContext ctx)
             {
-                cameraSet = false;
-                bulletHolder = null;
-                bulletsWas = null;
                 var l = Level;
 
                 // 0. the start and the VendO, in the build's first step, before anything yields: the moment a level built
@@ -134,7 +132,9 @@ namespace TubeKit.Backend
                 // levels set their spawn here and keep it. LevelBuilder places the player again on the ground when the
                 // build ends, as for every level.
                 ctx.SetSpawn(V3(l.SpawnPos), Q(l.SpawnRot));
-                if (l.VendoPos != null)
+                // a level on a stage of another scene (LevelBuilder.BeginAt) has no VendO of its own
+                bool onStage = ctx.Builder != null && ctx.Builder.OnStage;
+                if (l.VendoPos != null && !onStage)
                 {
                     string why = null;
                     try { why = LevelGame.MoveVendo(ctx.Scene, V3(l.VendoPos), Q(l.VendoRot)); }
@@ -152,6 +152,8 @@ namespace TubeKit.Backend
                     ctx.Fail("reading the package's files", (e.InnerException ?? e).Message);
                     yield break;
                 }
+                var pipeline = ctx.Builder != null ? ctx.Builder.Pipeline : null;
+                if (pipeline != null) pipeline.Files = bytes;
                 if (GameMaterials.Standard(Mod) == null)
                 {
                     ctx.Fail("making materials", "the game's standard shader is not loaded in this scene");
@@ -161,6 +163,8 @@ namespace TubeKit.Backend
                 // 2. the nodes
                 var made = new List<GameObject>(l.Nodes.Count);
                 var assets = new Assets(Mod, Package, ctx, bytes);
+                // the level features ask for the same meshes, textures, and materials by their IDs (LevelContext.Material)
+                if (pipeline != null) pipeline.Assets = assets;
                 int colliders = 0, lights = 0;
                 Light sun = null;
                 var unknownSurfaces = new HashSet<string>(StringComparer.Ordinal);
@@ -173,6 +177,7 @@ namespace TubeKit.Backend
                     go.transform.localRotation = Q(n.Rot);
                     go.transform.localScale = V3(n.Scale);
                     made.Add(go);
+                    if (pipeline != null) pipeline.Nodes.Add(go);
                     string what = $"{Label}: node {i} ({n.Name})";
                     if (n.Mesh.HasValue || n.Primitive != null)
                     {
@@ -204,9 +209,6 @@ namespace TubeKit.Backend
                 // 3. light, sky, and fog
                 Lighting(ctx, sun);
                 yield return null;
-
-                // 4. the bullets
-                Bullets(ctx);
                 Log.Verbose($"{Label}: {made.Count} nodes, {colliders} colliders, {lights} lights{(sun != null ? " and a sun" : "")}, {assets.Count} assets made");
             }
 
@@ -249,45 +251,25 @@ namespace TubeKit.Backend
                 return light;
             }
 
-            /// <summary>the level's sun, ambient light, sky, and fog. The base scene's lighting was saved before the build (LevelBuilder)</summary>
+            /// <summary>
+            /// the level's sun, ambient light, sky, and fog. What it does not set keeps TubeKit's defaults (LevelBuilder).
+            /// The base scene's lighting was saved before the build
+            /// </summary>
             void Lighting(LevelBuildContext ctx, Light sun)
             {
                 var l = Level;
+                // on a stage of another scene (LevelBuilder.BeginAt) the scene's own light probes and fog stay its own:
+                // the ambient light goes into the scene's settings only, and the fog covers the stage only
+                var stage = ctx.Builder != null ? ctx.Builder.Stage : null;
                 if (sun != null) RenderSettings.sun = sun;
-                bool linear = QualitySettings.activeColorSpace == ColorSpace.Linear;
-                if (l.Ambient != null)
-                {
-                    var c = C(l.Ambient);
-                    RenderSettings.ambientMode = AmbientMode.Flat;
-                    RenderSettings.ambientLight = c * l.AmbientIntensity;
-                    RenderSettings.ambientIntensity = 1f;
-                    var sh = new SphericalHarmonicsL2();
-                    // color × intensity, then to linear, as the editor's Flat ambient light (LevelRules.AmbientLinear)
-                    var lin = LevelRules.AmbientLinear(l.Ambient, l.AmbientIntensity);
-                    sh.AddAmbientLight(linear ? new Color(lin[0], lin[1], lin[2], 1f) : c * l.AmbientIntensity);
-                    RenderSettings.ambientProbe = sh;
-                    // items, hands, and the VendO are lit by the base scene's light probes: they take the level's light
-                    try
-                    {
-                        var probes = LightmapSettings.lightProbes;
-                        if (probes != null && probes.count > 0)
-                        {
-                            var all = new SphericalHarmonicsL2[probes.count];
-                            for (int i = 0; i < all.Length; i++) all[i] = sh;
-                            probes.bakedProbes = all;
-                        }
-                    }
-                    catch (Exception e) { Log.Warning($"{Label}: the light probes could not take the level's ambient light: {e.Message}"); }
-                }
+                // items, hands, and the VendO are lit by the base scene's light probes: they take the level's light too
+                if (l.Ambient != null) LevelLighting.WriteAmbient(l.Ambient, l.AmbientIntensity, Log, Label, stage == null);
                 if (l.Sky != null)
                 {
-                    head = ctx.HeadCamera;
-                    if (head == null) Log.Warning($"{Label}: there is no head camera, so the sky stays the base scene's.");
+                    var head = ctx.HeadCamera;
+                    if (head == null) Log.Warning($"{Label}: there is no head camera, so the level's sky cannot be set.");
                     else
                     {
-                        clearWas = head.clearFlags;
-                        backgroundWas = head.backgroundColor;
-                        cameraSet = true;
                         head.clearFlags = CameraClearFlags.SolidColor;
                         head.backgroundColor = C(l.Sky);
                         RenderSettings.skybox = null;
@@ -300,76 +282,18 @@ namespace TubeKit.Backend
                     RenderSettings.fogMode = FogMode.ExponentialSquared;
                     RenderSettings.fogColor = c;
                     RenderSettings.fogDensity = l.FogDensity;
-                    try { LevelGame.AddFog(ctx.Root, c, l.FogDensity); }
+                    try { LevelGame.AddFog(ctx.Root, c, l.FogDensity, stage != null ? stage.Box : (Bounds?)null); }
                     catch (Exception e) { Log.Warning($"{Label}: the game's fog could not be set, so the fog may not show ({e.GetType().Name}: {e.Message})."); }
-                }
-            }
-
-            /// <summary>bullets vanish outside the base scene's box: it grows to hold the level's colliders</summary>
-            void Bullets(LevelBuildContext ctx)
-            {
-                try
-                {
-                    Physics.SyncTransforms();
-                    bool any = false;
-                    var b = new Bounds();
-                    foreach (var c in ctx.Root.GetComponentsInChildren<Collider>())
-                    {
-                        if (c == null || !c.enabled) continue;
-                        if (!any) { b = c.bounds; any = true; }
-                        else b.Encapsulate(c.bounds);
-                    }
-                    if (!any) return;
-                    var was = LevelGame.ProjectileBounds(ctx.Scene, out var holder);
-                    if (holder == null || !was.HasValue)
-                    {
-                        Log.Verbose($"{Label}: the base scene has no box for bullets, so none was widened");
-                        return;
-                    }
-                    b.Expand(BulletMargin * 2f);
-                    var wide = was.Value;
-                    wide.Encapsulate(b);
-                    if (wide == was.Value) return;
-                    bulletHolder = holder;
-                    bulletsWas = was;
-                    LevelGame.SetProjectileBounds(holder, wide);
-                    Log.Verbose($"{Label}: bullets fly in {wide.size} around {wide.center} (the base scene's box was {was.Value.size})");
-                }
-                catch (Exception e) { Log.Warning($"{Label}: the box where bullets fly could not be widened, so shots far out may vanish ({e.GetType().Name}: {e.Message})."); }
-            }
-
-            /// <summary>OnLeaving: the head camera's background and the bullets' box outlast the scene</summary>
-            internal void Leave()
-            {
-                if (cameraSet)
-                {
-                    cameraSet = false;
-                    try
-                    {
-                        if (head != null)
-                        {
-                            head.clearFlags = clearWas;
-                            head.backgroundColor = backgroundWas;
-                        }
-                    }
-                    catch (Exception e) { Log.Warning($"{Label}: the head camera's sky could not be put back: {e.Message}"); }
-                }
-                if (bulletsWas.HasValue)
-                {
-                    var was = bulletsWas.Value;
-                    bulletsWas = null;
-                    try { LevelGame.SetProjectileBounds(bulletHolder, was); }
-                    catch (Exception e) { Log.Warning($"{Label}: the box where bullets fly could not be put back: {e.Message}"); }
-                    bulletHolder = null;
                 }
             }
         }
 
         /// <summary>
         /// the meshes, textures, and materials of one build, each made once and tracked by the build, never by
-        /// SceneAssets. Failed holds the first reason one could not be made
+        /// SceneAssets. Failed holds the first reason one could not be made. The level features ask for them through
+        /// LevelContext (Material, Mesh, Texture), so an asset a node and a feature both use is made once
         /// </summary>
-        sealed class Assets
+        internal sealed class Assets
         {
             readonly TubeMod mod;
             readonly PackageState st;
@@ -401,6 +325,7 @@ namespace TubeKit.Backend
                 var dict = forCollider ? readable : meshes;
                 if (dict.TryGetValue(id, out var have)) return have;
                 var m = st.Doc.Mesh(id);
+                if (m == null) { Failed = Failed ?? $"items.json has no mesh {id}"; return null; }
                 if (!files.TryGetValue(PackageReader.MeshFile, out var bin)) { Failed = Failed ?? PackageReader.MeshFile + " is missing"; return null; }
                 if (m.Off + m.Len > bin.Length) { Failed = Failed ?? $"mesh {m.Id} reaches past the end of {PackageReader.MeshFile}"; return null; }
                 var blob = new byte[m.Len];
@@ -414,7 +339,7 @@ namespace TubeKit.Backend
                 return mesh;
             }
 
-            Texture2D Texture(string file)
+            internal Texture2D Texture(string file)
             {
                 if (file == null) return null;
                 if (textures.TryGetValue(file, out var have)) return have;
@@ -431,8 +356,10 @@ namespace TubeKit.Backend
 
             internal Material Material(string id)
             {
+                if (id == null) return null;
                 if (materials.TryGetValue(id, out var have)) return have;
                 var m = st.Doc.Material(id);
+                if (m == null) { Failed = Failed ?? "items.json has no material " + id; return null; }
                 var d = new MaterialDescription
                 {
                     Name = m.Id,
@@ -447,7 +374,10 @@ namespace TubeKit.Backend
                     Emission = new Color(m.Emission[0], m.Emission[1], m.Emission[2], 1f),
                     Cutout = m.Cutout,
                     TwoSided = m.TwoSided,
-                    Blend = m.Blend == "additive" ? MaterialBlend.Additive : m.Blend == "transparent" ? MaterialBlend.Transparent : MaterialBlend.Opaque,
+                    Blend = GameMaterials.BlendOf(m),
+                    VertexColors = m.VertexColors,
+                    DecalOrder = m.Decal,
+                    Particle = m.Particle,
                     Tiling = new Vector2(m.Tiling[0], m.Tiling[1]),
                     Offset = new Vector2(m.Offset[0], m.Offset[1]),
                 };

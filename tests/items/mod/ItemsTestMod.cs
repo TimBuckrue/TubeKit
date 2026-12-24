@@ -2,7 +2,8 @@
 // (items\: a cube prop and a rail attachment, written by tests\items\make_vectors.py; parts\: attachments with lasers,
 // sights, a scope, mounts of a type of the package's own, and a foregrip, written by make_parts.py), lists them in the
 // VendO, declares a mount type in code, and adds the self-test suites "items" (SelfTestItems.cs) and "attachments"
-// (SelfTestAttachments.cs). It builds nothing until a suite runs.
+// (SelfTestAttachments.cs). looks\ (format 9's materials, make_vectors.py) is read for the suite "items-looks"
+// (SelfTestLooks.cs). It builds nothing until a suite runs.
 using BepInEx;
 using TubeKit;
 
@@ -16,6 +17,7 @@ namespace TubeKitItemsTest
         internal TubeMod Mod;
         internal ItemPackage Package;
         internal ItemPackage PartsPackage;
+        internal ItemPackage LooksPackage;
         internal string CodeMountType;
 
         void Awake()
@@ -26,12 +28,16 @@ namespace TubeKitItemsTest
             PartsPackage = Mod.Items.LoadPackage("parts");
             Mod.Vendo.AddPackage(PartsPackage);
             CodeMountType = Mod.Items.AddMountType("TestCodeRail", "Test Code Rail");
+            LooksPackage = Mod.Items.LoadPackage("looks");
             AddSuite();
             AddPartsSuite();
+            AddLooksSuite();
         }
 
         partial void AddSuite();
 
         partial void AddPartsSuite();
+
+        partial void AddLooksSuite();
     }
 }

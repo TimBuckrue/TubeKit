@@ -1,0 +1,76 @@
+{
+  "format": "tubekit.items",
+  "version": 8,
+  "minReader": 1,
+  "producer": "make_package.py",
+  "source": "made up for TubeKit's in-game skin tests",
+  "items": [],
+  "skins": [
+    {
+      "id": "GridReplace",
+      "name": "Test Grid",
+      "items": [
+        "G17Gen3"
+      ],
+      "materials": [
+        {
+          "material": "G17Gen3",
+          "mode": "replace",
+          "base": "tex/grid.f45t"
+        },
+        {
+          "material": "FootlongStandard_Metal_Black",
+          "color": [
+            1.0,
+            0.1,
+            0.8
+          ]
+        }
+      ]
+    },
+    {
+      "id": "PaintOverlay",
+      "name": "Test Paint",
+      "items": [
+        "G17Gen3"
+      ],
+      "materials": [
+        {
+          "material": "G17Gen3",
+          "base": "tex/paint.f45t"
+        }
+      ]
+    },
+    {
+      "id": "ReceiverPaint",
+      "name": "Test Receiver",
+      "items": [
+        "M24A1",
+        "extref://footlong.base/M24A2"
+      ],
+      "materials": [
+        {
+          "material": "M24Receiver",
+          "base": "tex/paint.f45t"
+        }
+      ]
+    },
+    {
+      "id": "FrameTint",
+      "name": "Test Frame Tint",
+      "items": [
+        "Modern1911"
+      ],
+      "materials": [
+        {
+          "material": "Modern1911",
+          "color": [
+            0.3,
+            0.9,
+            0.3
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,4 +1,4 @@
-# The item package format, version 7
+# The item package format, version 9
 
 An item package is a folder that describes items as data: `items.json`, and the converted meshes, textures, sounds,
 and pictures it names. TubeKit's converter writes one from a first-game mod. A mod ships it beside its DLL, or makes it
@@ -30,8 +30,24 @@ Format 7 adds the kind `gloves`: a glove skin made from a game glove as its temp
 the package's own maps, which the player wears on both hands. See [Gloves](#gloves). Everything of formats 1 to 6 is
 unchanged.
 
+Format 8 adds skins on the game's own items: a list `skins` beside `items` that changes how a game item looks, so every
+copy of it draws with the skin, the ones a player finds in the Facility too. See [Skins](#skins). It also adds game
+parts: a node of any item may draw a part of a game item, which the game supplies when it runs. See
+[Game parts](#game-parts). And it adds a gun's choice of the muzzle devices it takes, and parts of its model that hide
+or show while something is mounted, such as a thread protector. See [Muzzle mounts](#muzzle-mounts). And a gun may
+say which hand works each of its controls, for a gun that is not ambidextrous. See [Hands](#hands). Everything of
+formats 1 to 7 is unchanged.
+
+Format 9 adds four fields of a material. `lit` draws a transparent material lit, as glass, a visor, or a sticker, where
+before it was only an unlit glow. `vertexColors` tints a surface by its mesh's vertex colors. `decal` gives a decal its
+draw order. `particle` makes a material for a level's particle system. See [A material](#a-material). It lets a
+magazine's `stack.top` move the top round on the template's fit too, and adds `stack.lean`, which leans the stack's
+line. See [The top round](#the-top-round). Everything else of formats 1 to 8 is unchanged.
+
 This page is for converter authors and mod authors who write or check a package. The JSON schema is
-[schemas/tubekit.items.v7.json](schemas/tubekit.items.v7.json). Format 6's is
+[schemas/tubekit.items.v9.json](schemas/tubekit.items.v9.json). Format 8's is
+[schemas/tubekit.items.v8.json](schemas/tubekit.items.v8.json), format 7's is
+[schemas/tubekit.items.v7.json](schemas/tubekit.items.v7.json), format 6's is
 [schemas/tubekit.items.v6.json](schemas/tubekit.items.v6.json), format 5's is
 [schemas/tubekit.items.v5.json](schemas/tubekit.items.v5.json), format 4's is
 [schemas/tubekit.items.v4.json](schemas/tubekit.items.v4.json), format 3's is
@@ -177,7 +193,37 @@ nothing of format 2, so it keeps `"version": 1`. The kinds made from a template 
 - A package with a glove sets `"version": 7` and keeps its `minReader`. A reader of format 6 skips each glove with
   "Kind 'gloves' is unknown. This kind is not supported by this TubeKit version." and reads the other items as before.
   A glove in a package of version 6 or less is skipped with `kind: the kind gloves needs "version": 7 or more.`
-- TubeKit 1.0.0 reads formats 1 to 6. TubeKit 1.1.0 reads formats 1 to 7.
+- A package with skins sets `"version": 8` and keeps its `minReader`. A reader of format 7 ignores the `skins` list and
+  reads the items as before, so a package of skins alone, with its empty `items` list, gives it nothing. A mod with
+  skins sets its TubeKit Version to 1.2.0 or later, so an older TubeKit does not load the mod at all and RETUBED's Mods
+  page says which TubeKit it needs. The `skins` of a package of version 7 or less are ignored with one warning.
+- A package with a node's `gamePart` sets `"version": 8` and `minReader` 8. A reader of format 7 refuses it whole
+  with "This package needs a newer TubeKit (item package format 8)." A reader that missed the skins only leaves the
+  game's look as it is, but one that missed a game part would build the item with a hole where the part goes, so it
+  must not read the package at all. A package with a game part and a `minReader` below 8 is refused with
+  `items.json: minReader: must be 8 or more in a package with a game part.`
+- A package with a gun's `muzzleMounts` or `muzzleThreadLength`, or a node's `mountCover`, sets `"version": 8` and
+  keeps its `minReader`. A reader of format 7 ignores them: the gun takes the template's muzzle devices, and a cover
+  part is always drawn. That gun works, so no `minReader` is needed. A mod with them sets its TubeKit Version to
+  1.2.0 or later, as one with skins does. In a package of version 7 or less they are ignored with a warning.
+- A package with a gun's `hands` sets `"version": 8` and keeps its `minReader`. A reader of format 7 ignores them, and
+  the gun's controls work as the template's do. A mod with them sets its TubeKit Version to 1.2.0 or later. In a
+  package of version 7 or less they are ignored with a warning.
+- A package with a part's `motion` sets `"version": 8` and keeps its `minReader`. A reader of format 7 ignores it,
+  and the part moves as the template's does. A mod with one sets its TubeKit Version to 1.2.0 or later. In a package
+  of version 7 or less it is ignored with a warning.
+- A package with a material's `lit`, `vertexColors`, `decal`, or `particle` sets `"version": 9` and keeps its
+  `minReader`. An older TubeKit ignores them: a lit transparent material is drawn as an unlit glow, vertex colors do
+  not tint, a decal draws in the order of other transparent surfaces, and a particle material is drawn as a glow. A mod
+  with them sets its TubeKit Version to 1.2.0 or later. In a package of version 8 or less each is ignored with a
+  warning, so a package written for an older format keeps its look.
+- A package with a magazine's `stack.lean`, or its `stack.top` on a fit that is not the package's own, sets
+  `"version": 9` and keeps its `minReader`. An older TubeKit ignores them, and the magazine draws and feeds the
+  template's top round and stack line. A mod with them sets its TubeKit Version to 1.2.0 or later. In a package of
+  version 8 or less, `stack.lean` is ignored with a warning, and `stack.top` on the template's fit is ignored with a
+  warning as before.
+- TubeKit 1.0.0 reads formats 1 to 6. TubeKit 1.1.0 and 1.1.1 read formats 1 to 7. TubeKit 1.2.0 reads formats 1 to
+  9. No TubeKit was released that reads format 8 and not 9.
 
 ## Every field
 
@@ -193,7 +239,8 @@ Every field not marked required has the default shown. `null` is the same as a m
 | `producer`, `source` | Text, for the log. |
 | `materials`, `meshes`, `sounds` | Lists. Default empty. |
 | `definitions` | A list of calibers and magazine fits of the package's own. Default empty. A package with any sets `minReader` 2. See [Definitions](#definitions). |
-| `items` | Required. A list. |
+| `items` | Required. A list. A package of skins alone has an empty list. |
+| `skins` | A list of skins on the game's items. Default empty. Format 8. See [Skins](#skins). |
 
 ### A material
 
@@ -212,6 +259,45 @@ See [material.md](recipes/material.md).
 | `twoSided` | True or false. Default false. |
 | `blend` | `opaque`, `transparent`, or `additive`. Default `opaque`. |
 | `tiling`, `offset` | 2 numbers each. Defaults `[1, 1]` and `[0, 0]`. |
+| `lit` | True or false. Default false. Format 9. With `blend` `transparent`: lit by the level as an opaque surface is, with the base map's alpha times the color's alpha as how much of it shows. Without it, `transparent` is an unlit glow. |
+| `vertexColors` | A number from 0 to 1. Default 0. Format 9. How much the mesh's vertex colors tint an opaque, cut-out, or lit transparent surface. |
+| `decal` | A whole number from 0 to 30, or null. Default null. Format 9. A transparent or additive material drawn as a decal: after the opaque surfaces and before the other transparent ones, a higher number over a lower one. |
+| `particle` | An object, or null. Default null. Format 9. A material of a level's particle system, on the game's particle shader. See below. |
+
+What the game makes of each kind:
+
+| Kind | Fields used | Drawn |
+| --- | --- | --- |
+| Opaque (`blend` `opaque`, `cutout` 0) | every field but `decal` | Lit, on the game's standard shader. |
+| Cut out (`cutout` above 0) | as opaque. Emission is dropped, the game has no such variant | Lit, pixels below the cutout alpha cut away. |
+| Glow (`blend` `transparent` or `additive`) | `base`, `color`, `twoSided`, `tiling`, `offset`, `decal` | Unlit, on the game's particle shader. Transparent lets the view through by its alpha, additive adds its light. |
+| Lit transparent (`blend` `transparent`, `lit` true) | every field but `emission`, `emissionMap`, and `cutout` | Lit, on the game's standard shader, as the game's own see-through gun parts: its shine shows also where it is clear, as glass. Writes no depth. |
+| Lit decal (`lit` true and a `decal`) | `base`, `color`, `roughness`, `metal`, `twoSided`, `tiling`, `offset`, `vertexColors`, `decal` | Lit, blended by its alpha alone: where its base map is clear, nothing of it shows. `roughness` and `metal` set how matte or shiny it is: 1 and 0 for paint, low roughness for a wet or glossy mark. The base map's alpha scales its roughness. No normal or packed map. |
+| Particle (`particle` set) | `base`, `color`, `emission`, `emissionMap`, `cutout`, `twoSided`, `blend`, `tiling`, `offset` | Unlit, on the game's particle shader, as the game's own particle materials. |
+
+A field that does not apply to the material's kind is ignored with a warning: `lit` on a material that is not
+`transparent` or that has a `particle`, `decal` on an opaque or particle material, and `vertexColors` on a glow or a
+particle material (both take the vertex colors as they are).
+
+A material's `particle` object:
+
+| Field | Rule |
+| --- | --- |
+| `flipbookBlending` | True or false. Default false. Blends each frame of a texture sheet animation into the next. The particle system must send the second UV and the blend to the shader. |
+| `cameraFade` | `[near, far]` in meters, or null. Default null. Fades particles out nearer to the camera than `near`, whole from `far`. `near` 0 or more, `far` beyond it. |
+
+The particle shader's modes come from the material's own fields: `blend` `opaque`, `transparent` (alpha), or
+`additive`, `cutout` for alpha clipping in any of them, and `emission` with `emissionMap`. A decal's draw order, soft
+particles, and the blends Premultiply and Multiply are not offered: the game draws the last two wrongly, and it has no
+depth texture for soft particles.
+
+```json
+{ "id": "Glass", "color": [0.6, 0.8, 1, 0.35], "roughness": 0.1, "blend": "transparent", "lit": true },
+{ "id": "Ground", "base": "tex/ground.f45t", "vertexColors": 1 },
+{ "id": "Arrow", "base": "tex/arrow.f45t", "blend": "transparent", "lit": true, "decal": 3 },
+{ "id": "Spark", "base": "tex/spark.f45t", "emission": [2, 1, 0.2], "blend": "additive",
+  "particle": { "flipbookBlending": true, "cameraFade": [0.2, 1.5] } }
+```
 
 Texture layouts: a normal map has y in RGB and x in alpha. A packed map has occlusion in red, roughness in green, and
 metal in blue.
@@ -229,7 +315,8 @@ metal in blue.
 | `bounds` | Required. 6 numbers: min x, y, z, then max x, y, z. Each max is at least its min. |
 
 A mesh's bytes are, in this order, as its flags say: positions (12 bytes a vertex), normals (4), tangents (4), uv0 (8),
-uv1 (8), colors (4), then the indices (2 or 4 bytes each). Each section starts at a multiple of 4 bytes.
+uv1 (8), colors (4), then the indices (2 or 4 bytes each). Each section starts at a multiple of 4 bytes. Colors are
+red, green, blue, and alpha, a byte each. A material's `vertexColors` tints by them.
 
 ### A sound
 
@@ -254,7 +341,7 @@ uv1 (8), colors (4), then the indices (2 or 4 bytes each). Each section starts a
 | `toggles` | A list of switches the holding hand flips with a button. Default empty. See [A toggle](#a-toggle). |
 | `grab` | An object, or null for an item no hand can take. Missing means an object with the defaults. |
 | `attachment` | Required for an attachment. Ignored with a warning on a prop. |
-| `sounds` | An object from event names to sound `id`s. Format 1 knows `attach`, `detach`, and `impact`. Other names are ignored with a warning. |
+| `sounds` | An object from event names to sound `id`s. Format 1 knows `attach`, `detach`, and `impact`. Other names are ignored with a warning. `impact` plays in place of the game's impact, on every kind. Without it a round, a magazine, or a gun lands as its template, and an item with a grab point lands, holsters, and unholsters as the game item its first grab point copies. |
 | `vendo` | An object, or null for an item the VendO does not list. The mod's code can still build it. |
 | `round`, `magazine`, `firearm`, `gloves` | The object of a kind made from a template, required for that kind: `round` for a round, `magazine` for a magazine, `firearm` for a `firearm_from_template`, `gloves` for a glove. |
 | `handShapes` | A list of hand shapes on the item's grab points, any kind. Needs `"version": 3`. Default empty: the game's hands. See [Hand shapes](#hand-shapes). |
@@ -280,6 +367,8 @@ role. Node names come from the source model, so later kinds can bind parts by na
 | `colliders` | A list, in the node's space. Default empty. |
 | `light` | A light on the node, shining along its z axis, or null. Live items only. See [A light](#a-light). |
 | `showWhen` | The name of a toggle of the item. The node and everything under it are shown only while it is on. Default null, always shown. |
+| `gamePart` | Format 8: a part of a game item the node draws, in place of a mesh or a primitive of its own. See [Game parts](#game-parts). |
+| `mountCover` | Format 8, a gun on a template only: the node is drawn or not by whether something is on a mount of the gun. See [Mount covers](#mount-covers). |
 | `laser`, `reflex`, `scope`, `mount` | Format 6, props and attachments only: a [laser](#a-laser), a [reflex sight](#a-reflex-sight), a [scope](#a-scope), or a [mount](#a-mount) on the node. At most one of the four per node, and one sight (`reflex` or `scope`) per item. Live items only. |
 | `role` | `attachPoint`, `mountTrigger`, `muzzle`, `magazine`, `ejection`, or null. At most one node per role. |
 
@@ -540,7 +629,9 @@ A hot 9 mm load:
 
 A magazine with the fit of a game magazine, and its own look, capacity, and stack. `mass` is the empty mass. The
 item's root is the point that meets the well: the model is placed so its root sits on the template's root. The
-template's grab points are used. `vendo.type` defaults to `magazine`.
+template's grab points are used. `vendo.type` defaults to `magazine`. It goes into the player's pockets and quick belt
+slots as its template does, and spawn locks and harnesses as its template does: a locked slot hands out the mod's
+magazine with the same rounds. A gun or a glove made on a template has no spawn lock.
 
 | Field | Rule |
 | --- | --- |
@@ -555,15 +646,30 @@ template's grab points are used. `vendo.type` defaults to `magazine`.
 | `magazine.stack.spacing` | Meters between rounds, above 0. |
 | `magazine.stack.straight` | Meters of straight stack before it curves, 0 or more. |
 | `magazine.stack.curveRadius` | Meters, above 0. Null is a straight stack. Left out keeps the template's. |
-| `magazine.stack.top` | `{ "pos": [x, y, z], "rot": [x, y, z, w] }`: the top round's place in the magazine's own frame. Either part may be left out. The template's stack, follower, and spring move and turn with it, so a turn of the top round also turns the direction the stack runs. For a magazine of a fit of the package's own. With the template's fit it is ignored with a warning. |
+| `magazine.stack.top` | `{ "pos": [x, y, z], "rot": [x, y, z, w] }`: the top round's place in the magazine's own frame. Either part may be left out. The template's stack, follower, and spring move and turn with it, so a turn of the top round also turns the direction the stack runs. On any fit from format 9. In a package of version 8 or less it is used only on a fit of the package's own, and on the template's fit it is ignored with a warning. See [The top round](#the-top-round). |
+| `magazine.stack.lean` | Format 9. Degrees from -20 to 20: the stack's line leans toward the top round's forward (its +z) by this much, about the top round, and away from it below 0. The rounds keep their turn, and the follower, the spring, and the dummy rounds travel the leaned line. Left out: the template's line. On a stack that runs along the top round it is left out with a warning. |
 | `magazine.stack.perRound` | `{ "pos": [x, y, z], "rot": [x, y, z, w] }` added once per round below the top. A rotation lays a drum. |
 | `magazine.stack.topSteps` | Format 4. A list of meters, each above 0, at most the capacity less 1: the step along the stack from the top round to the next, then from that one to the next, and on. The rounds they reach are drawn there, and the rounds below keep the game's steps from the last of them. Left out: the game's steps. See [Top steps](#top-steps). |
 | `magazine.colliders` | `nodes` (the nodes' colliders replace the template's solid ones) or `template`. Default `nodes` when a node has a collider. |
 | `magazine.calibers` | The calibers it takes, a list of at least one: `template` (the template's), `own:<id>` for a caliber of the package's [definitions](#definitions), or a game caliber's ID or full content ID. Null for the template's. |
 | `magazine.inLoot` | True or false. Default false. |
 
-With the template's fit, the top round's place is the template's, because the gun's bolt is set for it. A magazine of a
-fit of the package's own may move it with `stack.top`, so the rounds are drawn where the model holds them.
+#### The top round
+
+Every gun reads the magazine's top round where it is when the magazine locks: the slide picks the round up where its
+face passes the round's base, and the round rides from its place in the magazine into the chamber by the game's own
+blend. So `stack.top` moves the round the player sees and the round the gun feeds together, with no jump. From format
+9 it works on the template's fit too, so a magazine for the game's guns can match a model whose feed lips sit higher,
+lower, or further forward than the template's. The rounds below, the follower, and the spring move and turn with it.
+
+- A game gun of the template's fit feeds the moved round from its new place too. Its slide may cover a round moved far
+  up. TubeKit for Unity warns past 5 mm or 10 degrees from the template's top round.
+- When a slide could not reach behind the moved round, TubeKit moves its pick-up inside the slide's travel, on the
+  game's guns as on the package's, only while that magazine is seated. A game gun with any other magazine is left as
+  it is.
+- A round drawn somewhere other than where the gun feeds it is not possible: it would jump at the pick-up. A top round
+  turned without the stack is not either: the game turns the stack with the top round. `stack.lean` turns the stack
+  back.
 
 A 33-round pistol magazine:
 
@@ -650,10 +756,11 @@ kinds with a warning.
 | `firearm.parts[].role` | A role of the template's kind (the table below): TubeKit finds the object the template's own data names for it. An unknown role is ignored with a warning, and so is a role the template does not have. |
 | `firearm.parts[].node` | Required. The mod's node, bound once at most. It is moved under the part, keeps where it was put in the gun's frame, and from then on moves with the part. Its children go with it. |
 | `firearm.parts[].pivot` | True or false. Default false: the part turns and slides about the template's own pivot. True: the template's part is first moved to the node's origin, keeping its own direction, so it turns about the node's origin. A `slide`, `bolt`, `barrel`, `breechBlock`, `cylinder`, or `crane` role ignores it with a warning, since the `action` point places those or they hold the action's parts. |
+| `firearm.parts[].motion` | Format 8. How the node moves of its own, in place of the template part's: a turn about one of its own axes or a move along it, with a value at each position of its role. Null: it moves as the template's part. For a `trigger`, `hammer`, `safety`, `selector`, `slideStop`, or `magazineCatch` bound by role. See [A part's own motion](#a-parts-own-motion). |
 | `firearm.hideTemplate` | `all` (every renderer of the template), `bound` (only the parts that have a binding), or a list of the template's object names. Default `all`. |
 | `firearm.colliders` | `nodes` (the nodes' colliders replace the template's solid ones, each moving with the part its node is bound to) or `template`. Default `nodes` when a node has a collider. |
 | `firearm.points` | An object from a point's name to a node's name. The template's point moves to the node. An unknown point is ignored with a warning. |
-| `firearm.points.muzzle` | The muzzle and its mount, +z along the bore. The mount, where muzzle devices thread on, keeps its place against the muzzle as the template has it: on the M4A1 it sits 38 mm behind the muzzle, under the flash hider, so a device ends at the node as on the game's gun. |
+| `firearm.points.muzzle` | The muzzle and its mount, +z along the bore. The mount, where muzzle devices thread on, keeps its place against the muzzle as the template has it: on the M4A1 it sits 38 mm behind the muzzle, under the flash hider, so a device ends at the node as on the game's gun. A template whose mount is ahead of its muzzle (the M1911A1 by 4 mm, the G17Gen3 by 6 mm) draws a piece of threaded barrel up to it when a device goes on. With `hideTemplate` `all` that piece is not drawn, so the mount sits at the node. With `hideTemplate` `all` and no part bound as the barrel, a mount on the template's moving barrel stands still with the gun. |
 | `firearm.points.action` | The chamber: where the case head of a chambered round sits. The slide or bolt, the barrel, and the magazine well move with it by the same offset, so the template's magazines still feed. With a `well` point the magazine stays at the model's well, so its top round must sit inside the slide's travel behind this point, or the slide takes the round only as it closes. On a bolt action the bolt, its frame of motion, its own magazine, and its clip guide move with it. On a break action the chambers move inside the barrels, whose hinge stays the template's. On a rolling block the block, its ejector, and its handle move with it. On a revolver the point is the cylinder's chamber in line with the barrel, and the crane (or the cylinder), the speedloader place, and the ejector's triggers move with it. On every kind the round load triggers, where a hand puts a loose round in, move with it too. |
 | `firearm.points.well` | The magazine well: the node's place and direction become the well's, so a magazine goes in along the model's own well. Use it for a model whose well is not where the template's is. Without it the well moves with `action` and keeps the template's direction. A template with no well, such as a revolver, ignores it with a warning. |
 | `firearm.points.wellEntry` | Format 4. Where the magazine's root is as it starts into the well: a magazine slides from it to the well, turned as the well all the way, so the line between the two is the well's path and their distance its length. The well's triggers, which catch a magazine at the mouth, turn and move with the path. For a template whose well puts a magazine in along a path, as the game's self-loading guns do. Without it the path is the template's. In a package of version 3 or less it is ignored with a warning. |
@@ -667,6 +774,9 @@ kinds with a warning.
 | `firearm.keepTags` | True copies the template's classification tags, so goals that ask for its action count this gun. Default false. |
 | `firearm.calibers` | The calibers its chamber takes, a list of at least one: `template`, `own:<id>` for a caliber of the package's [definitions](#definitions), or a game caliber's ID or full content ID. Null for the template's. |
 | `firearm.fits` | The magazine fits its well takes, a list of at least one: `template`, `own:<id>` for a fit of the package's definitions, or a game fit's ID or full content ID. Null for the template's. A bolt action's clip guide and a revolver's speedloader place take the same list. |
+| `firearm.muzzleMounts` | Format 8. The mount types its muzzle takes, which decide the muzzle devices that go on: `template`, a game mount type's ID, such as `"MuzzleThreaded_Narrow"`, or its full content ID. Null for the template's. An empty list: no muzzle device goes on. See [Muzzle mounts](#muzzle-mounts). |
+| `firearm.muzzleThreadLength` | Format 8. Meters, above 0 and at most 0.1: the length of each thread of the muzzle mount. Null for the template's, or 15.75 mm on a thread the template does not have. |
+| `firearm.hands` | Format 8. Which hand works each control: an object of controls, each `both`, `left`, `right`, or `none`. A control left out or null works as the template's. Null for all of them the template's. See [Hands](#hands). |
 
 The roles of each kind:
 
@@ -771,6 +881,185 @@ A pistol on the M1911A1 with a rail under its frame and a short one on its slide
     "template": "M1911A1",
     "parts": [ { "role": "frame", "node": "Frame" }, { "role": "slide", "node": "Slide" } ],
     "rails": [ { "node": "UnderRail", "length": 0.04 }, { "name": "OpticRail", "node": "SlideRail", "length": 0.02 } ]
+  }
+}
+```
+
+#### Muzzle mounts
+
+A gun takes the muzzle devices of the mount types its muzzle mount has. Left out, those are the template's: a Glock
+takes what goes on the narrow thread, and a revolver has no muzzle mount and takes none. `firearm.muzzleMounts` names
+the types itself:
+
+- The game's muzzle mount types are the threads `MuzzleThreaded_Narrow`, `MuzzleThreaded_Medium`,
+  `MuzzleThreaded_LargePistol`, `MountType_AKMuzzleThread`, `MountType_AK74MuzzleThread`,
+  `MuzzleThreaded_Shotgun_12Gauge`, and `MuzzleThreaded_Shotgun_20Gauge`, and the quick-detach mounts
+  `MountType_QDMuzzle_M16Birdcage`, `MountType_QDMuzzle_51T`, `MountType_QDMuzzle_KM4QD`, `MountType_QDMuzzle_SFQD`,
+  `MountType_QDMuzzle_P90FlashHider`, and `MountType_P90MuzzleAdapter`. A content list names them with their shown
+  names (`tubekit.py content`).
+- A suppressor goes on a flash hider's own quick-detach mount, so a gun that takes the narrow thread takes the flash
+  hiders and, on them, their suppressors. A thread-on suppressor goes on the thread itself.
+- On a template with a muzzle mount, the mount gets the types. On one without, such as a revolver, a muzzle mount is
+  built at the `muzzle` point, pointing along it, with the barrel's shot leaving from the muzzle of what is on it. A
+  template with more than one barrel has the first one's muzzle changed, with a warning.
+- A type the game does not have, or a rail type, is left out with a warning. TubeKit for Unity also warns of a type
+  that is not one of the game's muzzle mount types.
+
+A device on a muzzle mount works as on the game's guns: the shot leaves from its muzzle, it changes the sound and the
+flash, and its mass counts toward the gun's.
+
+#### Mount covers
+
+A node of a gun with a `mountCover` is drawn or not by whether something is on a mount of the gun, such as a thread
+protector that is gone while a muzzle device is on. The node and everything under it are drawn or not. Its colliders
+stay.
+
+| Field | Rule |
+| --- | --- |
+| `mountCover.mount` | `muzzle` for the gun's muzzle mount, or `rail:<name>` for the mount of that object name, the template's or a rail of the gun's own. Default `muzzle`. A mount the gun does not have leaves the node drawn, with a warning. |
+| `mountCover.whileMounted` | `hide`: the node hides while something is on the mount, as a thread protector does. `show`: it shows only then, such as bare threads under a device. Default `hide`. |
+
+A device mounted on another, such as a suppressor on a flash hider, leaves the muzzle mount taken by the flash hider,
+so the mount counts as taken. A mount cover on any other kind of item is ignored with a warning.
+
+A pistol on the HPoint380, which has no muzzle mount, that takes what goes on the narrow thread and the large pistol
+thread, with a thread protector:
+
+```json
+{
+  "id": "ThreadedPistol",
+  "kind": "firearm_from_template",
+  "name": "Threaded Pistol",
+  "nodes": [
+    { "name": "Frame", "mesh": 8, "materials": ["Polymer"] },
+    { "name": "Slide", "mesh": 9, "materials": ["Steel"] },
+    { "name": "Muzzle", "pos": [0, 0.03, 0.1] },
+    { "name": "Protector", "pos": [0, 0.03, 0.105], "mesh": 10, "materials": ["Steel"], "mountCover": { "mount": "muzzle" } }
+  ],
+  "firearm": {
+    "template": "HPoint380",
+    "parts": [ { "role": "frame", "node": "Frame" }, { "role": "slide", "node": "Slide" } ],
+    "points": { "muzzle": "Muzzle" },
+    "muzzleMounts": ["MuzzleThreaded_Narrow", "MuzzleThreaded_LargePistol"]
+  }
+}
+```
+
+#### Hands
+
+A game gun's controls that a hand works by a button, such as the magazine release, may each be limited to one hand.
+`firearm.hands` sets this for a gun that is not ambidextrous, such as a pistol whose safety only a right thumb reaches.
+
+The hand is the player's left or right hand that holds the gun where the control is worked from. That is the main
+grip for most controls. So `right` means the control works while the right hand holds the gun. Held in the left hand,
+the button does nothing for that control, and the hand shows no pose for it.
+
+| Value | Rule |
+| --- | --- |
+| `both` | Either hand works it. |
+| `left` | Only the left hand works it. |
+| `right` | Only the right hand works it. |
+| `none` | No hand works it by its button. |
+
+| Control | What it is |
+| --- | --- |
+| `magazineRelease` | The magazine release. |
+| `slideRelease` | Dropping the slide or bolt from its catch. |
+| `slideLock` | Locking the slide or bolt back on its catch. |
+| `safety` | A selector with a safe position and one way to fire, such as the M1911A1's thumb safety. |
+| `selector` | Any other fire selector, such as the M4A1's. |
+| `actionLock` | An action lock worked by a button. |
+| `cylinderRelease` | A revolver's cylinder release. |
+| `ejector` | A revolver's ejector worked by a button. |
+| `hammer` | A revolver's hammer cocked by a button. |
+
+- A control left out, or null, works as the template's. The template sheet lists what each of its controls is set to.
+- A template with more than one part for a control, such as a release on each side, keeps the parts that already
+  allow the hand asked for, each for its own hand. Otherwise every part takes the value.
+- A control the template does not have is not used, with a warning. A control TubeKit does not know is ignored with a
+  warning.
+- A hand shape or a hand pose is only a look. This setting is what decides which hand works a control. Racking the
+  slide by hand, and taking a magazine out by hand where the template allows it, are not changed.
+
+A pistol on the M1911A1 for the right hand, whose magazine release, slide stop, and safety only the right thumb works:
+
+```json
+{
+  "id": "RightHandPistol",
+  "kind": "firearm_from_template",
+  "name": "Right Hand Pistol",
+  "nodes": [
+    { "name": "Frame", "mesh": 8, "materials": ["Polymer"] },
+    { "name": "Slide", "mesh": 9, "materials": ["Steel"] }
+  ],
+  "firearm": {
+    "template": "M1911A1",
+    "parts": [ { "role": "frame", "node": "Frame" }, { "role": "slide", "node": "Slide" } ],
+    "hands": { "magazineRelease": "right", "slideRelease": "right", "safety": "right" }
+  }
+}
+```
+
+#### A part's own motion
+
+A node bound to a part moves exactly as the template's part moves. The M1911A1's thumb safety turns 11 degrees from
+safe to fire, so a safety bound to it turns 11 degrees the same way, wherever the model's own safety should go.
+`motion` gives a bound node its own motion instead: the game then moves the node, not the template's part, at each of
+the control's positions.
+
+| Field | Rule |
+| --- | --- |
+| `type` | Required. `rotation`: the node turns about one of its own axes, in degrees. `linear`: it moves along one of its own axes, in meters. |
+| `axis` | Required. `x`, `y`, or `z`: the node's own axis. |
+| `at` | Required. An object from a position of the role to the node's turn or move at it, measured from the node's own pose as modeled. A position left out is 0, the node's own pose. A turn is from -360 to 360 degrees, a move from -0.5 to 0.5 meters. |
+
+The positions of each role:
+
+| Role | Positions |
+| --- | --- |
+| `trigger` | `rest`, `pulled` (the trigger pulled through) |
+| `hammer` | `down`, `back` (fully back. A hammer that rests cocked sits a little short of it, where the template's rests) |
+| `safety` | `fire`, `safe` |
+| `selector` | `safe`, `semi`, `burst`, `auto`. Each position of the template's selector takes the value of its kind |
+| `slideStop` | `down`, `up` (up holds the slide open) |
+| `magazineCatch` | `rest`, `pressed` |
+
+- The node shows the position the gun is in from the start, before anyone touches the control. A gun that starts on
+  safe shows its safety at `safe`.
+- The game moves the node between the positions as it moves the template's part, at the same speed. It moves nothing
+  else: the template's part stays still, hidden or not.
+- `pivot` does not matter to a node with a motion of its own, since the node turns about its own origin.
+- A motion on another role, or on a part bound by `part`, is ignored with a warning. So is a position the role does
+  not have, such as `semi` on a trigger. A template that does not move the part leaves the node still, with a warning.
+- A package with a motion sets `"version": 8`. In a package of version 7 or less it is ignored with a warning.
+
+The template sheet lists how the game moves each of these parts of a template, under `firearm.motions`
+([TEMPLATE_SHEET.md](TEMPLATE_SHEET.md#a-motion)).
+
+A pistol on the M1911A1 whose safety turns 22 degrees about its own X axis from fire to safe, and whose trigger slides
+9.6 mm back along its own Z axis when pulled:
+
+```json
+{
+  "id": "OwnMotionPistol",
+  "kind": "firearm_from_template",
+  "name": "Own Motion Pistol",
+  "nodes": [
+    { "name": "Frame", "mesh": 8, "materials": ["Polymer"] },
+    { "name": "Slide", "mesh": 9, "materials": ["Steel"] },
+    { "name": "Safety", "mesh": 10, "materials": ["Steel"], "pos": [-0.012, 0.012, -0.03] },
+    { "name": "Trigger", "mesh": 11, "materials": ["Steel"], "pos": [0, -0.01, 0.05] }
+  ],
+  "firearm": {
+    "template": "M1911A1",
+    "parts": [
+      { "role": "frame", "node": "Frame" },
+      { "role": "slide", "node": "Slide" },
+      { "role": "safety", "node": "Safety", "pivot": true,
+        "motion": { "type": "rotation", "axis": "x", "at": { "fire": 0, "safe": 22 } } },
+      { "role": "trigger", "node": "Trigger", "pivot": true,
+        "motion": { "type": "linear", "axis": "z", "at": { "rest": 0, "pulled": -0.0096 } } }
+    ]
   }
 }
 ```
@@ -1067,6 +1356,148 @@ A map of the wrong kind is drawn as it is, with one warning that says what to fi
 tex/grid_gloves.f45t is a linear map, such as a normal or packed map, and the base map is a color map. Export it as a
 color texture.`
 
+## Skins
+
+A skin changes how a game item looks. It is not an item of its own: every copy of each item it names draws with it,
+the one from the VendO, the one found in the Facility, and the one a save brings back. The item's mesh, its UV layout,
+and everything it does stay the game's. The package brings the look.
+
+- **By the game's material names.** A skin names some of the item's materials, such as `"G17Gen3"`, and changes their
+  maps and values. A material it does not name stays the game's. TubeKit for Unity reads an item's materials and their
+  names from the author's own game (see [UNITY.md](UNITY.md)).
+- **Overlay is the default.** In `overlay` mode the skin's base map is laid over the game's base map by its alpha:
+  where it is clear the game's texture shows, where it is solid the skin's color does. A skin then holds only its
+  author's own paint. In `replace` mode the skin's base map takes the game's place. A base map made from the game's own
+  texture is the game's art, and may not be shipped.
+- **For one item, not for a texture.** Some items share their textures, such as G17Gen3, G22Gen3, and G31Gen3. A skin
+  for `G17Gen3` changes G17Gen3 only. To skin them all, name them all in `items`.
+- **Enemies' guns are other items.** An enemy's gun is an item of its own, such as `SosigGun_M9`, so a skin for a
+  player's gun does not show on it.
+- **The player chooses.** With one skin for an item installed, the item has it. With several, the player picks one,
+  or `Default`, the game's own look, on the `Skins` page in ConfiguR. The choice is kept in TubeKit's own settings,
+  `BepInEx\config\retubed.tubekit.cfg`, not in a save.
+- **Nothing is saved.** The game's saves never name a skin. With the mod gone, the item is the game's again.
+- **What it costs.** A skin that replaces maps adds only its own textures. An overlay makes one new base map for each
+  game base map it covers, uncompressed, when the first copy of the item spawns: about 21 MB for a 2048 x 2048 map. At
+  each level change and each change of choice, what no item draws with any more is freed.
+- **A skin needs `"version": 8`.** In a package of version 7 or less, `skins` is ignored with a warning.
+
+| Field | Rule |
+| --- | --- |
+| `id` | Required. Letters, digits, and underscores, unique among the package's skins. |
+| `name` | Required. Text: what the player sees on the Skins page. |
+| `items` | Required. A list of one or more game items by ID, such as `"G17Gen3"`, or by full content ID. Items that share a UV layout can share a skin. |
+| `materials` | Required. A list of one or more entries, each naming one of the item's materials. |
+| `materials[].material` | Required. The game's name of the material, such as `"G17Gen3"`. Once in a skin. |
+| `materials[].mode` | `overlay` or `replace`. Default `overlay`. It says what `base` does. |
+| `materials[].base` | A color map, a `.f45t` file of the package, on the item's UV layout. In `overlay` mode it is laid over the game's base map by its alpha, and in `replace` mode it is the base map. Default the game's. |
+| `materials[].normal` | A normal map in the game's layout (y in RGB, x in alpha), a linear `.f45t`. Default the game's. |
+| `materials[].packed` | A packed map, occlusion in red, roughness in green, and metal in blue, a linear `.f45t`. Used only in `replace` mode. Default the game's. |
+| `materials[].color` | The tint, 3 or 4 numbers from 0 to 1: the base map is multiplied by it. Default the game's. |
+| `materials[].normalScale` | The normal map's strength. Default the game's. |
+
+An entry gives at least one of `base`, `normal`, `packed`, `color`, and `normalScale`. An entry with only `color` tints
+the material, also one that has no base map at all, which a skin can only tint.
+
+A package of skins alone has an empty `items` list. A Glock 17 with a stripe painted over the game's texture, and its
+striker tinted red:
+
+```json
+{
+  "format": "tubekit.items",
+  "version": 8,
+  "items": [],
+  "skins": [
+    {
+      "id": "RedStripe",
+      "name": "Red Stripe",
+      "items": ["G17Gen3"],
+      "materials": [
+        { "material": "G17Gen3", "base": "tex/red_stripe.f45t" },
+        { "material": "FootlongStandard_Metal_Black", "color": [0.8, 0.2, 0.2] }
+      ]
+    }
+  ]
+}
+```
+
+### Mistakes in a skin
+
+A mistake skips the skin, and the rest of the package loads, such as `items: must name at least one game item.`,
+`materials[0]: must give at least one of base, normal, packed, color, and normalScale.`, `materials[0].base: the file
+tex/red_stripe.f45t is missing.`, or `materials[1].mode: must be one of overlay or replace.` A skipped skin is one line
+in the mod's log, `Item package <folder>: skin <id> skipped: <why>`.
+
+A `packed` map in `overlay` mode is ignored with a warning, and the skin is read.
+
+When the game's content is up, each item of each skin is looked for in the game, and when the item's first copy spawns,
+each material the skin names is looked for on it. A skin that cannot be put on an item is left out on that item, and
+the next skin is used there, with one line in the mod's log, `Skin <id> is left out on <item>: <why>.`, where the reason
+is one of:
+
+- `the game has no item <item>. Name a game item's ID, such as G17Gen3`
+- `<item> is a mod's item. A skin is for the game's own items`
+- `<item> has no material <material>. Its materials: <names>`
+- `the material <material> of <item> is on the shader <shader>, not the game's standard shader (Shader Graphs/Footlong
+  Standard), so a skin cannot change its maps`
+- `the material <material> of <item> has no base map, so a skin can only tint it. Give it only a color`
+
+A map of the wrong kind is drawn as it is, with one warning that says what to fix, as a glove's.
+
+## Game parts
+
+A node of any item may draw a part of a game item in place of a mesh of its own: a slide, a sight, a whole magazine.
+The package holds only the reference. The game supplies the meshes and materials when it runs, so nothing of the game
+is in the mod.
+
+- **What comes.** The part's drawing objects, its meshes and their materials, the game's own, in the pose the item's
+  prefab has them under the part. The part's own place in the prefab is ignored: the node's transform places it. None
+  of the game item's scripts come, and nothing moves.
+- **Colliders.** With `colliders` true, the part's plain colliders come too: boxes, spheres, capsules, and mesh
+  colliders, a mesh collider made convex. Default false: the node's own `colliders` are the item's. An item made from a
+  template takes its colliders from its nodes or its template, never from a game part.
+- **Kept loaded.** The game item a part comes from stays loaded from the first build of the mod's item to the end of
+  the session, so the part keeps its meshes and materials whatever the game unloads.
+- **Skinned meshes are left out.** A part's skinned mesh is not drawn, with one warning.
+- **The game's look.** A skin the player chose for the game item does not show on its part in a mod's item.
+- **A game part needs `minReader` 8.** See [Versions](#versions).
+
+| Field | Rule |
+| --- | --- |
+| `gamePart.item` | Required. A game item by ID, such as `"G17Gen3"`, or by full content ID. |
+| `gamePart.part` | The path of an object below the item's root, with forward slashes, such as `"G17Gen3_Slide"`. Empty or left out: the whole item. |
+| `gamePart.colliders` | True or false. Default false. |
+
+A node with a game part has no `mesh`, `primitive`, or `materials`: its `materials` are ignored with a warning.
+
+A box with the slide of a Glock 17 on top. The rest of the package is as any prop's:
+
+```json
+{
+  "id": "SlideOnABox",
+  "kind": "prop",
+  "name": "Slide on a Box",
+  "nodes": [
+    { "name": "Box", "primitive": "cube", "materials": ["Gray"], "scale": [0.1, 0.04, 0.2],
+      "colliders": [ { "shape": "box", "size": [0.1, 0.04, 0.2] } ] },
+    { "name": "Slide", "pos": [0, 0.04, 0], "gamePart": { "item": "G17Gen3", "part": "G17Gen3_Slide" } }
+  ]
+}
+```
+
+### Mistakes in a game part
+
+A mistake in the field skips the item, such as `nodes[1].gamePart.item: is required.` or `nodes[1].gamePart: a node
+draws a mesh of its own, a primitive, or a game part, only one.`
+
+When the item is built, the part is looked for in the game. A part that cannot be drawn is left out, the item is built
+without it, and one line goes to the mod's log, `Item <id>: the game part of node <node> is left out: <why>.`, where the
+reason is one of:
+
+- `the game has no item <item>. Name a game item's ID, such as G17Gen3`
+- `<item> has no object <part>. Its objects that draw: <paths>`
+- `the part <part> of <item> draws nothing`
+
 ## The Hub and the Facility
 
 An item without a `hub` part is in the sandbox VendOs only, free there as every item is. With one, it is also sold in
@@ -1192,6 +1623,8 @@ warning in the mod's log.
 - A mistake in an item skips only that item. `Skipped[id]` says where and what, such as
   `nodes[1].colliders[0].size: must be 3 numbers above 0.` or `round.velocityScale: give velocity or velocityScale,
   not both.` An item with no usable ID is skipped as `items[N]`.
+- A mistake in a skin skips only that skin, as [Mistakes in a skin](#mistakes-in-a-skin) says. A skin with no usable
+  ID is skipped as `skins[N]`. `skins` that is not a list is a mistake of the top level.
 - A file that is missing is found when the package is loaded. The items that use it are skipped, with the file's name.
 - An unknown kind is skipped with `Kind '<kind>' is unknown. This kind is not supported by this TubeKit version.` A
   round, a magazine, or a `firearm_from_template` in a package of version 1 is skipped with `kind: the kind round

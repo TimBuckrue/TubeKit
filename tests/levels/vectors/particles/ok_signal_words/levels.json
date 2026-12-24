@@ -1,0 +1,83 @@
+{
+ "format": "tubekit.levels",
+ "version": 2,
+ "producer": "make_vectors",
+ "levels": [
+  {
+   "id": "Fire",
+   "name": "Level Fire",
+   "spawn": {
+    "pos": [
+     0,
+     0,
+     0
+    ]
+   },
+   "nodes": [
+    {
+     "name": "Floor",
+     "primitive": "cube",
+     "materials": [
+      "Gray"
+     ],
+     "pos": [
+      0,
+      -0.5,
+      0
+     ],
+     "scale": [
+      20,
+      1,
+      20
+     ],
+     "colliders": [
+      {
+       "shape": "box",
+       "size": [
+        1,
+        1,
+        1
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Campfire",
+     "pos": [
+      0,
+      1,
+      0
+     ],
+     "particles": {
+      "main": {
+       "maxParticles": 100
+      },
+      "renderer": {
+       "material": "Spark"
+      }
+     }
+    }
+   ],
+   "triggers": [
+    {
+     "node": 0,
+     "when": "load",
+     "send": "Light",
+     "delay": 1
+    }
+   ],
+   "listeners": [
+    {
+     "node": 1,
+     "signal": "Light",
+     "do": "playParticles"
+    },
+    {
+     "node": 1,
+     "signal": "Douse",
+     "do": "stopParticles"
+    }
+   ]
+  }
+ ]
+}

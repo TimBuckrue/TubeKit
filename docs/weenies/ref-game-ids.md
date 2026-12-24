@@ -21,6 +21,8 @@ button beside it, which lists the IDs of its kind with the name the game shows:
 | **Mounts** of an attachment, and a mount type's **Template** | The game's mount types |
 | **Folders** in the game folder form | The game's VendO folders |
 | A sound replacement's **Sound** | The game's sounds |
+| **Item** of a TubeKit Spawn | The mod's items, then the game's, with each item's size for its box in the Scene view |
+| **Enemy** of a TubeKit Spawn | The game's Sosig profiles, those the game's own spawner offers first, with their shown names, families, and roles |
 
 Every ID field also takes typed text. Refresh the list after each game update. See
 [Make a Unity project for your mod](start-unity-project.md) for the first refresh.

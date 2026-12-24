@@ -1,0 +1,28 @@
+{
+  "guid": "tubekit.test.skins",
+  "name": "TubeKit Skins Test",
+  "version": "0.1.0",
+  "author": "TubeKit_Tests",
+  "namespace": "TubeKit_Tests",
+  "description": "TubeKit's own test mod for skins on the game's items. Developer use only.",
+  "retubed": "C:\\RETUBED",
+  "tubekit": "1.2.0",
+  "assembly": "TubeKitSkinsTest",
+  "package": {
+    "name": "TubeKit_Skins_Test",
+    "files": []
+  },
+  "bundles": [],
+  "items": "items",
+  "suites": [
+    "skins",
+    "skins-overlay",
+    "skins-page",
+    "skins-mistakes",
+    "skins-control",
+    "skins-probe", "muzzle-probe",
+    "parts",
+    "parts-control"
+  ],
+  "website": ""
+}

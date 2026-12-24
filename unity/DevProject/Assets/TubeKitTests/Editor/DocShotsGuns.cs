@@ -12,6 +12,7 @@
 //                           it, such as "TubeKitItem.hub.meat.value": 40 or "TubeKitRound.velocityScale.set": true
 //   "definitions": "long9"  the profile has the caliber Long9 and the fit Long9Fit of gun-own-cartridge.md for the shot
 //   "well": true            the scene copy gets a Well point and a Well Entry point 32 mm below it (gun-parts-and-points.md)
+//   "wellAt": [x, y, z]     with "well", the Well point there instead, such as high in the grip, where a magazine seats
 //   "frame": "sheet"        a scene shot frames the template's sheet with the item, not the item's own shapes alone
 using System;
 using System.Collections.Generic;
@@ -237,6 +238,9 @@ namespace TubeKit.Unity.DevTests
                 var w = new GameObject("Well");
                 w.transform.SetParent(copy.transform, false);
                 w.transform.localPosition = new Vector3(0f, -0.06f, 0.022f);
+                var at = s.Get("wellAt");
+                if (at != null && at.Items != null && at.Items.Count == 3)
+                    w.transform.localPosition = new Vector3((float)at.Items[0].Number, (float)at.Items[1].Number, (float)at.Items[2].Number);
                 w.transform.localRotation = turn;
                 w.AddComponent<TubeKitPoint>().role = PointRole.Well;
                 var e = new GameObject("Well Entry");

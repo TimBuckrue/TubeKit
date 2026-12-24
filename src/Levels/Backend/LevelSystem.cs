@@ -136,6 +136,9 @@ namespace TubeKit.Backend
             lock (entries) return entries.ToArray();
         }
 
+        /// <summary>every level added so far, valid or not, in the order they were added</summary>
+        internal static LevelEntry[] All() => Snapshot();
+
         internal static LevelEntry Find(UnityEngine.Object def)
         {
             if (def == null) return null;
@@ -193,10 +196,10 @@ namespace TubeKit.Backend
         {
             if (!booted && Unavailable == null) Unavailable = "TubeKit's Levels module did not start";
             bool off = ModOff(e.Mod);
-            if (e.Invalid == null && !off && Unavailable == null && Lifecycle.ContentUp) Apply(e);
+            if (e.Invalid == null && !off && Unavailable == null && Lifecycle.ContentUp && e.Handle.Definition.ListedInHub) Apply(e);
             var state = LevelRules.Decide(e.Invalid, off, e.Mod.Status.Reason, Unavailable, Lifecycle.ContentUp, e.ApplyError, out var reason);
             e.Handle.Status.Set(Map(state), reason);
-            if (state == LevelListing.Listed && panels) AddToPanels(new[] { e });
+            if (state == LevelListing.Listed && panels && e.Handle.Definition.ListedInHub) AddToPanels(new[] { e });
         }
 
         static FeatureState Map(LevelListing s)
@@ -234,7 +237,7 @@ namespace TubeKit.Backend
             foreach (var e in all)
             {
                 Refresh(e, false);
-                if (e.Handle.Status.IsAvailable) listed.Add(e);
+                if (e.Handle.Status.IsAvailable && e.Handle.Definition.ListedInHub) listed.Add(e);
             }
             KitLog.Info($"TubeKit listed {listed.Count} of {all.Length} mod level(s) in the Hub's sandbox panel (content init #{Lifecycle.ContentInits})");
             if (listed.Count > 0) AddToPanels(listed);

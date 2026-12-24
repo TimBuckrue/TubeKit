@@ -85,6 +85,8 @@ their own. [Sell a prop or an attachment in the Hub](item-hub-facility.md) cover
 
 ## Check it worked
 
+- **Test in Game** passes `<id> unlocks at level 1` for the magazine. The Indoor Range's VendO lists every item free,
+  so the test checks the unlock and the price in the Hub, with `ModItemsInVault` on for its run.
 - The Hub's VendO lists the magazine with its price, as in the picture at the top of this page.
 - Buying it takes the price from your Meat, Mustard, and Metal, and the magazine stays with you in the vault, the
   InVentO, the pockets, and the quick belt, after a restart too.

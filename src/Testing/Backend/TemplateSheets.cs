@@ -112,6 +112,9 @@ namespace TubeKit.Backend
             else KitLog.Error("template sheets: " + path + " could not be written");
             foreach (var p in run.Problems) KitLog.Warning("template sheets: " + p);
             if (SelfTestArgs.KeepOpen) yield break;
+            // an item sheet asked for in the same start writes its files first (at most 10 more minutes)
+            for (float w0 = Time.realtimeSinceStartup; ItemSheets.Busy && Time.realtimeSinceStartup - w0 < 600f;)
+                yield return new WaitForSecondsRealtime(0.5f);
             yield return new WaitForSecondsRealtime(0.5f);
             Application.Quit(0);
         }
@@ -209,17 +212,6 @@ namespace TubeKit.Backend
             }
         }
 
-        /// <summary>the name the VendO shows, else the definition's display name, else the asset's name</summary>
-        static string DisplayName(ItemDef def)
-        {
-            try
-            {
-                if (def.TryGetProperty<ItemSpawnerDef>(out var sp) && sp != null && TemplateFields.Get<string>(sp, "_itemName", null) is string n && n.Length > 0) return n;
-                var p = def.GetType().GetProperty("DisplayName");
-                if (p != null && p.PropertyType == typeof(string) && p.GetValue(def) is string d && d.Length > 0) return d;
-            }
-            catch (Exception) { }
-            return def.name;
-        }
+        static string DisplayName(ItemDef def) => ItemsGame.VendoName(def);
     }
 }

@@ -1,0 +1,96 @@
+{
+  "format": "tubekit.items",
+  "version": 1,
+  "minReader": 1,
+  "producer": "TubeKit for Unity 1.2.0",
+  "source": "TubeKit tests",
+  "materials": [
+    {
+      "id": "Bark",
+      "color": [0.39999998, 0.26999995, 0.14999998],
+      "roughness": 0.8
+    },
+    {
+      "id": "Needles",
+      "color": [0.14999998, 0.39999998, 0.17999998],
+      "roughness": 0.8,
+      "cutout": 0.5
+    },
+    {
+      "id": "Meadow",
+      "base": "tex/Meadow_Color.f45t",
+      "roughness": 1,
+      "tiling": [0.5, 0.5]
+    }
+  ],
+  "meshes": [
+    {
+      "id": 0,
+      "name": "Pine Trunk",
+      "off": 0,
+      "len": 3648,
+      "v": 88,
+      "i": 240,
+      "flags": 15,
+      "sub": [[0, 240]],
+      "bounds": [-0.2, 0, -0.2, 0.2, 3, 0.2]
+    },
+    {
+      "id": 1,
+      "name": "Pine Crown",
+      "off": 3648,
+      "len": 1296,
+      "v": 72,
+      "i": 72,
+      "flags": 1,
+      "sub": [[0, 72]],
+      "bounds": [-0.7, 0, -0.7, 0.7, 3.5, 0.7]
+    },
+    {
+      "id": 2,
+      "name": "Forest Ground Chunk 0 0",
+      "off": 4944,
+      "len": 201252,
+      "v": 4225,
+      "i": 24576,
+      "flags": 15,
+      "sub": [[0, 24576]],
+      "bounds": [0, 0, 0, 64, 0, 64]
+    },
+    {
+      "id": 3,
+      "name": "Forest Ground Chunk 1 0",
+      "off": 206208,
+      "len": 201252,
+      "v": 4225,
+      "i": 24576,
+      "flags": 15,
+      "sub": [[0, 24576]],
+      "bounds": [64, 0, 0, 128, 0, 64]
+    },
+    {
+      "id": 4,
+      "name": "Forest Ground Chunk 0 1",
+      "off": 407472,
+      "len": 201252,
+      "v": 4225,
+      "i": 24576,
+      "flags": 15,
+      "sub": [[0, 24576]],
+      "bounds": [0, 0, 64, 64, 0, 128]
+    },
+    {
+      "id": 5,
+      "name": "Forest Ground Chunk 1 1",
+      "off": 608736,
+      "len": 201252,
+      "v": 4225,
+      "i": 24576,
+      "flags": 15,
+      "sub": [[0, 24576]],
+      "bounds": [64, 0, 64, 128, 0, 128]
+    }
+  ],
+  "sounds": [],
+  "items": []
+}

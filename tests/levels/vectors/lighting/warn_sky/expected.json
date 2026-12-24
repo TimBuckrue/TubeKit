@@ -1,0 +1,32 @@
+{
+ "error": null,
+ "levels": [
+  "Missing",
+  "NoCube",
+  "Ext",
+  "Path",
+  "Number",
+  "Exposure",
+  "Rotation",
+  "Tint",
+  "SkyText",
+  "Short",
+  "NoProbe",
+  "AmbText"
+ ],
+ "skipped": [],
+ "warnings": [
+  "Missing: lighting.sky.cubemap: the file light/gone.f45c is missing. The level shows its sky color instead.",
+  "NoCube: lighting.sky.cubemap: is required. The level shows its sky color instead.",
+  "Ext: lighting.sky.cubemap: must be a .f45c file. The level shows its sky color instead.",
+  "Path: lighting.sky.cubemap: must be a path inside the package, with forward slashes. The level shows its sky color instead.",
+  "Number: lighting.sky.cubemap: must be a path in the package. The level shows its sky color instead.",
+  "Exposure: lighting.sky.exposure: must be from 0 to 8. The level shows its sky color instead.",
+  "Rotation: lighting.sky.rotation: must be from 0 to 360. The level shows its sky color instead.",
+  "Tint: lighting.sky.tint: must be numbers from 0 to 1. The level shows its sky color instead.",
+  "SkyText: lighting.sky: must be an object. The level shows its sky color instead.",
+  "Short: lighting.ambient.probe: must be 27 numbers. The level takes its ambient color instead.",
+  "NoProbe: lighting.ambient.probe: is required. The level takes its ambient color instead.",
+  "AmbText: lighting.ambient: must be an object. The level takes its ambient color instead."
+ ]
+}

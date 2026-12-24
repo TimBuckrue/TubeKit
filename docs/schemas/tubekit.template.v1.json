@@ -46,6 +46,21 @@
     "firearm": { "$ref": "#/$defs/firearm" },
     "magazine": { "$ref": "#/$defs/magazine" },
     "round": { "$ref": "#/$defs/round" },
+    "sounds": {
+      "type": ["array", "null"],
+      "items": {
+        "type": "object",
+        "required": ["path", "component", "field", "kind", "profile", "events"],
+        "properties": {
+          "path": { "type": "string" },
+          "component": { "type": "string" },
+          "field": { "type": "string" },
+          "kind": { "type": "string" },
+          "profile": { "type": "string" },
+          "events": { "type": "object", "additionalProperties": { "type": "string", "minLength": 1 } }
+        }
+      }
+    },
     "problems": { "type": ["array", "null"], "items": { "type": "string" } }
   },
   "allOf": [
@@ -126,7 +141,42 @@
         "calibers": { "$ref": "#/$defs/texts" },
         "fits": { "$ref": "#/$defs/texts" },
         "actionMoves": { "$ref": "#/$defs/texts" },
-        "muzzleMoves": { "$ref": "#/$defs/texts" }
+        "muzzleMoves": { "$ref": "#/$defs/texts" },
+        "muzzleMounts": { "$ref": "#/$defs/texts" },
+        "motions": {
+          "type": ["object", "null"],
+          "propertyNames": { "examples": ["trigger", "hammer", "safety", "selector", "slideStop", "magazineCatch"] },
+          "additionalProperties": { "type": "array", "items": { "$ref": "#/$defs/motion" } }
+        },
+        "hands": {
+          "type": "object",
+          "additionalProperties": { "enum": ["both", "left", "right", "none"] },
+          "description": "Each control the template has (magazineRelease, slideRelease, slideLock, safety, selector, actionLock, cylinderRelease, ejector, hammer) to the hand that may work it. Missing in a sheet of TubeKit 1.1 or older."
+        }
+      }
+    },
+    "motion": {
+      "type": "object",
+      "required": ["path", "type", "end"],
+      "properties": {
+        "path": { "type": "string" },
+        "type": { "enum": ["rotation", "linear", "scale"] },
+        "end": { "$ref": "#/$defs/vec3" },
+        "keys": {
+          "type": ["array", "null"],
+          "items": {
+            "type": "object",
+            "required": ["at", "move"],
+            "properties": { "at": { "type": "number", "minimum": 0, "maximum": 1 }, "move": { "$ref": "#/$defs/vec3" } }
+          }
+        },
+        "additive": { "type": ["boolean", "null"] },
+        "positions": {
+          "type": ["array", "null"],
+          "minItems": 2,
+          "items": { "type": "string", "minLength": 1 },
+          "description": "The names of the part's positions, evenly spaced from 0 to 1, such as rest and pulled for a trigger."
+        }
       }
     },
     "magazine": {
@@ -146,6 +196,31 @@
           "type": ["array", "null"],
           "items": { "type": "array", "items": { "type": "object", "required": ["pos"],
                                                  "properties": { "pos": { "$ref": "#/$defs/vec3" }, "rot": { "$ref": "#/$defs/quat" } } } }
+        },
+        "column": {
+          "type": ["object", "null"],
+          "properties": {
+            "spacing": { "type": "number" },
+            "axis": { "$ref": "#/$defs/vec3" },
+            "curveAxis": { "$ref": "#/$defs/vec3" },
+            "curvature": { "type": "number" },
+            "straight": { "type": "number" },
+            "roundLength": { "type": "boolean" },
+            "doubleAngle": { "type": "number" },
+            "startSide": { "type": "boolean" },
+            "straightRounds": { "type": "integer", "minimum": 0 },
+            "blendRounds": { "type": "integer", "minimum": 0 },
+            "capacity": { "type": "integer", "minimum": 0 },
+            "visibleRounds": { "type": "integer", "minimum": 0 },
+            "followerMoves": { "type": "boolean" },
+            "followerRest": { "$ref": "#/$defs/place" },
+            "followerParent": { "$ref": "#/$defs/place" },
+            "followerOffset": { "type": "number" },
+            "followerPose": { "$ref": "#/$defs/place" },
+            "followerByLastRound": { "type": "boolean" },
+            "dummies": { "type": "integer", "minimum": 0 },
+            "dummyStart": { "type": "integer", "minimum": 0 }
+          }
         }
       }
     },

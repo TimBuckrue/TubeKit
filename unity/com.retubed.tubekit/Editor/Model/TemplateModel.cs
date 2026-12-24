@@ -2,7 +2,7 @@
 // tests\unity\ compiles it on plain .NET with the shared reader, HandShapeModel.cs, and the hand sheet's reader
 // (Model\HandSheet.cs), and checks it against the reader on the vectors.
 //
-// - The version a package needs: 7 with a glove, else 6 with a laser, a sight, a scope, a mount, or a mountType definition, else 5 with a
+// - The version a package needs: 8 with a skin or a game part (and minReader 8 with a game part), else 7 with a glove, else 6 with a laser, a sight, a scope, a mount, or a mountType definition, else 5 with a
 //   Hub part, 4 with top steps, own rails, or a well entry, 3 with a hand shape, else 2 with a round, a magazine, a gun,
 //   or a definition. minReader 6 with a mountType definition, else 2 with a definition. A package of plain props and
 //   attachments keeps 1 and 1, so its text is the same as before.
@@ -32,7 +32,7 @@ namespace TubeKit.Unity.Editor
             bool v2 = doc.Definitions.Count > 0;
             bool v3 = false, v4 = false, v5 = false;
             bool mountTypes = doc.Definitions.Exists(d => d.Kind == "mountType");
-            bool v6 = mountTypes, v7 = false;
+            bool v6 = mountTypes, v7 = false, v8 = doc.Skins.Count > 0, parts = false;
             foreach (var it in doc.Items)
             {
                 if (it.Kind == PackageReader.GlovesKind) v7 = true;
@@ -41,10 +41,50 @@ namespace TubeKit.Unity.Editor
                 if (NeedsFormatFour(it)) v4 = true;
                 if (it.Hub != null) v5 = true;
                 if (NeedsFormatSix(it)) v6 = true;
+                if (it.Nodes.Exists(n => n.GamePart != null)) parts = true;
+                if (NeedsMuzzle(it)) v8 = true;
+                if (NeedsHands(it)) v8 = true;
+                if (NeedsMotion(it)) v8 = true;
             }
-            doc.Version = v7 ? PackageReader.GlovesVersion : v6 ? PackageReader.PartsVersion : v5 ? PackageReader.HubVersion : v4 ? PackageReader.StepsAndRailsVersion : v3 ? PackageReader.HandsVersion : v2 ? 2 : 1;
-            doc.MinReader = mountTypes ? PackageReader.PartsVersion : doc.Definitions.Count > 0 ? 2 : 1;
+            if (parts) v8 = true;
+            bool v9 = NeedsFormatNine(doc);
+            doc.Version = v9 ? PackageReader.MaterialsVersion : v8 ? PackageReader.SkinsVersion : v7 ? PackageReader.GlovesVersion : v6 ? PackageReader.PartsVersion : v5 ? PackageReader.HubVersion : v4 ? PackageReader.StepsAndRailsVersion : v3 ? PackageReader.HandsVersion : v2 ? 2 : 1;
+            doc.MinReader = parts ? PackageReader.GamePartsVersion : mountTypes ? PackageReader.PartsVersion : doc.Definitions.Count > 0 ? 2 : 1;
         }
+
+        /// <summary>Format 9's material fields: a lit transparent material, vertex colors, a decal's draw order, or a particle material.</summary>
+        internal static bool NeedsFormatNine(PkgMaterial m) => m.Lit || m.VertexColors != 0f || m.Decal.HasValue || m.Particle != null;
+
+        internal static bool NeedsFormatNine(PkgDoc doc) => doc.Materials.Exists(NeedsFormatNine) || doc.Items.Exists(NeedsTopOrLean);
+
+        /// <summary>
+        /// Format 9's magazine fields: a stack's lean, or a top round used on a fit that is not the package's own. A top
+        /// round an older package set on the template's fit was ignored there (TopAnyFit is off), and stays so.
+        /// </summary>
+        internal static bool NeedsTopOrLean(PkgItem it)
+        {
+            var s = it.Magazine?.Stack;
+            if (s == null) return false;
+            if (s.Lean.HasValue) return true;
+            string fit = it.Magazine.Fit ?? "template";
+            return s.TopAnyFit && (s.TopPos != null || s.TopRot != null) && !fit.StartsWith("own:", StringComparison.Ordinal);
+        }
+
+        /// <summary>Raises the version to 9 when a material added after SetVersion (a level's) needs it.</summary>
+        internal static void RaiseForMaterials(PkgDoc doc)
+        {
+            if (doc.Version < PackageReader.MaterialsVersion && NeedsFormatNine(doc)) doc.Version = PackageReader.MaterialsVersion;
+        }
+
+        /// <summary>Format 8's muzzle fields: a gun's muzzleMounts or muzzleThreadLength, or a node's mountCover.</summary>
+        internal static bool NeedsMuzzle(PkgItem it) =>
+            (it.Firearm != null && (it.Firearm.MuzzleMounts != null || it.Firearm.MuzzleThreadLength.HasValue)) || it.Nodes.Exists(n => n.MountCover != null);
+
+        /// <summary>Format 8's hands: a gun that says which hand works one of its controls.</summary>
+        internal static bool NeedsHands(PkgItem it) => it.Firearm != null && it.Firearm.Hands != null && it.Firearm.Hands.Count > 0;
+
+        /// <summary>Format 8's own motions: a gun with a part that moves by its own values.</summary>
+        internal static bool NeedsMotion(PkgItem it) => it.Firearm != null && it.Firearm.Parts.Exists(p => p.Motion != null);
 
         /// <summary>Format 6's fields: a laser, a sight, a scope, or a mount on a node.</summary>
         internal static bool NeedsFormatSix(PkgItem it) =>

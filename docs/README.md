@@ -32,10 +32,12 @@ Every page of TubeKit's documentation, and when to read it. Back to the [front p
 | [PORTING_H3VR.md](PORTING_H3VR.md) | You bring a first-game mod over: what converts, what does not, and the commands. |
 | [ITEM_PACKAGE.md](ITEM_PACKAGE.md) | You write or check an item package. |
 | [LEVEL_PACKAGE.md](LEVEL_PACKAGE.md) | You write or check a level package. |
+| [LEVEL_FEATURES.md](LEVEL_FEATURES.md) | You add a level feature to TubeKit. |
 | [CAMPAIGNS.md](CAMPAIGNS.md) | You write or check a custom Facility campaign. |
 | [SOUNDS.md](SOUNDS.md) | You write or check a sound replacement file. |
 | [TEMPLATE_SHEET.md](TEMPLATE_SHEET.md) | You read a template sheet, the file that says where a game gun's parts are. |
 | [HAND_SHEET.md](HAND_SHEET.md) | You read a hand sheet, the file that lets Unity draw the game's hand. |
+| [ITEM_SHEET.md](ITEM_SHEET.md) | You read an item sheet, the files that let Unity draw a game item for a skin, a template, or a game part. |
 | [schemas](schemas) | You check a package or a campaign file with a JSON schema. |
 
 ## TubeKit itself

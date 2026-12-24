@@ -1,0 +1,22 @@
+{
+  "package": "ok",
+  "items": [
+    "FineMuzzle"
+  ],
+  "skipped": {
+    "MountsNotList": "firearm.muzzleMounts",
+    "MountNumber": "firearm.muzzleMounts[1]",
+    "MountOwn": "firearm.muzzleMounts[0]",
+    "MountWithSpace": "firearm.muzzleMounts[0]",
+    "MountEmpty": "firearm.muzzleMounts[0]",
+    "MountTwice": "firearm.muzzleMounts[1]",
+    "LengthZero": "firearm.muzzleThreadLength",
+    "LengthTooLong": "firearm.muzzleThreadLength",
+    "LengthText": "firearm.muzzleThreadLength",
+    "CoverNotObject": "nodes[10].mountCover",
+    "CoverBadMount": "nodes[10].mountCover.mount",
+    "CoverRailNoName": "nodes[10].mountCover.mount",
+    "CoverBadState": "nodes[10].mountCover.whileMounted"
+  },
+  "warnings": 0
+}

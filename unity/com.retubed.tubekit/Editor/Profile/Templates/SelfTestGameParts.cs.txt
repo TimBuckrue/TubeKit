@@ -1,0 +1,48 @@
+//# TubeKit for Unity fills this template into src\SelfTestGameParts.cs of a mod's build folder (ModSource.cs), only for a
+//# mod whose package has a node with a game part. Lines that start with //# are left out. Placeholders, each in double
+//# braces: NAMESPACE the mod's namespace, CLASS the plugin's class, and a line of its own holding GAME_PARTS, which the
+//# package's game parts replace, one array per line: the item's ID, the node's name, the game item, and the part.
+// The mod's desktop self-test for its game parts: a part of the suite "items" (SelfTestItems.cs), written by TubeKit for
+// Unity at every build from the package as the reader read it. Files named SelfTest*.cs are left out of the players'
+// build, so nothing here ships.
+//
+// For each node of an item that draws a part of a game item, once the item is spawned and pictured:
+//   - the node is there
+//   - under it the game supplied the part: at least one switched on Mesh Renderer with a mesh and every material set
+//     (a part TubeKit left out is a failed check, and the mod's log says why)
+using System.Collections;
+using System.Linq;
+using TubeKit;
+using UnityEngine;
+
+namespace {{NAMESPACE}}
+{
+    public partial class {{CLASS}}
+    {
+        sealed partial class ItemsSuite
+        {
+            /// <summary>Each node that draws a game part: the item's ID, the node's name, the game item, and the part ("" for the whole item).</summary>
+            static readonly string[][] GameParts =
+            {
+                {{GAME_PARTS}}
+            };
+
+            IEnumerator GamePartsOf(string id, GameObject go, BuiltItem built)
+            {
+                foreach (var p in GameParts.Where(p => p[0] == id))
+                {
+                    string what = p[3].Length > 0 ? p[2] + "/" + p[3] : p[2];
+                    // a TubeKit item finds its node by name, a copy of a template has the node by name below its root
+                    Transform node = built != null ? built.Node(p[1]) : go != null ? go.GetComponentsInChildren<Transform>(true).FirstOrDefault(t => t.name == p[1]) : null;
+                    if (!run.Check($"{id}: its node {p[1]} is there", node != null, go == null ? "the item is gone" : "no object named " + p[1])) continue;
+                    var drawn = node.GetComponentsInChildren<MeshRenderer>(true)
+                        .Where(r => r.enabled && r.gameObject.activeInHierarchy && r.GetComponent<MeshFilter>() != null && r.GetComponent<MeshFilter>().sharedMesh != null).ToList();
+                    bool whole = drawn.Count > 0 && drawn.All(r => r.sharedMaterials.Length > 0 && r.sharedMaterials.All(m => m != null));
+                    run.Check($"{id}: the node {p[1]} draws the game part {what}", whole,
+                              drawn.Count == 0 ? "nothing is drawn under it: TubeKit left the part out (see the log)" : drawn.Count + " meshes, " + drawn.Sum(r => r.sharedMaterials.Count(m => m == null)) + " empty material slots");
+                }
+                yield break;
+            }
+        }
+    }
+}

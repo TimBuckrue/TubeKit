@@ -181,7 +181,9 @@ class PackageWriter:
         own_mounts = any(x.get("kind") == "mountType" for x in self.definitions)
         six = own_mounts or any(any(n.get(k) is not None for k in ("laser", "reflex", "scope", "mount")) for it in self.items
                                 for n in it.get("nodes") or [])
-        d = {"format": FORMAT, "version": 6 if six else 4 if four else 2 if two else VERSION,
+        # format 8: a bound part's own motion
+        eight = any(p.get("motion") for it in self.items for p in (it.get("firearm") or {}).get("parts") or [])
+        d = {"format": FORMAT, "version": 8 if eight else 6 if six else 4 if four else 2 if two else VERSION,
              "minReader": 6 if own_mounts else 2 if self.definitions else 1,
              "producer": self.producer, "source": self.source}
         if self.definitions:

@@ -1,0 +1,51 @@
+{
+  "format": "tubekit.items",
+  "version": 9,
+  "producer": "make_surface",
+  "source": "TubeKit's decal test",
+  "materials": [
+    {
+      "id": "Floor",
+      "color": [
+        0.5,
+        0.5,
+        0.5
+      ],
+      "roughness": 0.9
+    },
+    {
+      "id": "Wall",
+      "color": [
+        0.55,
+        0.55,
+        0.55
+      ],
+      "roughness": 0.9
+    },
+    {
+      "id": "decal:Disc",
+      "base": "tex/disc.f45t",
+      "roughness": 0.5,
+      "blend": "transparent",
+      "lit": true,
+      "decal": 1
+    },
+    {
+      "id": "decal:Half",
+      "base": "tex/half.f45t",
+      "roughness": 1,
+      "blend": "transparent",
+      "lit": true,
+      "decal": 2
+    },
+    {
+      "id": "decal:Glossy",
+      "base": "tex/half.f45t",
+      "roughness": 0.1,
+      "blend": "transparent",
+      "lit": true,
+      "decal": 2
+    }
+  ],
+  "items": []
+}

@@ -1,6 +1,6 @@
 // The inspector of TubeKit Hand Shapes: the grab point it is for, what is shown, the shapes and states with a preview
 // of each blend, the fingers' curl and spread with Wrap, the limits, Mirror, and what each hand changed. The Scene view
-// has the handles (HandHandles).
+// has the handles (HandHandles), and on a gun the trigger pulled for a trigger state (PartPreview).
 using System;
 using System.Collections.Generic;
 using TubeKit.Backend;
@@ -68,10 +68,10 @@ namespace TubeKit.Unity.Editor
             var p = serializedObject.FindProperty("grabPoint");
             bool template = ctx.Kind != null;
             if (!template && !c.NamesTemplatePoint) return;
-            var label = new GUIContent("Grab Point", p.tooltip);
+            var label = new GUIContent("Grip", p.tooltip);
             if (ctx.ItemSheet == null || ctx.ItemSheet.GrabPoints.Count == 0)
             {
-                EditorGUILayout.PropertyField(p, label);
+                EditorGUILayout.PropertyField(p, new GUIContent("Grip", p.tooltip));
                 return;
             }
             // the item's grab points: by name, by path where two share a name, (root) for the root
@@ -96,7 +96,19 @@ namespace TubeKit.Unity.Editor
             }
             EditorGUI.BeginChangeCheck();
             int pick = EditorGUILayout.Popup(label, at, shown.ToArray());
-            if (EditorGUI.EndChangeCheck() && pick >= 0) p.stringValue = values[pick];
+            if (EditorGUI.EndChangeCheck() && pick >= 0 && values[pick] != p.stringValue)
+            {
+                // these hand shapes stay their grab point's: a change that would leave poses behind is asked about first
+                string to = values[pick];
+                var lost = template ? HandMenus.PosesNotOf(c, ctx, to) : new List<string>();
+                if (lost.Count == 0) p.stringValue = to;
+                else
+                {
+                    var kind = ctx.Kind;
+                    Ui.Later(() => HandMenus.AskChange(c, kind, to, lost));
+                }
+            }
+            if (template) HandMenus.AnotherGripButton(ctx, values, shown);
         }
 
         // ------------------------------------------------------------------------------------------------ the sheet
@@ -150,6 +162,21 @@ namespace TubeKit.Unity.Editor
             EditorGUI.BeginChangeCheck();
             bool lim = EditorGUILayout.Toggle(new GUIContent("Joint Limits", "Keeps each joint within the way a finger bends. Turn off for an odd grip."), HandTool.Limits);
             if (EditorGUI.EndChangeCheck()) HandTool.Limits = lim;
+            if (ctx.Kind is TubeKitFirearm && PartPreview.HasTriggerState(ctx.Grip.BlendIds()))
+            {
+                EditorGUI.BeginChangeCheck();
+                bool pulled = EditorGUILayout.Toggle(new GUIContent("Pulled Trigger", PartPreview.SwitchTip), PartPreview.On);
+                if (EditorGUI.EndChangeCheck()) PartPreview.On = pulled;
+            }
+            if (PalmPreview.Applies(ctx))
+            {
+                EditorGUI.BeginChangeCheck();
+                int palm = EditorGUILayout.Popup(new GUIContent(PalmPreview.Label, PalmPreview.Tip), (int)PalmPreview.Show, PalmPreview.Names);
+                if (EditorGUI.EndChangeCheck()) PalmPreview.Show = (PalmShow)palm;
+                string why = PalmPreview.Why(ctx);
+                if (why != null) PartGui.Help(why);
+            }
+            else if (PalmPreview.SheetTooOld(ctx)) PartGui.Help(PalmPreview.OldSheet);
             if (HandTool.Shown == HandsShown.Both)
             {
                 EditorGUI.BeginChangeCheck();
@@ -169,50 +196,133 @@ namespace TubeKit.Unity.Editor
 
             EditorGUILayout.Space(6f);
             GUILayout.Label(new GUIContent("Shapes", "The handles and sliders change the shape marked. Each state's slider previews the mix the game makes as the item's scripts set it."), Ui.Header);
-            using (new EditorGUILayout.HorizontalScope())
+            var names = new List<string> { "Main" };
+            names.AddRange(ids);
+            float nameWidth = ShapeRowLayout.NameWidth(names, ShapeRowLayout.Measure);
             {
-                if (EditorGUILayout.ToggleLeft("Main", editing == HandShape.Main, GUILayout.Width(150f)) && editing != HandShape.Main) HandTool.SetEditing(c, HandShape.Main);
                 var main = c.Find(HandShape.Main);
                 var h = main != null ? main.Hand(left) : null;
+                var rr = Row(nameWidth, false, out var row);
+                bool marked = EditorGUI.ToggleLeft(ShapeRowLayout.At(rr.Name, row), new GUIContent("Main", "The hand when no state is set."), editing == HandShape.Main);
+                if (marked && editing != HandShape.Main) HandTool.SetEditing(c, HandShape.Main);
                 int b = h != null && h.given && h.baseShape == HandBase.Rest ? 1 : 0;
                 EditorGUI.BeginChangeCheck();
-                b = EditorGUILayout.Popup(b, BaseNames);
+                b = EditorGUI.Popup(ShapeRowLayout.At(rr.Middle, row), b, BaseNames);
                 if (EditorGUI.EndChangeCheck()) HandData.SetBase(c, HandShape.Main, left, b == 1);
                 using (new EditorGUI.DisabledScope(h == null || !h.given))
-                    if (GUILayout.Button(new GUIContent("Clear", "Back to the game's main shape for this hand."), GUILayout.Width(56f)))
+                    if (GUI.Button(ShapeRowLayout.At(rr.Button, row), new GUIContent("Reset", "Removes Main's changes for the " + HandData.Side(left) + " hand: the game's main shape.")))
                         Ui.Later(() => HandData.Drop(c, HandShape.Main, left));
+                Options(ctx, HandShape.Main, ShapeRowLayout.At(rr.Name, row), ShapeRowLayout.At(rr.Menu, row));
             }
+            GripMove.Gui(ctx, left);
+            if (pasteLine != null) PartGui.Help(pasteLine);
             if (ids.Count == 0) return;
             var edits = HandData.Edits(c);
             foreach (var id in ids)
             {
-                using (new EditorGUILayout.HorizontalScope())
+                var rr = Row(nameWidth, true, out var row);
+                string mask = MaskWords(ctx.Grip.MaskOf(id));
+                bool marked = EditorGUI.ToggleLeft(ShapeRowLayout.At(rr.Name, row), new GUIContent(id, mask.Length > 0 ? id + ". " + mask : id), editing == id);
+                if (marked && editing != id) HandTool.SetEditing(c, id);
+                EditorGUI.BeginChangeCheck();
+                float v = EditorGUI.Slider(ShapeRowLayout.At(rr.Middle, row), HandTool.Preview(c, id), 0f, 1f);
+                if (EditorGUI.EndChangeCheck()) HandTool.SetPreview(c, id, v);
+                bool own = HandShapes.Own(edits, id, left);
+                var mainHand = edits(HandShape.Main, left);
+                bool follows = !own && mainHand != null && mainHand.Given && !mainHand.Rest;
+                GUI.Label(ShapeRowLayout.At(rr.Mark, row), own ? new GUIContent("own", "This state has changes of its own.")
+                                    : follows ? new GUIContent("follows", "This state takes the main shape's changes.")
+                                              : new GUIContent("game's", "This state is the game's: the main shape has no changes it takes."), Ui.Mini);
+                if (own)
                 {
-                    if (EditorGUILayout.ToggleLeft(new GUIContent(id, MaskWords(ctx.Grip.MaskOf(id))), editing == id, GUILayout.Width(150f)) && editing != id)
-                        HandTool.SetEditing(c, id);
-                    EditorGUI.BeginChangeCheck();
-                    float v = EditorGUILayout.Slider(HandTool.Preview(c, id), 0f, 1f);
-                    if (EditorGUI.EndChangeCheck()) HandTool.SetPreview(c, id, v);
-                    bool own = HandShapes.Own(edits, id, left);
-                    var mainHand = edits(HandShape.Main, left);
-                    bool follows = !own && mainHand != null && mainHand.Given && !mainHand.Rest;
-                    GUILayout.Label(own ? new GUIContent("own", "This state has changes of its own.")
-                                        : follows ? new GUIContent("follows", "This state takes the main shape's changes.")
-                                                  : new GUIContent("game's", "This state is the game's: the main shape has no changes it takes."), Ui.Mini, GUILayout.Width(46f));
-                    if (own)
-                    {
-                        if (GUILayout.Button(new GUIContent("Drop", "Drops this state's own changes: it follows the main shape again."), GUILayout.Width(56f)))
-                            Ui.Later(() => HandData.Drop(c, id, left));
-                    }
-                    else if (GUILayout.Button(new GUIContent("Own", "Gives this state changes of its own, starting from what is drawn."), GUILayout.Width(56f)))
-                        Ui.Later(() => HandData.Own(c, ctx.Grip, id, left));
+                    if (GUI.Button(ShapeRowLayout.At(rr.Button, row), new GUIContent("Reset", "Removes this state's own pose for the " + HandData.Side(left) + " hand: it follows Main again.")))
+                        Ui.Later(() => HandData.Drop(c, id, left));
                 }
+                else if (GUI.Button(ShapeRowLayout.At(rr.Button, row), new GUIContent("Own", "Gives this state changes of its own, starting from what is drawn.")))
+                    Ui.Later(() => HandData.Own(c, ctx.Grip, id, left));
+                Options(ctx, id, ShapeRowLayout.At(rr.Name, row), ShapeRowLayout.At(rr.Menu, row));
             }
+            // why the gun's own trigger is not drawn pulled, while a trigger state is shown
+            var pulledPlan = Ui.Try(() => PartPreview.For(ctx), null);
+            if (pulledPlan != null && pulledPlan.Why != null) PartGui.Help(pulledPlan.Why);
             if (editing != HandShape.Main)
             {
                 string moves = MaskWords(ctx.Grip.MaskOf(editing));
                 if (moves.Length > 0) PartGui.Help(editing + " " + moves.Substring(0, 1).ToLowerInvariant() + moves.Substring(1));
+                SameAsMain(ctx, editing);
             }
+            else sameLine = null;
+        }
+
+        // ------------------------------------------------------------------------------------------------ a shape's row
+        /// <summary>One row of Shapes, laid out by ShapeRowLayout in the inspector's width.</summary>
+        static ShapeRowRects Row(float nameWidth, bool withMark, out Rect row)
+        {
+            // the height is decided before the layout knows the row's width: from the inspector's width, the same in every
+            // event, so the layout and the drawing agree. The drawing then fits the row's real width, on as many lines
+            float line = EditorGUIUtility.singleLineHeight;
+            var guess = ShapeRowLayout.Rects(EditorGUIUtility.currentViewWidth - InspectorMargin, nameWidth, withMark, line);
+            row = GUILayoutUtility.GetRect(10f, guess.Height + 2f, GUILayout.ExpandWidth(true));
+            row.height = guess.Height;
+            if (Event.current.type == EventType.Layout || row.width < 10f) return guess;
+            var rr = ShapeRowLayout.Rects(row.width, nameWidth, withMark, line);
+            return rr.Lines == guess.Lines ? rr : guess;
+        }
+
+        internal const string MenuTip = "Copy Pose, Paste Pose, and Reset Both Hands.";
+        /// <summary>The inspector's padding and scroll bar beside a row.</summary>
+        const float InspectorMargin = 24f;
+        string pasteLine;
+
+        /// <summary>The options button at the row's end, and a right-click on the name, open the shape's menu.</summary>
+        void Options(HandContext ctx, string shapeId, Rect name, Rect button)
+        {
+            var e = Event.current;
+            bool open = GUI.Button(button, new GUIContent(EditorGUIUtility.IconContent("_Menu").image, MenuTip), EditorStyles.iconButton);
+            if (!open && e.type == EventType.ContextClick && name.Contains(e.mousePosition)) { open = true; e.Use(); }
+            if (!open) return;
+            Menu(ctx, shapeId, HandTool.EditLeft, s => pasteLine = s).ShowAsContext();
+        }
+
+        /// <summary>A shape's menu: Copy Pose, Paste Pose (the clipboard's shape and hand), and Reset Both Hands.</summary>
+        internal static GenericMenu Menu(HandContext ctx, string shapeId, bool left, Action<string> said)
+        {
+            var c = ctx.Shapes;
+            var grip = ctx.Grip;
+            var m = new GenericMenu();
+            var pose = HandData.PoseOf(c, grip, shapeId, left);
+            if (pose != null) m.AddItem(new GUIContent("Copy Pose"), false, () => { PoseClipboard.Set(pose, left, shapeId); said(null); });
+            else m.AddDisabledItem(new GUIContent("Copy Pose"));
+            var copied = PoseClipboard.Get();
+            if (copied != null && copied.Left == left)
+                m.AddItem(new GUIContent(PoseClipboard.PasteLabel(copied)), false, () => { said(HandData.PastePose(c, grip, shapeId, left, PoseClipboard.Get())); SceneView.RepaintAll(); });
+            else m.AddDisabledItem(new GUIContent(PoseClipboard.PasteLabel(copied)));
+            var shape = c.Find(shapeId);
+            bool any = shape != null && ((shape.left != null && shape.left.given) || (shape.right != null && shape.right.given));
+            if (any) m.AddItem(new GUIContent("Reset Both Hands"), false, () => { HandData.ResetBoth(c, shapeId); said(null); SceneView.RepaintAll(); });
+            else m.AddDisabledItem(new GUIContent("Reset Both Hands"));
+            return m;
+        }
+
+        // ------------------------------------------------------------------------------------------------ same as main
+        internal const string SameHelp = "For a control your item does not have, Same as Main keeps the hand still when the game plays this state.";
+        string sameLine;
+
+        /// <summary>The hands Same as Main changes: those shown.</summary>
+        internal static List<bool> ShownHands() =>
+            HandTool.Shown == HandsShown.Both ? new List<bool> { false, true } : new List<bool> { HandTool.Shown == HandsShown.Left };
+
+        void SameAsMain(HandContext ctx, string id)
+        {
+            var c = ctx.Shapes;
+            var grip = ctx.Grip;
+            using (new EditorGUILayout.HorizontalScope())
+            {
+                GUILayout.Label(SameHelp, Ui.Mini);
+                if (GUILayout.Button(new GUIContent("Same as Main", "Gives this state its own shape, equal to the main shape on the fingers it moves, for the hands shown. Reset makes it follow again."), GUILayout.Width(100f)))
+                    Ui.Later(() => sameLine = HandData.SameAsMain(c, grip, id, ShownHands()));
+            }
+            if (!string.IsNullOrEmpty(sameLine)) PartGui.Help(sameLine);
         }
 
         /// <summary>"Moves the index finger." for a mask, "" for none.</summary>

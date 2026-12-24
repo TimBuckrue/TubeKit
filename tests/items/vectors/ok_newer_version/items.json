@@ -1,6 +1,6 @@
 {
   "format": "tubekit.items",
-  "version": 8,
+  "version": 10,
   "producer": "make_vectors.py",
   "source": "made up for TubeKit's tests",
   "minReader": 2,
@@ -158,7 +158,7 @@
     },
     {
       "id": "Thing",
-      "kind": "hologram_v9",
+      "kind": "hologram_v10",
       "name": "Thing"
     }
   ]

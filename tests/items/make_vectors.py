@@ -6,6 +6,7 @@ Nothing comes from a game or a mod.
 
 Each vector folder holds a package and expected.json:
     {"package": "ok", "items": [ids], "skipped": {key: path}, "warnings": N}
+    and with format 8's skins also "skins": [ids], "skippedSkins": {key: path}
     {"package": "error", "errorPath": path}
 A skip's reason must start with "<path>: ". Both readers (C# and tubekit_py.itempkg) must give exactly these results,
 and the same text as each other.
@@ -20,6 +21,8 @@ import zlib
 HERE = os.path.dirname(os.path.abspath(__file__))
 VECTORS = os.path.join(HERE, "vectors")
 MOD_PACKAGE = os.path.join(HERE, "mod", "items")
+# format 9: the in-game test of the materials' looks (SelfTestLooks.cs)
+LOOKS_PACKAGE = os.path.join(HERE, "mod", "looks")
 RAIL = "extref://footlong.base/1913Rail"
 
 
@@ -37,8 +40,9 @@ def box_mesh(sx, sy, sz, cy=0.0):
             pos.append((p[0] * hx, p[1] * hy + cy, p[2] * hz))
             nrm.append(n)
             uv.append(((a + 1) / 2, (b + 1) / 2))
-        # wound so the face's normal points out (Unity: clockwise seen from outside)
-        idx += [base, base + 2, base + 1, base, base + 3, base + 2]
+        # wound so the face's front is its outside: Unity's front is the side cross(b - a, c - a) points to, and here
+        # u x v = n, so the corners in the order they were made (0, 1, 2, 3) face out. The quad below agrees with this.
+        idx += [base, base + 1, base + 2, base, base + 2, base + 3]
     out = b"".join(struct.pack("<3f", *p) for p in pos)
     out += b"".join(struct.pack("<4b", int(n[0] * 127), int(n[1] * 127), int(n[2] * 127), 0) for n in nrm)
     out += b"".join(struct.pack("<2f", *t) for t in uv)
@@ -47,6 +51,58 @@ def box_mesh(sx, sy, sz, cy=0.0):
         out += b"\0"
     entry = {"v": len(pos), "i": len(idx), "flags": 1 | 4, "sub": [[0, len(idx)]],
              "bounds": [-hx, cy - hy, -hz, hx, cy + hy, hz]}
+    return out, entry
+
+
+def quad_mesh(sx, sy, colors=None, full=False):
+    """format 9: a quad facing -z (normals, uv0, and with colors a color per vertex), 4 vertices and 6 16-bit indices;
+    colors(x, y) gives a vertex's RGBA bytes from its position. full: tangents and uv1 too, as a model's mesh has them.
+    Returns (blob, entry)"""
+    hx, hy = sx / 2, sy / 2
+    pos = [(a * -hx, b * hy, 0.0) for a, b in ((-1, -1), (1, -1), (1, 1), (-1, 1))]
+    uv = [((a + 1) / 2, (b + 1) / 2) for a, b in ((-1, -1), (1, -1), (1, 1), (-1, 1))]
+    # clockwise seen from -z, the side it faces: Unity's front
+    idx = [0, 1, 2, 0, 2, 3]
+    out = b"".join(struct.pack("<3f", *p) for p in pos)
+    out += b"".join(struct.pack("<4b", 0, 0, -127, 0) for _ in pos)
+    if full:
+        # u runs toward -x: the tangent is -x
+        out += b"".join(struct.pack("<4b", -127, 0, 0, 127) for _ in pos)
+    out += b"".join(struct.pack("<2f", *t) for t in uv)
+    if full:
+        out += b"".join(struct.pack("<2f", *t) for t in uv)
+    if colors:
+        out += b"".join(bytes(colors(p[0], p[1])) for p in pos)
+    out += b"".join(struct.pack("<H", i) for i in idx)
+    while len(out) % 4:
+        out += b"\0"
+    entry = {"v": 4, "i": 6, "flags": 1 | 4 | (32 if colors else 0) | (2 | 8 if full else 0), "sub": [[0, 6]], "bounds": [-hx, -hy, 0, hx, hy, 0]}
+    return out, entry
+
+
+def halves_mesh(sx, sy, left, right, full=False):
+    """format 9: a quad facing -z of two halves with a hard edge between: its left half (x below 0) in one vertex color,
+    its right half in another, the middle vertices doubled. full: tangents and uv1 too. Returns (blob, entry)"""
+    hx, hy = sx / 2, sy / 2
+    pos, cols, uv = [], [], []
+    for x0, x1, c in ((-hx, 0.0, left), (0.0, hx, right)):
+        for x, y in ((x1, -hy), (x0, -hy), (x0, hy), (x1, hy)):
+            pos.append((x, y, 0.0))
+            cols.append(c)
+            uv.append(((hx - x) / sx, (y + hy) / sy))
+    idx = [0, 1, 2, 0, 2, 3, 4, 5, 6, 4, 6, 7]
+    out = b"".join(struct.pack("<3f", *p) for p in pos)
+    out += b"".join(struct.pack("<4b", 0, 0, -127, 0) for _ in pos)
+    if full:
+        out += b"".join(struct.pack("<4b", -127, 0, 0, 127) for _ in pos)
+    out += b"".join(struct.pack("<2f", *t) for t in uv)
+    if full:
+        out += b"".join(struct.pack("<2f", *t) for t in uv)
+    out += b"".join(bytes(c) for c in cols)
+    out += b"".join(struct.pack("<H", i) for i in idx)
+    while len(out) % 4:
+        out += b"\0"
+    entry = {"v": 8, "i": 12, "flags": 1 | 4 | 32 | (2 | 8 if full else 0), "sub": [[0, 12]], "bounds": [-hx, -hy, 0, hx, hy, 0]}
     return out, entry
 
 
@@ -219,8 +275,8 @@ def make_vectors():
     vector("ok_rail_light", doc([light_item()], mats, meshes), ok(["TestRailLight"]), files)
     # a newer format: unknown kinds skipped, unknown fields ignored (the caliber no item uses: 2 warnings)
     newer = doc([cube_item("Box1", vendo=False),
-                 {"id": "Thing", "kind": "hologram_v9", "name": "Thing"}],
-                mats, meshes, version=8, minReader=2, definitions=[{"kind": "caliber", "id": "x", "name": "X", "template": "RoundType_9x19mmParabellum",
+                 {"id": "Thing", "kind": "hologram_v10", "name": "Thing"}],
+                mats, meshes, version=10, minReader=2, definitions=[{"kind": "caliber", "id": "x", "name": "X", "template": "RoundType_9x19mmParabellum",
                                                                     "futureDefinitionField": True}], futureField={"a": 1})
     newer["items"][0]["futureItemField"] = [1, 2, 3]
     vector("ok_newer_version", newer, ok(["Box1"], {"Thing": "kind"}, warnings=2), files)
@@ -251,7 +307,7 @@ def make_vectors():
     del nov["version"]
     vector("err_version_missing", nov, err("version"), files)
     vector("err_version_fraction", dict(base, version=1.5), err("version"), files)
-    vector("err_min_reader", dict(base, version=8, minReader=8), err("minReader"), files)
+    vector("err_min_reader", dict(base, version=10, minReader=10), err("minReader"), files)
     vector("err_items_not_list", dict(base, items={"a": 1}), err("items"), files)
     noitems = dict(base)
     del noitems["items"]
@@ -281,6 +337,7 @@ def make_vectors():
     vector("err_material_roughness", doc([cube_item()], [dict(mats[0], roughness=1.5), mats[1]], meshes), err("materials[0].roughness"), files)
     vector("err_material_color", doc([cube_item()], [dict(mats[0], color=[1, 1]), mats[1]], meshes), err("materials[0].color"), files)
     vector("err_material_blend", doc([cube_item()], [dict(mats[0], blend="glass"), mats[1]], meshes), err("materials[0].blend"), files)
+    make_material_nine_vectors(files, meshes, mats)
     vector("err_sound_ext", doc([cube_item()], mats, meshes, sounds=[{"id": "click", "file": "sfx/click.mp3"}]), err("sounds[0].file"), files)
     vector("err_sound_no_file", doc([cube_item()], mats, meshes, sounds=[{"id": "click"}]), err("sounds[0].file"), files)
 
@@ -402,6 +459,11 @@ def make_vectors():
     make_hub_vectors()
     make_part_vectors()
     make_glove_vectors()
+    make_skin_vectors()
+    make_muzzle_vectors()
+    make_hands_vectors()
+    make_motion_vectors()
+    make_top_lean_vectors()
 
 
 # ---------------------------------------------------------------------------------------------- format 2: template items
@@ -973,6 +1035,34 @@ def make_step_rail_vectors():
     v4("step_rail_mistakes", items, ok(["FineSteps", "FineRails"], skipped))
 
 
+# ---------------------------------------------------------------------------------------------- format 9: the top round and the lean
+def raised_magazine(iid="RaisedMag", lean=6.0):
+    """format 9: a magazine on the template's fit with a top round of its own and a leaned stack"""
+    it = magazine_item(iid)
+    it["magazine"]["stack"] = {"straight": 0, "curveRadius": None, "top": {"pos": [0, 0.073, -0.011], "rot": [-0.0348995, 0, 0, 0.9993908]},
+                               "lean": lean}
+    return it
+
+
+def make_top_lean_vectors():
+    files, meshes, mats = template_files()
+
+    def v9(name, items, expected, version=9):
+        vector(name, doc(items, mats, meshes, version=version), expected, files)
+
+    v9("ok_top_and_lean", [raised_magazine()], ok(["RaisedMag"]))
+    # below version 9: the top round on the template's fit and the lean, each ignored with its warning
+    v9("top_and_lean_in_version_8", [raised_magazine()], ok(["RaisedMag"], warnings=2), version=8)
+    lean_only = magazine_item("LeanOnlyMag")
+    lean_only["magazine"]["stack"]["lean"] = -20
+    v9("ok_lean_only", [lean_only], ok(["LeanOnlyMag"]))
+    items, skipped = [raised_magazine("FineRaised")], {}
+    for key, lean in (("LeanText", "6 degrees"), ("LeanPastMost", 20.5), ("LeanPastLeast", -21), ("LeanList", [6])):
+        items.append(raised_magazine(key, lean))
+        skipped[key] = "magazine.stack.lean"
+    v9("top_lean_mistakes", items, ok(["FineRaised"], skipped))
+
+
 # ---------------------------------------------------------------------------------------------- format 5: the Hub
 def hub_magazine(iid="HubMag"):
     """a magazine with every field of the hub block"""
@@ -1395,6 +1485,374 @@ def make_glove_vectors():
     v7("glove_mistakes", items, ok(["FineGlove"], skipped))
 
 
+# ---------------------------------------------------------------------------------------------- format 8: skins
+SKIN_OVERLAY, SKIN_BASE, SKIN_NORMAL, SKIN_PACKED = "tex/skin_paint.f45t", "tex/skin_base.f45t", "tex/skin_n.f45t", "tex/skin_orm.f45t"
+
+
+def skin_files():
+    """the standard files, and four made-up maps of a skin: a paint layer with clear parts, a whole base map, and two linear ones"""
+    files, meshes, mats = standard_files()
+    return dict(files, **{SKIN_OVERLAY: texture([200, 40, 40, 128], size=8), SKIN_BASE: texture([40, 160, 60, 255], size=8),
+                          SKIN_NORMAL: texture([128, 128, 128, 128], linear=True, size=8),
+                          SKIN_PACKED: texture([255, 120, 0, 255], linear=True, size=8)}), meshes, mats
+
+
+def skin(sid="PaintedPistol"):
+    """every field of a skin: two items, an overlay with a normal map, a tint and its strength, a replaced base map with a
+    packed map, and a tint alone"""
+    return {"id": sid, "name": "Painted Pistol", "items": ["G17Gen3", "extref://footlong.base/G22Gen3"],
+            "materials": [
+                {"material": "G17Gen3", "base": SKIN_OVERLAY, "normal": SKIN_NORMAL, "color": [1, 0.95, 0.9], "normalScale": 0.8},
+                {"material": "G17Gen3_Mag", "mode": "replace", "base": SKIN_BASE, "packed": SKIN_PACKED},
+                {"material": "FootlongStandard_Metal_Black", "color": [0.2, 0.2, 0.25, 1]}]}
+
+
+def make_skin_vectors():
+    files, meshes, mats = skin_files()
+
+    def v8(name, items, skins, expected, version=8, **top):
+        d = doc(items, mats, meshes, version=version, **top)
+        d["skins"] = skins
+        vector(name, d, expected, files)
+
+    least = {"id": "Tint", "name": "Tint", "items": ["M4A1"], "materials": [{"material": "M4A1Lower", "color": [0.5, 0.4, 0.3]}]}
+    replaced = {"id": "Desert", "name": "Desert", "items": ["M4A1"],
+                "materials": [{"material": "M4A1Upper", "mode": "replace", "base": SKIN_BASE, "normal": SKIN_NORMAL, "packed": SKIN_PACKED}]}
+    # a package of skins alone, with the empty items list every writer writes
+    v8("ok_skins", [], [skin(), least, replaced], dict(ok([]), skins=["PaintedPistol", "Tint", "Desert"]))
+    v8("ok_skins_and_items", [cube_item()], [least], dict(ok(["TestCube"]), skins=["Tint"]))
+    # below version 8: ignored with one warning, the items read
+    v8("skins_in_version_7", [cube_item()], [least], ok(["TestCube"], warnings=1), version=7)
+    # a packed map in overlay mode: ignored with a warning, the skin read
+    loud = skin("LoudSkin")
+    loud["materials"][0]["packed"] = SKIN_PACKED
+    v8("skin_warnings", [], [loud], dict(ok([], warnings=1), skins=["LoudSkin"]))
+    # skins not a list: a mistake of the top level
+    v8("skins_not_list", [cube_item()], {"id": "Tint"}, err("skins"))
+
+    def top(**c):
+        def f(sid):
+            s = skin(sid)
+            for k, val in c.items():
+                if val is _REMOVE:
+                    s.pop(k)
+                else:
+                    s[k] = val
+            return s
+        return f
+
+    def m(**c):
+        def f(sid):
+            s = skin(sid)
+            for k, val in c.items():
+                if val is _REMOVE:
+                    s["materials"][0].pop(k)
+                else:
+                    s["materials"][0][k] = val
+            return s
+        return f
+    cases = [
+        ("NoName", top(name=_REMOVE), "name"),
+        ("NoItems", top(items=_REMOVE), "items"),
+        ("ItemsEmpty", top(items=[]), "items"),
+        ("ItemsNotList", top(items="G17Gen3"), "items"),
+        ("ItemEmpty", top(items=[""]), "items[0]"),
+        ("ItemWithSpace", top(items=["G17 Gen3"]), "items[0]"),
+        ("ItemNumber", top(items=["G17Gen3", 5]), "items[1]"),
+        ("ItemTwice", top(items=["G17Gen3", "G17Gen3"]), "items[1]"),
+        ("NoMaterials", top(materials=_REMOVE), "materials"),
+        ("MaterialsEmpty", top(materials=[]), "materials"),
+        ("EntryNotObject", top(materials=["G17Gen3"]), "materials[0]"),
+        ("NoMaterialName", m(material=_REMOVE), "materials[0].material"),
+        ("MaterialTwice", top(materials=[{"material": "A", "color": [1, 1, 1]}, {"material": "A", "color": [1, 0, 0]}]), "materials[1].material"),
+        ("NothingGiven", top(materials=[{"material": "A", "mode": "replace"}]), "materials[0]"),
+        ("BadMode", m(mode="multiply"), "materials[0].mode"),
+        ("BasePng", m(base="tex/paint.png"), "materials[0].base"),
+        ("BaseOutside", m(base="../paint.f45t"), "materials[0].base"),
+        ("BaseMissing", m(base="tex/none.f45t"), "materials[0].base"),
+        ("NormalMissing", m(normal="tex/none_n.f45t"), "materials[0].normal"),
+        ("ColorShort", m(color=[1, 1]), "materials[0].color"),
+        ("ColorOverOne", m(color=[1, 2, 1]), "materials[0].color"),
+        ("NormalScaleText", m(normalScale="strong"), "materials[0].normalScale"),
+    ]
+    skins, skipped = [skin("FineSkin")], {}
+    for key, make, path in cases:
+        skins.append(make(key))
+        skipped[key] = path
+    skins.append({"id": "Bad Id", "name": "x", "items": ["A"], "materials": [{"material": "A", "color": [1, 1, 1]}]})
+    skipped["skins[%d]" % (len(skins) - 1)] = "id"
+    skins.append("NotAnObject")
+    skipped["skins[%d]" % (len(skins) - 1)] = "skin"
+    skins.append(skin("FineSkin"))
+    skipped["skins[%d]" % (len(skins) - 1)] = "id"
+    v8("skin_mistakes", [], skins, dict(ok([]), skins=["FineSkin"], skippedSkins=skipped))
+    make_game_part_vectors(files, meshes, mats)
+
+
+def game_part_item(iid="PartBox"):
+    """a prop with a mesh of its own, one part of a game pistol, and a whole game item with its colliders"""
+    it = cube_item(iid, vendo=False)
+    it["nodes"] += [{"name": "Slide", "parent": "Body", "pos": [0, 0.06, 0], "gamePart": {"item": "G17Gen3", "part": "G17Gen3_Slide"}},
+                    {"name": "Whole", "pos": [0, 0.2, 0], "gamePart": {"item": "extref://footlong.base/Modern1911", "colliders": True}}]
+    return it
+
+
+def make_game_part_vectors(files, meshes, mats):
+    def v8(name, items, expected, min_reader=8):
+        vector(name, doc(items, mats, meshes, version=8, minReader=min_reader), expected, files)
+
+    v8("ok_game_parts", [game_part_item(), rail_item("PartRail", icon=False)], ok(["PartBox", "PartRail"]))
+    # a game part needs minReader 8: an older TubeKit cannot draw it
+    v8("game_part_min_reader", [game_part_item()], err("minReader"), min_reader=1)
+    loud = game_part_item("LoudPart")
+    loud["nodes"][1]["materials"] = ["Gray"]
+    v8("game_part_warnings", [loud], ok(["LoudPart"], warnings=1))
+
+    def g(**c):
+        def f(iid):
+            it = game_part_item(iid)
+            gp = it["nodes"][1]["gamePart"]
+            for k, val in c.items():
+                if val is _REMOVE:
+                    gp.pop(k)
+                else:
+                    gp[k] = val
+            return it
+        return f
+
+    def node(**c):
+        def f(iid):
+            it = game_part_item(iid)
+            it["nodes"][1].update(c)
+            return it
+        return f
+    cases = [
+        ("WithMesh", node(mesh=0, materials=["Gray"]), "nodes[1].gamePart"),
+        ("WithPrimitive", node(primitive="cube", materials=["Gray"]), "nodes[1].gamePart"),
+        ("NotObject", node(gamePart="G17Gen3"), "nodes[1].gamePart"),
+        ("NoItem", g(item=_REMOVE), "nodes[1].gamePart.item"),
+        ("ItemEmpty", g(item=""), "nodes[1].gamePart.item"),
+        ("ItemWithSpace", g(item="G17 Gen3"), "nodes[1].gamePart.item"),
+        ("PartLeadingSlash", g(part="/G17Gen3_Slide"), "nodes[1].gamePart.part"),
+        ("PartTrailingSlash", g(part="G17Gen3_Slide/"), "nodes[1].gamePart.part"),
+        ("PartNumber", g(part=3), "nodes[1].gamePart.part"),
+        ("CollidersText", g(colliders="yes"), "nodes[1].gamePart.colliders"),
+    ]
+    items, skipped = [game_part_item("FinePart")], {}
+    for key, make, path in cases:
+        items.append(make(key))
+        skipped[key] = path
+    v8("game_part_mistakes", items, ok(["FinePart"], skipped))
+
+
+# ---------------------------------------------------------------------------------------------- format 8: muzzle mounts
+NARROW = "MuzzleThreaded_Narrow"
+
+
+def muzzle_pistol(iid="ThreadedPistol"):
+    """a pistol whose muzzle takes the template's types, the medium thread by its full ID, and a 13 mm thread, with a
+    thread protector that hides while something is on the muzzle and a ring on a rail of its own that shows only then"""
+    it = railed_pistol(iid)
+    it["nodes"].append({"name": "Protector", "parent": "Barrel", "pos": [0, 0, 0.06], "mesh": 6, "materials": ["Steel"],
+                        "mountCover": {"mount": "muzzle", "whileMounted": "hide"}})
+    it["nodes"].append({"name": "Ring", "pos": [0, 0.05, 0.01], "mesh": 6, "materials": ["Steel"],
+                        "mountCover": {"mount": "rail:Rail_Own", "whileMounted": "show"}})
+    it["firearm"]["muzzleMounts"] = ["template", "extref://footlong.base/MuzzleThreaded_Medium"]
+    it["firearm"]["muzzleThreadLength"] = 0.013
+    return it
+
+
+def make_muzzle_vectors():
+    files, meshes, mats = template_files()
+
+    def v8(name, items, expected, version=8):
+        vector(name, doc(items, mats, meshes, version=version), expected, files)
+
+    bare = firearm_item("BarePistol")
+    bare["firearm"]["muzzleMounts"] = []
+    least = firearm_item("CoverOnly")
+    least["nodes"].append({"name": "Cap", "parent": "Barrel", "mountCover": {}})
+    one = firearm_item("NarrowOnly")
+    one["firearm"]["muzzleMounts"] = [NARROW]
+    v8("ok_muzzle_mounts", [muzzle_pistol(), bare, least, one], ok(["ThreadedPistol", "BarePistol", "CoverOnly", "NarrowOnly"]))
+    # below version 8: the list (or the length alone) and each cover ignored with a warning, the items read
+    length_only = firearm_item("LengthOnly")
+    length_only["firearm"]["muzzleThreadLength"] = 0.015
+    v8("muzzle_mounts_in_version_7", [muzzle_pistol(), bare, length_only], ok(["ThreadedPistol", "BarePistol", "LengthOnly"], warnings=5), version=7)
+    # a cover on a prop: ignored with a warning, the prop read
+    prop = cube_item("CoveredCube", vendo=False)
+    prop["nodes"][0]["mountCover"] = {"mount": "muzzle"}
+    v8("muzzle_mount_warnings", [prop], ok(["CoveredCube"], warnings=1))
+
+    def gun(**c):
+        def f(iid):
+            it = muzzle_pistol(iid)
+            for k, val in c.items():
+                if val is _REMOVE:
+                    it["firearm"].pop(k)
+                else:
+                    it["firearm"][k] = val
+            return it
+        return f
+
+    def cover(val):
+        def f(iid):
+            it = muzzle_pistol(iid)
+            it["nodes"][-2]["mountCover"] = val
+            return it
+        return f
+    cases = [
+        ("MountsNotList", gun(muzzleMounts=NARROW), "firearm.muzzleMounts"),
+        ("MountNumber", gun(muzzleMounts=[NARROW, 3]), "firearm.muzzleMounts[1]"),
+        ("MountOwn", gun(muzzleMounts=["own:Thread"]), "firearm.muzzleMounts[0]"),
+        ("MountWithSpace", gun(muzzleMounts=["Muzzle Thread"]), "firearm.muzzleMounts[0]"),
+        ("MountEmpty", gun(muzzleMounts=[""]), "firearm.muzzleMounts[0]"),
+        ("MountTwice", gun(muzzleMounts=[NARROW, NARROW]), "firearm.muzzleMounts[1]"),
+        ("LengthZero", gun(muzzleThreadLength=0), "firearm.muzzleThreadLength"),
+        ("LengthTooLong", gun(muzzleThreadLength=0.2), "firearm.muzzleThreadLength"),
+        ("LengthText", gun(muzzleThreadLength="13 mm"), "firearm.muzzleThreadLength"),
+        ("CoverNotObject", cover("muzzle"), "nodes[10].mountCover"),
+        ("CoverBadMount", cover({"mount": "barrel"}), "nodes[10].mountCover.mount"),
+        ("CoverRailNoName", cover({"mount": "rail:"}), "nodes[10].mountCover.mount"),
+        ("CoverBadState", cover({"whileMounted": "flip"}), "nodes[10].mountCover.whileMounted"),
+    ]
+    items, skipped = [muzzle_pistol("FineMuzzle")], {}
+    for key, make, path in cases:
+        items.append(make(key))
+        skipped[key] = path
+    v8("muzzle_mistakes", items, ok(["FineMuzzle"], skipped))
+
+
+# ---------------------------------------------------------------------------------------------- format 8: hands
+def make_hands_vectors():
+    files, meshes, mats = template_files()
+
+    def v8(name, items, expected, version=8):
+        vector(name, doc(items, mats, meshes, version=version), expected, files)
+
+    def gun(iid, hands):
+        it = firearm_item(iid)
+        it["firearm"]["hands"] = hands
+        return it
+    # every control and every choice, in another order than the reader's, a null that keeps the template's, and an
+    # empty object that changes nothing
+    every = gun("EveryControl", {"hammer": "none", "magazineRelease": "right", "slideRelease": "left", "slideLock": "both",
+                                 "safety": "right", "selector": "left", "actionLock": "both", "cylinderRelease": "left",
+                                 "ejector": None})
+    righty = gun("RightRelease", {"magazineRelease": "right"})
+    empty = gun("NoHands", {})
+    v8("ok_hands", [every, righty, empty], ok(["EveryControl", "RightRelease", "NoHands"]))
+    # a control TubeKit does not know: ignored with a warning, the rest read
+    v8("hands_warnings", [gun("UnknownControl", {"magazineRelease": "left", "trigger": "left"})], ok(["UnknownControl"], warnings=1))
+    # below version 8: ignored with one warning, the gun read
+    v8("hands_in_version_7", [gun("OldHands", {"magazineRelease": "right", "safety": "left"}), empty], ok(["OldHands", "NoHands"], warnings=1), version=7)
+    cases = [
+        ("HandsNotObject", {"f": ["right"]}, "firearm.hands"),
+        ("HandsText", {"f": "right"}, "firearm.hands"),
+        ("HandWord", {"magazineRelease": "thumb"}, "firearm.hands.magazineRelease"),
+        ("HandCase", {"safety": "Right"}, "firearm.hands.safety"),
+        ("HandNumber", {"slideRelease": 2}, "firearm.hands.slideRelease"),
+        ("HandList", {"selector": ["left"]}, "firearm.hands.selector"),
+    ]
+    items, skipped = [gun("FineHands", {"magazineRelease": "left"})], {}
+    for key, hands, path in cases:
+        items.append(gun(key, hands["f"] if "f" in hands else hands))
+        skipped[key] = path
+    v8("hands_mistakes", items, ok(["FineHands"], skipped))
+
+
+# ---------------------------------------------------------------------------------------------- format 8: own motion
+def make_motion_vectors():
+    files, meshes, mats = template_files()
+
+    def v8(name, items, expected, version=8):
+        vector(name, doc(items, mats, meshes, version=version), expected, files)
+
+    def gun(iid, *bound):
+        it = firearm_item(iid)
+        for k, (role, motion) in enumerate(bound):
+            name = "Moving%d" % k
+            it["nodes"].append({"name": name, "pos": [0, 0.01 * k, 0]})
+            b = {"role": role, "node": name, "pivot": True}
+            if motion is not None:
+                b["motion"] = motion
+            it["firearm"]["parts"].append(b)
+        return it
+    turn = {"type": "rotation", "axis": "x", "at": {"safe": 22, "fire": 0}}
+    # a safety that turns, a trigger that slides with one position left out, a selector of every position in another
+    # order, a hammer, a slide stop, a magazine catch, and a part with none
+    every = gun("EveryMotion", ("safety", turn), ("trigger", {"type": "linear", "axis": "z", "at": {"pulled": -0.0096}}),
+                ("selector", {"type": "rotation", "axis": "y", "at": {"auto": 90, "safe": 0, "burst": 60, "semi": 30}}),
+                ("hammer", {"type": "rotation", "axis": "x", "at": {"down": 0, "back": -60}}),
+                ("slideStop", {"type": "rotation", "axis": "x", "at": {"down": 0, "up": 3.863}}),
+                ("magazineCatch", {"type": "linear", "axis": "x", "at": {"rest": 0, "pressed": 0.002}}),
+                ("chargingHandle", None))
+    v8("ok_part_motions", [every], ok(["EveryMotion"]))
+    # a role that takes none, a part bound by name, and a position the role does not have: ignored with a warning each
+    named = firearm_item("NamedMotion")
+    named["firearm"]["parts"][2]["motion"] = turn
+    v8("part_motion_warnings", [gun("StockMotion", ("stock", turn)), named,
+                                gun("WrongPosition", ("trigger", {"type": "rotation", "axis": "x", "at": {"rest": 0, "safe": 5, "pulled": 12}}))],
+       ok(["StockMotion", "NamedMotion", "WrongPosition"], warnings=3))
+    # below version 8: ignored with one warning, the gun read
+    v8("part_motion_in_version_7", [gun("OldMotion", ("safety", turn))], ok(["OldMotion"], warnings=1), version=7)
+    cases = [
+        ("MotionNotObject", [22], "firearm.parts[3].motion"),
+        ("MotionNoType", {"axis": "x", "at": {"safe": 22}}, "firearm.parts[3].motion.type"),
+        ("MotionScale", {"type": "scale", "axis": "x", "at": {"safe": 22}}, "firearm.parts[3].motion.type"),
+        ("MotionAxisList", {"type": "rotation", "axis": [1, 0, 0], "at": {"safe": 22}}, "firearm.parts[3].motion.axis"),
+        ("MotionNoAt", {"type": "rotation", "axis": "x"}, "firearm.parts[3].motion.at"),
+        ("MotionAtList", {"type": "rotation", "axis": "x", "at": [0, 22]}, "firearm.parts[3].motion.at"),
+        ("MotionText", {"type": "rotation", "axis": "x", "at": {"safe": "22"}}, "firearm.parts[3].motion.at.safe"),
+        ("MotionTooFar", {"type": "rotation", "axis": "x", "at": {"safe": 400}}, "firearm.parts[3].motion.at.safe"),
+        ("MotionTooLong", {"type": "linear", "axis": "z", "at": {"safe": 0.6}}, "firearm.parts[3].motion.at.safe"),
+    ]
+    items, skipped = [gun("FineMotion", ("safety", turn))], {}
+    for key, motion, path in cases:
+        items.append(gun(key, ("safety", motion)))
+        skipped[key] = path
+    v8("part_motion_mistakes", items, ok(["FineMotion"], skipped))
+
+
+# ---------------------------------------------------------------------------------------------- format 9: materials
+def nine_materials(mats):
+    """the standard materials and one of each format 9 kind: lit transparent glass, a vertex colored ground, a decal, and
+    two particle materials"""
+    return mats + [{"id": "Glass", "color": [0.6, 0.8, 1, 0.35], "roughness": 0.1, "blend": "transparent", "lit": True},
+                   {"id": "Ground", "base": "tex/gray.f45t", "vertexColors": 1},
+                   {"id": "Sticker", "base": "tex/gray.f45t", "blend": "transparent", "lit": True, "decal": 3},
+                   {"id": "Spark", "color": [1, 0.8, 0.4, 1], "emission": [2, 1, 0.2], "blend": "additive",
+                    "particle": {"flipbookBlending": True, "cameraFade": [0.2, 1.5]}},
+                   {"id": "Chip", "cutout": 0.4, "twoSided": True, "particle": {}},
+                   {"id": "Smoke", "base": "tex/gray.f45t", "blend": "transparent", "particle": None, "decal": None, "lit": False, "vertexColors": 0}]
+
+
+def make_material_nine_vectors(files, meshes, mats):
+    def v9(name, materials, expected, version=9):
+        vector(name, doc([cube_item()], materials, meshes, version=version), expected, files)
+    v9("ok_materials_nine", nine_materials(mats), ok(["TestCube"]))
+    # below version 9: each field ignored with a warning, the package read
+    v9("materials_nine_in_version_8", nine_materials(mats), ok(["TestCube"], warnings=8), version=8)
+    # a field that does not apply to the material's kind: ignored with a warning each
+    v9("materials_nine_warnings", mats + [
+        {"id": "LitOpaque", "lit": True},
+        {"id": "LitGlow", "blend": "additive", "lit": True},
+        {"id": "OpaqueDecal", "cutout": 0.5, "decal": 1},
+        {"id": "TintedGlow", "blend": "transparent", "vertexColors": 0.5},
+        {"id": "LitParticle", "blend": "transparent", "lit": True, "decal": 2, "vertexColors": 1, "particle": {}}], ok(["TestCube"], warnings=7))
+    one = mats[0]
+    for name, change, path in (
+            ("err_material_lit", {"lit": "yes"}, "materials[0].lit"),
+            ("err_material_vertex_colors", {"vertexColors": 1.5}, "materials[0].vertexColors"),
+            ("err_material_decal_order", {"blend": "transparent", "decal": 31}, "materials[0].decal"),
+            ("err_material_decal_fraction", {"blend": "transparent", "decal": 1.5}, "materials[0].decal"),
+            ("err_material_particle", {"particle": True}, "materials[0].particle"),
+            ("err_material_particle_flipbook", {"particle": {"flipbookBlending": 1}}, "materials[0].particle.flipbookBlending"),
+            ("err_material_particle_fade", {"particle": {"cameraFade": [2, 1]}}, "materials[0].particle.cameraFade"),
+            ("err_material_particle_fade_size", {"particle": {"cameraFade": [1]}}, "materials[0].particle.cameraFade")):
+        v9(name, [dict(one, **change)] + mats[1:], err(path))
+
+
 # ---------------------------------------------------------------------------------------------- materials and sounds
 MATERIAL_CASES = [
     ("opaque, no maps", {}, {"shader": "standard", "keywords": ["_BASEALPHAMODE_PBRMAP", "_NORMALMAP"], "queue": 2000, "renderType": "Opaque",
@@ -1422,6 +1880,47 @@ MATERIAL_CASES = [
     ("transparent glow, two-sided", {"blend": "transparent", "twoSided": True, "cutout": 0.5},
      {"shader": "glow", "keywords": ["_SURFACE_TYPE_TRANSPARENT"], "queue": 3000, "renderType": "Transparent",
       "flatNormal": False, "madePacked": False, "droppedEmission": False, "floats": {"_Blend": 0, "_DstBlend": 10, "_Cull": 0}}),
+    # format 9
+    ("lit transparent", {"blend": "transparent", "lit": True},
+     {"shader": "standard", "keywords": ["_ALPHAPREMULTIPLY_ON", "_BASEALPHAMODE_PBRMAP", "_NORMALMAP", "_SURFACE_TYPE_TRANSPARENT"], "queue": 3000,
+      "renderType": "Transparent", "flatNormal": True, "madePacked": True, "droppedEmission": False,
+      "floats": {"_Surface": 1, "_SrcBlend": 1, "_DstBlend": 10, "_SrcBlendAlpha": 1, "_DstBlendAlpha": 10, "_ZWrite": 0, "_Cull": 2,
+                 "_AlphaClip": 0, "_VertexColorStrength": 0}}),
+    ("lit transparent decal, emissive and cut out: neither", {"blend": "transparent", "lit": True, "decal": 4, "emission": [1, 0, 0], "cutout": 0.5,
+                                                              "hasNormal": True, "twoSided": True},
+     {"shader": "standard", "keywords": ["_BASEALPHAMODE_ALPHAROUGH", "_SURFACE_TYPE_TRANSPARENT"], "queue": 2464,
+      "renderType": "Transparent", "flatNormal": False, "madePacked": True, "droppedEmission": True, "roughMetalVector": True,
+      "floats": {"_EMISSION": 0, "_AlphaClip": 0, "_Cull": 0, "_SrcBlend": 5, "_DstBlend": 10}}),
+    ("lit transparent with vertex colors", {"blend": "transparent", "lit": True, "vertexColors": 0.5},
+     {"shader": "standard", "keywords": ["_ALPHAPREMULTIPLY_ON", "_BASEALPHAMODE_PBRMAP", "_NORMALMAP", "_SURFACE_TYPE_TRANSPARENT"], "queue": 3000,
+      "renderType": "Transparent", "flatNormal": True, "madePacked": True, "droppedEmission": False, "floats": {"_VertexColorStrength": 0.5}}),
+    ("opaque with vertex colors", {"vertexColors": 1},
+     {"shader": "standard", "keywords": ["_BASEALPHAMODE_PBRMAP", "_NORMALMAP"], "queue": 2000, "renderType": "Opaque",
+      "flatNormal": True, "madePacked": True, "droppedEmission": False, "floats": {"_VertexColorStrength": 1, "_ZWrite": 1}}),
+    ("cut-out with vertex colors", {"vertexColors": 0.25, "cutout": 0.5},
+     {"shader": "standard", "keywords": ["_ALPHATEST_ON", "_BASEALPHAMODE_PBRMAP", "_NORMALMAP"], "queue": 2450, "renderType": "TransparentCutout",
+      "flatNormal": True, "madePacked": True, "droppedEmission": False, "floats": {"_VertexColorStrength": 0.25}}),
+    ("glow decal", {"blend": "additive", "decal": 2},
+     {"shader": "glow", "keywords": ["_SURFACE_TYPE_TRANSPARENT"], "queue": 2462, "renderType": "Transparent",
+      "flatNormal": False, "madePacked": False, "droppedEmission": False, "floats": {"_DstBlend": 1}}),
+    ("particle, alpha", {"blend": "transparent", "particle": {}},
+     {"shader": "particle", "keywords": ["_SURFACE_TYPE_TRANSPARENT"], "queue": 3000, "renderType": "Transparent",
+      "flatNormal": False, "madePacked": False, "droppedEmission": False,
+      "floats": {"_Surface": 1, "_Blend": 0, "_SrcBlend": 5, "_DstBlend": 10, "_ZWrite": 0, "_AlphaClip": 0, "_FlipbookBlending": 0,
+                 "_CameraFadingEnabled": 0, "_SoftParticlesEnabled": 0, "_Cull": 2}}),
+    ("particle, additive, emissive, flip-book, camera fade", {"blend": "additive", "emission": [1, 0.5, 0],
+                                                             "particle": {"flipbookBlending": True, "cameraFade": [0.5, 2]}},
+     {"shader": "particle", "keywords": ["_EMISSION", "_FADING_ON", "_FLIPBOOKBLENDING_ON", "_SURFACE_TYPE_TRANSPARENT"], "queue": 3000,
+      "renderType": "Transparent", "flatNormal": False, "madePacked": False, "droppedEmission": False,
+      "floats": {"_Blend": 2, "_DstBlend": 1, "_DstBlendAlpha": 1, "_FlipbookBlending": 1, "_CameraFadingEnabled": 1,
+                 "_CameraNearFadeDistance": 0.5, "_CameraFarFadeDistance": 2}}),
+    ("particle, opaque, cut out, two-sided", {"cutout": 0.3, "twoSided": True, "particle": {}},
+     {"shader": "particle", "keywords": ["_ALPHATEST_ON"], "queue": 2450, "renderType": "TransparentCutout",
+      "flatNormal": False, "madePacked": False, "droppedEmission": False,
+      "floats": {"_Surface": 0, "_SrcBlend": 1, "_DstBlend": 0, "_ZWrite": 1, "_AlphaClip": 1, "_Cutoff": 0.3, "_Cull": 0}}),
+    ("particle, opaque", {"particle": {}},
+     {"shader": "particle", "keywords": [], "queue": 2000, "renderType": "Opaque",
+      "flatNormal": False, "madePacked": False, "droppedEmission": False, "floats": {"_Surface": 0, "_ZWrite": 1, "_DstBlendAlpha": 0}}),
 ]
 
 WAV_CASES = [
@@ -1455,6 +1954,45 @@ def make_wav_vectors():
 
 
 # ---------------------------------------------------------------------------------------------- the test mod's package
+def make_looks_package():
+    """format 9: an item of quads facing -z for the in-game test of the materials' looks: lit transparent glass over a
+    green glow backdrop, a quad with a red half and a blue half of vertex colors (and the same with tangents and second
+    UVs), the same quad with vertex colors off, an orange glow, a decal of draw order 3, and two particle materials"""
+    if os.path.isdir(LOOKS_PACKAGE):
+        shutil.rmtree(LOOKS_PACKAGE)
+    plain, pe = quad_mesh(0.2, 0.2)
+    big, be = quad_mesh(0.3, 0.3)
+    # red on the left half, blue on the right, with a hard edge: each half is its color all across
+    tinted, te = halves_mesh(0.2, 0.2, [255, 0, 0, 255], [0, 0, 255, 255])
+    small, se = quad_mesh(0.1, 0.1)
+    # the same tinted quad with tangents and second UVs, as a model's mesh: the game draws its colors either way
+    full, fe = halves_mesh(0.2, 0.2, [255, 0, 0, 255], [0, 0, 255, 255], full=True)
+    bin_, meshes = pack_meshes([(0, "Quad", plain, pe), (1, "Backdrop", big, be), (2, "TintedQuad", tinted, te), (3, "SmallQuad", small, se),
+                                (4, "TintedFullQuad", full, fe)])
+    write(LOOKS_PACKAGE, "meshes.bin", bin_)
+    mats = [{"id": "Glass", "color": [1, 1, 1, 0.5], "roughness": 0.5, "blend": "transparent", "lit": True},
+            {"id": "Backdrop", "color": [0, 1, 0, 1], "blend": "transparent"},
+            # a mid gray, so the lit quads read about 180 of 255 and never clip
+            {"id": "Tinted", "color": [0.55, 0.55, 0.55], "roughness": 0.8, "vertexColors": 1},
+            {"id": "Untinted", "color": [0.55, 0.55, 0.55], "roughness": 0.8},
+            {"id": "Glow", "color": [1, 0.5, 0, 1], "blend": "transparent"},
+            {"id": "Sticker", "color": [1, 1, 1, 0.8], "roughness": 0.9, "blend": "transparent", "lit": True, "decal": 3},
+            {"id": "Chip", "cutout": 0.4, "particle": {}},
+            {"id": "Spark", "emission": [1, 0.6, 0.2], "blend": "additive", "particle": {"flipbookBlending": True, "cameraFade": [0.2, 1.5]}}]
+
+    def quad(name, mesh, mat, x, y, z=0.0):
+        return {"name": name, "parent": "Root", "mesh": mesh, "materials": [mat], "pos": [x, y, z]}
+    item = {"id": "TestLooks", "kind": "prop", "name": "Test Looks", "mass": 1.0, "kinematic": True, "grab": None,
+            "nodes": [{"name": "Root", "colliders": [{"shape": "box", "center": [0, 0, 0.1], "size": [0.9, 0.6, 0.02]}]},
+                      quad("Backdrop", 1, "Backdrop", -0.3, 0.0, 0.05), quad("Glass", 0, "Glass", -0.3, 0.0),
+                      quad("Tinted", 2, "Tinted", 0.0, 0.0), quad("Untinted", 2, "Untinted", 0.0, -0.22), quad("TintedFull", 4, "Tinted", 0.0, 0.22),
+                      quad("Glow", 0, "Glow", 0.3, 0.0),
+                      quad("Sticker", 3, "Sticker", 0.3, -0.22), quad("Chip", 3, "Chip", -0.3, -0.22), quad("Spark", 3, "Spark", -0.15, -0.22)]}
+    d = doc([item], mats, meshes, sounds=[], version=9)
+    d["source"] = "made up for TubeKit's in-game test of the materials of format 9"
+    write_json(LOOKS_PACKAGE, "items.json", d)
+
+
 def make_mod_package():
     if os.path.isdir(MOD_PACKAGE):
         shutil.rmtree(MOD_PACKAGE)
@@ -1472,6 +2010,7 @@ def main():
     make_material_vectors()
     make_wav_vectors()
     make_mod_package()
+    make_looks_package()
     n = len([d for d in os.listdir(VECTORS) if os.path.isdir(os.path.join(VECTORS, d)) and d != "wav"])
     print("wrote %d package vectors, %d material cases, %d sound cases, and the test mod's package" % (n, len(MATERIAL_CASES), len(WAV_CASES) + 3))
 

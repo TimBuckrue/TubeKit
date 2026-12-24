@@ -171,7 +171,10 @@ namespace TubeKit.Backend
             if (!mount.TryFit(att, out _, out _, out _, out _, out _, out _, out _, out _))
                 return $"the muzzle mount {mount.name} does not take {device.name}: the mount is {Types(mount)}, the device fits {Types(att)}";
             if (!att.TryAttach(mount)) return $"the game did not attach {device.name} to the mount {mount.name}";
-            if (att.Attached && att.AttachedMountSlot.IsThreaded) att.SetThreaded(Mathf.Abs(att.AttachedMountSlot.ThreadTurns));
+            // screwed home: the game counts the turns still to go (Attachment.ThreadedTurns), so 0 is all the way on. A device
+            // left at the thread's start sits a thread's length out from where the barrel puts the shot, and the shot's
+            // pressure unthreads it (MuzzleDevice.Shot)
+            if (att.Attached && att.AttachedMountSlot.IsThreaded) att.SetThreaded(0f);
             return att.Attached && att.AttachedMount == mount ? null : $"{device.name} did not stay on the mount {mount.name}";
         }
 

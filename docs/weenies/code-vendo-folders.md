@@ -77,7 +77,7 @@ puts My Mod's **Target Plate** into a folder **My Mod** inside **Tools and Toys*
 `LogOutput.log` says where the item is listed:
 
 ```text
-[Info   :    My Mod] Target Plate is in the VendO in sandbox levels (Tools and Toys > My Mod). Picture: not drawn yet (it is drawn the first time the VendO shows the item).
+[Info   :    My Mod] Target Plate is in the VendO in sandbox levels (Tools and Toys > My Mod). Picture: not drawn yet (it is drawn when the Hub or a sandbox level loads, or when the VendO first shows the item).
 ```
 
 ## Where else an item can go

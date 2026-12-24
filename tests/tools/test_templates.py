@@ -138,7 +138,7 @@ class RunFileAndPages(unittest.TestCase):
         self.assertIn("| muzzle | `_Muzzle` | 0.0000, 0.0280, 0.0960 | 0.0, 0.0, 0.0 | firearm.points.muzzle |", gun)
         self.assertIn('| rail:_TopRail | `_TopRail` |', gun)
         self.assertIn('firearm.points["rail:_TopRail"] |', gun)
-        self.assertIn("| well | `_Magwell` | 0.0000, -0.0300, -0.0350 | 345.0, 0.0, 0.0 | read only |", gun)
+        self.assertIn("| well | `_Magwell` | 0.0000, -0.0300, -0.0350 | -15.0, 0.0, 0.0 | read only |", gun)
         self.assertIn("| `firearm.slideTravel` | 0.03 | m |", gun)
         self.assertIn("- Fire modes: SemiAuto, Safe", gun)
         self.assertIn("- The action point moves: `Slide`, `Barrel`, `_Muzzle`, `_Chamber`, `_Magwell` (the muzzle", gun)
@@ -146,11 +146,11 @@ class RunFileAndPages(unittest.TestCase):
         self.assertIn("- Calibers: `RoundType_Sample9`", gun)
         mag = pages["SampleMagazine"]
         self.assertIn("| `magazine.stack.curveRadius` | straight | m |", mag)
-        self.assertIn("| top round | | 0.0000, 0.0240, -0.0130 | 342.0, 0.0, 0.0 | read only", mag)
+        self.assertIn("| top round | | 0.0000, 0.0240, -0.0130 | -18.0, 0.0, 0.0 | magazine.stack.top moves it |", mag)
         self.assertIn("- Follower: `Follower`", mag)
         self.assertIn("- Rounds the template draws in itself: `Follower/DummyRound`", mag)
-        self.assertIn("| 1 | 2 | 0.0043, 0.0165, -0.0130 | 342.0, 0.0, 0.0 |", mag)
-        self.assertIn("| 2 | 1 | 0.0000, 0.0240, -0.0130 | 342.0, 0.0, 0.0 |", mag)
+        self.assertIn("| 1 | 2 | 0.0043, 0.0165, -0.0130 | -18.0, 0.0, 0.0 |", mag)
+        self.assertIn("| 2 | 1 | 0.0000, 0.0240, -0.0130 | -18.0, 0.0, 0.0 |", mag)
         self.assertIn("## Problems", mag)
         rnd = pages["SampleRound"]
         self.assertIn("- Live round: `Bullet_Live`, `Case_Live`, box 0.0100, 0.0100, 0.0295 at 0.0000, 0.0000, 0.0147", rnd)

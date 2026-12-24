@@ -9,30 +9,62 @@ Add a component with **Add Component** in the Inspector, under **TubeKit**. Most
 | Component | Add Component | What it is |
 | --- | --- | --- |
 | [TubeKit Attach Point](#tubekit-attach-point) | **Add Component > TubeKit > TubeKit Attach Point** | The point of an attachment that sits on a mount: y out of the mount, z along it. |
+| [TubeKit Course](#tubekit-course) | **Add Component > TubeKit > TubeKit Course** | Makes the level a dynamic shooting course, listed in the course picker of the game's Dynamic Shooting scene. |
+| [TubeKit Course Area](#tubekit-course-area) | **Add Component > TubeKit > TubeKit Course Area** | An area of a shooting course the player shoots from: the Box Collider beside it is its shape. |
 | [TubeKit Firearm](#tubekit-firearm) | **Add Component > TubeKit > TubeKit Firearm** | Makes the item a gun on a game gun: a self-loading gun, a pump gun, a bolt action, a break action, a rolling block, or a revolver. Put it on the root beside TubeKit Item. The root is the template's root: build the model in the template's frame, so the grip, the well, and the chamber line up. Every value left off keeps the template's. |
+| [TubeKit Game Part](#tubekit-game-part) | **Add Component > TubeKit > TubeKit Game Part** | Draws a part of a game item at this object, in place of a mesh of its own. The mod holds only the reference: the game supplies the meshes and materials when it runs. Put it on a child of the item, with no Mesh Renderer of its own. |
 | [TubeKit Gloves](#tubekit-gloves) | **Add Component > TubeKit > TubeKit Gloves** | Makes the item a glove skin: the game glove's hand mesh drawn with the maps below, on both hands, worn from the wrist menu's glove slots. Put it on the root beside TubeKit Item. A map or value left off keeps the template's. The item's children draw the pickup object. With none that draws, the pickup object is the template's. |
-| [TubeKit Grab Point](#tubekit-grab-point) | **Add Component > TubeKit > TubeKit Grab Point** | A place a hand holds the item. It copies the hold of a game item. Put it on an empty child of the node it hangs on. Its own position and rotation place it. It is not a node: it has no mesh, collider, or children. |
-| [TubeKit Hand Shapes](#tubekit-hand-shapes) | **Add Component > TubeKit > TubeKit Hand Shapes** | How the hands sit and close on one grab point, in the main shape and in each state the item's scripts blend in. Holds only the author's changes: the game supplies the hand. On a prop or an attachment, put it on the node of the TubeKit Grab Point and leave Grab Point empty. On a round, a magazine, or a gun made from a template, put it on a child node of its own and name the template's grab point. |
+| [TubeKit Grab Point](#tubekit-grab-point) | **Add Component > TubeKit > TubeKit Grab Point** | A place a hand holds the item. It copies the hold of a game item. Put it on an empty child of the node it hangs on. Its own position and rotation place it. It is not a node: it has no mesh, collider, or children. It is for a prop or an attachment. A round, a magazine, or a gun made from a template keeps the template's grab points. |
+| [TubeKit Hand Shapes](#tubekit-hand-shapes) | **Add Component > TubeKit > TubeKit Hand Shapes** | How the hands sit and close on one grab point, in the main shape and in each state the item's scripts blend in. Holds only the author's changes: the game supplies the hand. On a prop or an attachment, put it on the node of the TubeKit Grab Point and leave Grip empty. On a round, a magazine, or a gun made from a template, put it on a child node of its own, and choose the template's grab point in Grip. |
 | [TubeKit Item](#tubekit-item) | **Add Component > TubeKit > TubeKit Item** | The root of an item prefab. |
 | [TubeKit Laser](#tubekit-laser) | **Add Component > TubeKit > TubeKit Laser** | A laser, the game's own copied from a game item: its beam leaves this node's origin along its +z. The hand on a grab point of the item switches it with the game's laser button, so the item needs a grab point. |
 | [TubeKit Level](#tubekit-level) | **Add Component > TubeKit > TubeKit Level** | A sandbox level made as a scene: the level's name, picture, sky, light, fog, and sound. |
 | [TubeKit Magazine](#tubekit-magazine) | **Add Component > TubeKit > TubeKit Magazine** | Makes the item a magazine: another look, capacity, and stack on the fit of a game magazine. Put it on the root beside TubeKit Item. The root is the point that meets the well. Every value left off keeps the template's. |
+| [TubeKit Motion](#tubekit-motion) | **Add Component > TubeKit > TubeKit Motion** | How a level part's animation plays: when it starts, how it plays, and how fast. |
 | [TubeKit Mount](#tubekit-mount) | **Add Component > TubeKit > TubeKit Mount** | A mount attachments go on, such as a rail on a prop or a second rail on an attachment. The rail's middle is this node's origin, it runs along +z, and attachments sit on its +y side. |
+| [TubeKit Mount Cover](#tubekit-mount-cover) | **Add Component > TubeKit > TubeKit Mount Cover** | Draws this object and everything under it or not by whether something is on a mount of the gun: a thread protector that is gone while a muzzle device is on, or a part that shows only then. Put it on a child of a gun's item. Its colliders stay. |
 | [TubeKit Mount Sensor](#tubekit-mount-sensor) | **Add Component > TubeKit > TubeKit Mount Sensor** | The trigger of an attachment that finds a mount. Its box colliders are the trigger. |
+| [TubeKit On Signal](#tubekit-on-signal) | **Add Component > TubeKit > TubeKit On Signal** | Does one thing to this level part when a signal arrives. |
 | [TubeKit Part](#tubekit-part) | **Add Component > TubeKit > TubeKit Part** | Draws this node as a part of the template gun. The node is moved under the part, keeps where it was put in the gun's frame, and from then on moves with the part, its children with it. Nodes without one are fixed to the frame. |
 | [TubeKit Player Start](#tubekit-player-start) | **Add Component > TubeKit > TubeKit Player Start** | Where the player stands when the level loads: on the floor below this point, facing its blue arrow. |
 | [TubeKit Point](#tubekit-point) | **Add Component > TubeKit > TubeKit Point** | A named point: its GameObject's position and axes are the point. A gun's point moves the template's point of that meaning here. A node may hold several, one per meaning. |
+| [TubeKit Reference](#tubekit-reference) | **Add Component > TubeKit > TubeKit Reference** | A game item drawn here in the Scene view, never part of the mod. |
 | [TubeKit Reflex Sight](#tubekit-reflex-sight) | **Add Component > TubeKit > TubeKit Reflex Sight** | A reflex or holographic sight, the game's own copied from a game item. Put it on the lens: a node that draws a mesh, such as a Quad, with +z pointing from the eye to the target. An item has one sight. |
 | [TubeKit Round](#tubekit-round) | **Add Component > TubeKit > TubeKit Round** | Makes the item a round: a new load copied from a game round. Put it on the root beside TubeKit Item. The nodes are the look, with the origin at the case head and +z toward the bullet. Every value left off keeps the template's. |
 | [TubeKit Scope](#tubekit-scope) | **Add Component > TubeKit > TubeKit Scope** | A magnifying scope, the game's own copied from a game item. Put it on the eyepiece lens: a node that draws a mesh, such as a Quad, with +z pointing from the eye to the target. An item has one sight. |
 | [TubeKit Show When](#tubekit-show-when) | **Add Component > TubeKit > TubeKit Show When** | The node and everything under it are shown only while the named toggle is on. |
+| [TubeKit Skin](#tubekit-skin) | **Add Component > TubeKit > TubeKit Skin** | A skin on the game's own items: every copy of each item it names draws with it, found, bought, or brought back by a save. Put it on the root of a prefab of its own, with no TubeKit Item, and list the prefab with the mod's items. A material the skin leaves empty stays the game's. |
+| [TubeKit Spawn](#tubekit-spawn) | **Add Component > TubeKit > TubeKit Spawn** | Places a game item, an item of the mod, or an enemy at this point when the level loads. |
 | [TubeKit Surface](#tubekit-surface) | **Add Component > TubeKit > TubeKit Surface** | The game surface of the colliders on this GameObject: bullet impacts and sounds follow it. |
+| [TubeKit Terrain](#tubekit-terrain) | **Add Component > TubeKit > TubeKit Terrain** | How the game builds a level's Unity terrain: its detail, its ground material and tint, its surfaces, and its trees. |
 | [TubeKit Toggle](#tubekit-toggle) | **Add Component > TubeKit > TubeKit Toggle** | A switch of the item, flipped by a button of the hand that holds it. Put it on the item's root. Nodes with a TubeKit Show When of the same name are shown only while it is on. |
+| [TubeKit Trigger](#tubekit-trigger) | **Add Component > TubeKit > TubeKit Trigger** | Sends a signal when something happens to this level part. |
 | [TubeKit VendO Place](#tubekit-vendo-place) | **Add Component > TubeKit > TubeKit VendO Place** | Where the level's VendO stands: on this point, its screen facing the blue arrow. |
 
 ## TubeKit Attach Point
 
 The point of an attachment that sits on a mount: y out of the mount, z along it.
+
+It has no fields: its place and turn are what it sets.
+
+## TubeKit Course
+
+Makes the level a dynamic shooting course, listed in the course picker of the game's Dynamic Shooting scene.
+
+| Field | What it is |
+| --- | --- |
+| **Pack** | The pack the course is listed in, in the course picker. Empty: the mod's name. Courses of the mod with the same pack name share a pack. |
+| **Pack Picture** | The pack's cover in the picker: a PNG or JPG about 600 x 900. Empty: the game's own cover. |
+| **Bronze** | The score of the bronze medal: the hit factor times 1000. A hit factor is the points per second. |
+| **Silver** | The score of the silver medal: the hit factor times 1000. |
+| **Gold** | The score of the gold medal: the hit factor times 1000. |
+| **Kit** | The kit the player gets in the Predefined mode. In the Open mode the player keeps their own items. |
+| **Stop Button** | The stop button: the run ends when it is pressed or shot. Place the object where the button's top is. |
+| **Second Stop Button** | A second stop button, or none. |
+
+## TubeKit Course Area
+
+An area of a shooting course the player shoots from: the Box Collider beside it is its shape.
 
 It has no fields: its place and turn are what it sets.
 
@@ -54,6 +86,29 @@ Makes the item a gun on a game gun: a self-loading gun, a pump gun, a bolt actio
 | **Keep Tags** | On: the template's classification tags are copied, so goals that ask for its action count this gun. |
 | **Calibers** | The calibers its chamber takes: template, `own:<ID>`, or a game caliber's ID. Empty: the template's. |
 | **Fits** | The magazine fits its well takes: template, `own:<ID>`, or a game fit's ID. Empty: the template's. |
+| **Muzzle Mounts** | The muzzle mount types it takes, which decide the muzzle devices that go on, as full content IDs. Empty: the template's. |
+| **Takes No Muzzle Device** | On: it takes no muzzle device at all. |
+| **Muzzle Thread Length** | Meters, above 0 and at most 0.1: the length of each thread of its muzzle mount. Off: the template's, or 15.75 mm. |
+| **Hands** | Which hand works each control. As the template: the template's. |
+| **Hands > Magazine Release** | The magazine release. |
+| **Hands > Slide Release** | Dropping the slide or bolt from its catch. |
+| **Hands > Slide Lock** | Locking the slide or bolt back on its catch. |
+| **Hands > Safety** | A selector with a safe position and one way to fire, such as a thumb safety. |
+| **Hands > Selector** | Any other fire selector. |
+| **Hands > Action Lock** | An action lock worked by a button. |
+| **Hands > Cylinder Release** | A revolver's cylinder release. |
+| **Hands > Ejector** | A revolver's ejector worked by a button. |
+| **Hands > Hammer** | A revolver's hammer cocked by a button. |
+
+## TubeKit Game Part
+
+Draws a part of a game item at this object, in place of a mesh of its own. The mod holds only the reference: the game supplies the meshes and materials when it runs. Put it on a child of the item, with no Mesh Renderer of its own.
+
+| Field | What it is |
+| --- | --- |
+| **Item** | The game item the part comes from, such as G17Gen3. |
+| **Part** | The part: the path of an object in the item, from its item sheet. Empty: the whole item. |
+| **Colliders** | On: the part's boxes, spheres, capsules, and mesh colliders come too. Off: only your own colliders. |
 
 ## TubeKit Gloves
 
@@ -71,7 +126,7 @@ Makes the item a glove skin: the game glove's hand mesh drawn with the maps belo
 
 ## TubeKit Grab Point
 
-A place a hand holds the item. It copies the hold of a game item. Put it on an empty child of the node it hangs on. Its own position and rotation place it. It is not a node: it has no mesh, collider, or children.
+A place a hand holds the item. It copies the hold of a game item. Put it on an empty child of the node it hangs on. Its own position and rotation place it. It is not a node: it has no mesh, collider, or children. It is for a prop or an attachment. A round, a magazine, or a gun made from a template keeps the template's grab points.
 
 | Field | What it is |
 | --- | --- |
@@ -89,11 +144,11 @@ A place a hand holds the item. It copies the hold of a game item. Put it on an e
 
 ## TubeKit Hand Shapes
 
-How the hands sit and close on one grab point, in the main shape and in each state the item's scripts blend in. Holds only the author's changes: the game supplies the hand. On a prop or an attachment, put it on the node of the TubeKit Grab Point and leave Grab Point empty. On a round, a magazine, or a gun made from a template, put it on a child node of its own and name the template's grab point.
+How the hands sit and close on one grab point, in the main shape and in each state the item's scripts blend in. Holds only the author's changes: the game supplies the hand. On a prop or an attachment, put it on the node of the TubeKit Grab Point and leave Grip empty. On a round, a magazine, or a gun made from a template, put it on a child node of its own, and choose the template's grab point in Grip.
 
 | Field | What it is |
 | --- | --- |
-| **Grab Point** | Empty on a prop or an attachment: the TubeKit Grab Point on this GameObject. On a round, a magazine, or a gun: the template's grab point by its object name, such as _MainGrip, its path under the item's root, or (root). |
+| **Grip** | The grip these hand shapes are for. Empty on a prop or an attachment: the TubeKit Grab Point on this GameObject. On a round, a magazine, or a gun: the template's grab point by its object name, such as _MainGrip, its path under the item's root, or (root). |
 | **Shapes** | The main shape and the states the author shaped. One entry per shape ID. A list: each line has the fields below. |
 | **Shapes > Shape** | main, or the blend ID of the state it shapes, such as TRIGGER_PRESS. The hand sheet lists a grab point's blend IDs. |
 | **Shapes > Left** | The left hand's changes. |
@@ -141,7 +196,7 @@ The root of an item prefab.
 | **Default Surface** | The surface of every collider that has no TubeKit Surface of its own, such as MildSteel_10mm. Empty: the game's default. |
 | **Attach Sound** | Played when the item goes on a mount. |
 | **Detach Sound** | Played when the item comes off a mount. |
-| **Impact Sound** | Played when the item hits something. |
+| **Impact Sound** | Played when the item hits something, in place of the game's. Empty: the item sounds as its template, or as the game item its grab point copies. |
 | **Attachment** |  |
 | **Attachment > Kind** | What the attachment is. The game sorts attachments by it. |
 | **Attachment > Mounts** | The mount types it fits: content IDs, or `own:<ID>` for the profile's Mount Types. Empty means the Picatinny rail. |
@@ -202,11 +257,13 @@ A sandbox level made as a scene: the level's name, picture, sky, light, fog, and
 | **Color** | The fog's color. |
 | **Density** | How thick the fog is, 0 to 1. 0.005 hides things about 250 m away. 0.05 hides them at about 25 m. |
 | **Default Surface** | The game surface of every collider without a TubeKit Surface of its own, such as Concrete_Solid. Bullet holes, impacts, and their sounds follow it. |
-| **Draw Distance** | The head camera's far clip in meters: what is farther is not drawn. 0 leaves the Indoor Range's. |
+| **Draw Distance** | The head camera's far clip in meters: what is farther is not drawn. 0 keeps the game's. |
 | **Return To Hub** | Adds Return To Hub to the pause menu. |
-| **Gunshot Tail** | The tail after a gunshot, one of the game's tail classes, such as OutsideForest. Empty: the Indoor Range's. |
-| **Reverb** | The reverb, one of the game's reverb classes, such as Forest. Empty: the Indoor Range's. |
-| **Ambience** | The ambience, one of the game's ambience classes, such as Forest1, or None for silence. Empty: the Indoor Range's. |
+| **Gunshot Tail** | The tail after a gunshot, one of the game's tail classes, such as OutsideForest. Empty: OutsideOpen. |
+| **Reverb** | The reverb, one of the game's reverb classes, such as Forest. Empty: None, no reverb. |
+| **Ambience** | The ambience, one of the game's ambience classes, such as Forest1, or None for silence. Empty: None. |
+| **Sky Size** | The size of each face of the sky's cubemap. 512 is sharp enough for most skies. |
+| **Enemy Navigation** | Builds where enemies can walk from the level's colliders when it loads. The VendO's Sosig spawner needs it too. |
 
 ## TubeKit Magazine
 
@@ -231,12 +288,23 @@ Makes the item a magazine: another look, capacity, and stack on the fit of a gam
 | **Stack > Curve Radius** | Meters, above 0. |
 | **Stack > Per Round Position** | Moved once per round below the top round. |
 | **Stack > Per Round Rotation** | Turned once per round below the top round. A turn lays a drum. |
-| **Stack > Top Position** | The top round's place in the magazine's own frame. Only for a fit of the mod's own: a template's fit keeps the template's. |
-| **Stack > Top Rotation** | The top round's turn in the magazine's own frame. Only for a fit of the mod's own. |
+| **Stack > Top Position** | The top round's place in the magazine's own frame. The stack, the follower, and the feed move with it. |
+| **Stack > Top Rotation** | The top round's turn in the magazine's own frame. The stack turns with it. |
+| **Stack > Lean** | Degrees the stack's line leans from the template's, from -20 to 20. Above 0: the lower rounds sit further forward. The rounds keep their turn. |
 | **Stack > Top Steps** | Meters along the stack from the top round to the next, then to the one after, and on, each above 0: the rounds just under the top one are drawn there, so a model's witness holes read right. The rounds below keep the game's steps. Empty: the game's steps. |
 | **Colliders** | Whose colliders the magazine has. |
 | **Calibers** | The calibers it takes: template, `own:<ID>`, or a game caliber's ID. Empty: the template's. |
 | **In Loot** | The magazine may turn up as loot. |
+
+## TubeKit Motion
+
+How a level part's animation plays: when it starts, how it plays, and how fast.
+
+| Field | What it is |
+| --- | --- |
+| **Starts** | When the clip starts to play. |
+| **Plays** | How the clip plays. |
+| **Speed** | How fast the clip plays, 0.05 to 20. 1 is the speed it was made at. |
 
 ## TubeKit Mount
 
@@ -247,11 +315,30 @@ A mount attachments go on, such as a rail on a prop or a second rail on an attac
 | **Mount Type** | The mount type: a game mount type's full content ID, or `own:<ID>` for one of the profile's Mount Types. Empty: the Picatinny rail. |
 | **Length** | Meters along z, centered on the node, 0 or more. 0 is one place. |
 
+## TubeKit Mount Cover
+
+Draws this object and everything under it or not by whether something is on a mount of the gun: a thread protector that is gone while a muzzle device is on, or a part that shows only then. Put it on a child of a gun's item. Its colliders stay.
+
+| Field | What it is |
+| --- | --- |
+| **Mount** | The mount it follows: the gun's muzzle mount, or a rail by its name. |
+| **Rail Name** | For Rail: the name of the template's rail or of a rail of the gun's own. |
+| **While Mounted** | Hide: hidden while something is on the mount. Show: drawn only then. |
+
 ## TubeKit Mount Sensor
 
 The trigger of an attachment that finds a mount. Its box colliders are the trigger.
 
 It has no fields: its place and turn are what it sets.
+
+## TubeKit On Signal
+
+Does one thing to this level part when a signal arrives.
+
+| Field | What it is |
+| --- | --- |
+| **Signal** | The signal it waits for. Case does not count. |
+| **Do** | What it does: play its motion, show or hide it, and more. The menu lists what this object can do. |
 
 ## TubeKit Part
 
@@ -262,6 +349,10 @@ Draws this node as a part of the template gun. The node is moved under the part,
 | **Role** | The part of the template this node is drawn as. Object Name: the template's object of the name below. |
 | **Object Name** | For Object Name: the template's object, such as G17Gen3_Slide. |
 | **Pivot** | Off: the part turns about the template's own pivot, for a model built on the template's layout. On: it turns about this node's origin, for a model with a layout of its own. Not for Slide, Bolt, Barrel, Breech Block, Cylinder, or Crane. |
+| **Own Motion** | On: the node moves by the values below, not as the template's part moves. For Trigger, Hammer, Safety, Selector, Slide Stop, and Magazine Catch. |
+| **Type** | Rotation: turns the node in degrees. Linear: moves it in meters. |
+| **Axis** | The node's own axis it turns about or moves along. |
+| **Motion At** | At each position of the role, the turn or move from the node's own pose. |
 
 ## TubeKit Player Start
 
@@ -280,6 +371,15 @@ A named point: its GameObject's position and axes are the point. A gun's point m
 | **Own Rail** | For Rail: on, a rail of the gun's own here, which the template does not have: its middle at this point, along z, attachments on its +y side. Off: the template's mount of Rail Name moves here. |
 | **Rail Length** | For Own Rail: meters along z, centered on the point. 0 is one place. |
 | **Mount Type** | For Own Rail: the mount type, a full content ID, or `own:<ID>` for one of the profile's Mount Types. Empty: the Picatinny rail. |
+
+## TubeKit Reference
+
+A game item drawn here in the Scene view, never part of the mod.
+
+| Field | What it is |
+| --- | --- |
+| **Item** | The game item drawn here, such as M1911A1. |
+| **See Through** | On: drawn faint, so a model inside it shows. |
 
 ## TubeKit Reflex Sight
 
@@ -345,6 +445,49 @@ The node and everything under it are shown only while the named toggle is on.
 | --- | --- |
 | **Toggle Name** | The name of a TubeKit Toggle on the item's root. |
 
+## TubeKit Skin
+
+A skin on the game's own items: every copy of each item it names draws with it, found, bought, or brought back by a save. Put it on the root of a prefab of its own, with no TubeKit Item, and list the prefab with the mod's items. A material the skin leaves empty stays the game's.
+
+| Field | What it is |
+| --- | --- |
+| **ID** | Unique among the mod's skins. Letters, digits, and underscores. |
+| **Name** | The name players see on the Skins page in ConfiguR. |
+| **Items** | The game items it is for, such as G17Gen3. Items that share a UV layout can share a skin. |
+| **Materials** | One of the item's materials by the game's name, and what the skin changes on it. A list: each line has the fields below. |
+| **Materials > Material** | The game's name of the material. Read the item to fill the list. |
+| **Materials > Mode** | Overlay: your Base Map is laid over the game's by its alpha. Replace: your Base Map is the base map. |
+| **Materials > Base Map** | Optional. Your paint on the item's UV layout. Write UV Layout shows where each part goes. |
+| **Materials > Normal Map** | Optional. Imported as a normal map. Empty: the game's. |
+| **Materials > Packed Map** | Optional, Replace only. Occlusion in red, roughness in green, metal in blue, imported with sRGB off. Empty: the game's. |
+| **Materials > Tint** | On: the base map is tinted with this color. Off: the game's tint. |
+| **Materials > Normal Strength** | On: the normal map's strength. Off: the game's. |
+
+## TubeKit Spawn
+
+Places a game item, an item of the mod, or an enemy at this point when the level loads.
+
+| Field | What it is |
+| --- | --- |
+| **Kind** | What this spawn places. |
+| **Starts** | When the level loads, or when a TubeKit On Signal on this object starts it. It starts once. |
+| **Target Type** | What the course target is: paper, a no-shoot, animated paper, steel, a spinner, a plate rack, a hand plinth, or a climb handle. |
+| **Target Variant** | The target's shape. Each type has its own. A Tuxedo is paper with a no-shoot over it. |
+| **Target Motion** | How animated paper moves when it starts. |
+| **Starts On Signal** | The signal that starts animated paper. Empty: it starts when the run starts. |
+| **Sends When Down** | Steel: the signal it sends when it falls. Hand plinth: the signal it sends while a hand holds it. |
+| **Sends When Let Go** | Hand plinth: the signal it sends when the hand lets go. |
+| **Enemy** | The kind of enemy: a Sosig profile of the game. Choose it with the search button. |
+| **Team** | Auto: Infected for Greydogs, Friendly for the Hub's people, Hostile for the rest. Teams fight each other. |
+| **Behavior** | Guard stands at the spawn and looks around. Wander walks about inside a circle. Patrol walks along the spawn's child points, in order. |
+| **Count** | How many enemies of this kind stand here, 1 to 8. The others stand around the first. |
+| **Radius** | How far a Wander goes from the spawn, in meters. |
+| **Loop** | Loop goes from the last point back to the first. Back And Forth turns at each end. |
+| **Respawn** | Seconds after one of them dies until another comes, while the player is 15 m or more away. 0 is never. 5 to 3600. |
+| **Neutral Security** | Security leaves the player alone until shot at. |
+| **No Loot** | Only the held weapon, nothing in the inventory to loot. |
+| **Item** | The item to place: a game item, or an item of this mod by its ID. Choose it with the search button. |
+
 ## TubeKit Surface
 
 The game surface of the colliders on this GameObject: bullet impacts and sounds follow it.
@@ -352,6 +495,18 @@ The game surface of the colliders on this GameObject: bullet impacts and sounds 
 | Field | What it is |
 | --- | --- |
 | **Surface** | A game surface's ID, such as MildSteel_10mm. |
+
+## TubeKit Terrain
+
+How the game builds a level's Unity terrain: its detail, its ground material and tint, its surfaces, and its trees.
+
+| Field | What it is |
+| --- | --- |
+| **Mesh Detail** | How finely the game's ground follows the heightmap. Full uses every height sample, Half every second, and Quarter every fourth. Less detail draws and loads faster. |
+| **Ground Material** | The one material the whole terrain is drawn with, a URP Lit material. At Tiling 1 its texture repeats once a meter. Empty: a material made from the first terrain layer. |
+| **Tint From Layers** | Tints the ground material with the colors of the painted terrain layers, each as it differs from the first layer's color, softened over a meter. Where the first layer is painted alone, the ground is as without the tint. It can only darken, so make the first layer the lightest. |
+| **Surfaces** | A game surface for each terrain layer, such as Concrete_Solid. Bullets hit the ground as the surface of the layer painted most there. Empty: the level's Default Surface. |
+| **Trees** | Exports the terrain's trees, each as its prefab's meshes and colliders. Off leaves the trees out. |
 
 ## TubeKit Toggle
 
@@ -366,6 +521,19 @@ A switch of the item, flipped by a button of the hand that holds it. Put it on t
 | **Max Press** | Seconds. A longer press does not flip it. |
 | **Sound On** |  |
 | **Sound Off** |  |
+
+## TubeKit Trigger
+
+Sends a signal when something happens to this level part.
+
+| Field | What it is |
+| --- | --- |
+| **When** | What makes it send. |
+| **Signal In** | The signal it waits for. |
+| **Send** | The signal it sends: a name of 1 to 40 letters, digits, spaces, hyphens, and underscores. Case does not count. |
+| **Delay** | Seconds of game time before it sends, 0 to 3600. |
+| **Repeat Every** | Sends again every so many seconds, for as long as the level stands. 0 is never. 0.1 to 3600. |
+| **Only Once** | Sends only the first time. Off: it can send again, with half a second's rest between. |
 
 ## TubeKit VendO Place
 

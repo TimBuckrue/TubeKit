@@ -2,6 +2,9 @@
 // and materials go into items.json (shared with the items), their pictures into levels\, and their nodes, start, VendO
 // place, sky, light, fog, and sound into levels.json (docs\LEVEL_PACKAGE.md). TubeKit's own LevelReader then reads what
 // was written, with the sizes of the files held in memory, so the export says what the game would.
+//
+// The file is level file format 2. minReader is the oldest format that shows every level correctly: 1, or more when a
+// level feature needs it (LevelFeature.MinReader). Each level feature writes its own fields (LevelFeature.Editor.cs).
 using System;
 using System.Collections.Generic;
 using System.Text;
@@ -158,6 +161,30 @@ namespace TubeKit.Unity.Editor
             return seen;
         }
 
+        /// <summary>
+        /// The profile's TubeKit Version against what the levels use: one warning, with the fix, for the first level
+        /// feature an older TubeKit would leave out in a way a player sees (LevelFeature.Since and OlderTubeKit), and one
+        /// when the file needs a newer reader than that TubeKit has.
+        /// </summary>
+        internal static void FeatureVersions(List<LevelPass> passes, TubeKitModProfile profile, IssueList issues)
+        {
+            if (passes == null || passes.Count == 0 || profile == null) return;
+            var levels = new List<LvlLevel>();
+            foreach (var p in passes) if (p.Lvl != null) levels.Add(p.Lvl);
+            foreach (var f in LevelFeatureList.All)
+            {
+                if (f.Since == null || !ItemExporter.OlderThan(profile.tubeKitVersion, f.Since)) continue;
+                foreach (var l in levels)
+                {
+                    string what = f.OlderTubeKit(l);
+                    if (what == null) continue;
+                    ItemExporter.VersionWarning(issues, profile, f.Since, "The level " + l.Id + " uses " + f.Name + ", which needs TubeKit " + f.Since
+                                               + " or newer. Set TubeKit Version to " + f.Since + ", or an older TubeKit " + what.TrimEnd('.') + ".");
+                    return;
+                }
+            }
+        }
+
         static LevelPass PassAt(List<LevelPass> passes, string key)
         {
             if (!key.StartsWith("levels[", StringComparison.Ordinal)) return null;
@@ -179,8 +206,8 @@ namespace TubeKit.Unity.Editor
         {
             var root = new JsonOut.Obj();
             root.Add("format", JsonOut.Text(LevelReader.FormatName));
-            root.Add("version", JsonOut.Int(1));
-            root.Add("minReader", JsonOut.Int(1));
+            root.Add("version", JsonOut.Int(LevelReader.ReaderVersion));
+            root.Add("minReader", JsonOut.Int(LevelFeatureList.MinReader(levels)));
             if (!string.IsNullOrEmpty(producer)) root.Add("producer", JsonOut.Text(producer));
             var arr = new JsonOut.Arr();
             foreach (var l in levels) arr.Add(Level(l));
@@ -238,6 +265,7 @@ namespace TubeKit.Unity.Editor
                 o.Add("fog", f);
             }
             if (l.Surface != null) o.Add("surface", JsonOut.Text(l.Surface));
+            foreach (var f in LevelFeatureList.All) f.Write(o, l);
             var nodes = new JsonOut.Arr();
             foreach (var n in l.Nodes) nodes.Add(Node(n, l.Surface));
             o.Add("nodes", nodes);
@@ -269,6 +297,7 @@ namespace TubeKit.Unity.Editor
                 if (n.Surface != null && n.Surface != levelSurface) o.Add("surface", JsonOut.Text(n.Surface));
             }
             if (n.Light != null) o.Add("light", Light(n.Light));
+            foreach (var f in LevelFeatureList.All) f.WriteNode(o, n);
             return o;
         }
 

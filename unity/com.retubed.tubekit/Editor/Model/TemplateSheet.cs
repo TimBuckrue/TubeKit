@@ -57,6 +57,44 @@ namespace TubeKit.Unity.Editor
         internal readonly List<string> ActionMoves = new List<string>();
         /// <summary>The paths the muzzle point moves: the muzzle, then its mount.</summary>
         internal readonly List<string> MuzzleMoves = new List<string>();
+        /// <summary>The mount types of the muzzle mount, as full content IDs, empty for none. Null in a sheet of an older TubeKit.</summary>
+        internal List<string> MuzzleMounts;
+        /// <summary>Each control the template has to the hand that may work it: both, left, right, or none. Null in a sheet of an older TubeKit.</summary>
+        internal Dictionary<string, string> Hands;
+
+        /// <summary>A role to how the game moves its objects, in the file's order. Null in a sheet of TubeKit 1.1.1 or older.</summary>
+        internal List<KeyValuePair<string, List<TemplateSheetMotion>>> Motions;
+
+        /// <summary>A role's motions: empty when the sheet has none for it, null when the sheet is older than motions.</summary>
+        internal List<TemplateSheetMotion> MotionsOf(string role)
+        {
+            if (Motions == null) return null;
+            foreach (var kv in Motions) if (kv.Key == role) return kv.Value;
+            return new List<TemplateSheetMotion>();
+        }
+    }
+
+    /// <summary>
+    /// One way the game moves an object of a part, from 0 (at rest) to 1 (the full travel): rotation, in degrees about the
+    /// object's own axes, linear, in meters along its parent's axes, or scale.
+    /// </summary>
+    internal sealed class TemplateSheetMotion
+    {
+        internal string Path, Type;
+        internal float[] End;
+        internal bool Additive;
+        internal readonly List<TemplateSheetMotionKey> Keys = new List<TemplateSheetMotionKey>();
+        /// <summary>
+        /// The names of the part's positions, evenly spaced from 0 to 1, such as rest and pulled for a trigger, or safe,
+        /// semi, and auto for a selector. Null in a sheet that does not name them.
+        /// </summary>
+        internal List<string> Positions;
+    }
+
+    internal sealed class TemplateSheetMotionKey
+    {
+        internal float At;
+        internal float[] Move;
     }
 
     internal sealed class TemplateSheetMagazine
@@ -70,6 +108,22 @@ namespace TubeKit.Unity.Editor
         internal readonly List<string> ShownRounds = new List<string>();
         /// <summary>Per round list: the places of its first rounds as the game computes them, top first (Path null).</summary>
         internal readonly List<List<TemplateSheetPoint>> Stacks = new List<List<TemplateSheetPoint>>();
+        /// <summary>The first round list's numbers that place its rounds and its follower. Null in a sheet of TubeKit 1.1 or older.</summary>
+        internal TemplateSheetColumn Column;
+    }
+
+    /// <summary>
+    /// A round list's numbers, as the game's round container has them: the round preview places rounds from them by
+    /// MagazineStack's rule. Places in the magazine's frame, but FollowerRest, which is in FollowerParent's (null: the root).
+    /// </summary>
+    internal sealed class TemplateSheetColumn
+    {
+        internal float Spacing, Curvature, Straight, DoubleAngle, FollowerOffset;
+        internal float[] Axis, CurveAxis;
+        internal bool RoundLength, StartSide, FollowerMoves, FollowerByLastRound;
+        internal int StraightRounds, BlendRounds, Capacity, VisibleRounds, Dummies, DummyStart;
+        /// <summary>Places with no object (Path null). FollowerPose is never null.</summary>
+        internal TemplateSheetPoint FollowerRest, FollowerParent, FollowerPose;
     }
 
     internal sealed class TemplateSheetRound
@@ -78,6 +132,13 @@ namespace TubeKit.Unity.Editor
         internal readonly List<string> Live = new List<string>(), Spent = new List<string>();
         internal TemplateSheetBox LiveBox, SpentBox;
         internal double? PressurePsi, RecoilMultiplier, DamageMultiplier, DragMultiplier;
+    }
+
+    /// <summary>A sound set of the game's that a gun or magazine template names, and its sounds by field.</summary>
+    internal sealed class TemplateSheetSound
+    {
+        internal string Path, Component, Field, Kind, Profile;
+        internal readonly List<KeyValuePair<string, string>> Events = new List<KeyValuePair<string, string>>();
     }
 
     internal sealed class TemplateSheet
@@ -98,6 +159,8 @@ namespace TubeKit.Unity.Editor
         internal TemplateSheetFirearm Firearm;
         internal TemplateSheetMagazine Magazine;
         internal TemplateSheetRound Round;
+        /// <summary>A gun's or magazine's sound sets. Empty in a sheet of an older TubeKit.</summary>
+        internal readonly List<TemplateSheetSound> Sounds = new List<TemplateSheetSound>();
         internal readonly List<string> Problems = new List<string>();
 
         /// <summary>The object at a path, or null.</summary>
@@ -145,6 +208,8 @@ namespace TubeKit.Unity.Editor
         }
 
         static readonly string[] Kinds = { "firearm", "magazine", "round" };
+        /// <summary>Which hand may work a control, as the item package's firearm.hands names it.</summary>
+        static readonly string[] HandChoices = { "both", "left", "right", "none" };
         static readonly string[] Shapes = { "box", "sphere", "capsule", "mesh" };
 
         internal static TemplateSheetResult Read(string text)
@@ -355,8 +420,45 @@ namespace TubeKit.Unity.Editor
                 case "magazine": s.Magazine = Magazine(sec, paths); break;
                 default: s.Round = Round(sec, paths); break;
             }
+            Sounds(top, paths, s.Sounds);
             Texts(top, "problems", "problems", s.Problems);
             return s;
+        }
+
+        static void Sounds(JValue top, HashSet<string> paths, List<TemplateSheetSound> into)
+        {
+            var v = top.Get("sounds");
+            if (Missing(v)) return;
+            if (v.Kind != JKind.Array) throw new Fail("sounds", "must be a list");
+            for (int i = 0; i < v.Items.Count; i++)
+            {
+                string p = "sounds[" + i + "]";
+                var x = v.Items[i];
+                if (x.Kind != JKind.Object) throw new Fail(p, "must be an object");
+                var path = x.Get("path");
+                if (path == null || path.Kind != JKind.String || !paths.Contains(path.String)) throw new Fail(p + ".path", "must name an object's path");
+                var snd = new TemplateSheetSound { Path = path.String };
+                foreach (var k in new[] { "component", "field", "kind", "profile" })
+                {
+                    var tv = x.Get(k);
+                    if (tv == null || tv.Kind != JKind.String) throw new Fail(p + "." + k, "must be text");
+                    switch (k)
+                    {
+                        case "component": snd.Component = tv.String; break;
+                        case "field": snd.Field = tv.String; break;
+                        case "kind": snd.Kind = tv.String; break;
+                        default: snd.Profile = tv.String; break;
+                    }
+                }
+                var ev = x.Get("events");
+                if (ev == null || ev.Kind != JKind.Object) throw new Fail(p + ".events", "must be an object");
+                foreach (var kv in ev.Fields)
+                {
+                    if (kv.Value.Kind != JKind.String || kv.Value.String.Length == 0) throw new Fail(p + ".events." + kv.Key, "must be text that is not empty");
+                    snd.Events.Add(new KeyValuePair<string, string>(kv.Key, kv.Value.String));
+                }
+                into.Add(snd);
+            }
         }
 
         static HashSet<string> Objects(JValue top, TemplateSheet s)
@@ -451,7 +553,82 @@ namespace TubeKit.Unity.Editor
             Texts(s, "fits", "firearm.fits", f.Fits);
             PathList(s, "actionMoves", "firearm.actionMoves", paths, f.ActionMoves);
             PathList(s, "muzzleMoves", "firearm.muzzleMoves", paths, f.MuzzleMoves);
+            if (!Missing(s.Get("muzzleMounts")))
+            {
+                f.MuzzleMounts = new List<string>();
+                Texts(s, "muzzleMounts", "firearm.muzzleMounts", f.MuzzleMounts);
+            }
+            f.Motions = Motions(s, paths);
+            var hands = s.Get("hands");
+            if (!Missing(hands))
+            {
+                if (hands.Kind != JKind.Object) throw new Fail("firearm.hands", "must be an object");
+                f.Hands = new Dictionary<string, string>(StringComparer.Ordinal);
+                foreach (var kv in hands.Fields)
+                {
+                    if (kv.Value.Kind != JKind.String || Array.IndexOf(HandChoices, kv.Value.String) < 0)
+                        throw new Fail("firearm.hands." + kv.Key, "must be both, left, right, or none");
+                    f.Hands[kv.Key] = kv.Value.String;
+                }
+            }
             return f;
+        }
+
+        static readonly string[] MotionTypes = { "rotation", "linear", "scale" };
+
+        static List<KeyValuePair<string, List<TemplateSheetMotion>>> Motions(JValue s, HashSet<string> paths)
+        {
+            var v = s.Get("motions");
+            if (Missing(v)) return null;
+            if (v.Kind != JKind.Object) throw new Fail("firearm.motions", "must be an object");
+            var all = new List<KeyValuePair<string, List<TemplateSheetMotion>>>();
+            foreach (var kv in v.Fields)
+            {
+                string p = "firearm.motions." + kv.Key;
+                if (kv.Value.Kind != JKind.Array) throw new Fail(p, "must be a list");
+                var list = new List<TemplateSheetMotion>();
+                for (int i = 0; i < kv.Value.Items.Count; i++)
+                {
+                    string q = p + "[" + i + "]";
+                    var x = kv.Value.Items[i];
+                    if (x.Kind != JKind.Object) throw new Fail(q, "must be an object");
+                    var path = x.Get("path");
+                    if (path == null || path.Kind != JKind.String || !paths.Contains(path.String)) throw new Fail(q + ".path", "must name an object's path");
+                    var type = x.Get("type");
+                    if (type == null || type.Kind != JKind.String || Array.IndexOf(MotionTypes, type.String) < 0) throw new Fail(q + ".type", "must be rotation, linear, or scale");
+                    var m = new TemplateSheetMotion { Path = path.String, Type = type.String, End = Vec(x, "end", q + ".end", 3, null) };
+                    var keys = x.Get("keys");
+                    if (!Missing(keys))
+                    {
+                        if (keys.Kind != JKind.Array) throw new Fail(q + ".keys", "must be a list");
+                        for (int j = 0; j < keys.Items.Count; j++)
+                        {
+                            string r = q + ".keys[" + j + "]";
+                            var k = keys.Items[j];
+                            if (k.Kind != JKind.Object) throw new Fail(r, "must be an object");
+                            var at = k.Get("at");
+                            if (!IsNum(at) || at.Number < 0 || at.Number > 1) throw new Fail(r + ".at", "must be a number from 0 to 1");
+                            m.Keys.Add(new TemplateSheetMotionKey { At = (float)at.Number, Move = Vec(k, "move", r + ".move", 3, null) });
+                        }
+                    }
+                    m.Additive = Bool(x, "additive", q + ".additive", false);
+                    var pos = x.Get("positions");
+                    if (!Missing(pos))
+                    {
+                        if (pos.Kind != JKind.Array || pos.Items.Count < 2) throw new Fail(q + ".positions", "must be a list of two or more names");
+                        m.Positions = new List<string>();
+                        for (int j = 0; j < pos.Items.Count; j++)
+                        {
+                            var n = pos.Items[j];
+                            if (n.Kind != JKind.String || n.String.Length == 0) throw new Fail(q + ".positions[" + j + "]", "must be a name");
+                            m.Positions.Add(n.String);
+                        }
+                    }
+                    list.Add(m);
+                }
+                all.Add(new KeyValuePair<string, List<TemplateSheetMotion>>(kv.Key, list));
+            }
+            return all;
         }
 
         static TemplateSheetMagazine Magazine(JValue s, HashSet<string> paths)
@@ -489,7 +666,54 @@ namespace TubeKit.Unity.Editor
                     m.Stacks.Add(places);
                 }
             }
+            m.Column = Column(s.Get("column"));
             return m;
+        }
+
+        static float Num(JValue o, string key, string path, float dflt)
+        {
+            var v = o.Get(key);
+            if (Missing(v)) return dflt;
+            if (!IsNum(v)) throw new Fail(path, "must be a number");
+            return (float)v.Number;
+        }
+
+        static int Count(JValue o, string key, string path, int dflt)
+        {
+            var v = o.Get(key);
+            if (Missing(v)) return dflt;
+            if (!IsWhole(v) || v.Number < 0) throw new Fail(path, "must be a whole number, 0 or more");
+            return (int)v.Number;
+        }
+
+        static TemplateSheetColumn Column(JValue v)
+        {
+            if (Missing(v)) return null;
+            const string p = "magazine.column";
+            if (v.Kind != JKind.Object) throw new Fail(p, "must be an object or null");
+            var c = new TemplateSheetColumn();
+            c.Spacing = Num(v, "spacing", p + ".spacing", 0f);
+            c.Axis = Vec(v, "axis", p + ".axis", 3, new float[] { 0, -1, 0 });
+            c.CurveAxis = Vec(v, "curveAxis", p + ".curveAxis", 3, new float[] { 0, 0, 1 });
+            c.Curvature = Num(v, "curvature", p + ".curvature", 0f);
+            c.Straight = Num(v, "straight", p + ".straight", 0f);
+            c.RoundLength = Bool(v, "roundLength", p + ".roundLength", false);
+            c.DoubleAngle = Num(v, "doubleAngle", p + ".doubleAngle", 0f);
+            c.StartSide = Bool(v, "startSide", p + ".startSide", false);
+            c.StraightRounds = Count(v, "straightRounds", p + ".straightRounds", 0);
+            c.BlendRounds = Count(v, "blendRounds", p + ".blendRounds", 1);
+            c.Capacity = Count(v, "capacity", p + ".capacity", 0);
+            c.VisibleRounds = Count(v, "visibleRounds", p + ".visibleRounds", 0);
+            c.FollowerMoves = Bool(v, "followerMoves", p + ".followerMoves", false);
+            c.FollowerRest = Place(v.Get("followerRest"), p + ".followerRest");
+            c.FollowerParent = Place(v.Get("followerParent"), p + ".followerParent");
+            c.FollowerOffset = Num(v, "followerOffset", p + ".followerOffset", 0f);
+            c.FollowerPose = Place(v.Get("followerPose"), p + ".followerPose")
+                             ?? new TemplateSheetPoint { Pos = new float[] { 0, 0, 0 }, Rot = new float[] { 0, 0, 0, 1 } };
+            c.FollowerByLastRound = Bool(v, "followerByLastRound", p + ".followerByLastRound", false);
+            c.Dummies = Count(v, "dummies", p + ".dummies", 0);
+            c.DummyStart = Count(v, "dummyStart", p + ".dummyStart", 0);
+            return c;
         }
 
         static TemplateSheetRound Round(JValue s, HashSet<string> paths)

@@ -22,6 +22,7 @@ import zipfile
 
 from .common import ToolError, rmtree
 from .hands import ignore_hand_files
+from .itemsheet import ignore_item_sheet_files
 from .templates import ignore_sheets
 
 TOOLS = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -35,16 +36,16 @@ DATA_FILES = [(os.path.join("src", "Vendo", "h3vr_spawner_folders.json"),
 # every guide an author reads, TubeKit 4 Weenies (weenies, its pages and img) among them. Not the design files and the
 # research notes, which are for TubeKit's own developers. The weenies pages link into docs and to README.md, so those
 # stay beside them as in the repository
-DOCS = ("README.md", "LLM.md", "QUICKSTART.md", "UNITY.md", "FROM_MEATKIT.md", "ITEM_PACKAGE.md", "LEVEL_PACKAGE.md", "CAMPAIGNS.md", "SOUNDS.md","TEMPLATE_SHEET.md", "HAND_SHEET.md", "PORTING_H3VR.md",
+DOCS = ("README.md", "LLM.md", "QUICKSTART.md", "UNITY.md", "FROM_MEATKIT.md", "ITEM_PACKAGE.md", "LEVEL_PACKAGE.md", "CAMPAIGNS.md", "SOUNDS.md","TEMPLATE_SHEET.md", "HAND_SHEET.md", "ITEM_SHEET.md", "PORTING_H3VR.md",
         "GAMEAPI.md", "EXAMPLES.md", "CHANGES.md", "DEVELOPING.md", "recipes", "reference", "schemas", "weenies")
 UNITY_PACKAGE = "com.retubed.tubekit"
 
 
 def _skip(*patterns):
-    """shutil.copytree's ignore: the patterns, and every template sheet, hand sheet file, and their pages (a sheet
+    """shutil.copytree's ignore: the patterns, and every template sheet, hand sheet file, item sheet file, and their pages (a sheet
     describes the player's own game and never ships)"""
     pat = shutil.ignore_patterns(*patterns)
-    return lambda folder, names: set(pat(folder, names)) | ignore_sheets(folder, names) | ignore_hand_files(folder, names)
+    return lambda folder, names: set(pat(folder, names)) | ignore_sheets(folder, names) | ignore_hand_files(folder, names) | ignore_item_sheet_files(folder, names)
 
 
 SKIP = _skip("__pycache__", "*.pyc", "tests", "_out")
@@ -135,7 +136,7 @@ def layout(dll, dest, repo=REPO, tools=True):
         for rel in DOCS:
             src = os.path.join(docs, rel)
             if os.path.isfile(src):
-                if ignore_sheets(docs, [rel]) or ignore_hand_files(docs, [rel]):
+                if ignore_sheets(docs, [rel]) or ignore_hand_files(docs, [rel]) or ignore_item_sheet_files(docs, [rel]):
                     continue
                 os.makedirs(os.path.join(dest, "docs"), exist_ok=True)
                 shutil.copy2(src, os.path.join(dest, "docs", rel))

@@ -28,6 +28,9 @@ namespace TubeKit.Unity.Editor
 
         internal bool Known => List != null;
 
+        /// <summary>True when the package is built with no profile and no list given: no profile lists the items, so none has a definition of its own.</summary>
+        internal bool NoProfile;
+
         /// <summary>format 6: the profile's mount types of the mod's own, or null when not known: own:&lt;id&gt; mount types are then not checked.</summary>
         internal List<TubeKitMountType> MountTypes;
 

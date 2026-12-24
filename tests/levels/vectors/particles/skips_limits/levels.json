@@ -1,0 +1,3428 @@
+{
+ "format": "tubekit.levels",
+ "version": 2,
+ "producer": "make_vectors",
+ "levels": [
+  {
+   "id": "Fine",
+   "name": "Level Fine",
+   "spawn": {
+    "pos": [
+     0,
+     0,
+     0
+    ]
+   },
+   "nodes": [
+    {
+     "name": "Floor",
+     "primitive": "cube",
+     "materials": [
+      "Gray"
+     ],
+     "pos": [
+      0,
+      -0.5,
+      0
+     ],
+     "scale": [
+      20,
+      1,
+      20
+     ],
+     "colliders": [
+      {
+       "shape": "box",
+       "size": [
+        1,
+        1,
+        1
+       ]
+      }
+     ]
+    },
+    {
+     "name": "P0",
+     "pos": [
+      0,
+      1,
+      0
+     ],
+     "particles": {
+      "main": {
+       "maxParticles": 100
+      },
+      "renderer": {
+       "material": "Spark"
+      }
+     }
+    },
+    {
+     "name": "P1",
+     "pos": [
+      0,
+      1,
+      0
+     ],
+     "particles": {
+      "main": {
+       "maxParticles": 100
+      },
+      "renderer": {
+       "material": "Spark"
+      }
+     }
+    },
+    {
+     "name": "P2",
+     "pos": [
+      0,
+      1,
+      0
+     ],
+     "particles": {
+      "main": {
+       "maxParticles": 100
+      },
+      "renderer": {
+       "material": "Spark"
+      }
+     }
+    },
+    {
+     "name": "P3",
+     "pos": [
+      0,
+      1,
+      0
+     ],
+     "particles": {
+      "main": {
+       "maxParticles": 100
+      },
+      "renderer": {
+       "material": "Spark"
+      }
+     }
+    },
+    {
+     "name": "P4",
+     "pos": [
+      0,
+      1,
+      0
+     ],
+     "particles": {
+      "main": {
+       "maxParticles": 100
+      },
+      "renderer": {
+       "material": "Spark"
+      }
+     }
+    },
+    {
+     "name": "P5",
+     "pos": [
+      0,
+      1,
+      0
+     ],
+     "particles": {
+      "main": {
+       "maxParticles": 100
+      },
+      "renderer": {
+       "material": "Spark"
+      }
+     }
+    },
+    {
+     "name": "P6",
+     "pos": [
+      0,
+      1,
+      0
+     ],
+     "particles": {
+      "main": {
+       "maxParticles": 100
+      },
+      "renderer": {
+       "material": "Spark"
+      }
+     }
+    },
+    {
+     "name": "P7",
+     "pos": [
+      0,
+      1,
+      0
+     ],
+     "particles": {
+      "main": {
+       "maxParticles": 100
+      },
+      "renderer": {
+       "material": "Spark"
+      }
+     }
+    },
+    {
+     "name": "P8",
+     "pos": [
+      0,
+      1,
+      0
+     ],
+     "particles": {
+      "main": {
+       "maxParticles": 100
+      },
+      "renderer": {
+       "material": "Spark"
+      }
+     }
+    },
+    {
+     "name": "P9",
+     "pos": [
+      0,
+      1,
+      0
+     ],
+     "particles": {
+      "main": {
+       "maxParticles": 100
+      },
+      "renderer": {
+       "material": "Spark"
+      }
+     }
+    },
+    {
+     "name": "P10",
+     "pos": [
+      0,
+      1,
+      0
+     ],
+     "particles": {
+      "main": {
+       "maxParticles": 100
+      },
+      "renderer": {
+       "material": "Spark"
+      }
+     }
+    },
+    {
+     "name": "P11",
+     "pos": [
+      0,
+      1,
+      0
+     ],
+     "particles": {
+      "main": {
+       "maxParticles": 100
+      },
+      "renderer": {
+       "material": "Spark"
+      }
+     }
+    },
+    {
+     "name": "P12",
+     "pos": [
+      0,
+      1,
+      0
+     ],
+     "particles": {
+      "main": {
+       "maxParticles": 100
+      },
+      "renderer": {
+       "material": "Spark"
+      }
+     }
+    },
+    {
+     "name": "P13",
+     "pos": [
+      0,
+      1,
+      0
+     ],
+     "particles": {
+      "main": {
+       "maxParticles": 100
+      },
+      "renderer": {
+       "material": "Spark"
+      }
+     }
+    },
+    {
+     "name": "P14",
+     "pos": [
+      0,
+      1,
+      0
+     ],
+     "particles": {
+      "main": {
+       "maxParticles": 100
+      },
+      "renderer": {
+       "material": "Spark"
+      }
+     }
+    },
+    {
+     "name": "P15",
+     "pos": [
+      0,
+      1,
+      0
+     ],
+     "particles": {
+      "main": {
+       "maxParticles": 100
+      },
+      "renderer": {
+       "material": "Spark"
+      }
+     }
+    },
+    {
+     "name": "P16",
+     "pos": [
+      0,
+      1,
+      0
+     ],
+     "particles": {
+      "main": {
+       "maxParticles": 100
+      },
+      "renderer": {
+       "material": "Spark"
+      }
+     }
+    },
+    {
+     "name": "P17",
+     "pos": [
+      0,
+      1,
+      0
+     ],
+     "particles": {
+      "main": {
+       "maxParticles": 100
+      },
+      "renderer": {
+       "material": "Spark"
+      }
+     }
+    },
+    {
+     "name": "P18",
+     "pos": [
+      0,
+      1,
+      0
+     ],
+     "particles": {
+      "main": {
+       "maxParticles": 100
+      },
+      "renderer": {
+       "material": "Spark"
+      }
+     }
+    },
+    {
+     "name": "P19",
+     "pos": [
+      0,
+      1,
+      0
+     ],
+     "particles": {
+      "main": {
+       "maxParticles": 100
+      },
+      "renderer": {
+       "material": "Spark"
+      }
+     }
+    },
+    {
+     "name": "P20",
+     "pos": [
+      0,
+      1,
+      0
+     ],
+     "particles": {
+      "main": {
+       "maxParticles": 100
+      },
+      "renderer": {
+       "material": "Spark"
+      }
+     }
+    },
+    {
+     "name": "P21",
+     "pos": [
+      0,
+      1,
+      0
+     ],
+     "particles": {
+      "main": {
+       "maxParticles": 100
+      },
+      "renderer": {
+       "material": "Spark"
+      }
+     }
+    },
+    {
+     "name": "P22",
+     "pos": [
+      0,
+      1,
+      0
+     ],
+     "particles": {
+      "main": {
+       "maxParticles": 100
+      },
+      "renderer": {
+       "material": "Spark"
+      }
+     }
+    },
+    {
+     "name": "P23",
+     "pos": [
+      0,
+      1,
+      0
+     ],
+     "particles": {
+      "main": {
+       "maxParticles": 100
+      },
+      "renderer": {
+       "material": "Spark"
+      }
+     }
+    },
+    {
+     "name": "P24",
+     "pos": [
+      0,
+      1,
+      0
+     ],
+     "particles": {
+      "main": {
+       "maxParticles": 100
+      },
+      "renderer": {
+       "material": "Spark"
+      }
+     }
+    },
+    {
+     "name": "P25",
+     "pos": [
+      0,
+      1,
+      0
+     ],
+     "particles": {
+      "main": {
+       "maxParticles": 100
+      },
+      "renderer": {
+       "material": "Spark"
+      }
+     }
+    },
+    {
+     "name": "P26",
+     "pos": [
+      0,
+      1,
+      0
+     ],
+     "particles": {
+      "main": {
+       "maxParticles": 100
+      },
+      "renderer": {
+       "material": "Spark"
+      }
+     }
+    },
+    {
+     "name": "P27",
+     "pos": [
+      0,
+      1,
+      0
+     ],
+     "particles": {
+      "main": {
+       "maxParticles": 100
+      },
+      "renderer": {
+       "material": "Spark"
+      }
+     }
+    },
+    {
+     "name": "P28",
+     "pos": [
+      0,
+      1,
+      0
+     ],
+     "particles": {
+      "main": {
+       "maxParticles": 100
+      },
+      "renderer": {
+       "material": "Spark"
+      }
+     }
+    },
+    {
+     "name": "P29",
+     "pos": [
+      0,
+      1,
+      0
+     ],
+     "particles": {
+      "main": {
+       "maxParticles": 100
+      },
+      "renderer": {
+       "material": "Spark"
+      }
+     }
+    },
+    {
+     "name": "P30",
+     "pos": [
+      0,
+      1,
+      0
+     ],
+     "particles": {
+      "main": {
+       "maxParticles": 100
+      },
+      "renderer": {
+       "material": "Spark"
+      }
+     }
+    },
+    {
+     "name": "P31",
+     "pos": [
+      0,
+      1,
+      0
+     ],
+     "particles": {
+      "main": {
+       "maxParticles": 100
+      },
+      "renderer": {
+       "material": "Spark"
+      }
+     }
+    },
+    {
+     "name": "P32",
+     "pos": [
+      0,
+      1,
+      0
+     ],
+     "particles": {
+      "main": {
+       "maxParticles": 100
+      },
+      "renderer": {
+       "material": "Spark"
+      }
+     }
+    },
+    {
+     "name": "P33",
+     "pos": [
+      0,
+      1,
+      0
+     ],
+     "particles": {
+      "main": {
+       "maxParticles": 100
+      },
+      "renderer": {
+       "material": "Spark"
+      }
+     }
+    },
+    {
+     "name": "P34",
+     "pos": [
+      0,
+      1,
+      0
+     ],
+     "particles": {
+      "main": {
+       "maxParticles": 100
+      },
+      "renderer": {
+       "material": "Spark"
+      }
+     }
+    },
+    {
+     "name": "P35",
+     "pos": [
+      0,
+      1,
+      0
+     ],
+     "particles": {
+      "main": {
+       "maxParticles": 100
+      },
+      "renderer": {
+       "material": "Spark"
+      }
+     }
+    },
+    {
+     "name": "P36",
+     "pos": [
+      0,
+      1,
+      0
+     ],
+     "particles": {
+      "main": {
+       "maxParticles": 100
+      },
+      "renderer": {
+       "material": "Spark"
+      }
+     }
+    },
+    {
+     "name": "P37",
+     "pos": [
+      0,
+      1,
+      0
+     ],
+     "particles": {
+      "main": {
+       "maxParticles": 100
+      },
+      "renderer": {
+       "material": "Spark"
+      }
+     }
+    },
+    {
+     "name": "P38",
+     "pos": [
+      0,
+      1,
+      0
+     ],
+     "particles": {
+      "main": {
+       "maxParticles": 100
+      },
+      "renderer": {
+       "material": "Spark"
+      }
+     }
+    },
+    {
+     "name": "P39",
+     "pos": [
+      0,
+      1,
+      0
+     ],
+     "particles": {
+      "main": {
+       "maxParticles": 100
+      },
+      "renderer": {
+       "material": "Spark"
+      }
+     }
+    },
+    {
+     "name": "P40",
+     "pos": [
+      0,
+      1,
+      0
+     ],
+     "particles": {
+      "main": {
+       "maxParticles": 100
+      },
+      "renderer": {
+       "material": "Spark"
+      }
+     }
+    },
+    {
+     "name": "P41",
+     "pos": [
+      0,
+      1,
+      0
+     ],
+     "particles": {
+      "main": {
+       "maxParticles": 100
+      },
+      "renderer": {
+       "material": "Spark"
+      }
+     }
+    },
+    {
+     "name": "P42",
+     "pos": [
+      0,
+      1,
+      0
+     ],
+     "particles": {
+      "main": {
+       "maxParticles": 100
+      },
+      "renderer": {
+       "material": "Spark"
+      }
+     }
+    },
+    {
+     "name": "P43",
+     "pos": [
+      0,
+      1,
+      0
+     ],
+     "particles": {
+      "main": {
+       "maxParticles": 100
+      },
+      "renderer": {
+       "material": "Spark"
+      }
+     }
+    },
+    {
+     "name": "P44",
+     "pos": [
+      0,
+      1,
+      0
+     ],
+     "particles": {
+      "main": {
+       "maxParticles": 100
+      },
+      "renderer": {
+       "material": "Spark"
+      }
+     }
+    },
+    {
+     "name": "P45",
+     "pos": [
+      0,
+      1,
+      0
+     ],
+     "particles": {
+      "main": {
+       "maxParticles": 100
+      },
+      "renderer": {
+       "material": "Spark"
+      }
+     }
+    },
+    {
+     "name": "P46",
+     "pos": [
+      0,
+      1,
+      0
+     ],
+     "particles": {
+      "main": {
+       "maxParticles": 100
+      },
+      "renderer": {
+       "material": "Spark"
+      }
+     }
+    },
+    {
+     "name": "P47",
+     "pos": [
+      0,
+      1,
+      0
+     ],
+     "particles": {
+      "main": {
+       "maxParticles": 100
+      },
+      "renderer": {
+       "material": "Spark"
+      }
+     }
+    },
+    {
+     "name": "P48",
+     "pos": [
+      0,
+      1,
+      0
+     ],
+     "particles": {
+      "main": {
+       "maxParticles": 100
+      },
+      "renderer": {
+       "material": "Spark"
+      }
+     }
+    },
+    {
+     "name": "P49",
+     "pos": [
+      0,
+      1,
+      0
+     ],
+     "particles": {
+      "main": {
+       "maxParticles": 100
+      },
+      "renderer": {
+       "material": "Spark"
+      }
+     }
+    },
+    {
+     "name": "P50",
+     "pos": [
+      0,
+      1,
+      0
+     ],
+     "particles": {
+      "main": {
+       "maxParticles": 100
+      },
+      "renderer": {
+       "material": "Spark"
+      }
+     }
+    },
+    {
+     "name": "P51",
+     "pos": [
+      0,
+      1,
+      0
+     ],
+     "particles": {
+      "main": {
+       "maxParticles": 100
+      },
+      "renderer": {
+       "material": "Spark"
+      }
+     }
+    },
+    {
+     "name": "P52",
+     "pos": [
+      0,
+      1,
+      0
+     ],
+     "particles": {
+      "main": {
+       "maxParticles": 100
+      },
+      "renderer": {
+       "material": "Spark"
+      }
+     }
+    },
+    {
+     "name": "P53",
+     "pos": [
+      0,
+      1,
+      0
+     ],
+     "particles": {
+      "main": {
+       "maxParticles": 100
+      },
+      "renderer": {
+       "material": "Spark"
+      }
+     }
+    },
+    {
+     "name": "P54",
+     "pos": [
+      0,
+      1,
+      0
+     ],
+     "particles": {
+      "main": {
+       "maxParticles": 100
+      },
+      "renderer": {
+       "material": "Spark"
+      }
+     }
+    },
+    {
+     "name": "P55",
+     "pos": [
+      0,
+      1,
+      0
+     ],
+     "particles": {
+      "main": {
+       "maxParticles": 100
+      },
+      "renderer": {
+       "material": "Spark"
+      }
+     }
+    },
+    {
+     "name": "P56",
+     "pos": [
+      0,
+      1,
+      0
+     ],
+     "particles": {
+      "main": {
+       "maxParticles": 100
+      },
+      "renderer": {
+       "material": "Spark"
+      }
+     }
+    },
+    {
+     "name": "P57",
+     "pos": [
+      0,
+      1,
+      0
+     ],
+     "particles": {
+      "main": {
+       "maxParticles": 100
+      },
+      "renderer": {
+       "material": "Spark"
+      }
+     }
+    },
+    {
+     "name": "P58",
+     "pos": [
+      0,
+      1,
+      0
+     ],
+     "particles": {
+      "main": {
+       "maxParticles": 100
+      },
+      "renderer": {
+       "material": "Spark"
+      }
+     }
+    },
+    {
+     "name": "P59",
+     "pos": [
+      0,
+      1,
+      0
+     ],
+     "particles": {
+      "main": {
+       "maxParticles": 100
+      },
+      "renderer": {
+       "material": "Spark"
+      }
+     }
+    },
+    {
+     "name": "P60",
+     "pos": [
+      0,
+      1,
+      0
+     ],
+     "particles": {
+      "main": {
+       "maxParticles": 100
+      },
+      "renderer": {
+       "material": "Spark"
+      }
+     }
+    },
+    {
+     "name": "P61",
+     "pos": [
+      0,
+      1,
+      0
+     ],
+     "particles": {
+      "main": {
+       "maxParticles": 100
+      },
+      "renderer": {
+       "material": "Spark"
+      }
+     }
+    },
+    {
+     "name": "P62",
+     "pos": [
+      0,
+      1,
+      0
+     ],
+     "particles": {
+      "main": {
+       "maxParticles": 100
+      },
+      "renderer": {
+       "material": "Spark"
+      }
+     }
+    },
+    {
+     "name": "P63",
+     "pos": [
+      0,
+      1,
+      0
+     ],
+     "particles": {
+      "main": {
+       "maxParticles": 100
+      },
+      "renderer": {
+       "material": "Spark"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "Systems",
+   "name": "Level Systems",
+   "spawn": {
+    "pos": [
+     0,
+     0,
+     0
+    ]
+   },
+   "nodes": [
+    {
+     "name": "Floor",
+     "primitive": "cube",
+     "materials": [
+      "Gray"
+     ],
+     "pos": [
+      0,
+      -0.5,
+      0
+     ],
+     "scale": [
+      20,
+      1,
+      20
+     ],
+     "colliders": [
+      {
+       "shape": "box",
+       "size": [
+        1,
+        1,
+        1
+       ]
+      }
+     ]
+    },
+    {
+     "name": "P0",
+     "pos": [
+      0,
+      1,
+      0
+     ],
+     "particles": {
+      "main": {
+       "maxParticles": 100
+      },
+      "renderer": {
+       "material": "Spark"
+      }
+     }
+    },
+    {
+     "name": "P1",
+     "pos": [
+      0,
+      1,
+      0
+     ],
+     "particles": {
+      "main": {
+       "maxParticles": 100
+      },
+      "renderer": {
+       "material": "Spark"
+      }
+     }
+    },
+    {
+     "name": "P2",
+     "pos": [
+      0,
+      1,
+      0
+     ],
+     "particles": {
+      "main": {
+       "maxParticles": 100
+      },
+      "renderer": {
+       "material": "Spark"
+      }
+     }
+    },
+    {
+     "name": "P3",
+     "pos": [
+      0,
+      1,
+      0
+     ],
+     "particles": {
+      "main": {
+       "maxParticles": 100
+      },
+      "renderer": {
+       "material": "Spark"
+      }
+     }
+    },
+    {
+     "name": "P4",
+     "pos": [
+      0,
+      1,
+      0
+     ],
+     "particles": {
+      "main": {
+       "maxParticles": 100
+      },
+      "renderer": {
+       "material": "Spark"
+      }
+     }
+    },
+    {
+     "name": "P5",
+     "pos": [
+      0,
+      1,
+      0
+     ],
+     "particles": {
+      "main": {
+       "maxParticles": 100
+      },
+      "renderer": {
+       "material": "Spark"
+      }
+     }
+    },
+    {
+     "name": "P6",
+     "pos": [
+      0,
+      1,
+      0
+     ],
+     "particles": {
+      "main": {
+       "maxParticles": 100
+      },
+      "renderer": {
+       "material": "Spark"
+      }
+     }
+    },
+    {
+     "name": "P7",
+     "pos": [
+      0,
+      1,
+      0
+     ],
+     "particles": {
+      "main": {
+       "maxParticles": 100
+      },
+      "renderer": {
+       "material": "Spark"
+      }
+     }
+    },
+    {
+     "name": "P8",
+     "pos": [
+      0,
+      1,
+      0
+     ],
+     "particles": {
+      "main": {
+       "maxParticles": 100
+      },
+      "renderer": {
+       "material": "Spark"
+      }
+     }
+    },
+    {
+     "name": "P9",
+     "pos": [
+      0,
+      1,
+      0
+     ],
+     "particles": {
+      "main": {
+       "maxParticles": 100
+      },
+      "renderer": {
+       "material": "Spark"
+      }
+     }
+    },
+    {
+     "name": "P10",
+     "pos": [
+      0,
+      1,
+      0
+     ],
+     "particles": {
+      "main": {
+       "maxParticles": 100
+      },
+      "renderer": {
+       "material": "Spark"
+      }
+     }
+    },
+    {
+     "name": "P11",
+     "pos": [
+      0,
+      1,
+      0
+     ],
+     "particles": {
+      "main": {
+       "maxParticles": 100
+      },
+      "renderer": {
+       "material": "Spark"
+      }
+     }
+    },
+    {
+     "name": "P12",
+     "pos": [
+      0,
+      1,
+      0
+     ],
+     "particles": {
+      "main": {
+       "maxParticles": 100
+      },
+      "renderer": {
+       "material": "Spark"
+      }
+     }
+    },
+    {
+     "name": "P13",
+     "pos": [
+      0,
+      1,
+      0
+     ],
+     "particles": {
+      "main": {
+       "maxParticles": 100
+      },
+      "renderer": {
+       "material": "Spark"
+      }
+     }
+    },
+    {
+     "name": "P14",
+     "pos": [
+      0,
+      1,
+      0
+     ],
+     "particles": {
+      "main": {
+       "maxParticles": 100
+      },
+      "renderer": {
+       "material": "Spark"
+      }
+     }
+    },
+    {
+     "name": "P15",
+     "pos": [
+      0,
+      1,
+      0
+     ],
+     "particles": {
+      "main": {
+       "maxParticles": 100
+      },
+      "renderer": {
+       "material": "Spark"
+      }
+     }
+    },
+    {
+     "name": "P16",
+     "pos": [
+      0,
+      1,
+      0
+     ],
+     "particles": {
+      "main": {
+       "maxParticles": 100
+      },
+      "renderer": {
+       "material": "Spark"
+      }
+     }
+    },
+    {
+     "name": "P17",
+     "pos": [
+      0,
+      1,
+      0
+     ],
+     "particles": {
+      "main": {
+       "maxParticles": 100
+      },
+      "renderer": {
+       "material": "Spark"
+      }
+     }
+    },
+    {
+     "name": "P18",
+     "pos": [
+      0,
+      1,
+      0
+     ],
+     "particles": {
+      "main": {
+       "maxParticles": 100
+      },
+      "renderer": {
+       "material": "Spark"
+      }
+     }
+    },
+    {
+     "name": "P19",
+     "pos": [
+      0,
+      1,
+      0
+     ],
+     "particles": {
+      "main": {
+       "maxParticles": 100
+      },
+      "renderer": {
+       "material": "Spark"
+      }
+     }
+    },
+    {
+     "name": "P20",
+     "pos": [
+      0,
+      1,
+      0
+     ],
+     "particles": {
+      "main": {
+       "maxParticles": 100
+      },
+      "renderer": {
+       "material": "Spark"
+      }
+     }
+    },
+    {
+     "name": "P21",
+     "pos": [
+      0,
+      1,
+      0
+     ],
+     "particles": {
+      "main": {
+       "maxParticles": 100
+      },
+      "renderer": {
+       "material": "Spark"
+      }
+     }
+    },
+    {
+     "name": "P22",
+     "pos": [
+      0,
+      1,
+      0
+     ],
+     "particles": {
+      "main": {
+       "maxParticles": 100
+      },
+      "renderer": {
+       "material": "Spark"
+      }
+     }
+    },
+    {
+     "name": "P23",
+     "pos": [
+      0,
+      1,
+      0
+     ],
+     "particles": {
+      "main": {
+       "maxParticles": 100
+      },
+      "renderer": {
+       "material": "Spark"
+      }
+     }
+    },
+    {
+     "name": "P24",
+     "pos": [
+      0,
+      1,
+      0
+     ],
+     "particles": {
+      "main": {
+       "maxParticles": 100
+      },
+      "renderer": {
+       "material": "Spark"
+      }
+     }
+    },
+    {
+     "name": "P25",
+     "pos": [
+      0,
+      1,
+      0
+     ],
+     "particles": {
+      "main": {
+       "maxParticles": 100
+      },
+      "renderer": {
+       "material": "Spark"
+      }
+     }
+    },
+    {
+     "name": "P26",
+     "pos": [
+      0,
+      1,
+      0
+     ],
+     "particles": {
+      "main": {
+       "maxParticles": 100
+      },
+      "renderer": {
+       "material": "Spark"
+      }
+     }
+    },
+    {
+     "name": "P27",
+     "pos": [
+      0,
+      1,
+      0
+     ],
+     "particles": {
+      "main": {
+       "maxParticles": 100
+      },
+      "renderer": {
+       "material": "Spark"
+      }
+     }
+    },
+    {
+     "name": "P28",
+     "pos": [
+      0,
+      1,
+      0
+     ],
+     "particles": {
+      "main": {
+       "maxParticles": 100
+      },
+      "renderer": {
+       "material": "Spark"
+      }
+     }
+    },
+    {
+     "name": "P29",
+     "pos": [
+      0,
+      1,
+      0
+     ],
+     "particles": {
+      "main": {
+       "maxParticles": 100
+      },
+      "renderer": {
+       "material": "Spark"
+      }
+     }
+    },
+    {
+     "name": "P30",
+     "pos": [
+      0,
+      1,
+      0
+     ],
+     "particles": {
+      "main": {
+       "maxParticles": 100
+      },
+      "renderer": {
+       "material": "Spark"
+      }
+     }
+    },
+    {
+     "name": "P31",
+     "pos": [
+      0,
+      1,
+      0
+     ],
+     "particles": {
+      "main": {
+       "maxParticles": 100
+      },
+      "renderer": {
+       "material": "Spark"
+      }
+     }
+    },
+    {
+     "name": "P32",
+     "pos": [
+      0,
+      1,
+      0
+     ],
+     "particles": {
+      "main": {
+       "maxParticles": 100
+      },
+      "renderer": {
+       "material": "Spark"
+      }
+     }
+    },
+    {
+     "name": "P33",
+     "pos": [
+      0,
+      1,
+      0
+     ],
+     "particles": {
+      "main": {
+       "maxParticles": 100
+      },
+      "renderer": {
+       "material": "Spark"
+      }
+     }
+    },
+    {
+     "name": "P34",
+     "pos": [
+      0,
+      1,
+      0
+     ],
+     "particles": {
+      "main": {
+       "maxParticles": 100
+      },
+      "renderer": {
+       "material": "Spark"
+      }
+     }
+    },
+    {
+     "name": "P35",
+     "pos": [
+      0,
+      1,
+      0
+     ],
+     "particles": {
+      "main": {
+       "maxParticles": 100
+      },
+      "renderer": {
+       "material": "Spark"
+      }
+     }
+    },
+    {
+     "name": "P36",
+     "pos": [
+      0,
+      1,
+      0
+     ],
+     "particles": {
+      "main": {
+       "maxParticles": 100
+      },
+      "renderer": {
+       "material": "Spark"
+      }
+     }
+    },
+    {
+     "name": "P37",
+     "pos": [
+      0,
+      1,
+      0
+     ],
+     "particles": {
+      "main": {
+       "maxParticles": 100
+      },
+      "renderer": {
+       "material": "Spark"
+      }
+     }
+    },
+    {
+     "name": "P38",
+     "pos": [
+      0,
+      1,
+      0
+     ],
+     "particles": {
+      "main": {
+       "maxParticles": 100
+      },
+      "renderer": {
+       "material": "Spark"
+      }
+     }
+    },
+    {
+     "name": "P39",
+     "pos": [
+      0,
+      1,
+      0
+     ],
+     "particles": {
+      "main": {
+       "maxParticles": 100
+      },
+      "renderer": {
+       "material": "Spark"
+      }
+     }
+    },
+    {
+     "name": "P40",
+     "pos": [
+      0,
+      1,
+      0
+     ],
+     "particles": {
+      "main": {
+       "maxParticles": 100
+      },
+      "renderer": {
+       "material": "Spark"
+      }
+     }
+    },
+    {
+     "name": "P41",
+     "pos": [
+      0,
+      1,
+      0
+     ],
+     "particles": {
+      "main": {
+       "maxParticles": 100
+      },
+      "renderer": {
+       "material": "Spark"
+      }
+     }
+    },
+    {
+     "name": "P42",
+     "pos": [
+      0,
+      1,
+      0
+     ],
+     "particles": {
+      "main": {
+       "maxParticles": 100
+      },
+      "renderer": {
+       "material": "Spark"
+      }
+     }
+    },
+    {
+     "name": "P43",
+     "pos": [
+      0,
+      1,
+      0
+     ],
+     "particles": {
+      "main": {
+       "maxParticles": 100
+      },
+      "renderer": {
+       "material": "Spark"
+      }
+     }
+    },
+    {
+     "name": "P44",
+     "pos": [
+      0,
+      1,
+      0
+     ],
+     "particles": {
+      "main": {
+       "maxParticles": 100
+      },
+      "renderer": {
+       "material": "Spark"
+      }
+     }
+    },
+    {
+     "name": "P45",
+     "pos": [
+      0,
+      1,
+      0
+     ],
+     "particles": {
+      "main": {
+       "maxParticles": 100
+      },
+      "renderer": {
+       "material": "Spark"
+      }
+     }
+    },
+    {
+     "name": "P46",
+     "pos": [
+      0,
+      1,
+      0
+     ],
+     "particles": {
+      "main": {
+       "maxParticles": 100
+      },
+      "renderer": {
+       "material": "Spark"
+      }
+     }
+    },
+    {
+     "name": "P47",
+     "pos": [
+      0,
+      1,
+      0
+     ],
+     "particles": {
+      "main": {
+       "maxParticles": 100
+      },
+      "renderer": {
+       "material": "Spark"
+      }
+     }
+    },
+    {
+     "name": "P48",
+     "pos": [
+      0,
+      1,
+      0
+     ],
+     "particles": {
+      "main": {
+       "maxParticles": 100
+      },
+      "renderer": {
+       "material": "Spark"
+      }
+     }
+    },
+    {
+     "name": "P49",
+     "pos": [
+      0,
+      1,
+      0
+     ],
+     "particles": {
+      "main": {
+       "maxParticles": 100
+      },
+      "renderer": {
+       "material": "Spark"
+      }
+     }
+    },
+    {
+     "name": "P50",
+     "pos": [
+      0,
+      1,
+      0
+     ],
+     "particles": {
+      "main": {
+       "maxParticles": 100
+      },
+      "renderer": {
+       "material": "Spark"
+      }
+     }
+    },
+    {
+     "name": "P51",
+     "pos": [
+      0,
+      1,
+      0
+     ],
+     "particles": {
+      "main": {
+       "maxParticles": 100
+      },
+      "renderer": {
+       "material": "Spark"
+      }
+     }
+    },
+    {
+     "name": "P52",
+     "pos": [
+      0,
+      1,
+      0
+     ],
+     "particles": {
+      "main": {
+       "maxParticles": 100
+      },
+      "renderer": {
+       "material": "Spark"
+      }
+     }
+    },
+    {
+     "name": "P53",
+     "pos": [
+      0,
+      1,
+      0
+     ],
+     "particles": {
+      "main": {
+       "maxParticles": 100
+      },
+      "renderer": {
+       "material": "Spark"
+      }
+     }
+    },
+    {
+     "name": "P54",
+     "pos": [
+      0,
+      1,
+      0
+     ],
+     "particles": {
+      "main": {
+       "maxParticles": 100
+      },
+      "renderer": {
+       "material": "Spark"
+      }
+     }
+    },
+    {
+     "name": "P55",
+     "pos": [
+      0,
+      1,
+      0
+     ],
+     "particles": {
+      "main": {
+       "maxParticles": 100
+      },
+      "renderer": {
+       "material": "Spark"
+      }
+     }
+    },
+    {
+     "name": "P56",
+     "pos": [
+      0,
+      1,
+      0
+     ],
+     "particles": {
+      "main": {
+       "maxParticles": 100
+      },
+      "renderer": {
+       "material": "Spark"
+      }
+     }
+    },
+    {
+     "name": "P57",
+     "pos": [
+      0,
+      1,
+      0
+     ],
+     "particles": {
+      "main": {
+       "maxParticles": 100
+      },
+      "renderer": {
+       "material": "Spark"
+      }
+     }
+    },
+    {
+     "name": "P58",
+     "pos": [
+      0,
+      1,
+      0
+     ],
+     "particles": {
+      "main": {
+       "maxParticles": 100
+      },
+      "renderer": {
+       "material": "Spark"
+      }
+     }
+    },
+    {
+     "name": "P59",
+     "pos": [
+      0,
+      1,
+      0
+     ],
+     "particles": {
+      "main": {
+       "maxParticles": 100
+      },
+      "renderer": {
+       "material": "Spark"
+      }
+     }
+    },
+    {
+     "name": "P60",
+     "pos": [
+      0,
+      1,
+      0
+     ],
+     "particles": {
+      "main": {
+       "maxParticles": 100
+      },
+      "renderer": {
+       "material": "Spark"
+      }
+     }
+    },
+    {
+     "name": "P61",
+     "pos": [
+      0,
+      1,
+      0
+     ],
+     "particles": {
+      "main": {
+       "maxParticles": 100
+      },
+      "renderer": {
+       "material": "Spark"
+      }
+     }
+    },
+    {
+     "name": "P62",
+     "pos": [
+      0,
+      1,
+      0
+     ],
+     "particles": {
+      "main": {
+       "maxParticles": 100
+      },
+      "renderer": {
+       "material": "Spark"
+      }
+     }
+    },
+    {
+     "name": "P63",
+     "pos": [
+      0,
+      1,
+      0
+     ],
+     "particles": {
+      "main": {
+       "maxParticles": 100
+      },
+      "renderer": {
+       "material": "Spark"
+      }
+     }
+    },
+    {
+     "name": "P64",
+     "pos": [
+      0,
+      1,
+      0
+     ],
+     "particles": {
+      "main": {
+       "maxParticles": 100
+      },
+      "renderer": {
+       "material": "Spark"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "Particles",
+   "name": "Level Particles",
+   "spawn": {
+    "pos": [
+     0,
+     0,
+     0
+    ]
+   },
+   "nodes": [
+    {
+     "name": "Floor",
+     "primitive": "cube",
+     "materials": [
+      "Gray"
+     ],
+     "pos": [
+      0,
+      -0.5,
+      0
+     ],
+     "scale": [
+      20,
+      1,
+      20
+     ],
+     "colliders": [
+      {
+       "shape": "box",
+       "size": [
+        1,
+        1,
+        1
+       ]
+      }
+     ]
+    },
+    {
+     "name": "P0",
+     "pos": [
+      0,
+      1,
+      0
+     ],
+     "particles": {
+      "main": {
+       "maxParticles": 1000
+      },
+      "renderer": {
+       "material": "Spark"
+      }
+     }
+    },
+    {
+     "name": "P1",
+     "pos": [
+      0,
+      1,
+      0
+     ],
+     "particles": {
+      "main": {
+       "maxParticles": 1000
+      },
+      "renderer": {
+       "material": "Spark"
+      }
+     }
+    },
+    {
+     "name": "P2",
+     "pos": [
+      0,
+      1,
+      0
+     ],
+     "particles": {
+      "main": {
+       "maxParticles": 1000
+      },
+      "renderer": {
+       "material": "Spark"
+      }
+     }
+    },
+    {
+     "name": "P3",
+     "pos": [
+      0,
+      1,
+      0
+     ],
+     "particles": {
+      "main": {
+       "maxParticles": 1000
+      },
+      "renderer": {
+       "material": "Spark"
+      }
+     }
+    },
+    {
+     "name": "P4",
+     "pos": [
+      0,
+      1,
+      0
+     ],
+     "particles": {
+      "main": {
+       "maxParticles": 1000
+      },
+      "renderer": {
+       "material": "Spark"
+      }
+     }
+    },
+    {
+     "name": "P5",
+     "pos": [
+      0,
+      1,
+      0
+     ],
+     "particles": {
+      "main": {
+       "maxParticles": 1000
+      },
+      "renderer": {
+       "material": "Spark"
+      }
+     }
+    },
+    {
+     "name": "P6",
+     "pos": [
+      0,
+      1,
+      0
+     ],
+     "particles": {
+      "main": {
+       "maxParticles": 1000
+      },
+      "renderer": {
+       "material": "Spark"
+      }
+     }
+    },
+    {
+     "name": "P7",
+     "pos": [
+      0,
+      1,
+      0
+     ],
+     "particles": {
+      "main": {
+       "maxParticles": 1000
+      },
+      "renderer": {
+       "material": "Spark"
+      }
+     }
+    },
+    {
+     "name": "P8",
+     "pos": [
+      0,
+      1,
+      0
+     ],
+     "particles": {
+      "main": {
+       "maxParticles": 1000
+      },
+      "renderer": {
+       "material": "Spark"
+      }
+     }
+    },
+    {
+     "name": "P9",
+     "pos": [
+      0,
+      1,
+      0
+     ],
+     "particles": {
+      "main": {
+       "maxParticles": 1000
+      },
+      "renderer": {
+       "material": "Spark"
+      }
+     }
+    },
+    {
+     "name": "P10",
+     "pos": [
+      0,
+      1,
+      0
+     ],
+     "particles": {
+      "main": {
+       "maxParticles": 1000
+      },
+      "renderer": {
+       "material": "Spark"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "Trails",
+   "name": "Level Trails",
+   "spawn": {
+    "pos": [
+     0,
+     0,
+     0
+    ]
+   },
+   "nodes": [
+    {
+     "name": "Floor",
+     "primitive": "cube",
+     "materials": [
+      "Gray"
+     ],
+     "pos": [
+      0,
+      -0.5,
+      0
+     ],
+     "scale": [
+      20,
+      1,
+      20
+     ],
+     "colliders": [
+      {
+       "shape": "box",
+       "size": [
+        1,
+        1,
+        1
+       ]
+      }
+     ]
+    },
+    {
+     "name": "P0",
+     "pos": [
+      0,
+      1,
+      0
+     ],
+     "particles": {
+      "main": {
+       "maxParticles": 100
+      },
+      "renderer": {
+       "material": "Spark",
+       "trailMaterial": "Trail"
+      },
+      "trails": {}
+     }
+    },
+    {
+     "name": "P1",
+     "pos": [
+      0,
+      1,
+      0
+     ],
+     "particles": {
+      "main": {
+       "maxParticles": 100
+      },
+      "renderer": {
+       "material": "Spark",
+       "trailMaterial": "Trail"
+      },
+      "trails": {}
+     }
+    },
+    {
+     "name": "P2",
+     "pos": [
+      0,
+      1,
+      0
+     ],
+     "particles": {
+      "main": {
+       "maxParticles": 100
+      },
+      "renderer": {
+       "material": "Spark",
+       "trailMaterial": "Trail"
+      },
+      "trails": {}
+     }
+    },
+    {
+     "name": "P3",
+     "pos": [
+      0,
+      1,
+      0
+     ],
+     "particles": {
+      "main": {
+       "maxParticles": 100
+      },
+      "renderer": {
+       "material": "Spark",
+       "trailMaterial": "Trail"
+      },
+      "trails": {}
+     }
+    },
+    {
+     "name": "P4",
+     "pos": [
+      0,
+      1,
+      0
+     ],
+     "particles": {
+      "main": {
+       "maxParticles": 100
+      },
+      "renderer": {
+       "material": "Spark",
+       "trailMaterial": "Trail"
+      },
+      "trails": {}
+     }
+    },
+    {
+     "name": "P5",
+     "pos": [
+      0,
+      1,
+      0
+     ],
+     "particles": {
+      "main": {
+       "maxParticles": 100
+      },
+      "renderer": {
+       "material": "Spark",
+       "trailMaterial": "Trail"
+      },
+      "trails": {}
+     }
+    },
+    {
+     "name": "P6",
+     "pos": [
+      0,
+      1,
+      0
+     ],
+     "particles": {
+      "main": {
+       "maxParticles": 100
+      },
+      "renderer": {
+       "material": "Spark",
+       "trailMaterial": "Trail"
+      },
+      "trails": {}
+     }
+    },
+    {
+     "name": "P7",
+     "pos": [
+      0,
+      1,
+      0
+     ],
+     "particles": {
+      "main": {
+       "maxParticles": 100
+      },
+      "renderer": {
+       "material": "Spark",
+       "trailMaterial": "Trail"
+      },
+      "trails": {}
+     }
+    },
+    {
+     "name": "P8",
+     "pos": [
+      0,
+      1,
+      0
+     ],
+     "particles": {
+      "main": {
+       "maxParticles": 100
+      },
+      "renderer": {
+       "material": "Spark",
+       "trailMaterial": "Trail"
+      },
+      "trails": {}
+     }
+    },
+    {
+     "name": "P9",
+     "pos": [
+      0,
+      1,
+      0
+     ],
+     "particles": {
+      "main": {
+       "maxParticles": 100
+      },
+      "renderer": {
+       "material": "Spark",
+       "trailMaterial": "Trail"
+      },
+      "trails": {}
+     }
+    },
+    {
+     "name": "P10",
+     "pos": [
+      0,
+      1,
+      0
+     ],
+     "particles": {
+      "main": {
+       "maxParticles": 100
+      },
+      "renderer": {
+       "material": "Spark",
+       "trailMaterial": "Trail"
+      },
+      "trails": {}
+     }
+    },
+    {
+     "name": "P11",
+     "pos": [
+      0,
+      1,
+      0
+     ],
+     "particles": {
+      "main": {
+       "maxParticles": 100
+      },
+      "renderer": {
+       "material": "Spark",
+       "trailMaterial": "Trail"
+      },
+      "trails": {}
+     }
+    },
+    {
+     "name": "P12",
+     "pos": [
+      0,
+      1,
+      0
+     ],
+     "particles": {
+      "main": {
+       "maxParticles": 100
+      },
+      "renderer": {
+       "material": "Spark",
+       "trailMaterial": "Trail"
+      },
+      "trails": {}
+     }
+    },
+    {
+     "name": "P13",
+     "pos": [
+      0,
+      1,
+      0
+     ],
+     "particles": {
+      "main": {
+       "maxParticles": 100
+      },
+      "renderer": {
+       "material": "Spark",
+       "trailMaterial": "Trail"
+      },
+      "trails": {}
+     }
+    },
+    {
+     "name": "P14",
+     "pos": [
+      0,
+      1,
+      0
+     ],
+     "particles": {
+      "main": {
+       "maxParticles": 100
+      },
+      "renderer": {
+       "material": "Spark",
+       "trailMaterial": "Trail"
+      },
+      "trails": {}
+     }
+    },
+    {
+     "name": "P15",
+     "pos": [
+      0,
+      1,
+      0
+     ],
+     "particles": {
+      "main": {
+       "maxParticles": 100
+      },
+      "renderer": {
+       "material": "Spark",
+       "trailMaterial": "Trail"
+      },
+      "trails": {}
+     }
+    },
+    {
+     "name": "P16",
+     "pos": [
+      0,
+      1,
+      0
+     ],
+     "particles": {
+      "main": {
+       "maxParticles": 100
+      },
+      "renderer": {
+       "material": "Spark",
+       "trailMaterial": "Trail"
+      },
+      "trails": {}
+     }
+    }
+   ]
+  },
+  {
+   "id": "Collision",
+   "name": "Level Collision",
+   "spawn": {
+    "pos": [
+     0,
+     0,
+     0
+    ]
+   },
+   "nodes": [
+    {
+     "name": "Floor",
+     "primitive": "cube",
+     "materials": [
+      "Gray"
+     ],
+     "pos": [
+      0,
+      -0.5,
+      0
+     ],
+     "scale": [
+      20,
+      1,
+      20
+     ],
+     "colliders": [
+      {
+       "shape": "box",
+       "size": [
+        1,
+        1,
+        1
+       ]
+      }
+     ]
+    },
+    {
+     "name": "P0",
+     "pos": [
+      0,
+      1,
+      0
+     ],
+     "particles": {
+      "main": {
+       "maxParticles": 100
+      },
+      "renderer": {
+       "material": "Spark"
+      },
+      "collision": {}
+     }
+    },
+    {
+     "name": "P1",
+     "pos": [
+      0,
+      1,
+      0
+     ],
+     "particles": {
+      "main": {
+       "maxParticles": 100
+      },
+      "renderer": {
+       "material": "Spark"
+      },
+      "collision": {}
+     }
+    },
+    {
+     "name": "P2",
+     "pos": [
+      0,
+      1,
+      0
+     ],
+     "particles": {
+      "main": {
+       "maxParticles": 100
+      },
+      "renderer": {
+       "material": "Spark"
+      },
+      "collision": {}
+     }
+    },
+    {
+     "name": "P3",
+     "pos": [
+      0,
+      1,
+      0
+     ],
+     "particles": {
+      "main": {
+       "maxParticles": 100
+      },
+      "renderer": {
+       "material": "Spark"
+      },
+      "collision": {}
+     }
+    },
+    {
+     "name": "P4",
+     "pos": [
+      0,
+      1,
+      0
+     ],
+     "particles": {
+      "main": {
+       "maxParticles": 100
+      },
+      "renderer": {
+       "material": "Spark"
+      },
+      "collision": {}
+     }
+    },
+    {
+     "name": "P5",
+     "pos": [
+      0,
+      1,
+      0
+     ],
+     "particles": {
+      "main": {
+       "maxParticles": 100
+      },
+      "renderer": {
+       "material": "Spark"
+      },
+      "collision": {}
+     }
+    },
+    {
+     "name": "P6",
+     "pos": [
+      0,
+      1,
+      0
+     ],
+     "particles": {
+      "main": {
+       "maxParticles": 100
+      },
+      "renderer": {
+       "material": "Spark"
+      },
+      "collision": {}
+     }
+    },
+    {
+     "name": "P7",
+     "pos": [
+      0,
+      1,
+      0
+     ],
+     "particles": {
+      "main": {
+       "maxParticles": 100
+      },
+      "renderer": {
+       "material": "Spark"
+      },
+      "collision": {}
+     }
+    },
+    {
+     "name": "P8",
+     "pos": [
+      0,
+      1,
+      0
+     ],
+     "particles": {
+      "main": {
+       "maxParticles": 100
+      },
+      "renderer": {
+       "material": "Spark"
+      },
+      "collision": {}
+     }
+    },
+    {
+     "name": "P9",
+     "pos": [
+      0,
+      1,
+      0
+     ],
+     "particles": {
+      "main": {
+       "maxParticles": 100
+      },
+      "renderer": {
+       "material": "Spark"
+      },
+      "collision": {}
+     }
+    },
+    {
+     "name": "P10",
+     "pos": [
+      0,
+      1,
+      0
+     ],
+     "particles": {
+      "main": {
+       "maxParticles": 100
+      },
+      "renderer": {
+       "material": "Spark"
+      },
+      "collision": {}
+     }
+    },
+    {
+     "name": "P11",
+     "pos": [
+      0,
+      1,
+      0
+     ],
+     "particles": {
+      "main": {
+       "maxParticles": 100
+      },
+      "renderer": {
+       "material": "Spark"
+      },
+      "collision": {}
+     }
+    },
+    {
+     "name": "P12",
+     "pos": [
+      0,
+      1,
+      0
+     ],
+     "particles": {
+      "main": {
+       "maxParticles": 100
+      },
+      "renderer": {
+       "material": "Spark"
+      },
+      "collision": {}
+     }
+    },
+    {
+     "name": "P13",
+     "pos": [
+      0,
+      1,
+      0
+     ],
+     "particles": {
+      "main": {
+       "maxParticles": 100
+      },
+      "renderer": {
+       "material": "Spark"
+      },
+      "collision": {}
+     }
+    },
+    {
+     "name": "P14",
+     "pos": [
+      0,
+      1,
+      0
+     ],
+     "particles": {
+      "main": {
+       "maxParticles": 100
+      },
+      "renderer": {
+       "material": "Spark"
+      },
+      "collision": {}
+     }
+    },
+    {
+     "name": "P15",
+     "pos": [
+      0,
+      1,
+      0
+     ],
+     "particles": {
+      "main": {
+       "maxParticles": 100
+      },
+      "renderer": {
+       "material": "Spark"
+      },
+      "collision": {}
+     }
+    },
+    {
+     "name": "P16",
+     "pos": [
+      0,
+      1,
+      0
+     ],
+     "particles": {
+      "main": {
+       "maxParticles": 100
+      },
+      "renderer": {
+       "material": "Spark"
+      },
+      "collision": {}
+     }
+    }
+   ]
+  },
+  {
+   "id": "Subs",
+   "name": "Level Subs",
+   "spawn": {
+    "pos": [
+     0,
+     0,
+     0
+    ]
+   },
+   "nodes": [
+    {
+     "name": "Floor",
+     "primitive": "cube",
+     "materials": [
+      "Gray"
+     ],
+     "pos": [
+      0,
+      -0.5,
+      0
+     ],
+     "scale": [
+      20,
+      1,
+      20
+     ],
+     "colliders": [
+      {
+       "shape": "box",
+       "size": [
+        1,
+        1,
+        1
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Target",
+     "pos": [
+      0,
+      1,
+      0
+     ],
+     "particles": {
+      "main": {
+       "maxParticles": 100
+      },
+      "renderer": {
+       "material": "Spark"
+      }
+     }
+    },
+    {
+     "name": "P0",
+     "pos": [
+      0,
+      1,
+      0
+     ],
+     "particles": {
+      "main": {
+       "maxParticles": 100
+      },
+      "renderer": {
+       "material": "Spark"
+      },
+      "subEmitters": [
+       {
+        "node": 1,
+        "type": "Birth"
+       },
+       {
+        "node": 1,
+        "type": "Birth"
+       },
+       {
+        "node": 1,
+        "type": "Birth"
+       }
+      ]
+     }
+    },
+    {
+     "name": "P1",
+     "pos": [
+      0,
+      1,
+      0
+     ],
+     "particles": {
+      "main": {
+       "maxParticles": 100
+      },
+      "renderer": {
+       "material": "Spark"
+      },
+      "subEmitters": [
+       {
+        "node": 1,
+        "type": "Birth"
+       },
+       {
+        "node": 1,
+        "type": "Birth"
+       },
+       {
+        "node": 1,
+        "type": "Birth"
+       }
+      ]
+     }
+    },
+    {
+     "name": "P2",
+     "pos": [
+      0,
+      1,
+      0
+     ],
+     "particles": {
+      "main": {
+       "maxParticles": 100
+      },
+      "renderer": {
+       "material": "Spark"
+      },
+      "subEmitters": [
+       {
+        "node": 1,
+        "type": "Birth"
+       },
+       {
+        "node": 1,
+        "type": "Birth"
+       },
+       {
+        "node": 1,
+        "type": "Birth"
+       }
+      ]
+     }
+    },
+    {
+     "name": "P3",
+     "pos": [
+      0,
+      1,
+      0
+     ],
+     "particles": {
+      "main": {
+       "maxParticles": 100
+      },
+      "renderer": {
+       "material": "Spark"
+      },
+      "subEmitters": [
+       {
+        "node": 1,
+        "type": "Birth"
+       },
+       {
+        "node": 1,
+        "type": "Birth"
+       },
+       {
+        "node": 1,
+        "type": "Birth"
+       }
+      ]
+     }
+    },
+    {
+     "name": "P4",
+     "pos": [
+      0,
+      1,
+      0
+     ],
+     "particles": {
+      "main": {
+       "maxParticles": 100
+      },
+      "renderer": {
+       "material": "Spark"
+      },
+      "subEmitters": [
+       {
+        "node": 1,
+        "type": "Birth"
+       },
+       {
+        "node": 1,
+        "type": "Birth"
+       },
+       {
+        "node": 1,
+        "type": "Birth"
+       }
+      ]
+     }
+    },
+    {
+     "name": "P5",
+     "pos": [
+      0,
+      1,
+      0
+     ],
+     "particles": {
+      "main": {
+       "maxParticles": 100
+      },
+      "renderer": {
+       "material": "Spark"
+      },
+      "subEmitters": [
+       {
+        "node": 1,
+        "type": "Birth"
+       },
+       {
+        "node": 1,
+        "type": "Birth"
+       },
+       {
+        "node": 1,
+        "type": "Birth"
+       }
+      ]
+     }
+    },
+    {
+     "name": "P6",
+     "pos": [
+      0,
+      1,
+      0
+     ],
+     "particles": {
+      "main": {
+       "maxParticles": 100
+      },
+      "renderer": {
+       "material": "Spark"
+      },
+      "subEmitters": [
+       {
+        "node": 1,
+        "type": "Birth"
+       },
+       {
+        "node": 1,
+        "type": "Birth"
+       },
+       {
+        "node": 1,
+        "type": "Birth"
+       }
+      ]
+     }
+    },
+    {
+     "name": "P7",
+     "pos": [
+      0,
+      1,
+      0
+     ],
+     "particles": {
+      "main": {
+       "maxParticles": 100
+      },
+      "renderer": {
+       "material": "Spark"
+      },
+      "subEmitters": [
+       {
+        "node": 1,
+        "type": "Birth"
+       },
+       {
+        "node": 1,
+        "type": "Birth"
+       },
+       {
+        "node": 1,
+        "type": "Birth"
+       }
+      ]
+     }
+    },
+    {
+     "name": "P8",
+     "pos": [
+      0,
+      1,
+      0
+     ],
+     "particles": {
+      "main": {
+       "maxParticles": 100
+      },
+      "renderer": {
+       "material": "Spark"
+      },
+      "subEmitters": [
+       {
+        "node": 1,
+        "type": "Birth"
+       },
+       {
+        "node": 1,
+        "type": "Birth"
+       },
+       {
+        "node": 1,
+        "type": "Birth"
+       }
+      ]
+     }
+    },
+    {
+     "name": "P9",
+     "pos": [
+      0,
+      1,
+      0
+     ],
+     "particles": {
+      "main": {
+       "maxParticles": 100
+      },
+      "renderer": {
+       "material": "Spark"
+      },
+      "subEmitters": [
+       {
+        "node": 1,
+        "type": "Birth"
+       },
+       {
+        "node": 1,
+        "type": "Birth"
+       },
+       {
+        "node": 1,
+        "type": "Birth"
+       }
+      ]
+     }
+    },
+    {
+     "name": "P10",
+     "pos": [
+      0,
+      1,
+      0
+     ],
+     "particles": {
+      "main": {
+       "maxParticles": 100
+      },
+      "renderer": {
+       "material": "Spark"
+      },
+      "subEmitters": [
+       {
+        "node": 1,
+        "type": "Birth"
+       },
+       {
+        "node": 1,
+        "type": "Birth"
+       },
+       {
+        "node": 1,
+        "type": "Birth"
+       }
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}

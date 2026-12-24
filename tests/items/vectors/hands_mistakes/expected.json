@@ -1,0 +1,15 @@
+{
+  "package": "ok",
+  "items": [
+    "FineHands"
+  ],
+  "skipped": {
+    "HandsNotObject": "firearm.hands",
+    "HandsText": "firearm.hands",
+    "HandWord": "firearm.hands.magazineRelease",
+    "HandCase": "firearm.hands.safety",
+    "HandNumber": "firearm.hands.slideRelease",
+    "HandList": "firearm.hands.selector"
+  },
+  "warnings": 0
+}

@@ -50,6 +50,13 @@ with a few differences, which this page goes through.
    your bore, its blue z axis along the bore. The M4A1's muzzle mount, where flash hiders and suppressors thread on,
    moves with it, so they end at your bore's end. The Rail Kit rifle keeps the starter's barrel and adds no Muzzle point.
 
+   Where your grips are far from the M4A1's, as on a bullpup, add a point for each the same way: a child with a
+   TubeKit Point of **Role** **Main Grip** or **Fore Grip**, where the hand holds your rifle. The game holds the rifle
+   there, and the hand goes with it. A hand moved there in its hand shapes instead floats off the player's own hand.
+   **Move Grip to Hand**, in [Shape the hand on a gun](hand-shape-gun.md), makes the point from a hand you placed.
+
+   ![The Hands HandguardGrab inspector of a rifle whose hand is moved 30 cm back, with the line under Main marked 1 and Move Grip to Hand beside it marked 2](img/gun-rifle-move-grip.png)
+
 6. To have a part of yours move as the M4A1's charging handle, its bolt carrier, or its trigger, select it, choose
    **Add Component > TubeKit > TubeKit Part**, and set **Role** to **Charging Handle**, **Bolt**, or **Trigger**.
 
@@ -91,6 +98,7 @@ The two last checks are a rifle's: a gun whose template has an automatic mode is
 | `Rifle: a magazine it takes and a round that magazine holds` fails | Leave **Calibers** and **Fits** on TubeKit Firearm empty, so the rifle takes the M4A1's magazines and rounds, or make a magazine and a round for the ones you set. |
 | A warning `... is bound to the ..., which the template M4A1 does not have, so it is drawn on the frame.` | The M4A1 has no part of that role. Remove the TubeKit Part, or choose **Object Name** and one of its parts in the list. |
 | The shots leave from the wrong place | Add a Muzzle point at the end of your bore, as in step 5. |
+| In the headset the second hand floats off your fore grip | Add a Fore Grip point there, as in step 5, or press **Move Grip to Hand** on the fore grip's hand shapes. |
 
 ## Next
 

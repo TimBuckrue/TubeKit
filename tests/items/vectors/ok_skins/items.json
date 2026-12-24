@@ -1,0 +1,167 @@
+{
+  "format": "tubekit.items",
+  "version": 8,
+  "producer": "make_vectors.py",
+  "source": "made up for TubeKit's tests",
+  "materials": [
+    {
+      "id": "Gray",
+      "base": "tex/gray.f45t",
+      "normal": "tex/flat_n.f45t",
+      "packed": "tex/orm.f45t",
+      "color": [
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "Dark",
+      "base": "tex/gray.f45t",
+      "color": [
+        0.3,
+        0.3,
+        0.32
+      ],
+      "roughness": 0.4,
+      "metal": 0.8
+    },
+    {
+      "id": "Glow",
+      "color": [
+        1,
+        0.93,
+        0.62,
+        1
+      ],
+      "blend": "additive"
+    }
+  ],
+  "meshes": [
+    {
+      "id": 0,
+      "name": "Cube",
+      "off": 0,
+      "len": 648,
+      "v": 24,
+      "i": 36,
+      "flags": 5,
+      "sub": [
+        [
+          0,
+          36
+        ]
+      ],
+      "bounds": [
+        -0.05,
+        -0.05,
+        -0.05,
+        0.05,
+        0.05,
+        0.05
+      ]
+    },
+    {
+      "id": 1,
+      "name": "RailBlock",
+      "off": 656,
+      "len": 648,
+      "v": 24,
+      "i": 36,
+      "flags": 5,
+      "sub": [
+        [
+          0,
+          36
+        ]
+      ],
+      "bounds": [
+        -0.015,
+        0.0,
+        -0.05,
+        0.015,
+        0.03,
+        0.05
+      ]
+    }
+  ],
+  "sounds": [
+    {
+      "id": "click",
+      "file": "sfx/click.wav"
+    }
+  ],
+  "items": [],
+  "skins": [
+    {
+      "id": "PaintedPistol",
+      "name": "Painted Pistol",
+      "items": [
+        "G17Gen3",
+        "extref://footlong.base/G22Gen3"
+      ],
+      "materials": [
+        {
+          "material": "G17Gen3",
+          "base": "tex/skin_paint.f45t",
+          "normal": "tex/skin_n.f45t",
+          "color": [
+            1,
+            0.95,
+            0.9
+          ],
+          "normalScale": 0.8
+        },
+        {
+          "material": "G17Gen3_Mag",
+          "mode": "replace",
+          "base": "tex/skin_base.f45t",
+          "packed": "tex/skin_orm.f45t"
+        },
+        {
+          "material": "FootlongStandard_Metal_Black",
+          "color": [
+            0.2,
+            0.2,
+            0.25,
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Tint",
+      "name": "Tint",
+      "items": [
+        "M4A1"
+      ],
+      "materials": [
+        {
+          "material": "M4A1Lower",
+          "color": [
+            0.5,
+            0.4,
+            0.3
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Desert",
+      "name": "Desert",
+      "items": [
+        "M4A1"
+      ],
+      "materials": [
+        {
+          "material": "M4A1Upper",
+          "mode": "replace",
+          "base": "tex/skin_base.f45t",
+          "normal": "tex/skin_n.f45t",
+          "packed": "tex/skin_orm.f45t"
+        }
+      ]
+    }
+  ]
+}

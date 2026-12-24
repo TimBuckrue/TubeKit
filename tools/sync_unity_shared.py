@@ -5,8 +5,13 @@
 
 Each copy is its original, byte for byte, with one line added in front that names the original. The copies are never
 edited in the package: edit the original and run this again. Standard library only.
+
+The level features' shared parts (src\\Levels\\Features\\<Name>\\*.cs, not the .Game.cs part) are found by
+themselves, so a new feature adds no line here. A new copy gets its Unity .meta file, with an ID made from its name.
 """
 import argparse
+import glob
+import hashlib
 import os
 import sys
 
@@ -23,12 +28,26 @@ ORIGINALS = [
     "src\\Items\\Backend\\MaterialRules.cs",
     "src\\Items\\Backend\\Hands\\HandJoints.cs",
     "src\\Items\\Backend\\Hands\\HandChange.cs",
+    "src\\Items\\Backend\\Hands\\HandGrabTurn.cs",
     "src\\Import\\Backend\\ImportFiles.cs",
     "src\\Vendo\\Backend\\VendoMath.cs",
     "src\\Vendo\\Backend\\HubMath.cs",
     "src\\Sounds\\Backend\\SoundFile.cs",
     "src\\Levels\\Backend\\LevelReader.cs",
+    "src\\Items\\Backend\\Templates\\MagazineStack.cs",
+    "src\\Levels\\Backend\\LevelFeature.cs",
+    "src\\Levels\\Backend\\LevelFeatureList.cs",
+    "src\\Levels\\Backend\\LevelRules.cs",
 ]
+
+
+def feature_originals():
+    """each level feature's shared part, relative to the repository, sorted"""
+    found = glob.glob(os.path.join(ROOT, "src", "Levels", "Features", "*", "*.cs"))
+    return sorted("\\".join(os.path.relpath(f, ROOT).split(os.sep)) for f in found if not f.endswith(".Game.cs"))
+
+
+ORIGINALS = ORIGINALS + feature_originals()
 
 
 def header(rel):
@@ -60,11 +79,20 @@ def differing():
     return out
 
 
+def meta(name):
+    """a Unity .meta for a copy that has none: its ID is the MD5 of its name, so every checkout makes the same"""
+    guid = hashlib.md5(("TubeKit shared copy " + name).encode("utf-8")).hexdigest()
+    return ("fileFormatVersion: 2\nguid: " + guid + "\n").encode("ascii")
+
+
 def write_all():
     os.makedirs(SHARED, exist_ok=True)
     changed = []
     for rel in ORIGINALS:
         p = copy_path(rel)
+        if not os.path.isfile(p + ".meta"):
+            with open(p + ".meta", "wb") as f:
+                f.write(meta(os.path.basename(p)))
         want = expected(rel)
         try:
             with open(p, "rb") as f:

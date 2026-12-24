@@ -1,0 +1,854 @@
+{
+  "format": "tubekit.items",
+  "version": 8,
+  "producer": "make_vectors.py",
+  "source": "made up for TubeKit's tests",
+  "materials": [
+    {
+      "id": "Gray",
+      "base": "tex/gray.f45t",
+      "normal": "tex/flat_n.f45t",
+      "packed": "tex/orm.f45t",
+      "color": [
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "Dark",
+      "base": "tex/gray.f45t",
+      "color": [
+        0.3,
+        0.3,
+        0.32
+      ],
+      "roughness": 0.4,
+      "metal": 0.8
+    },
+    {
+      "id": "Glow",
+      "color": [
+        1,
+        0.93,
+        0.62,
+        1
+      ],
+      "blend": "additive"
+    }
+  ],
+  "meshes": [
+    {
+      "id": 0,
+      "name": "Cube",
+      "off": 0,
+      "len": 648,
+      "v": 24,
+      "i": 36,
+      "flags": 5,
+      "sub": [
+        [
+          0,
+          36
+        ]
+      ],
+      "bounds": [
+        -0.05,
+        -0.05,
+        -0.05,
+        0.05,
+        0.05,
+        0.05
+      ]
+    },
+    {
+      "id": 1,
+      "name": "RailBlock",
+      "off": 656,
+      "len": 648,
+      "v": 24,
+      "i": 36,
+      "flags": 5,
+      "sub": [
+        [
+          0,
+          36
+        ]
+      ],
+      "bounds": [
+        -0.015,
+        0.0,
+        -0.05,
+        0.015,
+        0.03,
+        0.05
+      ]
+    }
+  ],
+  "sounds": [
+    {
+      "id": "click",
+      "file": "sfx/click.wav"
+    }
+  ],
+  "items": [],
+  "skins": [
+    {
+      "id": "FineSkin",
+      "name": "Painted Pistol",
+      "items": [
+        "G17Gen3",
+        "extref://footlong.base/G22Gen3"
+      ],
+      "materials": [
+        {
+          "material": "G17Gen3",
+          "base": "tex/skin_paint.f45t",
+          "normal": "tex/skin_n.f45t",
+          "color": [
+            1,
+            0.95,
+            0.9
+          ],
+          "normalScale": 0.8
+        },
+        {
+          "material": "G17Gen3_Mag",
+          "mode": "replace",
+          "base": "tex/skin_base.f45t",
+          "packed": "tex/skin_orm.f45t"
+        },
+        {
+          "material": "FootlongStandard_Metal_Black",
+          "color": [
+            0.2,
+            0.2,
+            0.25,
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "id": "NoName",
+      "items": [
+        "G17Gen3",
+        "extref://footlong.base/G22Gen3"
+      ],
+      "materials": [
+        {
+          "material": "G17Gen3",
+          "base": "tex/skin_paint.f45t",
+          "normal": "tex/skin_n.f45t",
+          "color": [
+            1,
+            0.95,
+            0.9
+          ],
+          "normalScale": 0.8
+        },
+        {
+          "material": "G17Gen3_Mag",
+          "mode": "replace",
+          "base": "tex/skin_base.f45t",
+          "packed": "tex/skin_orm.f45t"
+        },
+        {
+          "material": "FootlongStandard_Metal_Black",
+          "color": [
+            0.2,
+            0.2,
+            0.25,
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "id": "NoItems",
+      "name": "Painted Pistol",
+      "materials": [
+        {
+          "material": "G17Gen3",
+          "base": "tex/skin_paint.f45t",
+          "normal": "tex/skin_n.f45t",
+          "color": [
+            1,
+            0.95,
+            0.9
+          ],
+          "normalScale": 0.8
+        },
+        {
+          "material": "G17Gen3_Mag",
+          "mode": "replace",
+          "base": "tex/skin_base.f45t",
+          "packed": "tex/skin_orm.f45t"
+        },
+        {
+          "material": "FootlongStandard_Metal_Black",
+          "color": [
+            0.2,
+            0.2,
+            0.25,
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ItemsEmpty",
+      "name": "Painted Pistol",
+      "items": [],
+      "materials": [
+        {
+          "material": "G17Gen3",
+          "base": "tex/skin_paint.f45t",
+          "normal": "tex/skin_n.f45t",
+          "color": [
+            1,
+            0.95,
+            0.9
+          ],
+          "normalScale": 0.8
+        },
+        {
+          "material": "G17Gen3_Mag",
+          "mode": "replace",
+          "base": "tex/skin_base.f45t",
+          "packed": "tex/skin_orm.f45t"
+        },
+        {
+          "material": "FootlongStandard_Metal_Black",
+          "color": [
+            0.2,
+            0.2,
+            0.25,
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ItemsNotList",
+      "name": "Painted Pistol",
+      "items": "G17Gen3",
+      "materials": [
+        {
+          "material": "G17Gen3",
+          "base": "tex/skin_paint.f45t",
+          "normal": "tex/skin_n.f45t",
+          "color": [
+            1,
+            0.95,
+            0.9
+          ],
+          "normalScale": 0.8
+        },
+        {
+          "material": "G17Gen3_Mag",
+          "mode": "replace",
+          "base": "tex/skin_base.f45t",
+          "packed": "tex/skin_orm.f45t"
+        },
+        {
+          "material": "FootlongStandard_Metal_Black",
+          "color": [
+            0.2,
+            0.2,
+            0.25,
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ItemEmpty",
+      "name": "Painted Pistol",
+      "items": [
+        ""
+      ],
+      "materials": [
+        {
+          "material": "G17Gen3",
+          "base": "tex/skin_paint.f45t",
+          "normal": "tex/skin_n.f45t",
+          "color": [
+            1,
+            0.95,
+            0.9
+          ],
+          "normalScale": 0.8
+        },
+        {
+          "material": "G17Gen3_Mag",
+          "mode": "replace",
+          "base": "tex/skin_base.f45t",
+          "packed": "tex/skin_orm.f45t"
+        },
+        {
+          "material": "FootlongStandard_Metal_Black",
+          "color": [
+            0.2,
+            0.2,
+            0.25,
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ItemWithSpace",
+      "name": "Painted Pistol",
+      "items": [
+        "G17 Gen3"
+      ],
+      "materials": [
+        {
+          "material": "G17Gen3",
+          "base": "tex/skin_paint.f45t",
+          "normal": "tex/skin_n.f45t",
+          "color": [
+            1,
+            0.95,
+            0.9
+          ],
+          "normalScale": 0.8
+        },
+        {
+          "material": "G17Gen3_Mag",
+          "mode": "replace",
+          "base": "tex/skin_base.f45t",
+          "packed": "tex/skin_orm.f45t"
+        },
+        {
+          "material": "FootlongStandard_Metal_Black",
+          "color": [
+            0.2,
+            0.2,
+            0.25,
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ItemNumber",
+      "name": "Painted Pistol",
+      "items": [
+        "G17Gen3",
+        5
+      ],
+      "materials": [
+        {
+          "material": "G17Gen3",
+          "base": "tex/skin_paint.f45t",
+          "normal": "tex/skin_n.f45t",
+          "color": [
+            1,
+            0.95,
+            0.9
+          ],
+          "normalScale": 0.8
+        },
+        {
+          "material": "G17Gen3_Mag",
+          "mode": "replace",
+          "base": "tex/skin_base.f45t",
+          "packed": "tex/skin_orm.f45t"
+        },
+        {
+          "material": "FootlongStandard_Metal_Black",
+          "color": [
+            0.2,
+            0.2,
+            0.25,
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ItemTwice",
+      "name": "Painted Pistol",
+      "items": [
+        "G17Gen3",
+        "G17Gen3"
+      ],
+      "materials": [
+        {
+          "material": "G17Gen3",
+          "base": "tex/skin_paint.f45t",
+          "normal": "tex/skin_n.f45t",
+          "color": [
+            1,
+            0.95,
+            0.9
+          ],
+          "normalScale": 0.8
+        },
+        {
+          "material": "G17Gen3_Mag",
+          "mode": "replace",
+          "base": "tex/skin_base.f45t",
+          "packed": "tex/skin_orm.f45t"
+        },
+        {
+          "material": "FootlongStandard_Metal_Black",
+          "color": [
+            0.2,
+            0.2,
+            0.25,
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "id": "NoMaterials",
+      "name": "Painted Pistol",
+      "items": [
+        "G17Gen3",
+        "extref://footlong.base/G22Gen3"
+      ]
+    },
+    {
+      "id": "MaterialsEmpty",
+      "name": "Painted Pistol",
+      "items": [
+        "G17Gen3",
+        "extref://footlong.base/G22Gen3"
+      ],
+      "materials": []
+    },
+    {
+      "id": "EntryNotObject",
+      "name": "Painted Pistol",
+      "items": [
+        "G17Gen3",
+        "extref://footlong.base/G22Gen3"
+      ],
+      "materials": [
+        "G17Gen3"
+      ]
+    },
+    {
+      "id": "NoMaterialName",
+      "name": "Painted Pistol",
+      "items": [
+        "G17Gen3",
+        "extref://footlong.base/G22Gen3"
+      ],
+      "materials": [
+        {
+          "base": "tex/skin_paint.f45t",
+          "normal": "tex/skin_n.f45t",
+          "color": [
+            1,
+            0.95,
+            0.9
+          ],
+          "normalScale": 0.8
+        },
+        {
+          "material": "G17Gen3_Mag",
+          "mode": "replace",
+          "base": "tex/skin_base.f45t",
+          "packed": "tex/skin_orm.f45t"
+        },
+        {
+          "material": "FootlongStandard_Metal_Black",
+          "color": [
+            0.2,
+            0.2,
+            0.25,
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "id": "MaterialTwice",
+      "name": "Painted Pistol",
+      "items": [
+        "G17Gen3",
+        "extref://footlong.base/G22Gen3"
+      ],
+      "materials": [
+        {
+          "material": "A",
+          "color": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "material": "A",
+          "color": [
+            1,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "NothingGiven",
+      "name": "Painted Pistol",
+      "items": [
+        "G17Gen3",
+        "extref://footlong.base/G22Gen3"
+      ],
+      "materials": [
+        {
+          "material": "A",
+          "mode": "replace"
+        }
+      ]
+    },
+    {
+      "id": "BadMode",
+      "name": "Painted Pistol",
+      "items": [
+        "G17Gen3",
+        "extref://footlong.base/G22Gen3"
+      ],
+      "materials": [
+        {
+          "material": "G17Gen3",
+          "base": "tex/skin_paint.f45t",
+          "normal": "tex/skin_n.f45t",
+          "color": [
+            1,
+            0.95,
+            0.9
+          ],
+          "normalScale": 0.8,
+          "mode": "multiply"
+        },
+        {
+          "material": "G17Gen3_Mag",
+          "mode": "replace",
+          "base": "tex/skin_base.f45t",
+          "packed": "tex/skin_orm.f45t"
+        },
+        {
+          "material": "FootlongStandard_Metal_Black",
+          "color": [
+            0.2,
+            0.2,
+            0.25,
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "id": "BasePng",
+      "name": "Painted Pistol",
+      "items": [
+        "G17Gen3",
+        "extref://footlong.base/G22Gen3"
+      ],
+      "materials": [
+        {
+          "material": "G17Gen3",
+          "base": "tex/paint.png",
+          "normal": "tex/skin_n.f45t",
+          "color": [
+            1,
+            0.95,
+            0.9
+          ],
+          "normalScale": 0.8
+        },
+        {
+          "material": "G17Gen3_Mag",
+          "mode": "replace",
+          "base": "tex/skin_base.f45t",
+          "packed": "tex/skin_orm.f45t"
+        },
+        {
+          "material": "FootlongStandard_Metal_Black",
+          "color": [
+            0.2,
+            0.2,
+            0.25,
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "id": "BaseOutside",
+      "name": "Painted Pistol",
+      "items": [
+        "G17Gen3",
+        "extref://footlong.base/G22Gen3"
+      ],
+      "materials": [
+        {
+          "material": "G17Gen3",
+          "base": "../paint.f45t",
+          "normal": "tex/skin_n.f45t",
+          "color": [
+            1,
+            0.95,
+            0.9
+          ],
+          "normalScale": 0.8
+        },
+        {
+          "material": "G17Gen3_Mag",
+          "mode": "replace",
+          "base": "tex/skin_base.f45t",
+          "packed": "tex/skin_orm.f45t"
+        },
+        {
+          "material": "FootlongStandard_Metal_Black",
+          "color": [
+            0.2,
+            0.2,
+            0.25,
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "id": "BaseMissing",
+      "name": "Painted Pistol",
+      "items": [
+        "G17Gen3",
+        "extref://footlong.base/G22Gen3"
+      ],
+      "materials": [
+        {
+          "material": "G17Gen3",
+          "base": "tex/none.f45t",
+          "normal": "tex/skin_n.f45t",
+          "color": [
+            1,
+            0.95,
+            0.9
+          ],
+          "normalScale": 0.8
+        },
+        {
+          "material": "G17Gen3_Mag",
+          "mode": "replace",
+          "base": "tex/skin_base.f45t",
+          "packed": "tex/skin_orm.f45t"
+        },
+        {
+          "material": "FootlongStandard_Metal_Black",
+          "color": [
+            0.2,
+            0.2,
+            0.25,
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "id": "NormalMissing",
+      "name": "Painted Pistol",
+      "items": [
+        "G17Gen3",
+        "extref://footlong.base/G22Gen3"
+      ],
+      "materials": [
+        {
+          "material": "G17Gen3",
+          "base": "tex/skin_paint.f45t",
+          "normal": "tex/none_n.f45t",
+          "color": [
+            1,
+            0.95,
+            0.9
+          ],
+          "normalScale": 0.8
+        },
+        {
+          "material": "G17Gen3_Mag",
+          "mode": "replace",
+          "base": "tex/skin_base.f45t",
+          "packed": "tex/skin_orm.f45t"
+        },
+        {
+          "material": "FootlongStandard_Metal_Black",
+          "color": [
+            0.2,
+            0.2,
+            0.25,
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ColorShort",
+      "name": "Painted Pistol",
+      "items": [
+        "G17Gen3",
+        "extref://footlong.base/G22Gen3"
+      ],
+      "materials": [
+        {
+          "material": "G17Gen3",
+          "base": "tex/skin_paint.f45t",
+          "normal": "tex/skin_n.f45t",
+          "color": [
+            1,
+            1
+          ],
+          "normalScale": 0.8
+        },
+        {
+          "material": "G17Gen3_Mag",
+          "mode": "replace",
+          "base": "tex/skin_base.f45t",
+          "packed": "tex/skin_orm.f45t"
+        },
+        {
+          "material": "FootlongStandard_Metal_Black",
+          "color": [
+            0.2,
+            0.2,
+            0.25,
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ColorOverOne",
+      "name": "Painted Pistol",
+      "items": [
+        "G17Gen3",
+        "extref://footlong.base/G22Gen3"
+      ],
+      "materials": [
+        {
+          "material": "G17Gen3",
+          "base": "tex/skin_paint.f45t",
+          "normal": "tex/skin_n.f45t",
+          "color": [
+            1,
+            2,
+            1
+          ],
+          "normalScale": 0.8
+        },
+        {
+          "material": "G17Gen3_Mag",
+          "mode": "replace",
+          "base": "tex/skin_base.f45t",
+          "packed": "tex/skin_orm.f45t"
+        },
+        {
+          "material": "FootlongStandard_Metal_Black",
+          "color": [
+            0.2,
+            0.2,
+            0.25,
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "id": "NormalScaleText",
+      "name": "Painted Pistol",
+      "items": [
+        "G17Gen3",
+        "extref://footlong.base/G22Gen3"
+      ],
+      "materials": [
+        {
+          "material": "G17Gen3",
+          "base": "tex/skin_paint.f45t",
+          "normal": "tex/skin_n.f45t",
+          "color": [
+            1,
+            0.95,
+            0.9
+          ],
+          "normalScale": "strong"
+        },
+        {
+          "material": "G17Gen3_Mag",
+          "mode": "replace",
+          "base": "tex/skin_base.f45t",
+          "packed": "tex/skin_orm.f45t"
+        },
+        {
+          "material": "FootlongStandard_Metal_Black",
+          "color": [
+            0.2,
+            0.2,
+            0.25,
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Bad Id",
+      "name": "x",
+      "items": [
+        "A"
+      ],
+      "materials": [
+        {
+          "material": "A",
+          "color": [
+            1,
+            1,
+            1
+          ]
+        }
+      ]
+    },
+    "NotAnObject",
+    {
+      "id": "FineSkin",
+      "name": "Painted Pistol",
+      "items": [
+        "G17Gen3",
+        "extref://footlong.base/G22Gen3"
+      ],
+      "materials": [
+        {
+          "material": "G17Gen3",
+          "base": "tex/skin_paint.f45t",
+          "normal": "tex/skin_n.f45t",
+          "color": [
+            1,
+            0.95,
+            0.9
+          ],
+          "normalScale": 0.8
+        },
+        {
+          "material": "G17Gen3_Mag",
+          "mode": "replace",
+          "base": "tex/skin_base.f45t",
+          "packed": "tex/skin_orm.f45t"
+        },
+        {
+          "material": "FootlongStandard_Metal_Black",
+          "color": [
+            0.2,
+            0.2,
+            0.25,
+            1
+          ]
+        }
+      ]
+    }
+  ]
+}

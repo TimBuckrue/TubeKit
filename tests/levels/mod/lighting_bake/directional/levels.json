@@ -1,0 +1,168 @@
+{
+  "format": "tubekit.levels",
+  "version": 2,
+  "minReader": 2,
+  "producer": "TubeKit for Unity 1.2.0",
+  "levels": [
+    {
+      "id": "BakeDirectional",
+      "name": "TubeKit Test Bake Directional",
+      "spawn": {
+        "pos": [0, 0, -4],
+        "rot": [0, 0, 0, 1]
+      },
+      "vendo": {
+        "pos": [-5, 0, -5],
+        "rot": [0, 0, 0, 1]
+      },
+      "drawDistance": 1000,
+      "sky": {
+        "color": [0.1, 0.1, 0.12]
+      },
+      "ambient": {
+        "color": [0.05, 0.05, 0.05],
+        "intensity": 1
+      },
+      "fog": {
+        "color": [0.75, 0.8, 0.85],
+        "density": 0
+      },
+      "surface": "Concrete_Solid",
+      "lighting": {
+        "reflections": [
+          {
+            "pos": [0, 1.5, 1],
+            "size": [12, 6, 12],
+            "center": [0, 1.5, -1],
+            "boxProjection": true
+          }
+        ],
+        "lightmaps": {
+          "mode": "directional",
+          "maps": [
+            {
+              "color": "light/BakeDirectional_lightmap0.f45t",
+              "dir": "light/BakeDirectional_direction0.f45t"
+            },
+            {
+              "color": "light/BakeDirectional_lightmap1.f45t",
+              "dir": "light/BakeDirectional_direction1.f45t"
+            }
+          ]
+        },
+        "probes": {
+          "file": "light/BakeDirectional_probes.bin",
+          "count": 75
+        }
+      },
+      "nodes": [
+        {
+          "name": "Floor",
+          "pos": [0, -0.5, 0],
+          "scale": [12, 1, 12],
+          "mesh": 0,
+          "materials": ["Bake white"],
+          "castShadows": true,
+          "colliders": [
+            {
+              "shape": "mesh",
+              "mesh": 0
+            }
+          ],
+          "lightmap": {
+            "index": 0,
+            "scaleOffset": [0.5819443, 0.5819435, -0.00032009487, -0.00032009184]
+          }
+        },
+        {
+          "name": "Back Wall",
+          "pos": [0, 3, 6.25],
+          "scale": [12, 6, 0.5],
+          "mesh": 0,
+          "materials": ["Bake white"],
+          "castShadows": true,
+          "colliders": [
+            {
+              "shape": "mesh",
+              "mesh": 0
+            }
+          ],
+          "lightmap": {
+            "index": 0,
+            "scaleOffset": [0.4025779, 0.40257737, 0.5824118, 0.004286807]
+          }
+        },
+        {
+          "name": "Left Wall",
+          "pos": [-6.25, 3, 0],
+          "scale": [0.5, 6, 12],
+          "mesh": 0,
+          "materials": ["Bake white"],
+          "castShadows": true,
+          "colliders": [
+            {
+              "shape": "mesh",
+              "mesh": 0
+            }
+          ],
+          "lightmap": {
+            "index": 1,
+            "scaleOffset": [0.8051558, 0.80515474, 0.0007611101, 0.0007611143]
+          }
+        },
+        {
+          "name": "Right Wall",
+          "pos": [6.25, 3, 0],
+          "scale": [0.5, 6, 12],
+          "mesh": 0,
+          "materials": ["Bake white"],
+          "castShadows": true,
+          "colliders": [
+            {
+              "shape": "mesh",
+              "mesh": 0
+            }
+          ],
+          "lightmap": {
+            "index": 0,
+            "scaleOffset": [0.4025779, 0.40257737, 0.20350556, 0.39100555]
+          }
+        },
+        {
+          "name": "Red Ball",
+          "pos": [-3, 1, 2],
+          "mesh": 1,
+          "materials": ["Bake ball white"],
+          "castShadows": true,
+          "colliders": [
+            {
+              "shape": "mesh",
+              "mesh": 1
+            }
+          ]
+        },
+        {
+          "name": "Blue Ball",
+          "pos": [3, 1, 2],
+          "mesh": 1,
+          "materials": ["Bake ball white"],
+          "castShadows": true,
+          "colliders": [
+            {
+              "shape": "mesh",
+              "mesh": 1
+            }
+          ]
+        },
+        {
+          "name": "Red Lamp",
+          "pos": [-3.5, 2, 4.5]
+        },
+        {
+          "name": "Blue Lamp",
+          "pos": [3.5, 2, 4.5]
+        }
+      ]
+    }
+  ]
+}

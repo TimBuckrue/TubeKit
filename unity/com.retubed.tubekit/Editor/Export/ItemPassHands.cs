@@ -143,10 +143,10 @@ namespace TubeKit.Unity.Editor
                     if (point.Length > 0)
                     {
                         var i = Error("The hand shapes on " + who + " name the grab point " + point + ". On a " + KindLabel
-                                      + ", hand shapes are for the TubeKit Grab Point on their own GameObject. Clear Grab Point.", c);
+                                      + ", hand shapes are for the TubeKit Grab Point on their own GameObject. Clear Grip.", c);
                         var target = c;
-                        i.FixLabel = "Clear Grab Point";
-                        i.Fix = () => ExportFix.Change("Clear hand shapes grab point", target, () => target.grabPoint = "");
+                        i.FixLabel = "Clear Grip";
+                        i.Fix = () => ExportFix.Change("Clear Grip", target, () => target.grabPoint = "");
                         continue;
                     }
                     var gp = c.GetComponent<TubeKitGrabPoint>();
@@ -172,7 +172,7 @@ namespace TubeKit.Unity.Editor
                     if (point.Length == 0)
                     {
                         Error("The hand shapes on " + who + " name no grab point. On a " + KindLabel
-                              + ", set Grab Point to the template's grab point by its object name, such as _MainGrip, its path, or (root).", c);
+                              + ", set Grip to the template's grab point by its object name, such as _MainGrip, its path, or (root).", c);
                         continue;
                     }
                     pointName = point;
@@ -188,6 +188,7 @@ namespace TubeKit.Unity.Editor
 
                 // the template's grab point and its blend IDs, from the hand sheet
                 List<string> blendIds = null;
+                string others = null;        // another grab point of the template that has every pose these hand shapes hold
                 if (template && templateSheet != null)
                 {
                     var found = HandShapeModel.SheetPoints(templateSheet, pointName);
@@ -197,18 +198,72 @@ namespace TubeKit.Unity.Editor
                         Warn("The template " + templateSheet.Id + " has no grab point " + pointName + ", so the game skips the hand shapes on " + who + "."
                              + (names.Count > 0 ? " Its grab points: " + HandShapeModel.Words(names) + "." : " It has no grab points."), c);
                     }
-                    else blendIds = HandShapeModel.BlendIds(found);
+                    else
+                    {
+                        blendIds = HandShapeModel.BlendIds(found);
+                        others = OtherPointOf(c, templateSheet, pointName, blendIds);
+                    }
                 }
                 else if (!template && copied != null) blendIds = HandShapeModel.BlendIds(new[] { copied });
 
-                HandComponent(c, who, pointName, blendIds);
+                HandComponent(c, who, pointName, blendIds, others);
             }
         }
 
+        /// <summary>
+        /// When these hand shapes hold poses their grab point does not have, and another grab point of the template has
+        /// every one of them, that grab point: the hand shapes were pointed elsewhere with their poses still on them.
+        /// The template's main grip first. Null otherwise.
+        /// </summary>
+        static string OtherPointOf(TubeKitHandShapes c, HandItemSheet sheet, string pointName, List<string> blendIds)
+        {
+            if (c.shapes == null || sheet == null || blendIds == null) return null;
+            var held = new List<string>();
+            foreach (var s in c.shapes)
+            {
+                string id = s != null ? (s.shape ?? "").Trim() : "";
+                if (id.Length > 0 && id != HandShape.Main && HandShapeModel.IsShapeId(id) && !held.Contains(id)) held.Add(id);
+            }
+            if (held.Count == 0 || held.TrueForAll(blendIds.Contains)) return null;
+            string first = null;
+            foreach (var name in HandShapeModel.SheetPointNames(sheet))
+            {
+                if (name == pointName) continue;
+                var points = HandShapeModel.SheetPoints(sheet, name);
+                var ids = HandShapeModel.BlendIds(points);
+                if (!held.TrueForAll(ids.Contains)) continue;
+                if (points.Exists(p => p.MainGrip)) return name;
+                if (first == null) first = name;
+            }
+            return first;
+        }
+
         /// <summary>One component's shapes: checked, cleaned, and added to Pkg.HandShapes.</summary>
-        void HandComponent(TubeKitHandShapes c, string who, string pointName, List<string> blendIds)
+        void HandComponent(TubeKitHandShapes c, string who, string pointName, List<string> blendIds, string others = null)
         {
             if (c.shapes == null) return;
+            if (others != null)
+            {
+                // one line for all of them, with the way back, in place of one line for each pose
+                var missing = new List<string>();
+                foreach (var s in c.shapes)
+                {
+                    string sid = s != null ? (s.shape ?? "").Trim() : "";
+                    if (sid.Length > 0 && sid != HandShape.Main && !blendIds.Contains(sid) && !missing.Contains(sid)) missing.Add(sid);
+                }
+                bool taken = false;
+                foreach (var h in Root.GetComponentsInChildren<TubeKitHandShapes>(true))
+                    if (h != c && (h.grabPoint ?? "").Trim() == others) taken = true;
+                var w = Warn("The hand shapes on " + who + " hold poses of " + others + ", and their Grip is " + pointName + ", which has no "
+                             + HandMenus.Few(missing) + ". The game skips those. Set Grip back to " + others + ", and press "
+                             + HandMenus.AnotherLabel + " for " + pointName + ".", c);
+                if (!taken)
+                {
+                    string back = others;
+                    w.FixLabel = "Set Grip to " + back;
+                    w.Fix = () => ExportFix.Change("Set Grip", c, () => c.grabPoint = back);
+                }
+            }
             var seen = new HashSet<string>(StringComparer.Ordinal);
             for (int k = 0; k < c.shapes.Count; k++)
             {
@@ -238,7 +293,7 @@ namespace TubeKit.Unity.Editor
                 var clean = HandShapeModel.Clean(new PkgHandShape { GrabPoint = pointName, Shape = id, Left = left, Right = right });
                 if (clean == null) continue;
 
-                if (blendIds != null && id != HandShape.Main && !blendIds.Contains(id))
+                if (others == null && blendIds != null && id != HandShape.Main && !blendIds.Contains(id))
                     Warn("The grab point " + pointName + " has no state " + id + ", so the game skips " + what + "."
                          + (blendIds.Count > 0 ? " Its states: " + HandShapeModel.Words(blendIds) + "." : " It has no states."), c);
 

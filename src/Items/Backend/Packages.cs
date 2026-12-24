@@ -120,6 +120,16 @@ namespace TubeKit.Backend
             foreach (var it in doc.Items)
                 if (it.Gloves != null)
                     foreach (var f in new[] { it.Gloves.Base, it.Gloves.Normal, it.Gloves.Packed }) if (f != null && !names.Contains(f)) names.Add(f);
+            foreach (var s in doc.Skins)
+                foreach (var m in s.Materials)
+                    foreach (var f in new[] { m.Base, m.Normal, m.Packed }) if (f != null && !names.Contains(f)) names.Add(f);
+            foreach (var kv in doc.SkippedSkins) pkg.SkippedSkinMap[kv.Key] = kv.Value;
+            foreach (var s in doc.Skins)
+            {
+                var ms = new List<string>();
+                foreach (var m in s.Materials) ms.Add(m.Material);
+                pkg.SkinList.Add(new PackageSkin(s.Id, s.Name, s.Items, ms));
+            }
             st.Files = Task.Run(() =>
             {
                 var d = new Dictionary<string, byte[]>(StringComparer.Ordinal);
@@ -139,13 +149,17 @@ namespace TubeKit.Backend
             }
             foreach (var pi in pkg.ItemList)
                 if (pi.Data.Vendo != null) pi.Vendo = VendoDefinition(mod, st, pi);
+            // skins on the game's items: put on when the game's content is up (SkinRegistry)
+            for (int i = 0; i < doc.Skins.Count; i++) SkinRegistry.Add(mod, st, doc.Skins[i], pkg.SkinList[i]);
             lock (all) all.Add(st);
             // one line, then one per skip and warning
             string from = doc.Producer.Length > 0 ? ", written by " + doc.Producer : "";
-            mod.Log.Info($"Item package {Path.GetFileName(full)}: {pkg.ItemList.Count} item(s) read, {doc.Skipped.Count} skipped (format {doc.Version}{from}).");
+            string skins = doc.Skins.Count + doc.SkippedSkins.Count > 0 ? $", {doc.Skins.Count} skin(s) read, {doc.SkippedSkins.Count} skipped" : "";
+            mod.Log.Info($"Item package {Path.GetFileName(full)}: {pkg.ItemList.Count} item(s) read, {doc.Skipped.Count} skipped{skins} (format {doc.Version}{from}).");
             if (doc.Version > PackageReader.ReaderVersion)
                 mod.Log.Info($"Item package {Path.GetFileName(full)} is item package format {doc.Version}. This TubeKit reads format {PackageReader.ReaderVersion}, so it skips kinds it does not know and ignores fields it does not know.");
             foreach (var kv in doc.Skipped) mod.Log.Warning($"Item package {Path.GetFileName(full)}: item {kv.Key} skipped: {kv.Value}");
+            foreach (var kv in doc.SkippedSkins) mod.Log.Warning($"Item package {Path.GetFileName(full)}: skin {kv.Key} skipped: {kv.Value}");
             foreach (var w in doc.Warnings) mod.Log.Warning($"Item package {Path.GetFileName(full)}: {w}");
             if (doc.Source.Length > 0) mod.Log.Verbose($"Item package {Path.GetFileName(full)}: converted from {doc.Source}");
             return pkg;
@@ -197,7 +211,10 @@ namespace TubeKit.Backend
             catch (Exception e) { return NoSpec(pi, what, "its files could not be read (" + (e.InnerException ?? e).Message + ")"); }
             try
             {
+                long t0 = System.Diagnostics.Stopwatch.GetTimestamp();
                 var spec = Make(mod, st, cache, pi.Data, files);
+                // once per item and scene: its meshes, materials, and textures. The VendO pictures drawn ahead of time pay it
+                KitLog.Detail($"items: the spec of {pi.Id} made for scene {scene.name} in {(System.Diagnostics.Stopwatch.GetTimestamp() - t0) * 1000.0 / System.Diagnostics.Stopwatch.Frequency:F1} ms");
                 cache.Specs[pi.Id] = spec;
                 pi.Why = null;
                 return spec;
@@ -253,6 +270,7 @@ namespace TubeKit.Backend
                     for (int k = 0; k < mats.Length; k++) mats[k] = MaterialOf(mod, st, cache, doc.Material(n.Materials[k]), files);
                     node.Materials = mats;
                 }
+                else if (n.GamePart != null) node.GamePart = GameParts.Resolve(mod, it, n);
                 if (n.Light != null)
                 {
                     var l = n.Light;
@@ -440,7 +458,10 @@ namespace TubeKit.Backend
                 Emission = new Color(m.Emission[0], m.Emission[1], m.Emission[2], 1f),
                 Cutout = m.Cutout,
                 TwoSided = m.TwoSided,
-                Blend = m.Blend == "additive" ? MaterialBlend.Additive : m.Blend == "transparent" ? MaterialBlend.Transparent : MaterialBlend.Opaque,
+                Blend = GameMaterials.BlendOf(m),
+                VertexColors = m.VertexColors,
+                DecalOrder = m.Decal,
+                Particle = m.Particle,
                 Tiling = new Vector2(m.Tiling[0], m.Tiling[1]),
                 Offset = new Vector2(m.Offset[0], m.Offset[1]),
             };
@@ -568,6 +589,28 @@ namespace TubeKit.Backend
             return outp;
         }
 
+        /// <summary>
+        /// a new texture of the package's file, the caller's to keep and destroy (a skin's maps, SkinApply), or null with
+        /// the reason. linear: the file's header says it is a linear map. fatal: the reason will not go away. Main thread
+        /// </summary>
+        internal static Texture2D LooseTexture(PackageState st, string path, int wait, out bool linear, out string why, out bool fatal)
+        {
+            why = null;
+            fatal = false;
+            linear = false;
+            if (st == null || st.Doc == null || st.Files == null) { why = "the package was not read"; fatal = true; return null; }
+            if (!st.Files.IsCompleted && wait > 0) { try { st.Files.Wait(wait); } catch (Exception) { } }
+            if (!st.Files.IsCompleted) { why = "its files are still being read"; return null; }
+            Dictionary<string, byte[]> files;
+            try { files = st.Files.Result; }
+            catch (Exception e) { why = "its files could not be read (" + (e.InnerException ?? e).Message + ")"; fatal = true; return null; }
+            if (!files.TryGetValue(path, out var bytes) || bytes == null) { why = "the texture " + path + " is missing"; fatal = true; return null; }
+            if (bytes.Length >= 8) linear = (bytes[6] & 1) != 0;
+            var tex = st.Mod.Import.Texture(bytes, Path.GetFileNameWithoutExtension(path));
+            if (tex == null) { why = "the texture " + path + " could not be read"; fatal = true; return null; }
+            return tex;
+        }
+
         /// <summary>the node's transform in the item's frame: its own and its parents'</summary>
         static Matrix4x4 NodeMatrix(PkgItem it, PkgNode n)
         {
@@ -647,7 +690,7 @@ namespace TubeKit.Backend
             VendoIcon icon;
             if (v.Icon != null && !v.IconMissing) icon = VendoIcon.FromFile(FullPath(st.Folder, v.Icon));
             else if (template)
-                icon = VendoIcon.Drawn(() => TemplateBuild.Picture(TemplateDefs.Of(pi)),
+                icon = VendoIcon.Drawn(r => TemplateBuild.Picture(TemplateDefs.Of(pi), r),
                     new DrawnIconOptions { View = pi.Kind == ItemKind.FirearmFromTemplate ? IconView.Side : IconView.ThreeQuarter });
             else
             {

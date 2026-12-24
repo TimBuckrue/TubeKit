@@ -2,7 +2,7 @@
  "format": "tubekit.items",
  "version": 2,
  "minReader": 2,
- "producer": "tubekit_py 1.1.1",
+ "producer": "tubekit_py 1.2.0",
  "source": "OldPistol",
  "definitions": [
   {
@@ -401,14 +401,14 @@
      "parent": "OldPistol",
      "pos": [
       0,
-      -0.03688,
-      0.00171
+      -0.03644,
+      -0.01305
      ],
      "rot": [
-      0.220987,
+      0.190809,
       0,
       0,
-      0.975277
+      0.981627
      ]
     },
     {

@@ -31,6 +31,7 @@ namespace TubeKit.Unity.Editor
             d.Each("sounds", a.Sounds, b.Sounds, d.Sound);
             d.Each("definitions", a.Definitions, b.Definitions, d.Definition);
             d.Each("items", a.Items, b.Items, d.Item);
+            d.Each("skins", a.Skins, b.Skins, d.Skin);
             return d.Out;
         }
 
@@ -137,6 +138,15 @@ namespace TubeKit.Unity.Editor
                 Text(p + ".blend", x.Blend, y.Blend);
                 Vec(p + ".tiling", x.Tiling, y.Tiling);
                 Vec(p + ".offset", x.Offset, y.Offset);
+                // format 9
+                Bool(p + ".lit", x.Lit, y.Lit);
+                Num(p + ".vertexColors", x.VertexColors, y.VertexColors);
+                IntOpt(p + ".decal", x.Decal, y.Decal);
+                if (Both(p + ".particle", x.Particle, y.Particle))
+                {
+                    Bool(p + ".particle.flipbookBlending", x.Particle.FlipbookBlending, y.Particle.FlipbookBlending);
+                    Vec(p + ".particle.cameraFade", x.Particle.CameraFade, y.Particle.CameraFade);
+                }
             }
 
             internal void Mesh(string p, PkgMesh x, PkgMesh y)
@@ -249,6 +259,26 @@ namespace TubeKit.Unity.Editor
                 if (Both(p, x, y)) Strings(p, x, y);
             }
 
+            /// <summary>format 8: a skin's ID, name, items, and materials</summary>
+            internal void Skin(string p, PkgSkin x, PkgSkin y)
+            {
+                Text(p + ".id", x.Id, y.Id);
+                Text(p + ".name", x.Name, y.Name);
+                Strings(p + ".items", x.Items, y.Items);
+                Each(p + ".materials", x.Materials, y.Materials, SkinMaterial);
+            }
+
+            void SkinMaterial(string p, PkgSkinMaterial x, PkgSkinMaterial y)
+            {
+                Text(p + ".material", x.Material, y.Material);
+                Text(p + ".mode", x.Mode, y.Mode);
+                Text(p + ".base", x.Base, y.Base);
+                Text(p + ".normal", x.Normal, y.Normal);
+                Text(p + ".packed", x.Packed, y.Packed);
+                Vec(p + ".color", x.Color, y.Color);
+                NumOpt(p + ".normalScale", x.NormalScale, y.NormalScale);
+            }
+
             /// <summary>format 7: a glove's template and material</summary>
             void Gloves(string p, PkgGloves x, PkgGloves y)
             {
@@ -307,6 +337,7 @@ namespace TubeKit.Unity.Editor
                     Vec(q + ".top.pos", x.Stack.TopPos, y.Stack.TopPos);
                     Vec(q + ".top.rot", x.Stack.TopRot, y.Stack.TopRot);
                     Vec(q + ".topSteps", x.Stack.TopSteps, y.Stack.TopSteps);
+                    NumOpt(q + ".lean", x.Stack.Lean, y.Stack.Lean);
                 }
                 Text(p + ".colliders", x.Colliders, y.Colliders);
                 Bool(p + ".inLoot", x.InLoot, y.InLoot);
@@ -343,6 +374,15 @@ namespace TubeKit.Unity.Editor
                 Bool(p + ".keepTags", x.KeepTags, y.KeepTags);
                 NamesOpt(p + ".calibers", x.Calibers, y.Calibers);
                 NamesOpt(p + ".fits", x.Fits, y.Fits);
+                NamesOpt(p + ".muzzleMounts", x.MuzzleMounts, y.MuzzleMounts);
+                NumOpt(p + ".muzzleThreadLength", x.MuzzleThreadLength, y.MuzzleThreadLength);
+                foreach (var c in PackageReader.HandControls)
+                {
+                    string a = null, b = null;
+                    if (x.Hands != null) x.Hands.TryGetValue(c, out a);
+                    if (y.Hands != null) y.Hands.TryGetValue(c, out b);
+                    Text(p + ".hands." + c, a, b);
+                }
             }
 
             void Part(string p, PkgPart x, PkgPart y)
@@ -351,6 +391,12 @@ namespace TubeKit.Unity.Editor
                 Text(p + ".role", x.Role, y.Role);
                 Text(p + ".node", x.Node, y.Node);
                 Bool(p + ".pivot", x.Pivot, y.Pivot);
+                if (Both(p + ".motion", x.Motion, y.Motion))
+                {
+                    Text(p + ".motion.type", x.Motion.Type, y.Motion.Type);
+                    Text(p + ".motion.axis", x.Motion.Axis, y.Motion.Axis);
+                    Vec(p + ".motion.at", x.Motion.At, y.Motion.At);
+                }
             }
 
             void Node(string p, PkgNode x, PkgNode y)
@@ -362,6 +408,17 @@ namespace TubeKit.Unity.Editor
                 Vec(p + ".scale", x.Scale, y.Scale);
                 IntOpt(p + ".mesh", x.Mesh, y.Mesh);
                 Text(p + ".primitive", x.Primitive, y.Primitive);
+                if (Both(p + ".gamePart", x.GamePart, y.GamePart))
+                {
+                    Text(p + ".gamePart.item", x.GamePart.Item, y.GamePart.Item);
+                    Text(p + ".gamePart.part", x.GamePart.Part, y.GamePart.Part);
+                    Bool(p + ".gamePart.colliders", x.GamePart.Colliders, y.GamePart.Colliders);
+                }
+                if (Both(p + ".mountCover", x.MountCover, y.MountCover))
+                {
+                    Text(p + ".mountCover.mount", x.MountCover.Mount, y.MountCover.Mount);
+                    Text(p + ".mountCover.whileMounted", x.MountCover.WhileMounted, y.MountCover.WhileMounted);
+                }
                 Strings(p + ".materials", x.Materials, y.Materials);
                 Bool(p + ".castShadows", x.CastShadows, y.CastShadows);
                 Each(p + ".colliders", x.Colliders, y.Colliders, Collider);

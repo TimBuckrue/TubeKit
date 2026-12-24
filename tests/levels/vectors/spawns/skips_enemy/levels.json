@@ -1,0 +1,1359 @@
+{
+ "format": "tubekit.levels",
+ "version": 2,
+ "producer": "make_vectors",
+ "levels": [
+  {
+   "id": "Good",
+   "name": "Level Good",
+   "spawn": {
+    "pos": [
+     0,
+     0,
+     0
+    ]
+   },
+   "nodes": [
+    {
+     "name": "Floor",
+     "primitive": "cube",
+     "materials": [
+      "Gray"
+     ],
+     "pos": [
+      0,
+      -0.5,
+      0
+     ],
+     "scale": [
+      20,
+      1,
+      20
+     ],
+     "colliders": [
+      {
+       "shape": "box",
+       "size": [
+        1,
+        1,
+        1
+       ]
+      }
+     ]
+    }
+   ],
+   "spawns": [
+    {
+     "kind": "enemy",
+     "id": "extref://footlong.base/SosigProfile/SProfile_Greydog_Basic_Melee",
+     "pos": [
+      0,
+      0,
+      5
+     ]
+    }
+   ]
+  },
+  {
+   "id": "NoId",
+   "name": "Level NoId",
+   "spawn": {
+    "pos": [
+     0,
+     0,
+     0
+    ]
+   },
+   "nodes": [
+    {
+     "name": "Floor",
+     "primitive": "cube",
+     "materials": [
+      "Gray"
+     ],
+     "pos": [
+      0,
+      -0.5,
+      0
+     ],
+     "scale": [
+      20,
+      1,
+      20
+     ],
+     "colliders": [
+      {
+       "shape": "box",
+       "size": [
+        1,
+        1,
+        1
+       ]
+      }
+     ]
+    }
+   ],
+   "spawns": [
+    {
+     "kind": "enemy",
+     "pos": [
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ShortId",
+   "name": "Level ShortId",
+   "spawn": {
+    "pos": [
+     0,
+     0,
+     0
+    ]
+   },
+   "nodes": [
+    {
+     "name": "Floor",
+     "primitive": "cube",
+     "materials": [
+      "Gray"
+     ],
+     "pos": [
+      0,
+      -0.5,
+      0
+     ],
+     "scale": [
+      20,
+      1,
+      20
+     ],
+     "colliders": [
+      {
+       "shape": "box",
+       "size": [
+        1,
+        1,
+        1
+       ]
+      }
+     ]
+    }
+   ],
+   "spawns": [
+    {
+     "kind": "enemy",
+     "id": "SProfile_Greydog_Basic_Melee",
+     "pos": [
+      0,
+      0,
+      5
+     ]
+    }
+   ]
+  },
+  {
+   "id": "TeamBad",
+   "name": "Level TeamBad",
+   "spawn": {
+    "pos": [
+     0,
+     0,
+     0
+    ]
+   },
+   "nodes": [
+    {
+     "name": "Floor",
+     "primitive": "cube",
+     "materials": [
+      "Gray"
+     ],
+     "pos": [
+      0,
+      -0.5,
+      0
+     ],
+     "scale": [
+      20,
+      1,
+      20
+     ],
+     "colliders": [
+      {
+       "shape": "box",
+       "size": [
+        1,
+        1,
+        1
+       ]
+      }
+     ]
+    }
+   ],
+   "spawns": [
+    {
+     "kind": "enemy",
+     "id": "extref://footlong.base/SosigProfile/SProfile_Greydog_Basic_Melee",
+     "pos": [
+      0,
+      0,
+      5
+     ],
+     "team": "neutral"
+    }
+   ]
+  },
+  {
+   "id": "BehaviorBad",
+   "name": "Level BehaviorBad",
+   "spawn": {
+    "pos": [
+     0,
+     0,
+     0
+    ]
+   },
+   "nodes": [
+    {
+     "name": "Floor",
+     "primitive": "cube",
+     "materials": [
+      "Gray"
+     ],
+     "pos": [
+      0,
+      -0.5,
+      0
+     ],
+     "scale": [
+      20,
+      1,
+      20
+     ],
+     "colliders": [
+      {
+       "shape": "box",
+       "size": [
+        1,
+        1,
+        1
+       ]
+      }
+     ]
+    }
+   ],
+   "spawns": [
+    {
+     "kind": "enemy",
+     "id": "extref://footlong.base/SosigProfile/SProfile_Greydog_Basic_Melee",
+     "pos": [
+      0,
+      0,
+      5
+     ],
+     "behavior": "assault"
+    }
+   ]
+  },
+  {
+   "id": "CountZero",
+   "name": "Level CountZero",
+   "spawn": {
+    "pos": [
+     0,
+     0,
+     0
+    ]
+   },
+   "nodes": [
+    {
+     "name": "Floor",
+     "primitive": "cube",
+     "materials": [
+      "Gray"
+     ],
+     "pos": [
+      0,
+      -0.5,
+      0
+     ],
+     "scale": [
+      20,
+      1,
+      20
+     ],
+     "colliders": [
+      {
+       "shape": "box",
+       "size": [
+        1,
+        1,
+        1
+       ]
+      }
+     ]
+    }
+   ],
+   "spawns": [
+    {
+     "kind": "enemy",
+     "id": "extref://footlong.base/SosigProfile/SProfile_Greydog_Basic_Melee",
+     "pos": [
+      0,
+      0,
+      5
+     ],
+     "count": 0
+    }
+   ]
+  },
+  {
+   "id": "CountNine",
+   "name": "Level CountNine",
+   "spawn": {
+    "pos": [
+     0,
+     0,
+     0
+    ]
+   },
+   "nodes": [
+    {
+     "name": "Floor",
+     "primitive": "cube",
+     "materials": [
+      "Gray"
+     ],
+     "pos": [
+      0,
+      -0.5,
+      0
+     ],
+     "scale": [
+      20,
+      1,
+      20
+     ],
+     "colliders": [
+      {
+       "shape": "box",
+       "size": [
+        1,
+        1,
+        1
+       ]
+      }
+     ]
+    }
+   ],
+   "spawns": [
+    {
+     "kind": "enemy",
+     "id": "extref://footlong.base/SosigProfile/SProfile_Greydog_Basic_Melee",
+     "pos": [
+      0,
+      0,
+      5
+     ],
+     "count": 9
+    }
+   ]
+  },
+  {
+   "id": "CountHalf",
+   "name": "Level CountHalf",
+   "spawn": {
+    "pos": [
+     0,
+     0,
+     0
+    ]
+   },
+   "nodes": [
+    {
+     "name": "Floor",
+     "primitive": "cube",
+     "materials": [
+      "Gray"
+     ],
+     "pos": [
+      0,
+      -0.5,
+      0
+     ],
+     "scale": [
+      20,
+      1,
+      20
+     ],
+     "colliders": [
+      {
+       "shape": "box",
+       "size": [
+        1,
+        1,
+        1
+       ]
+      }
+     ]
+    }
+   ],
+   "spawns": [
+    {
+     "kind": "enemy",
+     "id": "extref://footlong.base/SosigProfile/SProfile_Greydog_Basic_Melee",
+     "pos": [
+      0,
+      0,
+      5
+     ],
+     "count": 1.5
+    }
+   ]
+  },
+  {
+   "id": "RadiusSmall",
+   "name": "Level RadiusSmall",
+   "spawn": {
+    "pos": [
+     0,
+     0,
+     0
+    ]
+   },
+   "nodes": [
+    {
+     "name": "Floor",
+     "primitive": "cube",
+     "materials": [
+      "Gray"
+     ],
+     "pos": [
+      0,
+      -0.5,
+      0
+     ],
+     "scale": [
+      20,
+      1,
+      20
+     ],
+     "colliders": [
+      {
+       "shape": "box",
+       "size": [
+        1,
+        1,
+        1
+       ]
+      }
+     ]
+    }
+   ],
+   "spawns": [
+    {
+     "kind": "enemy",
+     "id": "extref://footlong.base/SosigProfile/SProfile_Greydog_Basic_Melee",
+     "pos": [
+      0,
+      0,
+      5
+     ],
+     "radius": 0.5
+    }
+   ]
+  },
+  {
+   "id": "RadiusBig",
+   "name": "Level RadiusBig",
+   "spawn": {
+    "pos": [
+     0,
+     0,
+     0
+    ]
+   },
+   "nodes": [
+    {
+     "name": "Floor",
+     "primitive": "cube",
+     "materials": [
+      "Gray"
+     ],
+     "pos": [
+      0,
+      -0.5,
+      0
+     ],
+     "scale": [
+      20,
+      1,
+      20
+     ],
+     "colliders": [
+      {
+       "shape": "box",
+       "size": [
+        1,
+        1,
+        1
+       ]
+      }
+     ]
+    }
+   ],
+   "spawns": [
+    {
+     "kind": "enemy",
+     "id": "extref://footlong.base/SosigProfile/SProfile_Greydog_Basic_Melee",
+     "pos": [
+      0,
+      0,
+      5
+     ],
+     "radius": 51
+    }
+   ]
+  },
+  {
+   "id": "LoopBad",
+   "name": "Level LoopBad",
+   "spawn": {
+    "pos": [
+     0,
+     0,
+     0
+    ]
+   },
+   "nodes": [
+    {
+     "name": "Floor",
+     "primitive": "cube",
+     "materials": [
+      "Gray"
+     ],
+     "pos": [
+      0,
+      -0.5,
+      0
+     ],
+     "scale": [
+      20,
+      1,
+      20
+     ],
+     "colliders": [
+      {
+       "shape": "box",
+       "size": [
+        1,
+        1,
+        1
+       ]
+      }
+     ]
+    }
+   ],
+   "spawns": [
+    {
+     "kind": "enemy",
+     "id": "extref://footlong.base/SosigProfile/SProfile_Greydog_Basic_Melee",
+     "pos": [
+      0,
+      0,
+      5
+     ],
+     "loop": "circle"
+    }
+   ]
+  },
+  {
+   "id": "PatrolNoPoints",
+   "name": "Level PatrolNoPoints",
+   "spawn": {
+    "pos": [
+     0,
+     0,
+     0
+    ]
+   },
+   "nodes": [
+    {
+     "name": "Floor",
+     "primitive": "cube",
+     "materials": [
+      "Gray"
+     ],
+     "pos": [
+      0,
+      -0.5,
+      0
+     ],
+     "scale": [
+      20,
+      1,
+      20
+     ],
+     "colliders": [
+      {
+       "shape": "box",
+       "size": [
+        1,
+        1,
+        1
+       ]
+      }
+     ]
+    }
+   ],
+   "spawns": [
+    {
+     "kind": "enemy",
+     "id": "extref://footlong.base/SosigProfile/SProfile_Greydog_Basic_Melee",
+     "pos": [
+      0,
+      0,
+      5
+     ],
+     "behavior": "patrol"
+    }
+   ]
+  },
+  {
+   "id": "PatrolOnePoint",
+   "name": "Level PatrolOnePoint",
+   "spawn": {
+    "pos": [
+     0,
+     0,
+     0
+    ]
+   },
+   "nodes": [
+    {
+     "name": "Floor",
+     "primitive": "cube",
+     "materials": [
+      "Gray"
+     ],
+     "pos": [
+      0,
+      -0.5,
+      0
+     ],
+     "scale": [
+      20,
+      1,
+      20
+     ],
+     "colliders": [
+      {
+       "shape": "box",
+       "size": [
+        1,
+        1,
+        1
+       ]
+      }
+     ]
+    }
+   ],
+   "spawns": [
+    {
+     "kind": "enemy",
+     "id": "extref://footlong.base/SosigProfile/SProfile_Greydog_Basic_Melee",
+     "pos": [
+      0,
+      0,
+      5
+     ],
+     "behavior": "patrol",
+     "points": [
+      [
+       0,
+       0,
+       0
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "PointBad",
+   "name": "Level PointBad",
+   "spawn": {
+    "pos": [
+     0,
+     0,
+     0
+    ]
+   },
+   "nodes": [
+    {
+     "name": "Floor",
+     "primitive": "cube",
+     "materials": [
+      "Gray"
+     ],
+     "pos": [
+      0,
+      -0.5,
+      0
+     ],
+     "scale": [
+      20,
+      1,
+      20
+     ],
+     "colliders": [
+      {
+       "shape": "box",
+       "size": [
+        1,
+        1,
+        1
+       ]
+      }
+     ]
+    }
+   ],
+   "spawns": [
+    {
+     "kind": "enemy",
+     "id": "extref://footlong.base/SosigProfile/SProfile_Greydog_Basic_Melee",
+     "pos": [
+      0,
+      0,
+      5
+     ],
+     "behavior": "patrol",
+     "points": [
+      [
+       0,
+       0,
+       0
+      ],
+      [
+       1,
+       0
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "PointsMany",
+   "name": "Level PointsMany",
+   "spawn": {
+    "pos": [
+     0,
+     0,
+     0
+    ]
+   },
+   "nodes": [
+    {
+     "name": "Floor",
+     "primitive": "cube",
+     "materials": [
+      "Gray"
+     ],
+     "pos": [
+      0,
+      -0.5,
+      0
+     ],
+     "scale": [
+      20,
+      1,
+      20
+     ],
+     "colliders": [
+      {
+       "shape": "box",
+       "size": [
+        1,
+        1,
+        1
+       ]
+      }
+     ]
+    }
+   ],
+   "spawns": [
+    {
+     "kind": "enemy",
+     "id": "extref://footlong.base/SosigProfile/SProfile_Greydog_Basic_Melee",
+     "pos": [
+      0,
+      0,
+      5
+     ],
+     "behavior": "patrol",
+     "points": [
+      [
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       1
+      ],
+      [
+       0,
+       0,
+       2
+      ],
+      [
+       0,
+       0,
+       3
+      ],
+      [
+       0,
+       0,
+       4
+      ],
+      [
+       0,
+       0,
+       5
+      ],
+      [
+       0,
+       0,
+       6
+      ],
+      [
+       0,
+       0,
+       7
+      ],
+      [
+       0,
+       0,
+       8
+      ],
+      [
+       0,
+       0,
+       9
+      ],
+      [
+       0,
+       0,
+       10
+      ],
+      [
+       0,
+       0,
+       11
+      ],
+      [
+       0,
+       0,
+       12
+      ],
+      [
+       0,
+       0,
+       13
+      ],
+      [
+       0,
+       0,
+       14
+      ],
+      [
+       0,
+       0,
+       15
+      ],
+      [
+       0,
+       0,
+       16
+      ],
+      [
+       0,
+       0,
+       17
+      ],
+      [
+       0,
+       0,
+       18
+      ],
+      [
+       0,
+       0,
+       19
+      ],
+      [
+       0,
+       0,
+       20
+      ],
+      [
+       0,
+       0,
+       21
+      ],
+      [
+       0,
+       0,
+       22
+      ],
+      [
+       0,
+       0,
+       23
+      ],
+      [
+       0,
+       0,
+       24
+      ],
+      [
+       0,
+       0,
+       25
+      ],
+      [
+       0,
+       0,
+       26
+      ],
+      [
+       0,
+       0,
+       27
+      ],
+      [
+       0,
+       0,
+       28
+      ],
+      [
+       0,
+       0,
+       29
+      ],
+      [
+       0,
+       0,
+       30
+      ],
+      [
+       0,
+       0,
+       31
+      ],
+      [
+       0,
+       0,
+       32
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "RespawnSmall",
+   "name": "Level RespawnSmall",
+   "spawn": {
+    "pos": [
+     0,
+     0,
+     0
+    ]
+   },
+   "nodes": [
+    {
+     "name": "Floor",
+     "primitive": "cube",
+     "materials": [
+      "Gray"
+     ],
+     "pos": [
+      0,
+      -0.5,
+      0
+     ],
+     "scale": [
+      20,
+      1,
+      20
+     ],
+     "colliders": [
+      {
+       "shape": "box",
+       "size": [
+        1,
+        1,
+        1
+       ]
+      }
+     ]
+    }
+   ],
+   "spawns": [
+    {
+     "kind": "enemy",
+     "id": "extref://footlong.base/SosigProfile/SProfile_Greydog_Basic_Melee",
+     "pos": [
+      0,
+      0,
+      5
+     ],
+     "respawn": 2
+    }
+   ]
+  },
+  {
+   "id": "RespawnBig",
+   "name": "Level RespawnBig",
+   "spawn": {
+    "pos": [
+     0,
+     0,
+     0
+    ]
+   },
+   "nodes": [
+    {
+     "name": "Floor",
+     "primitive": "cube",
+     "materials": [
+      "Gray"
+     ],
+     "pos": [
+      0,
+      -0.5,
+      0
+     ],
+     "scale": [
+      20,
+      1,
+      20
+     ],
+     "colliders": [
+      {
+       "shape": "box",
+       "size": [
+        1,
+        1,
+        1
+       ]
+      }
+     ]
+    }
+   ],
+   "spawns": [
+    {
+     "kind": "enemy",
+     "id": "extref://footlong.base/SosigProfile/SProfile_Greydog_Basic_Melee",
+     "pos": [
+      0,
+      0,
+      5
+     ],
+     "respawn": 4000
+    }
+   ]
+  },
+  {
+   "id": "RespawnNegative",
+   "name": "Level RespawnNegative",
+   "spawn": {
+    "pos": [
+     0,
+     0,
+     0
+    ]
+   },
+   "nodes": [
+    {
+     "name": "Floor",
+     "primitive": "cube",
+     "materials": [
+      "Gray"
+     ],
+     "pos": [
+      0,
+      -0.5,
+      0
+     ],
+     "scale": [
+      20,
+      1,
+      20
+     ],
+     "colliders": [
+      {
+       "shape": "box",
+       "size": [
+        1,
+        1,
+        1
+       ]
+      }
+     ]
+    }
+   ],
+   "spawns": [
+    {
+     "kind": "enemy",
+     "id": "extref://footlong.base/SosigProfile/SProfile_Greydog_Basic_Melee",
+     "pos": [
+      0,
+      0,
+      5
+     ],
+     "respawn": -1
+    }
+   ]
+  },
+  {
+   "id": "NeutralText",
+   "name": "Level NeutralText",
+   "spawn": {
+    "pos": [
+     0,
+     0,
+     0
+    ]
+   },
+   "nodes": [
+    {
+     "name": "Floor",
+     "primitive": "cube",
+     "materials": [
+      "Gray"
+     ],
+     "pos": [
+      0,
+      -0.5,
+      0
+     ],
+     "scale": [
+      20,
+      1,
+      20
+     ],
+     "colliders": [
+      {
+       "shape": "box",
+       "size": [
+        1,
+        1,
+        1
+       ]
+      }
+     ]
+    }
+   ],
+   "spawns": [
+    {
+     "kind": "enemy",
+     "id": "extref://footlong.base/SosigProfile/SProfile_Greydog_Basic_Melee",
+     "pos": [
+      0,
+      0,
+      5
+     ],
+     "neutral": "yes"
+    }
+   ]
+  },
+  {
+   "id": "NoLootNumber",
+   "name": "Level NoLootNumber",
+   "spawn": {
+    "pos": [
+     0,
+     0,
+     0
+    ]
+   },
+   "nodes": [
+    {
+     "name": "Floor",
+     "primitive": "cube",
+     "materials": [
+      "Gray"
+     ],
+     "pos": [
+      0,
+      -0.5,
+      0
+     ],
+     "scale": [
+      20,
+      1,
+      20
+     ],
+     "colliders": [
+      {
+       "shape": "box",
+       "size": [
+        1,
+        1,
+        1
+       ]
+      }
+     ]
+    }
+   ],
+   "spawns": [
+    {
+     "kind": "enemy",
+     "id": "extref://footlong.base/SosigProfile/SProfile_Greydog_Basic_Melee",
+     "pos": [
+      0,
+      0,
+      5
+     ],
+     "noLoot": 1
+    }
+   ]
+  },
+  {
+   "id": "TooManyEnemies",
+   "name": "Level TooManyEnemies",
+   "spawn": {
+    "pos": [
+     0,
+     0,
+     0
+    ]
+   },
+   "nodes": [
+    {
+     "name": "Floor",
+     "primitive": "cube",
+     "materials": [
+      "Gray"
+     ],
+     "pos": [
+      0,
+      -0.5,
+      0
+     ],
+     "scale": [
+      20,
+      1,
+      20
+     ],
+     "colliders": [
+      {
+       "shape": "box",
+       "size": [
+        1,
+        1,
+        1
+       ]
+      }
+     ]
+    }
+   ],
+   "spawns": [
+    {
+     "kind": "enemy",
+     "id": "extref://footlong.base/SosigProfile/SProfile_Greydog_Basic_Melee",
+     "pos": [
+      0,
+      0,
+      5
+     ],
+     "count": 8
+    },
+    {
+     "kind": "enemy",
+     "id": "extref://footlong.base/SosigProfile/SProfile_Greydog_Basic_Melee",
+     "pos": [
+      0,
+      0,
+      5
+     ],
+     "count": 8
+    },
+    {
+     "kind": "enemy",
+     "id": "extref://footlong.base/SosigProfile/SProfile_Greydog_Basic_Melee",
+     "pos": [
+      0,
+      0,
+      5
+     ],
+     "count": 8
+    },
+    {
+     "kind": "enemy",
+     "id": "extref://footlong.base/SosigProfile/SProfile_Greydog_Basic_Melee",
+     "pos": [
+      0,
+      0,
+      5
+     ],
+     "count": 8
+    },
+    {
+     "kind": "enemy",
+     "id": "extref://footlong.base/SosigProfile/SProfile_Greydog_Basic_Melee",
+     "pos": [
+      0,
+      0,
+      5
+     ],
+     "count": 8
+    },
+    {
+     "kind": "enemy",
+     "id": "extref://footlong.base/SosigProfile/SProfile_Greydog_Basic_Melee",
+     "pos": [
+      0,
+      0,
+      5
+     ],
+     "count": 8
+    },
+    {
+     "kind": "enemy",
+     "id": "extref://footlong.base/SosigProfile/SProfile_Greydog_Basic_Melee",
+     "pos": [
+      0,
+      0,
+      5
+     ],
+     "count": 8
+    },
+    {
+     "kind": "enemy",
+     "id": "extref://footlong.base/SosigProfile/SProfile_Greydog_Basic_Melee",
+     "pos": [
+      0,
+      0,
+      5
+     ],
+     "count": 8
+    },
+    {
+     "kind": "enemy",
+     "id": "extref://footlong.base/SosigProfile/SProfile_Greydog_Basic_Melee",
+     "pos": [
+      0,
+      0,
+      5
+     ]
+    }
+   ]
+  }
+ ]
+}

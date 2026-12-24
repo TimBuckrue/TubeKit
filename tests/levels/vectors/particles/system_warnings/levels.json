@@ -1,0 +1,306 @@
+{
+ "format": "tubekit.levels",
+ "version": 2,
+ "producer": "make_vectors",
+ "levels": [
+  {
+   "id": "Yard",
+   "name": "Level Yard",
+   "spawn": {
+    "pos": [
+     0,
+     0,
+     0
+    ]
+   },
+   "nodes": [
+    {
+     "name": "Floor",
+     "primitive": "cube",
+     "materials": [
+      "Gray"
+     ],
+     "pos": [
+      0,
+      -0.5,
+      0
+     ],
+     "scale": [
+      20,
+      1,
+      20
+     ],
+     "colliders": [
+      {
+       "shape": "box",
+       "size": [
+        1,
+        1,
+        1
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Lights",
+     "pos": [
+      0,
+      1,
+      0
+     ],
+     "particles": {
+      "main": {
+       "maxParticles": 100
+      },
+      "renderer": {
+       "material": "Spark"
+      },
+      "lights": {
+       "ratio": 1
+      }
+     }
+    },
+    {
+     "name": "TooMany",
+     "pos": [
+      0,
+      1,
+      0
+     ],
+     "particles": {
+      "main": {
+       "maxParticles": 2000
+      },
+      "renderer": {
+       "material": "Spark"
+      }
+     }
+    },
+    {
+     "name": "NoRenderer",
+     "pos": [
+      0,
+      1,
+      0
+     ],
+     "particles": {
+      "main": {
+       "maxParticles": 100
+      }
+     }
+    },
+    {
+     "name": "NotParticle",
+     "pos": [
+      0,
+      1,
+      0
+     ],
+     "particles": {
+      "main": {
+       "maxParticles": 100
+      },
+      "renderer": {
+       "material": "Gray"
+      }
+     }
+    },
+    {
+     "name": "NoMaterial",
+     "pos": [
+      0,
+      1,
+      0
+     ],
+     "particles": {
+      "main": {
+       "maxParticles": 100
+      },
+      "renderer": {
+       "material": "Nothing"
+      }
+     }
+    },
+    {
+     "name": "TwoCurves",
+     "pos": [
+      0,
+      1,
+      0
+     ],
+     "particles": {
+      "main": {
+       "startSize": {
+        "c": 1,
+        "c2": [
+         1,
+         2
+        ]
+       }
+      },
+      "renderer": {
+       "material": "Spark"
+      }
+     }
+    },
+    {
+     "name": "MixedVelocity",
+     "pos": [
+      0,
+      1,
+      0
+     ],
+     "particles": {
+      "main": {
+       "maxParticles": 100
+      },
+      "renderer": {
+       "material": "Spark"
+      },
+      "velocityOverLifetime": {
+       "x": {
+        "c": 1
+       },
+       "y": {
+        "c2": [
+         0,
+         1
+        ]
+       }
+      }
+     }
+    },
+    {
+     "name": "NoShapeMesh",
+     "pos": [
+      0,
+      1,
+      0
+     ],
+     "particles": {
+      "main": {
+       "maxParticles": 100
+      },
+      "renderer": {
+       "material": "Spark"
+      },
+      "shape": {
+       "shapeType": "Mesh"
+      }
+     }
+    },
+    {
+     "name": "NoTrailMaterial",
+     "pos": [
+      0,
+      1,
+      0
+     ],
+     "particles": {
+      "main": {
+       "maxParticles": 100
+      },
+      "renderer": {
+       "material": "Spark"
+      },
+      "trails": {
+       "ratio": 1
+      }
+     }
+    },
+    {
+     "name": "SelfSub",
+     "pos": [
+      0,
+      1,
+      0
+     ],
+     "particles": {
+      "main": {
+       "maxParticles": 100
+      },
+      "renderer": {
+       "material": "Spark"
+      },
+      "subEmitters": [
+       {
+        "node": 10,
+        "type": "Death"
+       }
+      ]
+     }
+    },
+    {
+     "name": "BadEnum",
+     "pos": [
+      0,
+      1,
+      0
+     ],
+     "particles": {
+      "main": {
+       "maxParticles": 100
+      },
+      "renderer": {
+       "material": "Spark"
+      },
+      "shape": {
+       "shapeType": "Sprite"
+      }
+     }
+    },
+    {
+     "name": "BadKeys",
+     "pos": [
+      0,
+      1,
+      0
+     ],
+     "particles": {
+      "main": {
+       "maxParticles": 100
+      },
+      "renderer": {
+       "material": "Spark"
+      },
+      "sizeOverLifetime": {
+       "size": {
+        "k": [
+         [
+          0,
+          -1,
+          0,
+          0,
+          0,
+          0,
+          0
+         ]
+        ]
+       }
+      }
+     }
+    },
+    {
+     "name": "OnACube",
+     "pos": [
+      0,
+      1,
+      0
+     ],
+     "particles": {
+      "main": {
+       "maxParticles": 100
+      },
+      "renderer": {
+       "material": "Spark"
+      }
+     },
+     "primitive": "cube",
+     "materials": [
+      "Gray"
+     ]
+    }
+   ]
+  }
+ ]
+}

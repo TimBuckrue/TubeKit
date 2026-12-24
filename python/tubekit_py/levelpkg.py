@@ -1,9 +1,13 @@
-"""The reference validator of TubeKit's level file, levels.json, format 1 (docs\\LEVEL_PACKAGE.md).
+"""The reference validator of TubeKit's level file, levels.json, format 2 (docs\\LEVEL_PACKAGE.md).
 
 It follows src\\Levels\\Backend\\LevelReader.cs rule by rule and writes the same messages, so a tool can check a level
 file exactly as TubeKit for Unity and the game read it. tests\\levels\\test_levels.py runs both on the same vectors and
 fails when they differ. Change a rule in both places, or neither. The value checks are itempkg's own, so a message reads
 the same in both files.
+
+The level features (python\\tubekit_py\\levelfeatures) read their own fields as the C# reader's do: a level's after the
+level's own fields and before its nodes, a node's after the node's own fields, and their checks of the whole level
+after the last node, in the features' order. Their parts are in each level's and node's "parts".
 
     python -m tubekit_py.levelpkg <package folder>   prints what TubeKit would read, exit 0 when the levels are readable
 
@@ -19,14 +23,14 @@ import os
 import re
 import sys
 
-from . import itempkg
+from . import itempkg, levelfeatures
 from .itempkg import (Mistake, _JsonMistake, _parse, _is_whole, _obj, _need, _req_text, _opt_text, _opt_content_id,
                       _req_int, _opt_int, _int, _req_num, _opt_num, _num, _opt_bool, _req_enum, _enum, _req_list,
                       _opt_list, _req_vec, _opt_vec, _opt_rot, _opt_color, _find, safe_path, INT_MAX)
 
 FORMAT_NAME = "tubekit.levels"
 FILE_NAME = "levels.json"
-READER_VERSION = 1
+READER_VERSION = 2
 DEFAULT_GRID_DESCRIPTION = "Sandbox Scene"
 INDOOR_RANGE_GUID = "9970b863e61673f4cb1a96a8180fdb72"
 MAX_AMBIENT_INTENSITY = 8.0
@@ -49,6 +53,7 @@ def read(text, items_doc, file_size=None):
     except Mistake as m:
         return _fail(doc, m.path, m.what)
     used = set()
+    r = _Read(doc, items_doc, file_size)
     for n, jv in enumerate(root["levels"]):
         key = "levels[%d]" % n
         lid = None
@@ -62,12 +67,32 @@ def read(text, items_doc, file_size=None):
                 continue
             used.add(lid)
         try:
-            lv = _level(doc, jv, n, items_doc, file_size)
+            lv = _level(doc, r, jv, n, items_doc, file_size)
             doc["levels"].append(lv["id"])
             doc["levelData"].append(lv)
         except Mistake as m:
             doc["skipped"].append([lid if lid is not None else key, m.path + ": " + m.what])
     return doc
+
+
+class _Read(object):
+    """what a feature's reading works with, as LevelRead in C#"""
+
+    def __init__(self, doc, items, file_size):
+        self.doc = doc
+        self.items = items
+        self._file_size = file_size
+        self.level = None
+
+    @property
+    def checks_files(self):
+        return self._file_size is not None
+
+    def file_size(self, rel):
+        return self._file_size(rel) if self._file_size is not None else -1
+
+    def warn(self, path, what):
+        self.doc["warnings"].append(self.level["id"] + ": " + path + ": " + what)
 
 
 def _fail(doc, path, what):
@@ -103,7 +128,7 @@ def _top(doc, root, items_doc):
 
 
 # ---------------------------------------------------------------------------------------------- a level
-def _level(doc, v, index, items, file_size):
+def _level(doc, r, v, index, items, file_size):
     if not isinstance(v, dict):
         raise Mistake("level", "must be an object.")
     idv = v.get("id")
@@ -113,7 +138,8 @@ def _level(doc, v, index, items, file_size):
         raise Mistake("id", "must be letters, digits, and underscores.")
     lv = {"index": index, "id": idv, "sceneGuid": None, "pictureMissing": False, "vendoPos": None, "vendoRot": None,
           "tail": None, "reverb": None, "ambience": None, "sky": None, "ambient": None, "ambientIntensity": 1.0,
-          "fogColor": None, "fogDensity": 0.0, "nodes": []}
+          "fogColor": None, "fogDensity": 0.0, "nodes": [], "parts": {}}
+    r.level = lv
     lv["contentId"] = _opt_content_id(v, "contentId", "contentId")
     g = _opt_text(v, "sceneGuid", "sceneGuid")
     if g is not None:
@@ -165,18 +191,20 @@ def _level(doc, v, index, items, file_size):
         lv["fogDensity"] = _req_num(fog, "density", "fog.density", 0.0, 1.0)
     s = _opt_text(v, "surface", "surface")
     lv["surface"] = s if s else None
+    levelfeatures.call("read_level", r, v, lv)
 
     nodes = _req_list(v, "nodes", "nodes")
     if not nodes:
         raise Mistake("nodes", "must have at least one node.")
     directional = -1
     for n, nv in enumerate(nodes):
-        node = _node(nv, "nodes[%d]" % n, n, lv, items)
+        node = _node(r, nv, "nodes[%d]" % n, n, lv, items)
         if node["light"] is not None and node["light"]["type"] == "directional":
             if directional >= 0:
                 raise Mistake("nodes[%d].light" % n, "a level has at most one directional light, and nodes[%d] has one." % directional)
             directional = n
         lv["nodes"].append(node)
+    levelfeatures.call("check_level", r, lv)
     return lv
 
 
@@ -184,10 +212,10 @@ def _mesh_of(items, mid):
     return _find(items["meshes"], "id", mid)
 
 
-def _node(v, p, index, level, items):
+def _node(r, v, p, index, level, items):
     _obj(v, p)
     n = {"name": _opt_text(v, "name", p + ".name") or "Node", "parent": None, "mesh": None, "primitive": None,
-         "materials": [], "colliders": [], "light": None}
+         "materials": [], "colliders": [], "light": None, "parts": {}}
     pv = v.get("parent")
     if pv is not None:
         if not _is_whole(pv) or pv < 0 or pv >= index:
@@ -240,6 +268,7 @@ def _node(v, p, index, level, items):
     lt = v.get("light")
     if lt is not None:
         n["light"] = _light(lt, p + ".light")
+    levelfeatures.call("read_node", r, v, p, index, level, n)
     return n
 
 

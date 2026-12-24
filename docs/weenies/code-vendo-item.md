@@ -46,7 +46,7 @@ presses **Spawn**. Hands, physics, and bullets treat it as one of the game's ite
                    MassKg = 12f,
                    // its size around its base, for the place it lands
                    Bounds = new Bounds(new Vector3(0f, 0.5f, 0f), new Vector3(0.4f, 1f, 0.4f)),
-                   // the picture: TubeKit draws a copy of the plate the first time the VendO shows it
+                   // the picture: TubeKit draws a copy of the plate and keeps it
                    Icon = VendoIcon.Drawn(() => Build(mod, Vector3.zero, Quaternion.identity, ItemMode.Inert)?.Root),
                    // a large item: it stands on the ground in front of the VendO
                    Placement = VendoPlacement.InFrontOfVendo,
@@ -156,10 +156,10 @@ presses **Spawn**. Hands, physics, and bullets treat it as one of the game's ite
 `C:\RETUBED\recompdata\mods\BepInEx\LogOutput.log` has this line, and the plate is in the VendO:
 
 ```text
-[Info   :    My Mod] Target Plate is in the VendO in sandbox levels (Tools and Toys). Picture: not drawn yet (it is drawn the first time the VendO shows the item).
+[Info   :    My Mod] Target Plate is in the VendO in sandbox levels (Tools and Toys). Picture: not drawn yet (it is drawn when the Hub or a sandbox level loads, or when the VendO first shows the item).
 ```
 
-After the VendO showed the plate once, its picture is kept as
+A few seconds after the Indoor Range loads, TubeKit draws the plate's picture and keeps it as
 `C:\RETUBED\recompdata\mods\BepInEx\cache\MyMod\vendo_TargetPlate.png`, so later starts show it at once. Delete that
 file to have it drawn again after you change the plate.
 

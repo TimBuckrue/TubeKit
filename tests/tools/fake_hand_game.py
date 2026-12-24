@@ -6,11 +6,15 @@
   cut      writes a hand.json that is not finished
   broken   as write, with the sample item's file damaged
 
-It also writes its arguments to <folder>\\fake_args.json."""
+It also writes its arguments to <folder>\\fake_args.json. With -tubekit-item-sheet it also writes the item sheets as
+fake_item_game.py does (FAKE_ITEMS_MODE)."""
 import json
 import os
 import shutil
 import sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import fake_item_game  # noqa: E402
 
 VECTORS = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "hands", "vectors")
 
@@ -49,6 +53,7 @@ def main():
     sheet["complete"] = mode != "cut"
     with open(os.path.join(out, "hand.json"), "w", encoding="utf-8") as f:
         json.dump(sheet, f)
+    fake_item_game.write_items(args, os.environ.get("FAKE_ITEMS_MODE", "write"))
     return 0
 
 

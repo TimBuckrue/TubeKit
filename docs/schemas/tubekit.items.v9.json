@@ -1,0 +1,874 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://tubekit.local/schemas/tubekit.items.v9.json",
+  "title": "TubeKit item package, format 9",
+  "description": "The shape of items.json (docs/ITEM_PACKAGE.md). Format 9 adds four fields of a material: lit, a transparent material drawn lit on the game's standard shader in place of a glow, vertexColors, how much the mesh's vertex colors tint the surface, decal, a decal's draw order, and particle, a material of a level's particle system on the game's particle shader. Format 8 added the top-level skins list: skins on the game's own items, each named by its ID, so every copy of the item draws with the skin. A skin changes the maps and values of the item's materials it names, by the game's material names, and the rest stays the game's. A mistake in a skin leaves only that skin out. Format 8 also adds a node's gamePart: a part of a game item drawn in place of a mesh of the package's own, which the game supplies when it runs. A package with one sets minReader 8 or more. Format 7 added the kind gloves, a glove skin made from a game glove as its template: the game's mesh with the package's own maps and values, the template's for the rest. Its nodes are optional and draw the pickup object. Format 6 added working parts on the nodes of props and attachments, each the game's own copied from a game item: a laser, a reflex or holographic sight, a scope, and a mount other attachments go on. It added the definition kind mountType, a mount type of the package's own, which a package with one sets minReader 6 or more for. Format 5 added the hub block: an item of any kind in the Hub and the Facility, with its price in Meat, Mustard, and Metal, the player level that unlocks it, and the Facility levels whose VendOs can carry it on a chip. A mistake in the block leaves only the block out. Format 4 added the top steps of a magazine's stack and the rails of a gun's own. Format 3 added hand shapes to an item: the author's changes to the hand on a grab point, the game supplying the hand. Format 2 added the kinds round, magazine, and firearm_from_template, each made from a game item as a template, and the top-level definitions list. Rules a schema cannot say (unique IDs, references, node names, loops, sizes against files, velocity with velocityScale, a grab point a hand shape names, one sight per item, own:<id> naming a mountType definition) are checked by tubekit_py.itempkg and by TubeKit itself. Unknown fields are allowed: a reader ignores them.",
+  "type": "object",
+  "required": ["format", "version", "items"],
+  "properties": {
+    "format": { "const": "tubekit.items" },
+    "version": { "type": "integer", "minimum": 1 },
+    "minReader": { "type": ["integer", "null"], "minimum": 1 },
+    "producer": { "type": ["string", "null"] },
+    "source": { "type": ["string", "null"] },
+    "materials": { "type": ["array", "null"], "items": { "$ref": "#/$defs/material" } },
+    "meshes": { "type": ["array", "null"], "items": { "$ref": "#/$defs/mesh" } },
+    "sounds": { "type": ["array", "null"], "items": { "$ref": "#/$defs/sound" } },
+    "definitions": {
+      "type": ["array", "null"],
+      "items": { "$ref": "#/$defs/definition" },
+      "description": "Calibers, magazine fits, and mount types of the package's own, each copied from the game's. A package with definitions sets minReader 2 or more, and one with a mountType definition 6 or more."
+    },
+    "items": { "type": "array", "items": { "$ref": "#/$defs/item" } },
+    "skins": {
+      "type": ["array", "null"],
+      "items": { "$ref": "#/$defs/skin" },
+      "description": "Skins on the game's own items. A package of skins alone has an empty items list."
+    }
+  },
+  "$defs": {
+    "path": { "type": "string", "pattern": "^(?![/])(?!.*\\\\)(?!.*:)(?!.*(^|/)\\.{1,2}(/|$))(?!.*//)[^\\u0000-\\u001f]+$" },
+    "texturePath": { "allOf": [{ "$ref": "#/$defs/path" }, { "pattern": "(?i)\\.f45t$" }] },
+    "vec2": { "type": "array", "items": { "type": "number" }, "minItems": 2, "maxItems": 2 },
+    "vec3": { "type": "array", "items": { "type": "number" }, "minItems": 3, "maxItems": 3 },
+    "quat": { "type": "array", "items": { "type": "number" }, "minItems": 4, "maxItems": 4 },
+    "color01": { "type": "array", "items": { "type": "number", "minimum": 0, "maximum": 1 }, "minItems": 3, "maxItems": 4 },
+    "contentId": { "type": "string", "pattern": "^extref://[^ ]+$" },
+    "id": { "type": "string", "pattern": "^[A-Za-z0-9_]+$" },
+    "skin": {
+      "type": "object",
+      "required": ["id", "name", "items", "materials"],
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "name": { "type": "string", "minLength": 1, "description": "What the player sees in the choice on the Skins page." },
+        "items": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "type": "string", "pattern": "^[^ ]+$" },
+          "description": "The game items it is for, by ID, such as G17Gen3, or by full content ID. Items that share a UV layout can share a skin."
+        },
+        "materials": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/skinMaterial" } }
+      }
+    },
+    "gamePart": {
+      "type": "object",
+      "required": ["item"],
+      "description": "A part of a game item the node draws in place of a mesh of its own: the game supplies its meshes and materials when the game runs. A package with one sets minReader 8 or more.",
+      "properties": {
+        "item": { "type": "string", "pattern": "^[^ ]+$", "description": "The game item, by ID, such as G17Gen3, or by full content ID." },
+        "part": { "type": ["string", "null"], "default": "", "description": "The path of an object in the item's prefab, such as G17Gen3_Slide. Empty for the whole item." },
+        "colliders": { "type": ["boolean", "null"], "default": false, "description": "The part's plain colliders come too." }
+      }
+    },
+    "controlHand": {
+      "enum": ["both", "left", "right", "none", null],
+      "description": "both: either hand. left or right: only that hand. none: no hand. null: the template's."
+    },
+    "mountCover": {
+      "type": "object",
+      "description": "On a node of a gun on a template: the node and everything under it are drawn or not by whether something is on a mount of the gun.",
+      "properties": {
+        "mount": { "type": ["string", "null"], "pattern": "^(muzzle|rail:.+)$", "default": "muzzle", "description": "muzzle: the gun's muzzle mount. rail:<name>: the mount of that object name, the template's or a rail of the gun's own." },
+        "whileMounted": { "enum": ["hide", "show", null], "default": "hide", "description": "hide: the node hides while something is on the mount, as a thread protector. show: it shows only then." }
+      }
+    },
+    "skinMaterial": {
+      "type": "object",
+      "required": ["material"],
+      "description": "One of the item's materials by the game's name, and what the skin changes on it. It gives at least one of base, normal, packed, color, and normalScale.",
+      "properties": {
+        "material": { "type": "string", "minLength": 1 },
+        "mode": { "enum": ["overlay", "replace", null], "default": "overlay", "description": "overlay: base is laid over the game's base map by its alpha. replace: base is the base map." },
+        "base": { "anyOf": [{ "$ref": "#/$defs/texturePath" }, { "type": "null" }] },
+        "normal": { "anyOf": [{ "$ref": "#/$defs/texturePath" }, { "type": "null" }] },
+        "packed": { "anyOf": [{ "$ref": "#/$defs/texturePath" }, { "type": "null" }], "description": "Used only in replace mode." },
+        "color": { "anyOf": [{ "$ref": "#/$defs/color01" }, { "type": "null" }] },
+        "normalScale": { "type": ["number", "null"] }
+      }
+    },
+    "material": {
+      "type": "object",
+      "required": ["id"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "base": { "anyOf": [{ "$ref": "#/$defs/texturePath" }, { "type": "null" }] },
+        "normal": { "anyOf": [{ "$ref": "#/$defs/texturePath" }, { "type": "null" }] },
+        "packed": { "anyOf": [{ "$ref": "#/$defs/texturePath" }, { "type": "null" }] },
+        "emissionMap": { "anyOf": [{ "$ref": "#/$defs/texturePath" }, { "type": "null" }] },
+        "color": { "anyOf": [{ "$ref": "#/$defs/color01" }, { "type": "null" }] },
+        "normalScale": { "type": ["number", "null"] },
+        "roughness": { "type": ["number", "null"], "minimum": 0, "maximum": 1 },
+        "metal": { "type": ["number", "null"], "minimum": 0, "maximum": 1 },
+        "emission": {
+          "anyOf": [
+            { "type": "array", "items": { "type": "number", "minimum": 0 }, "minItems": 3, "maxItems": 4 },
+            { "type": "null" }
+          ]
+        },
+        "cutout": { "type": ["number", "null"], "minimum": 0, "maximum": 1 },
+        "twoSided": { "type": ["boolean", "null"] },
+        "blend": { "enum": ["opaque", "transparent", "additive", null] },
+        "tiling": { "anyOf": [{ "$ref": "#/$defs/vec2" }, { "type": "null" }] },
+        "offset": { "anyOf": [{ "$ref": "#/$defs/vec2" }, { "type": "null" }] },
+        "lit": { "type": ["boolean", "null"], "description": "Format 9. With blend transparent: lit by the level like an opaque surface, the base alpha its opacity. Without it, transparent is an unlit glow." },
+        "vertexColors": { "type": ["number", "null"], "minimum": 0, "maximum": 1, "description": "Format 9. How much the mesh's vertex colors tint an opaque, cut-out, or lit transparent surface." },
+        "decal": { "type": ["integer", "null"], "minimum": 0, "maximum": 30, "description": "Format 9. A transparent or additive material drawn as a decal, after the opaque surfaces: the higher draws over the lower." },
+        "particle": { "anyOf": [{ "$ref": "#/$defs/particleLook" }, { "type": "null" }] }
+      }
+    },
+    "particleLook": {
+      "type": "object",
+      "description": "Format 9. A material of a level's particle system, on the game's particle shader. blend opaque, transparent (alpha), or additive, with cutout, emission, emissionMap, and twoSided of the material.",
+      "properties": {
+        "flipbookBlending": { "type": ["boolean", "null"] },
+        "cameraFade": { "anyOf": [{ "$ref": "#/$defs/vec2" }, { "type": "null" }], "description": "[near, far] in meters: faded out nearer than near, whole from far." }
+      }
+    },
+    "mesh": {
+      "type": "object",
+      "required": ["id", "off", "len", "v", "i", "flags", "sub", "bounds"],
+      "properties": {
+        "id": { "type": "integer", "minimum": 0 },
+        "name": { "type": ["string", "null"] },
+        "off": { "type": "integer", "minimum": 0, "multipleOf": 16 },
+        "len": { "type": "integer", "minimum": 1 },
+        "v": { "type": "integer", "minimum": 1 },
+        "i": { "type": "integer", "minimum": 1 },
+        "flags": { "type": "integer", "minimum": 0, "maximum": 127 },
+        "sub": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "type": "array", "minItems": 2, "maxItems": 2, "items": { "type": "integer", "minimum": 0 } }
+        },
+        "bounds": { "type": "array", "items": { "type": "number" }, "minItems": 6, "maxItems": 6 }
+      }
+    },
+    "sound": {
+      "type": "object",
+      "required": ["id", "file"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "file": { "allOf": [{ "$ref": "#/$defs/path" }, { "pattern": "(?i)\\.wav$" }] }
+      }
+    },
+    "item": {
+      "type": "object",
+      "required": ["id", "kind", "name"],
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "kind": {
+          "type": "string",
+          "description": "prop, attachment, round, magazine, firearm_from_template, or gloves. round, magazine, and firearm_from_template need version 2, and gloves needs version 7. Any other kind is skipped by a reader, so a reader of format 6 skips gloves."
+        },
+        "contentId": { "anyOf": [{ "$ref": "#/$defs/contentId" }, { "type": "null" }] },
+        "name": { "type": "string", "minLength": 1 },
+        "handShapes": {
+          "type": ["array", "null"],
+          "items": { "$ref": "#/$defs/handShape" },
+          "description": "Format 3. A package of version 1 or 2 ignores them with a warning."
+        }
+      },
+      "allOf": [
+        {
+          "if": { "properties": { "kind": { "enum": ["prop", "attachment"] } } },
+          "then": {
+            "required": ["nodes"],
+            "properties": {
+              "mass": { "type": ["number", "null"], "exclusiveMinimum": 0 },
+              "recoilMass": { "type": ["number", "null"], "exclusiveMinimum": 0 },
+              "drag": { "type": ["number", "null"], "minimum": 0 },
+              "angularDrag": { "type": ["number", "null"], "minimum": 0 },
+              "gravity": { "type": ["boolean", "null"] },
+              "kinematic": { "type": ["boolean", "null"] },
+              "nodes": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/node" } },
+              "toggles": { "type": ["array", "null"], "items": { "$ref": "#/$defs/toggle" } },
+              "grab": { "anyOf": [{ "$ref": "#/$defs/grab" }, { "type": "null" }] },
+              "attachment": { "anyOf": [{ "$ref": "#/$defs/attachment" }, { "type": "null" }] },
+              "sounds": { "type": ["object", "null"], "additionalProperties": { "type": ["string", "null"] } },
+              "vendo": { "anyOf": [{ "$ref": "#/$defs/vendo" }, { "type": "null" }] },
+              "hub": {
+                "anyOf": [{ "$ref": "#/$defs/hub" }, { "type": "null" }],
+                "description": "Format 5. Needs the vendo part and a price with at least one of meat, mustard, and metal (the others are 0). A package of version 1 to 4 ignores it with a warning."
+              }
+            }
+          }
+        },
+        {
+          "if": { "properties": { "kind": { "enum": ["round", "magazine", "firearm_from_template"] } } },
+          "then": {
+            "required": ["nodes"],
+            "properties": {
+              "mass": {
+                "type": ["number", "null"],
+                "exclusiveMinimum": 0,
+                "description": "Null or missing: the template's mass."
+              },
+              "nodes": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/node" } },
+              "sounds": { "type": ["object", "null"], "additionalProperties": { "type": ["string", "null"] } },
+              "vendo": { "anyOf": [{ "$ref": "#/$defs/vendo" }, { "type": "null" }] },
+              "handShapes": { "type": ["array", "null"], "items": { "$ref": "#/$defs/handShape" } },
+              "hub": {
+                "anyOf": [{ "$ref": "#/$defs/hub" }, { "type": "null" }],
+                "description": "Format 5. Needs the vendo part. A package of version 1 to 4 ignores it with a warning."
+              }
+            },
+            "description": "recoilMass, drag, angularDrag, gravity, kinematic, toggles, grab, attachment, and a node's showWhen are ignored with a warning."
+          }
+        },
+        {
+          "if": { "properties": { "kind": { "const": "round" } } },
+          "then": { "required": ["round"], "properties": { "round": { "$ref": "#/$defs/round" } } }
+        },
+        {
+          "if": { "properties": { "kind": { "const": "magazine" } } },
+          "then": { "required": ["magazine"], "properties": { "magazine": { "$ref": "#/$defs/magazine" } } }
+        },
+        {
+          "if": { "properties": { "kind": { "const": "firearm_from_template" } } },
+          "then": { "required": ["firearm"], "properties": { "firearm": { "$ref": "#/$defs/firearm" } } }
+        },
+        {
+          "if": { "properties": { "kind": { "const": "gloves" } } },
+          "then": {
+            "required": ["gloves"],
+            "properties": {
+              "mass": {
+                "type": ["number", "null"],
+                "exclusiveMinimum": 0,
+                "description": "The pickup object's mass. Null or missing: the template's mass."
+              },
+              "nodes": {
+                "type": ["array", "null"],
+                "items": { "$ref": "#/$defs/node" },
+                "description": "The pickup object's look. Null, missing, or empty: the template's pickup object as it is."
+              },
+              "sounds": { "type": ["object", "null"], "additionalProperties": { "type": ["string", "null"] } },
+              "vendo": { "anyOf": [{ "$ref": "#/$defs/vendo" }, { "type": "null" }] },
+              "handShapes": { "type": ["array", "null"], "items": { "$ref": "#/$defs/handShape" } },
+              "hub": {
+                "anyOf": [{ "$ref": "#/$defs/hub" }, { "type": "null" }],
+                "description": "Format 5. Needs the vendo part. A package of version 1 to 4 ignores it with a warning."
+              },
+              "gloves": { "$ref": "#/$defs/gloves" }
+            },
+            "description": "recoilMass, drag, angularDrag, gravity, kinematic, toggles, grab, attachment, and a node's showWhen are ignored with a warning. In a package of version 6 or less the item is skipped."
+          }
+        }
+      ]
+    },
+    "node": {
+      "type": "object",
+      "required": ["name"],
+      "properties": {
+        "name": { "type": "string", "minLength": 1 },
+        "parent": { "type": ["string", "null"] },
+        "pos": { "anyOf": [{ "$ref": "#/$defs/vec3" }, { "type": "null" }] },
+        "rot": { "anyOf": [{ "$ref": "#/$defs/quat" }, { "type": "null" }] },
+        "scale": { "anyOf": [{ "$ref": "#/$defs/vec3" }, { "type": "null" }] },
+        "mesh": { "type": ["integer", "null"], "minimum": 0 },
+        "materials": { "type": ["array", "null"], "items": { "type": "string" } },
+        "castShadows": { "type": ["boolean", "null"] },
+        "colliders": { "type": ["array", "null"], "items": { "$ref": "#/$defs/collider" } },
+        "role": {
+          "type": ["string", "null"],
+          "description": "attachPoint, mountTrigger, muzzle, magazine, or ejection. Unknown roles are ignored with a warning."
+        },
+        "primitive": {
+          "enum": ["sphere", "cube", "cylinder", "quad", "capsule", null],
+          "description": "One of Unity's built-in meshes, instead of mesh. Needs one material."
+        },
+        "showWhen": {
+          "type": ["string", "null"],
+          "description": "The name of a toggle of the item: the node is shown only while it is on."
+        },
+        "light": { "anyOf": [{ "$ref": "#/$defs/light" }, { "type": "null" }] },
+        "laser": { "anyOf": [{ "$ref": "#/$defs/laser" }, { "type": "null" }] },
+        "reflex": { "anyOf": [{ "$ref": "#/$defs/reflex" }, { "type": "null" }] },
+        "scope": { "anyOf": [{ "$ref": "#/$defs/scope" }, { "type": "null" }] },
+        "mount": { "anyOf": [{ "$ref": "#/$defs/mount" }, { "type": "null" }] },
+        "gamePart": { "anyOf": [{ "$ref": "#/$defs/gamePart" }, { "type": "null" }] },
+        "mountCover": { "anyOf": [{ "$ref": "#/$defs/mountCover" }, { "type": "null" }] }
+      },
+      "description": "A node has at most one of laser, reflex, scope, and mount. They are for props and attachments: on a round, magazine, or gun they are ignored with a warning."
+    },
+    "copyFrom": {
+      "type": ["string", "null"],
+      "pattern": "^[^ ]+$",
+      "description": "The game item whose part is copied, by its ID."
+    },
+    "laser": {
+      "type": "object",
+      "description": "A laser that shines along the node's +z from its origin. The item needs a grab point, or the laser is ignored with a warning.",
+      "properties": {
+        "copyFrom": { "$ref": "#/$defs/copyFrom", "default": "Laser_Nstar" },
+        "color": {
+          "anyOf": [
+            { "type": "array", "items": { "type": "number", "minimum": 0 }, "minItems": 3, "maxItems": 4 },
+            { "type": "null" }
+          ],
+          "description": "Missing: the game laser's. Numbers may go above 1, alpha at most 1."
+        },
+        "range": { "type": ["number", "null"], "exclusiveMinimum": 0, "description": "Meters. Missing: the game laser's." },
+        "on": { "type": ["boolean", "null"], "description": "On when the item is made. Missing: off." }
+      }
+    },
+    "reflex": {
+      "type": "object",
+      "description": "A reflex or holographic sight whose lens is the node: +z points from the eye to the target. The node needs a mesh or a primitive.",
+      "properties": {
+        "copyFrom": { "$ref": "#/$defs/copyFrom", "default": "Reflex_MicroT2" },
+        "holographic": { "type": ["boolean", "null"], "description": "Missing: the game sight's." },
+        "distance": { "type": ["number", "null"], "exclusiveMinimum": 0, "description": "Meters to the reticle. Missing: the game sight's." },
+        "reticle": { "anyOf": [{ "$ref": "#/$defs/texturePath" }, { "type": "null" }], "description": "Missing: the game sight's reticles." },
+        "reticleSize": { "type": ["number", "null"], "exclusiveMinimum": 0, "default": 1 },
+        "colors": {
+          "type": ["array", "null"],
+          "items": { "$ref": "#/$defs/color01" },
+          "minItems": 1,
+          "description": "The reticle's colors to switch through. Missing: the game sight's."
+        },
+        "brightness": {
+          "type": ["array", "null"],
+          "items": { "type": "number", "exclusiveMinimum": 0 },
+          "minItems": 1,
+          "description": "The brightness steps. Missing: the game sight's."
+        }
+      }
+    },
+    "scope": {
+      "type": "object",
+      "description": "A scope whose eyepiece lens is the node: +z points from the eye to the target. The node needs a mesh or a primitive.",
+      "properties": {
+        "copyFrom": { "$ref": "#/$defs/copyFrom", "default": "Scope_VRZ_1_6x24mm" },
+        "objective": { "type": ["string", "null"], "description": "Another node of the item that draws: the front lens." },
+        "ring": {
+          "type": ["string", "null"],
+          "description": "Another node of the item: the zoom ring, turned about its z. Ignored with a warning on an item no hand can take."
+        },
+        "zoom": {
+          "anyOf": [{ "$ref": "#/$defs/vec2" }, { "type": "null" }],
+          "description": "[lowest, highest], the lowest above 0. Missing: the game scope's."
+        },
+        "fieldOfView": { "type": ["number", "null"], "exclusiveMinimum": 0, "exclusiveMaximum": 90, "description": "Missing: the game scope's." },
+        "ringTurn": { "type": ["number", "null"], "not": { "const": 0 }, "description": "Degrees. Missing: the game scope's." },
+        "reticle": { "anyOf": [{ "$ref": "#/$defs/texturePath" }, { "type": "null" }], "description": "Missing: the game scope's reticle." },
+        "reticleSize": { "type": ["number", "null"], "exclusiveMinimum": 0, "default": 1 }
+      }
+    },
+    "mount": {
+      "type": "object",
+      "required": ["length"],
+      "description": "A mount other attachments go on, at the node's origin: +z runs along it, and attachments sit on its +y side.",
+      "properties": {
+        "type": {
+          "type": ["string", "null"],
+          "pattern": "^(extref://\\S+|own:[A-Za-z0-9_]+)$",
+          "description": "The mount type, a full content ID or own:<id> of a mountType definition. Missing: the Picatinny rail."
+        },
+        "length": { "type": "number", "minimum": 0, "description": "Meters along the mount, centered on the node. 0 is one place." }
+      }
+    },
+    "light": {
+      "type": "object",
+      "required": ["type"],
+      "properties": {
+        "type": { "enum": ["spot", "point"] },
+        "color": {
+          "anyOf": [
+            { "type": "array", "items": { "type": "number", "minimum": 0 }, "minItems": 3, "maxItems": 4 },
+            { "type": "null" }
+          ]
+        },
+        "intensity": { "type": ["number", "null"], "minimum": 0 },
+        "range": { "type": ["number", "null"], "exclusiveMinimum": 0 },
+        "spotAngle": { "type": ["number", "null"], "exclusiveMinimum": 0, "maximum": 179 },
+        "innerAngle": { "type": ["number", "null"], "minimum": 0, "maximum": 179 },
+        "shadows": { "type": ["boolean", "null"] }
+      }
+    },
+    "toggle": {
+      "type": "object",
+      "required": ["name"],
+      "properties": {
+        "name": { "type": "string", "minLength": 1 },
+        "button": { "enum": ["secondary", "primary", "trigger", null] },
+        "on": { "type": ["boolean", "null"] },
+        "whileAttached": { "type": ["boolean", "null"] },
+        "maxPress": { "type": ["number", "null"], "exclusiveMinimum": 0 },
+        "soundOn": { "type": ["string", "null"] },
+        "soundOff": { "type": ["string", "null"] }
+      }
+    },
+    "collider": {
+      "type": "object",
+      "required": ["shape"],
+      "properties": {
+        "shape": { "enum": ["box", "sphere", "capsule", "convexMesh"] },
+        "center": { "anyOf": [{ "$ref": "#/$defs/vec3" }, { "type": "null" }] },
+        "size": { "type": "array", "items": { "type": "number", "exclusiveMinimum": 0 }, "minItems": 3, "maxItems": 3 },
+        "radius": { "type": "number", "exclusiveMinimum": 0 },
+        "height": { "type": "number", "minimum": 0 },
+        "axis": { "type": ["integer", "null"], "minimum": 0, "maximum": 2 },
+        "mesh": { "type": "integer", "minimum": 0 },
+        "surface": { "type": ["string", "null"], "minLength": 1 }
+      },
+      "allOf": [
+        { "if": { "properties": { "shape": { "const": "box" } } }, "then": { "required": ["size"] } },
+        { "if": { "properties": { "shape": { "const": "sphere" } } }, "then": { "required": ["radius"] } },
+        { "if": { "properties": { "shape": { "const": "capsule" } } }, "then": { "required": ["radius", "height"] } },
+        { "if": { "properties": { "shape": { "const": "convexMesh" } } }, "then": { "required": ["mesh"] } }
+      ]
+    },
+    "grab": {
+      "type": "object",
+      "properties": {
+        "distance": { "type": ["boolean", "null"] },
+        "distanceWhileKinematic": { "type": ["boolean", "null"] },
+        "twoHanded": { "type": ["boolean", "null"] },
+        "volume": { "type": ["boolean", "null"] },
+        "pullToPalm": { "type": ["boolean", "null"] },
+        "points": { "type": ["array", "null"], "items": { "$ref": "#/$defs/grabPoint" } }
+      }
+    },
+    "grabPoint": {
+      "type": "object",
+      "required": ["copyFrom"],
+      "properties": {
+        "name": { "type": ["string", "null"], "minLength": 1 },
+        "node": { "type": ["string", "null"] },
+        "copyFrom": { "type": "string", "minLength": 1 },
+        "copyPoint": { "type": ["string", "null"] },
+        "pos": { "anyOf": [{ "$ref": "#/$defs/vec3" }, { "type": "null" }] },
+        "rot": { "anyOf": [{ "$ref": "#/$defs/quat" }, { "type": "null" }] },
+        "shape": { "enum": ["point", "edge", null] },
+        "edgeLength": { "type": ["number", "null"], "minimum": 0 },
+        "slide": { "type": ["boolean", "null"] },
+        "nearOnly": { "type": ["boolean", "null"] },
+        "hands": { "enum": ["both", "left", "right", null] },
+        "distanceMultiplier": { "type": ["number", "null"], "exclusiveMinimum": 0 },
+        "copiesAround": { "type": ["integer", "null"], "minimum": 0, "maximum": 64 },
+        "copiesAxis": { "anyOf": [{ "$ref": "#/$defs/vec3" }, { "type": "null" }] }
+      }
+    },
+    "attachment": {
+      "type": "object",
+      "properties": {
+        "kind": { "enum": ["laserlight", "optic", "grip", "muzzle", "other", null] },
+        "mounts": {
+          "type": ["array", "null"],
+          "minItems": 1,
+          "items": { "type": "string", "pattern": "^(extref://[^ ]+|own:[A-Za-z0-9_]+)$" }
+        },
+        "railFootprint": { "anyOf": [{ "$ref": "#/$defs/vec2" }, { "type": "null" }] },
+        "allowDirectGrab": { "type": ["boolean", "null"] },
+        "railSoundsFrom": { "type": ["string", "null"], "minLength": 1 }
+      }
+    },
+    "vendo": {
+      "type": "object",
+      "properties": {
+        "name": { "type": ["string", "null"], "minLength": 1 },
+        "type": { "enum": ["firearm", "magazine", "round", "attachment", "explosive", "melee", "tool", "misc", null] },
+        "folders": { "type": ["array", "null"], "items": { "type": "string", "pattern": "^(game|item|own|path):[^|]+$" } },
+        "related": { "type": ["array", "null"], "items": { "type": "string", "pattern": "^[^ ]+$" } },
+        "description": { "type": ["string", "null"] },
+        "icon": { "anyOf": [{ "allOf": [{ "$ref": "#/$defs/path" }, { "pattern": "(?i)\\.png$" }] }, { "type": "null" }] }
+      }
+    },
+    "hub": {
+      "type": "object",
+      "properties": {
+        "price": {
+          "anyOf": [
+            {
+              "type": "object",
+              "properties": {
+                "meat": { "type": ["integer", "null"], "minimum": 0, "maximum": 30000 },
+                "mustard": { "type": ["integer", "null"], "minimum": 0, "maximum": 30000 },
+                "metal": { "type": ["integer", "null"], "minimum": 0, "maximum": 30000 }
+              },
+              "description": "Each left out is the template's, or 0 on a prop or an attachment, which needs at least one. 0, 0, 0 is free. The RecyclR pays the game's share of it."
+            },
+            { "type": "null" }
+          ]
+        },
+        "unlockLevel": {
+          "type": ["integer", "null"],
+          "minimum": 1,
+          "maximum": 30,
+          "description": "The player level from which the Hub's VendO and the Facility's VendOs list the item. 1 is from the start. Left out: no level unlock."
+        },
+        "chip": {
+          "anyOf": [
+            {
+              "type": "object",
+              "properties": {
+                "levels": {
+                  "type": ["array", "null"],
+                  "items": { "type": "string", "pattern": "^(all|[A-Za-z0-9_]+|extref://[^ ]+)$" },
+                  "description": "Facility levels by asset name (FLevel_Bunker2_Offices) or full content ID, or all for every campaign level with a VendO."
+                },
+                "chance": { "type": ["number", "null"], "exclusiveMinimum": 0, "maximum": 1, "description": "Per VendO. Default 0.25." }
+              }
+            },
+            { "type": "null" }
+          ]
+        }
+      }
+    },
+    "nodeName": { "type": "string", "minLength": 1 },
+    "gloves": {
+      "type": "object",
+      "required": ["template", "material"],
+      "properties": {
+        "template": { "type": "string", "minLength": 1, "description": "A game glove's ID, such as Gloves_Tactical_1. Its material must be on the game's standard shader." },
+        "material": { "$ref": "#/$defs/gloveMaterial" }
+      }
+    },
+    "gloveMaterial": {
+      "type": "object",
+      "required": ["base"],
+      "description": "The maps and values that replace the template's. emissionMap, roughness, metal, emission, cutout, twoSided, blend, tiling, and offset are ignored with a warning.",
+      "properties": {
+        "base": { "$ref": "#/$defs/texturePath", "description": "The color map, one texture for both hands, on the template's UV layout. It is the whole color: a colorway glove's tint map is turned off." },
+        "normal": { "anyOf": [{ "$ref": "#/$defs/texturePath" }, { "type": "null" }], "description": "The normal map in the game's layout (y in RGB, x in alpha). Null or missing: the template's." },
+        "packed": { "anyOf": [{ "$ref": "#/$defs/texturePath" }, { "type": "null" }], "description": "Occlusion in red, roughness in green, metal in blue. Null or missing: the template's." },
+        "color": { "anyOf": [{ "$ref": "#/$defs/color01" }, { "type": "null" }], "description": "The tint the base map is multiplied by. Null or missing: the template's." },
+        "normalScale": { "type": ["number", "null"], "description": "The normal map's strength. Null or missing: the template's." }
+      }
+    },
+    "ownRef": { "type": "string", "pattern": "^(template|own:[A-Za-z0-9_]+)$" },
+    "round": {
+      "type": "object",
+      "required": ["template"],
+      "properties": {
+        "template": { "type": "string", "minLength": 1, "description": "A game round's ID, such as Round_9x19mm_FMJ_115gr." },
+        "caliber": { "anyOf": [{ "$ref": "#/$defs/ownRef" }, { "type": "null" }] },
+        "liveNodes": { "type": ["array", "null"], "items": { "$ref": "#/$defs/nodeName" } },
+        "spentNodes": { "type": ["array", "null"], "items": { "$ref": "#/$defs/nodeName" } },
+        "projectiles": { "type": ["integer", "null"], "minimum": 0 },
+        "velocity": { "type": ["number", "null"], "exclusiveMinimum": 0 },
+        "velocityScale": { "type": ["number", "null"], "exclusiveMinimum": 0 },
+        "pressureScale": { "type": ["number", "null"], "exclusiveMinimum": 0 },
+        "recoilScale": { "type": ["number", "null"], "exclusiveMinimum": 0 },
+        "spread": { "type": ["number", "null"], "minimum": 0 },
+        "inaccuracy": { "type": ["number", "null"], "description": "MOA added to the gun's. It may be negative." },
+        "projectile": {
+          "anyOf": [
+            {
+              "type": "object",
+              "properties": {
+                "mass": { "type": ["number", "null"], "exclusiveMinimum": 0 },
+                "diameter": { "type": ["number", "null"], "exclusiveMinimum": 0 },
+                "length": { "type": ["number", "null"], "exclusiveMinimum": 0 },
+                "damageScale": { "type": ["number", "null"], "exclusiveMinimum": 0 },
+                "dragScale": { "type": ["number", "null"], "exclusiveMinimum": 0 }
+              }
+            },
+            { "type": "null" }
+          ]
+        },
+        "inLoot": { "type": ["boolean", "null"] }
+      },
+      "not": {
+        "required": ["velocity", "velocityScale"],
+        "properties": { "velocity": { "type": "number" }, "velocityScale": { "type": "number" } }
+      }
+    },
+    "magazine": {
+      "type": "object",
+      "required": ["template"],
+      "properties": {
+        "template": { "type": "string", "minLength": 1, "description": "A game magazine's ID, such as GPistol_9mm_17rd_Magazine." },
+        "fit": { "anyOf": [{ "$ref": "#/$defs/ownRef" }, { "type": "null" }] },
+        "capacity": { "type": ["integer", "null"], "minimum": 1 },
+        "visibleRounds": { "type": ["integer", "null"], "minimum": 0, "description": "At most the capacity." },
+        "hideTemplate": {
+          "anyOf": [
+            { "enum": ["body", "all", "none"] },
+            { "type": "array", "items": { "type": "string", "minLength": 1 } },
+            { "type": "null" }
+          ]
+        },
+        "follower": { "type": ["string", "null"] },
+        "spring": { "type": ["boolean", "null"] },
+        "stack": {
+          "anyOf": [
+            {
+              "type": "object",
+              "properties": {
+                "spacing": { "type": ["number", "null"], "exclusiveMinimum": 0 },
+                "straight": { "type": ["number", "null"], "minimum": 0 },
+                "curveRadius": {
+                  "type": ["number", "null"],
+                  "exclusiveMinimum": 0,
+                  "description": "Null: a straight stack. Missing: the template's."
+                },
+                "top": {
+                  "anyOf": [
+                    {
+                      "type": "object",
+                      "properties": {
+                        "pos": { "anyOf": [{ "$ref": "#/$defs/vec3" }, { "type": "null" }] },
+                        "rot": { "anyOf": [{ "$ref": "#/$defs/quat" }, { "type": "null" }] }
+                      },
+                      "description": "The top round's place in the magazine's frame. The stack, the follower, and the feed move with it, on any fit."
+                    },
+                    { "type": "null" }
+                  ]
+                },
+                "lean": {
+                  "type": ["number", "null"],
+                  "minimum": -20,
+                  "maximum": 20,
+                  "description": "Degrees the stack's line leans from the template's, toward the top round's forward above 0. The rounds keep their turn. Missing: the template's line."
+                },
+                "perRound": {
+                  "anyOf": [
+                    {
+                      "type": "object",
+                      "properties": {
+                        "pos": { "anyOf": [{ "$ref": "#/$defs/vec3" }, { "type": "null" }] },
+                        "rot": { "anyOf": [{ "$ref": "#/$defs/quat" }, { "type": "null" }] }
+                      }
+                    },
+                    { "type": "null" }
+                  ]
+                },
+                "topSteps": {
+                  "type": ["array", "null"],
+                  "minItems": 1,
+                  "items": { "type": "number", "exclusiveMinimum": 0 },
+                  "description": "Meters along the stack from the top round to the next, then to the one after, and on. The rounds below the last step keep the game's steps from it. At most the capacity less 1. Missing: the game's steps."
+                }
+              }
+            },
+            { "type": "null" }
+          ]
+        },
+        "colliders": { "enum": ["nodes", "template", null] },
+        "inLoot": { "type": ["boolean", "null"] },
+        "calibers": { "$ref": "#/$defs/refList", "description": "The calibers it takes." }
+      }
+    },
+    "firearm": {
+      "type": "object",
+      "required": ["template"],
+      "properties": {
+        "template": {
+          "type": "string",
+          "minLength": 1,
+          "description": "A game gun's ID, such as G17Gen3, M24A1, or PythonRevolver: a self-loading gun, a pump gun, a bolt action, a break action, a rolling block, or a revolver."
+        },
+        "parts": { "type": ["array", "null"], "items": { "$ref": "#/$defs/part" } },
+        "hideTemplate": {
+          "anyOf": [
+            { "enum": ["all", "bound"] },
+            { "type": "array", "items": { "type": "string", "minLength": 1 } },
+            { "type": "null" }
+          ]
+        },
+        "colliders": { "enum": ["nodes", "template", null] },
+        "points": {
+          "type": ["object", "null"],
+          "additionalProperties": { "type": ["string", "null"] },
+          "description": "muzzle, action, well, mainGrip, foreGrip, stock, wellEntry (format 4), or rail:<name>, each to a node's name. Other names are ignored with a warning.",
+          "properties": {
+            "muzzle": { "type": ["string", "null"] },
+            "action": { "type": ["string", "null"] },
+            "well": { "type": ["string", "null"] },
+            "mainGrip": { "type": ["string", "null"] },
+            "foreGrip": { "type": ["string", "null"] },
+            "stock": { "type": ["string", "null"] },
+            "wellEntry": { "type": ["string", "null"], "description": "Format 4. Where a magazine's root is as it starts into the well: the insertion runs from it to the well point, and its length is the distance between them." }
+          }
+        },
+        "rails": { "type": ["array", "null"], "items": { "$ref": "#/$defs/rail" }, "description": "Rails of the gun's own, which the template does not have." },
+        "slideTravel": { "type": ["number", "null"], "minimum": 0 },
+        "recoilFactor": { "type": ["number", "null"], "exclusiveMinimum": 0 },
+        "inaccuracyMOA": { "type": ["number", "null"], "minimum": 0 },
+        "shotSoundFrom": { "type": ["string", "null"], "minLength": 1 },
+        "keepTags": { "type": ["boolean", "null"] },
+        "calibers": { "$ref": "#/$defs/refList", "description": "The calibers its chambers take." },
+        "fits": { "$ref": "#/$defs/refList", "description": "The magazine fits its wells take." },
+        "muzzleMounts": {
+          "type": ["array", "null"],
+          "items": { "type": "string", "pattern": "^(template|[A-Za-z0-9_]+|extref://[^ ]+)$" },
+          "description": "The mount types its muzzle takes: template, a game mount type's ID, or its full content ID. Missing: the template's. Empty: none."
+        },
+        "muzzleThreadLength": { "type": ["number", "null"], "exclusiveMinimum": 0, "maximum": 0.1, "description": "Meters: the length of each thread of its muzzle mount. Missing: the template's, or 15.75 mm." },
+        "hands": {
+          "type": ["object", "null"],
+          "description": "Which hand may work each control, by the hand that holds the gun where the control is worked from. A control left out or null: the template's.",
+          "properties": {
+            "magazineRelease": { "$ref": "#/$defs/controlHand" },
+            "slideRelease": { "$ref": "#/$defs/controlHand" },
+            "slideLock": { "$ref": "#/$defs/controlHand" },
+            "safety": { "$ref": "#/$defs/controlHand" },
+            "selector": { "$ref": "#/$defs/controlHand" },
+            "actionLock": { "$ref": "#/$defs/controlHand" },
+            "cylinderRelease": { "$ref": "#/$defs/controlHand" },
+            "ejector": { "$ref": "#/$defs/controlHand" },
+            "hammer": { "$ref": "#/$defs/controlHand" }
+          }
+        }
+      }
+    },
+    "rail": {
+      "type": "object",
+      "required": ["node", "length"],
+      "properties": {
+        "name": { "type": ["string", "null"], "minLength": 1, "description": "The mount's object name, unique among the rails. Missing: the node's name." },
+        "node": { "type": "string", "minLength": 1, "description": "The node it sits on: its origin is the rail's middle, +z runs along the rail, and +y points out of it." },
+        "length": { "type": "number", "minimum": 0, "description": "Meters along the rail. 0 is one place." },
+        "type": { "type": ["string", "null"], "pattern": "^(extref://\\S+|own:[A-Za-z0-9_]+)$", "description": "The mount type, a full content ID or own:<id>. Missing: the Picatinny rail." }
+      }
+    },
+    "part": {
+      "type": "object",
+      "required": ["node"],
+      "properties": {
+        "part": { "type": "string", "minLength": 1, "description": "The template's object name. Not with role." },
+        "role": {
+          "type": "string",
+          "description": "frame, slide, bolt, barrel, trigger, hammer, safety, selector, slideStop, magazineCatch, chargingHandle, dustCover, stock, recoilSpring, or extractor. Unknown roles are ignored with a warning.",
+          "examples": [
+            "frame",
+            "slide",
+            "bolt",
+            "barrel",
+            "trigger",
+            "hammer",
+            "safety",
+            "selector",
+            "slideStop",
+            "magazineCatch",
+            "chargingHandle",
+            "dustCover",
+            "stock",
+            "recoilSpring",
+            "extractor",
+            "boltHandle",
+            "latch",
+            "ejector",
+            "breechBlock",
+            "cylinder",
+            "crane"
+          ]
+        },
+        "node": { "$ref": "#/$defs/nodeName" },
+        "pivot": {
+          "type": ["boolean", "null"],
+          "description": "True: the template's part is moved to the node's origin first, so it turns about it. Not for slide, bolt, or barrel."
+        },
+        "motion": { "$ref": "#/$defs/partMotion" }
+      },
+      "oneOf": [{ "required": ["part"] }, { "required": ["role"] }]
+    },
+    "partMotion": {
+      "type": ["object", "null"],
+      "description": "Format 8: the node's own motion in place of the template part's, for a trigger, hammer, safety, selector, slideStop, or magazineCatch bound by role. Each value of at is the turn or move from the node's own pose at that position. A position left out is 0.",
+      "required": ["type", "axis", "at"],
+      "properties": {
+        "type": { "enum": ["rotation", "linear"], "description": "rotation: degrees about the node's own axis. linear: meters along it." },
+        "axis": { "enum": ["x", "y", "z"] },
+        "at": {
+          "type": "object",
+          "description": "trigger: rest, pulled. hammer: down, back. safety: fire, safe. selector: safe, semi, burst, auto. slideStop: down, up. magazineCatch: rest, pressed.",
+          "properties": {
+            "rest": { "type": "number" }, "pulled": { "type": "number" }, "down": { "type": "number" }, "back": { "type": "number" },
+            "fire": { "type": "number" }, "safe": { "type": "number" }, "semi": { "type": "number" }, "burst": { "type": "number" },
+            "auto": { "type": "number" }, "up": { "type": "number" }, "pressed": { "type": "number" }
+          },
+          "additionalProperties": { "type": "number" }
+        }
+      }
+    },
+    "definition": {
+      "type": "object",
+      "required": ["kind", "id", "name", "template"],
+      "properties": {
+        "kind": { "enum": ["caliber", "magazineFit", "mountType"] },
+        "id": { "$ref": "#/$defs/id" },
+        "name": { "type": "string", "minLength": 1 },
+        "template": {
+          "type": "string",
+          "minLength": 1,
+          "description": "The game's caliber (such as RoundType_9x19mmParabellum), magazine fit (such as RC_Magazine_GPistol_9mm_FullSize), or mount type (such as 1913Rail) it copies, by short or full content ID."
+        },
+        "contentId": { "anyOf": [{ "$ref": "#/$defs/contentId" }, { "type": "null" }] }
+      }
+    },
+    "refList": {
+      "type": ["array", "null"],
+      "minItems": 1,
+      "items": { "type": "string", "pattern": "^(template|own:[A-Za-z0-9_]+|extref://[^ ]+|[A-Za-z0-9_.-]+)$" },
+      "description": "template, own:<id> of the package's definitions, or a game ID (short, or a full content ID). Null: the template's."
+    },
+    "handShape": {
+      "type": "object",
+      "required": ["grabPoint"],
+      "anyOf": [{ "required": ["left"] }, { "required": ["right"] }],
+      "properties": {
+        "grabPoint": {
+          "type": "string",
+          "minLength": 1,
+          "description": "A grab point of the item by its name, or of the template by its object's name or path."
+        },
+        "shape": {
+          "type": ["string", "null"],
+          "pattern": "^[A-Za-z0-9_.-]+$",
+          "description": "main (the default), or a blend ID of the grab point's alternates, such as TRIGGER_PRESS."
+        },
+        "left": { "anyOf": [{ "$ref": "#/$defs/hand" }, { "type": "null" }] },
+        "right": { "anyOf": [{ "$ref": "#/$defs/hand" }, { "type": "null" }] }
+      }
+    },
+    "hand": {
+      "type": "object",
+      "properties": {
+        "base": { "enum": ["game", "rest", null], "description": "game (the default): the grab point's shape from the game. rest: the game's rest shape." },
+        "joints": {
+          "type": ["object", "null"],
+          "additionalProperties": false,
+          "description": "A joint's change, a rotation in the joint's own frame after the base's rotation: drawn = base * change.",
+          "properties": {
+              "palm": { "$ref": "#/$defs/quat" },
+              "thumb1": { "$ref": "#/$defs/quat" },
+              "thumb2": { "$ref": "#/$defs/quat" },
+              "thumb3": { "$ref": "#/$defs/quat" },
+              "thumb4": { "$ref": "#/$defs/quat" },
+              "index1": { "$ref": "#/$defs/quat" },
+              "index2": { "$ref": "#/$defs/quat" },
+              "index3": { "$ref": "#/$defs/quat" },
+              "index4": { "$ref": "#/$defs/quat" },
+              "index5": { "$ref": "#/$defs/quat" },
+              "middle1": { "$ref": "#/$defs/quat" },
+              "middle2": { "$ref": "#/$defs/quat" },
+              "middle3": { "$ref": "#/$defs/quat" },
+              "middle4": { "$ref": "#/$defs/quat" },
+              "middle5": { "$ref": "#/$defs/quat" },
+              "ring1": { "$ref": "#/$defs/quat" },
+              "ring2": { "$ref": "#/$defs/quat" },
+              "ring3": { "$ref": "#/$defs/quat" },
+              "ring4": { "$ref": "#/$defs/quat" },
+              "ring5": { "$ref": "#/$defs/quat" },
+              "little1": { "$ref": "#/$defs/quat" },
+              "little2": { "$ref": "#/$defs/quat" },
+              "little3": { "$ref": "#/$defs/quat" },
+              "little4": { "$ref": "#/$defs/quat" },
+              "little5": { "$ref": "#/$defs/quat" }
+          }
+        },
+        "wrist": {
+          "type": ["object", "null"],
+          "description": "The wrist's change in the grab point's frame: drawn place = base place + move, drawn rotation = turn * base rotation.",
+          "properties": {
+            "move": { "anyOf": [{ "$ref": "#/$defs/vec3" }, { "type": "null" }] },
+            "turn": { "anyOf": [{ "$ref": "#/$defs/quat" }, { "type": "null" }] }
+          }
+        }
+      }
+    }
+  }
+}

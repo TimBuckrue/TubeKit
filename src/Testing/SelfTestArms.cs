@@ -133,6 +133,35 @@ namespace TubeKit
             }
         }
 
+        /// <summary>
+        /// Holds an item still at a place, and moves an item that is already held there. Call it each physics frame with
+        /// the next place to carry an item as a hand does, such as a magazine up to a gun's well.
+        /// </summary>
+        /// <remarks>
+        /// Moving an item held by <see cref="Steady"/> by its transform does not work: the hold puts it back. This moves
+        /// the hold.
+        /// </remarks>
+        /// <param name="item">The item.</param>
+        /// <param name="position">Where its root goes, in the world.</param>
+        /// <param name="rotation">How its root is turned, in the world.</param>
+        /// <returns>True when it is held there. False when it has no body, or outside a self-test run (one log line says why).</returns>
+        public bool Carry(GameObject item, Vector3 position, Quaternion rotation)
+        {
+            if (!Steady(item)) return false;
+            try
+            {
+                foreach (var s in ArmsState.Steadied)
+                    if (s.Item == item && s.Watch != null) { s.Watch.MoveTo(position, rotation); return true; }
+                Say("Carry", item.name + " is not held.");
+                return false;
+            }
+            catch (Exception e)
+            {
+                Say("Carry", Broken(e));
+                return false;
+            }
+        }
+
         /// <summary>Fills a magazine with rounds of one item, in place of what it held.</summary>
         /// <param name="magazine">The magazine, loose or seated in a gun.</param>
         /// <param name="roundId">The round's content ID or the game's item name, such as "Round_9x19mm_FMJ_115gr".</param>

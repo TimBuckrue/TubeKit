@@ -1,0 +1,55 @@
+{
+ "format": "tubekit.items",
+ "version": 9,
+ "producer": "tests\\docs\\make_docs_stuff.py",
+ "source": "TubeKit 4 Weenies, the level pages",
+ "materials": [
+  {
+   "id": "Ground",
+   "color": [
+    0.42,
+    0.45,
+    0.38
+   ],
+   "roughness": 0.9,
+   "metal": 0
+  },
+  {
+   "id": "Concrete",
+   "color": [
+    0.62,
+    0.62,
+    0.6
+   ],
+   "roughness": 0.85,
+   "metal": 0
+  },
+  {
+   "id": "Steel",
+   "color": [
+    0.55,
+    0.57,
+    0.6
+   ],
+   "roughness": 0.4,
+   "metal": 1
+  },
+  {
+   "id": "decal:Arrow Decal",
+   "base": "tex/Arrow.f45t",
+   "roughness": 0.5,
+   "blend": "transparent",
+   "lit": true,
+   "decal": 0
+  },
+  {
+   "id": "decal:Caution Decal",
+   "base": "tex/Caution.f45t",
+   "roughness": 0.5,
+   "blend": "transparent",
+   "lit": true,
+   "decal": 0
+  }
+ ],
+ "items": []
+}

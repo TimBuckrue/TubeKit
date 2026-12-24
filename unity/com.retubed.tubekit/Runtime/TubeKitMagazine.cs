@@ -54,11 +54,14 @@ namespace TubeKit.Unity
         [Tooltip("Turned once per round below the top round. A turn lays a drum.")]
         public OptionalRotation perRoundRotation = OptionalRotation.Unset();
 
-        [Tooltip("The top round's place in the magazine's own frame. Only for a fit of the mod's own: a template's fit keeps the template's.")]
+        [Tooltip("The top round's place in the magazine's own frame. The stack, the follower, and the feed move with it.")]
         public OptionalVector3 topPosition;
 
-        [Tooltip("The top round's turn in the magazine's own frame. Only for a fit of the mod's own.")]
+        [Tooltip("The top round's turn in the magazine's own frame. The stack turns with it.")]
         public OptionalRotation topRotation = OptionalRotation.Unset();
+
+        [Tooltip("Degrees the stack's line leans from the template's, from -20 to 20. Above 0: the lower rounds sit further forward. The rounds keep their turn.")]
+        public OptionalFloat lean = OptionalFloat.Unset(0f);
 
         [Tooltip("Meters along the stack from the top round to the next, then to the one after, and on, each above 0: the rounds just under the top one are drawn there, so a model's witness holes read right. The rounds below keep the game's steps. Empty: the game's steps.")]
         public List<float> topSteps = new List<float>();

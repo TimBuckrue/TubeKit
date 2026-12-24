@@ -1,6 +1,7 @@
 // A gun made from a game gun as its template. Data only: the exporter
 // (Editor\Export) reads it. Its parts are TubeKit Part components on the nodes, and its points are TubeKit Point
 // components. Unity needs each component in a file of its own name.
+using System;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -15,6 +16,61 @@ namespace TubeKit.Unity
         Bound = 1,
         [Tooltip("The template's objects named in the list.")]
         Listed = 2,
+    }
+
+    /// <summary>Which hand works a control of the gun, by the hand that holds the gun where the control is worked from.</summary>
+    public enum ControlHand
+    {
+        [Tooltip("The template's.")]
+        [InspectorName("As the template")]
+        Template = 0,
+        [Tooltip("Either hand works it.")]
+        [InspectorName("Either hand")]
+        Both = 1,
+        [Tooltip("Only the left hand works it.")]
+        [InspectorName("Left hand only")]
+        Left = 2,
+        [Tooltip("Only the right hand works it.")]
+        [InspectorName("Right hand only")]
+        Right = 3,
+        [Tooltip("No hand works it by its button.")]
+        [InspectorName("No hand")]
+        None = 4,
+    }
+
+    /// <summary>
+    /// Which hand works each control a hand works by a button. The hand is the one that holds the gun where the control
+    /// is worked from, the main grip for most controls. A hand pose is only a look: this decides which hand works it.
+    /// </summary>
+    [Serializable]
+    public sealed class FirearmHands
+    {
+        [Tooltip("The magazine release.")]
+        public ControlHand magazineRelease;
+
+        [Tooltip("Dropping the slide or bolt from its catch.")]
+        public ControlHand slideRelease;
+
+        [Tooltip("Locking the slide or bolt back on its catch.")]
+        public ControlHand slideLock;
+
+        [Tooltip("A selector with a safe position and one way to fire, such as a thumb safety.")]
+        public ControlHand safety;
+
+        [Tooltip("Any other fire selector.")]
+        public ControlHand selector;
+
+        [Tooltip("An action lock worked by a button.")]
+        public ControlHand actionLock;
+
+        [Tooltip("A revolver's cylinder release.")]
+        public ControlHand cylinderRelease;
+
+        [Tooltip("A revolver's ejector worked by a button.")]
+        public ControlHand ejector;
+
+        [Tooltip("A revolver's hammer cocked by a button.")]
+        public ControlHand hammer;
     }
 
     /// <summary>
@@ -63,5 +119,17 @@ namespace TubeKit.Unity
 
         [Tooltip("The magazine fits its well takes: template, own:<ID>, or a game fit's ID. Empty: the template's.")]
         public List<string> fits = new List<string>();
+
+        [Tooltip("The muzzle mount types it takes, which decide the muzzle devices that go on, as full content IDs. Empty: the template's.")]
+        public List<string> muzzleMounts = new List<string>();
+
+        [Tooltip("On: it takes no muzzle device at all.")]
+        public bool noMuzzleDevice;
+
+        [Tooltip("Meters, above 0 and at most 0.1: the length of each thread of its muzzle mount. Off: the template's, or 15.75 mm.")]
+        public OptionalFloat muzzleThreadLength = OptionalFloat.Unset(0.01575f);
+
+        [Tooltip("Which hand works each control. As the template: the template's.")]
+        public FirearmHands hands = new FirearmHands();
     }
 }

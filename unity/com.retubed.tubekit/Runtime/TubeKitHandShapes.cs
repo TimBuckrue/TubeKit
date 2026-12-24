@@ -1,9 +1,9 @@
 // The hand shapes of one grab point. Data only: the exporter (Editor\Export) reads it, the importer and the Scene view
 // tool (Editor\Hands) write it. Unity needs each component in a file of its own name.
 //
-// Which grab point it is for, one rule:
-//   Grab Point empty: the TubeKit Grab Point on the same GameObject. This is the way on a prop and an attachment.
-//   Grab Point set:   the template's grab point of that object name, path under the item's root, or "(root)". This is
+// Which grab point it is for, one rule (the field grabPoint, shown as Grip):
+//   Grip empty:       the TubeKit Grab Point on the same GameObject. This is the way on a prop and an attachment.
+//   Grip set:         the template's grab point of that object name, path under the item's root, or "(root)". This is
 //                     the way on a round, a magazine, and a gun made from a template, whose grab points are not objects
 //                     of the prefab. The node it sits on does not change which grab point it is for.
 // On a template kind it sits on a child node of the item made for it, one node per grab point. On a gun it may instead
@@ -18,8 +18,8 @@ namespace TubeKit.Unity
     /// <summary>
     /// How the hands sit and close on one grab point, in the main shape and in each state the item's scripts blend in.
     /// Holds only the author's changes: the game supplies the hand. On a prop or an attachment, put it on the node of the
-    /// TubeKit Grab Point and leave Grab Point empty. On a round, a magazine, or a gun made from a template, put it on a
-    /// child node of its own and name the template's grab point.
+    /// TubeKit Grab Point and leave Grip empty. On a round, a magazine, or a gun made from a template, put it on a
+    /// child node of its own, and choose the template's grab point in Grip.
     /// </summary>
     [DisallowMultipleComponent]
     [AddComponentMenu("TubeKit/TubeKit Hand Shapes")]
@@ -28,7 +28,7 @@ namespace TubeKit.Unity
         /// <summary>The template's grab point on the item's root object.</summary>
         public const string RootPoint = "(root)";
 
-        [Tooltip("Empty on a prop or an attachment: the TubeKit Grab Point on this GameObject. On a round, a magazine, or a gun: the template's grab point by its object name, such as _MainGrip, its path under the item's root, or (root).")]
+        [Tooltip("The grip these hand shapes are for. Empty on a prop or an attachment: the TubeKit Grab Point on this GameObject. On a round, a magazine, or a gun: the template's grab point by its object name, such as _MainGrip, its path under the item's root, or (root).")]
         public string grabPoint = "";
 
         [Tooltip("The main shape and the states the author shaped. One entry per shape ID.")]

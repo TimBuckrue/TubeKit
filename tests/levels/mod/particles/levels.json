@@ -1,0 +1,567 @@
+{
+ "format": "tubekit.levels",
+ "version": 2,
+ "producer": "make_particles",
+ "levels": [
+  {
+   "id": "Particles",
+   "name": "Test Particles",
+   "description": "A fountain, smoke, sparks, and a fire for TubeKit's particle test.",
+   "spawn": {
+    "pos": [
+     0,
+     0,
+     0
+    ]
+   },
+   "sky": {
+    "color": [
+     0.45,
+     0.62,
+     0.85
+    ]
+   },
+   "ambient": {
+    "color": [
+     0.5,
+     0.5,
+     0.5
+    ],
+    "intensity": 1
+   },
+   "nodes": [
+    {
+     "name": "Floor",
+     "primitive": "cube",
+     "materials": [
+      "Floor"
+     ],
+     "pos": [
+      0,
+      -0.5,
+      0
+     ],
+     "scale": [
+      40,
+      1,
+      40
+     ],
+     "colliders": [
+      {
+       "shape": "box",
+       "size": [
+        1,
+        1,
+        1
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Wall",
+     "primitive": "cube",
+     "materials": [
+      "Wall"
+     ],
+     "pos": [
+      0,
+      2,
+      7
+     ],
+     "scale": [
+      12,
+      4,
+      0.5
+     ],
+     "colliders": [
+      {
+       "shape": "box",
+       "size": [
+        1,
+        1,
+        1
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Sun",
+     "rot": [
+      0.4161977,
+      0.1573787,
+      -0.0733869,
+      0.8925389
+     ],
+     "light": {
+      "type": "directional",
+      "color": [
+       1,
+       1,
+       1
+      ],
+      "intensity": 1
+     }
+    },
+    {
+     "name": "Fountain",
+     "pos": [
+      -3.0,
+      0.0,
+      5.0
+     ],
+     "rot": [
+      -0.70710678,
+      0,
+      0,
+      0.70710678
+     ],
+     "particles": {
+      "main": {
+       "duration": 5,
+       "loop": true,
+       "startLifetime": {
+        "c": 2
+       },
+       "startSpeed": {
+        "c": 5
+       },
+       "startSize": {
+        "c": 0.15
+       },
+       "gravityModifier": {
+        "c": 1
+       },
+       "startColor": {
+        "color": [
+         0.3,
+         0.6,
+         1.0,
+         1.0
+        ]
+       },
+       "simulationSpace": "World",
+       "playOnAwake": true,
+       "maxParticles": 400
+      },
+      "emission": {
+       "rateOverTime": {
+        "c": 80
+       }
+      },
+      "shape": {
+       "shapeType": "Cone",
+       "angle": 12,
+       "radius": 0.05
+      },
+      "subEmitters": [
+       {
+        "node": 4,
+        "type": "Death",
+        "inherit": [
+         "Color"
+        ]
+       }
+      ],
+      "renderer": {
+       "renderMode": "Billboard",
+       "material": "particle:Water"
+      }
+     }
+    },
+    {
+     "name": "Splash",
+     "parent": 3,
+     "particles": {
+      "main": {
+       "startLifetime": {
+        "c": 0.4
+       },
+       "startSpeed": {
+        "c": 1
+       },
+       "startSize": {
+        "c": 0.05
+       },
+       "simulationSpace": "World",
+       "playOnAwake": false,
+       "maxParticles": 200
+      },
+      "emission": {
+       "rateOverTime": {
+        "c": 0
+       },
+       "bursts": [
+        {
+         "time": 0,
+         "count": {
+          "c": 3
+         }
+        }
+       ]
+      },
+      "shape": {
+       "shapeType": "Hemisphere",
+       "radius": 0.05
+      },
+      "renderer": {
+       "material": "particle:Water"
+      }
+     }
+    },
+    {
+     "name": "Smoke",
+     "pos": [
+      -1.0,
+      0.0,
+      5.0
+     ],
+     "particles": {
+      "main": {
+       "loop": true,
+       "startLifetime": {
+        "c": 4
+       },
+       "startSpeed": {
+        "c": 0.3
+       },
+       "startSize": {
+        "c2": [
+         0.6,
+         1.0
+        ]
+       },
+       "simulationSpace": "World",
+       "playOnAwake": true,
+       "maxParticles": 200,
+       "startColor": {
+        "color": [
+         1,
+         1,
+         1,
+         1
+        ]
+       }
+      },
+      "emission": {
+       "rateOverTime": {
+        "c": 20
+       }
+      },
+      "shape": {
+       "shapeType": "Sphere",
+       "radius": 0.3
+      },
+      "velocityOverLifetime": {
+       "x": {
+        "c": 0
+       },
+       "y": {
+        "c": 0.8
+       },
+       "z": {
+        "c": 0
+       },
+       "space": "World"
+      },
+      "colorOverLifetime": {
+       "color": {
+        "gradient": {
+         "mode": "Blend",
+         "colors": [
+          [
+           0,
+           1,
+           1,
+           1
+          ],
+          [
+           1,
+           1,
+           1,
+           1
+          ]
+         ],
+         "alphas": [
+          [
+           0,
+           1
+          ],
+          [
+           0.7,
+           0.8
+          ],
+          [
+           1,
+           0
+          ]
+         ]
+        }
+       }
+      },
+      "sizeOverLifetime": {
+       "size": {
+        "k": [
+         [
+          0,
+          0.5,
+          0,
+          0.5,
+          0.333,
+          0.333,
+          0
+         ],
+         [
+          1,
+          1,
+          0.5,
+          0,
+          0.333,
+          0.333,
+          0
+         ]
+        ],
+        "x": 1
+       }
+      },
+      "rotationOverLifetime": {
+       "z": {
+        "c2": [
+         -0.5,
+         0.5
+        ]
+       }
+      },
+      "noise": {
+       "strength": {
+        "c": 0.3
+       },
+       "frequency": 0.5,
+       "quality": "Medium",
+       "octaveCount": 1
+      },
+      "renderer": {
+       "material": "particle:Smoke",
+       "sortMode": "Distance"
+      }
+     }
+    },
+    {
+     "name": "Sparks",
+     "pos": [
+      1.0,
+      1.0,
+      5.0
+     ],
+     "particles": {
+      "main": {
+       "loop": true,
+       "startLifetime": {
+        "c": 0.6
+       },
+       "startSpeed": {
+        "c2": [
+         3,
+         6
+        ]
+       },
+       "startSize": {
+        "c": 0.03
+       },
+       "gravityModifier": {
+        "c": 1
+       },
+       "simulationSpace": "World",
+       "playOnAwake": true,
+       "maxParticles": 300
+      },
+      "emission": {
+       "rateOverTime": {
+        "c": 0
+       },
+       "bursts": [
+        {
+         "time": 0,
+         "count": {
+          "c": 30
+         },
+         "cycles": 0,
+         "interval": 0.5
+        }
+       ]
+      },
+      "shape": {
+       "shapeType": "Sphere",
+       "radius": 0.05
+      },
+      "collision": {
+       "bounce": {
+        "c": 0.4
+       },
+       "dampen": {
+        "c": 0.2
+       },
+       "quality": "Medium"
+      },
+      "trails": {
+       "ratio": 0.3,
+       "lifetime": {
+        "c": 0.15
+       },
+       "widthOverTrail": {
+        "c": 0.5
+       }
+      },
+      "renderer": {
+       "renderMode": "Stretch",
+       "velocityScale": 0.05,
+       "lengthScale": 1,
+       "material": "particle:Spark",
+       "trailMaterial": "particle:Spark"
+      }
+     }
+    },
+    {
+     "name": "Fire",
+     "pos": [
+      3.0,
+      0.0,
+      5.0
+     ],
+     "rot": [
+      -0.70710678,
+      0,
+      0,
+      0.70710678
+     ],
+     "particles": {
+      "main": {
+       "loop": true,
+       "startLifetime": {
+        "c": 1
+       },
+       "startSpeed": {
+        "c": 1
+       },
+       "startSize": {
+        "c": 0.5
+       },
+       "simulationSpace": "World",
+       "playOnAwake": true,
+       "maxParticles": 100,
+       "startColor": {
+        "color": [
+         1,
+         1,
+         1,
+         1
+        ]
+       }
+      },
+      "emission": {
+       "rateOverTime": {
+        "c": 40
+       }
+      },
+      "shape": {
+       "shapeType": "Cone",
+       "angle": 10,
+       "radius": 0.2
+      },
+      "colorOverLifetime": {
+       "color": {
+        "gradient": {
+         "mode": "Blend",
+         "colors": [
+          [
+           0,
+           1,
+           1,
+           1
+          ],
+          [
+           1,
+           1,
+           1,
+           1
+          ]
+         ],
+         "alphas": [
+          [
+           0,
+           1
+          ],
+          [
+           0.7,
+           0.8
+          ],
+          [
+           1,
+           0
+          ]
+         ]
+        }
+       }
+      },
+      "textureSheetAnimation": {
+       "numTilesX": 2,
+       "numTilesY": 2,
+       "frameOverTime": {
+        "k": [
+         [
+          0,
+          0,
+          1,
+          1,
+          0.333,
+          0.333,
+          0
+         ],
+         [
+          1,
+          1,
+          1,
+          1,
+          0.333,
+          0.333,
+          0
+         ]
+        ],
+        "x": 1
+       }
+      },
+      "renderer": {
+       "material": "particle:Fire",
+       "activeVertexStreams": [
+        "Position",
+        "Normal",
+        "Color",
+        "UV",
+        "UV2",
+        "AnimBlend"
+       ]
+      }
+     }
+    },
+    {
+     "name": "Refused",
+     "pos": [
+      0.0,
+      0.0,
+      8.0
+     ],
+     "particles": {
+      "main": {
+       "maxParticles": 50
+      },
+      "lights": {
+       "ratio": 1
+      },
+      "renderer": {
+       "material": "particle:Spark"
+      }
+     }
+    }
+   ]
+  }
+ ]
+}

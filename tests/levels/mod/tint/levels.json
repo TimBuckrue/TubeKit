@@ -1,0 +1,79 @@
+{
+  "format": "tubekit.levels",
+  "version": 2,
+  "minReader": 1,
+  "producer": "TubeKit for Unity 1.2.0",
+  "levels": [
+    {
+      "id": "TestTint",
+      "name": "Test Tint",
+      "description": "Two terrains painted alike, one tinted from its layers, for TubeKit's level test.",
+      "spawn": {
+        "pos": [18, 0, 10],
+        "rot": [0, 0, 0, 1]
+      },
+      "vendo": {
+        "pos": [30, 0, 32],
+        "rot": [0, 0.9689932, 0, -0.24708746]
+      },
+      "drawDistance": 1000,
+      "sky": {
+        "color": [0.45, 0.62, 0.85]
+      },
+      "ambient": {
+        "color": [0.5, 0.5, 0.55],
+        "intensity": 1
+      },
+      "fog": {
+        "color": [0.75, 0.8, 0.85],
+        "density": 0
+      },
+      "surface": "Concrete_Solid",
+      "nodes": [
+        {
+          "name": "Sun",
+          "rot": [0.40821794, -0.23456973, 0.10938166, 0.8754261],
+          "light": {
+            "type": "directional",
+            "color": [1, 0.96, 0.9],
+            "intensity": 1.1
+          }
+        },
+        {
+          "name": "Tinted",
+          "pos": [-34, 0, 4]
+        },
+        {
+          "name": "Tinted Chunk 0 0",
+          "parent": 1,
+          "mesh": 0,
+          "materials": ["Pale Tinted"],
+          "castShadows": true,
+          "colliders": [
+            {
+              "shape": "mesh",
+              "mesh": 0
+            }
+          ]
+        },
+        {
+          "name": "Plain",
+          "pos": [2, 0, 4]
+        },
+        {
+          "name": "Plain Chunk 0 0",
+          "parent": 3,
+          "mesh": 1,
+          "materials": ["Pale"],
+          "castShadows": true,
+          "colliders": [
+            {
+              "shape": "mesh",
+              "mesh": 1
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

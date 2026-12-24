@@ -30,6 +30,7 @@ Menus are written as paths: **TubeKit > TubeKit Window** is the item TubeKit Win
 | **TubeKit > Create > Magazine** | A magazine. |
 | **TubeKit > Create > Round** | A round. |
 | **TubeKit > Create > Gloves** | A glove skin on the game's Gloves_Tactical_1, with a base map of colored squares to paint over. See [A glove skin](item-glove-skin.md). |
+| **TubeKit > Create > Skin** | A skin on the game's own items, for the game's G17Gen3, listed with the mod's items. Read Item fills its materials. See [A gun skin](item-gun-skin.md). |
 | **TubeKit > Create > Level** | A level of Unity's shapes, in a new scene beside the profile, added to its Levels. See [Your first level](level-first.md). |
 
 ## The GameObject menu
@@ -47,8 +48,14 @@ Menus are written as paths: **TubeKit > TubeKit Window** is the item TubeKit Win
 | **GameObject > TubeKit > Magazine** | The same as TubeKit > Create > Magazine. |
 | **GameObject > TubeKit > Round** | The same as TubeKit > Create > Round. |
 | **GameObject > TubeKit > Gloves** | The same as TubeKit > Create > Gloves. |
+| **GameObject > TubeKit > Skin** | The same as TubeKit > Create > Skin. |
+| **GameObject > TubeKit > Game Part** | Under the selected object of an item: a child that draws a part of a game item, the whole G17Gen3 to start. See [Use a game part in your item](item-game-part.md). |
 | **GameObject > TubeKit > Player Start** | A TubeKit Player Start in the open scene: where the player stands when a level loads. |
 | **GameObject > TubeKit > VendO Place** | A TubeKit VendO Place in the open scene: where a level's VendO stands. |
+| **GameObject > TubeKit > Item Spawn** | A TubeKit Spawn of the kind Item in the open scene: a game item or an item of the mod, placed when a level loads. |
+| **GameObject > TubeKit > Enemy Spawn** | A TubeKit Spawn of the kind Enemy in the open scene: the game's enemies, placed when a level loads. |
+| **GameObject > TubeKit > Course Target** | A TubeKit Spawn of the kind Course Target in the open scene: paper, steel, or another element of a dynamic shooting course. |
+| **GameObject > TubeKit > Course Area** | A TubeKit Course Area at the Player Start of the open scene: a box a dynamic shooting course is shot from. |
 
 ## Components' header menus
 
@@ -78,7 +85,8 @@ The buttons each window and inspector draws, by their label. Some show only when
 - The inspectors of attach points, mount sensors, grab points, and toggles: **Add Box Collider**, **Add Toggle**.
 - The inspectors of lasers, sights, scopes, and mounts: **Add Grab Point**, **Declare Mount Type**.
 - The inspectors of rounds, magazines, guns, parts, and points: **Add Point**.
-- The TubeKit Hand Shapes inspector: **Stop**, **Clear**, **Drop**, **Own**, **Wrap**, **Mirror to ...**, **Mirror All to ...**.
+- The TubeKit Hand Shapes inspector: **Stop**, **Reset**, **Own**, **Same as Main**, **Wrap**, **Mirror to ...**, **Mirror All to ...**.
+- The TubeKit Skin inspector: **Write UV Layout**, **Add Material**.
 - The TubeKit Level inspector: **Check**, **Take Picture**.
 
 The buttons on a line of the **Problems** list and of an inspector's problems fix what the line is about. [Checks and how to fix them](item-checks.md) and [The level's checks and their fixes](level-checks.md) list them.

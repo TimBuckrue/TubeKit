@@ -454,6 +454,7 @@ namespace TubeKit.Unity.Editor
 
         static void Wrist(HandContext ctx, bool left, Frame[] world)
         {
+            HandMoveWarning.Idle();
             if (!HandTool.CanTurn(ctx, HandJoints.Wrist)) return;
             var w = world[HandJoints.Wrist];
             var at = HandContext.Vec(w.P);
@@ -478,6 +479,7 @@ namespace TubeKit.Unity.Editor
             else Handles.TransformHandle(ref got, ref turned);
             if (EditorGUI.EndChangeCheck())
             {
+                HandMoveWarning.Moving(ctx);
                 var move = Moved(key, got);
                 var turn = Turned(key, turned);
                 HandTool.MoveWrist(ctx, left, HandContext.Vec(move), turn);

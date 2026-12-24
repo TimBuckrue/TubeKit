@@ -1,0 +1,19 @@
+{
+  "package": "ok",
+  "items": [
+    "FinePart"
+  ],
+  "skipped": {
+    "WithMesh": "nodes[1].gamePart",
+    "WithPrimitive": "nodes[1].gamePart",
+    "NotObject": "nodes[1].gamePart",
+    "NoItem": "nodes[1].gamePart.item",
+    "ItemEmpty": "nodes[1].gamePart.item",
+    "ItemWithSpace": "nodes[1].gamePart.item",
+    "PartLeadingSlash": "nodes[1].gamePart.part",
+    "PartTrailingSlash": "nodes[1].gamePart.part",
+    "PartNumber": "nodes[1].gamePart.part",
+    "CollidersText": "nodes[1].gamePart.colliders"
+  },
+  "warnings": 0
+}

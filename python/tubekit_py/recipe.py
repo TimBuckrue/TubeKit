@@ -41,11 +41,12 @@ Items, each from one source, chosen by one of:
 and optionally: "id", "name", "kind" (prop, attachment, round, magazine, firearm, or auto), "mass", "drag",
 "angularDrag", "surface", "contentId", "grab" (an object, or null for no grab points), "attachment" (fields of an
 attachment to set: "kind", "mounts", "railSoundsFrom", "allowDirectGrab"), "vendo" (fields to set, or null to keep it
-out of the VendO), "sounds" (true to convert the attach and detach sounds, the default).
+out of the VendO), "sounds" (true, the default, to convert an attachment's attach and detach sounds and a gun's own
+sounds, as sound replacements kept to it).
 A round, a magazine, or a gun (format 2, made from a game item) may also set the choices the converter makes:
 "template" (a game item's ID), "parts" (the gun's bindings, firearm.parts as the package writes them), "points" (the
 gun's points: a point's name to a node's name, or null to leave it out), "shotSoundFrom" (a game gun whose shot
-sound is used, or null for the template's), and "mainGrip" ("converted", the default:
+sound is used, or null for the template's, in place of the gun's own shot), and "mainGrip" ("converted", the default:
 the first game's hold point moved to where the game's hand holds, or "copied": as it is).
 "all" converts every item of a source that converts, with the defaults.
 

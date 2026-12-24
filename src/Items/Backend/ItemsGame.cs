@@ -239,5 +239,23 @@ namespace TubeKit.Backend
             rb.linearVelocity = Vector3.zero;
             rb.angularVelocity = Vector3.zero;
         }
+
+        /// <summary>
+        /// the name the VendO shows for a game item (ItemSpawnerDef._itemName), else the definition's display name, else
+        /// the asset's name. The hand sheet, the template sheet, the skin sheet, and the Skins page name items by it
+        /// </summary>
+        [MethodImpl(MethodImplOptions.NoInlining)]
+        internal static string VendoName(ItemDef def)
+        {
+            if (def == null) return null;
+            try
+            {
+                if (def.TryGetProperty<ItemSpawnerDef>(out var sp) && sp != null && TemplateFields.Get<string>(sp, "_itemName", null) is string n && n.Length > 0) return n;
+                var p = def.GetType().GetProperty("DisplayName");
+                if (p != null && p.PropertyType == typeof(string) && p.GetValue(def) is string d && d.Length > 0) return d;
+            }
+            catch (Exception) { }
+            return def.name;
+        }
     }
 }

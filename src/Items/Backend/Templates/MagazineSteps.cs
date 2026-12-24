@@ -42,17 +42,13 @@ namespace TubeKit.Backend
         sealed class Box { internal float[] Steps; }
         static readonly ConditionalWeakTable<Magazine, Box> seen = new ConditionalWeakTable<Magazine, Box>();
 
-        /// <summary>null when the container's stack takes top steps, else why not</summary>
+        /// <summary>null when the container's stack takes top steps, else why not (MagazineStack's rule)</summary>
         internal static string Refusal(Magazine.MagazineRoundContainer rc)
         {
             if (rc == null) return "the magazine has no round list";
-            if (rc.Arrangement != Magazine.CartridgeArrangement.SingleColumn && rc.Arrangement != Magazine.CartridgeArrangement.DoubleColumnSingleFeed)
-                return "its stack is " + rc.Arrangement + ", and top steps take one column or two that feed from the middle";
-            if (rc.ColumnUseRoundLength) return "its rounds are spaced by their length";
-            if (rc.ColumnCurvature != 0f) return "its stack curves, and top steps take a straight stack";
-            if (Quaternion.Angle(rc.PerRoundOffset.rotation, Quaternion.identity) > 0.01f) return "its stack turns once per round, and top steps take a straight stack";
-            if (rc.ColumnAxis.sqrMagnitude < 1e-8f) return "its stack has no direction";
-            return null;
+            var q = rc.PerRoundOffset.rotation;
+            var a = rc.ColumnAxis;
+            return MagazineStack.StepsRefusal((int)rc.Arrangement, rc.ColumnUseRoundLength, rc.ColumnCurvature, new[] { q.x, q.y, q.z, q.w }, new[] { a.x, a.y, a.z });
         }
 
         /// <summary>the item's steps, used from now on by every magazine of that content ID. Patches the game once</summary>
@@ -101,34 +97,19 @@ namespace TubeKit.Backend
             return steps;
         }
 
+        /// <summary>the magazine's steps, or null (MagazineStackGame reads them for the preview checks)</summary>
+        internal static float[] StepsFor(Magazine mag) => mag == null ? null : StepsOf(mag);
+
         /// <summary>the game's length along the stack from the top round to round k (L(k) above)</summary>
-        internal static float GameLength(Magazine.MagazineRoundContainer rc, int k)
-        {
-            float d = rc.RoundDiameter;
-            if (rc.Arrangement == Magazine.CartridgeArrangement.SingleColumn) return k * d;
-            float full = rc.DoubleColumnAngle * Mathf.Deg2Rad;
-            int s = rc.SingleFeedStraightRounds, n = rc.SingleFeedInterpolatedRounds;
-            float len = 0f;
-            for (int j = 0; j < k; j++)
-            {
-                float a = j > s ? (j == 0 || n + s < j ? full : full * ((float)(j - s) / (n + 1))) : 0f;
-                len += d * Mathf.Cos(a);
-            }
-            return len;
-        }
+        internal static float GameLength(Magazine.MagazineRoundContainer rc, int k) =>
+            MagazineStack.GameLength((int)rc.Arrangement, rc.RoundDiameter, rc.DoubleColumnAngle, rc.SingleFeedStraightRounds, rc.SingleFeedInterpolatedRounds, k);
 
         /// <summary>the package's length along the stack from the top round to round k (L'(k) above)</summary>
-        internal static float StepLength(Magazine.MagazineRoundContainer rc, float[] steps, int k)
-        {
-            int m = System.Math.Min(k, steps.Length);
-            float len = 0f;
-            for (int j = 0; j < m; j++) len += steps[j];
-            if (k > steps.Length) len += GameLength(rc, k) - GameLength(rc, steps.Length);
-            return len;
-        }
+        internal static float StepLength(Magazine.MagazineRoundContainer rc, float[] steps, int k) =>
+            MagazineStack.StepLength((int)rc.Arrangement, rc.RoundDiameter, rc.DoubleColumnAngle, rc.SingleFeedStraightRounds, rc.SingleFeedInterpolatedRounds, steps, k);
 
         static float Move(Magazine.MagazineRoundContainer rc, float[] steps, int k) =>
-            k <= 0 ? 0f : StepLength(rc, steps, k) - GameLength(rc, k);
+            MagazineStack.StepMove((int)rc.Arrangement, rc.RoundDiameter, rc.DoubleColumnAngle, rc.SingleFeedStraightRounds, rc.SingleFeedInterpolatedRounds, steps, k);
 
         [MethodImpl(MethodImplOptions.NoInlining)]
         static void AfterPoses(Magazine __instance, int roundContainerIndex, int roundOffset, ref Pose followerPose, ref Pose[] dummyRoundPoses, Pose[] __result)

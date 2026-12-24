@@ -231,6 +231,28 @@ namespace TubeKit
             try { if (SelfTestGame.IsPaused()) SelfTestGame.ForceUnpause(); } catch (Exception) { }
         }
 
+        /// <summary>real seconds a scene change may stand paused before the pause is taken off</summary>
+        const float PausedInTransition = 8f;
+
+        /// <summary>
+        /// Takes off a pause that would hold a scene change: at once outside a transition, and inside one once it has
+        /// stood paused for <see cref="PausedInTransition"/> real seconds. The game pauses itself when its window loses
+        /// focus, in the middle of a transition too, and a transition does not go on at time scale 0.
+        /// </summary>
+        void UnpauseWhenHeld(ref float pausedSince, string what)
+        {
+            if (!Try(SelfTestGame.IsPaused)) { pausedSince = -1f; return; }
+            if (!Try(SelfTestGame.Transitioning)) { UnpauseIfPaused(); pausedSince = -1f; return; }
+            float now = Time.realtimeSinceStartup;
+            if (pausedSince < 0f) { pausedSince = now; return; }
+            if (now - pausedSince < PausedInTransition) return;
+            // the game refuses to unpause while it loads a scene, so the plain call does nothing here
+            try { SelfTestGame.ForceUnpauseInTransition(); } catch (Exception) { }
+            pausedSince = -1f;
+            Log($"{what}: the game stood paused inside the scene change for {PausedInTransition:F0} s (its window lost focus): unpaused" +
+                (Try(SelfTestGame.IsPaused) ? ", and it is still paused" : ""));
+        }
+
         /// <summary>Waits until a scene is loaded and settled: the player is there and no transition runs.</summary>
         /// <param name="seconds">The longest wait in real seconds. Past it, a failed check says so.</param>
         public IEnumerator WaitSettled(float seconds = 120f) => WaitFor(false, seconds);
@@ -295,7 +317,7 @@ namespace TubeKit
                 yield break;
             }
             Log($"loading {contentId}");
-            float t0 = Time.realtimeSinceStartup, since = -1f, report = t0, nextLook = t0 + 1f;
+            float t0 = Time.realtimeSinceStartup, since = -1f, report = t0, nextLook = t0 + 1f, pausedSince = -1f;
             while (!Ended)
             {
                 // every frame: a module that knows the level will never load ends the wait at once, with no check
@@ -310,7 +332,7 @@ namespace TubeKit
                 {
                     nextLook = now + 0.25f;
                     // a pause left over would hold the level at time scale 0
-                    if (!Try(SelfTestGame.Transitioning)) UnpauseIfPaused();
+                    UnpauseWhenHeld(ref pausedSince, "LoadLevel");
                     string unmet = Unmet(false, contentId);
                     if (unmet == null) { if (since < 0) since = now; if (now - since >= 2f) break; }
                     else since = -1f;
@@ -375,12 +397,12 @@ namespace TubeKit
             }
             Log("returning to the Hub through " + how);
             yield return new WaitForSecondsRealtime(1f);
-            float since = -1f, elsewhere = -1f, report = Time.realtimeSinceStartup;
+            float since = -1f, elsewhere = -1f, report = Time.realtimeSinceStartup, pausedSince = -1f;
             bool fellBack = how.Contains("wrist menu");
             while (!Ended)
             {
                 float now = Time.realtimeSinceStartup;
-                if (!Try(SelfTestGame.Transitioning)) UnpauseIfPaused();
+                UnpauseWhenHeld(ref pausedSince, "ReturnToHub");
                 bool settled = Try(SelfTestGame.Settled), hub = Try(SelfTestGame.InHub);
                 bool ok = settled && hub;
                 Waiting("ReturnToHub", t0, ref report, ok ? null : Unmet(true, null));

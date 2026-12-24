@@ -97,17 +97,35 @@ def digest(s):
     f = s["firearm"]
     if f is not None:
         out.append(f"firearm {t(f['class'])} {t(f['action'])} {t(f['kind'])} {lst(f['fireModes'])} {lst(f['calibers'])} {lst(f['fits'])} "
-                   f"{lst(f['actionMoves'])} {lst(f['muzzleMoves'])}")
+                   f"{lst(f['actionMoves'])} {lst(f['muzzleMoves'])} {'-' if f['muzzleMounts'] is None else lst(f['muzzleMounts'])} "
+                   f"{'-' if f['hands'] is None else ','.join(k + '=' + x for k, x in f['hands'].items())}")
+        if f["motions"] is None:
+            out.append("motions -")
+        else:
+            for role, ms in f["motions"].items():
+                out.append(f"motions {role} {len(ms)}")
+                out += [f"motion {m['path']}|{m['type']} {v(m['end'])} {b(m['additive'])} "
+                        + " ".join(f"{n(k['at'])}={v(k['move'])}" for k in m["keys"])
+                        + " positions " + ("-" if m["positions"] is None else ",".join(m["positions"])) for m in ms]
     m = s["magazine"]
     if m is not None:
         out.append(f"magazine {t(m['fit'])} {lst(m['calibers'])} {t(m['container'])} {t(m['arrangement'])} {m['containers']} "
                    f"{place(m['topRound'])} {place(m['perRound'])} {t(m['follower'])} {t(m['spring'])} {lst(m['shownRounds'])}")
         out += [f"stack {i} " + " ".join(place(p) for p in st) for i, st in enumerate(m["stacks"])]
+        c = m["column"]
+        if c is not None:
+            out.append(f"column {n(c['spacing'])} {v(c['axis'])} {v(c['curveAxis'])} {n(c['curvature'])} {n(c['straight'])} "
+                       f"{b(c['roundLength'])} {n(c['doubleAngle'])} {b(c['startSide'])} {c['straightRounds']} {c['blendRounds']} "
+                       f"{c['capacity']} {c['visibleRounds']} {b(c['followerMoves'])} {place(c['followerRest'])} "
+                       f"{place(c['followerParent'])} {n(c['followerOffset'])} {place(c['followerPose'])} "
+                       f"{b(c['followerByLastRound'])} {c['dummies']} {c['dummyStart']}")
     r = s["round"]
     if r is not None:
         out.append(f"round {t(r['caliber'])} {t(r['projectile'])} {lst(r['live'])} {lst(r['spent'])} {box(r['liveBox'])} "
                    f"{box(r['spentBox'])} {d(r['pressurePSI'])} {d(r['recoilMultiplier'])} {d(r['damageMultiplier'])} "
                    f"{d(r['dragMultiplier'])}")
+    out += [f"sound {x['path']}|{x['component']}|{x['field']}|{x['kind']}|{x['profile']} "
+            + " ".join(f"{k}={e}" for k, e in x["events"].items()) for x in s["sounds"]]
     out += ["problem " + p for p in s["problems"]]
     return out
 
@@ -185,6 +203,9 @@ BROKEN = [
     ("gun_kind", "SampleBoltRifle", _set(["firearm", "kind"], 2), "firearm.kind"),
     ("action_moves", "SamplePistol", _set(["firearm", "actionMoves"], ["Slide", "Nope"]), "firearm.actionMoves"),
     ("muzzle_moves", "SamplePistol", _set(["firearm", "muzzleMoves"], "_Muzzle"), "firearm.muzzleMoves"),
+    ("muzzle_mounts", "SamplePistol", _set(["firearm", "muzzleMounts"], "MuzzleThreaded_Narrow"), "firearm.muzzleMounts"),
+    ("hands_list", "SamplePistol", _set(["firearm", "hands"], ["right"]), "firearm.hands"),
+    ("hands_word", "SamplePistol", _set(["firearm", "hands", "safety"], "thumb"), "firearm.hands.safety"),
     ("mag_containers", "SampleMagazine", _set(["magazine", "containers"], -1), "magazine.containers"),
     ("mag_top", "SampleMagazine", _set(["magazine", "topRound"], [0, 0, 0]), "magazine.topRound"),
     ("mag_top_pos", "SampleMagazine", _drop(["magazine", "topRound", "pos"]), "magazine.topRound.pos"),
@@ -196,11 +217,40 @@ BROKEN = [
     ("mag_stack", "SampleMagazine", _set(["magazine", "stacks", 0], "x"), "magazine.stacks[0]"),
     ("mag_stack_place", "SampleMagazine", _set(["magazine", "stacks", 1, 0], None), "magazine.stacks[1][0]"),
     ("mag_stack_pos", "SampleMagazine", _drop(["magazine", "stacks", 0, 2, "pos"]), "magazine.stacks[0][2].pos"),
+    ("mag_column", "SampleMagazine", _set(["magazine", "column"], [1]), "magazine.column"),
+    ("mag_column_spacing", "SampleMagazine", _set(["magazine", "column", "spacing"], "0.01"), "magazine.column.spacing"),
+    ("mag_column_axis", "SampleMagazine", _set(["magazine", "column", "axis"], [0, -1]), "magazine.column.axis"),
+    ("mag_column_side", "SampleMagazine", _set(["magazine", "column", "startSide"], 1), "magazine.column.startSide"),
+    ("mag_column_blend", "SampleMagazine", _set(["magazine", "column", "blendRounds"], 1.5), "magazine.column.blendRounds"),
+    ("mag_column_dummies", "SampleMagazine", _set(["magazine", "column", "dummies"], -1), "magazine.column.dummies"),
+    ("mag_column_rest", "SampleMagazine", _set(["magazine", "column", "followerRest"], [0, 0, 0]), "magazine.column.followerRest"),
+    ("mag_column_pose_rot", "SampleMagazine", _set(["magazine", "column", "followerPose"], {"pos": [0, 0, 0], "rot": [0, 0, 1, 1]}), "magazine.column.followerPose.rot"),
     ("round_live", "SampleRound", _set(["round", "live"], ["Nope"]), "round.live"),
     ("round_spent", "SampleRound", _set(["round", "spent"], "Case_Spent"), "round.spent"),
     ("round_box", "SampleRound", _set(["round", "liveBox", "size"], [1, 1]), "round.liveBox.size"),
     ("round_pressure", "SampleRound", _set(["round", "pressurePSI"], True), "round.pressurePSI"),
     ("problems", "SampleRound", _set(["problems"], [1]), "problems"),
+    ("sounds", "SamplePistol", _set(["sounds"], {}), "sounds"),
+    ("sound_list", "SamplePistol", _set(["sounds", 0], "x"), "sounds[0]"),
+    ("sound_path", "SamplePistol", _set(["sounds", 1, "path"], "Nope"), "sounds[1].path"),
+    ("sound_kind", "SamplePistol", _set(["sounds", 0, "kind"], 3), "sounds[0].kind"),
+    ("sound_profile", "SampleMagazine", _drop(["sounds", 0, "profile"]), "sounds[0].profile"),
+    ("sound_events", "SamplePistol", _set(["sounds", 0, "events"], []), "sounds[0].events"),
+    ("sound_event", "SamplePistol", _set(["sounds", 0, "events", "shots"], ""), "sounds[0].events.shots"),
+    ("motions", "SamplePistol", _set(["firearm", "motions"], []), "firearm.motions"),
+    ("motion_list", "SamplePistol", _set(["firearm", "motions", "trigger"], {}), "firearm.motions.trigger"),
+    ("motion_item", "SamplePistol", _set(["firearm", "motions", "trigger", 1], "x"), "firearm.motions.trigger[1]"),
+    ("motion_path", "SamplePistol", _set(["firearm", "motions", "trigger", 0, "path"], "Nope"), "firearm.motions.trigger[0].path"),
+    ("motion_type", "SamplePistol", _set(["firearm", "motions", "trigger", 0, "type"], "Rotation"), "firearm.motions.trigger[0].type"),
+    ("motion_end", "SamplePistol", _drop(["firearm", "motions", "trigger", 1, "end"]), "firearm.motions.trigger[1].end"),
+    ("motion_keys", "SamplePistol", _set(["firearm", "motions", "trigger", 0, "keys"], {}), "firearm.motions.trigger[0].keys"),
+    ("motion_key", "SamplePistol", _set(["firearm", "motions", "trigger", 0, "keys", 0], 0.5), "firearm.motions.trigger[0].keys[0]"),
+    ("motion_key_at", "SamplePistol", _set(["firearm", "motions", "trigger", 0, "keys", 0, "at"], 1.5), "firearm.motions.trigger[0].keys[0].at"),
+    ("motion_key_move", "SamplePistol", _set(["firearm", "motions", "trigger", 0, "keys", 0, "move"], [1, 0]), "firearm.motions.trigger[0].keys[0].move"),
+    ("motion_additive", "SamplePistol", _set(["firearm", "motions", "trigger", 1, "additive"], 0), "firearm.motions.trigger[1].additive"),
+    ("motion_positions", "SamplePistol", _set(["firearm", "motions", "trigger", 0, "positions"], "rest"), "firearm.motions.trigger[0].positions"),
+    ("motion_one_position", "SamplePistol", _set(["firearm", "motions", "trigger", 0, "positions"], ["rest"]), "firearm.motions.trigger[0].positions"),
+    ("motion_position", "SamplePistol", _set(["firearm", "motions", "trigger", 0, "positions", 1], 1), "firearm.motions.trigger[0].positions[1]"),
 ]
 
 # text as it is: what a strict reader refuses as JSON (both readers say "json"), and JSON that is not an object
@@ -221,6 +271,10 @@ STILL_OK = [
     ("whole_float", "SampleRound", _set(["version"], 1.0)),
     ("no_header", "SampleRound", lambda doc: [doc.pop(k, None) for k in ("name", "tubekit", "retubed", "game", "unity", "written")]),
     ("bare_sections", "SampleMagazine", lambda doc: doc.update({"magazine": {}, "roles": None, "points": None, "values": None, "problems": None})),
+    ("bare_column", "SampleMagazine", _set(["magazine", "column"], {})),
+    ("no_column", "SampleMagazine", _drop(["magazine", "column"])),
+    ("bare_motion", "SamplePistol", _set(["firearm", "motions", "trigger", 1], {"path": "Trigger", "type": "scale", "end": [1, 1, 1]})),
+    ("no_motions", "SamplePistol", _set(["firearm", "motions"], None)),
 ]
 
 
@@ -278,8 +332,30 @@ class PythonReader(unittest.TestCase):
         self.assertEqual([k for k, p in gun["points"].items() if p["bindable"]], ["muzzle", "action", "mainGrip", "rail:_TopRail"])
         self.assertEqual(gun["objects"][14]["path"], "_Phys/Slide#2")
         self.assertEqual(gun["objects"][12]["colliders"][3]["box"], {"center": [0, 0, 0], "size": [0.02, 0.02, 0.02]})
+        # the sound sets a gun names, and the sound of each of their fields (an ID in braces when the game had no name)
+        self.assertEqual([(x["kind"], x["field"]) for x in gun["sounds"]],
+                         [("AudioProfileGunShot", "audio_shot"), ("AudioProfileGunReceiver", "bolts[0].boltAudio"),
+                          ("AudioProfileGunSelector", "safety._audio")])
+        self.assertEqual(gun["sounds"][1]["events"]["boltSlideHitBoltCatch"], "{01234567-89ab-cdef-0123-456789abcdef}")
+        self.assertEqual(bolt["sounds"], [])                   # a sheet of an older TubeKit has none
+        # how the trigger moves: a turn with a point in between, and a part under it that slides
+        trig = gun["firearm"]["motions"]["trigger"]
+        self.assertEqual([(m["path"], m["type"]) for m in trig], [("Trigger", "rotation"), ("Trigger/Safety", "linear")])
+        self.assertEqual((trig[0]["end"], trig[0]["keys"], trig[1]["keys"], trig[1]["additive"]),
+                         ([20, 0, 0], [{"at": 0.25, "move": [2, 0, 0]}], [], False))
+        # the names of the positions, and a motion that names none
+        self.assertEqual((trig[0]["positions"], trig[1]["positions"]), (["rest", "pulled"], None))
+        self.assertEqual(gun["firearm"]["motions"]["safety"][0]["positions"], ["safe", "fire"])
+        self.assertIsNone(bolt["firearm"]["motions"])          # a sheet of an older TubeKit has none
+        # which hand may work each control the template has, and none in a sheet of TubeKit 1.1 or older
+        self.assertEqual(gun["firearm"]["hands"], {"magazineRelease": "both", "slideRelease": "both", "slideLock": "both", "safety": "right"})
+        self.assertIsNone(bolt["firearm"]["hands"])
         mag = sheet.read_file(files[1])["sheet"]
+        self.assertEqual(mag["sounds"][0]["events"]["magazineSeatLoaded"], "event:/Example/Magazine/Seat")
         self.assertIsNone(mag["values"]["magazine.stack.curveRadius"])
+        col = mag["magazine"]["column"]
+        self.assertEqual((col["dummies"], col["blendRounds"], col["followerParent"]), (1, 1, None))
+        self.assertEqual(col["followerPose"], {"pos": [0.0, 0.0, 0.0], "rot": [0.0, 0.0, 0.0, 1.0]})
         self.assertEqual(mag["problems"], ["a made-up note: the line separator \u2028 and a tab\t stay text"])
         rnd = sheet.read_file(files[3])["sheet"]
         # every default of an object
@@ -331,6 +407,7 @@ class Schema(unittest.TestCase):
         self.assertEqual(s["properties"]["kind"]["enum"], sheet.KINDS)
         d = s["$defs"]
         self.assertEqual(d["collider"]["properties"]["shape"]["enum"], sheet.SHAPES)
+        self.assertEqual(d["motion"]["properties"]["type"]["enum"], sheet.MOTION_TYPES)
         self.assertEqual(s["properties"]["roles"]["propertyNames"]["examples"], sheet.ROLES)
         self.assertEqual(s["properties"]["points"]["propertyNames"]["examples"], sheet.POINTS + ["rail:<name>", "well"])
         self.assertEqual(sorted(s["required"]), sorted(["format", "version", "id", "contentId", "kind", "objects"]))
@@ -416,11 +493,17 @@ class CSharp(unittest.TestCase):
         self.assertEqual(gun["name"], 'A "quoted" gun\nwith a line break')
         self.assertEqual(gun["roles"], {"frame": "", "slide": "Slide"})
         self.assertEqual((gun["firearm"]["actionMoves"], gun["firearm"]["muzzleMoves"]), (["Slide", "_Muzzle"], ["_Muzzle"]))
+        self.assertEqual(gun["firearm"]["hands"], {"magazineRelease": "right", "slideRelease": "both"})
         self.assertEqual(gun["values"], {"mass": 0.68, "firearm.slideTravel": 0.03, "firearm.recoilFactor": None})
         self.assertEqual([c["shape"] for c in gun["objects"][1]["colliders"]], ["box", "capsule", "sphere", "mesh", "mesh"])
         self.assertIsNone(gun["objects"][1]["colliders"][4]["box"])
         self.assertEqual(gun["points"]["well"], {"path": None, "pos": [0, -0.03, -0.03], "rot": [0, 0, 0, 1], "bindable": False})
         self.assertEqual(gun["problems"], ["the role hammer could not be read (a test: \\ and \u2028)"])
+        self.assertEqual(list(gun["firearm"]["motions"]), ["trigger", "hammer", "selector"])
+        self.assertEqual(gun["firearm"]["motions"]["trigger"][0]["keys"], [{"at": 0.3, "move": [1.5, 0, 0]}])
+        self.assertEqual((gun["firearm"]["motions"]["trigger"][1]["additive"], gun["firearm"]["motions"]["hammer"]), (True, []))
+        self.assertEqual((gun["firearm"]["motions"]["trigger"][0]["positions"], gun["firearm"]["motions"]["selector"][0]["positions"]),
+                         (["rest", "pulled"], ["safe", "semi", "auto"]))
         with open(res["files"][0], encoding="utf-8") as f:
             text = f.read()
         self.assertIn("\\u2028", text)
@@ -432,6 +515,12 @@ class CSharp(unittest.TestCase):
         self.assertEqual(mag["magazine"]["shownRounds"], ["Follower/Dummy"])
         self.assertEqual(mag["magazine"]["stacks"], [[{"pos": [0, 0.024, -0.013], "rot": [0, 0, 0, 1]},
                                                      {"pos": [0.004, 0.016, -0.013], "rot": [0, 0, 0, 1]}], []])
+        col = mag["magazine"]["column"]
+        self.assertEqual((col["spacing"], col["curvature"], col["startSide"], col["blendRounds"], col["dummies"], col["dummyStart"]),
+                         (0.0099, -2.5, True, 2, 1, 2))
+        self.assertEqual((col["followerRest"], col["followerParent"]), ({"pos": [0, 0.02, 0], "rot": [0, 0, 0, 1]}, {"pos": [0, 0.001, 0], "rot": [0, 0, 0, 1]}))
+        self.assertEqual((col["roundLength"], col["followerByLastRound"]), (True, True))
+        self.assertEqual(col["followerPose"]["rot"], [0.043619, 0, 0, 0.999048])
         rnd = sheet.read_file(res["files"][2])["sheet"]
         self.assertEqual((rnd["tubekit"], rnd["game"], rnd["round"]["pressurePSI"], rnd["round"]["spentBox"]), (None, None, 21664.62, None))
         from tk import templates as T

@@ -1,0 +1,10 @@
+{
+ "error": null,
+ "levels": [
+  "Missing"
+ ],
+ "skipped": [],
+ "warnings": [
+  "Missing: spawns[1].id: items.json has no item Barrel, so the spawn is left out."
+ ]
+}

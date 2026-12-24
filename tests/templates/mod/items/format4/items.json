@@ -1,9 +1,9 @@
 {
   "format": "tubekit.items",
-  "version": 4,
+  "version": 8,
   "minReader": 1,
   "producer": "written by hand",
-  "source": "TubeKit's test mod, format 4: the game's pistol magazine with top steps of its own and the same without them, and a pistol on the M1911A1 with two rails of its own, one under the frame and one on the slide, and the same pistol without them, and a pistol on the G17 with a well path of its own",
+  "source": "TubeKit's test mod, format 4: the game's pistol magazine with top steps of its own and the same without them, and a pistol on the M1911A1 with two rails of its own, one under the frame and one on the slide, and the same pistol without them, and a pistol on the G17 with a well path of its own, one whose controls are limited to one hand (format 8), and a pistol on the M1911A1 whose safety and trigger move by motions of their own (format 8)",
   "materials": [
     { "id": "Orange", "color": [0.95, 0.45, 0.1], "roughness": 0.6 },
     { "id": "Slate", "color": [0.2, 0.22, 0.26], "roughness": 0.5, "metal": 0.6 },
@@ -30,6 +30,14 @@
       "vendo": { "description": "The game's pistol magazine as a template item, its stack the game's. For TubeKit's tests." }
     },
     {
+      "id": "TestGameCaliberMag",
+      "kind": "magazine",
+      "name": "Test magazine of another game caliber",
+      "nodes": [ { "name": "Body" } ],
+      "magazine": { "template": "GPistol_9mm_17rd_Magazine", "calibers": ["RoundType_45ACP"] },
+      "vendo": { "description": "The game's 9 mm pistol magazine made to take .45 ACP, with no round of that caliber in its package. For TubeKit's tests." }
+    },
+    {
       "id": "TestRailPistol",
       "kind": "firearm_from_template",
       "name": "Test rail pistol",
@@ -52,6 +60,32 @@
         ]
       },
       "vendo": { "description": "A pistol on the M1911A1, which has no rail, with a rail of its own under the frame and one on the slide. For TubeKit's tests." }
+    },
+    {
+      "id": "TestMotionPistol",
+      "kind": "firearm_from_template",
+      "name": "Test own motion pistol",
+      "nodes": [
+        { "name": "Frame", "primitive": "cube", "materials": ["Slate"], "pos": [0, -0.01, 0.04], "scale": [0.028, 0.03, 0.17] },
+        { "name": "Slide", "pos": [0, 0.03, 0.045] },
+        { "name": "SlideBox", "parent": "Slide", "primitive": "cube", "materials": ["Orange"], "scale": [0.0255, 0.03, 0.19] },
+        { "name": "MotionSafety", "pos": [-0.016, 0.012, -0.03] },
+        { "name": "MotionSafetyBox", "parent": "MotionSafety", "primitive": "cube", "materials": ["Teal"], "pos": [0, 0, 0.008], "scale": [0.003, 0.004, 0.016] },
+        { "name": "MotionTrigger", "pos": [0, -0.01, 0.05] },
+        { "name": "MotionTriggerBox", "parent": "MotionTrigger", "primitive": "cube", "materials": ["Teal"], "pos": [0, -0.012, 0], "scale": [0.005, 0.02, 0.005] }
+      ],
+      "firearm": {
+        "template": "M1911A1",
+        "parts": [
+          { "role": "frame", "node": "Frame" },
+          { "role": "slide", "node": "Slide" },
+          { "role": "safety", "node": "MotionSafety", "pivot": true, "motion": { "type": "rotation", "axis": "x", "at": { "fire": 0, "safe": 22 } } },
+          { "role": "trigger", "node": "MotionTrigger", "pivot": true, "motion": { "type": "rotation", "axis": "x", "at": { "rest": 0, "pulled": 15 } } }
+        ],
+        "hideTemplate": "all",
+        "colliders": "template"
+      },
+      "vendo": { "description": "A pistol on the M1911A1 whose safety turns 22 degrees to safe and whose trigger turns 15 degrees, by motions of their own. For TubeKit's tests." }
     },
     {
       "id": "TestNoRailPistol",
@@ -91,6 +125,40 @@
         "points": { "well": "Well", "wellEntry": "WellMouth" }
       },
       "vendo": { "description": "A pistol on the G17 whose magazine slides in along a path of its own, 100 mm long and 12 degrees from the gun's up. For TubeKit's tests." }
+    },
+    {
+      "id": "TestShortSlidePistol",
+      "kind": "firearm_from_template",
+      "name": "Test short slide pistol",
+      "nodes": [
+        { "name": "Frame", "primitive": "cube", "materials": ["Slate"], "pos": [0, -0.035, 0.085], "scale": [0.028, 0.03, 0.19] },
+        { "name": "Slide", "primitive": "cube", "materials": ["Orange"], "pos": [0, 0.0082, 0.092], "scale": [0.0255, 0.035, 0.184] }
+      ],
+      "firearm": {
+        "template": "G17Gen3",
+        "parts": [ { "role": "frame", "node": "Frame" }, { "role": "slide", "node": "Slide" } ],
+        "hideTemplate": "all",
+        "colliders": "template",
+        "slideTravel": 0.02
+      },
+      "vendo": { "description": "A pistol on the G17 whose slide travels 20 mm, too short to get behind the magazine's top round. For TubeKit's tests." }
+    },
+    {
+      "id": "TestHandsPistol",
+      "kind": "firearm_from_template",
+      "name": "Test one hand pistol",
+      "nodes": [
+        { "name": "Frame", "primitive": "cube", "materials": ["Slate"], "pos": [0, -0.035, 0.085], "scale": [0.028, 0.03, 0.19] },
+        { "name": "Slide", "primitive": "cube", "materials": ["Teal"], "pos": [0, 0.0082, 0.092], "scale": [0.0255, 0.035, 0.184] }
+      ],
+      "firearm": {
+        "template": "G17Gen3",
+        "parts": [ { "role": "frame", "node": "Frame" }, { "role": "slide", "node": "Slide" } ],
+        "hideTemplate": "all",
+        "colliders": "template",
+        "hands": { "magazineRelease": "right", "slideRelease": "left", "slideLock": "none", "cylinderRelease": "left" }
+      },
+      "vendo": { "description": "A pistol on the G17 whose magazine release only the right hand works, whose slide release only the left hand works, and whose slide no hand locks back by its button. For TubeKit's tests." }
     }
   ]
 }

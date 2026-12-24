@@ -1,0 +1,358 @@
+{
+  "format": "tubekit.items",
+  "version": 9,
+  "producer": "make_vectors.py",
+  "source": "made up for TubeKit's in-game test of the materials of format 9",
+  "materials": [
+    {
+      "id": "Glass",
+      "color": [
+        1,
+        1,
+        1,
+        0.5
+      ],
+      "roughness": 0.5,
+      "blend": "transparent",
+      "lit": true
+    },
+    {
+      "id": "Backdrop",
+      "color": [
+        0,
+        1,
+        0,
+        1
+      ],
+      "blend": "transparent"
+    },
+    {
+      "id": "Tinted",
+      "color": [
+        0.55,
+        0.55,
+        0.55
+      ],
+      "roughness": 0.8,
+      "vertexColors": 1
+    },
+    {
+      "id": "Untinted",
+      "color": [
+        0.55,
+        0.55,
+        0.55
+      ],
+      "roughness": 0.8
+    },
+    {
+      "id": "Glow",
+      "color": [
+        1,
+        0.5,
+        0,
+        1
+      ],
+      "blend": "transparent"
+    },
+    {
+      "id": "Sticker",
+      "color": [
+        1,
+        1,
+        1,
+        0.8
+      ],
+      "roughness": 0.9,
+      "blend": "transparent",
+      "lit": true,
+      "decal": 3
+    },
+    {
+      "id": "Chip",
+      "cutout": 0.4,
+      "particle": {}
+    },
+    {
+      "id": "Spark",
+      "emission": [
+        1,
+        0.6,
+        0.2
+      ],
+      "blend": "additive",
+      "particle": {
+        "flipbookBlending": true,
+        "cameraFade": [
+          0.2,
+          1.5
+        ]
+      }
+    }
+  ],
+  "meshes": [
+    {
+      "id": 0,
+      "name": "Quad",
+      "off": 0,
+      "len": 108,
+      "v": 4,
+      "i": 6,
+      "flags": 5,
+      "sub": [
+        [
+          0,
+          6
+        ]
+      ],
+      "bounds": [
+        -0.1,
+        -0.1,
+        0,
+        0.1,
+        0.1,
+        0
+      ]
+    },
+    {
+      "id": 1,
+      "name": "Backdrop",
+      "off": 112,
+      "len": 108,
+      "v": 4,
+      "i": 6,
+      "flags": 5,
+      "sub": [
+        [
+          0,
+          6
+        ]
+      ],
+      "bounds": [
+        -0.15,
+        -0.15,
+        0,
+        0.15,
+        0.15,
+        0
+      ]
+    },
+    {
+      "id": 2,
+      "name": "TintedQuad",
+      "off": 224,
+      "len": 248,
+      "v": 8,
+      "i": 12,
+      "flags": 37,
+      "sub": [
+        [
+          0,
+          12
+        ]
+      ],
+      "bounds": [
+        -0.1,
+        -0.1,
+        0,
+        0.1,
+        0.1,
+        0
+      ]
+    },
+    {
+      "id": 3,
+      "name": "SmallQuad",
+      "off": 480,
+      "len": 108,
+      "v": 4,
+      "i": 6,
+      "flags": 5,
+      "sub": [
+        [
+          0,
+          6
+        ]
+      ],
+      "bounds": [
+        -0.05,
+        -0.05,
+        0,
+        0.05,
+        0.05,
+        0
+      ]
+    },
+    {
+      "id": 4,
+      "name": "TintedFullQuad",
+      "off": 592,
+      "len": 344,
+      "v": 8,
+      "i": 12,
+      "flags": 47,
+      "sub": [
+        [
+          0,
+          12
+        ]
+      ],
+      "bounds": [
+        -0.1,
+        -0.1,
+        0,
+        0.1,
+        0.1,
+        0
+      ]
+    }
+  ],
+  "sounds": [],
+  "items": [
+    {
+      "id": "TestLooks",
+      "kind": "prop",
+      "name": "Test Looks",
+      "mass": 1.0,
+      "kinematic": true,
+      "grab": null,
+      "nodes": [
+        {
+          "name": "Root",
+          "colliders": [
+            {
+              "shape": "box",
+              "center": [
+                0,
+                0,
+                0.1
+              ],
+              "size": [
+                0.9,
+                0.6,
+                0.02
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Backdrop",
+          "parent": "Root",
+          "mesh": 1,
+          "materials": [
+            "Backdrop"
+          ],
+          "pos": [
+            -0.3,
+            0.0,
+            0.05
+          ]
+        },
+        {
+          "name": "Glass",
+          "parent": "Root",
+          "mesh": 0,
+          "materials": [
+            "Glass"
+          ],
+          "pos": [
+            -0.3,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "name": "Tinted",
+          "parent": "Root",
+          "mesh": 2,
+          "materials": [
+            "Tinted"
+          ],
+          "pos": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "name": "Untinted",
+          "parent": "Root",
+          "mesh": 2,
+          "materials": [
+            "Untinted"
+          ],
+          "pos": [
+            0.0,
+            -0.22,
+            0.0
+          ]
+        },
+        {
+          "name": "TintedFull",
+          "parent": "Root",
+          "mesh": 4,
+          "materials": [
+            "Tinted"
+          ],
+          "pos": [
+            0.0,
+            0.22,
+            0.0
+          ]
+        },
+        {
+          "name": "Glow",
+          "parent": "Root",
+          "mesh": 0,
+          "materials": [
+            "Glow"
+          ],
+          "pos": [
+            0.3,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "name": "Sticker",
+          "parent": "Root",
+          "mesh": 3,
+          "materials": [
+            "Sticker"
+          ],
+          "pos": [
+            0.3,
+            -0.22,
+            0.0
+          ]
+        },
+        {
+          "name": "Chip",
+          "parent": "Root",
+          "mesh": 3,
+          "materials": [
+            "Chip"
+          ],
+          "pos": [
+            -0.3,
+            -0.22,
+            0.0
+          ]
+        },
+        {
+          "name": "Spark",
+          "parent": "Root",
+          "mesh": 3,
+          "materials": [
+            "Spark"
+          ],
+          "pos": [
+            -0.15,
+            -0.22,
+            0.0
+          ]
+        }
+      ]
+    }
+  ]
+}

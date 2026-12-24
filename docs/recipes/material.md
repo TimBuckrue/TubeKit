@@ -89,6 +89,10 @@ panel, and a faint see-through lens. Each is lit by the level's lights as the ga
 - **Emission** above 1 glows brighter. The game has no cutout variant with emission: a material with both loses the
   emission, with one warning.
 - **Blend.** `Transparent` and `Additive` make an unlit glow for lenses and light cones. They take no light.
+  `LitTransparent` makes lit glass, a visor, or a sticker: the base map's alpha times the color's alpha is how much of it
+  shows. It has no emission and no cutout.
+- **Vertex colors.** `VertexColors` from 0 to 1 tints an opaque, cut-out, or lit transparent surface by its mesh's
+  vertex colors.
 - **Null.** `GameMaterial` returns null when the game's shader is not loaded in this scene. Make materials in a level.
 - **Short form.** `mod.Items.GameMaterial(name, baseMap, normalMap, packedMap, color)` for the common case.
 - **The converter** turns the first game's materials into the same description, by the same rules.

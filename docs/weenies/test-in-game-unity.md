@@ -92,6 +92,9 @@ The line under the buttons ends with `0 failed.`, and the pictures show your ite
 | `The game from C:\RETUBED is running (process N). Close it, then ...` | Close the game, then press **Test in Game** again. |
 | A picture is black or empty | The item draws nothing the game can see, or the picture could not be taken. A black picture of an item fails its check. See [My item looks or acts wrong](fix-item-looks-wrong.md). |
 | The test stops with `Stopped: the profile or its items have errors.` | Fix the errors in **Problems**, as for a build. |
+| An item with **Unlock Level** is free in the Indoor Range's VendO | The Indoor Range's VendO is a sandbox one: it lists every item free, the game's too. The test checks the unlock level and the price in the Hub instead, with the game's own lists, as `<id> unlocks at level N` and `<id> costs its Hub part's price`. |
+| `... unlocks at level N` failed | Read its line: the item is in the level rewards too early or not at all. Check **Unlock Level** under **Hub and Facility**. |
+| **Problems** says `TubeKit for Unity is missing ... in .... Press Use RETUBED's Copy in the checklist.` | The project has its own copy of TubeKit for Unity, often one copied into `Assets`, and it lacks a file. Press **Use RETUBED's Copy** on the checklist's line about it, then press **Test in Game** again. See [Unity says something is wrong](fix-unity-messages.md#a-build). |
 
 ## Next
 

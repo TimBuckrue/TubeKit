@@ -2,6 +2,7 @@
 // Scene view's preview of the level's ambient light and fog.
 using System;
 using System.IO;
+using TubeKit.Backend;
 using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEngine;
@@ -344,28 +345,38 @@ NavMeshSettings:
             return AssetDatabase.LoadAssetAtPath<Material>(folder + "/" + scene.name + " Materials/Ground.mat");
         }
 
+        /// <summary>TubeKit's default sky, as the game draws a level with Sky on Game Default (LevelRules.DefaultSky)</summary>
+        internal static Color DefaultSky => new Color(LevelRules.DefaultSky[0], LevelRules.DefaultSky[1], LevelRules.DefaultSky[2], 1f);
+
+        /// <summary>TubeKit's default ambient light, as the game gives a level with Ambient on Game Default</summary>
+        internal static Color DefaultAmbient => new Color(LevelRules.DefaultAmbient[0], LevelRules.DefaultAmbient[1], LevelRules.DefaultAmbient[2], 1f) * LevelRules.DefaultAmbientIntensity;
+
+        /// <summary>the sky color the game draws for the level</summary>
+        internal static Color SkyOf(TubeKitLevel level) => level != null && level.sky == LevelSky.Color ? level.skyColor : DefaultSky;
+
         /// <summary>
         /// The level's ambient light, fog, and sky in the scene's own settings, so the Scene view shows them as the game
-        /// will. Only for the scene the level is in, and only what the level sets.
+        /// will: the level's own, or TubeKit's defaults on Game Default. Only for the scene the level is in.
         /// </summary>
         internal static void Preview(TubeKitLevel level)
         {
             if (level == null || !level.gameObject.scene.IsValid()) return;
             var active = SceneManager.GetActiveScene();
             if (active != level.gameObject.scene) return;
-            if (level.ambient == LevelAmbient.Color)
+            // the Lighting window's own Environment and skybox stay when the level takes them
+            if (level.ambient != LevelAmbient.Environment)
             {
                 RenderSettings.ambientMode = AmbientMode.Flat;
-                RenderSettings.ambientLight = level.ambientColor * level.ambientIntensity;
+                RenderSettings.ambientLight = level.ambient == LevelAmbient.Color ? level.ambientColor * level.ambientIntensity : DefaultAmbient;
             }
-            if (level.fog != LevelFog.BaseScene)
+            if (level.fog != LevelFog.GameDefault)
             {
                 RenderSettings.fog = level.fog == LevelFog.Fog && level.fogDensity > 0f;
                 RenderSettings.fogMode = FogMode.ExponentialSquared;
                 RenderSettings.fogColor = level.fogColor;
                 RenderSettings.fogDensity = level.fogDensity;
             }
-            if (level.sky == LevelSky.Color) RenderSettings.skybox = null;
+            if (level.sky != LevelSky.Skybox) RenderSettings.skybox = null;
             foreach (var l in UnityEngine.Object.FindObjectsByType<Light>(FindObjectsSortMode.None))
                 if (l != null && l.type == LightType.Directional && l.gameObject.scene == active) { RenderSettings.sun = l; break; }
         }
@@ -412,11 +423,8 @@ NavMeshSettings:
                 cam.fieldOfView = Mathf.Clamp(fieldOfView, 20f, 100f);
                 cam.nearClipPlane = 0.05f;
                 cam.farClipPlane = level != null && level.drawDistance > 0f ? level.drawDistance : 1000f;
-                if (level != null && level.sky == LevelSky.Color)
-                {
-                    cam.clearFlags = CameraClearFlags.SolidColor;
-                    cam.backgroundColor = level.skyColor;
-                }
+                cam.clearFlags = level != null && level.sky == LevelSky.Skybox && RenderSettings.skybox != null ? CameraClearFlags.Skybox : CameraClearFlags.SolidColor;
+                cam.backgroundColor = SkyOf(level);
                 cam.targetTexture = rt;
                 cam.Render();
                 RenderTexture.active = rt;

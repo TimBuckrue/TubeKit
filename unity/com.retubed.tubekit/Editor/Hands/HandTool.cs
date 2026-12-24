@@ -278,11 +278,15 @@ namespace TubeKit.Unity.Editor
 
         static string Capital(string s) => string.IsNullOrEmpty(s) ? s : char.ToUpperInvariant(s[0]) + s.Substring(1);
 
-        /// <summary>The item's meshes as triangles in the world: every drawn mesh under the item's root. No colliders.</summary>
+        /// <summary>
+        /// The item's meshes as triangles in the world: every drawn mesh under the item's root. No colliders. A node the
+        /// part preview draws moved, such as a pulled trigger, is where it is drawn.
+        /// </summary>
         internal static ItemSurface ItemSurfaceOf(HandContext ctx, out int skipped)
         {
             skipped = 0;
             var s = new ItemSurface();
+            var pulled = Ui.Try(() => PartPreview.For(ctx), null);
             var root = ctx.Item != null ? ctx.Item.transform : ctx.Shapes.transform.root;
             foreach (var r in root.GetComponentsInChildren<Renderer>(false))
             {
@@ -307,6 +311,7 @@ namespace TubeKit.Unity.Editor
                     var t = mesh.triangles;
                     // a baked mesh has its scale in it already
                     var m = baked ? Matrix4x4.TRS(r.transform.position, r.transform.rotation, Vector3.one) : r.transform.localToWorldMatrix;
+                    if (pulled != null && pulled.TryMove(r, out var move)) m = move * m;
                     var w = new V3[v.Length];
                     for (int i = 0; i < v.Length; i++) w[i] = HandContext.V(m.MultiplyPoint3x4(v[i]));
                     for (int i = 0; i + 2 < t.Length; i += 3) s.Add(w[t[i]], w[t[i + 1]], w[t[i + 2]]);

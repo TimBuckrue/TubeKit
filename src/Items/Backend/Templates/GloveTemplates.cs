@@ -23,15 +23,14 @@ namespace TubeKit.Backend
     {
         /// <summary>the shader a template glove's material must be on: the one whose maps a skin replaces</summary>
         internal const string Shader = MaterialRules.StandardShader;
-        /// <summary>the material properties a skin sets, the game's standard shader's</summary>
-        internal const string BaseMap = "_BaseMap", NormalMap = "_BumpMap", PackedMap = "_PbrMap", Tint = "_BaseColor", NormalScale = "_BumpScale", NormalKeyword = "_NORMALMAP";
+        /// <summary>the material properties a skin sets, the game's standard shader's (GameTextures)</summary>
+        internal const string BaseMap = GameTextures.BaseMap, NormalMap = GameTextures.NormalMap, PackedMap = GameTextures.PackedMap, Tint = GameTextures.Tint, NormalScale = GameTextures.NormalScale, NormalKeyword = GameTextures.NormalKeyword;
         /// <summary>
-        /// the tint map mode of the game's colorway gloves (Gloves_Camo_1 to Gloves_Utility_8): the shader's keyword and the
-        /// float of the same name that switches it, which MaterialRules sets 0 on every material TubeKit makes. With it on,
-        /// the colors come from the colorway's tint map and the base map is a blank under them, so a skin turns it off: the
-        /// variant without it is the one the game's named gloves (Tactical Gloves and others) are drawn with
+        /// the tint map mode of the game's colorway gloves (Gloves_Camo_1 to Gloves_Utility_8), which MaterialRules sets 0 on
+        /// every material TubeKit makes. A skin turns it off: the variant without it is the one the game's named gloves
+        /// (Tactical Gloves and others) are drawn with
         /// </summary>
-        internal const string TintMapMode = "_USERGBTINTMAP";
+        internal const string TintMapMode = GameTextures.TintMapMode;
 
         /// <summary>null when the game has what a glove skin needs, else what is missing (ItemsBoot)</summary>
         [MethodImpl(MethodImplOptions.NoInlining)]
@@ -165,27 +164,16 @@ namespace TubeKit.Backend
             return true;
         }
 
-        /// <summary>a copy of the template's material with only the package's maps and values replaced</summary>
+        /// <summary>
+        /// a copy of the template's material with only the package's maps and values replaced. A skin's base map is the
+        /// whole of its color: a colorway's tint map would draw over it (the game's hands came out near black), so it is
+        /// off, as on the named gloves, whose material is otherwise the same
+        /// </summary>
         static Material Skinned(TemplateItem t, Material template, Texture2D baseMap, Texture2D normal, Texture2D packed)
         {
             var g = t.Data.Gloves;
-            var m = new Material(template) { name = template.name + " (" + t.Pi.Id + ")", hideFlags = HideFlags.DontUnloadUnusedAsset };
-            if (baseMap != null && m.HasProperty(BaseMap)) m.SetTexture(BaseMap, baseMap);
-            // a skin's base map is the whole of its color: a colorway's tint map would draw over it (the game's hands came
-            // out near black). Off, as on the named gloves, whose material is otherwise the same
-            if (baseMap != null)
-            {
-                if (m.HasProperty(TintMapMode)) m.SetFloat(TintMapMode, 0f);
-                m.DisableKeyword(TintMapMode);
-            }
-            if (normal != null && m.HasProperty(NormalMap))
-            {
-                m.SetTexture(NormalMap, normal);
-                m.EnableKeyword(NormalKeyword);
-            }
-            if (packed != null && m.HasProperty(PackedMap)) m.SetTexture(PackedMap, packed);
-            if (g.Color != null && m.HasProperty(Tint)) m.SetColor(Tint, new Color(g.Color[0], g.Color[1], g.Color[2], g.Color[3]));
-            if (g.NormalScale.HasValue && m.HasProperty(NormalScale)) m.SetFloat(NormalScale, g.NormalScale.Value);
+            var m = GameTextures.CopyWith(template, template.name + " (" + t.Pi.Id + ")", baseMap, normal, packed, g.Color, g.NormalScale, true);
+            m.hideFlags = HideFlags.DontUnloadUnusedAsset;
             return m;
         }
 
@@ -202,7 +190,7 @@ namespace TubeKit.Backend
         internal static void Edit(TemplateCopy.Copy c)
         {
             bool draws = false;
-            foreach (var n in c.Spec.Nodes) if (n.Mesh != null) { draws = true; break; }
+            foreach (var n in c.Spec.Nodes) if (n.Mesh != null || n.GamePart != null) { draws = true; break; }
             if (draws) TemplateCopy.Hide(c, r => true);
         }
 

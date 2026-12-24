@@ -268,14 +268,67 @@ namespace TubeKit.Backend
         }
 
         /// <summary>
+        /// The game's round a magazine or gun of these calibers starts with when its package has no round of its own:
+        /// the default round most of the game's magazines of the first caliber have, else the game's first round of it
+        /// by ID, then the same for the next caliber. Null when the game has no round of any of them.
+        /// </summary>
+        [MethodImpl(MethodImplOptions.NoInlining)]
+        internal static string GameRoundFor(string[] calibers)
+        {
+            if (calibers == null || calibers.Length == 0) return null;
+            if (!ContentTables.ByType.TryGetValue(typeof(ItemDef), out var all) || all == null) return null;
+            var counts = new Dictionary<string, Dictionary<string, int>>(StringComparer.Ordinal);   // caliber -> default round -> magazines
+            var firsts = new Dictionary<string, string>(StringComparer.Ordinal);                    // caliber -> first round by ID
+            string CaliberOf(ItemDef round)
+            {
+                if (round == null || !round.TryGetProperty<ItemRoundDef>(out var rd) || rd == null) return null;
+                return TemplateFields.RefIdOf(TemplateFields.Get(rd, "_parentType"));
+            }
+            foreach (var a in all)
+            {
+                if (!(a is ItemDef item)) continue;
+                try
+                {
+                    string id = item.RefId.RefId;
+                    if (string.IsNullOrEmpty(id)) continue;
+                    string own = CaliberOf(item);
+                    if (own != null && Array.IndexOf(calibers, own) >= 0
+                        && (!firsts.TryGetValue(own, out var f) || string.CompareOrdinal(id, f) < 0)) firsts[own] = id;
+                    if (!item.TryGetProperty<ItemRoundContainerDef>(out var cd) || cd == null) continue;
+                    string def = TemplateFields.RefIdOf(TemplateFields.Get(cd, "_defaultRound"));
+                    if (string.IsNullOrEmpty(def)) continue;
+                    string cal = CaliberOf(SceneAssets.Lookup<ItemDef>(def));
+                    if (cal == null || Array.IndexOf(calibers, cal) < 0) continue;
+                    if (!counts.TryGetValue(cal, out var by)) counts[cal] = by = new Dictionary<string, int>(StringComparer.Ordinal);
+                    by[def] = by.TryGetValue(def, out int n) ? n + 1 : 1;
+                }
+                catch (Exception) { }
+            }
+            foreach (var cal in calibers)
+            {
+                if (counts.TryGetValue(cal, out var by))
+                {
+                    string best = null; int most = 0;
+                    foreach (var kv in by)
+                        if (kv.Value > most || (kv.Value == most && string.CompareOrdinal(kv.Key, best) < 0)) { best = kv.Key; most = kv.Value; }
+                    if (best != null) return best;
+                }
+                if (firsts.TryGetValue(cal, out var first)) return first;
+            }
+            return null;
+        }
+
+        /// <summary>
         /// a magazine's or gun's default round when its calibers are not the template's: the template's default when its
-        /// caliber is still taken, else the first round of the package of a caliber it takes, else none
+        /// caliber is still taken, else the first round of the package of a caliber it takes, else the game's round of
+        /// a caliber it takes (GameRoundFor), else none
         /// </summary>
         [MethodImpl(MethodImplOptions.NoInlining)]
         static void SetDefaults(TemplateItem t, TemplateItem[] items)
         {
             t.DefaultsSet = true;
             if (!t.OwnCalibers || t.Calibers == null) return;
+            string gameRound = null;        // looked up once: "" when the game has none
             string Pick(string current)
             {
                 if (!string.IsNullOrEmpty(current))
@@ -287,21 +340,21 @@ namespace TubeKit.Backend
                 foreach (var r in items)
                     if (r.Kind == ItemKind.Round && r.Pi.Package == t.Pi.Package && r.Def != null && r.Why == null && Array.IndexOf(t.Calibers, r.CaliberId) >= 0)
                         return r.ContentId;
-                return null;
+                return gameRound ?? (gameRound = GameRoundFor(t.Calibers) ?? "");
             }
             if (t.Kind == ItemKind.Magazine)
             {
                 var cd = t.Def.GetProperty<ItemRoundContainerDef>();
                 string pick = Pick(TemplateFields.RefIdOf(TemplateFields.Get(cd, "_defaultRound")));
-                ContentTables.SetField(cd, "_defaultRound", pick != null ? ExternalReference<ItemDef>.Create(pick) : default(ExternalReference<ItemDef>));
+                ContentTables.SetField(cd, "_defaultRound", !string.IsNullOrEmpty(pick) ? ExternalReference<ItemDef>.Create(pick) : default(ExternalReference<ItemDef>));
             }
             else
             {
                 var fd = t.Def.GetProperty<ItemFirearmDef>();
                 var have = TemplateOwn.Ids((ExternalReference<ItemDef>[])TemplateFields.Get(fd, "_defaultRounds"));
                 var list = new List<string>();
-                foreach (var h in have) { var p = Pick(h); if (p != null && !list.Contains(p)) list.Add(p); }
-                if (list.Count == 0) { var p = Pick(null); if (p != null) list.Add(p); }
+                foreach (var h in have) { var p = Pick(h); if (!string.IsNullOrEmpty(p) && !list.Contains(p)) list.Add(p); }
+                if (list.Count == 0) { var p = Pick(null); if (!string.IsNullOrEmpty(p)) list.Add(p); }
                 ContentTables.SetField(fd, "_defaultRounds", TemplateOwn.Refs<ItemDef>(list.ToArray()));
             }
         }
@@ -457,17 +510,23 @@ namespace TubeKit.Backend
                 }
                 ContentTables.SetField(loot, "_incidence", 0f);
             }
-            // storage: the game reads it without a check (MAGAZINES.md, risks), and a copy that is not saved must not be
-            // made by the spawn lock, which copies an item through a save
+            // storage: the game reads it without a check (MAGAZINES.md, risks). The spawn lock copies an item through a save:
+            // a magazine keeps its template's spawn lock while TemplateGuards' PocketCopies makes that copy name it, a gun
+            // and a glove never have one (their copies are not proven)
             if (!def.TryGetProperty<ItemStorableDef>(out var store) || store == null)
             {
                 store = def.AddProperty<ItemStorableDef>();
                 store.hideFlags = HideFlags.DontUnloadUnusedAsset;
             }
-            if (t.Kind != ItemKind.Round) ContentTables.SetField(store, "allowSpawnLock", false);
+            if (!KeepsSpawnLock(t.Kind)) ContentTables.SetField(store, "allowSpawnLock", false);
             if (d.HasMass) ContentTables.SetField(def, "_massGrams", d.Mass * 1000f);
             return def;
         }
+
+        /// <summary>true when a template item of the kind keeps its template's spawn lock: a round always, a magazine while the
+        /// spawn lock's copy names it (TemplateGuards.PocketCopies)</summary>
+        internal static bool KeepsSpawnLock(ItemKind kind) =>
+            kind == ItemKind.Round || kind == ItemKind.Magazine && TemplateGuards.PocketCopies.IsAvailable;
 
         /// <summary>null when every content ID the definition's properties hold resolves, else the first that does not</summary>
         [MethodImpl(MethodImplOptions.NoInlining)]

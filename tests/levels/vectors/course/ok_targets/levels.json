@@ -1,0 +1,276 @@
+{
+ "format": "tubekit.levels",
+ "version": 2,
+ "producer": "make_vectors",
+ "levels": [
+  {
+   "id": "Targets",
+   "name": "Level Targets",
+   "spawn": {
+    "pos": [
+     0,
+     0,
+     0
+    ]
+   },
+   "nodes": [
+    {
+     "name": "Floor",
+     "primitive": "cube",
+     "materials": [
+      "Gray"
+     ],
+     "pos": [
+      0,
+      -0.5,
+      0
+     ],
+     "scale": [
+      20,
+      1,
+      20
+     ],
+     "colliders": [
+      {
+       "shape": "box",
+       "size": [
+        1,
+        1,
+        1
+       ]
+      }
+     ]
+    }
+   ],
+   "course": {
+    "medals": [
+     1000,
+     2000,
+     3000
+    ],
+    "start": {
+     "pos": [
+      0,
+      0,
+      0
+     ],
+     "yaw": 0
+    },
+    "stops": [
+     {
+      "pos": [
+       1,
+       1,
+       1
+      ],
+      "yaw": 0
+     }
+    ],
+    "areas": [
+     {
+      "pos": [
+       0,
+       1.5,
+       0
+      ],
+      "yaw": 0,
+      "size": [
+       4,
+       3,
+       4
+      ]
+     }
+    ]
+   },
+   "spawns": [
+    {
+     "kind": "courseTarget",
+     "type": "paper",
+     "pos": [
+      0,
+      1.2,
+      8
+     ],
+     "rot": [
+      0,
+      1,
+      0,
+      0
+     ]
+    },
+    {
+     "kind": "courseTarget",
+     "type": "paper",
+     "pos": [
+      0,
+      1.2,
+      8
+     ],
+     "rot": [
+      0,
+      1,
+      0,
+      0
+     ],
+     "variant": "tuxedo"
+    },
+    {
+     "kind": "courseTarget",
+     "type": "noShoot",
+     "pos": [
+      1,
+      1.2,
+      9
+     ],
+     "rot": [
+      0,
+      1,
+      0,
+      0
+     ]
+    },
+    {
+     "kind": "courseTarget",
+     "type": "animated",
+     "pos": [
+      0,
+      1.2,
+      8
+     ],
+     "rot": [
+      0,
+      1,
+      0,
+      0
+     ],
+     "motion": "swingRight",
+     "on": "steel down"
+    },
+    {
+     "kind": "courseTarget",
+     "type": "animated",
+     "pos": [
+      0,
+      1.2,
+      8
+     ],
+     "rot": [
+      0,
+      1,
+      0,
+      0
+     ],
+     "variant": "full"
+    },
+    {
+     "kind": "courseTarget",
+     "type": "steel",
+     "pos": [
+      0,
+      0,
+      7
+     ],
+     "rot": [
+      0,
+      1,
+      0,
+      0
+     ],
+     "variant": "pepperMini",
+     "send": "steel down"
+    },
+    {
+     "kind": "courseTarget",
+     "type": "spinner",
+     "pos": [
+      0,
+      1.2,
+      8
+     ],
+     "rot": [
+      0,
+      1,
+      0,
+      0
+     ],
+     "variant": "plateRack8"
+    },
+    {
+     "kind": "courseTarget",
+     "type": "plateRack",
+     "pos": [
+      0,
+      1.2,
+      8
+     ],
+     "rot": [
+      0,
+      1,
+      0,
+      0
+     ]
+    },
+    {
+     "kind": "courseTarget",
+     "type": "plinth",
+     "pos": [
+      0,
+      1.2,
+      8
+     ],
+     "rot": [
+      0,
+      1,
+      0,
+      0
+     ],
+     "variant": "right",
+     "send": "held",
+     "sendOff": "let go"
+    },
+    {
+     "kind": "courseTarget",
+     "type": "climb",
+     "pos": [
+      0,
+      1.2,
+      8
+     ],
+     "rot": [
+      0,
+      1,
+      0,
+      0
+     ],
+     "variant": "short"
+    },
+    {
+     "kind": "courseTarget",
+     "type": "paper",
+     "pos": [
+      2,
+      1.2,
+      8
+     ],
+     "rot": [
+      0,
+      1,
+      0,
+      0
+     ],
+     "rides": 0
+    },
+    {
+     "kind": "item",
+     "id": "extref://footlong.base/Item/Target_PopSteelPlate20cm",
+     "pos": [
+      0,
+      1,
+      1
+     ]
+    }
+   ]
+  }
+ ],
+ "minReader": 2
+}

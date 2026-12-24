@@ -19,7 +19,13 @@
 //                       sale, by ID): the same rewrite.
 //  Items.PocketCopies   prefix and finalizer on the private Pocket.RemoveFromPocket: a spawn-locked pocket hands out a
 //                       copy made by a save and a restore in memory (no file). While it runs the rewrite is skipped, so
-//                       the copy keeps the mod's rounds. Without it the copy holds the template's rounds.
+//                       the copy keeps the mod's rounds. Without it the copy holds the template's rounds. For a
+//                       spawn-locked pocket the save components of the template items in what it holds are switched on
+//                       for that one call and off again in the finalizer, so the copy names them and the restore (the
+//                       game's Items.SpawnItem, which VendoSpawning answers at once) makes the mod's magazine with its
+//                       rounds, and a game gun's copy keeps a mod magazine in its well. With this guard in, a magazine
+//                       keeps its template's spawn lock (TemplateDefs.MakeDef). Guns and gloves stay without one. The
+//                       game's own saves never see a switched-on component: the copy's save is the only one in the call.
 //
 // Not applied, and why: the null-round filter on RoundHolder.SetRounds and the ID remap for missing mod rounds
 // (ROUNDS.md 6) only matter for a save that holds a mod round's ID, which these patches prevent. The storage read without
@@ -33,6 +39,7 @@ using Footlong;
 using Footlong.Content;
 using Footlong.Serialization;
 using HarmonyLib;
+using UnityEngine;
 
 namespace TubeKit.Backend
 {
@@ -42,7 +49,12 @@ namespace TubeKit.Backend
         internal static Feature StoreSaves = new Feature("Items.StoreSaves", FeatureState.NotImplemented, TubeFeatures.NotYet);
         internal static Feature PocketCopies = new Feature("Items.PocketCopies", FeatureState.NotImplemented, TubeFeatures.NotYet);
         internal static int Rewrites;
+        /// <summary>for the tests: save components of template items switched on for a spawn-locked pocket's copy</summary>
+        internal static int LockCopyRoots;
         [ThreadStatic] static int copying;
+        /// <summary>the components each RemoveFromPocket on the stack switched on, innermost last (null: none)</summary>
+        [ThreadStatic] static List<List<SerializableObjectRoot>> switchedOn;
+        static FieldInfo fSpawnLocked, fStorage, fStorableRoot;
 
         /// <summary>each guard as its own feature: one the game build moved is off with the reason, the others stay</summary>
         internal static void Install()
@@ -63,6 +75,12 @@ namespace TubeKit.Backend
             {
                 var m = AccessTools.Method(typeof(Pocket), "RemoveFromPocket");
                 if (m == null) throw new MissingMethodException("Pocket", "RemoveFromPocket");
+                fSpawnLocked = AccessTools.Field(typeof(Pocket), "m_spawnLocked");
+                if (fSpawnLocked == null || fSpawnLocked.FieldType != typeof(bool)) throw new MissingFieldException("Pocket", "m_spawnLocked");
+                fStorage = AccessTools.Field(typeof(Pocket), "m_storage");
+                if (fStorage == null) throw new MissingFieldException("Pocket", "m_storage");
+                fStorableRoot = AccessTools.Field(fStorage.FieldType, "storableRoot");
+                if (fStorableRoot == null || fStorableRoot.FieldType != typeof(GameObject)) throw new MissingFieldException("IStorage.ObjectStorage", "storableRoot");
                 h.Patch(m, prefix: new HarmonyMethod(typeof(TemplateGuards), nameof(BeforeRemove)),
                         finalizer: new HarmonyMethod(typeof(TemplateGuards), nameof(AfterRemove)));
             });
@@ -135,12 +153,62 @@ namespace TubeKit.Backend
             catch (Exception e) { KitLog.WarningOnce("tk-storeguard", "TubeKit could not check a store's save for mod items: " + e.GetType().Name + ": " + e.Message); }
         }
 
-        static void BeforeRemove() => copying++;
+        static void BeforeRemove(Pocket __instance)
+        {
+            copying++;
+            List<SerializableObjectRoot> on = null;
+            try { on = SwitchOnForCopy(__instance); }
+            catch (Exception e) { KitLog.WarningOnce("tk-lockcopy", "TubeKit could not prepare a spawn-locked pocket's copy of a mod item: " + e.GetType().Name + ": " + e.Message); }
+            if (switchedOn == null) switchedOn = new List<List<SerializableObjectRoot>>();
+            switchedOn.Add(on);
+        }
 
         static Exception AfterRemove(Exception __exception)
         {
             if (copying > 0) copying--;
+            if (switchedOn != null && switchedOn.Count > 0)
+            {
+                var on = switchedOn[switchedOn.Count - 1];
+                switchedOn.RemoveAt(switchedOn.Count - 1);
+                if (on != null)
+                    foreach (var s in on)
+                        try { if (s != null) s.enabled = false; }
+                        catch (Exception) { }
+            }
             return __exception;
+        }
+
+        /// <summary>
+        /// For a spawn-locked pocket: the switched-off save components of the template items in what it holds, switched
+        /// on, so the game's copy names them. Null when the pocket is not spawn locked or holds none
+        /// </summary>
+        static List<SerializableObjectRoot> SwitchOnForCopy(Pocket p)
+        {
+            if (p == null || fSpawnLocked == null || !(bool)fSpawnLocked.GetValue(p)) return null;
+            var storage = fStorage.GetValue(p);
+            var root = storage != null ? fStorableRoot.GetValue(storage) as GameObject : null;
+            if (root == null) return null;
+            HashSet<string> ids = null;
+            List<SerializableObjectRoot> on = null;
+            foreach (var s in root.GetComponentsInChildren<SerializableObjectRoot>(true))
+            {
+                if (s == null || s.enabled) continue;
+                string id;
+                try { id = s.ItemDef.RefId; } catch (Exception) { continue; }
+                if (id == null) continue;
+                if (ids == null)
+                {
+                    ids = new HashSet<string>(StringComparer.Ordinal);
+                    foreach (var t in TemplateDefs.All())
+                        if (t != null && t.Def != null && t.ContentId != null) ids.Add(t.ContentId);
+                }
+                if (!ids.Contains(id)) continue;
+                s.enabled = true;
+                if (on == null) on = new List<SerializableObjectRoot>();
+                on.Add(s);
+                LockCopyRoots++;
+            }
+            return on;
         }
     }
 }
