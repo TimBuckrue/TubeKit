@@ -479,5 +479,156 @@ namespace TubeKit.Unity.DevTests
             }
             finally { Done(); }
         }
+    
+        // ---------------------------------------------------------------------------------------------- what draws cost
+        /// <summary>
+        /// a level for the cost budgets: the starter, 600 boxes with colliders, 10 item spawns, 10 enemy spawns (a third
+        /// patrolling), and 5 course targets, with the test listing
+        /// </summary>
+        static List<TubeKitSpawn> CostLevel(Scene scene)
+        {
+            var group = new GameObject("Boxes").transform;
+            SceneManager.MoveGameObjectToScene(group.gameObject, scene);
+            for (int k = 0; k < 600; k++)
+            {
+                var b = GameObject.CreatePrimitive(PrimitiveType.Cube);
+                b.transform.SetParent(group, false);
+                b.transform.position = new Vector3(-60f + (k % 30) * 4f, 0.5f, 30f + (k / 30) * 4f);
+            }
+            var spawns = new List<TubeKitSpawn>();
+            for (int k = 0; k < 25; k++)
+            {
+                var s = Spawn(scene, "Cost " + (k + 1), Steel, new Vector3(-12f + (k % 5) * 3f, 0f, 4f + (k / 5) * 3f));
+                if (k >= 10 && k < 20)
+                {
+                    s.kind = "enemy";
+                    s.enemy = Sosig;
+                    s.item = "";
+                    s.behavior = (SpawnBehavior)(k % 3);
+                    if (s.behavior == SpawnBehavior.Patrol)
+                        for (int p = 0; p < 2; p++)
+                        {
+                            var pt = new GameObject("Point " + (p + 1)).transform;
+                            pt.SetParent(s.transform, false);
+                            pt.localPosition = new Vector3(p * 1.5f, 0f, 1f);
+                        }
+                }
+                else if (k >= 20)
+                {
+                    s.kind = "courseTarget";
+                    s.item = "";
+                }
+                spawns.Add(s);
+            }
+            Physics.SyncTransforms();
+            return spawns;
+        }
+
+        /// <summary>what an inspector draw and a Scene view draw of the spawns ask, short of drawing</summary>
+        static void DrawLike(TubeKitLevel level, List<TubeKitSpawn> spawns)
+        {
+            LevelChecks.For(level);
+            foreach (var s in spawns)
+            {
+                var kind = SpawnKinds.Of(s.kind);
+                kind.Box(s);
+                if (s.kind == "enemy")
+                {
+                    EnemySpawnKind.CannotWalk(s);
+                    EnemySpawnKind.ColorOf(s);
+                }
+                SceneCache.Level(s.gameObject.scene);
+            }
+        }
+
+        /// <summary>the level's first check and the overlay made, as the editor's update makes them once settled</summary>
+        static void Settle(TubeKitLevel level, List<TubeKitSpawn> spawns)
+        {
+            DrawLike(level, spawns);
+            LevelChecks.RunNow(level);
+            NavOverlay.MakePendingNow();
+        }
+
+        /// <summary>
+        /// 200 draws with nothing changing, then 200 while a spawn moves: no level check, no collider signature, no
+        /// navigation build, no search for the TubeKit Level, no read of the mod's items, and the content list's file
+        /// looked at once at most, in either case
+        /// </summary>
+        [TkTest]
+        static void DrawsDoNoLevelWork()
+        {
+            Listing();
+            try
+            {
+                var scene = Starter("DrawCost", out var level);
+                var spawns = CostLevel(scene);
+                Settle(level, spawns);
+                T.Need(LevelChecks.For(level) != null, "the first check ran");
+                foreach (bool moving in new[] { false, true })
+                {
+                    EditorCost.Reset();
+                    for (int k = 0; k < 200; k++)
+                    {
+                        if (moving)
+                        {
+                            Undo.RecordObject(spawns[12].transform, "Move");
+                            spawns[12].transform.position += new Vector3(0.01f, 0f, 0f);
+                            ExportCache.Bump();
+                        }
+                        DrawLike(level, spawns);
+                    }
+                    string what = moving ? "while a spawn moves" : "with nothing changing";
+                    T.Note($"200 draws {what}: checks {EditorCost.LevelPasses}, signatures {EditorCost.NavSignatures}, builds {EditorCost.NavBuilds}, level searches {EditorCost.FindLevels}, item reads {EditorCost.OwnItemReads}, file looks {EditorCost.ContentFileChecks}");
+                    T.Equal(0, EditorCost.LevelPasses, "no level check in 200 draws " + what);
+                    T.Equal(0, EditorCost.NavSignatures, "no collider signature in 200 draws " + what);
+                    T.Equal(0, EditorCost.NavBuilds, "no navigation build in 200 draws " + what);
+                    T.Equal(0, EditorCost.FindLevels, "no search for the TubeKit Level in 200 draws " + what);
+                    T.Equal(0, EditorCost.OwnItemReads, "no read of the mod's items in 200 draws " + what);
+                    T.True(EditorCost.ContentFileChecks <= 1, "the content list's file looked at once at most in 200 draws " + what + ": " + EditorCost.ContentFileChecks);
+                }
+                T.False(LevelChecks.Current(level), "after the moves the list on screen waits for its next check");
+            }
+            finally { Done(); }
+        }
+
+        /// <summary>
+        /// a change, then the settled work: one level check, at most one navigation build, and the list shows the new
+        /// problem at once, whose fix works, and the list after it is clean again
+        /// </summary>
+        [TkTest]
+        static void SettledChangeChecksOnce()
+        {
+            Listing();
+            try
+            {
+                var scene = Starter("SettledCheck", out var level);
+                var spawns = CostLevel(scene);
+                Settle(level, spawns);
+                var enemy = spawns[10];
+                string offGround = "The enemy spawn " + enemy.name + " is not on walkable ground";
+                T.True(Issues.Find(LevelChecks.For(level), IssueLevel.Warning, offGround) == null, "the enemy stands on walkable ground at first");
+
+                Undo.RecordObject(enemy.transform, "Move");
+                enemy.transform.position += Vector3.up * 6f;
+                Physics.SyncTransforms();
+                ExportCache.Bump();
+                EditorCost.Reset();
+                DrawLike(level, spawns);
+                LevelChecks.RunNow(level);
+                NavOverlay.MakePendingNow();
+                T.Note($"the settled work: checks {EditorCost.LevelPasses}, signatures {EditorCost.NavSignatures}, builds {EditorCost.NavBuilds}");
+                T.Equal(1, EditorCost.LevelPasses, "one level check after the change settled");
+                T.True(EditorCost.NavBuilds <= 1, "at most one navigation build after the change settled: " + EditorCost.NavBuilds);
+                T.True(LevelChecks.Current(level), "the list on screen is current");
+                var w = Issues.Expect(LevelChecks.For(level), IssueLevel.Warning, "the new problem on screen", offGround);
+                T.Need(w != null && w.Fix != null, "its fix");
+                w.Fix();
+                Physics.SyncTransforms();
+                ExportCache.Bump();
+                LevelChecks.RunNow(level);
+                T.True(Issues.Find(LevelChecks.For(level), IssueLevel.Warning, offGround) == null, "after the fix the list is clean of it");
+            }
+            finally { Done(); }
+        }
     }
 }

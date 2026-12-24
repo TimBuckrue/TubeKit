@@ -1056,8 +1056,12 @@ def make_top_lean_vectors():
     lean_only = magazine_item("LeanOnlyMag")
     lean_only["magazine"]["stack"]["lean"] = -20
     v9("ok_lean_only", [lean_only], ok(["LeanOnlyMag"]))
+    # a lean past TubeKit 1.2.0's 20 degrees, as TubeKit 1.2.1 reads it
+    lean_wide = magazine_item("LeanWideMag")
+    lean_wide["magazine"]["stack"]["lean"] = 30
+    v9("ok_lean_wide", [lean_wide], ok(["LeanWideMag"]))
     items, skipped = [raised_magazine("FineRaised")], {}
-    for key, lean in (("LeanText", "6 degrees"), ("LeanPastMost", 20.5), ("LeanPastLeast", -21), ("LeanList", [6])):
+    for key, lean in (("LeanText", "6 degrees"), ("LeanPastMost", 45.5), ("LeanPastLeast", -46), ("LeanList", [6])):
         items.append(raised_magazine(key, lean))
         skipped[key] = "magazine.stack.lean"
     v9("top_lean_mistakes", items, ok(["FineRaised"], skipped))

@@ -51,7 +51,7 @@ namespace TubeKit.Unity.Editor
     internal static class ItemExporter
     {
         /// <summary>items.json "producer".</summary>
-        internal const string Producer = "TubeKit for Unity 1.2.0";
+        internal const string Producer = "TubeKit for Unity 1.2.1";
         /// <summary>The oldest TubeKit that reads rounds, magazines, guns, and definitions.</summary>
         internal const string TemplateKindsVersion = "1.0.0";
         /// <summary>The oldest TubeKit that reads hand shapes: package format 3.</summary>
@@ -78,6 +78,8 @@ namespace TubeKit.Unity.Editor
         internal const string MotionVersion = "1.2.0";
         /// <summary>The oldest TubeKit that reads package format 9's materials: lit transparent, vertex colors, decals, and particles.</summary>
         internal const string MaterialsVersion = "1.2.0";
+        /// <summary>A magazine's lean past 20 degrees: TubeKit 1.2.0 skipped such a magazine.</summary>
+        internal const string WideLeanVersion = "1.2.1";
         /// <summary>The oldest TubeKit that sells props and attachments in the Hub and the Facility (format 5's hub part on them).</summary>
         internal const string HubPartsVersion = "1.0.0";
         /// <summary>The part roles of those kinds, which older TubeKits do not know.</summary>
@@ -344,7 +346,17 @@ namespace TubeKit.Unity.Editor
         /// </summary>
         static void TopLeanChecks(PkgDoc doc, TubeKitModProfile profile, IssueList issues)
         {
-            if (profile == null || !OlderThan(profile.tubeKitVersion, MaterialsVersion)) return;
+            if (profile == null) return;
+            // a lean past TubeKit 1.2.0's limit needs 1.2.1, and asking for it answers the 1.2.0 need below too
+            var wide = doc.Items.Find(i => i.Magazine?.Stack?.Lean != null && Math.Abs(i.Magazine.Stack.Lean.Value) > PackageReader.OldMaxLean);
+            if (wide != null && OlderThan(profile.tubeKitVersion, WideLeanVersion))
+            {
+                var w = issues.Warning(WideLeanVersionText(wide.Id), profile);
+                w.Path = "tubeKitVersion";
+                VersionFix(w, profile, WideLeanVersion);
+                return;
+            }
+            if (!OlderThan(profile.tubeKitVersion, MaterialsVersion)) return;
             var it = doc.Items.Find(TemplateModel.NeedsTopOrLean);
             if (it == null) return;
             foreach (var i in issues)
@@ -353,6 +365,10 @@ namespace TubeKit.Unity.Editor
             tk.Path = "tubeKitVersion";
             VersionFix(tk, profile, MaterialsVersion);
         }
+
+        internal static string WideLeanVersionText(string id) =>
+            "The magazine " + id + " leans its stack more than 20 degrees, which needs TubeKit " + WideLeanVersion + " or newer. Set TubeKit Version to "
+            + WideLeanVersion + ", or an older TubeKit leaves the magazine out.";
 
         internal static string TopLeanVersionText(string id) =>
             "The magazine " + id + " moves its top round or leans its stack, which needs TubeKit " + MaterialsVersion + " or newer. Set TubeKit Version to "

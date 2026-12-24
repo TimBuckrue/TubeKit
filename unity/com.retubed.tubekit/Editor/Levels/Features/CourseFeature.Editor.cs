@@ -56,7 +56,8 @@ namespace TubeKit.Backend
         internal override void Inspector(LevelInspector i)
         {
             var level = i.Level;
-            var course = CourseOf(level.gameObject.scene);
+            // found once and kept (SceneCache): an inspector draw never searches the scene
+            var course = SceneCache.Find<TubeKitCourse>(level.gameObject.scene);
             if (course != null)
             {
                 EditorGUILayout.LabelField(" ", "This level is a dynamic shooting course.", EditorStyles.miniLabel);
@@ -92,6 +93,16 @@ namespace TubeKit.Backend
                 return new Pose(s.transform.position, Quaternion.LookRotation(fwd.normalized, Vector3.up));
             }
             return new Pose(Vector3.zero, Quaternion.identity);
+        }
+
+        /// <summary>the same for a drawing: the player start found once and kept (SceneCache), read where it stands now</summary>
+        internal static Pose StartShown(Scene scene)
+        {
+            var s = SceneCache.Find<TubeKitPlayerStart>(scene);
+            if (s == null) return new Pose(Vector3.zero, Quaternion.identity);
+            var fwd = Vector3.ProjectOnPlane(s.transform.forward, Vector3.up);
+            if (fwd.sqrMagnitude < 1e-4f) fwd = Vector3.forward;
+            return new Pose(s.transform.position, Quaternion.LookRotation(fwd.normalized, Vector3.up));
         }
 
         internal static List<TubeKitCourseArea> Areas(Scene scene)

@@ -86,14 +86,17 @@ namespace TubeKit.Unity.Editor
 
             if (targets.Length > 1) return;
             EditorGUILayout.Space(6f);
-            var level = LevelStarter.FindLevel(spawn.gameObject.scene);
+            var level = SceneCache.Level(spawn.gameObject.scene);
             if (level == null)
             {
                 EditorGUILayout.HelpBox("This scene has no TubeKit Level, so the spawn is not part of a level. Make the level with TubeKit > Create > Level.", MessageType.Info);
                 return;
             }
+            // the level's problems as last checked: the check runs on the editor's update once changes settle, never here
+            var issues = LevelChecks.For(level);
+            if (issues == null) return;
             var mine = new List<Issue>();
-            foreach (var issue in LevelExporter.Validate(level))
+            foreach (var issue in issues)
                 if (About(issue, spawn)) mine.Add(issue);
             if (mine.Count > 0) IssueView.Draw(mine, false, () => { ExportCache.Bump(); Repaint(); });
         }

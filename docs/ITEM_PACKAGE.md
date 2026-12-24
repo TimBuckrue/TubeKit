@@ -222,6 +222,9 @@ nothing of format 2, so it keeps `"version": 1`. The kinds made from a template 
   template's top round and stack line. A mod with them sets its TubeKit Version to 1.2.0 or later. In a package of
   version 8 or less, `stack.lean` is ignored with a warning, and `stack.top` on the template's fit is ignored with a
   warning as before.
+- A `stack.lean` past 20 degrees either way keeps `"version": 9`: TubeKit 1.2.0 reads the same field with a limit of
+  20, and skips such a magazine with `magazine.stack.lean: must be from -20 to 20.` A mod with one sets its TubeKit
+  Version to 1.2.1 or later, so TubeKit 1.2.0 does not load the mod at all.
 - TubeKit 1.0.0 reads formats 1 to 6. TubeKit 1.1.0 and 1.1.1 read formats 1 to 7. TubeKit 1.2.0 reads formats 1 to
   9. No TubeKit was released that reads format 8 and not 9.
 
@@ -647,7 +650,7 @@ magazine with the same rounds. A gun or a glove made on a template has no spawn 
 | `magazine.stack.straight` | Meters of straight stack before it curves, 0 or more. |
 | `magazine.stack.curveRadius` | Meters, above 0. Null is a straight stack. Left out keeps the template's. |
 | `magazine.stack.top` | `{ "pos": [x, y, z], "rot": [x, y, z, w] }`: the top round's place in the magazine's own frame. Either part may be left out. The template's stack, follower, and spring move and turn with it, so a turn of the top round also turns the direction the stack runs. On any fit from format 9. In a package of version 8 or less it is used only on a fit of the package's own, and on the template's fit it is ignored with a warning. See [The top round](#the-top-round). |
-| `magazine.stack.lean` | Format 9. Degrees from -20 to 20: the stack's line leans toward the top round's forward (its +z) by this much, about the top round, and away from it below 0. The rounds keep their turn, and the follower, the spring, and the dummy rounds travel the leaned line. Left out: the template's line. On a stack that runs along the top round it is left out with a warning. |
+| `magazine.stack.lean` | Format 9. Degrees from -45 to 45: the stack's line leans toward the top round's forward (its +z) by this much, about the top round, and away from it below 0. The rounds keep their turn, and the follower, the spring, and the dummy rounds travel the leaned line. Left out: the template's line. On a stack that runs along the top round it is left out with a warning. |
 | `magazine.stack.perRound` | `{ "pos": [x, y, z], "rot": [x, y, z, w] }` added once per round below the top. A rotation lays a drum. |
 | `magazine.stack.topSteps` | Format 4. A list of meters, each above 0, at most the capacity less 1: the step along the stack from the top round to the next, then from that one to the next, and on. The rounds they reach are drawn there, and the rounds below keep the game's steps from the last of them. Left out: the game's steps. See [Top steps](#top-steps). |
 | `magazine.colliders` | `nodes` (the nodes' colliders replace the template's solid ones) or `template`. Default `nodes` when a node has a collider. |

@@ -571,7 +571,7 @@
               0.9993908
             ]
           },
-          "lean": 20.5
+          "lean": 45.5
         },
         "colliders": "nodes",
         "inLoot": true,
@@ -661,7 +661,7 @@
               0.9993908
             ]
           },
-          "lean": -21
+          "lean": -46
         },
         "colliders": "nodes",
         "inLoot": true,

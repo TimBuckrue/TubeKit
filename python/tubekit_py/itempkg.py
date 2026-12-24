@@ -79,7 +79,7 @@ MATERIAL_NINE_WHAT = ["a lit transparent material", "vertex colors", "a decal's 
 MAX_DECAL_ORDER = 30
 # format 9: a magazine's top round on the template's fit, and its stack's lean (degrees, at most this either way)
 TOP_AND_LEAN_VERSION = 9
-MAX_LEAN = 20.0
+MAX_LEAN = 45.0
 PARTICLE_LOOK_FIELDS = ["flipbookBlending", "cameraFade"]
 SHAPES = ["box", "sphere", "capsule", "convexMesh"]
 GRAB_SHAPES = ["point", "edge"]

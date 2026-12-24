@@ -6,8 +6,9 @@ Every message TubeKit gives about a level made in Unity, word for word, what it 
 
 ## Where the checks run
 
-- **In the TubeKit Level's inspector**, at its bottom, while the level's scene is open. They run again as you change
-  the scene. **Check** on the TubeKit Level runs them at once.
+- **In the TubeKit Level's inspector**, at its bottom, while the level's scene is open. They run again a moment after
+  you stop changing the scene, so the list follows a change about half a second later. **Check** on the TubeKit Level
+  runs them again.
 - **In the TubeKit window**, with every **Check**, **Build**, **Build and Install**, **Make Zip**, and **Test in
   Game**, for each scene of the profile's **Levels** list. A scene that is not open is opened beside the others for
   the check and closed again. The **Problems** list names the level by its ID.

@@ -1040,7 +1040,7 @@ TubeKit.TextureImportOptions | ctor TextureImportOptions()
 TubeKit.TextureImportOptions | property bool FollowTextureQuality { get; set }
 TubeKit.TextureImportOptions | property bool Readable { get; set }
 TubeKit.TextureImportOptions | sealed class
-TubeKit.TubeFeatures | field public const string NotYet = "not implemented yet in TubeKit 1.2.0"
+TubeKit.TubeFeatures | field public const string NotYet = "not implemented yet in TubeKit 1.2.1"
 TubeKit.TubeFeatures | field public static readonly TubeKit.Feature Bundles
 TubeKit.TubeFeatures | field public static readonly TubeKit.Feature Campaigns
 TubeKit.TubeFeatures | field public static readonly TubeKit.Feature Content
@@ -1076,7 +1076,7 @@ TubeKit.TubeKitInfo | field public const string BuiltForGameBuild = "v200599"
 TubeKit.TubeKitInfo | field public const string Guid = "retubed.tubekit"
 TubeKit.TubeKitInfo | field public const string MinRetubed = "0.2.15"
 TubeKit.TubeKitInfo | field public const string Name = "TubeKit"
-TubeKit.TubeKitInfo | field public const string Version = "1.2.0"
+TubeKit.TubeKitInfo | field public const string Version = "1.2.1"
 TubeKit.TubeKitInfo | static class
 TubeKit.TubeKitPlugin | ctor TubeKitPlugin()
 TubeKit.TubeKitPlugin | sealed class : BepInEx.BaseUnityPlugin

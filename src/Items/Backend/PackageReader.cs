@@ -118,9 +118,12 @@ namespace TubeKit.Backend
         internal static readonly string[] MaterialNineWhat = { "a lit transparent material", "vertex colors", "a decal's draw order", "a particle material" };
         /// <summary>format 9: the highest decal draw order (the queue 2460 + order stays below the transparent queues)</summary>
         internal const int MaxDecalOrder = 30;
-        /// <summary>format 9: a magazine's top round on the template's fit, and its stack's lean (degrees, at most this either way)</summary>
+        /// <summary>
+        /// format 9: a magazine's top round on the template's fit, and its stack's lean (degrees, at most MaxLean either
+        /// way). TubeKit 1.2.0 read at most OldMaxLean and skipped a magazine past it, so a lean past it needs TubeKit 1.2.1
+        /// </summary>
         internal const int TopAndLeanVersion = 9;
-        internal const float MaxLean = 20f;
+        internal const float MaxLean = 45f, OldMaxLean = 20f;
         /// <summary>format 9: the fields of a material's particle object, in this order</summary>
         internal static readonly string[] ParticleLookFields = { "flipbookBlending", "cameraFade" };
         internal static readonly string[] Shapes = { "box", "sphere", "capsule", "convexMesh" };

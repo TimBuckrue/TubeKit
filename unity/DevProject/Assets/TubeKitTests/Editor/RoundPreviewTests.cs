@@ -331,10 +331,45 @@ namespace TubeKit.Unity.DevTests
                 var gapPlain = SheetMath.V(plain.FollowerPos) - SheetMath.V(plain.RoundPos[last]);
                 var gapLean = SheetMath.V(leaned.FollowerPos) - SheetMath.V(leaned.RoundPos[last]);
                 T.True((gapPlain - gapLean).magnitude < 0.0006f, "the follower stays under the last round: " + gapPlain + " and " + gapLean);
-                // a lean past 20 degrees is not drawn, as the export refuses it
-                m.stack.lean = new OptionalFloat(25f);
-                Same(plain, RoundPreview.Plan(m, sheet, 17).Places, 1e-7f, "a lean of 25 degrees");
+                // a lean past 20 degrees, which TubeKit 1.2.1 reads, is drawn, and one past 45 is not, as the export refuses it
+                m.stack.lean = new OptionalFloat(30f);
+                var wide = RoundPreview.Plan(m, sheet, 17).Places;
+                T.True(Vector3.Distance(SheetMath.V(wide.RoundPos[last]), SheetMath.V(plain.RoundPos[last])) > 0.01f, "a lean of 30 degrees is drawn");
+                m.stack.lean = new OptionalFloat(50f);
+                Same(plain, RoundPreview.Plan(m, sheet, 17).Places, 1e-7f, "a lean of 50 degrees");
             });
+        }
+
+        [TkTest]
+        static void SquareToTheTopRoundFindsTheLean()
+        {
+            // a stack raked 17.5 degrees back under a round turned 4 degrees nose up, as a 1911's: made-up numbers of the
+            // same shape, nothing of the game
+            float r = 17.5f * Mathf.Deg2Rad;
+            var nose = Quaternion.Euler(-4f, 0f, 0f);
+            StackColumn Column() => new StackColumn
+            {
+                Arrangement = 0, Capacity = 7, VisibleRounds = 7, Spacing = 0.0115f,
+                TopPos = new[] { 0f, 0.0487f, 0.001f }, TopRot = new[] { nose.x, nose.y, nose.z, nose.w },
+                Axis = new[] { 0f, -Mathf.Cos(r), -Mathf.Sin(r) }, CurveAxis = new[] { 0f, -Mathf.Sin(r), Mathf.Cos(r) },
+            };
+            var c = Column();
+            var d = RoundPreview.FromSquare(c);
+            T.True(d.HasValue && Mathf.Abs(d.Value - 21.5f) < 0.01f, "the template's line runs 21.5 degrees back from square to the round: " + d);
+            T.Equal("The stack runs 21.5 degrees back from square to the top round.", RoundPreview.SquareLine(d), "the line");
+            MagazineStack.Lean(c, 17.5f);
+            T.True(Mathf.Abs(c.Axis[2]) < 1e-5f, "a lean of 17.5 runs the line straight down");
+            T.Equal("The stack runs 4.0 degrees back from square to the top round.", RoundPreview.SquareLine(RoundPreview.FromSquare(c)), "4 degrees back from square, the round's own turn");
+            var sq = Column();
+            MagazineStack.Lean(sq, 0f + 21.5f);
+            T.Equal("The stack runs square to the top round.", RoundPreview.SquareLine(RoundPreview.FromSquare(sq)), "Square to the Top Round's lean, 21.5, past the old limit of 20");
+            T.True(21.5f <= TubeKit.Backend.PackageReader.MaxLean, "inside the limit");
+            var fwd = Column();
+            MagazineStack.Lean(fwd, 30f);
+            T.Equal("The stack runs 8.5 degrees forward from square to the top round.", RoundPreview.SquareLine(RoundPreview.FromSquare(fwd)), "a lean past square runs forward");
+            var along = Column();
+            along.Axis = new[] { 0f, Mathf.Sin(4f * Mathf.Deg2Rad), Mathf.Cos(4f * Mathf.Deg2Rad) };
+            T.True(RoundPreview.FromSquare(along) == null && RoundPreview.SquareLine(null) == null, "a stack along the round says nothing");
         }
 
         [TkTest]

@@ -231,6 +231,7 @@ namespace TubeKit.Unity.Editor
                     OptRel(st, "spacing", "magazine.stack.spacing", " m");
                     OptRel(st, "straight", "magazine.stack.straight", " m");
                     OptRel(st, "lean", null, "");
+                    if (Single && own.boolValue) LeanSquare((TubeKitMagazine)target, st.FindPropertyRelative("lean"));
                     var curve = st.FindPropertyRelative("curve");
                     EditorGUILayout.PropertyField(curve);
                     if (curve.hasMultipleDifferentValues || curve.enumValueIndex == (int)StackCurve.Radius)
@@ -255,6 +256,44 @@ namespace TubeKit.Unity.Editor
             RefList("calibers", DefinitionKind.Caliber);
             Field("inLoot");
             if (Single) RoundPreview.Gui((TubeKitMagazine)target, Sheet);       // Preview Rounds (RoundPreview.cs)
+        }
+
+        internal const string SquareLabel = "Square to the Top Round";
+        internal const string SquareTip = "Sets Lean so the stack's line runs square to the top round.";
+
+        /// <summary>
+        /// Under Lean, with the template's sheet: where the stack's line runs against the top round, from the numbers
+        /// Preview Rounds draws by, and Square to the Top Round, which sets Lean to make it square. Nothing without a sheet.
+        /// </summary>
+        void LeanSquare(TubeKitMagazine m, SerializedProperty lean)
+        {
+            serializedObject.ApplyModifiedProperties();
+            var plan = Ui.Try(() => RoundPreview.Plan(m, Sheet), null);
+            float? d = plan != null && plan.Why == null ? RoundPreview.FromSquare(plan.Column) : null;
+            string line = RoundPreview.SquareLine(d);
+            if (line == null) return;
+            using (new EditorGUI.IndentLevelScope())
+            {
+                PartGui.Help(line);
+                float want = (float)Math.Round(RoundPreview.LeanNow(m) + d.Value, 2);
+                if (Mathf.Abs(want) > TubeKit.Backend.PackageReader.MaxLean)
+                {
+                    PartGui.Help("Square to the top round needs a lean of " + want.ToString("0.0", CultureInfo.InvariantCulture) + " degrees, past "
+                                 + TubeKit.Backend.PackageReader.MaxLean.ToString("0", CultureInfo.InvariantCulture) + ".");
+                    return;
+                }
+                using (new EditorGUILayout.HorizontalScope())
+                {
+                    GUILayout.FlexibleSpace();
+                    using (new EditorGUI.DisabledScope(Mathf.Abs(d.Value) < 0.05f))
+                        if (GUILayout.Button(new GUIContent(SquareLabel, SquareTip), GUILayout.Width(170f)))
+                        {
+                            lean.FindPropertyRelative("set").boolValue = true;
+                            lean.FindPropertyRelative("value").floatValue = want;
+                            serializedObject.ApplyModifiedProperties();
+                        }
+                }
+            }
         }
 
         internal const string DrumFold = "Drums and Witness Holes";

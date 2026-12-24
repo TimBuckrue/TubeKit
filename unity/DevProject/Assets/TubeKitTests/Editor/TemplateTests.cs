@@ -865,6 +865,44 @@ namespace TubeKit.Unity.DevTests
         }
 
         [TkTest]
+        static void LeanPastTwentyNeedsTheNewerTubeKit()
+        {
+            var mag = Magazine("WideLeanMag");
+            var c = mag.GetComponent<TubeKitMagazine>();
+            c.ownStack = true;
+            c.stack.lean = new OptionalFloat(30f);
+            var it = Built(mag, out var r);
+            T.True(it.Magazine.Stack.Lean.HasValue && Mathf.Abs(it.Magazine.Stack.Lean.Value - 30f) < 1e-6f, "a lean of 30 is written and read back");
+            T.Equal(9, r.Checked.Version, "format 9 still");
+            var profile = ScriptableObject.CreateInstance<TubeKitModProfile>();
+            try
+            {
+                profile.tubeKitVersion = ItemExporter.MaterialsVersion;
+                var w = Issues.Expect(Exp.Build(new ExportOptions { Profile = profile }, mag).Issues, IssueLevel.Warning, "a lean past 20 on TubeKit " + ItemExporter.MaterialsVersion,
+                                      "The magazine WideLeanMag leans its stack more than 20 degrees, which needs TubeKit " + ItemExporter.WideLeanVersion + " or newer.");
+                T.Equal("Set TubeKit Version to " + ItemExporter.WideLeanVersion, w?.FixLabel, "the fix's button");
+                T.Equal(ItemExporter.WideLeanVersionText("WideLeanMag"), w?.Message, "word for word");
+                w?.Fix();
+                T.Equal(ItemExporter.WideLeanVersion, profile.tubeKitVersion, "the fix sets the version");
+                T.Equal(null, Issues.Find(Exp.Build(new ExportOptions { Profile = profile }, mag).Issues, IssueLevel.Warning, "TubeKit Version"), "no warning at " + ItemExporter.WideLeanVersion);
+
+                // a lean within 20 asks for 1.2.0 only
+                c.stack.lean = new OptionalFloat(20f);
+                profile.tubeKitVersion = ItemExporter.MaterialsVersion;
+                ExportCache.Bump();
+                T.Equal(null, Issues.Find(Exp.Build(new ExportOptions { Profile = profile }, mag).Issues, IssueLevel.Warning, "TubeKit Version"), "a lean of 20 needs " + ItemExporter.MaterialsVersion + " only");
+                profile.tubeKitVersion = "1.1.0";
+                Issues.Expect(Exp.Build(new ExportOptions { Profile = profile }, mag).Issues, IssueLevel.Warning, "a lean of 20 on TubeKit 1.1.0", "leans its stack, which needs TubeKit " + ItemExporter.MaterialsVersion);
+
+                // past 45: an error
+                c.stack.lean = new OptionalFloat(46f);
+                ExportCache.Bump();
+                Issues.Expect(ItemExporter.Validate(mag), IssueLevel.Error, "a lean past 45", ItemPass.LeanRange);
+            }
+            finally { UnityEngine.Object.DestroyImmediate(profile); }
+        }
+
+        [TkTest]
         static void StackTop()
         {
             var defs = new List<TubeKitDefinition> { new TubeKitDefinition { kind = DefinitionKind.MagazineFit, id = "TopFit", displayName = "Top Fit", template = "RC_Magazine_GPistol_9mm_FullSize" } };
@@ -905,10 +943,10 @@ namespace TubeKit.Unity.DevTests
             T.True(itLean.Magazine.Stack.Lean.HasValue && Mathf.Abs(itLean.Magazine.Stack.Lean.Value - 6f) < 1e-6f, "lean written and read back");
             T.True(ItemJson(rl).Contains("\"lean\": 6"), "the text has the lean");
             T.True(ItemJson(rl).Contains("\"version\": 9,"), "a lean writes version 9");
-            c.stack.lean = new OptionalFloat(21f);
+            c.stack.lean = new OptionalFloat(46f);
             ExportCache.Bump();
             var vl = ItemExporter.Validate(mag);
-            Issues.Expect(vl, IssueLevel.Error, "a lean past 20 degrees", ItemPass.LeanRange);
+            Issues.Expect(vl, IssueLevel.Error, "a lean past 45 degrees", ItemPass.LeanRange);
             c.stack.lean = new OptionalFloat(0f);
             var itZero = Built(mag, options, out _);
             T.False(itZero.Magazine.Stack.Lean.HasValue, "a lean of 0 is not written");

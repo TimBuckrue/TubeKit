@@ -35,9 +35,17 @@ namespace TubeKit.Unity.Editor
 
         internal static void Bump()
         {
+            EditorCost.CacheBumps++;
             unchecked { counter++; }
             cache.Clear();
+            LastChange = EditorApplication.timeSinceStartup;
         }
+
+        /// <summary>moves on with every change: a result computed at one version is current while it is unchanged</summary>
+        internal static int Version => counter;
+
+        /// <summary>when the last change came, in EditorApplication.timeSinceStartup</summary>
+        internal static double LastChange { get; private set; }
 
         internal static IssueList Get(GameObject root, Func<IssueList> make)
         {

@@ -85,6 +85,7 @@ namespace TubeKit.Unity.Editor
 
         internal static TubeKitLevel FindLevel(Scene scene)
         {
+            EditorCost.FindLevels++;
             if (!scene.IsValid()) return null;
             foreach (var r in scene.GetRootGameObjects())
             {

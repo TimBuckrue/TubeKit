@@ -6,7 +6,8 @@
 // - The preview's rule against the game: both magazines filled from empty to full, the rule's places for the rounds, the
 //   dummy rounds, and the follower against the game's own Magazine.CalcRoundPoses, as templates-preview does.
 // - The feed of a magazine seated on a closed slide (FeedChecks.Feed) for G17Gen3 and TestPistol with TestTopRaised and
-//   TestPistol with TestLeanStack.
+//   TestPistol with TestLeanStack and TestLeanWide (30 degrees, past TubeKit 1.2.0's limit of 20). TestLeanWide full draws
+//   its line 30 degrees from the template's, its follower as far under its last round as the template's.
 // - Each of those fired empty: 17 rounds (16 in the magazine, one chambered), every round fires and ejects its case,
 //   two dry pulls, the slide held open, the magazine empty, and before each pull the magazine's top round where the
 //   maker put it (TestTopRaised's Top Position, the template's top round for TestLeanStack) within 1 mm.
@@ -24,7 +25,8 @@ namespace TubeKitTemplatesTest
 {
     internal static class TopRoundSuite
     {
-        internal const string Raised = "TestTopRaised", Leaned = "TestLeanStack";
+        internal const string Raised = "TestTopRaised", Leaned = "TestLeanStack", Wide = "TestLeanWide";
+        const float WideLean = 30f;
         /// <summary>TestTopRaised's Top Position in items\topround\items.json</summary>
         static readonly Vector3 RaisedTop = new Vector3(0f, 0.026957f, -0.012437f);
         const float TopTolerance = 0.001f;
@@ -45,6 +47,8 @@ namespace TubeKitTemplatesTest
             yield return FeedChecks.Feed(run, place, "G17Gen3 with " + Raised, Kit.G17, Raised, Kit.Round9);
             yield return FeedChecks.Feed(run, place, "TestPistol with " + Raised, "TestPistol", Raised, Kit.Round9);
             yield return FeedChecks.Feed(run, place, "TestPistol with " + Leaned, "TestPistol", Leaned, Kit.Round9);
+            yield return FeedChecks.Feed(run, place, "TestPistol with " + Wide, "TestPistol", Wide, Kit.Round9);
+            yield return WideLine(run, place);
 
             // the template's top round, for the leaned stack, whose top round stays where the template has it
             Vector3 templateTop = Vector3.zero;
@@ -52,6 +56,7 @@ namespace TubeKitTemplatesTest
             yield return FireEmpty(run, place, "G17Gen3 with " + Raised, Kit.G17, Raised, RaisedTop);
             yield return FireEmpty(run, place, "TestPistol with " + Raised, "TestPistol", Raised, RaisedTop);
             yield return FireEmpty(run, place, "TestPistol with " + Leaned, "TestPistol", Leaned, templateTop);
+            yield return FireEmpty(run, place, "TestPistol with " + Wide, "TestPistol", Wide, templateTop);
         }
 
         // ------------------------------------------------------------------------------------------------ the game gun
@@ -146,7 +151,7 @@ namespace TubeKitTemplatesTest
             yield return Kit.Spawn(run, Kit.G17Mag, place.Front(0.6f, 0.3f, 0f), place.Facing, g => template = g, false);
             var tm = template != null ? template.GetComponent<Magazine>() : null;
             if (!run.Check("the template magazine spawned", tm != null)) yield break;
-            foreach (var id in new[] { Raised, Leaned })
+            foreach (var id in new[] { Raised, Leaned, Wide })
             {
                 run.Stage(id + ": the preview's rule", 300f);
                 GameObject go = null;
@@ -185,6 +190,60 @@ namespace TubeKitTemplatesTest
             try { line = (string)game.GetMethod("Compare", Any).Invoke(null, args); }
             catch (Exception e) { run.Check(what, false, (e.InnerException ?? e).Message); return; }
             run.Check(what, (bool)args[4], line);
+        }
+
+        // ------------------------------------------------------------------------------------------------ a wide lean
+        /// <summary>a full magazine's rounds and follower as the game draws them, in its frame, with the across step left out (y and z only)</summary>
+        static bool Drawn(GameObject go, out Vector3 first, out Vector3 last, out Vector3? follower)
+        {
+            first = last = Vector3.zero;
+            follower = null;
+            var m = go != null ? go.GetComponent<Magazine>() : null;
+            if (m == null || m.RoundCount() < 2) return false;
+            var poses = m.CalcRoundPoses(m.CurrentRoundContainerIndex, out var fp, out _, out _);
+            if (poses == null || poses.Length < 2) return false;
+            Vector3 YZ(Vector3 v) => new Vector3(0f, v.y, v.z);
+            first = YZ(poses[0].position);
+            last = YZ(poses[poses.Length - 1].position);
+            var f = m.FollowerTransform;
+            if (f != null)
+            {
+                var mt = m.transform;
+                var parent = f.parent != null ? f.parent : mt;
+                follower = YZ(mt.InverseTransformPoint(parent.TransformPoint(fp.position)));
+            }
+            return true;
+        }
+
+        /// <summary>
+        /// TestLeanWide full, beside the game's magazine full: its stack's line turned 30 degrees from the template's, past
+        /// TubeKit 1.2.0's limit, and its follower as far under its last round as the template's is under its own
+        /// </summary>
+        static IEnumerator WideLine(SelfTestRun run, Place place)
+        {
+            run.Stage(Wide + ": the leaned line", 300f);
+            GameObject plain = null, wide = null;
+            yield return Kit.Spawn(run, Kit.G17Mag, place.Front(0.6f, 0.3f, 0f), place.Facing, g => plain = g, false);
+            yield return Kit.Spawn(run, Wide, place.Front(0.6f, -0.1f, 0f), place.Facing, g => wide = g, false);
+            if (!run.Check("the game's magazine and " + Wide + " spawned", plain != null && wide != null)) { Kit.Remove(plain, wide); yield break; }
+            yield return run.WaitGame(0.3f);
+            run.Arms.Fill(plain, Kit.Id(Kit.Round9), -1);
+            run.Arms.Fill(wide, Kit.Id(Kit.Round9), -1);
+            yield return run.WaitGame(0.3f);
+            bool ok = Drawn(plain, out var pf, out var pl, out var pfol) & Drawn(wide, out var wf, out var wl, out var wfol);
+            if (run.Check(Wide + ": both full magazines draw their rounds", ok))
+            {
+                float turn = Vector3.Angle(pl - pf, wl - wf);
+                run.Check($"{Wide}: its stack's line is turned {WideLean:F0} degrees from the template's (within 0.5 degree)", Mathf.Abs(turn - WideLean) < 0.5f, $"{turn:F2} degrees");
+                if (pfol.HasValue && wfol.HasValue)
+                {
+                    float gap = ((wfol.Value - wl) - (pfol.Value - pl)).magnitude * 1000f;
+                    run.Check(Wide + ": the follower rides under the last round as the template's does (within 1 mm)", gap < 1f, $"{gap:F2} mm apart");
+                }
+                else run.Check(Wide + ": the follower is drawn", false);
+            }
+            Kit.Remove(plain, wide);
+            yield return run.WaitGame(0.3f);
         }
 
         // ------------------------------------------------------------------------------------------------ firing

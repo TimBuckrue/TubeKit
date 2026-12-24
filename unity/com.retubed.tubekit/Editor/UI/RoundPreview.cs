@@ -224,6 +224,39 @@ namespace TubeKit.Unity.Editor
             return plan;
         }
 
+        /// <summary>
+        /// Degrees the stack's line runs from square to the top round, as placed: above 0 back (the lower rounds further
+        /// back than square), below 0 forward. Null when the stack runs along the round. The lean that squares it is the
+        /// lean now plus this.
+        /// </summary>
+        internal static float? FromSquare(StackColumn c)
+        {
+            if (c == null) return null;
+            var f = MagazineStack.Rotate(c.TopRot, new float[] { 0, 0, 1 });
+            var a = c.Axis;
+            float la = Mathf.Sqrt(a[0] * a[0] + a[1] * a[1] + a[2] * a[2]);
+            if (la < 1e-6f) return null;
+            float dot = (a[0] * f[0] + a[1] * f[1] + a[2] * f[2]) / la;
+            if (Mathf.Abs(dot) > 0.9998f) return null;
+            return Mathf.Acos(Mathf.Clamp(dot, -1f, 1f)) * Mathf.Rad2Deg - 90f;
+        }
+
+        /// <summary>The line under Lean: where the stack's line runs against the top round. Null without a plan.</summary>
+        internal static string SquareLine(float? fromSquare)
+        {
+            if (!fromSquare.HasValue) return null;
+            float d = fromSquare.Value;
+            if (Mathf.Abs(d) < 0.05f) return "The stack runs square to the top round.";
+            return "The stack runs " + Mathf.Abs(d).ToString("0.0", System.Globalization.CultureInfo.InvariantCulture) + " degrees " + (d > 0f ? "back" : "forward") + " from square to the top round.";
+        }
+
+        /// <summary>The lean the magazine's stack takes now: Lean when it is on and inside the limit, else 0.</summary>
+        internal static float LeanNow(TubeKitMagazine m)
+        {
+            var s = m.stack;
+            return m.ownStack && s != null && s.lean.set && Mathf.Abs(s.lean.value) <= PackageReader.MaxLean ? s.lean.value : 0f;
+        }
+
         /// <summary>The magazine's first caliber, as a full or short ID, or null. own is true for a caliber of the mod's own.</summary>
         internal static string FirstCaliber(TubeKitMagazine m, TemplateSheet sheet, out bool own)
         {

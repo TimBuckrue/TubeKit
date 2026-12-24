@@ -219,7 +219,7 @@ namespace TubeKit.Unity.Editor
 
         static bool Finite(float f) => !float.IsNaN(f) && !float.IsInfinity(f);
 
-        internal const string LeanRange = "The stack's Lean must be from -20 to 20 degrees.";
+        internal const string LeanRange = "The stack's Lean must be from -45 to 45 degrees.";
         internal const string LeanAlong = "Lean is left out: the stack runs along the top round. Turn it off.";
 
         float? Above0(OptionalFloat o, string field, string unit)

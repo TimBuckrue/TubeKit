@@ -32,7 +32,11 @@ namespace TubeKit.Unity.Editor
         /// <summary>how far a point may be from walkable ground and still count as on it, in meters</summary>
         internal const float OnGround = 1f;
 
-        static readonly Dictionary<string, NavOverlay> cache = new Dictionary<string, NavOverlay>();
+        static readonly Dictionary<int, NavOverlay> cache = new Dictionary<int, NavOverlay>();
+        /// <summary>per scene: the change version (ExportCache.Version) its overlay was last made or confirmed at</summary>
+        static readonly Dictionary<int, int> confirmed = new Dictionary<int, int>();
+        /// <summary>scenes whose overlay a draw found older than the editor's last change, made again once changes settle</summary>
+        static readonly HashSet<int> pending = new HashSet<int>();
         static Material material;
 
         /// <summary>an enemy's body for the open test: a capsule of this radius from Low to High above the ground</summary>
@@ -47,7 +51,6 @@ namespace TubeKit.Unity.Editor
         int[] island;
         Mesh mesh;
         Vector3[] outline;
-        static readonly Dictionary<string, double> checkedAt = new Dictionary<string, double>();
 
         NavOverlay(Vector3[] v, int[] i, long sig)
         {
@@ -115,8 +118,9 @@ namespace TubeKit.Unity.Editor
         /// <summary>the walkable ground of a level scene, built again only when its colliders changed. Never null</summary>
         internal static NavOverlay Of(Scene scene)
         {
-            string key = scene.IsValid() ? scene.path + "|" + scene.handle : "";
+            int key = scene.IsValid() ? scene.handle : 0;
             long sig = Signature(scene, out var colliders);
+            confirmed[key] = ExportCache.Version;
             if (cache.TryGetValue(key, out var have) && have.signature == sig) return have;
             var built = Build(scene, colliders, sig);
             if (have != null && have.mesh != null) UnityEngine.Object.DestroyImmediate(have.mesh);
@@ -125,16 +129,51 @@ namespace TubeKit.Unity.Editor
         }
 
         /// <summary>
-        /// the same, for the Scene view's drawings, which ask many times a frame: the colliders are looked at again at
-        /// most twice a second
+        /// the overlay as last made, for the Scene view's drawings and the inspectors: never looks at the scene. When the
+        /// editor changed since it was made, it is made again on the editor's update once the changes settle
+        /// (LevelChecks.Settled), and the Scene views are drawn again. Null before the first is made
         /// </summary>
         internal static NavOverlay Recent(Scene scene)
         {
-            string key = scene.IsValid() ? scene.path + "|" + scene.handle : "";
-            double now = EditorApplication.timeSinceStartup;
-            if (cache.TryGetValue(key, out var have) && checkedAt.TryGetValue(key, out double at) && now - at < 0.5) return have;
-            checkedAt[key] = now;
-            return Of(scene);
+            int key = scene.IsValid() ? scene.handle : 0;
+            cache.TryGetValue(key, out var have);
+            if (have == null || !confirmed.TryGetValue(key, out int v) || v != ExportCache.Version) pending.Add(key);
+            return have;
+        }
+
+        [InitializeOnLoadMethod]
+        static void WatchPending() => EditorApplication.update += MakePending;
+
+        /// <summary>on the editor's update: the overlays drawings asked for, made again once the changes settled</summary>
+        static void MakePending()
+        {
+            if (pending.Count == 0 || !LevelChecks.Settled) return;
+            var keys = new List<int>(pending);
+            pending.Clear();
+            for (int i = 0; i < SceneManager.sceneCount; i++)
+            {
+                var scene = SceneManager.GetSceneAt(i);
+                if (!scene.isLoaded || !keys.Contains(scene.handle)) continue;
+                try { Of(scene); }
+                catch (Exception e) { Debug.LogException(e); }
+            }
+            SceneView.RepaintAll();
+        }
+
+        /// <summary>true when the scene's overlay is made and nothing changed since, so a drawing asks for no new one</summary>
+        internal static bool Current(Scene scene)
+        {
+            int key = scene.IsValid() ? scene.handle : 0;
+            return cache.ContainsKey(key) && confirmed.TryGetValue(key, out int v) && v == ExportCache.Version && !pending.Contains(key);
+        }
+
+        /// <summary>for the tests and the cost measurement: makes now what the drawings asked for</summary>
+        internal static void MakePendingNow()
+        {
+            foreach (int key in new List<int>(pending))
+                for (int i = 0; i < SceneManager.sceneCount; i++)
+                    if (SceneManager.GetSceneAt(i).handle == key) Of(SceneManager.GetSceneAt(i));
+            pending.Clear();
         }
 
         /// <summary>forgets every overlay built, so the next one is built again</summary>
@@ -142,6 +181,7 @@ namespace TubeKit.Unity.Editor
         {
             foreach (var o in cache.Values) if (o.mesh != null) UnityEngine.Object.DestroyImmediate(o.mesh);
             cache.Clear();
+            confirmed.Clear();
         }
 
         /// <summary>the colliders the game builds from: exported, solid, not under a spawn, and not on what the motion feature says moves (the game leaves those out through NavigationExclusions)</summary>
@@ -170,6 +210,7 @@ namespace TubeKit.Unity.Editor
         /// <summary>a number that changes when a collider is added, removed, moved, or resized</summary>
         static long Signature(Scene scene, out List<Collider> colliders)
         {
+            EditorCost.NavSignatures++;
             colliders = Solid(scene);
             unchecked
             {
@@ -201,6 +242,7 @@ namespace TubeKit.Unity.Editor
 
         static NavOverlay BuildMesh(Scene scene, List<Collider> colliders, long sig)
         {
+            EditorCost.NavBuilds++;
             Physics.SyncTransforms();
             var bounds = colliders[0].bounds;
             foreach (var c in colliders) bounds.Encapsulate(c.bounds);
@@ -345,8 +387,52 @@ namespace TubeKit.Unity.Editor
             return best;
         }
 
-        /// <summary>true when open ground, where an enemy can stand, is within OnGround of the point</summary>
-        internal bool Walkable(Vector3 p) => Nearest(p, out _, out float d) && d <= OnGround;
+        /// <summary>
+        /// true when open ground, where an enemy can stand, is within OnGround of the point. Looks only at the triangles
+        /// near the point (a grid of them, made at the first call), so a drawing may ask it for every spawn
+        /// </summary>
+        internal bool Walkable(Vector3 p)
+        {
+            if (grid == null) MakeGrid();
+            int x0 = Cell(p.x - OnGround), x1 = Cell(p.x + OnGround), z0 = Cell(p.z - OnGround), z1 = Cell(p.z + OnGround);
+            float best = OnGround * OnGround;
+            for (int x = x0; x <= x1; x++)
+                for (int z = z0; z <= z1; z++)
+                {
+                    if (!grid.TryGetValue(((long)x << 32) ^ (uint)z, out var list)) continue;
+                    foreach (int t in list)
+                    {
+                        if (!open[t]) continue;
+                        var q = Closest(p, vertices[indices[3 * t]], vertices[indices[3 * t + 1]], vertices[indices[3 * t + 2]]);
+                        if ((q - p).sqrMagnitude <= best) return true;
+                    }
+                }
+            return false;
+        }
+
+        /// <summary>the grid's cell size, in meters</summary>
+        const float GridCell = 4f;
+        Dictionary<long, List<int>> grid;
+
+        static int Cell(float v) => Mathf.FloorToInt(v / GridCell);
+
+        void MakeGrid()
+        {
+            grid = new Dictionary<long, List<int>>();
+            for (int t = 0; 3 * t + 2 < indices.Length; t++)
+            {
+                Vector3 a = vertices[indices[3 * t]], b = vertices[indices[3 * t + 1]], c = vertices[indices[3 * t + 2]];
+                int x0 = Cell(Mathf.Min(a.x, Mathf.Min(b.x, c.x))), x1 = Cell(Mathf.Max(a.x, Mathf.Max(b.x, c.x)));
+                int z0 = Cell(Mathf.Min(a.z, Mathf.Min(b.z, c.z))), z1 = Cell(Mathf.Max(a.z, Mathf.Max(b.z, c.z)));
+                for (int x = x0; x <= x1; x++)
+                    for (int z = z0; z <= z1; z++)
+                    {
+                        long key = ((long)x << 32) ^ (uint)z;
+                        if (!grid.TryGetValue(key, out var list)) grid[key] = list = new List<int>();
+                        list.Add(t);
+                    }
+            }
+        }
 
         /// <summary>the point of a triangle nearest to p (Ericson, Real-Time Collision Detection, 5.1.5)</summary>
         static Vector3 Closest(Vector3 p, Vector3 a, Vector3 b, Vector3 c)
@@ -403,9 +489,9 @@ namespace TubeKit.Unity.Editor
             {
                 var scene = SceneManager.GetSceneAt(i);
                 if (!scene.isLoaded || !Shown(scene)) continue;
-                var level = LevelStarter.FindLevel(scene);
+                var level = SceneCache.Level(scene);
                 if (level == null || !level.enemyNavigation) continue;
-                Recent(scene).DrawNow();
+                Recent(scene)?.DrawNow();
             }
         }
 

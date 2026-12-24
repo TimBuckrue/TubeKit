@@ -117,7 +117,11 @@ of its feed lips, sit behind them, or stack along a raked line.
 13. For a raked stack, turn on **Lean** (2 in the picture of step 11) and set it in degrees.
 
     Above 0, the lower rounds sit further forward. The rounds keep their turn, and the follower rides under the last
-    one.
+    one. Lean counts from the template's own line, and the line under it says where the stack runs against the top
+    round. **Square to the Top Round** sets the lean that runs it square.
+
+    The M1911A1's magazine rakes its stack 17.5 degrees back, so a Lean of `17.5` runs it straight down. With **Top
+    Rotation** set to `0`, `0`, `0` for level rounds, **Square to the Top Round** sets `21.5`.
 
 Three things stay as the game has them:
 

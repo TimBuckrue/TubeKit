@@ -3,7 +3,7 @@
   "version": 9,
   "minReader": 1,
   "producer": "written by hand",
-  "source": "TubeKit's test mod for format 9's top round on the template's fit and the stack's lean: the game's pistol magazine with its top round raised 3 mm, moved 1 mm forward, and turned 4 degrees nose up, and the same magazine with its stack leaned 6 degrees forward. Unity's built-in shapes only",
+  "source": "TubeKit's test mod for format 9's top round on the template's fit and the stack's lean: the game's pistol magazine with its top round raised 3 mm, moved 1 mm forward, and turned 4 degrees nose up, the same magazine with its stack leaned 6 degrees forward, and leaned 30 degrees, past TubeKit 1.2.0's limit of 20. Unity's built-in shapes only",
   "materials": [
     { "id": "Teal", "color": [0.15, 0.45, 0.45], "roughness": 0.6 }
   ],
@@ -29,6 +29,17 @@
         "stack": { "lean": 6 }
       },
       "vendo": { "description": "The game's pistol magazine with its stack leaned 6 degrees forward. For TubeKit's tests." }
+    },
+    {
+      "id": "TestLeanWide",
+      "kind": "magazine",
+      "name": "Test wide leaned stack magazine",
+      "nodes": [ { "name": "Body", "primitive": "cube", "materials": ["Teal"], "pos": [0, -0.031, 0.02], "scale": [0.024, 0.124, 0.034] } ],
+      "magazine": {
+        "template": "GPistol_9mm_17rd_Magazine",
+        "stack": { "lean": 30 }
+      },
+      "vendo": { "description": "The game's pistol magazine with its stack leaned 30 degrees forward, past TubeKit 1.2.0's limit. For TubeKit's tests." }
     }
   ]
 }

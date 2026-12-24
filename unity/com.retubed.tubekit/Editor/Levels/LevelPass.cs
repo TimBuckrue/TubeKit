@@ -143,6 +143,7 @@ namespace TubeKit.Unity.Editor
         // ------------------------------------------------------------------------------------------ the pass
         internal void Run()
         {
+            EditorCost.LevelPasses++;
             if (!Scene.IsValid() || !Scene.isLoaded)
             {
                 Error("The level's scene is not loaded, so it cannot be checked.", null);

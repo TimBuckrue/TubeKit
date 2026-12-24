@@ -30,8 +30,10 @@ namespace TubeKit.Backend
                 if (next != shown) NavOverlay.Show(scene, next);
                 if (next)
                 {
-                    int tris = NavOverlay.Of(scene).OpenTriangles;
-                    EditorGUILayout.LabelField(" ", tris == 0 ? "No walkable ground. Enemies need floors of colliders." : tris + " walkable triangles", EditorStyles.miniLabel);
+                    // the overlay as last made: an inspector draw never builds it (NavOverlay.Recent)
+                    var nav = NavOverlay.Recent(scene);
+                    if (nav != null)
+                        EditorGUILayout.LabelField(" ", nav.OpenTriangles == 0 ? "No walkable ground. Enemies need floors of colliders." : nav.OpenTriangles + " walkable triangles", EditorStyles.miniLabel);
                 }
             }
         }

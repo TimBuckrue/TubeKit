@@ -3,7 +3,23 @@
 What each version of TubeKit added, changed, and fixed. The newest comes first. Each version names its game build and the oldest RETUBED
 it runs on.
 
-## 1.2.0 (not released yet)
+## 1.2.1 (not released yet)
+
+Made for game build v200599 (Update 2 - Patch 3) and RETUBED 0.2.20, as 1.2.0 is.
+
+Changed:
+
+- A magazine's **Lean** goes from -45 to 45 degrees, up from 20, so a raked template such as the M1911A1's takes a
+  straight stack. A line under **Lean** says where the stack runs against the top round, and **Square to the Top
+  Round** sets it square. A lean past 20 needs TubeKit 1.2.1, and the export asks for it.
+
+Fixed:
+
+- The Unity editor no longer slows down while a TubeKit Spawn, or the TubeKit Level, is selected. The level's checks run
+  a moment after changes stop, not on every draw, and the Scene view's drawings of spawns no longer search the scene,
+  read the game content list's file, or rebuild where enemies walk.
+
+## 1.2.0 (2026-12-23)
 
 Made for game build v200599 (Update 2 - Patch 3) and RETUBED 0.2.20, as 1.1.1 is.
 

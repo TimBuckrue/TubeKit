@@ -290,7 +290,7 @@ Makes the item a magazine: another look, capacity, and stack on the fit of a gam
 | **Stack > Per Round Rotation** | Turned once per round below the top round. A turn lays a drum. |
 | **Stack > Top Position** | The top round's place in the magazine's own frame. The stack, the follower, and the feed move with it. |
 | **Stack > Top Rotation** | The top round's turn in the magazine's own frame. The stack turns with it. |
-| **Stack > Lean** | Degrees the stack's line leans from the template's, from -20 to 20. Above 0: the lower rounds sit further forward. The rounds keep their turn. |
+| **Stack > Lean** | Degrees the stack's line leans from the template's, from -45 to 45. Above 0: the lower rounds sit further forward. The rounds keep their turn. |
 | **Stack > Top Steps** | Meters along the stack from the top round to the next, then to the one after, and on, each above 0: the rounds just under the top one are drawn there, so a model's witness holes read right. The rounds below keep the game's steps. Empty: the game's steps. |
 | **Colliders** | Whose colliders the magazine has. |
 | **Calibers** | The calibers it takes: template, `own:<ID>`, or a game caliber's ID. Empty: the template's. |

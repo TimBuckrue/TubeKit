@@ -619,8 +619,8 @@
                 },
                 "lean": {
                   "type": ["number", "null"],
-                  "minimum": -20,
-                  "maximum": 20,
+                  "minimum": -45,
+                  "maximum": 45,
                   "description": "Degrees the stack's line leans from the template's, toward the top round's forward above 0. The rounds keep their turn. Missing: the template's line."
                 },
                 "perRound": {

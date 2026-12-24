@@ -137,7 +137,8 @@ namespace TubeKit.Backend
                 Placement(e, spawn, Box(spawn));
                 return true;
             }
-            var own = OwnItem(spawn, id);
+            OwnItemInfo own = null;
+            foreach (var o in e.OwnItems) if (o.Id == id) { own = o; break; }
             if (own == null)
             {
                 var g = SpawnContent.ItemByName(id);

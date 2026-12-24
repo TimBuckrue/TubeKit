@@ -51,8 +51,14 @@ namespace TubeKit.Unity.Editor
         /// <summary>true while a package is being built, false for the inspector's checks</summary>
         internal bool Building => Level.Building;
 
-        /// <summary>the items of the mod, from the profiles that list the level's scene</summary>
-        internal List<OwnItemInfo> OwnItems => SpawnContent.OwnItems(Level.Scene);
+        List<OwnItemInfo> own;
+        NavOverlay nav;
+
+        /// <summary>the items of the mod, from the profiles that list the level's scene, read once per check</summary>
+        internal List<OwnItemInfo> OwnItems => own ?? (own = SpawnContent.OwnItems(Level.Scene, true));
+
+        /// <summary>where enemies walk in the level's scene, made or confirmed once per check</summary>
+        internal NavOverlay Nav => nav ?? (nav = NavOverlay.Of(Level.Scene));
 
         internal Issue Error(string message, Object context) => Level.Error(message, context);
         internal Issue Warning(string message, Object context) => Level.Warning(message, context);

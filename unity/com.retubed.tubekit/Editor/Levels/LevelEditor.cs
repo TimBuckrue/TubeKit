@@ -80,7 +80,9 @@ namespace TubeKit.Unity.Editor
                     Ui.Later(() => LevelStarter.TakePicture(level));
             }
             EditorGUILayout.Space(4f);
-            var issues = LevelExporter.Validate(level);
+            // the level's problems as last checked: the check runs on the editor's update once changes settle, never here
+            var issues = LevelChecks.For(level);
+            if (issues == null) return;
             if (issues.Count == 0) EditorGUILayout.HelpBox("No problems. Test in Game in the TubeKit window loads the level in the game.", MessageType.None);
             else IssueView.Draw(issues, false, () => { ExportCache.Bump(); Repaint(); });
         }

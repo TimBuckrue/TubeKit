@@ -46,6 +46,20 @@ namespace TubeKit.Unity.Editor
             return t;
         }
 
+        static readonly Dictionary<int, KeyValuePair<int, CourseTally>> shown = new Dictionary<int, KeyValuePair<int, CourseTally>>();
+
+        /// <summary>
+        /// the same for an inspector draw: worked out the first time, then again after a change only once the changes
+        /// settled (LevelChecks.Settled), so a draw while a maker drags or types never walks the scene
+        /// </summary>
+        internal static CourseTally Shown(UnityEngine.SceneManagement.Scene scene)
+        {
+            if (shown.TryGetValue(scene.handle, out var hit) && (hit.Key == ExportCache.Version || !LevelChecks.Settled)) return hit.Value;
+            var t = Of(scene);
+            shown[scene.handle] = new KeyValuePair<int, CourseTally>(ExportCache.Version, t);
+            return t;
+        }
+
         /// <summary>the time a score allows at the most points, in seconds, or 0</summary>
         internal float TimeFor(int score) => score > 0 && Points > 0 ? Points * 1000f / score : 0f;
     }
@@ -64,7 +78,7 @@ namespace TubeKit.Unity.Editor
             EditorGUILayout.PropertyField(serializedObject.FindProperty("packPicture"));
             EditorGUILayout.PropertyField(serializedObject.FindProperty("kit"));
             EditorGUILayout.Space(4);
-            var tally = CourseTally.Of(course.gameObject.scene);
+            var tally = CourseTally.Shown(course.gameObject.scene);
             foreach (var m in new[] { "bronze", "silver", "gold" })
             {
                 var p = serializedObject.FindProperty(m);
@@ -178,7 +192,7 @@ namespace TubeKit.Unity.Editor
         static void Course(TubeKitCourse c, GizmoType type)
         {
             bool selected = (type & GizmoType.Selected) != 0;
-            var start = CourseFeature.StartOf(c.gameObject.scene);
+            var start = CourseFeature.StartShown(c.gameObject.scene);
             var m = Matrix4x4.TRS(start.position, start.rotation, Vector3.one);
             // the start: a player's height and facing, and the start panel in front of it
             Handles.color = StartColor;

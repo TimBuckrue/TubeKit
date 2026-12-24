@@ -233,7 +233,7 @@ namespace TubeKit.Backend
         /// <summary>the spawn and its patrol points on walkable ground (within NavOverlay.OnGround), with fixes that move them onto it</summary>
         static void Walkable(SpawnExport e, TubeKitSpawn spawn)
         {
-            var nav = NavOverlay.Of(spawn.gameObject.scene);
+            var nav = e.Nav;
             string who = "The enemy spawn " + spawn.name;
             if (nav.OpenTriangles == 0)
             {
@@ -363,9 +363,11 @@ namespace TubeKit.Backend
         /// <summary>true when the spawn's enemies cannot walk here: the level's navigation is off, or no walkable ground is near the spawn</summary>
         internal static bool CannotWalk(TubeKitSpawn spawn)
         {
-            var level = LevelStarter.FindLevel(spawn.gameObject.scene);
+            var level = SceneCache.Level(spawn.gameObject.scene);
             if (level == null) return false;
-            return !level.enemyNavigation || !NavOverlay.Recent(spawn.gameObject.scene).Walkable(spawn.transform.position);
+            if (!level.enemyNavigation) return true;
+            var nav = NavOverlay.Recent(spawn.gameObject.scene);
+            return nav != null && !nav.Walkable(spawn.transform.position);
         }
 
         internal override void Gizmo(TubeKitSpawn spawn, bool selected)

@@ -225,7 +225,10 @@ In **Problems**, with the item's ID before each line, and under **Preview Rounds
 | You see | Do this |
 | --- | --- |
 | `The top round is ... from the template's, and every gun of the template's fit feeds it from there, so it may show through a game gun's slide. Give the magazine a fit of its own if only your guns take it.` | Test the magazine in a game gun of its fit. If the round shows through the slide and only your guns should take it, give it a fit of its own, as [A cartridge of your own](gun-own-cartridge.md) shows. |
-| `The stack's Lean must be from -20 to 20 degrees.` | Set **Lean** from `-20` to `20`. |
+| `The stack's Lean must be from -45 to 45 degrees.` | Set **Lean** from `-45` to `45`. |
+| `The magazine ... leans its stack more than 20 degrees, which needs TubeKit 1.2.1 or newer. Set TubeKit Version to 1.2.1, or an older TubeKit leaves the magazine out.` | Press **Set TubeKit Version to 1.2.1**. |
+| `The stack runs ... degrees back from square to the top round.`, or `forward`, under **Lean** | Where the stack's line runs against the top round. Press **Square to the Top Round** for a straight magazine whose rounds lie square to its line. |
+| `Square to the top round needs a lean of ... degrees, past 45.` under **Lean** | The template's line is too far from square for Lean alone. Turn the top round with **Top Rotation** toward the line, then press the button again. |
 | `Lean is left out: the stack runs along the top round. Turn it off.` | Turn **Lean** off. On this stack the rounds already lie along the line they stack on, so there is nothing to lean. |
 | `The game leaves Lean out: the stack runs along the top round.` under **Preview Rounds** | The same: turn **Lean** off. |
 | `The magazine ... moves its top round or leans its stack, which needs TubeKit 1.2.0 or newer. Set TubeKit Version to 1.2.0, or an older TubeKit draws the template's stack.` | Press **Set TubeKit Version to 1.2.0**. |

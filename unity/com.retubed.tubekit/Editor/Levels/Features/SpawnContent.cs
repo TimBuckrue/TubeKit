@@ -110,11 +110,20 @@ namespace TubeKit.Unity.Editor
         internal static void Reload()
         {
             loadedFrom = null;
+            lookedAt = -10;
             Ensure();
         }
 
+        /// <summary>the listing's file is looked at again at most this often, in seconds: the drawings ask for every spawn</summary>
+        const double LookEvery = 1.0;
+        static double lookedAt = -10;
+
         static void Ensure()
         {
+            double now = EditorApplication.timeSinceStartup;
+            if (loadedFrom != null && now - lookedAt < LookEvery) return;
+            lookedAt = now;
+            EditorCost.ContentFileChecks++;
             string p;
             try { p = ListingPath; }
             catch (Exception) { return; }
@@ -203,20 +212,37 @@ namespace TubeKit.Unity.Editor
         }
 
         // ------------------------------------------------------------------------------------------ the mod's items
-        static string ownScene;
-        static double ownAt = -10;
+        static int ownHandle, ownVersion = -1;
+        static bool ownForgotten = true, ownWanted;
         static List<OwnItemInfo> ownList = new List<OwnItemInfo>();
 
-        /// <summary>
-        /// The items of the profiles that list this scene, each once by ID, sorted by ID. Read again at most every two
-        /// seconds, and at once after a change (ExportCache)
-        /// </summary>
-        internal static List<OwnItemInfo> OwnItems(Scene scene)
+        [InitializeOnLoadMethod]
+        static void WatchOwnItems() => EditorApplication.update += () =>
         {
+            if (!ownWanted || !LevelChecks.Settled) return;
+            ownWanted = false;
+            for (int i = 0; i < SceneManager.sceneCount; i++)
+                if (SceneManager.GetSceneAt(i).handle == ownHandle) { OwnItems(SceneManager.GetSceneAt(i), true); break; }
+        };
+
+        /// <summary>
+        /// The items of the profiles that list this scene, each once by ID, sorted by ID, as last read. Read at once for
+        /// another scene or after ForgetOwnItems. After an editor change they are read again on the editor's update once the
+        /// changes settle, never inside a draw. fresh: read them now (once per level check: SpawnExport)
+        /// </summary>
+        internal static List<OwnItemInfo> OwnItems(Scene scene, bool fresh = false)
+        {
+            int handle = scene.IsValid() ? scene.handle : 0;
+            if (!fresh && handle == ownHandle && !ownForgotten)
+            {
+                if (ownVersion != ExportCache.Version) ownWanted = true;
+                return ownList;
+            }
             string path = scene.IsValid() ? scene.path : "";
-            if (path == ownScene && EditorApplication.timeSinceStartup - ownAt < 2.0) return ownList;
-            ownScene = path;
-            ownAt = EditorApplication.timeSinceStartup;
+            ownHandle = handle;
+            ownVersion = ExportCache.Version;
+            ownForgotten = false;
+            EditorCost.OwnItemReads++;
             var list = new List<OwnItemInfo>();
             var seen = new HashSet<string>(StringComparer.Ordinal);
             if (path.Length > 0)
@@ -244,7 +270,7 @@ namespace TubeKit.Unity.Editor
         }
 
         /// <summary>forgets the mod's items read, so the next call reads them again</summary>
-        internal static void ForgetOwnItems() => ownAt = -10;
+        internal static void ForgetOwnItems() => ownForgotten = true;
 
         static bool ListsScene(TubeKitModProfile p, string scenePath)
         {
