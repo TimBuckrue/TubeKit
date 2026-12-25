@@ -43,7 +43,7 @@ Your mod needs no code for any of this: it never runs without TubeKit.
 Put these two lines at the top of your release notes and your README:
 
 ```text
-For game build v200599 (Update 2 - Patch 3), RETUBED 0.2.20, and TubeKit 1.0.0 or newer.
+For game build v200609 (Update 3 - Meatmas), RETUBED 0.3.0, and TubeKit 1.0.0 or newer.
 
 Needs TubeKit: install it first, from https://github.com/TimBuckrue/TubeKit/releases
 ```

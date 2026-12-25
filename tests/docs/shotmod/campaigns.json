@@ -1,7 +1,7 @@
 {
   "format": "tubekit.campaigns",
   "version": 1,
-  "gameBuild": "v200599",
+  "gameBuild": "v200609",
   "campaigns": [
     {
       "id": "DeepShift",

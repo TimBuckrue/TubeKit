@@ -14,6 +14,7 @@ TubeKit from its repository into RETUBED, and for TubeKit's players' zip.
                                                        names it from a new Unity project)
       README.md, LICENSE
       New Unity Project.cmd                             double-click: asks for a folder and a name, runs unity-new
+      Update Unity Project.cmd                          double-click: asks for a project's folder, runs unity-update
 """
 import os
 import re
@@ -144,7 +145,7 @@ def layout(dll, dest, repo=REPO, tools=True):
                 shutil.copytree(src, os.path.join(dest, "docs", rel), ignore=DOCS_SKIP)
                 if rel == "weenies":
                     drop_unshown(os.path.join(dest, "docs", rel))
-    for n in ("README.md", "LICENSE", "New Unity Project.cmd"):
+    for n in ("README.md", "LICENSE", "New Unity Project.cmd", "Update Unity Project.cmd"):
         if os.path.isfile(os.path.join(repo, n)):
             shutil.copy2(os.path.join(repo, n), dest)
     return dest

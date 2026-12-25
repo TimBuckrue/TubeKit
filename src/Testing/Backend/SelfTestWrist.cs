@@ -172,7 +172,7 @@ namespace TubeKit.Backend
             var h = WristMenus.LiveHandler();
             if (h == null) { why = "this scene has no wrist menu"; return null; }
             var s = WristMenus.ScreenOf(h);
-            if (s == null) why = "the live wrist menu has no MODS tab (it did not start yet, or TubeKit could not build it)";
+            if (s == null) why = "the live wrist menu has no RETUBED tab (it did not start yet, or TubeKit could not build it)";
             return s;
         }
 
@@ -209,13 +209,13 @@ namespace TubeKit.Backend
             return $"the wrist menu shows no tab {name} (its tabs: {string.Join(", ", names.ToArray())})";
         }
 
-        /// <summary>presses a control of the MODS page that is shown and shows this text: an entry, Back, Previous, Next</summary>
+        /// <summary>presses a control of the RETUBED page that is shown and shows this text: an entry, Back, Previous, Next</summary>
         [MethodImpl(MethodImplOptions.NoInlining)]
         internal static string PressControl(string text)
         {
             var s = Live(out var why);
             if (s == null) return why;
-            if (!s.Page.gameObject.activeInHierarchy) return "the MODS page is not shown";
+            if (!s.Page.gameObject.activeInHierarchy) return "the RETUBED page is not shown";
             foreach (var b in s.Page.GetComponentsInChildren<ReactiveButton>(false))
             {
                 if (!string.Equals(Label(b), text, StringComparison.OrdinalIgnoreCase)) continue;
@@ -223,7 +223,7 @@ namespace TubeKit.Backend
                 Click(b);
                 return null;
             }
-            return $"the MODS page shows no control {text}";
+            return $"the RETUBED page shows no control {text}";
         }
 
         /// <summary>the texts of the list's entries on the screen shown, in order (empty when the list is not shown)</summary>
@@ -237,7 +237,7 @@ namespace TubeKit.Backend
             return list;
         }
 
-        /// <summary>opens the MODS tab of the live menu and its list (Back from a page). Steps a frame at a time</summary>
+        /// <summary>opens the RETUBED tab of the live menu and its list (Back from a page). Steps a frame at a time</summary>
         static IEnumerator ToList(WristMenus.Screen s, Action<string> fail)
         {
             if ((int)s.Handler.CurrentState != s.State)
@@ -260,7 +260,7 @@ namespace TubeKit.Backend
             for (int guard = 0; guard < 50; guard++)
             {
                 int i = s.Shown.IndexOf(entry);
-                if (i < 0) { fail("the MODS list has no such entry"); yield break; }
+                if (i < 0) { fail("the RETUBED list has no such entry"); yield break; }
                 int want = WristMenuRules.ScreenOf(i);
                 if (want == s.ListScreen) yield break;
                 string why = PressControl(want > s.ListScreen ? WristMenuRules.Next : WristMenuRules.Previous);
@@ -270,7 +270,7 @@ namespace TubeKit.Backend
             fail("paging did not reach the entry");
         }
 
-        /// <summary>holds the menu open if it is not, and waits until its MODS page is built</summary>
+        /// <summary>holds the menu open if it is not, and waits until its RETUBED page is built</summary>
         internal static IEnumerator Open(float seconds, Action<string> done, Func<bool> stop)
         {
             float end = Time.realtimeSinceStartup + seconds;
@@ -288,7 +288,7 @@ namespace TubeKit.Backend
             done(null);
         }
 
-        /// <summary>opens a settings page on the wrist as the player does: the MODS tab, paging, the page's entry</summary>
+        /// <summary>opens a settings page on the wrist as the player does: the RETUBED tab, paging, the page's entry</summary>
         internal static IEnumerator OpenPage(SettingsPage page, float seconds, Action<string> done, Func<bool> stop)
         {
             string fail = null;
@@ -305,7 +305,7 @@ namespace TubeKit.Backend
             if (fail != null) { done(fail); yield break; }
             yield return null;
             yield return null;
-            done(s.Current == v ? null : $"the MODS page shows {(s.Current != null ? s.Current.Page.Title : "its list")}, not {page.Title}");
+            done(s.Current == v ? null : $"the RETUBED page shows {(s.Current != null ? s.Current.Page.Title : "its list")}, not {page.Title}");
         }
 
         /// <summary>presses a mod's wrist button as the player does. done gets null when its action worked, else why</summary>
@@ -318,7 +318,7 @@ namespace TubeKit.Backend
             if (s == null) { done(fail); yield break; }
             yield return ToList(s, w => fail = w);
             if (fail != null) { done(fail); yield break; }
-            if (!s.Shown.Contains(b)) { done($"the MODS list does not show the button here ({b.Status})"); yield break; }
+            if (!s.Shown.Contains(b)) { done($"the RETUBED list does not show the button here ({b.Status})"); yield break; }
             yield return PageTo(s, b, w => fail = w);
             if (fail != null) { done(fail); yield break; }
             int before = b.Presses;
@@ -347,6 +347,7 @@ namespace TubeKit.Backend
             }
             var w = v.Rows.Find(x => x != null && x.Row == row);
             if (w == null) { why = $"the wrist menu has no field for the row \"{row.Label}\""; return null; }
+            if (!w.ShownNow) { why = $"the row \"{row.Label}\" is hidden for now"; return null; }
             for (int guard = 0; guard < 50 && !w.gameObject.activeInHierarchy; guard++)
             {
                 int i = v.Rows.IndexOf(w), firstOn = v.Rows.FindIndex(x => x != null && x.gameObject.activeSelf);

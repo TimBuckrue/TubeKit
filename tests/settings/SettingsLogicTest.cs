@@ -318,6 +318,18 @@ static class SettingsLogicTest
         off.Wanted = false;
         book.AddPage(off);
         Check("a page that is not wanted is not built", !m2.Tabs.Contains("off"));
+        int settled = m2.SettledLate;
+        off.Wanted = true;
+        book.BuildWanted();
+        Check("a page wanted later is built at the next look", m2.Tabs.Contains("off") && m2.Rows.Contains("off/o1") && m2.SettledLate == settled + 1, string.Join(",", m2.Tabs));
+        book.BuildWanted();
+        Eq("and only once", 1, m2.Tabs.Count(t => t == "off"));
+
+        // a wrist-only page (SettingsPageOptions.OnConfiguR false) is kept out of ConfiguR only while the wrist shows it
+        Check("a page on ConfiguR is in ConfiguR", SettingsRules.InConfiguR(true, true, true) && SettingsRules.InConfiguR(true, false, false));
+        Check("a wrist-only page is not, while the wrist menu is available", !SettingsRules.InConfiguR(false, true, true));
+        Check("it is, while the wrist menu is unavailable", SettingsRules.InConfiguR(false, true, false));
+        Check("a page that opted out of both is in ConfiguR", SettingsRules.InConfiguR(false, false, true));
 
         book.HidePage(a);
         Check("a page taken out is hidden where it is built", m2.Hidden.Count == 1 && m2.Hidden[0] == "a:tab:a:3", string.Join(";", m2.Hidden));

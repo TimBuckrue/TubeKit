@@ -6,7 +6,10 @@
 //      Gloves_Tactical_1's, the largest difference in millimeters
 //   3. whether a replaced base map shows on each family: the family's worn gloves laid out flat, pictured as they are
 //      and again with the grid texture as the base map of a copy of each material (as a skin makes it), and the
-//      pixels near the grid's four colors counted in both pictures. Camo is the family the note suspects
+//      pixels near the grid's four colors counted in both pictures. Camo is the family the note suspects. A family whose
+//      worn gloves TubeKit refuses as a template (GloveTemplates.CheckWorn: drawn by another shader than the game's
+//      standard one, such as v200609's Slime gloves on Shader Graphs/Slime, which has no base map) is pictured as well,
+//      and its check is the refusal and its reason instead
 //   4. the pickup objects: each family's first item's prefab, its components, renderers, colliders, and size, pictured
 // The checks are only that each part ran. The findings are the PROBE lines and the pictures. Developer build only.
 using System;
@@ -268,6 +271,25 @@ namespace TubeKitGlovesTest
         /// changed, and with the grid as a skin makes it (the tint map mode off, GloveTemplates.Skinned). The grid's colors
         /// are counted on the hands in each, and the verdict compares each grid picture with the one as it was
         /// </summary>
+        /// <summary>
+        /// TubeKit's refusal of the glove's worn gloves as a template (GloveTemplates.CheckWorn on the worn prefab, as a mod's
+        /// glove is checked), or null when it takes them
+        /// </summary>
+        static string Refused(ItemDef d, string family)
+        {
+            var m = typeof(TubeMod).Assembly.GetType("TubeKit.Backend.GloveTemplates")?.GetMethod("CheckWorn",
+                System.Reflection.BindingFlags.Static | System.Reflection.BindingFlags.NonPublic);
+            if (m == null) return "TubeKit's GloveTemplates.CheckWorn is missing";
+            ObjectHandle<GameObject> h = null;
+            try
+            {
+                h = d.GetProperty<ItemWearableDef>().gloveWornPrefab.GetHandle();
+                return m.Invoke(null, new object[] { h != null ? h.Object : null, family }) as string;
+            }
+            catch (Exception e) { return "the check failed: " + e.GetType().Name; }
+            finally { try { h?.Release(); } catch (Exception) { } }
+        }
+
         static IEnumerator ShowsOn(SelfTestRun run, string family, ItemDef d, Texture grid)
         {
             var place = Place.Now();
@@ -279,6 +301,7 @@ namespace TubeKitGlovesTest
             catch (Exception e) { why = e.Message; }
             if (flat == null) { run.Log($"PROBE base map on {family}: the gloves could not be laid out ({why})"); yield break; }
             Gl.Center(flat, at);
+            string refused = Refused(d, family);
             var b = Gl.DrawnBounds(flat);
             float dist = Mathf.Clamp(b.extents.magnitude * 2.6f, 0.25f, 1.2f);
             var from = Kit.Above(b.center, place.Fwd, dist);
@@ -317,7 +340,13 @@ namespace TubeKitGlovesTest
             bool skinShows = skin != null && skin.GridOver(asIs, out int c2);
             run.Log($"PROBE base map on {family} ({Tail(d)}): with only the base map replaced shows {(onlyShows ? "yes" : "no")}, as a skin makes it (tint map mode off) shows {(skinShows ? "yes" : "no")}. As is: {asIs}. Only the base map: {swapped}. As a skin: {skin}");
             if (family != "Wireframe Hands")
-                run.Check($"3. a skin's grid shows on {family}", skinShows, skin != null ? skin.ToString() : "not pictured");
+            {
+                if (refused != null)
+                    run.Check($"3. {family} is refused as a glove skin's template, as its shader has no maps a skin replaces", refused.Contains("not the game's standard shader") && !skinShows,
+                              refused + ". As a skin: " + (skin != null ? skin.ToString() : "not pictured"));
+                else
+                    run.Check($"3. a skin's grid shows on {family}", skinShows, skin != null ? skin.ToString() : "not pictured");
+            }
             foreach (var m in made) UnityEngine.Object.Destroy(m);
             Gl.Drop(flat, h);
             yield return null;

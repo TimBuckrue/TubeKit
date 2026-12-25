@@ -20,6 +20,11 @@ tubekit.py unity-use: a project of another setup (a copy of the package under As
 old install) moved onto the package beside these tools, the setup unity-new makes. TubeKit's line in
 Packages\\manifest.json is written first, with the same file: reference, then the old copy goes to the Recycle Bin.
 The TubeKit window's Use RETUBED's Copy runs it.
+
+tubekit.py unity-update: Update Unity Project.cmd's work. It finds the project's own copies of the package (under
+Assets at any depth, and embedded under Packages) and a manifest line that names another place, says what it found,
+asks once, and moves the project with unity-use. It refuses a folder that is not a Unity project, a project Unity has
+open, and a copy whose scripts have other IDs than the package's.
 """
 import json
 import os
@@ -27,7 +32,7 @@ import re
 import shutil
 import sys
 
-from .common import ToolError, write_text
+from .common import ToolError, version_tuple, write_text
 
 TOOLS = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PACKAGE = "com.retubed.tubekit"
@@ -227,8 +232,8 @@ def _inside(path, folder):
 
 def use(project, package=None, old=None, say=print, recycler=None):
     """the Unity project at project moved onto the package (default: the one beside these tools): TubeKit's line in
-    Packages\\manifest.json first, then the old copy at old, if given, to the Recycle Bin with its .meta. Raises
-    ToolError, with the manifest as it was, when anything is refused or fails"""
+    Packages\\manifest.json first, then each old copy at old (a folder or a list of them), if given, to the Recycle Bin
+    with its .meta. Raises ToolError, with the manifest as it was, when anything is refused or fails"""
     dest = os.path.abspath(project)
     packages = os.path.join(dest, "Packages")
     manifest_path = os.path.join(packages, "manifest.json")
@@ -237,9 +242,10 @@ def use(project, package=None, old=None, say=print, recycler=None):
     pkg = os.path.abspath(package) if package else default_package()
     if not is_package(pkg):
         raise ToolError(f"TubeKit for Unity is not at {pkg}. Give its folder with --package.", 2)
-    gone = []
-    if old:
-        o = os.path.abspath(old)
+    olds = [old] if isinstance(old, str) else list(old or [])
+    gone, firsts = [], []
+    for each in olds:
+        o = os.path.abspath(each)
         if not is_package(o):
             raise ToolError(f"{o} is not TubeKit for Unity: its package.json does not name {PACKAGE}. Nothing was changed.", 2)
         if os.path.normcase(o) == os.path.normcase(pkg):
@@ -248,7 +254,8 @@ def use(project, package=None, old=None, say=print, recycler=None):
             raise ToolError(f"{o} is outside the project. TubeKit only removes a copy inside it. Nothing was changed.", 2)
         if not (_inside(o, os.path.join(dest, "Assets")) or _inside(o, packages)):
             raise ToolError(f"{o} is not under Assets or Packages. TubeKit leaves it alone. Nothing was changed.", 2)
-        gone = [o] + ([o + ".meta"] if os.path.isfile(o + ".meta") else [])
+        firsts.append(o)
+        gone += [o] + ([o + ".meta"] if os.path.isfile(o + ".meta") else [])
     with open(manifest_path, "rb") as f:
         raw = f.read()
     text = raw.decode("utf-8-sig")
@@ -268,6 +275,206 @@ def use(project, package=None, old=None, say=print, recycler=None):
                 f.write(raw)
         raise
     say(f"The project uses TubeKit for Unity at {pkg}.")
-    if gone:
-        say(f"{gone[0]} is in the Recycle Bin.")
+    for o in firsts:
+        say(f"{o} is in the Recycle Bin.")
     return dest
+
+
+# ---------------------------------------------------------------------------------------------- unity-update
+# "Update Unity Project.cmd": a project whose TubeKit for Unity was copied in by hand, or whose manifest names an old
+# install, found and moved onto the package beside these tools after one question. unity-use does the moving.
+
+VERSION_FILE = os.path.join("ProjectSettings", "ProjectVersion.txt")
+LOCK_FILE = os.path.join("Temp", "UnityLockfile")
+_GUID = re.compile(r"^guid:\s*([0-9a-fA-F]{32})\s*$", re.M)
+
+
+def package_version(folder):
+    """the version a package.json says, or None"""
+    try:
+        with open(os.path.join(folder, "package.json"), encoding="utf-8-sig") as f:
+            v = json.load(f).get("version")
+        return v if isinstance(v, str) and v.strip() else None
+    except (OSError, ValueError, AttributeError):
+        return None
+
+
+def find_copies(project, package=None):
+    """every copy of TubeKit for Unity Unity imports in the project: a folder under Assets, at any depth, or straight
+    under Packages (an embedded package) whose package.json names com.retubed.tubekit. Never the package itself, and
+    never a folder Unity skips (a name that starts with a dot or ends with ~)"""
+    dest = os.path.abspath(project)
+    pkg = os.path.normcase(os.path.abspath(package or default_package()))
+    found = []
+    assets = os.path.join(dest, "Assets")
+    for dp, dns, _ in os.walk(assets):
+        dns[:] = sorted(d for d in dns if not d.startswith(".") and not d.endswith("~"))
+        if dp != assets and is_package(dp):
+            if os.path.normcase(dp) != pkg:
+                found.append(dp)
+            dns[:] = []
+    packages = os.path.join(dest, "Packages")
+    if os.path.isdir(packages):
+        for d in sorted(os.listdir(packages)):
+            f = os.path.join(packages, d)
+            if os.path.isdir(f) and not d.startswith(".") and not d.endswith("~") and is_package(f) and os.path.normcase(f) != pkg:
+                found.append(f)
+    return found
+
+
+def manifest_entry(project):
+    """TubeKit's value in the project's Packages\\manifest.json, or None. Raises ToolError for a manifest that is not JSON"""
+    path = os.path.join(os.path.abspath(project), "Packages", "manifest.json")
+    try:
+        with open(path, encoding="utf-8-sig") as f:
+            doc = json.load(f)
+    except ValueError as e:
+        raise ToolError(f"Packages\\manifest.json is not valid JSON: {e}", 2)
+    deps = doc.get("dependencies") if isinstance(doc, dict) else None
+    v = deps.get(PACKAGE) if isinstance(deps, dict) else None
+    return v if isinstance(v, str) else None
+
+
+def entry_target(project, value):
+    """the folder a manifest's file: value names, or None for anything else (a version, a git URL, a tarball)"""
+    if not value or not value.startswith("file:") or value.lower().endswith((".tgz", ".tar.gz")):
+        return None
+    path = value[len("file:"):]
+    if path.startswith("///"):
+        path = path[3:]
+    elif path.startswith("//"):
+        path = path[2:]
+    return os.path.normpath(os.path.join(os.path.abspath(project), "Packages", path))
+
+
+def unity_open(project):
+    """True when Unity has the project open: it keeps Temp\\UnityLockfile open, and Windows then refuses to open the
+    file for writing. A lock file left behind by a Unity that ended opens, and counts as closed"""
+    lock = os.path.join(os.path.abspath(project), LOCK_FILE)
+    if not os.path.isfile(lock):
+        return False
+    try:
+        with open(lock, "r+b"):
+            return False
+    except PermissionError:
+        return True
+    except OSError:
+        return True
+
+
+def editor_version(project):
+    """the Unity version ProjectSettings\\ProjectVersion.txt names, or None"""
+    try:
+        with open(os.path.join(os.path.abspath(project), VERSION_FILE), encoding="utf-8-sig") as f:
+            for line in f:
+                if line.startswith("m_EditorVersion:"):
+                    return line.split(":", 1)[1].strip() or None
+    except OSError:
+        pass
+    return None
+
+
+def script_ids(folder):
+    """each script's GUID in a copy, by its path from the copy's folder"""
+    out = {}
+    for sub in ("Editor", "Runtime"):
+        root = os.path.join(folder, sub)
+        for dp, _, fns in os.walk(root):
+            for fn in fns:
+                if fn.endswith(".cs.meta"):
+                    p = os.path.join(dp, fn)
+                    try:
+                        with open(p, encoding="utf-8") as f:
+                            m = _GUID.search(f.read())
+                    except OSError:
+                        continue
+                    if m:
+                        out[os.path.relpath(p, folder).lower()] = m.group(1).lower()
+    return out
+
+
+def other_ids(copy, package):
+    """True when a script both have carries another GUID in the copy: Unity gave the copy new IDs (it met a second copy),
+    and the project's items may name them"""
+    a, b = script_ids(copy), script_ids(package)
+    return any(a[k] != b[k] for k in a.keys() & b.keys())
+
+
+def _yes(answer):
+    return (answer or "").strip().lower() in ("y", "yes")
+
+
+def update(project, package=None, yes=False, ask=input, say=print, recycler=None):
+    """Update Unity Project.cmd's work: the project's own copies and an old manifest line found, said, asked about once,
+    then moved onto the package beside these tools by use(). Returns 0 when done, nothing was needed, or the person said
+    no. Raises ToolError for what is refused"""
+    dest = os.path.abspath((project or "").strip().strip('"'))
+    if not (os.path.isdir(os.path.join(dest, "Assets")) and os.path.isfile(os.path.join(dest, "Packages", "manifest.json"))
+            and os.path.isdir(os.path.join(dest, "ProjectSettings"))):
+        raise ToolError(f"{dest} is not a Unity project. A Unity project's folder holds Assets, Packages\\manifest.json, "
+                        "and ProjectSettings. Give the folder you open in Unity Hub.", 2)
+    pkg = os.path.abspath(package) if package else default_package()
+    if not is_package(pkg):
+        raise ToolError(f"TubeKit for Unity is not at {pkg}. Install TubeKit again on RETUBED's Mods page.", 2)
+    if unity_open(dest):
+        raise ToolError("Unity has this project open. Close Unity, then run this again.", 2)
+    ours = package_version(pkg) or "of unknown version"
+    say(f"Unity project: {dest}")
+    say(f"TubeKit for Unity in RETUBED: {ours}")
+    unity = editor_version(dest)
+    if unity and unity != UNITY:
+        say(f"This project is for Unity {unity}. TubeKit is made for Unity {UNITY}.")
+    copies = find_copies(dest, pkg)
+    value = manifest_entry(dest)
+    want = file_reference(pkg, os.path.join(dest, "Packages"))
+    target = entry_target(dest, value)
+    line_ok = value is not None and (value == want or (target is not None and os.path.normcase(target) == os.path.normcase(pkg)))
+    if not copies and line_ok:
+        say("This project already uses TubeKit for Unity from RETUBED. Nothing was changed.")
+        return 0
+    for c in copies:
+        say(f"A copy of TubeKit for Unity {package_version(c) or 'of unknown version'} is in {c}.")
+    if value is None:
+        if not copies:
+            say("The project does not name TubeKit for Unity in Packages\\manifest.json.")
+    elif not line_ok:
+        if target is not None:
+            where = target if os.path.isdir(target) else target + ", which is not there"
+            say(f"Packages\\manifest.json names TubeKit for Unity at {where}.")
+        else:
+            say(f"Packages\\manifest.json names TubeKit for Unity as {value}.")
+    for c in copies:
+        if other_ids(c, pkg):
+            raise ToolError(f"The scripts in {c} have other IDs than RETUBED's copy, and your items may use them, so TubeKit "
+                            "leaves this project as it is. Make a new project with New Unity Project.cmd and move your "
+                            "items into it.", 2)
+    newer = [c for c in copies if version_tuple(package_version(c)) and version_tuple(ours) and
+             version_tuple(package_version(c)) > version_tuple(ours)]
+    for c in newer:
+        say(f"The copy in {c} is newer than RETUBED's. Updating moves the project back to {ours}. Update TubeKit on "
+            f"RETUBED's Mods page first to keep {package_version(c)}.")
+    say("")
+    say(f"After the update the project uses TubeKit for Unity {ours} from RETUBED and follows its updates."
+        + (" The copies go to the Recycle Bin, never deleted for good." if len(copies) > 1 else
+           " The copy goes to the Recycle Bin, never deleted for good." if copies else ""))
+    answer = ""
+    if not yes:
+        try:
+            answer = ask("Update the project? Type Y and press Enter: ")
+        except EOFError:
+            answer = ""
+    if not yes and not _yes(answer):
+        say("Nothing was changed.")
+        return 0
+    try:
+        use(dest, package=pkg, old=copies, say=lambda s: None, recycler=recycler)
+    except ToolError as e:
+        if "Recycle Bin" not in str(e):
+            raise
+        raise ToolError(f"{e} Packages\\manifest.json is as it was.", e.code)
+    say("")
+    say("Packages\\manifest.json now names TubeKit for Unity in RETUBED.")
+    for c in copies:
+        say(f"{c} is in the Recycle Bin.")
+    say("Open the project in Unity. It imports TubeKit for Unity again, which takes a minute or two.")
+    return 0

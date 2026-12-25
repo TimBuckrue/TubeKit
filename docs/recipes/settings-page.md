@@ -84,8 +84,9 @@ after the game is closed.
 - **Order.** Mod pages come after RETUBED's tabs, by `SettingsPageOptions.Order`, then in the order they were added.
 - **Key.** A page's key defaults to one made from the GUID and the title. Pass `SettingsPageOptions.Key` to keep it when
   you rename the page.
-- **The wrist menu.** The page is also on the wrist menu's MODS tab, so the player changes it mid-run without a VendO.
-  `SettingsPageOptions.OnWristMenu = false` keeps it off. See [wrist-menu.md](wrist-menu.md).
+- **The wrist menu.** The page is also on the wrist menu's RETUBED tab, so the player changes it mid-run without a VendO.
+  `SettingsPageOptions.OnWristMenu = false` keeps it off. `SettingsPageOptions.OnConfiguR = false` keeps it out of
+  ConfiguR instead, on the wrist only, while the wrist menu can show it. See [wrist-menu.md](wrist-menu.md).
 - **Runs.** Rows work in Facility runs too. `row.AllowedIn = SettingsPlaces.Hub | SettingsPlaces.Sandbox` dims a row
   there, on the VendO and on the wrist, where it says "Not during a run".
 - **Config upkeep.** `mod.Settings.MoveSection`, `RemoveOrphanedEntries`, `AdoptConfigFile`, and `RawValue` carry

@@ -76,6 +76,14 @@ static class WristRulesTest
         Check("a row taller than the room still gets a screen", s.SequenceEqual(new[] { 0, 1 }), string.Join(",", s));
         s = WristMenuRules.RowScreens(new float[0], 100, 4);
         Check("no rows: one screen", s.SequenceEqual(new[] { 0 }));
+        s = WristMenuRules.RowScreens(new float[] { 30, 30, 30, 30 }, new[] { true, true, false, true }, 100, 4);
+        Check("a hidden row takes no room", s.SequenceEqual(new[] { 0 }), string.Join(",", s));
+        s = WristMenuRules.RowScreens(new float[] { 30, 30, 30, 30, 30 }, new[] { true, true, false, true, true }, 100, 4);
+        Check("a screen starts at a row that shows, never at a hidden one", s.SequenceEqual(new[] { 0, 4 }), string.Join(",", s));
+        s = WristMenuRules.RowScreens(new float[] { 30, 30, 30, 30 }, new[] { true, true, true, true }, 100, 4);
+        Check("every row shown: the same screens as without a mask", s.SequenceEqual(new[] { 0, 3 }), string.Join(",", s));
+        s = WristMenuRules.RowScreens(new float[] { 30, 30 }, new[] { false, false }, 100, 4);
+        Check("no row shows: one screen", s.SequenceEqual(new[] { 0 }), string.Join(",", s));
         Eq("row 3 is on the second screen", 1, WristMenuRules.RowScreenOf(new[] { 0, 3 }, 3));
         Eq("row 2 is on the first", 0, WristMenuRules.RowScreenOf(new[] { 0, 3 }, 2));
     }

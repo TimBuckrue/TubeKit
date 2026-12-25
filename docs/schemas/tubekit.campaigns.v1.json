@@ -14,7 +14,7 @@
     "gameBuild": {
       "type": ["string", "null"],
       "minLength": 1,
-      "description": "The game build the fixed floors were set on, such as v200599. TubeKit says in one line when the running build differs."
+      "description": "The game build the fixed floors were set on, such as v200609. TubeKit says in one line when the running build differs."
     },
     "campaigns": { "type": "array", "maxItems": 64, "items": { "$ref": "#/$defs/campaign" } }
   },

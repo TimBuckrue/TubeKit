@@ -50,7 +50,7 @@ Every word these pages use that you may not know, in one plain sentence each.
 | Fore-end | The grip under a pump gun's barrel that the hand slides to work it. |
 | Foregrip | A grip under a gun's barrel for the second hand, which aims the gun. A grab point copied from a game foregrip makes one. |
 | Free play | The Facility panel's mode for one level at a time, with free loadouts and nothing kept. |
-| Game build | The version of the game itself, such as v200599. A mod made for one game build may need an update after the next. |
+| Game build | The version of the game itself, such as v200609. A mod made for one game build may need an update after the next. |
 | Game content list | The IDs of the game's items, folders, surfaces, and mount types, read from your own game into your Unity project. |
 | GameObject | One object in Unity: a model, a light, an empty point, or a group of them. |
 | Game part | A part of a game item, such as a slide, drawn by a node of a mod's item. The mod holds only the reference, and the game supplies the part. See [Use a game part in your item](item-game-part.md). |
@@ -160,7 +160,7 @@ Every word these pages use that you may not know, in one plain sentence each.
 | VendO Place | The marker of where a level's VendO stands. |
 | WAV, OGG | Two kinds of sound file a mod can ship. WAV is plain and large, OGG is smaller. |
 | Well | The opening in a gun that a magazine goes into. |
-| Wrist menu | The menu on the player's wrist. Its MODS tab shows the mods' settings pages. |
+| Wrist menu | The menu on the player's wrist. Its RETUBED tab shows the mods' settings pages. |
 | Zip | One file that holds other files, packed. Players install mods as zips on the Mods page. |
 | Zone | The box, sphere, or capsule of a TubeKit Trigger that sends when the player enters or leaves it. |
 | Zoom ring | The part of a scope a hand twists to change the zoom. |

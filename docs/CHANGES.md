@@ -3,7 +3,35 @@
 What each version of TubeKit added, changed, and fixed. The newest comes first. Each version names its game build and the oldest RETUBED
 it runs on.
 
-## 1.2.1 (not released yet)
+## 1.3.0 (2026-12-25)
+
+Made for game build v200609 (Update 3 - Meatmas) and RETUBED 0.3.0.
+
+New:
+
+- **Update Unity Project.cmd** in TubeKit's folder moves a Unity project with a copy of TubeKit for Unity of its own,
+  put into `Assets` or `Packages` by hand or named from an old install, onto the one in TubeKit's folder, so it follows
+  TubeKit's updates again. Double-click it or drop the project's folder onto it. It shows what it found and asks first,
+  and old copies go to the Recycle Bin (`tubekit.py unity-update`).
+- **Mod Items in Hub and Facility** is a switch on the **TubeKit** page of the wrist menu's **RETUBED** tab. It is the
+  setting `ModItemsInVault` of `retubed.tubekit.cfg`, which still works, and it stays off until a player turns it on.
+  It takes effect when the game starts again.
+- `SettingsPageOptions.OnConfiguR`: false keeps a page on the wrist menu only, so the VendO's ConfiguR stays short.
+  The page still shows in ConfiguR while the wrist menu cannot show it.
+
+Changed:
+
+- Made for game build v200609 and RETUBED 0.3.0. On an older game build TubeKit starts with one warning in the log, and
+  a feature that does not fit that build turns itself off with its reason.
+- The wrist menu's **MODS** tab is now **RETUBED**. It always shows, because TubeKit's own page is on it.
+- The game's new Slime gloves (Slime Gloves and the blue, orange, and pink ones) cannot be a glove skin's template:
+  their shader has no maps a skin can replace. The game content list says so, and TubeKit for Unity's glove picker
+  leaves them out with that reason. Santa Gloves can.
+- Saving a scene to the vault fails in game build v200609 for every player, in the game's own code. TubeKit leaves
+  nothing half done when it does, and its other saves (the vault's objects and loadouts, the hands, pockets, and
+  quick belt, the InVentO) work as before.
+
+## 1.2.1 (2026-12-24)
 
 Made for game build v200599 (Update 2 - Patch 3) and RETUBED 0.2.20, as 1.2.0 is.
 

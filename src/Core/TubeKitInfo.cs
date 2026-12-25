@@ -17,12 +17,12 @@ namespace TubeKit
         public const string Name = "TubeKit";
 
         /// <summary>This TubeKit's version, in semantic version form.</summary>
-        public const string Version = "1.2.1";
+        public const string Version = "1.3.0";
 
         /// <summary>The game build this TubeKit was made and tested for, as RETUBED names it.</summary>
-        public const string BuiltForGameBuild = "v200599";
+        public const string BuiltForGameBuild = "v200609";
 
         /// <summary>The oldest RETUBED release this TubeKit runs on: the first for its game build.</summary>
-        public const string MinRetubed = "0.2.15";
+        public const string MinRetubed = "0.3.0";
     }
 }

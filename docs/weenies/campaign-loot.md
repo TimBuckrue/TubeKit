@@ -85,7 +85,7 @@ pick from by weight, or a game `loot` asset. [CAMPAIGNS.md](../CAMPAIGNS.md#loot
 4. Check the names against your own game, with your content listing:
 
    ```powershell
-   C:\RETUBED\app\python\python.exe C:\RETUBED\recompdata\mods\BepInEx\plugins\H3VR2-TubeKit\tools\tubekit.py campaigns C:\MyMod\campaigns.json --content $env:USERPROFILE\TubeKit\content\0.2.20_v200599
+   C:\RETUBED\app\python\python.exe C:\RETUBED\recompdata\mods\BepInEx\plugins\H3VR2-TubeKit\tools\tubekit.py campaigns C:\MyMod\campaigns.json --content $env:USERPROFILE\TubeKit\content\0.3.0_v200609
    ```
 
    The last part is the folder `tubekit.py content` wrote, as in

@@ -14,6 +14,7 @@ A code project's `build.cmd`, `test.cmd`, `package.cmd`, and `tools.cmd` run the
 | --- | --- |
 | `new <folder> [--name "My Mod"] [--author yourname] [--guid yourname.mymod] [--sounds]` | Copies TubeKit's project template into a new folder and fills in the names. --sounds makes it a sound mod: items\sounds.json and items\sounds, shipped with the mod (docs\SOUNDS.md). |
 | `unity-new <folder> [--name "My Mod"] [--package <folder>] [--embed]` | Makes a Unity project for TubeKit for Unity: URP, the package, the Unity version, and a .gitignore. |
+| `unity-update <project> [--yes]` | Finds the copies of TubeKit for Unity in a Unity project and an old line in its manifest, asks, and moves the project onto TubeKit for Unity beside these tools (Update Unity Project.cmd runs it). |
 | `unity-use <project> [--package <folder>] [--old <folder>]` | Moves a Unity project onto TubeKit for Unity beside these tools: TubeKit's line in Packages\manifest.json, then the old copy at --old, inside the project, to the Recycle Bin. |
 | `build [--release] [--install]` | Compiles the mod with RETUBED's own compiler. --install copies it into RETUBED to try it. |
 | `install [--release]` | Copies the last build into RETUBED (the game must be closed). |

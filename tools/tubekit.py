@@ -9,6 +9,9 @@ Commands (run them in your mod's folder, the one with tubekit.json, or give --pr
         items\\sounds.json and items\\sounds, shipped with the mod (docs\\SOUNDS.md)
   unity-new <folder> [--name "My Mod"] [--package <folder>] [--embed]
         makes a Unity project for TubeKit for Unity: URP, the package, the Unity version, and a .gitignore
+  unity-update <project> [--yes]
+        finds the copies of TubeKit for Unity in a Unity project and an old line in its manifest, asks, and moves the
+        project onto TubeKit for Unity beside these tools (Update Unity Project.cmd runs it)
   unity-use <project> [--package <folder>] [--old <folder>]
         moves a Unity project onto TubeKit for Unity beside these tools: TubeKit's line in Packages\\manifest.json,
         then the old copy at --old, inside the project, to the Recycle Bin
@@ -127,6 +130,11 @@ def cmd_unity_new(a):
     from tk import unitynew
     unitynew.make(a.folder, name=a.name, package=a.package, embed=a.embed)
     return 0
+
+
+def cmd_unity_update(a):
+    from tk import unitynew
+    return unitynew.update(a.project, package=a.package, yes=a.yes)
 
 
 def cmd_unity_use(a):
@@ -455,10 +463,16 @@ def main(argv=None):
     sp.add_argument("--embed", action="store_true", help="copy the package into the project instead of naming its folder")
     sp.set_defaults(func=cmd_unity_new)
 
+    sp = sub.add_parser("unity-update", help="find the copies of TubeKit for Unity in a Unity project and move it onto the one beside these tools")
+    sp.add_argument("project")
+    sp.add_argument("--package", help="TubeKit for Unity's folder (default: unity\\com.retubed.tubekit beside these tools)")
+    sp.add_argument("--yes", action="store_true", help="no question: update at once")
+    sp.set_defaults(func=cmd_unity_update)
+
     sp = sub.add_parser("unity-use", help="move a Unity project onto TubeKit for Unity beside these tools")
     sp.add_argument("project")
     sp.add_argument("--package", help="TubeKit for Unity's folder (default: unity\\com.retubed.tubekit beside these tools)")
-    sp.add_argument("--old", help="the project's old copy of the package, under Assets or Packages: to the Recycle Bin")
+    sp.add_argument("--old", action="append", help="the project's old copy of the package, under Assets or Packages: to the Recycle Bin (more than once for several)")
     sp.set_defaults(func=cmd_unity_use)
 
     sp = sub.add_parser("build", help="compile the mod")

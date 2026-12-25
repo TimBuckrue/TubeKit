@@ -21,6 +21,9 @@ namespace TubeKit.Backend
             // when TubeKit's config says so (SaveSwitch.cs)
             try { SaveSwitch.BootAtStart(); }
             catch (Exception e) { KitLog.Warning("TubeKit's saving of mod items could not be installed: " + e.Message); }
+            // the switch on TubeKit's own page on the wrist menu, for players who never open the config file
+            try { SavesPage.Build(); }
+            catch (Exception e) { KitLog.Warning("TubeKit's own settings page could not be made: " + e.Message); }
             string missing;
             try { missing = ItemsGame.Probe(); }
             catch (Exception e) { missing = e.GetType().Name + ": " + e.Message; }

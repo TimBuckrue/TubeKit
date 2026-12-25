@@ -16,7 +16,7 @@ holds only `campaigns.json` and the pictures, and `tubekit.py package` ships it:
 {
   "format": "tubekit.campaigns",
   "version": 1,
-  "gameBuild": "v200599",
+  "gameBuild": "v200609",
   "campaigns": [
     {
       "id": "HabsGauntlet",
@@ -99,7 +99,7 @@ public class HabsGauntletCode : BaseUnityPlugin
             Name = "Habs Gauntlet",
             Description = "Three trips down. Only the last one sends you home with everything.",
             BannerFile = "items/habs_gauntlet.png",
-            GameBuild = "v200599",
+            GameBuild = "v200609",
             OnRunFinished = run => mod.Log.Info($"Habs Gauntlet ended at stage {run.Stage}, died {run.Died}"),
         };
         var breacher = new CampaignLoadout

@@ -4,7 +4,8 @@
 //     size, grid size, harness, and view axis, no spawn lock on its own, and the laser's way out of storage by a grip;
 //   - stored in one of the player's own pockets as a hand stores on letting go over it (Pocket.CanStore, then Store),
 //     found there, and while it is there a save of the player holds that pocket as empty, a save of the item alone is
-//     nothing, and neither that save nor a save of the scene names a content ID of this mod;
+//     nothing, and neither that save nor a save of the scene names a content ID of this mod. The game's own scene save
+//     throws in v200609, which one check states, and the scene is then saved compound by compound with its roots;
 //   - taken out again by a hand (Pocket.GrabbedPocket), by its grip;
 //   - the nodes its toggle shows (the lens glow, the beam) carry the game's HideInProxyRenderer, and stored while lit,
 //     the pocket's picture has the light's body and none of its glow;
@@ -94,7 +95,10 @@ namespace TubeKitItemsTest
                 SavedSceneState scene = null;
                 try { saved = player.SaveState(false); } catch (Exception e) { run.Log("Player.SaveState: " + e.Message); }
                 try { alone = ObjectSerialization.SaveObjectState(lit.Root); } catch (Exception e) { run.Log("SaveObjectState: " + e.Message); }
-                try { scene = ObjectSerialization.SaveSceneState(); } catch (Exception e) { run.Log("SaveSceneState: " + e.Message); }
+                // the game's own scene save throws in v200609: the scene's compounds with their roots then
+                scene = GameSceneSave(out string thrown, out int saveable);
+                SceneSaveThrows(run, thrown, scene, saveable);
+                if (scene == null) try { scene = SceneByRoots(); } catch (Exception e) { run.Log("the scene's save: " + e.Message); }
                 var entry = saved?.Pockets?.FirstOrDefault(p => p != null && p.tag == pocket.tag);
                 var named = Named(saved, ours).Concat(Named(scene, ours)).Distinct().ToList();
                 run.Check("a save of the player while it is stored: the pocket is saved as empty, the item alone saves as nothing",
@@ -205,6 +209,80 @@ namespace TubeKitItemsTest
         }
 
         /// <summary>every text in a save's object graph that starts with the prefix (a content ID of this mod)</summary>
+        // ---- the scene's save. Game build v200609's own ObjectSerialization.SaveSceneState throws NullReferenceException
+        // when the scene holds at least one object it saves: it serializes each compound with no root and reads that null root
+        // before its fallback, in the game's own code, so the vault's scene save fails on Quest too. With nothing to save it
+        // returns an empty save. The scene's loose items saved compound by compound with their roots (SaveObjectStates, the
+        // path the Hub's loose-item store and RETUBED's save probe take) still works, through the same
+        // SerializeObjectsInternal and TubeKit's guards. A save with a root stores each object's pose relative to that root,
+        // so each compound's poses are turned back into the world's, as the scene save writes them and the scene load reads them
+
+        /// <summary>the objects SaveSceneState saves: enabled save components, active, not in storage, not held or worn</summary>
+        static List<SerializableObjectRoot> Saveable()
+        {
+            var list = new List<SerializableObjectRoot>();
+            foreach (var x in UnityEngine.Object.FindObjectsByType<SerializableObjectRoot>(FindObjectsInactive.Exclude, FindObjectsSortMode.None))
+            {
+                if (x == null || !x.enabled || !x.gameObject.activeInHierarchy) continue;
+                if (x.TryGetComponent<Footlong.Storable>(out var st) && st.IsInStorage) continue;
+                if (Footlong.CompoundBodyUtility.IsPlayerWearingOrHoldingObject(x.gameObject)) continue;
+                list.Add(x);
+            }
+            return list;
+        }
+
+        /// <summary>the game's own scene save: its state, or null with the exception's type name in thrown. saveable: how many objects it had to save</summary>
+        static SavedSceneState GameSceneSave(out string thrown, out int saveable)
+        {
+            thrown = null;
+            saveable = Saveable().Count;
+            try { return ObjectSerialization.SaveSceneState(); }
+            catch (Exception e) { thrown = e.GetType().Name; return null; }
+        }
+
+        /// <summary>the scene's loose items saved as SaveSceneState picks them, each compound once with its root, in world poses</summary>
+        static SavedSceneState SceneByRoots()
+        {
+            var s = new SavedSceneState();
+            if (Footlong.SceneSettings.Current != null && Footlong.SceneSettings.Current.SceneDef != null) s.SceneRef = Footlong.SceneSettings.Current.SceneDef.RefId;
+            var done = new HashSet<GameObject>();
+            foreach (var x in Saveable())
+            {
+                // one compound once: an item fixed onto another is saved with it
+                var key = x.gameObject;
+                if (x.TryGetComponent<Footlong.VirtualRigidbody>(out var vrb) && vrb.IsCompound && vrb.parent != null) key = vrb.parent.gameObject;
+                if (!done.Add(key)) continue;
+                var root = x.transform;
+                foreach (var c in ObjectSerialization.SaveObjectStates(new List<GameObject> { x.gameObject }))
+                {
+                    if (c == null) continue;
+                    foreach (var o in c.Objects)
+                    {
+                        var t = o.Transform;
+                        t.Position = root.TransformPoint(t.Position);
+                        t.Rotation = root.rotation * t.Rotation;
+                        o.Transform = t;
+                    }
+                    s.ObjectsInScene.Add(c);
+                }
+            }
+            return s;
+        }
+
+        /// <summary>
+        /// the check every suite that saves a scene makes: with an object to save, the game's own scene save throws, as
+        /// v200609's does, and with none it returns an empty save
+        /// </summary>
+        static void SceneSaveThrows(SelfTestRun run, string thrown, SavedSceneState state, int saveable)
+        {
+            if (saveable > 0)
+                run.Check($"with {saveable} object(s) to save in the scene, the game's own scene save throws NullReferenceException, as game build v200609's does (when a game update fixes it, this check fails and says so)",
+                          thrown == "NullReferenceException", thrown != null ? "threw " + thrown : state != null ? "it returned " + state.ObjectsInScene.Count + " group(s): the game fixed it" : "it returned nothing");
+            else
+                run.Check("with no object to save in the scene, the game's own scene save returns an empty save", thrown == null && state != null && state.ObjectsInScene.Count == 0,
+                          thrown != null ? "threw " + thrown : state != null ? state.ObjectsInScene.Count + " group(s)" : "it returned nothing");
+        }
+
         static List<string> Named(object save, string prefix)
         {
             var found = new List<string>();

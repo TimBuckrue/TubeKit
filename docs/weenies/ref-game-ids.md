@@ -34,7 +34,7 @@ C:\RETUBED\app\python\python.exe C:\RETUBED\recompdata\mods\BepInEx\plugins\H3VR
 ```
 
 It writes one page per kind into `%USERPROFILE%\TubeKit\content\<RETUBED version>_<game build>`, such as
-`0.2.20_v200599`, and `index.md` that links them. `--sounds` also lists the game's sounds, with the game's sound on.
+`0.3.0_v200609`, and `index.md` that links them. `--sounds` also lists the game's sounds, with the game's sound on.
 
 | Page | What it lists | What you name it for |
 | --- | --- | --- |

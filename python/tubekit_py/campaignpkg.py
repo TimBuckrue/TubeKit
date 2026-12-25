@@ -224,7 +224,7 @@ def _top(doc, root):
     g = root.get("gameBuild")
     if "gameBuild" in root and g is not None:
         if not _text(g) or g == "":
-            raise _Bad(FILE_NAME + ': gameBuild must be text, such as "v200599".')
+            raise _Bad(FILE_NAME + ': gameBuild must be text, such as "v200609".')
         doc["gameBuild"] = g
     for key in ("producer", "source"):
         if key in root and not _text(root[key]):

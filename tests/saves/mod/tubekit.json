@@ -11,7 +11,7 @@
   "package": {"name": "TubeKit_Saves_Test", "files": []},
   "bundles": [],
   "items": null,
-  "suites": ["saves", "saves-vault", "saves-missing", "hub-missing"],
-  "pairSuites": ["saves-missing", "hub-missing"],
+  "suites": ["saves", "saves-vault", "saves-missing", "hub-missing", "saves-switch", "saves-switch-restart"],
+  "pairSuites": ["saves-missing", "hub-missing", "saves-switch", "saves-switch-restart"],
   "website": ""
 }

@@ -26,6 +26,7 @@ has every line that is fine.
 | `RETUBED's Python is missing in .... Update RETUBED.` | Update RETUBED. |
 | `No game content list. ID fields have no search lists.` | Press **Refresh**, with the game closed. You can also type IDs by hand. |
 | `Game content list: N items, from game build .... RETUBED now has ....` | The game was updated since the list was read. Press **Refresh**. See [After a game update](fix-after-game-update.md). |
+| No line about TubeKit for Unity, and none of the new TubeKit's fields or menus | The project's copy is older than 1.2.0, which brought this line. Double-click **Update Unity Project** in TubeKit's folder. See [Your project does not show what the new TubeKit added](start-unity-project.md#your-project-does-not-show-what-the-new-tubekit-added). |
 | `TubeKit for Unity in this project is .... TubeKit in RETUBED is ....` | The project has its own copy of TubeKit for Unity, under `Assets` or `Packages`, or names an old install, and it does not follow TubeKit's updates. Press **Use RETUBED's Copy**. See [A Unity project you already have](start-unity-project.md#a-unity-project-you-already-have). |
 | `TubeKit for Unity in this project is missing ....` | The copy is not whole. Press **Use RETUBED's Copy**. When the line ends with `Install TubeKit again on RETUBED's Mods page.`, the copy is RETUBED's own: reinstall TubeKit there. |
 | `Two copies of TubeKit for Unity are in this project, in ... and .... Delete the one in ....` | Delete the folder the line names in Unity's Project window. Keep the other. |
@@ -70,7 +71,7 @@ Under the profile's fields, in the TubeKit window's **Mod** and in the profile's
 | `... is listed twice. Remove one line.` | Remove one of the two rows. |
 | `... and ... both use the ID .... Give each its own ID.` | Change one item's **ID**. |
 | `The mod has hand shapes, which need TubeKit 1.0.0 or newer. Set TubeKit Version to 1.0.0, ...` | Set **TubeKit Version** as it says. The same for VendO buttons, sound replacements, and levels. |
-| `Unlock levels and prices act in the Hub and in Facility runs, with ModItemsInVault = true in retubed.tubekit.cfg. Your RETUBED has it off. Sandbox VendOs, such as the Indoor Range's, list every item free.` | A note: an item of the mod is In The Hub And Facility, and your RETUBED keeps mod items sandbox only. To try the unlock in the game, set `ModItemsInVault = true` under `[Saves]` in `C:\RETUBED\recompdata\mods\BepInEx\config\retubed.tubekit.cfg`. Test in Game checks the unlock without it. Your players need the setting too. |
+| `Unlock levels and prices act in the Hub and in Facility runs, with Mod Items in Hub and Facility turned on in the wrist menu's RETUBED tab. Your RETUBED has it off. Sandbox VendOs, such as the Indoor Range's, list every item free.` | A note: an item of the mod is In The Hub And Facility, and your RETUBED keeps mod items sandbox only. To try the unlock in the game, turn on **Mod Items in Hub and Facility** on the **TubeKit** page of the wrist menu's **RETUBED** tab, and start the game again. Test in Game checks the unlock without it. Your players need the switch on too. |
 
 ## An item
 
@@ -113,7 +114,7 @@ In **Problems**, with the glove's ID before each line, and at the bottom of its 
 | --- | --- |
 | `The glove has no template. Set Template to a game glove's ID, such as Gloves_Tactical_1.` | Press the search button beside **Template** and choose a glove. |
 | `The template ... is not a glove item. Choose a game glove, such as Gloves_Tactical_1.` | Choose a glove as the **Template**. |
-| `The template ... cannot be a glove's template: ...` | The rest of the line says why. Choose another glove. Wireframe Hands cannot be a template. |
+| `The template ... cannot be a glove's template: ...` | The rest of the line says why. Choose another glove. Wireframe Hands cannot be a template, and neither can the Slime gloves: `its gloves are drawn by the shader Shader Graphs/Slime, which has no maps a skin can replace`. |
 | `The glove has no Base Map. Set the color map it draws on both hands.` | Drag your texture onto **Base Map**. |
 | `The Normal Map ... is not imported as a normal map, so the hands are lit wrongly. ...` | Press **Import as a normal map**. |
 | `The Packed Map ... holds linear data but is imported as sRGB. ...` | Press **Turn off sRGB**. |

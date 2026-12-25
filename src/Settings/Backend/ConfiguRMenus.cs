@@ -37,6 +37,8 @@ namespace TubeKit.Backend
         static PropertyInfo togglePrefab, freePrefab, fixedPrefab, buttonPrefab, tabsProp, currentTabProp, homeTabProp;
         static FieldInfo freeValueText;
         static Delegate handler;
+        /// <summary>the postfix on ConfiguR.LoadTab is in, so rows with a ShownWhen can be hidden. Off: they always show</summary>
+        internal static bool ShownWhenWorks;
         static readonly Dictionary<Type, MethodInfo> addRowOf = new Dictionary<Type, MethodInfo>();
 
         internal static readonly ConfiguRMenus Instance = new ConfiguRMenus();
@@ -101,6 +103,25 @@ namespace TubeKit.Backend
                     typeof(ConfiguRMenus).GetMethod(nameof(OnPagesRequested), BindingFlags.NonPublic | BindingFlags.Static));
             pagesRequested.RemoveEventHandler(null, handler);
             pagesRequested.AddEventHandler(null, handler);
+            if (!ShownWhenWorks)
+            {
+                try
+                {
+                    var load = typeof(ConfiguRApp).GetMethod("LoadTab", Priv, null, new[] { typeof(string) }, null);
+                    if (load == null) throw new MissingMethodException("ConfiguR", "LoadTab");
+                    new HarmonyLib.Harmony(TubeKitInfo.Guid + "/settings.shownwhen").Patch(load,
+                        postfix: new HarmonyLib.HarmonyMethod(typeof(ConfiguRMenus).GetMethod(nameof(AfterLoadTab), BindingFlags.NonPublic | BindingFlags.Static)));
+                    ShownWhenWorks = true;
+                }
+                catch (Exception e) { KitLog.Debug("settings: rows shown only sometimes always show (" + e.GetType().Name + ": " + e.Message + ")"); }
+            }
+        }
+
+        /// <summary>after the game switched every row of the tab on: TubeKit's page of that tab hides what it shows only sometimes</summary>
+        static void AfterLoadTab(string tabName)
+        {
+            try { SettingsHub.RefreshNow(p => p.Key == tabName); }
+            catch (Exception) { }
         }
 
         [MethodImpl(MethodImplOptions.NoInlining)]
@@ -115,7 +136,7 @@ namespace TubeKit.Backend
 
         public bool Alive(MonoBehaviour menu) => menu != null;
 
-        public bool Wanted(SettingsPage page) => page.Mod.Status.State != FeatureState.Off;
+        public bool Wanted(SettingsPage page) => page.Mod.Status.State != FeatureState.Off && SettingsRules.InConfiguR(page.OnConfiguR, page.OnWristMenu, TubeFeatures.WristMenu.IsAvailable);
 
         public IList<SettingsRow> RowsOf(SettingsPage page) => page.RowList;
 
@@ -198,6 +219,7 @@ namespace TubeKit.Backend
                 }
             }
             Dim(w, row.IsEnabledNow());
+            if (row.ShownWhen != null && ShownWhenWorks && !row.IsShownNow()) w.gameObject.SetActive(false);
             return w;
         }
 
@@ -226,10 +248,10 @@ namespace TubeKit.Backend
                 homeTab.onClick.Invoke();
         }
 
-        public void Refresh(MonoBehaviour menu, SettingsRow row, object widget) => RefreshWidget(row, widget as Component);
+        public void Refresh(MonoBehaviour menu, SettingsRow row, object widget) => RefreshWidget(menu as ConfiguRApp, row, widget as Component);
 
         [MethodImpl(MethodImplOptions.NoInlining)]
-        static void RefreshWidget(SettingsRow row, Component w)
+        static void RefreshWidget(ConfiguRApp c, SettingsRow row, Component w)
         {
             if (w == null) return;
             bool was = SettingsHub.Refreshing;
@@ -241,6 +263,13 @@ namespace TubeKit.Backend
                 else if (w is FixedVendOSSlider) fixedRefresh.Invoke(w, null);
                 w.GetComponent<TubeKitRowText>()?.Show();
                 Dim(w, row.IsEnabledNow());
+                // a row TubeKit shows only sometimes (SettingsRow.ShownWhen): drawn while it says so and its page is the
+                // tab shown. The game's LoadTab switches every row of the tab on, and its postfix refreshes the page
+                if (row.ShownWhen != null && ShownWhenWorks && c != null)
+                {
+                    bool want = row.IsShownNow() && currentTabProp.GetValue(c) as string == row.Page.Key;
+                    if (w.gameObject.activeSelf != want) w.gameObject.SetActive(want);
+                }
             }
             finally { SettingsHub.Refreshing = was; }
         }
@@ -281,7 +310,7 @@ namespace TubeKit.Backend
             Safe.Run(row.Page.Mod.Log, $"the settings row \"{row.Label}\"", () =>
             {
                 // a dimmed row ignores the pointer already. A press that still arrives (from code) is undone
-                if (!row.IsEnabledNow()) { RefreshWidget(row, w); return; }
+                if (!row.IsEnabledNow()) { RefreshWidget(w != null ? w.GetComponentInParent<ConfiguRApp>(true) : null, row, w); return; }
                 SettingsHub.PlayerSet(row, index);
             });
         }

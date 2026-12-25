@@ -7,7 +7,7 @@ also opens an item package, or an H3VR mod through TubeKit's converter, as prefa
 ## What it needs
 
 - Unity 6000.3.3f1 and URP 17.3.
-- RETUBED 0.2.20 or newer with mods on, and TubeKit installed on its Mods page. The package runs TubeKit's tools with
+- RETUBED 0.3.0 or newer with mods on, and TubeKit installed on its Mods page. The package runs TubeKit's tools with
   RETUBED's own Python.
 - Nothing of the game. Game items, surfaces, mount types, and VendO folders are named by ID.
 

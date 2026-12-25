@@ -21,9 +21,9 @@ namespace TubeKit
         Everywhere = WristMenuRules.Everywhere,
     }
 
-    /// <summary>A mod's button on the wrist menu's MODS tab. Fill it in and pass it to <see cref="ModWristMenu.AddButton"/>.</summary>
+    /// <summary>A mod's button on the wrist menu's RETUBED tab. Fill it in and pass it to <see cref="ModWristMenu.AddButton"/>.</summary>
     /// <remarks>
-    /// The button is a copy of one of the game's own wrist buttons, with <see cref="Name"/> written on it. The MODS tab lists
+    /// The button is a copy of one of the game's own wrist buttons, with <see cref="Name"/> written on it. The RETUBED tab lists
     /// the mods' buttons first, then the mods' settings pages, five a screen.
     /// </remarks>
     public sealed class WristButtonDefinition
@@ -80,7 +80,7 @@ namespace TubeKit
         /// <returns>The action.</returns>
         public static WristButtonAction Run(Action<WristButtonPress> code) => new RunAction(code);
 
-        /// <summary>Shows a settings page of the mod on the wrist menu, as its entry on the MODS tab does.</summary>
+        /// <summary>Shows a settings page of the mod on the wrist menu, as its entry on the RETUBED tab does.</summary>
         /// <param name="page">The page, as <see cref="ModSettings.AddPage"/> returned it.</param>
         /// <returns>The action.</returns>
         public static WristButtonAction OpenSettings(SettingsPage page) => new SettingsAction(page);
@@ -125,7 +125,7 @@ namespace TubeKit
         internal string Outcome { get; set; }
     }
 
-    /// <summary>A button the mod added to the wrist menu's MODS tab.</summary>
+    /// <summary>A button the mod added to the wrist menu's RETUBED tab.</summary>
     public sealed class WristButton
     {
         internal WristButton(ModWristMenu owner, WristButtonDefinition definition, long seq)

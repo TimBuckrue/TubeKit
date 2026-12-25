@@ -1,8 +1,8 @@
 # Settings and buttons on the wrist menu
 
-Every mod's settings pages are on the wrist menu's MODS tab with no work of its own, so the player changes them mid-run
-without finding a VendO. This recipe locks one setting during Facility runs, keeps one page off the wrist, and adds two
-buttons of the mod's own to the tab.
+Every mod's settings pages are on the wrist menu's RETUBED tab with no work of its own, so the player changes them mid-run
+without finding a VendO. This recipe keeps its main page on the wrist only, locks one setting during Facility runs,
+keeps one page off the wrist, and adds two buttons of the mod's own to the tab.
 
 ## The code
 
@@ -25,8 +25,8 @@ public class Drills : BaseUnityPlugin
         var par = Config.Bind("Drills", "Par", 3f, new ConfigDescription("The par time, in seconds.", new AcceptableValueRange<float>(1f, 10f)));
         var ammo = Config.Bind("Drills", "Free Ammo", false, "Refills the magazine after each drill.");
 
-        // The page is on the VendO's ConfiguR app and on the wrist menu's MODS tab.
-        var page = mod.Settings.AddPage("Drills");
+        // The page is on the wrist menu's RETUBED tab only, so the VendO's ConfiguR app stays short.
+        var page = mod.Settings.AddPage("Drills", new SettingsPageOptions { OnConfiguR = false });
         page.Toggle(timer, "Shot Timer");
         page.Slider(par, "Par", new SliderOptions { Step = 0.5f, Format = v => v.ToString("0.0") + " s" });
         // Locked during Facility runs: dimmed there, with "Not during a run" on the wrist.
@@ -60,17 +60,21 @@ public class Drills : BaseUnityPlugin
 
 ## What you see
 
-Turn the inside of the wrist toward your face. The wrist menu has a **MODS** tab beside the game's tabs. Its list shows
+Turn the inside of the wrist toward your face. The wrist menu has a **RETUBED** tab beside the game's tabs. Its list shows
 the mods' buttons, then every mod's settings pages, five a screen with **Previous** and **Next**. In a sandbox level
-the list starts with **Start Drill** and **Drill Settings**, then **Drills**. A press of **Drills** shows its rows with
+the list starts with **Start Drill** and **Drill Settings**, then **Drills**, and ends with **TubeKit**, TubeKit's own
+page. A press of **Drills** shows its rows with
 the wrist's own fields, and **Back** returns to the list. In a Facility run, **Free Ammo** is dimmed and says **Not
-during a run**. **Drill Setup** is on the VendO only.
+during a run**. **Drills** is not in the VendO's ConfiguR app, and **Drill Setup** is on the VendO only.
 
 ## Notes
 
 - **No work needed.** Every settings page shows on the wrist unless `SettingsPageOptions.OnWristMenu` is false. A
   change there is written to the entry, saved, and raises `SettingChanged` and the row's `Changed`, as on the VendO, so
   both show the same value.
+- **Off ConfiguR.** `SettingsPageOptions.OnConfiguR = false` keeps a page on the wrist only. It still shows in ConfiguR
+  while the wrist cannot show it: when `OnWristMenu` is false too, or `TubeFeatures.WristMenu` is unavailable. So no
+  player loses the page.
 - **Pin the menu to drag.** The wrist menu closes when the wrist turns away. Press the menu hand's Primary button to
   pin it in place, then drag a slider. A toggle or a choice is a short slider of its options.
 - **Runs.** Settings show in Facility runs too, since the ConfiguR app on any Facility VendO already allows them.
@@ -80,7 +84,7 @@ during a run**. **Drill Setup** is on the VendO only.
 - **Failures.** A row or a page that cannot be built, a format or an `EnabledWhen` that throws, and a press that throws
   are one line in the mod's log each. The rest of the menu and the other mods' rows keep working.
 - **Other mods.** TubeKit adds one tab, whatever the number of mods, and never touches the game's tabs, its Game page, or another mod's
-  tab: the MODS tab sits beside the game's row, outside it, so the game's tabs keep their size.
+  tab: the RETUBED tab sits beside the game's row, outside it, so the game's tabs keep their size.
 - **A crowded row.** A mod that puts its own tab in the game's tab row makes every tab narrower. While that tab is
   there, TubeKit fits each label of the row on one line, smaller if needed and cut short past 60 percent of its size,
   and puts the game's labels back as they were once the tab is gone. The PC's owner can turn this off with

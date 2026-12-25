@@ -2,14 +2,14 @@
 
 # Wrist menu
 
-The MODS tab on the wrist menu: the mods' settings pages and buttons, mid-run. Back to the [reference index](README.md).
+The RETUBED tab on the wrist menu: the mods' settings pages and buttons, mid-run. Back to the [reference index](README.md).
 
 | Type | What it is |
 | --- | --- |
-| [`ModWristMenu`](#modwristmenu) | A mod's buttons on the wrist menu's MODS tab. Reach it as `mod.WristMenu`. |
-| [`WristButtonDefinition`](#wristbuttondefinition) | A mod's button on the wrist menu's MODS tab. Fill it in and pass it to [`ModWristMenu.AddButton`](#modwristmenuaddbutton). |
+| [`ModWristMenu`](#modwristmenu) | A mod's buttons on the wrist menu's RETUBED tab. Reach it as `mod.WristMenu`. |
+| [`WristButtonDefinition`](#wristbuttondefinition) | A mod's button on the wrist menu's RETUBED tab. Fill it in and pass it to [`ModWristMenu.AddButton`](#modwristmenuaddbutton). |
 | [`WristButtonAction`](#wristbuttonaction) | What a wrist menu button does when it is pressed. Make one with the methods below. |
-| [`WristButton`](#wristbutton) | A button the mod added to the wrist menu's MODS tab. |
+| [`WristButton`](#wristbutton) | A button the mod added to the wrist menu's RETUBED tab. |
 | [`WristButtonPress`](#wristbuttonpress) | One press of a mod's wrist button. Given to [`WristButtonAction.Run`](#wristbuttonactionrun) and [`WristButton.Pressed`](#wristbuttonpressed). |
 | [`WristButtonPlaces`](#wristbuttonplaces) | Where a wrist menu button shows. A button can name several places at once. |
 
@@ -19,9 +19,9 @@ The MODS tab on the wrist menu: the mods' settings pages and buttons, mid-run. B
 public sealed class ModWristMenu
 ```
 
-A mod's buttons on the wrist menu's MODS tab. Reach it as `mod.WristMenu`.
+A mod's buttons on the wrist menu's RETUBED tab. Reach it as `mod.WristMenu`.
 
-TubeKit adds one tab, MODS, to the game's wrist menu. It lists the mods' buttons, then every mod's settings pages, five a screen with Previous and Next. A page's entry shows its rows with the wrist's own fields, and a change is saved and raises the entry's `SettingChanged` as on the VendO. A mod's settings pages are there with no work of its own. [`SettingsPageOptions.OnWristMenu`](settings.md#settingspageoptionsonwristmenu) keeps a page off the wrist, and [`SettingsRow.AllowedIn`](settings.md#settingsrowallowedin) locks a row in Facility runs. The tab hides while its list is empty.
+TubeKit adds one tab, RETUBED, to the game's wrist menu. It lists the mods' buttons, then every mod's settings pages, five a screen with Previous and Next. A page's entry shows its rows with the wrist's own fields, and a change is saved and raises the entry's `SettingChanged` as on the VendO. A mod's settings pages are there with no work of its own. [`SettingsPageOptions.OnWristMenu`](settings.md#settingspageoptionsonwristmenu) keeps a page off the wrist, and [`SettingsRow.AllowedIn`](settings.md#settingsrowallowedin) locks a row in Facility runs. The tab hides while its list is empty.
 
 The wrist menu closes when the wrist turns away. To change a slider, the player pins the menu first with the menu hand's Primary button.
 
@@ -31,7 +31,7 @@ When this game build's wrist menu is not as TubeKit knows it ([`TubeFeatures.Wri
 | --- | --- |
 | [`Buttons`](#modwristmenubuttons) | The buttons added so far. |
 | [`Mod`](#modwristmenumod) | The mod this belongs to. |
-| [`AddButton`](#modwristmenuaddbutton) | Adds a button to the wrist menu's MODS tab. By default it shows only in sandbox levels. With [`WristButtonDefinition.SandboxOnly`](#wristbuttondefinitionsandboxonly) false it shows everywhere. Adding one with an ID already used by this mod returns that button. Its [`WristButton.Status`](#wristbuttonstatus) says when it shows, or why not. Nothing about it is saved. When the mod is turned off with [`TubeMod.Disable`](core.md#tubemoddisable), its buttons leave the menu. |
+| [`AddButton`](#modwristmenuaddbutton) | Adds a button to the wrist menu's RETUBED tab. By default it shows only in sandbox levels. With [`WristButtonDefinition.SandboxOnly`](#wristbuttondefinitionsandboxonly) false it shows everywhere. Adding one with an ID already used by this mod returns that button. Its [`WristButton.Status`](#wristbuttonstatus) says when it shows, or why not. Nothing about it is saved. When the mod is turned off with [`TubeMod.Disable`](core.md#tubemoddisable), its buttons leave the menu. |
 | [`Refresh`](#modwristmenurefresh) | Reads every [`WristButtonDefinition.AvailableWhen`](#wristbuttondefinitionavailablewhen) again and shows or hides the buttons to match, at the next frame. Call it after the mod's state changed. |
 
 ### ModWristMenu.Buttons
@@ -62,7 +62,7 @@ Method.
 public WristButton AddButton(WristButtonDefinition definition);
 ```
 
-Adds a button to the wrist menu's MODS tab. By default it shows only in sandbox levels. With [`WristButtonDefinition.SandboxOnly`](#wristbuttondefinitionsandboxonly) false it shows everywhere. Adding one with an ID already used by this mod returns that button. Its [`WristButton.Status`](#wristbuttonstatus) says when it shows, or why not. Nothing about it is saved. When the mod is turned off with [`TubeMod.Disable`](core.md#tubemoddisable), its buttons leave the menu.
+Adds a button to the wrist menu's RETUBED tab. By default it shows only in sandbox levels. With [`WristButtonDefinition.SandboxOnly`](#wristbuttondefinitionsandboxonly) false it shows everywhere. Adding one with an ID already used by this mod returns that button. Its [`WristButton.Status`](#wristbuttonstatus) says when it shows, or why not. Nothing about it is saved. When the mod is turned off with [`TubeMod.Disable`](core.md#tubemoddisable), its buttons leave the menu.
 
 Parameters:
 
@@ -97,9 +97,9 @@ Reads every [`WristButtonDefinition.AvailableWhen`](#wristbuttondefinitionavaila
 public sealed class WristButtonDefinition
 ```
 
-A mod's button on the wrist menu's MODS tab. Fill it in and pass it to [`ModWristMenu.AddButton`](#modwristmenuaddbutton).
+A mod's button on the wrist menu's RETUBED tab. Fill it in and pass it to [`ModWristMenu.AddButton`](#modwristmenuaddbutton).
 
-The button is a copy of one of the game's own wrist buttons, with [`WristButtonDefinition.Name`](#wristbuttondefinitionname) written on it. The MODS tab lists the mods' buttons first, then the mods' settings pages, five a screen.
+The button is a copy of one of the game's own wrist buttons, with [`WristButtonDefinition.Name`](#wristbuttondefinitionname) written on it. The RETUBED tab lists the mods' buttons first, then the mods' settings pages, five a screen.
 
 | Member | What it does |
 | --- | --- |
@@ -202,7 +202,7 @@ What a wrist menu button does when it is pressed. Make one with the methods belo
 
 | Member | What it does |
 | --- | --- |
-| [`OpenSettings`](#wristbuttonactionopensettings) | Shows a settings page of the mod on the wrist menu, as its entry on the MODS tab does. |
+| [`OpenSettings`](#wristbuttonactionopensettings) | Shows a settings page of the mod on the wrist menu, as its entry on the RETUBED tab does. |
 | [`Run`](#wristbuttonactionrun) | Runs the mod's code. The menu stays where it is. An exception is one line in the mod's log, and the next press works. |
 
 ### WristButtonAction.OpenSettings
@@ -213,7 +213,7 @@ Method, static.
 public static WristButtonAction OpenSettings(SettingsPage page);
 ```
 
-Shows a settings page of the mod on the wrist menu, as its entry on the MODS tab does.
+Shows a settings page of the mod on the wrist menu, as its entry on the RETUBED tab does.
 
 Parameters:
 
@@ -243,7 +243,7 @@ Returns: The action.
 public sealed class WristButton
 ```
 
-A button the mod added to the wrist menu's MODS tab.
+A button the mod added to the wrist menu's RETUBED tab.
 
 | Member | What it does |
 | --- | --- |

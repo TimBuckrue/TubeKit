@@ -126,7 +126,7 @@ The rest of TubeKit's documentation, for when you need every detail, is in
 | [Your first code mod](code-first-mod.md) <!-- page: code-first-mod.md --> | A switch on a page of the game's ConfiguR app, from an empty folder to the game. |
 | [The code project, file by file](code-project.md) <!-- page: code-project.md --> | tubekit.json, the .cmd files, and the plugin file. |
 | [A settings page](code-settings-page.md) <!-- page: code-settings-page.md --> | Toggles, choices, sliders, buttons, and labels in ConfiguR. |
-| [The wrist menu](code-wrist-menu.md) <!-- page: code-wrist-menu.md --> | Your settings on the wrist menu's MODS tab, and buttons of your own there. |
+| [The wrist menu](code-wrist-menu.md) <!-- page: code-wrist-menu.md --> | Your settings on the wrist menu's RETUBED tab, a row of your own there, and a button of your own. |
 | [A VendO item in code](code-vendo-item.md) <!-- page: code-vendo-item.md --> | An item the VendO lists and spawns, with a picture. |
 | [VendO folders](code-vendo-folders.md) <!-- page: code-vendo-folders.md --> | A folder of your own in the VendO. |
 | [VendO buttons](code-vendo-buttons.md) <!-- page: code-vendo-buttons.md --> | Buttons on the VendO's main page, in code or in Unity. |

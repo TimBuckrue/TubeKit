@@ -883,6 +883,7 @@ TubeKit.SettingsPage | method void Refresh()
 TubeKit.SettingsPage | property System.Collections.Generic.IReadOnlyList<TubeKit.SettingsRow> Rows { get }
 TubeKit.SettingsPage | property TubeKit.Feature Status { get }
 TubeKit.SettingsPage | property TubeKit.TubeMod Mod { get }
+TubeKit.SettingsPage | property bool OnConfiguR { get }
 TubeKit.SettingsPage | property bool OnWristMenu { get }
 TubeKit.SettingsPage | property int Order { get }
 TubeKit.SettingsPage | property int ShownIn { get }
@@ -891,6 +892,7 @@ TubeKit.SettingsPage | property string Key { get }
 TubeKit.SettingsPage | property string Title { get }
 TubeKit.SettingsPage | sealed class
 TubeKit.SettingsPageOptions | ctor SettingsPageOptions()
+TubeKit.SettingsPageOptions | property bool OnConfiguR { get; set }
 TubeKit.SettingsPageOptions | property bool OnWristMenu { get; set }
 TubeKit.SettingsPageOptions | property int Order { get; set }
 TubeKit.SettingsPageOptions | property string Key { get; set }
@@ -1040,7 +1042,7 @@ TubeKit.TextureImportOptions | ctor TextureImportOptions()
 TubeKit.TextureImportOptions | property bool FollowTextureQuality { get; set }
 TubeKit.TextureImportOptions | property bool Readable { get; set }
 TubeKit.TextureImportOptions | sealed class
-TubeKit.TubeFeatures | field public const string NotYet = "not implemented yet in TubeKit 1.2.1"
+TubeKit.TubeFeatures | field public const string NotYet = "not implemented yet in TubeKit 1.3.0"
 TubeKit.TubeFeatures | field public static readonly TubeKit.Feature Bundles
 TubeKit.TubeFeatures | field public static readonly TubeKit.Feature Campaigns
 TubeKit.TubeFeatures | field public static readonly TubeKit.Feature Content
@@ -1072,11 +1074,11 @@ TubeKit.TubeGame | property static bool IsMainThread { get }
 TubeKit.TubeGame | property static bool IsQuitting { get }
 TubeKit.TubeGame | property static int ContentInitCount { get }
 TubeKit.TubeGame | static class
-TubeKit.TubeKitInfo | field public const string BuiltForGameBuild = "v200599"
+TubeKit.TubeKitInfo | field public const string BuiltForGameBuild = "v200609"
 TubeKit.TubeKitInfo | field public const string Guid = "retubed.tubekit"
-TubeKit.TubeKitInfo | field public const string MinRetubed = "0.2.15"
+TubeKit.TubeKitInfo | field public const string MinRetubed = "0.3.0"
 TubeKit.TubeKitInfo | field public const string Name = "TubeKit"
-TubeKit.TubeKitInfo | field public const string Version = "1.2.1"
+TubeKit.TubeKitInfo | field public const string Version = "1.3.0"
 TubeKit.TubeKitInfo | static class
 TubeKit.TubeKitPlugin | ctor TubeKitPlugin()
 TubeKit.TubeKitPlugin | sealed class : BepInEx.BaseUnityPlugin

@@ -93,7 +93,7 @@ namespace TubeKit.Unity.DevTests
             T.True(TubeKitSettings.VaultOnIn(cfg), "true, any case, CRLF: on");
             File.WriteAllText(cfg, "[Saves]\n# ModItemsInVault = true\n");
             T.False(TubeKitSettings.VaultOnIn(cfg), "only in a comment: off");
-            T.Equal("Unlock levels and prices act in the Hub and in Facility runs, with ModItemsInVault = true in retubed.tubekit.cfg. "
+            T.Equal("Unlock levels and prices act in the Hub and in Facility runs, with Mod Items in Hub and Facility turned on in the wrist menu's RETUBED tab. "
                     + "Your RETUBED has it off. Sandbox VendOs, such as the Indoor Range's, list every item free.", ModBuild.HubSwitchNote, "the note, word for word");
             T.False(ModBuild.HubSwitchNote.Contains(";"), "no semicolon");
             T.Equal("[Saves]\n\nModItemsInVault = true\n", ModSource.TestConfigText, "the test's own config turns it on");

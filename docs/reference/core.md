@@ -66,7 +66,7 @@ public class MyMod : BaseUnityPlugin
 | [`Tasks`](#tubemodtasks) | Background work with progress, caches, and RETUBED's Python. |
 | [`Vendo`](#tubemodvendo) | Items, folders, and icons in the VendO. |
 | [`Version`](#tubemodversion) | The plugin's version, from `[BepInPlugin]`. |
-| [`WristMenu`](#tubemodwristmenu) | Buttons on the wrist menu's MODS tab, beside the mod's settings pages there. |
+| [`WristMenu`](#tubemodwristmenu) | Buttons on the wrist menu's RETUBED tab, beside the mod's settings pages there. |
 | [`ContentId`](#tubemodcontentid) | The full content ID for something of the mod: `extref://<ContentModule>/<kind>/<id>`. |
 | [`Disable`](#tubemoddisable) | Turns the whole mod off for this session, with one warning line. TubeKit then applies none of its registrations, and takes out what it can (pages, Vendo items, levels). Patches the mod made itself stay. |
 | [`For`](#tubemodfor) | The [`TubeMod`](#tubemod) of a plugin, or null when it has not registered. |
@@ -296,7 +296,7 @@ Property.
 public ModWristMenu WristMenu { get; }
 ```
 
-Buttons on the wrist menu's MODS tab, beside the mod's settings pages there.
+Buttons on the wrist menu's RETUBED tab, beside the mod's settings pages there.
 
 ### TubeMod.ContentId
 
@@ -479,7 +479,7 @@ A mod states the TubeKit it needs with `[BepInDependency(TubeKitInfo.Guid, "1.0.
 Field.
 
 ```csharp
-public const string BuiltForGameBuild = "v200599";
+public const string BuiltForGameBuild = "v200609";
 ```
 
 The game build this TubeKit was made and tested for, as RETUBED names it.
@@ -499,7 +499,7 @@ TubeKit's BepInEx plugin ID. Use it in `[BepInDependency]`.
 Field.
 
 ```csharp
-public const string MinRetubed = "0.2.15";
+public const string MinRetubed = "0.3.0";
 ```
 
 The oldest RETUBED release this TubeKit runs on: the first for its game build.
@@ -519,7 +519,7 @@ TubeKit's display name on the Mods page and in the log.
 Field.
 
 ```csharp
-public const string Version = "1.2.1";
+public const string Version = "1.3.0";
 ```
 
 This TubeKit's version, in semantic version form.
@@ -1042,7 +1042,7 @@ TubeKit's own features, one per module. Each says whether the module works on th
 | [`Sounds`](#tubefeaturessounds) | The game's sounds replaced by mods' own sound files, and the sound names switch. |
 | [`Tasks`](#tubefeaturestasks) | Background work, caches, and RETUBED's Python. |
 | [`Vendo`](#tubefeaturesvendo) | Items, folders, and icons in the VendO. |
-| [`WristMenu`](#tubefeatureswristmenu) | The MODS tab on the wrist menu: the mods' settings pages and buttons. |
+| [`WristMenu`](#tubefeatureswristmenu) | The RETUBED tab on the wrist menu: the mods' settings pages and buttons. |
 
 ### TubeFeatures.All
 
@@ -1135,7 +1135,7 @@ Sandbox levels in the Hub's panel.
 Field.
 
 ```csharp
-public const string NotYet = "not implemented yet in TubeKit 1.2.1";
+public const string NotYet = "not implemented yet in TubeKit 1.3.0";
 ```
 
 The reason a module of this build has before it is written.
@@ -1208,7 +1208,7 @@ Field.
 public static readonly Feature WristMenu;
 ```
 
-The MODS tab on the wrist menu: the mods' settings pages and buttons.
+The RETUBED tab on the wrist menu: the mods' settings pages and buttons.
 
 ## TubeGame
 
@@ -1404,13 +1404,13 @@ On RETUBED the values come from `app\release.json` beside the game. Under anothe
 | Member | What it does |
 | --- | --- |
 | [`BepInExFolder`](#gameinfobepinexfolder) | BepInEx's folder (the one with `core`, `plugins`, and `config` in it). |
-| [`GameBuild`](#gameinfogamebuild) | The game build as RETUBED names it, such as "v200599". Null when unknown. |
+| [`GameBuild`](#gameinfogamebuild) | The game build as RETUBED names it, such as "v200609". Null when unknown. |
 | [`GameFolder`](#gameinfogamefolder) | The game's own folder (`recompdata\game` under RETUBED). |
 | [`IsKnownGameBuild`](#gameinfoisknowngamebuild) | True when [`GameInfo.GameBuild`](#gameinfogamebuild) is the build this TubeKit was made for. |
 | [`IsRetubed`](#gameinfoisretubed) | True when the game runs under RETUBED (its `app\release.json` was found). |
 | [`PythonPath`](#gameinfopythonpath) | RETUBED's own Python (`app\python\python.exe`). Null when it is not there. |
 | [`RetubedFolder`](#gameinforetubedfolder) | The RETUBED folder, the one with `RETUBED.exe` in it. Null when not under RETUBED. |
-| [`RetubedVersion`](#gameinforetubedversion) | RETUBED's version, such as "0.2.20". Null when not under RETUBED. |
+| [`RetubedVersion`](#gameinforetubedversion) | RETUBED's version, such as "0.3.0". Null when not under RETUBED. |
 | [`Summary`](#gameinfosummary) | One line for the log: RETUBED, the game build, and Unity. |
 | [`UnityVersion`](#gameinfounityversion) | The Unity version the game runs on, such as "6000.3.3f1". |
 | [`RetubedAtLeast`](#gameinforetubedatleast) | True when RETUBED's version is the given one or newer. False when not under RETUBED. |
@@ -1434,7 +1434,7 @@ Property.
 public string GameBuild { get; }
 ```
 
-The game build as RETUBED names it, such as "v200599". Null when unknown.
+The game build as RETUBED names it, such as "v200609". Null when unknown.
 
 ### GameInfo.GameFolder
 
@@ -1494,7 +1494,7 @@ Property.
 public string RetubedVersion { get; }
 ```
 
-RETUBED's version, such as "0.2.20". Null when not under RETUBED.
+RETUBED's version, such as "0.3.0". Null when not under RETUBED.
 
 ### GameInfo.Summary
 

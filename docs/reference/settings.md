@@ -189,7 +189,8 @@ page.Label("Changes apply at once.");
 | --- | --- |
 | [`Key`](#settingspagekey) | The page's key in ConfiguR. |
 | [`Mod`](#settingspagemod) | The mod the page belongs to. |
-| [`OnWristMenu`](#settingspageonwristmenu) | True when the page is also listed on the wrist menu's MODS tab ([`SettingsPageOptions.OnWristMenu`](#settingspageoptionsonwristmenu)). |
+| [`OnConfiguR`](#settingspageonconfigur) | True when the page asked to be a tab in ConfiguR ([`SettingsPageOptions.OnConfiguR`](#settingspageoptionsonconfigur)). A page that asked not to be still shows there while the wrist cannot show it. |
+| [`OnWristMenu`](#settingspageonwristmenu) | True when the page is also listed on the wrist menu's RETUBED tab ([`SettingsPageOptions.OnWristMenu`](#settingspageoptionsonwristmenu)). |
 | [`Order`](#settingspageorder) | The page's place among the mods' pages ([`SettingsPageOptions.Order`](#settingspageoptionsorder)). |
 | [`Rows`](#settingspagerows) | The rows, in the order they were added. |
 | [`ShownIn`](#settingspageshownin) | How many ConfiguR apps show the page now (one per VendO whose ConfiguR app was opened in this scene). Read it on the main thread. Elsewhere it is 0. |
@@ -226,6 +227,16 @@ public TubeMod Mod { get; }
 
 The mod the page belongs to.
 
+### SettingsPage.OnConfiguR
+
+Property.
+
+```csharp
+public bool OnConfiguR { get; }
+```
+
+True when the page asked to be a tab in ConfiguR ([`SettingsPageOptions.OnConfiguR`](#settingspageoptionsonconfigur)). A page that asked not to be still shows there while the wrist cannot show it.
+
 ### SettingsPage.OnWristMenu
 
 Property.
@@ -234,7 +245,7 @@ Property.
 public bool OnWristMenu { get; }
 ```
 
-True when the page is also listed on the wrist menu's MODS tab ([`SettingsPageOptions.OnWristMenu`](#settingspageoptionsonwristmenu)).
+True when the page is also listed on the wrist menu's RETUBED tab ([`SettingsPageOptions.OnWristMenu`](#settingspageoptionsonwristmenu)).
 
 ### SettingsPage.Order
 
@@ -621,7 +632,8 @@ Options for a settings page. All are optional.
 | --- | --- |
 | [`constructor`](#settingspageoptionsconstructor) |  |
 | [`Key`](#settingspageoptionskey) | The page's key in ConfiguR. Null means one made from the mod's GUID and the title. Letters, digits, and underscores: other characters become underscores. Keep it the same between releases. Keys that start with "recomp" are RETUBED's and are refused with one warning, and a made key is used. A key another mod's page has gets a number added, with one warning. |
-| [`OnWristMenu`](#settingspageoptionsonwristmenu) | True, the default: the page is also listed on the wrist menu's MODS tab, so the player can change it mid-run without a VendO. False keeps it on the VendO's ConfiguR app only, for a page that makes no sense away from a VendO. |
+| [`OnConfiguR`](#settingspageoptionsonconfigur) | True, the default: the page is a tab in the VendO's ConfiguR app. False keeps it on the wrist menu's RETUBED tab only, so ConfiguR stays short. The page still shows in ConfiguR when the wrist cannot show it: when [`SettingsPageOptions.OnWristMenu`](#settingspageoptionsonwristmenu) is false too, or [`TubeFeatures.WristMenu`](core.md#tubefeatureswristmenu) is unavailable (this game build's wrist menu is not as TubeKit knows it, or the RETUBED tab has no free place). |
+| [`OnWristMenu`](#settingspageoptionsonwristmenu) | True, the default: the page is also listed on the wrist menu's RETUBED tab, so the player can change it mid-run without a VendO. False keeps it on the VendO's ConfiguR app only, for a page that makes no sense away from a VendO. |
 | [`Order`](#settingspageoptionsorder) | Where the page goes among the mods' pages: lower first, then in the order the pages were added. Every mod page comes after RETUBED's own pages. Default 0. |
 
 ### SettingsPageOptions.constructor
@@ -644,6 +656,16 @@ public string Key { get; set; }
 
 The page's key in ConfiguR. Null means one made from the mod's GUID and the title. Letters, digits, and underscores: other characters become underscores. Keep it the same between releases. Keys that start with "recomp" are RETUBED's and are refused with one warning, and a made key is used. A key another mod's page has gets a number added, with one warning.
 
+### SettingsPageOptions.OnConfiguR
+
+Property.
+
+```csharp
+public bool OnConfiguR { get; set; }
+```
+
+True, the default: the page is a tab in the VendO's ConfiguR app. False keeps it on the wrist menu's RETUBED tab only, so ConfiguR stays short. The page still shows in ConfiguR when the wrist cannot show it: when [`SettingsPageOptions.OnWristMenu`](#settingspageoptionsonwristmenu) is false too, or [`TubeFeatures.WristMenu`](core.md#tubefeatureswristmenu) is unavailable (this game build's wrist menu is not as TubeKit knows it, or the RETUBED tab has no free place).
+
 ### SettingsPageOptions.OnWristMenu
 
 Property.
@@ -652,7 +674,7 @@ Property.
 public bool OnWristMenu { get; set; }
 ```
 
-True, the default: the page is also listed on the wrist menu's MODS tab, so the player can change it mid-run without a VendO. False keeps it on the VendO's ConfiguR app only, for a page that makes no sense away from a VendO.
+True, the default: the page is also listed on the wrist menu's RETUBED tab, so the player can change it mid-run without a VendO. False keeps it on the VendO's ConfiguR app only, for a page that makes no sense away from a VendO.
 
 ### SettingsPageOptions.Order
 

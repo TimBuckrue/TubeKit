@@ -13,10 +13,10 @@ a rail light or a scope, is sold the same way, and stays on a gun's rail when th
 ## What you need
 
 - [The VendO entry](item-vendo-entry.md), read: the item must be listed in the VendO.
-- The players of your mod need `ModItemsInVault = true` under `[Saves]` in their
-  `C:\RETUBED\recompdata\mods\BepInEx\config\retubed.tubekit.cfg`. It is off by default. Off, the item stays in the
-  sandbox levels only, nothing of it is sold, and nothing of it is kept after a level change. Say so in your release
-  notes.
+- The players of your mod need **Mod Items in Hub and Facility** on: open the wrist menu, press the **RETUBED** tab,
+  then **TubeKit**, turn the switch on, and start the game again. It is off by default. Off, the item stays in the sandbox levels only, nothing of it is
+  sold, and nothing of it is kept after a level change. Say so in your release notes. The same switch is
+  `ModItemsInVault` under `[Saves]` in `C:\RETUBED\recompdata\mods\BepInEx\config\retubed.tubekit.cfg`.
 
 ## Steps
 
@@ -69,7 +69,7 @@ a rail light or a scope, is sold the same way, and stays on a gun's rail when th
 - **Problems** has no line about the crate's price or its unlock.
 - **Test in Game** passes `<id> unlocks at level 2` and `<id> costs its Hub part's price` for the crate. The Indoor
   Range's VendO lists every item free, so the test checks the unlock in the Hub, with `ModItemsInVault` on for its run.
-- In the game, with `ModItemsInVault = true` and a player of level 2 or more, the Hub's VendO lists the crate in its
+- In the game, with **Mod Items in Hub and Facility** on and a player of level 2 or more, the Hub's VendO lists the crate in its
   folder with its price, and charges it.
 - A crate bought there stays with the player in the hands, the pockets, the InVentO, and the vault, across a level
   change, a Facility run, and a restart.
@@ -80,7 +80,7 @@ a rail light or a scope, is sold the same way, and stays on a gun's rail when th
 | --- | --- |
 | `In The Hub And Facility needs the VendO part. Turn on Listed in the VendO settings, or turn In The Hub And Facility off.` | Press **Turn on Listed** on the line. |
 | `In The Hub And Facility has no unlock level and no chip levels, so the item can never be bought.` | Check **Unlock By Level**, or choose **Chip Levels**. |
-| The Hub's VendO does not list the crate in the game | Set `ModItemsInVault = true` under `[Saves]` in `retubed.tubekit.cfg`, and reach the unlock level. Without the setting the item stays sandbox only. |
+| The Hub's VendO does not list the crate in the game | Turn on **Mod Items in Hub and Facility** on the **TubeKit** page of the wrist menu's **RETUBED** tab, start the game again, and reach the unlock level. Without the setting the item stays sandbox only. |
 
 ## Next
 

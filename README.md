@@ -13,7 +13,7 @@ it you make items, guns, levels, and more for the game, in the Unity editor with
 | You work with an AI assistant | Give it [docs/LLM.md](docs/LLM.md) first |
 | Something does not work | [When something goes wrong](docs/weenies/README.md#when-something-goes-wrong) |
 
-TubeKit needs RETUBED 0.2.20 or newer. Making mods in the editor needs Unity 6000.3.3f1.
+TubeKit needs RETUBED 0.3.0 or newer. Making mods in the editor needs Unity 6000.3.3f1.
 [What you need](docs/weenies/start-what-you-need.md) has the whole list.
 
 > **Unity 6000.3.3f1 is not a typo.** It is the version H3VR2 is made with. Unity Hub offers 6000.3.31f1 first, which
@@ -23,7 +23,7 @@ TubeKit needs RETUBED 0.2.20 or newer. Making mods in the editor needs Unity 600
 
 TubeKit does nothing by itself. Install it when a mod you want needs it.
 
-1. RETUBED 0.2.20 or newer, with **Mods on** checked on the Mods page.
+1. RETUBED 0.3.0 or newer, with **Mods on** checked on the Mods page.
 2. Download `H3VR2-TubeKit-<version>.zip` from [Releases](https://github.com/TimBuckrue/TubeKit/releases).
 3. Drop the zip on the Mods page, or press **Install from PC** and choose it. Install it once. Every mod that needs it uses
    the same copy.
@@ -45,7 +45,7 @@ A mod adds these, in the Unity editor with no code or in C#:
   enemies.
 - Items sold in the Hub and found in the Facility, with prices, unlock levels, and chips.
 - Items, folders, pictures, and buttons in the VendO, the game's vending machine.
-- Pages in ConfiguR, the VendO's settings app, also on the wrist menu's MODS tab, and buttons there.
+- Pages in ConfiguR, the VendO's settings app, also on the wrist menu's RETUBED tab, and buttons there.
 - Asset bundles, shader bundles, and the game's own shaders.
 - Slow first-start work in the background, with progress and a cache.
 - Content converted from the first game, H3VR.

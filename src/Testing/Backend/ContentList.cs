@@ -17,8 +17,10 @@
 // in "problems", not a logged error. A magazine's own container kind comes from its definition.
 //
 // Gloves: each item whose ItemWearableDef is of the glove slot is "kind": "gloves", and "template" says whether a glove
-// skin can be made from it by its definition (GloveTemplates.NotAGlove). The worn prefab's shader is checked when a mod
-// builds the glove, not here (no prefab of a glove is loaded).
+// skin can be made from it: by its definition (GloveTemplates.NotAGlove), then, with the prefabs read, by its worn
+// gloves (GloveTemplates.CheckWorn: a skin replaces the maps of the game's standard shader, so gloves drawn by another
+// shader, such as the Slime gloves of game build v200609 on Shader Graphs/Slime, cannot be a template, and
+// "templateWhy" says so).
 //
 // A level's spawns (ContentListSpawns): every item's size from its prefab, after the template pass, and each Sosig
 // profile's shown name, family, role, and flags.
@@ -320,12 +322,33 @@ namespace TubeKit.Backend
         {
             try
             {
-                c.Request = TemplateCopy.LoadAsync(c.Def);
+                c.Request = c.Kind == ItemKind.Gloves ? WornAsync(c.Def) : TemplateCopy.LoadAsync(c.Def);
                 if (c.Request != null) return true;
             }
             catch (Exception e) { arms.Problem($"{c.Id}: its prefab could not be loaded ({e.GetType().Name}: {e.Message})"); return false; }
             arms.Problem(c.Id + ": its prefab could not be loaded");
             return false;
+        }
+
+        /// <summary>a glove item's worn gloves, loaded as the game's GloveSwitcher loads them (ItemWearableDef.gloveWornPrefab)</summary>
+        [MethodImpl(MethodImplOptions.NoInlining)]
+        static object WornAsync(ItemDef def)
+        {
+            var w = def.GetProperty<ItemWearableDef>();
+            return w != null && w.gloveWornPrefab != null ? w.gloveWornPrefab.GetHandleAsync() : null;
+        }
+
+        /// <summary>the first shader of the worn gloves' hand meshes that is not the game's standard shader, by name, or null</summary>
+        [MethodImpl(MethodImplOptions.NoInlining)]
+        static string WornShader(GameObject worn)
+        {
+            foreach (var smr in worn.GetComponentsInChildren<SkinnedMeshRenderer>(true))
+                foreach (var m in smr.sharedMaterials)
+                {
+                    string n = m != null && m.shader != null ? m.shader.name : null;
+                    if (n != null && n != GloveTemplates.Shader) return n;
+                }
+            return null;
         }
 
         static bool Completed(object req)
@@ -351,6 +374,17 @@ namespace TubeKit.Backend
                     catch (Exception e) { arms.Problem($"{c.Id}: its muzzle mount could not be read ({e.GetType().Name}: {e.Message})"); }
                 }
                 if (!c.DefinitionOk) return;
+                if (c.Kind == ItemKind.Gloves)
+                {
+                    string refused = GloveTemplates.CheckWorn(prefab, c.Asked);
+                    if (refused == null) return;
+                    string shader = WornShader(prefab);
+                    file.Field("items", c.Id, "template", false);
+                    file.Field("items", c.Id, "templateWhy", shader != null
+                        ? "its gloves are drawn by the shader " + shader + ", which has no maps a skin can replace"
+                        : refused);
+                    return;
+                }
                 string why = TemplateSheetRead.PrefabProblem(c.Kind, c.Asked, handle);
                 arms.SetTemplate(c.Id, why == null, why);
             }
@@ -442,6 +476,8 @@ namespace TubeKit.Backend
                     string why = GloveTemplates.NotAGlove(item, VendoMath.Tail(id));
                     file.Field("items", id, "template", why == null);
                     if (why != null) file.Field("items", id, "templateWhy", why);
+                    // its worn gloves, read in the prefab pass: the shader a skin needs
+                    else checks.Add(new Check { Id = id, Asked = VendoMath.Tail(id), Def = item, Kind = ItemKind.Gloves, DefinitionOk = true });
                 }
             }
 

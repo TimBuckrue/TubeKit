@@ -104,7 +104,7 @@ namespace TubeKit.Unity.Editor
         static DateTime releaseStamp;
 
         /// <summary>
-        /// The game build the RETUBED folder runs, such as "v200599", from its app\release.json ("game_build"). Null when
+        /// The game build the RETUBED folder runs, such as "v200609", from its app\release.json ("game_build"). Null when
         /// the folder or the file is missing or the file does not say. Read again when the file changes.
         /// </summary>
         internal static string GameBuild
@@ -1010,8 +1010,8 @@ namespace TubeKit.Unity.Editor
         }
 
         /// <summary>The note for a mod with an item In The Hub And Facility while the RETUBED folder keeps mod items out of saves.</summary>
-        internal const string HubSwitchNote = "Unlock levels and prices act in the Hub and in Facility runs, with ModItemsInVault = true in "
-            + "retubed.tubekit.cfg. Your RETUBED has it off. Sandbox VendOs, such as the Indoor Range's, list every item free.";
+        internal const string HubSwitchNote = "Unlock levels and prices act in the Hub and in Facility runs, with Mod Items in Hub and Facility "
+            + "turned on in the wrist menu's RETUBED tab. Your RETUBED has it off. Sandbox VendOs, such as the Indoor Range's, list every item free.";
 
         /// <summary>The profile's VendO buttons: IDs, names, what a press opens, and pictures. Issues are on vendoButtons.</summary>
         static void CheckButtons(TubeKitModProfile p, Dictionary<string, GameObject> itemsById, HashSet<string> shipped,

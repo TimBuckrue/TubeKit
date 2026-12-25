@@ -47,7 +47,7 @@ namespace TubeKit
         public int? Seed { get; set; }
 
         /// <summary>
-        /// The game build the fixed floors were set on, such as "v200599". When the running build differs, one log line
+        /// The game build the fixed floors were set on, such as "v200609". When the running build differs, one log line
         /// says the floors may look different. Null: not recorded.
         /// </summary>
         public string GameBuild { get; set; }

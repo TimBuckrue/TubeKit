@@ -161,7 +161,7 @@ namespace TubeKit.Backend
             var g = root.Get("gameBuild");
             if (g != null && !g.IsNull)
             {
-                if (g.Kind != JKind.String || g.String.Length == 0) throw new Bad(FileName + ": gameBuild must be text, such as \"v200599\".");
+                if (g.Kind != JKind.String || g.String.Length == 0) throw new Bad(FileName + ": gameBuild must be text, such as \"v200609\".");
                 doc.GameBuild = g.String;
             }
             foreach (var key in new[] { "producer", "source" })

@@ -43,7 +43,7 @@ namespace TubeKitTests.Settings
 
         internal static SettingsTestMod I;
         internal TubeMod Mod;
-        internal SettingsPage Page, Shared;
+        internal SettingsPage Page, Shared, WristOnly;
         internal ConfigEntry<bool> Toggle, Dimmed, Conditional;
         internal ConfigEntry<string> Pick, Long;
         internal ConfigEntry<TestMode> Mode;
@@ -96,6 +96,8 @@ namespace TubeKitTests.Settings
             }
             Shared = Mod.Settings.AddPage("Shared", new SettingsPageOptions { Key = SharedKey });
             Shared.Label("The first mod's shared page.");
+            WristOnly = Mod.Settings.AddPage("Wrist Only", new SettingsPageOptions { OnConfiguR = false });
+            WristOnly.Label("A page kept out of ConfiguR.");
 
             Mod.SelfTest.Suite("settings", run => SettingsSuite.Run(run, this), new SelfTestOptions { TimeLimitSeconds = 1200f });
         }
@@ -264,6 +266,13 @@ namespace TubeKitTests.Settings
             var at = mine.Select(p => Index(Tab(c, p.Key))).ToList();
             string order = string.Join(", ", c.PortTabs.OrderBy(kv => Index(kv.Value)).Select(kv => kv.Key));
             run.Check("every mod page comes after RETUBED's pages", lastRecomp >= 0 && at.All(i => i > lastRecomp), $"tabs: {order}");
+            run.Log("the wrist menu feature: " + TubeFeatures.WristMenu);
+            if (TubeFeatures.WristMenu.IsAvailable)
+                run.Check("a page with OnConfiguR false is not in the ConfiguR app while the wrist menu is available, and neither is TubeKit's own page",
+                    Tab(c, m.WristOnly.Key) == null && m.WristOnly.ShownIn == 0 && !c.PortTabs.ContainsKey("tubekit_main"), $"tabs: {order}");
+            else
+                run.Check("a page with OnConfiguR false is in the ConfiguR app while the wrist menu is unavailable",
+                    Tab(c, m.WristOnly.Key) != null && m.WristOnly.ShownIn >= 1, $"tabs: {order}");
             run.Check("mod pages are sorted by Order, then by the order they were added",
                 at[0] < at[1] && at[0] < at[2] && at[1] < at[3] && at[2] < at[3], $"second mod (Order -1) {at[0]}, shared {at[1]} and {at[2]}, first mod (Order 1) {at[3]}");
 
@@ -426,6 +435,19 @@ namespace TubeKitTests.Settings
             string text = File.ReadAllText(path);
             run.Check("MoveSection moves an unbound value and RemoveOrphanedEntries drops an old key",
                 moved == 1 && removed >= 1 && !text.Contains("Gone") && !text.Contains("Old Section"), $"moved {moved}, removed {removed}");
+
+            run.Stage("a wrist-only page once the wrist menu is unavailable", 30);
+            if (TubeFeatures.WristMenu.IsAvailable)
+            {
+                // the last stage that needs the wrist: the feature stays unavailable for the rest of this start
+                TubeFeatures.WristMenu.SetUnavailable("turned off by the settings suite");
+                yield return Frames(3);
+                run.Check("a page with OnConfiguR false comes to the open ConfiguR app when the wrist menu goes unavailable",
+                    Tab(c, m.WristOnly.Key) != null && m.WristOnly.ShownIn >= 1 && Rows(c, m.WristOnly.Key).Count == 1,
+                    $"tab {(Tab(c, m.WristOnly.Key) != null)}, shown in {m.WristOnly.ShownIn}, rows {Rows(c, m.WristOnly.Key).Count}");
+                run.Check("and so does TubeKit's own page", c.PortTabs.ContainsKey("tubekit_main"),
+                    string.Join(", ", c.PortTabs.OrderBy(kv => Index(kv.Value)).Select(kv => kv.Key)));
+            }
 
             run.Stage("put back", 30);
             foreach (var e in new ConfigEntryBase[] { m.Toggle, m.Pick, m.Long, m.Mode, m.Side, m.Volume, m.Count, m.Dimmed, m.Conditional })

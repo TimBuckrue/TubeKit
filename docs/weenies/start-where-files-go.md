@@ -105,7 +105,7 @@ C:\MyMod\
 TubeKit's tools `tubekit.py content`, run by hand, and `tubekit.py templates` and `tubekit.py hands`, run outside a
 Unity project, write into your user folder:
 `%USERPROFILE%\TubeKit\content`, `templates`, and `hands`, one folder per RETUBED version and game build, such as
-`0.2.20_v200599`. Like the files in `UserSettings`, they describe your own game and stay on your PC.
+`0.3.0_v200609`. Like the files in `UserSettings`, they describe your own game and stay on your PC.
 
 ## Next
 

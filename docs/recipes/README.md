@@ -11,7 +11,7 @@ New to TubeKit? Start with [Your first code mod](../weenies/code-first-mod.md). 
 | Recipe | Task |
 | --- | --- |
 | [settings-page.md](settings-page.md) | A ConfiguR page with a toggle, choices, sliders, a button, and a label |
-| [wrist-menu.md](wrist-menu.md) | Settings on the wrist menu's MODS tab, a row locked in runs, a page kept off it, and buttons of the mod's own |
+| [wrist-menu.md](wrist-menu.md) | Settings on the wrist menu's RETUBED tab, a row locked in runs, a page kept off it, and buttons of the mod's own |
 
 ## The VendO
 

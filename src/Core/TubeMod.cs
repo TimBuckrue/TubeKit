@@ -168,7 +168,7 @@ namespace TubeKit
         /// <summary>Pages and rows in the game's ConfiguR app.</summary>
         public ModSettings Settings { get; }
 
-        /// <summary>Buttons on the wrist menu's MODS tab, beside the mod's settings pages there.</summary>
+        /// <summary>Buttons on the wrist menu's RETUBED tab, beside the mod's settings pages there.</summary>
         public ModWristMenu WristMenu { get; }
 
         /// <summary>Items, folders, and icons in the VendO.</summary>

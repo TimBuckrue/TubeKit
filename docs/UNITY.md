@@ -17,7 +17,7 @@ try.
 ## What you need
 
 - Unity 6000.3.3f1. URP 17.3 comes with the project's package list.
-- RETUBED 0.2.20 or newer, set up once, with **Mods on** checked on the Mods page.
+- RETUBED 0.3.0 or newer, set up once, with **Mods on** checked on the Mods page.
 - TubeKit installed on RETUBED's Mods page. Its tools, this package, and this guide come with it, in
   `<RETUBED>\recompdata\mods\BepInEx\plugins\H3VR2-TubeKit`.
 
@@ -28,6 +28,8 @@ named by ID. The package reads the IDs from your own game when you ask it to.
 
 1. Make the project with TubeKit's tools. `<project>` is a new or empty folder, and `--name` is your mod's name.
    **New Unity Project.cmd** in TubeKit's folder asks for both and runs the same command: double-click it.
+   **Update Unity Project.cmd** beside it moves a project with a copy of its own (put into `Assets` or `Packages` by
+   hand, or a manifest that names an old install) onto the package in TubeKit's folder: it runs `unity-update`.
 
    ```powershell
    $R = '<RETUBED>'
@@ -850,7 +852,7 @@ VendO lists a glove in the game's Gloves folder unless you name another.
 
 | Field | What it is |
 | --- | --- |
-| Template | The game glove it is made from, such as `Gloves_Tactical_1`. Its material must be on the game's standard shader. |
+| Template | The game glove it is made from, such as `Gloves_Tactical_1`. Its material must be on the game's standard shader: the Slime gloves are not, and the glove picker leaves them out. |
 | Base Map | Required. The color map, one texture for both hands, on the template's UV layout. |
 | Normal Map | Optional. Imported as a normal map. Empty: the template's. |
 | Packed Map | Optional. Occlusion in red, roughness in green, and metal in blue, imported with sRGB off. Empty: the template's. |
@@ -1424,8 +1426,9 @@ error, with the fix **Turn on the three prices**, and In The Hub And Facility wi
 **Turn on Listed**. A price below 0 or above 30000 is an error with a fix that sets it to the nearest it may be. The
 profile's **TubeKit Version** must be 1.0.0 or newer. The check warns until it is, with **Set TubeKit Version to 1.0.0**.
 
-What a player keeps depends on `[Saves] ModItemsInVault` in their `BepInEx\config\retubed.tubekit.cfg`, off by
-default. Off: the item is sandbox only, nothing of it is sold, and nothing of it is kept after a level change or a
+What a player keeps depends on **Mod Items in Hub and Facility** on the **TubeKit** page of the wrist menu's **RETUBED** tab, which
+is `[Saves] ModItemsInVault` in their `BepInEx\config\retubed.tubekit.cfg`, off by default, and takes effect when the
+game starts again. Off: the item is sandbox only, nothing of it is sold, and nothing of it is kept after a level change or a
 restart. On: it is sold as set here, and TubeKit keeps every mod item the player has, props and attachments included,
 in its own files beside the game's saves: in the hands, the pockets and quick belt, the InVentO, the vault, and on a
 gun's rail, across a level change, a Facility run, and a restart.

@@ -182,7 +182,8 @@ class KitTests(unittest.TestCase):
         with zipfile.ZipFile(path) as z:
             names = set(z.namelist())
         for n in ("manifest.json", "TubeKit.dll", "python/tk_run.py", "python/tubekit_py/data/h3vr_spawner_folders.json",
-                  "tools/tubekit.py", "tools/tk/runner.py", "tools/gameapi/gameapi.py", "README.md", "LICENSE"):
+                  "tools/tubekit.py", "tools/tk/runner.py", "tools/gameapi/gameapi.py", "README.md", "LICENSE",
+                  "New Unity Project.cmd", "Update Unity Project.cmd"):
             self.assertIn(n, names)
         self.assertFalse([n for n in names if "__pycache__" in n or "/tests/" in n], names)
         for n in ("template/tubekit.json", "template/src/MyMod.cs", "template/build.cmd", "docs/LLM.md",

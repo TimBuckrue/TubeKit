@@ -10,7 +10,7 @@ every other part, runs on.
 ## What players see
 
 - `LogOutput.log` has TubeKit's line that it was made for another build, such as
-  `TubeKit 1.2.1 was made for game build v200599. This is v200612. Features that do not fit report themselves unavailable.`
+  `TubeKit 1.3.0 was made for game build v200609. This is v200620. Features that do not fit report themselves unavailable.`
 - A part that does not fit is off, with its reason in the log. A mod that needs it goes without it: its items, its
   settings page, or its level are missing, and the mod's own line says so.
 - Nothing is lost. Once TubeKit and RETUBED fit the new build, the mod works again, with the player's settings.
@@ -32,14 +32,14 @@ game update. A mod with its own game patches may.
 3. **In Unity, refresh the game content list.**
 
    The checklist's line says the list is from the old build, such as
-   `Game content list: 2410 items, from game build v200599. RETUBED now has v200612.`, with a yellow sign. Press
+   `Game content list: 2410 items, from game build v200609. RETUBED now has v200620.`, with a yellow sign. Press
    **Refresh** on it, with the game closed. The search lists then hold the new build's items, folders, and surfaces.
 
 4. **Make the template sheets again**, when your mod has rounds, magazines, or guns: **Make Sheets** in the TubeKit
    window, with the game closed.
 
    A sheet holds where the game item's parts are on the build it was read on. Its group in the inspector names that
-   build, such as `Game build v200599, read 2026-12-18`.
+   build, such as `Game build v200609, read 2026-12-24`.
 
 5. **Read the hands again**, when your mod has hand shapes: **Read Hands** in a TubeKit Hand Shapes' inspector.
 

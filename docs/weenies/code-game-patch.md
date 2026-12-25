@@ -24,8 +24,8 @@ C:\RETUBED\app\python\python.exe C:\RETUBED\recompdata\mods\BepInEx\plugins\H3VR
 ```
 
 ```text
-RETUBED 0.2.20, game build v200599
-Index: C:\Users\<you>\TubeKit\gameapi\0.2.20_v200599
+RETUBED 0.3.0, game build v200609
+Index: C:\Users\<you>\TubeKit\gameapi\0.3.0_v200609
 Generated from your own game files, for your own use. Do not publish.
 ```
 

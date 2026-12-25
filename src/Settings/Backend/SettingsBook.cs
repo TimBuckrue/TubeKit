@@ -137,6 +137,19 @@ namespace TubeKit.Backend
             if (fresh || any) ops.Settle(owner, !fresh);
         }
 
+        /// <summary>a page that was not wanted may be now: every wanted page not built yet is built in every live menu</summary>
+        internal void BuildWanted()
+        {
+            Prune();
+            foreach (var m in menus.ToArray())
+            {
+                bool any = false;
+                foreach (var p in pages.ToArray())
+                    any |= Build(m, p);
+                if (any) ops.Settle(m.Owner, true);
+            }
+        }
+
         /// <summary>the page is hidden everywhere and never built again</summary>
         internal void HidePage(TPage page)
         {

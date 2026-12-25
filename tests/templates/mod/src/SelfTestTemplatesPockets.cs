@@ -18,6 +18,9 @@
 // - With the pocket's spawn lock not allowed (as in a Facility run that forbids it), the B press harnesses: TestMag33
 //   is harnessed exactly when the game's magazine is.
 // - While TestMag33 sits locked in a pocket, a save of the player and a save of the scene name no content ID of this mod.
+//   The game's own scene save throws in v200609 when the scene holds an object to save, and returns an empty save when
+//   it holds none, as here (the magazine is in a pocket): one check states which, and a scene save that throws is
+//   replaced by the scene saved compound by compound with its roots (Kit.SceneByRoots).
 // This file is left out of a release build.
 using System;
 using System.Collections;
@@ -401,7 +404,10 @@ namespace TubeKitTemplatesTest
             ours = ours.Substring(0, ours.LastIndexOf("/Item/", StringComparison.Ordinal) + 1);
             string player = null, scene = null;
             try { player = Newtonsoft.Json.JsonConvert.SerializeObject(Singleton<Player>.I.SaveState(false)); } catch (Exception e) { run.Log("Player.SaveState: " + e.Message); }
-            try { scene = Newtonsoft.Json.JsonConvert.SerializeObject(ObjectSerialization.SaveSceneState()); } catch (Exception e) { run.Log("SaveSceneState: " + e.Message); }
+            // the game's own scene save throws in v200609 (Kit.GameSceneSave): the scene's compounds with their roots then
+            var gameScene = Kit.GameSceneSave(out string thrown, out int saveable);
+            Kit.SceneSaveThrows(run, thrown, gameScene, saveable);
+            try { scene = Newtonsoft.Json.JsonConvert.SerializeObject(gameScene ?? Kit.SceneByRoots()); } catch (Exception e) { run.Log("the scene's save: " + e.Message); }
             run.Check("a save of the player and a save of the scene name no content ID of this mod",
                       player != null && scene != null && !player.Contains(ours) && !scene.Contains(ours),
                       player == null || scene == null ? "a save failed" : $"the player's names it {player.Contains(ours)}, the scene's {scene.Contains(ours)}");

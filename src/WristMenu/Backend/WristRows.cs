@@ -53,6 +53,7 @@ namespace TubeKit.Backend
         internal TMP_Text ValueText;       // the field's value read-out
         internal TMP_Text Text;            // a button's or a label's text
         internal TubeKitWristLink Link;
+        internal bool ShownNow = true;     // what SettingsRow.ShownWhen said at the last layout of its page
         bool bound;
         int lastIndex = int.MinValue;
         string want;

@@ -10,7 +10,7 @@ the behavior itself is tested in the editor by unity\\DevProject\\Assets\\TubeKi
 - The VendO line and the plugin's log line say the VendO is the sandbox levels'.
 - TubeKit > Documentation opens the weenies index and TubeKit > Unity Manual opens UNITY.md, both in the repository.
 - The starters select the prefab, and a scene copy with changes has Apply to Prefab and Revert.
-- The game build TubeKit is made for is the one RETUBED 0.2.15 to 0.2.20 run.
+- The game build TubeKit is made for is the one RETUBED 0.3.0 runs: v200609 (Update 3 - Meatmas).
 """
 import os
 import re
@@ -121,14 +121,14 @@ class SceneCopies(unittest.TestCase):
 
 
 class GameBuild(unittest.TestCase):
-    def test_made_for_v200599(self):
+    def test_made_for_v200609(self):
         with open(os.path.join(ROOT, "src", "Core", "TubeKitInfo.cs"), encoding="utf-8") as f:
             info = f.read()
-        self.assertIn('BuiltForGameBuild = "v200599"', info)
-        self.assertIn('MinRetubed = "0.2.15"', info)
+        self.assertIn('BuiltForGameBuild = "v200609"', info)
+        self.assertIn('MinRetubed = "0.3.0"', info)
         with open(os.path.join(ROOT, "tests", "api", "TubeKit.api.txt"), encoding="utf-8") as f:
             api = f.read()
-        self.assertIn('BuiltForGameBuild = "v200599"', api)
+        self.assertIn('BuiltForGameBuild = "v200609"', api)
 
 
 if __name__ == "__main__":

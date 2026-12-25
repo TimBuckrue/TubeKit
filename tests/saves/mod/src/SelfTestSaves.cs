@@ -46,6 +46,8 @@ namespace TubeKitSavesTest
             Mod.SelfTest.Suite("saves-vault", VaultSuite.Run, new SelfTestOptions { TimeLimitSeconds = 1200 });
             Mod.SelfTest.Suite("saves-missing", MissingSuite.Run, new SelfTestOptions { TimeLimitSeconds = 900 });
             Mod.SelfTest.Suite("hub-missing", HubMissingSuite.Run, new SelfTestOptions { TimeLimitSeconds = 900 });
+            Mod.SelfTest.Suite("saves-switch", SwitchSuite.Run, new SelfTestOptions { TimeLimitSeconds = 1200 });
+            Mod.SelfTest.Suite("saves-switch-restart", SwitchSuite.Restart, new SelfTestOptions { TimeLimitSeconds = 1200 });
             DesktopHands.InstallFor(ModInfo.Guid, "saves-missing");
         }
     }

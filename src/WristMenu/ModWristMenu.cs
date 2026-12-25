@@ -4,11 +4,11 @@ using TubeKit.Backend;
 namespace TubeKit
 {
     /// <summary>
-    /// A mod's buttons on the wrist menu's MODS tab. Reach it as <c>mod.WristMenu</c>.
+    /// A mod's buttons on the wrist menu's RETUBED tab. Reach it as <c>mod.WristMenu</c>.
     /// </summary>
     /// <remarks>
     /// <para>
-    /// TubeKit adds one tab, MODS, to the game's wrist menu. It lists the mods' buttons, then every mod's settings pages,
+    /// TubeKit adds one tab, RETUBED, to the game's wrist menu. It lists the mods' buttons, then every mod's settings pages,
     /// five a screen with Previous and Next. A page's entry shows its rows with the wrist's own fields, and a change is
     /// saved and raises the entry's <c>SettingChanged</c> as on the VendO. A mod's settings pages are there with no work of
     /// its own. <see cref="SettingsPageOptions.OnWristMenu"/> keeps a page off the wrist, and
@@ -38,7 +38,7 @@ namespace TubeKit
         public TubeMod Mod => mod;
 
         /// <summary>
-        /// Adds a button to the wrist menu's MODS tab. By default it shows only in sandbox levels. With
+        /// Adds a button to the wrist menu's RETUBED tab. By default it shows only in sandbox levels. With
         /// <see cref="WristButtonDefinition.SandboxOnly"/> false it shows everywhere. Adding one with an ID already used by
         /// this mod returns that button. Its <see cref="WristButton.Status"/> says when it shows, or why not. Nothing about
         /// it is saved. When the mod is turned off with <see cref="TubeMod.Disable"/>, its buttons leave the menu.

@@ -132,6 +132,7 @@ mark, then the item's ID and its name: `Box`, `RailCover`, and `RailLight`.
 | The checklist says `TubeKit is not installed in RETUBED. Install it on the Mods page.` | The chosen RETUBED has no TubeKit. Install it, or press **Change...** and choose the RETUBED you installed it in. |
 | A box named **Packages with Errors** when the project opens | Unity 6000.3 shows it on some PCs, also in projects without TubeKit. Press **Dismiss**. |
 | The checklist says `TubeKit for Unity in this project is ....` or `TubeKit for Unity in this project is missing ....` | The project has its own copy of TubeKit for Unity, such as one copied into `Assets`. Press **Use RETUBED's Copy** on that line. See [Unity says something is wrong](fix-unity-messages.md#the-checklist). |
+| Your project does not show what the new TubeKit added | Double-click **Update Unity Project** in TubeKit's folder. See [Your project does not show what the new TubeKit added](#your-project-does-not-show-what-the-new-tubekit-added). |
 
 ## A Unity project you already have
 
@@ -146,6 +147,36 @@ version:
 The project then uses TubeKit for Unity from TubeKit's folder in RETUBED, and each TubeKit update on the Mods page
 reaches it. Never copy that folder into `Assets`: a copy there stays at its version, and the TubeKit window then
 offers **Use RETUBED's Copy**.
+
+### Your project does not show what the new TubeKit added
+
+TubeKit updated on the Mods page, and your project still looks and works as before: no new fields, no new menus, and
+the TubeKit window has none of the new version's lines. The project has its own copy of TubeKit for Unity, copied into
+`Assets` or `Packages` by hand, or it names an old TubeKit folder. That copy never updates.
+
+1. Close Unity.
+2. In TubeKit's folder, `C:\RETUBED\recompdata\mods\BepInEx\plugins\H3VR2-TubeKit`, double-click
+   **Update Unity Project**. The file's full name is `Update Unity Project.cmd`.
+3. Drop your project's folder onto the black window, or type its path, and press Enter. You can also drop the folder
+   onto the file in step 2.
+
+   The window says what it found, such as `A copy of TubeKit for Unity 1.1.1 is in C:\MyMod\Assets\TubeKit\com.retubed.tubekit.`,
+   and asks `Update the project? Type Y and press Enter:`.
+4. Type `Y` and press Enter.
+
+   The window ends with `Open the project in Unity. It imports TubeKit for Unity again, which takes a minute or two.`
+   The old copy is in the Recycle Bin, never deleted for good. Press any key to close the window.
+5. Open the project in Unity. Your mods and items stay as they are.
+
+| The window says | Do this |
+| --- | --- |
+| `This project already uses TubeKit for Unity from RETUBED. Nothing was changed.` | The project follows TubeKit's updates already. Look at the version in the TubeKit window's title, or install TubeKit's newest zip on the Mods page. |
+| `... is not a Unity project. A Unity project's folder holds Assets, Packages\manifest.json, and ProjectSettings. Give the folder you open in Unity Hub.` | Run it again with the folder Unity Hub lists for the project. |
+| `Unity has this project open. Close Unity, then run this again.` | Close Unity, then double-click the file again. |
+| `This project is for Unity .... TubeKit is made for Unity 6000.3.3f1.` | A note. The update goes on. Open the project with Unity 6000.3.3f1, as [Install Unity](start-install-unity.md) says. |
+| `The copy in ... is newer than RETUBED's. Updating moves the project back to .... Update TubeKit on RETUBED's Mods page first to keep ....` | Type nothing and press Enter, update TubeKit on the Mods page, then run it again. |
+| `The scripts in ... have other IDs than RETUBED's copy, and your items may use them, so TubeKit leaves this project as it is. ...` | Make a new project with **New Unity Project**, as the steps above do, and move your items into it. |
+| `... could not go to the Recycle Bin. Close the programs that use it and try again. Packages\manifest.json is as it was.` | Close File Explorer windows and editors that show the copy, then run it again. |
 
 ## Next
 

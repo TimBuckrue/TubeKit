@@ -21,7 +21,8 @@ namespace TubeKit.Unity.Editor
             var seen = new HashSet<string>(StringComparer.Ordinal);
             foreach (var id in Ui.Try(() => ContentList.ItemsOfKind(ContentList.Gloves), null) ?? Array.Empty<string>())
             {
-                if (Ui.Try(() => ContentList.IsTemplate(id), null) == false || !seen.Add(id)) continue;
+                // a refused glove is seen too, so its hand sheet model does not bring it back
+                if (!seen.Add(id) || Ui.Try(() => ContentList.IsTemplate(id), null) == false) continue;
                 rows.Add(new PickRow(id, Ui.Try(() => ContentList.Label(ContentList.Items, id), null) ?? ""));
             }
             foreach (var m in GloveLayout.Models())

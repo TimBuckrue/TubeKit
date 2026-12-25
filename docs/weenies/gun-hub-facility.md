@@ -17,8 +17,9 @@ their own. [Sell a prop or an attachment in the Hub](item-hub-facility.md) cover
 ## What you need
 
 - [A magazine](gun-magazine.md), done: the Rail Kit's **Magazine**, listed in the VendO.
-- TubeKit 1.0.0 or newer, installed on RETUBED's Mods page.
+- TubeKit 1.3.0 or newer, installed on RETUBED's Mods page.
 - The game closed.
+- For step 9: your headset and its VR app running, as for playing. The desktop has no wrist to turn.
 
 ## Steps
 
@@ -67,18 +68,23 @@ their own. [Sell a prop or an attachment in the Hub](item-hub-facility.md) cover
 
 ### Turn it on in your game, and buy it
 
-8. Open `C:\RETUBED\recompdata\mods\BepInEx\config\retubed.tubekit.cfg` in Notepad. Under `[Saves]`, set
-   `ModItemsInVault = true`, and save the file.
-
-   The Hub sells mod items only with this setting on. It also keeps every mod item you have across a level change, a
-   Facility run, and a restart. Each player turns it on in their own game: it is off at first.
-
-9. Choose **Build and Install** with the arrow beside the big button, and press it.
+8. Choose **Build and Install** with the arrow beside the big button, and press it.
 
    The Output ends with `Done.`
 
-10. In RETUBED, press **Play**, and go to the Hub's VendO. Press **SPAWNR**, and find the magazine in the folder of the
-    game's G-pistol magazine.
+9. In RETUBED, press **Play**. In the Hub, turn the inside of your wrist toward your face to open the wrist menu.
+   Press the **RETUBED** tab, then **TubeKit**, and set **Mod Items in Hub and Facility** to **On**.
+
+   ![TubeKit's page on the wrist menu, with the switch Mod Items in Hub and Facility marked 1 and the line Restart the game to apply marked 2](img/gun-hub-facility-switch.jpg)
+
+   The page says `Restart the game to apply`: the switch takes effect when the game starts again. The Hub sells mod
+   items only with this switch on. It also
+   keeps every mod item you have across a level change, a Facility run, and a restart. Each player turns it on in their
+   own game: it is off at first. The same switch is `ModItemsInVault` under `[Saves]` in
+   `C:\RETUBED\recompdata\mods\BepInEx\config\retubed.tubekit.cfg`.
+
+10. Quit the game, press **Play** again, and go to the Hub's VendO. Press **SPAWNR**, and find the magazine in the
+    folder of the game's G-pistol magazine.
 
     The magazine's page shows its price, 40, 10, and 25, and its description. **Spawn** buys it when you have that
     much of each.
@@ -96,7 +102,7 @@ their own. [Sell a prop or an attachment in the Hub](item-hub-facility.md) cover
 
 | You see | Do this |
 | --- | --- |
-| The Hub's VendO does not list the magazine | `ModItemsInVault` is not `true` in your `retubed.tubekit.cfg`, or your player level is below **Unlock Level**. |
+| The Hub's VendO does not list the magazine | **Mod Items in Hub and Facility** on the **TubeKit** page of the wrist menu's **RETUBED** tab is off, or was turned on without starting the game again, or your player level is below **Unlock Level**. |
 | Your Hub has no VendO | A new save starts without one. The VendOs of Facility runs sell the magazine too, from its unlock level. |
 | `In The Hub And Facility needs the VendO part. Turn on Listed in the VendO settings, or turn In The Hub And Facility off.` | Press **Turn on Listed** on the line. |
 | `Meat is 40000, more than a player can ever hold (30000). Lower it.` | Press **Lower it to 30000**, or set a lower price. A price above 5000 is a warning: a Facility VendO holds no more, so only the Hub sells it. |
@@ -105,4 +111,4 @@ their own. [Sell a prop or an attachment in the Hub](item-hub-facility.md) cover
 
 - [The Hub and the Facility](../UNITY.md#the-hub-and-the-facility) in TubeKit for Unity's manual: every field.
 - [hub-item.md](../recipes/hub-item.md): the same sale written in code.
-- [Make the players' zip](release-make-zip.md): your mod for other players, who turn on `ModItemsInVault` too.
+- [Make the players' zip](release-make-zip.md): your mod for other players, who turn on **Mod Items in Hub and Facility** too.

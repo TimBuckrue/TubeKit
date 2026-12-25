@@ -1,5 +1,5 @@
 // A small test mod of TubeKit's own that adds wrist menu entries the way a mod without TubeKit would, so the
-// wrist-neighbors suites can show that TubeKit's MODS tab lives beside such entries in every load order. It uses no
+// wrist-neighbors suites can show that TubeKit's RETUBED tab lives beside such entries in every load order. It uses no
 // TubeKit at all. Written for these tests only.
 //
 // It adds, per wrist menu:

@@ -84,6 +84,12 @@ namespace TubeKit.Backend
             return c != 0 ? c : seqA.CompareTo(seqB);
         }
 
+        /// <summary>
+        /// a page is in ConfiguR when it asks to be (SettingsPageOptions.OnConfiguR), and also when the wrist cannot show it:
+        /// it opted out of the wrist, or the wrist menu feature is unavailable. So no page is ever shown nowhere
+        /// </summary>
+        internal static bool InConfiguR(bool onConfiguR, bool onWristMenu, bool wristAvailable) => onConfiguR || !onWristMenu || !wristAvailable;
+
         /// <summary>the look of a choice row. style is the public ChoiceStyle as a number: 0 Auto, 1 Labels, 2 Steps, 3 Toggle</summary>
         internal static RowLook ChoiceLook(int style, int count)
         {

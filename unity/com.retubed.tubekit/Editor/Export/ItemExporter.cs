@@ -51,7 +51,7 @@ namespace TubeKit.Unity.Editor
     internal static class ItemExporter
     {
         /// <summary>items.json "producer".</summary>
-        internal const string Producer = "TubeKit for Unity 1.2.1";
+        internal const string Producer = "TubeKit for Unity 1.3.0";
         /// <summary>The oldest TubeKit that reads rounds, magazines, guns, and definitions.</summary>
         internal const string TemplateKindsVersion = "1.0.0";
         /// <summary>The oldest TubeKit that reads hand shapes: package format 3.</summary>

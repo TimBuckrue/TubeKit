@@ -128,6 +128,19 @@ the same values.
 
    The slider goes back to `100 %`.
 
+## The same page on the wrist
+
+The page is also on the wrist menu's **RETUBED** tab, with the same rows and values ([The wrist menu](code-wrist-menu.md)).
+To keep it out of ConfiguR, on the wrist only, give `AddPage` the option:
+
+```csharp
+// compile: no
+var page = Mod.Settings.AddPage(ModInfo.Name, new SettingsPageOptions { OnConfiguR = false });
+```
+
+ConfiguR then stays short. The page still shows in ConfiguR when the wrist menu cannot show it, for example on a game
+build whose wrist menu TubeKit does not know.
+
 ## Check it worked
 
 - The page shows the five rows of step 6.
@@ -145,7 +158,7 @@ the same values.
 
 ## Next
 
-- [The wrist menu](code-wrist-menu.md): the same page on the wrist, and buttons of your own there.
+- [The wrist menu](code-wrist-menu.md): the same page on the wrist, a row of your own there, and a button of your own.
 - [settings-page.md](../recipes/settings-page.md): a whole mod with every kind of row, choices from a list of words,
   sliders of whole numbers, and the options of each row.
 - [The settings reference](../reference/settings.md): every call and option.

@@ -76,7 +76,8 @@ VendO sells it at any level. The RecyclR pays back the game's share of the price
 ## Notes
 
 - **Saves come first.** The Hub and the Facility sell mod items only while the player's TubeKit keeps them in saves:
-  `[Saves] ModItemsInVault = true` in `BepInEx\config\retubed.tubekit.cfg`. With it off the item stays sandbox only,
+  **Mod Items in Hub and Facility** on the **TubeKit** page of the wrist menu's **RETUBED** tab, or `[Saves] ModItemsInVault = true`
+  in `BepInEx\config\retubed.tubekit.cfg`, from the next start of the game. With it off the item stays sandbox only,
   costs its template's price, and one line in the mod's log says why.
 - **What can be sold.** Every kind: rounds, magazines, and guns made from a game item, and props and attachments. A
   prop or an attachment has no template, so its `Hub` needs a `Price` with at least one resource, and each one left

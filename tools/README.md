@@ -13,6 +13,7 @@ Run them in your mod's folder, the one with `tubekit.json`.
 | --- | --- |
 | `python tubekit.py new <folder> --name "My Mod" --author yourname` | Copies the template into a new folder and fills in the names. |
 | `python tubekit.py unity-new <folder> [--name "My Mod"] [--embed]` | Makes a Unity project for TubeKit for Unity. See below. **New Unity Project.cmd** in TubeKit's folder asks for the folder and the name and runs it. |
+| `python tubekit.py unity-update <project> [--yes]` | Finds the copies of TubeKit for Unity in a Unity project and an old line in its manifest, asks, and moves it onto the package beside these tools. See below. **Update Unity Project.cmd** in TubeKit's folder asks for the project's folder and runs it. |
 | `python tubekit.py unity-use <project> [--package <folder>] [--old <folder>]` | Moves a Unity project onto TubeKit for Unity beside these tools. See below. The TubeKit window's **Use RETUBED's Copy** runs it. |
 | `python tubekit.py build [--release] [--install]` | Compiles the mod with RETUBED's compiler. `--release` is the players' build. `--install` copies it into RETUBED. |
 | `python tubekit.py install [--release]` | Copies the last build into `BepInEx\plugins\<assembly>`. The game must be closed. |
@@ -302,7 +303,28 @@ of the manifest as it was. Then the old copy given with `--old` goes to the Recy
 for good. `--old` must be TubeKit for Unity (its `package.json` names `com.retubed.tubekit`) under the project's
 `Assets` or `Packages`: a copy elsewhere, in Unity's package cache, or the package itself is refused, and nothing
 changes. Without `--old`, only the line changes, as for a manifest that names an old install. When the old copy cannot
-go to the Recycle Bin, the manifest is put back as it was.
+go to the Recycle Bin, the manifest is put back as it was. `--old` may be given more than once.
+
+## unity-update
+
+```
+python tubekit.py unity-update D:\UnityMods
+```
+
+**Update Unity Project.cmd** in TubeKit's folder runs it for a maker: double-click it, or drop a project's folder onto
+it. It finds what keeps a project from following TubeKit's updates: every folder under `Assets`, at any depth, or
+straight under `Packages` whose `package.json` names `com.retubed.tubekit` (folders whose names start with a dot or
+end with `~` are skipped, as Unity skips them), and a `com.retubed.tubekit` line in `Packages\manifest.json` that names
+another place than the package beside these tools: an old or moved folder, a git URL, a tarball, or a version. It says
+what it found, asks once, then moves the project with `unity-use`: the line first, then every copy and its `.meta` to
+the Recycle Bin. `--yes` skips the question.
+
+It refuses, changing nothing, a folder that is not a Unity project (no `Assets`, `Packages\manifest.json`, or
+`ProjectSettings`), a project Unity has open, and a copy whose scripts have other GUIDs than the package's (Unity gave it
+new ones when it met a second copy, and the project's items may name them). Unity keeps `Temp\UnityLockfile` open while
+the project is open, and Windows then refuses to open it for writing: a lock file a Unity that ended left behind opens,
+and does not stop it. A project for another Unity version than 6000.3.3f1 gets a note and goes on. A copy newer than
+the package beside these tools is named before the question, since the update would move the project back.
 
 ### A profile's steps from the command line
 

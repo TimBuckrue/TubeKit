@@ -119,7 +119,7 @@ namespace TubeKit
     {
         readonly List<SettingsRow> rows = new List<SettingsRow>();
 
-        internal SettingsPage(TubeMod mod, string requestedKey, string key, string title, int order, bool onWristMenu = true)
+        internal SettingsPage(TubeMod mod, string requestedKey, string key, string title, int order, bool onWristMenu = true, bool onConfiguR = true)
         {
             Mod = mod;
             RequestedKey = requestedKey;
@@ -127,6 +127,7 @@ namespace TubeKit
             Title = title;
             Order = order;
             OnWristMenu = onWristMenu;
+            OnConfiguR = onConfiguR;
             Seq = SettingsHub.NextSeq();
             var f = TubeFeatures.Settings;
             if (mod.Status.State == FeatureState.Off) Status = new Feature("settings page " + title, FeatureState.Off, mod.Status.Reason);
@@ -158,9 +159,15 @@ namespace TubeKit
         public int Order { get; }
 
         /// <summary>
-        /// True when the page is also listed on the wrist menu's MODS tab (<see cref="SettingsPageOptions.OnWristMenu"/>).
+        /// True when the page is also listed on the wrist menu's RETUBED tab (<see cref="SettingsPageOptions.OnWristMenu"/>).
         /// </summary>
         public bool OnWristMenu { get; }
+
+        /// <summary>
+        /// True when the page asked to be a tab in ConfiguR (<see cref="SettingsPageOptions.OnConfiguR"/>). A page that
+        /// asked not to be still shows there while the wrist cannot show it.
+        /// </summary>
+        public bool OnConfiguR { get; }
 
         /// <summary>
         /// How many wrist menus show the page now (one per wrist menu that opened in this scene). Read it on the main
@@ -569,6 +576,24 @@ namespace TubeKit
             if (h == null) return;
             foreach (Action<SettingsRow> d in h.GetInvocationList())
                 Safe.Run(Page.Mod.Log, $"a Changed handler of the settings row \"{Label}\"", () => d(this));
+        }
+
+        /// <summary>
+        /// TubeKit's own pages only: when set, the row is drawn only while this returns true, read on every refresh. An
+        /// exception counts as shown. Not public: a mod's rows always show
+        /// </summary>
+        internal Func<bool> ShownWhen;
+
+        /// <summary>in ConfiguR: ShownWhen says yes, or it is not set, or this game build cannot hide a row there</summary>
+        internal bool IsShownNow() => !ConfiguRMenus.ShownWhenWorks || ShownWhenSays();
+
+        /// <summary>on the wrist, which hides rows itself: ShownWhen says yes, or it is not set</summary>
+        internal bool ShownWhenSays()
+        {
+            var when = ShownWhen;
+            if (when == null) return true;
+            try { return when(); }
+            catch (Exception) { return true; }
         }
 
         /// <summary>Enabled, allowed in this place, and EnabledWhen says yes</summary>

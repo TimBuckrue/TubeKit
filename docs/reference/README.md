@@ -8,7 +8,7 @@ Every public type and member of TubeKit, with its signature and doc comment. One
 | --- | --- |
 | [Core](core.md) | The mod's identity, log, folders, lifecycle events, features, and patch helpers. |
 | [Settings](settings.md) | Pages and rows in the game's ConfiguR app, bound to BepInEx config entries. |
-| [Wrist menu](wristmenu.md) | The MODS tab on the wrist menu: the mods' settings pages and buttons, mid-run. |
+| [Wrist menu](wristmenu.md) | The RETUBED tab on the wrist menu: the mods' settings pages and buttons, mid-run. |
 | [Vendo](vendo.md) | Items, folders, and pictures in the VendO. |
 | [Levels](levels.md) | Sandbox levels in the Hub's panel, built at run time on a game scene. |
 | [Campaigns](campaigns.md) | Custom Facility campaigns on the Hub's Facility panel, after the game's own. |
@@ -106,7 +106,7 @@ Every public type and member of TubeKit, with its signature and doc comment. One
 | [`ModSounds`](sounds.md#modsounds) | Sounds | The game's sounds replaced by sound files of the mod's own. Reach it as `mod.Sounds`. |
 | [`ModTasks`](tasks.md#modtasks) | Tasks | Long work in the background with progress the player can follow: first-start conversions, anything slow. Reach it as `mod.Tasks`. |
 | [`ModVendo`](vendo.md#modvendo) | Vendo | A mod's items and folders in the VendO, the game's item spawner, and its buttons on the VendO's main page. Reach it as `mod.Vendo`. |
-| [`ModWristMenu`](wristmenu.md#modwristmenu) | Wrist menu | A mod's buttons on the wrist menu's MODS tab. Reach it as `mod.WristMenu`. |
+| [`ModWristMenu`](wristmenu.md#modwristmenu) | Wrist menu | A mod's buttons on the wrist menu's RETUBED tab. Reach it as `mod.WristMenu`. |
 | [`MountTypes`](items.md#mounttypes) | Items | The game's mount type IDs. |
 | [`PackageFirearm`](items.md#packagefirearm) | Items | A gun's values as its package gives them (docs\ITEM_PACKAGE.md, "A gun on a template"). A list the package leaves out is empty: the template's holds. Read only. |
 | [`PackageGloves`](items.md#packagegloves) | Items | A glove's skin as its package gives it (docs\ITEM_PACKAGE.md, "Gloves"). A map or value the package leaves out is null: the template's holds. Read only. |
@@ -168,8 +168,8 @@ Every public type and member of TubeKit, with its signature and doc comment. One
 | [`VendoSpawnRequest`](vendo.md#vendospawnrequest) | Vendo | The VendO asks for one item. Given to [`VendoItemDefinition.Spawn`](vendo.md#vendoitemdefinitionspawn). |
 | [`Versions`](core.md#versions) | Core | Compares version strings such as "0.2.14" and "1.0.0-beta.1". |
 | [`WeightedId`](campaigns.md#weightedid) | Campaigns | An item, encounter, or Sosig profile by name, with a weight. |
-| [`WristButton`](wristmenu.md#wristbutton) | Wrist menu | A button the mod added to the wrist menu's MODS tab. |
+| [`WristButton`](wristmenu.md#wristbutton) | Wrist menu | A button the mod added to the wrist menu's RETUBED tab. |
 | [`WristButtonAction`](wristmenu.md#wristbuttonaction) | Wrist menu | What a wrist menu button does when it is pressed. Make one with the methods below. |
-| [`WristButtonDefinition`](wristmenu.md#wristbuttondefinition) | Wrist menu | A mod's button on the wrist menu's MODS tab. Fill it in and pass it to [`ModWristMenu.AddButton`](wristmenu.md#modwristmenuaddbutton). |
+| [`WristButtonDefinition`](wristmenu.md#wristbuttondefinition) | Wrist menu | A mod's button on the wrist menu's RETUBED tab. Fill it in and pass it to [`ModWristMenu.AddButton`](wristmenu.md#modwristmenuaddbutton). |
 | [`WristButtonPlaces`](wristmenu.md#wristbuttonplaces) | Wrist menu | Where a wrist menu button shows. A button can name several places at once. |
 | [`WristButtonPress`](wristmenu.md#wristbuttonpress) | Wrist menu | One press of a mod's wrist button. Given to [`WristButtonAction.Run`](wristmenu.md#wristbuttonactionrun) and [`WristButton.Pressed`](wristmenu.md#wristbuttonpressed). |

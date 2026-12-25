@@ -1,4 +1,4 @@
-// Every touch of the game's wrist menu: TubeKit's MODS tab and page in each wrist menu (one WristMenuStateHandler), the
+// Every touch of the game's wrist menu: TubeKit's RETUBED tab and page in each wrist menu (one WristMenuStateHandler), the
 // list of the mods' buttons and settings pages on it, and each settings page's rows. The Settings module's SettingsBook
 // decides which pages and rows are built in which wrist menu (late ones, mods turned off, failures), through this
 // IMenuOps, as it does for the VendO's ConfiguR app.
@@ -70,7 +70,7 @@ namespace TubeKit.Backend
             internal GameObject Tab;
             internal string TabLeftOut;          // why the tab is not there, or null
             internal RectTransform GameRow;      // the game's tab row (never changed by TubeKit)
-            internal RectTransform Row;          // TubeKit's own holder beside it, that holds the MODS tab
+            internal RectTransform Row;          // TubeKit's own holder beside it, that holds the RETUBED tab
             internal string Band;                // the side of the game's row: "right" or "left"
             internal bool Pending;               // the game's row is not laid out yet: placed when it is
             internal string RowSignature;        // the game's tabs as measured at the last placing
@@ -152,7 +152,7 @@ namespace TubeKit.Backend
             try { if (__instance != null && ScreenOf(__instance) == null) Attach(__instance, false); }
             catch (Exception e)
             {
-                KitLog.WarningOnce("wrist-start", "TubeKit could not add the MODS tab to a wrist menu: " + e.GetType().Name + ": " + e.Message);
+                KitLog.WarningOnce("wrist-start", "TubeKit could not add the RETUBED tab to a wrist menu: " + e.GetType().Name + ": " + e.Message);
                 KitLog.Debug(e.ToString());
             }
         }
@@ -166,7 +166,7 @@ namespace TubeKit.Backend
         internal static void LatePass(bool includeOff)
         {
             if (!TubeFeatures.WristMenu.IsAvailable) return;
-            Safe.Run(null, "adding the MODS tab to the wrist menus already up", () =>
+            Safe.Run(null, "adding the RETUBED tab to the wrist menus already up", () =>
             {
                 foreach (var h in UnityEngine.Object.FindObjectsByType<Handler>(includeOff ? FindObjectsInactive.Include : FindObjectsInactive.Exclude, FindObjectsSortMode.None))
                     if (h != null && h.gameObject.scene.IsValid() && (includeOff || h.isActiveAndEnabled) && ScreenOf(h) == null) Attach(h, true);
@@ -325,6 +325,35 @@ namespace TubeKit.Backend
             return rb;
         }
 
+        /// <summary>
+        /// TubeKit's own tab label on one line: the tab is as wide as one of the game's tabs, and RETUBED is longer than
+        /// their texts. No wrapping, sized down only as far as needed and never below TabFit's floor, cut with an ellipsis
+        /// below that. Only TubeKit's copy: the game's tabs are never touched
+        /// </summary>
+        static void FitOwnLabel(GameObject tab)
+        {
+            var t = tab.GetComponentInChildren<TMP_Text>(true);
+            if (t == null) return;
+            float size = TabFit.BaseSize(t.enableAutoSizing, t.fontSize, t.fontSizeMax);
+            t.textWrappingMode = TextWrappingModes.NoWrap;
+            t.enableAutoSizing = true;
+            t.fontSizeMax = size;
+            t.fontSizeMin = TabFit.Floor(size);
+            t.overflowMode = TextOverflowModes.Ellipsis;
+        }
+
+        /// <summary>for the log: the tab label's size as drawn, its own size, and its width against the room it has</summary>
+        static string OwnLabelReport(Screen s)
+        {
+            var t = s.Tab != null ? s.Tab.GetComponentInChildren<TMP_Text>(true) : null;
+            if (t == null) return "tab label not found";
+            try { t.ForceMeshUpdate(); } catch (Exception) { }
+            return string.Format(System.Globalization.CultureInfo.InvariantCulture,
+                "tab label '{0}' at size {1:F2} of {2:F2} (floor {3:F2}), {4} line(s), text {5:F1} wide in {6:F1}{7}",
+                t.text, t.fontSize, t.fontSizeMax, t.fontSizeMin, t.textInfo != null ? t.textInfo.lineCount : 0,
+                t.textBounds.size.x, t.rectTransform.rect.width, t.isTextOverflowing ? ", cut" : "");
+        }
+
         internal static void SetText(GameObject g, string text)
         {
             var t = g.GetComponentInChildren<TMP_Text>(true);
@@ -437,7 +466,7 @@ namespace TubeKit.Backend
                 : buttonTemplate == null ? "no button of the game's own on its Game page" : ctrl == null ? "no linked item page" : null;
             if (missing != null)
             {
-                KitLog.WarningOnce("wrist-missing:" + missing, $"TubeKit adds no MODS tab to the wrist menu at {PathOf(h.transform)}: it has {missing}.");
+                KitLog.WarningOnce("wrist-missing:" + missing, $"TubeKit adds no RETUBED tab to the wrist menu at {PathOf(h.transform)}: it has {missing}.");
                 return null;
             }
             var s = new Screen
@@ -490,6 +519,7 @@ namespace TubeKit.Backend
                 foreach (var c in copy.GetComponentsInChildren<Component>(true))
                     if (IsLocalization(c)) UnityEngine.Object.DestroyImmediate(c);
                 SetText(copy, WristMenuRules.TabText);
+                FitOwnLabel(copy);
                 // never a child of the game's row: a row of TubeKit's own beside it (PlaceTab puts both in place)
                 s.GameRow = tabTemplate.transform.parent as RectTransform;
                 s.Row = NewRect(WristMenuRules.RowName, s.GameRow.parent);
@@ -514,7 +544,7 @@ namespace TubeKit.Backend
             AddBacking(s);
             PlaceTab(s, true);
             if (late && (int)h.CurrentState != s.State) s.Page.Hide(false);
-            KitLog.Detail($"wrist menu: {PathOf(h.transform)} has the MODS tab (state {s.State}{(late ? ", built late" : "")}). {s.Measured}");
+            KitLog.Detail($"wrist menu: {PathOf(h.transform)} has the RETUBED tab (state {s.State}{(late ? ", built late" : "")}). {s.Measured}");
             SettingsHub.WristBook?.MenuOpened(h);
             Relayout(s);
             return s;
@@ -614,7 +644,7 @@ namespace TubeKit.Backend
                 // not "no room": the row has no sizes yet. The keeper places the tab once it has
                 s.Pending = true;
                 if (s.Tab.activeSelf) s.Tab.SetActive(false);
-                KitLog.Detail($"wrist menu: the game's tab row {s.GameRow.name} is not laid out yet ({gameBoxes.Count} tab(s)); the MODS tab waits for it");
+                KitLog.Detail($"wrist menu: the game's tab row {s.GameRow.name} is not laid out yet ({gameBoxes.Count} tab(s)); the RETUBED tab waits for it");
                 if (first) s.Measured = $"game tab row {s.GameRow.name} {row} not laid out yet at the build";
                 return;
             }
@@ -636,7 +666,7 @@ namespace TubeKit.Backend
             var obstacles = Obstacles(s, space, names);
             var sb = new StringBuilder();
             sb.Append($"game tab row {s.GameRow.name} {row} ({(group != null ? "layout group " + group.GetType().Name : "no layout group")}, {gameTabs} game tab(s), " +
-                      $"spacing {gap:F1}), menu {menu.X:F1} to {menu.X + menu.W:F1}, MODS {w:F1} x {h:F1} at y {y:F1}, {obstacles.Count} obstacle(s) near it:");
+                      $"spacing {gap:F1}), menu {menu.X:F1} to {menu.X + menu.W:F1}, RETUBED {w:F1} x {h:F1} at y {y:F1}, {obstacles.Count} obstacle(s) near it:");
             for (int i = 0; i < obstacles.Count; i++)
                 if (obstacles[i].Y < y + h + 2f && obstacles[i].Y + obstacles[i].H > y - 2f) sb.Append($" [{names[i]} {obstacles[i]}]");
             if (TabRow.Find(row, w, h, y, gap, menu.X, menu.X + menu.W, obstacles, out var slot, out string side, out string why))
@@ -655,19 +685,20 @@ namespace TubeKit.Backend
                 own.localScale = Vector3.one;
                 s.Band = side;
                 s.TabLeftOut = null;
-                sb.Append($", MODS to the {side} of the row at {slot}");
+                sb.Append($", RETUBED to the {side} of the row at {slot}");
             }
             else
             {
                 s.TabLeftOut = why;
                 s.Tab.SetActive(false);
                 sb.Append(", no room: " + why);
-                KitLog.Warning("TubeKit leaves the MODS tab out of a wrist menu: " + why + ". Mod settings stay on the VendO and the Mods page.");
-                TubeFeatures.WristMenu.SetUnavailable("the wrist menu has no free place for the MODS tab");
+                KitLog.Warning("TubeKit leaves the RETUBED tab out of a wrist menu: " + why + ". Mod settings stay on the VendO and the Mods page.");
+                TubeFeatures.WristMenu.SetUnavailable("the wrist menu has no free place for the RETUBED tab");
             }
+            sb.Append(", ").Append(OwnLabelReport(s));
             sb.Append($", button template {PathOf(s.ButtonTemplate.transform)}");
             if (first || wasPending) s.Measured = sb.ToString();
-            if (!first) KitLog.Info("wrist menu: TubeKit placed its MODS tab again (the row was laid out, its tabs changed, or something came to sit on it). " + sb);
+            if (!first) KitLog.Info("wrist menu: TubeKit placed its RETUBED tab again (the row was laid out, its tabs changed, or something came to sit on it). " + sb);
             if (wasPending) Relayout(s);
         }
 
@@ -826,12 +857,20 @@ namespace TubeKit.Backend
         static void ShowRows(Screen s, View v)
         {
             var heights = new List<float>();
-            foreach (var r in v.Rows) heights.Add(r != null ? ((RectTransform)r.transform).rect.height : 0f);
-            var starts = WristMenuRules.RowScreens(heights, RowRoom(s, v), 4f);
+            var shown = new List<bool>();
+            foreach (var r in v.Rows)
+            {
+                heights.Add(r != null ? ((RectTransform)r.transform).rect.height : 0f);
+                // a row of TubeKit's own pages shown only sometimes (SettingsRow.ShownWhen) takes no room while hidden
+                bool on = r != null && (r.Row == null || r.Row.ShownWhenSays());
+                shown.Add(on);
+                if (r != null) r.ShownNow = on;
+            }
+            var starts = WristMenuRules.RowScreens(heights, shown, RowRoom(s, v), 4f);
             v.Screen = System.Math.Max(0, System.Math.Min(v.Screen, starts.Count - 1));
             int from = starts[v.Screen], to = v.Screen + 1 < starts.Count ? starts[v.Screen + 1] : v.Rows.Count;
             for (int i = 0; i < v.Rows.Count; i++)
-                if (v.Rows[i] != null) v.Rows[i].gameObject.SetActive(i >= from && i < to);
+                if (v.Rows[i] != null) v.Rows[i].gameObject.SetActive(shown[i] && i >= from && i < to);
             v.Controls.SetAsLastSibling();
             bool paged = starts.Count > 1;
             v.PrevButton.gameObject.SetActive(paged);
@@ -856,7 +895,7 @@ namespace TubeKit.Backend
         [MethodImpl(MethodImplOptions.NoInlining)]
         static object AddView(Handler h, SettingsPage page)
         {
-            var s = ScreenOf(h) ?? throw new InvalidOperationException("the wrist menu has no MODS page");
+            var s = ScreenOf(h) ?? throw new InvalidOperationException("the wrist menu has no RETUBED page");
             var v = new View { Page = page };
             var root = NewRect("TubeKit_Settings " + page.Key, s.Content);
             Stretch(root, 0f);
@@ -887,7 +926,7 @@ namespace TubeKit.Backend
         [MethodImpl(MethodImplOptions.NoInlining)]
         static object AddRowTo(Handler h, SettingsPage page, SettingsRow row)
         {
-            var s = ScreenOf(h) ?? throw new InvalidOperationException("the wrist menu has no MODS page");
+            var s = ScreenOf(h) ?? throw new InvalidOperationException("the wrist menu has no RETUBED page");
             if (!s.Views.TryGetValue(page, out var v)) throw new InvalidOperationException("the page has no screen on the wrist menu");
             var kind = WristMenuRules.FieldOf((int)row.Look);
             GameObject go;
@@ -960,7 +999,15 @@ namespace TubeKit.Backend
 
         public void Refresh(MonoBehaviour menu, SettingsRow row, object widget)
         {
-            if (widget is TubeKitWristRow w && w != null) w.Refresh();
+            if (!(widget is TubeKitWristRow w) || w == null) return;
+            w.Refresh();
+            // a row shown only sometimes that changed its mind: the page it is on is laid out again where it shows
+            if (row.ShownWhen != null && row.ShownWhenSays() != w.ShownNow)
+            {
+                w.ShownNow = !w.ShownNow;
+                var s = ScreenOf(menu);
+                if (s != null && s.Current != null && s.Current.Rows.Contains(w)) ShowRows(s, s.Current);
+            }
         }
 
         public void Settle(MonoBehaviour menu, bool late)
@@ -1060,7 +1107,7 @@ namespace TubeKit.Backend
     }
 
     /// <summary>
-    /// on TubeKit's holder beside the game's tab row: places the MODS tab, and only it, once the row is laid out, again
+    /// on TubeKit's holder beside the game's tab row: places the RETUBED tab, and only it, once the row is laid out, again
     /// when the game's tabs measure differently, and when something comes to sit on it
     /// </summary>
     internal sealed class TubeKitWristTabKeeper : MonoBehaviour
@@ -1082,7 +1129,7 @@ namespace TubeKit.Backend
                 if (Screen.Pending || WristMenus.Signature(Screen) != Screen.RowSignature || WristMenus.Overlapped(Screen))
                     WristMenus.PlaceTab(Screen, false);
             }
-            catch (Exception e) { KitLog.WarningOnce("wrist-keep", "TubeKit could not keep its MODS tab in place beside the game's tabs: " + e.Message); }
+            catch (Exception e) { KitLog.WarningOnce("wrist-keep", "TubeKit could not keep its RETUBED tab in place beside the game's tabs: " + e.Message); }
         }
     }
 }

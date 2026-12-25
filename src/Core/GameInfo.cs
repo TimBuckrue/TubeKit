@@ -19,10 +19,10 @@ namespace TubeKit
         /// <summary>True when the game runs under RETUBED (its <c>app\release.json</c> was found).</summary>
         public bool IsRetubed { get; internal set; }
 
-        /// <summary>RETUBED's version, such as "0.2.20". Null when not under RETUBED.</summary>
+        /// <summary>RETUBED's version, such as "0.3.0". Null when not under RETUBED.</summary>
         public string RetubedVersion { get; internal set; }
 
-        /// <summary>The game build as RETUBED names it, such as "v200599". Null when unknown.</summary>
+        /// <summary>The game build as RETUBED names it, such as "v200609". Null when unknown.</summary>
         public string GameBuild { get; internal set; }
 
         /// <summary>True when <see cref="GameBuild"/> is the build this TubeKit was made for.</summary>

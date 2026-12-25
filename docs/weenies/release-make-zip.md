@@ -102,6 +102,10 @@ adds `TubeKit's package stopped with exit code 1. The output above says why.`
 
 [The build fails](fix-build-fails.md) has every message of the build and the zip.
 
+A mod with an item **In The Hub And Facility**: tell your players in the release notes to turn on **Mod Items in Hub
+and Facility** on the **TubeKit** page of the wrist menu's **RETUBED** tab and start the game again. Off, the item is in sandbox
+VendOs only.
+
 ## Next
 
 - [Share it on GitHub](release-github.md): put the zip where players find it.

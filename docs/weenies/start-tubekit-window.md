@@ -29,7 +29,7 @@ line always has **Refresh**.
 | Choose the RETUBED folder, the one with RETUBED.exe. | **Choose...** | No RETUBED folder is chosen yet. |
 | TubeKit is not installed in RETUBED. Install it on the Mods page. | none | Shown only when TubeKit's tools cannot run. The line says what is missing. This one asks you to install TubeKit, as [Turn mods on and install TubeKit](start-install-tubekit.md) says. |
 | Game content list: N items | **Refresh** | The IDs of the game's items, folders, and surfaces, read from your game. **Refresh** reads them again. |
-| Game content list: N items, from game build v200596. RETUBED now has v200599. | **Refresh** | The list was read from another game build than your RETUBED runs now, as after a game update. A yellow sign marks it. Press **Refresh**. |
+| Game content list: N items, from game build v200599. RETUBED now has v200609. | **Refresh** | The list was read from another game build than your RETUBED runs now, as after a game update. A yellow sign marks it. Press **Refresh**. |
 | No game content list. ID fields have no search lists. | **Refresh** | Read them, as [Make a Unity project for your mod](start-unity-project.md) does. You can also type IDs by hand. |
 
 Right-click any line of the checklist for **Choose RETUBED Folder...** and **Refresh Game Content List**.

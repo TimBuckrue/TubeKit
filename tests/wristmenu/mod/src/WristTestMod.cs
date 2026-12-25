@@ -1,10 +1,10 @@
 // TubeKit's in-game test of the wrist menu module: two small mods in one DLL. The first has settings pages (one with a
-// row of every kind, a row locked in Facility runs, and a row that throws; five more to make the MODS list page; one kept
+// row of every kind, a row locked in Facility runs, and a row that throws; five more to make the RETUBED list page; one kept
 // off the wrist) and wrist buttons (shown everywhere, sandbox only, one that throws, one that opens a page). The second
 // has one page of its own, so the list holds two mods' pages, and is turned off at the end.
 //
 // Suites (tubekit.json lists them; test-kit stages the neighbor test mod of ..\neighbor with them):
-//   wristmenu                the MODS tab, its pages, its buttons, the lock, the opt-out, paging, a throwing row
+//   wristmenu                the RETUBED tab, its pages, its buttons, the lock, the opt-out, paging, a throwing row
 //   wrist-neighbors-<v>      TubeKit's tab beside another mod's tab and Game page button, for each variant v of the
 //                            neighbor (first, last, late, long, absent), in the Hub, the Indoor Range, and the Hub again
 //

@@ -1,13 +1,13 @@
 // The wrist menu's rules that need neither Unity, BepInEx, nor the game: the state value TubeKit's page takes, the pages
-// of the MODS list, the screens of a settings page's rows, where the MODS tab goes in the tab row, the places a button
+// of the RETUBED list, the screens of a settings page's rows, where the RETUBED tab goes in the tab row, the places a button
 // shows in, and how a settings row maps onto the wrist's own fields. tests\wristmenu\ compiles this file on plain .NET
 // and runs it, so keep it free of every other reference (System only, C# 9).
 //
 // The rules:
 //   - TubeKit's page takes a state value no one else has: never one of the game's four, never a small number another
 //     mod may use (another mod's tab uses 57), the first free one from 0x54420000 ("TB") upward, per handler;
-//   - the MODS list shows five entries a screen, the mods' own buttons first, then the settings pages;
-//   - the MODS tab never joins the game's tab row (a layout group: a fourth child squeezes the game's tabs). It goes
+//   - the RETUBED list shows five entries a screen, the mods' own buttons first, then the settings pages;
+//   - the RETUBED tab never joins the game's tab row (a layout group: a fourth child squeezes the game's tabs). It goes
 //     beside the row, at its height: the first free slot to the right, then to the left, within the menu. No free slot
 //     adds no tab, with one line in the log. The choice is one function, TabRow.Find;
 //   - TubeKit moves only its own tab: when something comes to overlap it, its own takes the next free slot.
@@ -40,11 +40,11 @@ namespace TubeKit.Backend
         /// <summary>the game's Scene state, whose tab and page are the templates</summary>
         internal const int SceneState = 2;
 
-        /// <summary>entries a screen of the MODS list (by design)</summary>
+        /// <summary>entries a screen of the RETUBED list (by design)</summary>
         internal const int PerScreen = 5;
 
-        /// <summary>the MODS tab's text</summary>
-        internal const string TabText = "MODS";
+        /// <summary>the RETUBED tab's text</summary>
+        internal const string TabText = "RETUBED";
 
         /// <summary>the widest counter the list's slot is made for</summary>
         internal const string WidestCounter = "10/10";
@@ -146,6 +146,22 @@ namespace TubeKit.Backend
             return starts;
         }
 
+        /// <summary>
+        /// the same with rows hidden for now (a row of TubeKit's own pages shown only sometimes): a hidden row takes no room
+        /// and starts no screen. Each start is the index of a row that shows. No row shows: one screen at 0
+        /// </summary>
+        internal static List<int> RowScreens(IList<float> heights, IList<bool> shown, float room, float spacing)
+        {
+            var at = new List<int>();
+            var hs = new List<float>();
+            for (int i = 0; i < (heights?.Count ?? 0); i++)
+                if (shown == null || i >= shown.Count || shown[i]) { at.Add(i); hs.Add(heights[i]); }
+            var starts = RowScreens(hs, room, spacing);
+            if (at.Count == 0) return starts;
+            for (int i = 0; i < starts.Count; i++) starts[i] = at[starts[i]];
+            return starts;
+        }
+
         /// <summary>the screen of a row given the screens' first rows</summary>
         internal static int RowScreenOf(IList<int> starts, int row)
         {
@@ -170,7 +186,7 @@ namespace TubeKit.Backend
         /// <summary>a step row's index kept within 0..count</summary>
         internal static int ClampIndex(int index, int count) => index < 0 ? 0 : index > count ? Math.Max(0, count) : index;
 
-        /// <summary>whether the MODS tab shows: something is on its list</summary>
+        /// <summary>whether the RETUBED tab shows: something is on its list</summary>
         internal static bool TabShows(int pagesShown, int buttonsShown) => pagesShown + buttonsShown > 0;
 
         /// <summary>null when a button definition can show, else why not</summary>
@@ -218,7 +234,7 @@ namespace TubeKit.Backend
     }
 
     /// <summary>
-    /// where the MODS tab goes: beside the game's tab row, at the row's own height and a game tab's size, never inside it
+    /// where the RETUBED tab goes: beside the game's tab row, at the row's own height and a game tab's size, never inside it
     /// (the row is a layout group just wide enough for its three tabs, and a fourth child squeezed them and wrapped
     /// "Work" in the first run). This is the one place to change it
     /// </summary>

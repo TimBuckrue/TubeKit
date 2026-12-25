@@ -5,7 +5,8 @@
 //   - the spawn that waits for a signal is not there until SpawnStarter starts it, then once, and a second start does
 //     nothing
 //   - after a reload of the level from inside it, and after a visit from the Hub, each placed item is there once
-//   - a vault scene saved and restored in the level: the game's target is in the save once and there once after the
+//   - a vault scene saved and restored in the level (the game's own scene save throws in v200609, which one check states,
+//     and the scene is then saved compound by compound with its roots): the game's target is in the save once and there once after the
 //     restore. The mod's crate is in the save only when TubeKit's Saves backend says vault scenes keep it (the vault part
 //     on), else not, and either way it is there once after the restore: kept, or placed again by the level
 //   - back in the Hub, nothing of the level's items is left
@@ -177,10 +178,13 @@ namespace TubeKitLevelsTest
                 }
 
                 run.Stage("a vault scene saved and restored", 200f);
-                SavedSceneState state = null;
-                try { state = ObjectSerialization.SaveSceneState(); }
-                catch (Exception e) { run.Log("saving the scene failed: " + e.GetType().Name + ": " + e.Message); }
-                run.Check("the vault scene was saved", state != null, "");
+                // the game's own scene save throws in v200609: the scene's compounds saved with their roots then
+                SavedSceneState state = SceneSaves.Game(out string thrown, out int saveable);
+                SceneSaves.Throws(run, thrown, state, saveable);
+                if (state == null)
+                    try { state = SceneSaves.ByRoots(); }
+                    catch (Exception e) { run.Log("saving the scene failed: " + e.GetType().Name + ": " + e.Message); }
+                run.Check("the vault scene was saved", state != null && state.ObjectsInScene.Count > 0, state != null ? state.ObjectsInScene.Count + " group(s)" : "");
                 if (state != null)
                 {
                     int inSave = 0, cratesInSave = 0;

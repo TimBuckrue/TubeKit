@@ -40,6 +40,9 @@ namespace TubeKit.Backend
 
         internal static bool VaultOn => entry != null && entry.Value;
 
+        /// <summary>the config entry, for TubeKit's page in ConfiguR (SavesPage), or null when it could not be read</summary>
+        internal static ConfigEntry<bool> Entry => entry;
+
         /// <summary>from ItemsBoot at start: the vault part when the switch is on, one log line either way</summary>
         [MethodImpl(MethodImplOptions.NoInlining)]
         internal static void BootAtStart()

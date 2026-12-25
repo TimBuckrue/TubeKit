@@ -1,4 +1,4 @@
-// The mods' own buttons on the wrist menu's MODS tab: the registry, where each shows, the statuses, and the presses.
+// The mods' own buttons on the wrist menu's RETUBED tab: the registry, where each shows, the statuses, and the presses.
 // The wrist menus (WristMenus) make each button's entry, a copy of a game wrist button, when it first shows in a menu.
 // Every call into mod code runs in a guard: a press that throws is one line in the mod's log, and the next press works.
 using System;

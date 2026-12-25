@@ -116,13 +116,13 @@ The waits record a failed check when they run out of time ("the Hub came up with
 | [`Log`](#selftestrunlog) | A line in the mod's log and in the results text. |
 | [`OpenSettings`](#selftestrunopensettings) | Opens one of the mod's settings pages in the Hub's ConfiguR app, as the player does on the VendO, and records the check "the settings page <title> is shown". Call it in the Hub. |
 | [`OpenWristMenu`](#selftestrunopenwristmenu) | Holds the scene's wrist menu open on the desktop, at full scale 0.45 m in front of the head camera and facing it, and records the check "the wrist menu is open". The hold skips the game's own wrist menu logic for that menu until the next [`SelfTestRun.Stage`](#selftestrunstage), [`SelfTestRun.CloseWristMenu`](#selftestrunclosewristmenu), or the suite's end. The players' build has no hold: the check then fails with the reason. |
-| [`OpenWristSettings`](#selftestrunopenwristsettings) | Opens one of the mods' settings pages on the wrist menu as the player does (the MODS tab, Next or Previous to its entry, the entry), holding the menu open first, and records the check "the settings page <title> is shown on the wrist". |
+| [`OpenWristSettings`](#selftestrunopenwristsettings) | Opens one of the mods' settings pages on the wrist menu as the player does (the RETUBED tab, Next or Previous to its entry, the entry), holding the menu open first, and records the check "the settings page <title> is shown on the wrist". |
 | [`Picture`](#selftestrunpicture) | Draws a picture from a point toward another and saves it as `<suite>_<name>.png` in the output folder: 1600 x 900, with the head camera's layers, background color, and post-processing, so a level's sky is the level's own. Its mean brightness is in [`SelfTestRun.LastPictureBrightness`](#selftestrunlastpicturebrightness). |
 | [`PixelsIn`](#selftestrunpixelsin) | Counts the pixels of the last picture inside a UI element's rect as the picture's camera saw it, so a check can tell that something is really drawn there (a component check passes while nothing is drawn). One log line gives the count and the area on the picture. |
 | [`PressSetting`](#selftestrunpresssetting) | Presses a settings row's widget as the player does: a button's click, a toggle's other side. A row that looks dimmed is not touched. Records no check. Open the page first with [`SelfTestRun.OpenSettings`](#selftestrunopensettings). |
 | [`PressVendoButton`](#selftestrunpressvendobutton) | Presses one of the mod's buttons on the main page of the scene's VendO, as the player does, and records the check "the VendO button <name> did what it says". The VendO is switched on when it is off and goes to its main page, the page scrolls to the button, and the button's own click runs. The check passes when the press's code ran without an exception, or the VendO shows what the press opens: the settings page's tab in the ConfiguR app, the folder, or the item in the item spawner. [`VendoButtonPress.FromSelfTest`](vendo.md#vendobuttonpressfromselftest) is true for the press. |
-| [`PressWristButton`](#selftestrunpresswristbutton) | Presses one of the mod's wrist buttons as the player does (the MODS tab, its list, Next or Previous to the button) and records the check "the wrist button <name> did what it says": its code ran without an exception, or the settings page it opens is shown. [`WristButtonPress.FromSelfTest`](wristmenu.md#wristbuttonpressfromselftest) is true. |
-| [`PressWristControl`](#selftestrunpresswristcontrol) | Presses a control of the MODS page that is shown, by its text: a page's or a button's entry, "Back", "Previous", or "Next". A dimmed control is not pressed. Records no check. |
+| [`PressWristButton`](#selftestrunpresswristbutton) | Presses one of the mod's wrist buttons as the player does (the RETUBED tab, its list, Next or Previous to the button) and records the check "the wrist button <name> did what it says": its code ran without an exception, or the settings page it opens is shown. [`WristButtonPress.FromSelfTest`](wristmenu.md#wristbuttonpressfromselftest) is true. |
+| [`PressWristControl`](#selftestrunpresswristcontrol) | Presses a control of the RETUBED page that is shown, by its text: a page's or a button's entry, "Back", "Previous", or "Next". A dimmed control is not pressed. Records no check. |
 | [`PressWristSetting`](#selftestrunpresswristsetting) | Presses a settings row on the wrist menu as the player does: a button's click, a toggle's other side. A row that looks dimmed is not touched. Records no check. |
 | [`PressWristTab`](#selftestrunpresswristtab) | Presses a tab of the wrist menu by its text, any mod's tab included, as the player does. Records no check. |
 | [`ReturnToHub`](#selftestrunreturntohub) | Goes back to the Hub as the pause menu's first button does (or as the wrist menu does, in a level whose pause menu has no such button), and waits until it settled. Records the check "back in the Hub". |
@@ -140,12 +140,12 @@ The waits record a failed check when they run out of time ("the Hub came up with
 | [`WaitForHub`](#selftestrunwaitforhub) | Waits until the player is in the Hub and it settled. |
 | [`WaitGame`](#selftestrunwaitgame) | Waits a time in game seconds, at most `realLimit` real seconds (the game may be paused). |
 | [`WaitSettled`](#selftestrunwaitsettled) | Waits until a scene is loaded and settled: the player is there and no transition runs. |
-| [`WristListShown`](#selftestrunwristlistshown) | The texts of the MODS list's entries on the screen shown now, in order. Empty when the list is not shown. |
+| [`WristListShown`](#selftestrunwristlistshown) | The texts of the RETUBED list's entries on the screen shown now, in order. Empty when the list is not shown. |
 | [`WristMenuPicture`](#selftestrunwristmenupicture) | Draws a picture of the wrist menu held open ([`SelfTestRun.OpenWristMenu`](#selftestrunopenwristmenu)), from the head camera toward the menu, as [`SelfTestRun.Picture`](#selftestrunpicture) does. Then [`SelfTestRun.PixelsIn`](#selftestrunpixelsin) counts what is drawn in a UI element's rect. |
-| [`WristMenuReport`](#selftestrunwristmenureport) | What TubeKit measured of the scene's wrist menus, as plain lines for the log: each manager and handler and which is live, each tab with its state and place, the tab row (its layout, the step, the panel, where the MODS tab went or why not), and the Game page's groups with their buttons. |
+| [`WristMenuReport`](#selftestrunwristmenureport) | What TubeKit measured of the scene's wrist menus, as plain lines for the log: each manager and handler and which is live, each tab with its state and place, the tab row (its layout, the step, the panel, where the RETUBED tab went or why not), and the Game page's groups with their buttons. |
 | [`WristSettingDimmed`](#selftestrunwristsettingdimmed) | Whether a settings row's field looks dimmed on the wrist menu: faded, not interactable, and not taking the pointer. |
 | [`WristSettingShown`](#selftestrunwristsettingshown) | What a settings row's field shows now on the wrist menu, as the player reads it: the value's text, the reason of a locked row, a button's or label's text. Open the page first with [`SelfTestRun.OpenWristSettings`](#selftestrunopenwristsettings). |
-| [`WristTab`](#selftestrunwristtab) | The text on the wrist menu's current tab, such as "MODS", or null when there is none. |
+| [`WristTab`](#selftestrunwristtab) | The text on the wrist menu's current tab, such as "RETUBED", or null when there is none. |
 
 ### SelfTestRun.Arms
 
@@ -356,7 +356,7 @@ Holds the scene's wrist menu open on the desktop, at full scale 0.45 m in front 
 
 Parameters:
 
-- `seconds`: The longest wait in real seconds for the menu and its MODS tab.
+- `seconds`: The longest wait in real seconds for the menu and its RETUBED tab.
 
 ### SelfTestRun.OpenWristSettings
 
@@ -366,7 +366,7 @@ Method.
 public IEnumerator OpenWristSettings(SettingsPage page, float seconds = 30);
 ```
 
-Opens one of the mods' settings pages on the wrist menu as the player does (the MODS tab, Next or Previous to its entry, the entry), holding the menu open first, and records the check "the settings page <title> is shown on the wrist".
+Opens one of the mods' settings pages on the wrist menu as the player does (the RETUBED tab, Next or Previous to its entry, the entry), holding the menu open first, and records the check "the settings page <title> is shown on the wrist".
 
 Parameters:
 
@@ -411,7 +411,7 @@ Example:
 
 ```csharp
 yield return run.WristMenuPicture("tabs");
-run.Check("the MODS tab's text is drawn", run.PixelsIn(tabText) > 30);
+run.Check("the RETUBED tab's text is drawn", run.PixelsIn(tabText) > 30);
 ```
 
 ### SelfTestRun.PressSetting
@@ -460,7 +460,7 @@ Method.
 public IEnumerator PressWristButton(WristButton button, float seconds = 30);
 ```
 
-Presses one of the mod's wrist buttons as the player does (the MODS tab, its list, Next or Previous to the button) and records the check "the wrist button <name> did what it says": its code ran without an exception, or the settings page it opens is shown. [`WristButtonPress.FromSelfTest`](wristmenu.md#wristbuttonpressfromselftest) is true.
+Presses one of the mod's wrist buttons as the player does (the RETUBED tab, its list, Next or Previous to the button) and records the check "the wrist button <name> did what it says": its code ran without an exception, or the settings page it opens is shown. [`WristButtonPress.FromSelfTest`](wristmenu.md#wristbuttonpressfromselftest) is true.
 
 Parameters:
 
@@ -475,7 +475,7 @@ Method.
 public bool PressWristControl(string text);
 ```
 
-Presses a control of the MODS page that is shown, by its text: a page's or a button's entry, "Back", "Previous", or "Next". A dimmed control is not pressed. Records no check.
+Presses a control of the RETUBED page that is shown, by its text: a page's or a button's entry, "Back", "Previous", or "Next". A dimmed control is not pressed. Records no check.
 
 Parameters:
 
@@ -511,7 +511,7 @@ Presses a tab of the wrist menu by its text, any mod's tab included, as the play
 
 Parameters:
 
-- `name`: The tab's text, in any case, such as "MODS".
+- `name`: The tab's text, in any case, such as "RETUBED".
 
 Returns: True when pressed, false when the menu shows no such tab (one log line names the tabs).
 
@@ -752,7 +752,7 @@ Method.
 public IReadOnlyList<string> WristListShown();
 ```
 
-The texts of the MODS list's entries on the screen shown now, in order. Empty when the list is not shown.
+The texts of the RETUBED list's entries on the screen shown now, in order. Empty when the list is not shown.
 
 Returns: The texts.
 
@@ -778,7 +778,7 @@ Method.
 public string WristMenuReport();
 ```
 
-What TubeKit measured of the scene's wrist menus, as plain lines for the log: each manager and handler and which is live, each tab with its state and place, the tab row (its layout, the step, the panel, where the MODS tab went or why not), and the Game page's groups with their buttons.
+What TubeKit measured of the scene's wrist menus, as plain lines for the log: each manager and handler and which is live, each tab with its state and place, the tab row (its layout, the step, the panel, where the RETUBED tab went or why not), and the Game page's groups with their buttons.
 
 Returns: The lines.
 
@@ -822,7 +822,7 @@ Method.
 public string WristTab();
 ```
 
-The text on the wrist menu's current tab, such as "MODS", or null when there is none.
+The text on the wrist menu's current tab, such as "RETUBED", or null when there is none.
 
 Returns: The text, or null.
 

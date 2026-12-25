@@ -2,9 +2,9 @@
 
     python tests\\wristmenu\\test_wristmenu.py
 
-The rules of the module that need no game (the state value TubeKit's page takes, the MODS list's screens of five, the
+The rules of the module that need no game (the state value TubeKit's page takes, the RETUBED list's screens of five, the
 screens of a page's rows, the row to field mapping, the places and the Facility lock, the buttons' checks, and where the
-MODS tab goes in the tab row) are in src\\WristMenu\\Backend\\WristMenuRules.cs. This test compiles that file with
+RETUBED tab goes in the tab row) are in src\\WristMenu\\Backend\\WristMenuRules.cs. This test compiles that file with
 WristRulesTest.cs on RETUBED's own .NET and runs it.
 
 It needs a RETUBED folder that has been set up once, named in the environment:

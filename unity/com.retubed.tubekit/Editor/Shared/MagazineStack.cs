@@ -29,6 +29,13 @@
 // - The follower, when it moves by the stack: its rest pose plus its first round offset, carried along the stack by
 //   the last placed round's length (or the next one's, with By Last Round) plus its column offset, and turned by the
 //   bend about the top round. With nothing placed it stays at rest.
+// - The follower's rest pose is taken in its parent's frame, which is the magazine's own frame for a follower that is a
+//   direct child of the magazine. From v200609 the game reads followerInitialPose in the magazine's frame for a
+//   follower under any other object, and turns CalcRoundPoses' follower back into the parent's frame, so for such a
+//   follower the two builds differ and this rule follows the older one. No magazine of v200609 has such a follower:
+//   every follower is a direct child of the object its Magazine is on, and a package's magazine keeps its template's
+//   follower (magazine.follower only draws a node under it). Should a build add one, the rule must follow the running
+//   build for that case.
 //
 // A rotation is a quaternion [x, y, z, w] in Unity's order, a place is [x, y, z] in meters, in the magazine's frame.
 using System;

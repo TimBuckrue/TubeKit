@@ -1512,8 +1512,9 @@ attachment has no template to take a price from, so its `hub` part needs `price`
 `mustard`, and `metal`, and each one it leaves out is 0. The item needs its `vendo` part, since the VendO lists it
 from there.
 
-The `hub` part works only while the player's TubeKit keeps mod items in saves (`[Saves] ModItemsInVault = true` in
-`BepInEx\config\retubed.tubekit.cfg`). With that off the item stays sandbox only, a round, magazine, or gun costs
+The `hub` part works only while the player's TubeKit keeps mod items in saves (**Mod Items in Hub and Facility** on
+the **TubeKit** page of the wrist menu's **RETUBED** tab, or `[Saves] ModItemsInVault = true` in
+`BepInEx\config\retubed.tubekit.cfg`, from the next start of the game). With that off the item stays sandbox only, a round, magazine, or gun costs
 its template's price, a prop or an attachment has no price, and one line in the mod's log says why. Without the
 setting a player could pay for an item a restart takes away.
 

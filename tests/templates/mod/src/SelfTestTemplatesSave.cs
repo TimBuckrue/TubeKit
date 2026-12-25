@@ -19,6 +19,11 @@
 // All of them together are saved as a vault scene, and that is loaded back three times: the full form with the mod,
 // the full form as a game without the mod (its IDs taken out of the content tables: no exception, no empty round), and
 // the game's own file alone, read as the game reads it (no exception, no mod item).
+// Game build v200609's own scene save throws (Kit.GameSceneSave), and one check says so. While it does, the scene is
+// saved compound by compound with its roots (Kit.SceneByRoots), the game's file is checked as before, TubeKit's save
+// scope is checked closed after the throw, no TubeKit file is made for the scene (only the game's scene save leads to
+// one), and the scene loads from the game's file alone and without the mod's IDs. The load with the mod comes back
+// with the game's fix.
 // After the run, tests\saves\check_saves.py reads <output folder>\userdata. This file is left out of a release build.
 using System;
 using System.Collections;
@@ -191,8 +196,19 @@ namespace TubeKitTemplatesTest
 
             // ---- the scene, while every object is still in the level
             run.Stage("saving the scene", 120f);
+            string thrown;
+            int saveable;
+            SavedSceneState gameScene;
+            Call("SaveForms", "VaultIn");
+            try { gameScene = Kit.GameSceneSave(out thrown, out saveable); }
+            finally { Call("SaveForms", "VaultOut", new object[] { null }); }
+            Kit.SceneSaveThrows(run, thrown, gameScene, saveable);
+            bool byRoots = gameScene == null;
+            if (byRoots)
+                run.Check("TubeKit's save scope is closed after the game's scene save threw: no save under way, no vault save open",
+                          Scope("depth") == 0 && Scope("vault") == 0 && Scope("full") == 0, $"depth {Scope("depth")}, vault {Scope("vault")}, full pass {Scope("full")}");
             string sceneText = null, sceneBefore = null;
-            try { sceneText = SaveScene(out sceneBefore); }
+            try { sceneText = SaveScene(gameScene, out sceneBefore); }
             catch (Exception e) { run.Log("the scene save threw " + e.GetType().Name + ": " + e.Message); }
             if (sceneText != null) Write(run, "save_scene.json", sceneText);
             var sceneMods = ModIds(sceneText);
@@ -204,7 +220,11 @@ namespace TubeKitTemplatesTest
             int groups = JObject.Parse(sceneText)["ObjectsInScene"].Count();
             run.Check("save: the vault scene holds the level's objects (saved before the level was cleared)", groups > 0, groups + " group(s)");
             string sceneFull = Companion("Scenes", SceneName, out string sceneWhy);
-            run.Check("save: the vault scene's TubeKit file is there, matches, and names the mod", sceneFull != null && ModIds(sceneFull).Count > 0, sceneWhy ?? Holds(sceneFull));
+            if (byRoots)
+                run.Check("save: no TubeKit file for the vault scene, as only the game's own scene save leads to one", sceneFull == null && sceneWhy != null && sceneWhy.StartsWith("no file", StringComparison.Ordinal),
+                          sceneWhy ?? "there is one: " + Holds(sceneFull));
+            else
+                run.Check("save: the vault scene's TubeKit file is there, matches, and names the mod", sceneFull != null && ModIds(sceneFull).Count > 0, sceneWhy ?? Holds(sceneFull));
             if (sceneFull != null) Write(run, "save_scene.full.json", sceneFull);
 
             // ---- every part a mod item, through the vault page: the steps magazine, the pistol
@@ -239,7 +259,9 @@ namespace TubeKitTemplatesTest
                 "the pistol with TestMag33 and its 20 mod rounds");
 
             // ---- loading it back: the full form, the full form without the mod, the game's file alone
-            foreach (var pass in new[] { "with the mod", "without the mod's IDs", "from the game's file alone" })
+            var passes = byRoots ? new[] { "without the mod's IDs", "from the game's file alone" } : new[] { "with the mod", "without the mod's IDs", "from the game's file alone" };
+            if (byRoots) run.Log("templates-save: the scene is not loaded with the mod: the game's own scene save throws, so it has no full form");
+            foreach (var pass in passes)
             {
                 run.Stage("loading the scene " + pass, 180f);
                 run.ClearEverything();
@@ -360,21 +382,37 @@ namespace TubeKitTemplatesTest
             return ReadGame("Objects", name);
         }
 
-        static string SaveScene(out string before)
+        /// <summary>
+        /// the scene written to the vault: the game's own scene save when it gave one, else the scene's compounds saved with
+        /// their roots. before: the same save again with the full pass off
+        /// </summary>
+        static string SaveScene(SavedSceneState gameScene, out string before)
         {
             before = null;
+            bool byRoots = gameScene == null;
             Call("SaveForms", "VaultIn");
             try
             {
-                var state = ObjectSerialization.SaveSceneState();
+                var state = gameScene ?? Kit.SceneByRoots();
                 if (state == null) return null;
                 VaultSystem.SaveScene(state, SceneName);
             }
             finally { Call("SaveForms", "VaultOut", new object[] { null }); }
             Call("SaveForms", "SetOff", true);
-            try { var old = ObjectSerialization.SaveSceneState(); before = old != null ? JsonConvert.SerializeObject(old) : null; }
+            try
+            {
+                var old = byRoots ? Kit.SceneByRoots() : ObjectSerialization.SaveSceneState();
+                before = old != null ? JsonConvert.SerializeObject(old) : null;
+            }
             finally { Call("SaveForms", "SetOff", false); }
             return ReadGame("Scenes", SceneName);
+        }
+
+        /// <summary>one of TubeKit's save counters (SaveForms' depth, vault, full), or -1 when it is not found</summary>
+        static int Scope(string field)
+        {
+            var f = T("SaveForms").GetField(field, BindingFlags.Static | BindingFlags.NonPublic);
+            return f != null && f.GetValue(null) is int n ? n : -1;
         }
 
         static string ReadGame(string kind, string name)

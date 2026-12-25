@@ -170,9 +170,15 @@ namespace TubeKitLevelsTest
                 }
 
                 run.Stage("a vault scene saved and restored", 200f);
-                SavedSceneState state = null;
-                try { state = ObjectSerialization.SaveSceneState(); }
-                catch (Exception e) { run.Log("saving failed: " + e.GetType().Name + ": " + e.Message); }
+                // the game's own scene save throws in v200609: the scene's compounds saved with their roots then
+                SavedSceneState state = SceneSaves.Game(out string thrown, out int saveable);
+                SceneSaves.Throws(run, thrown, state, saveable);
+                // TubeKit keeps level enemies out of a scene save by its patch on the game's scene save: the same rule is put
+                // around the save by roots, so the check below still proves it
+                if (state == null)
+                    try { state = SceneSaves.ByRootsWithEnemyRule(out string why); if (why != null) run.Log(why); }
+                    catch (Exception e) { run.Log("saving failed: " + e.GetType().Name + ": " + e.Message); }
+                run.Check("the vault scene was saved", state != null && state.ObjectsInScene.Count > 0, state != null ? state.ObjectsInScene.Count + " group(s)" : "");
                 if (state != null)
                 {
                     int bodies = 0, objects = 0;

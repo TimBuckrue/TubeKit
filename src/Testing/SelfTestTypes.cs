@@ -554,7 +554,7 @@ namespace TubeKit
         /// <example>
         /// <code>
         /// yield return run.WristMenuPicture("tabs");
-        /// run.Check("the MODS tab's text is drawn", run.PixelsIn(tabText) > 30);
+        /// run.Check("the RETUBED tab's text is drawn", run.PixelsIn(tabText) > 30);
         /// </code>
         /// </example>
         public int PixelsIn(Component area, Func<Color32, bool> colorRule = null)
@@ -575,7 +575,7 @@ namespace TubeKit
         /// until the next <see cref="Stage"/>, <see cref="CloseWristMenu"/>, or the suite's end. The players' build has no
         /// hold: the check then fails with the reason.
         /// </summary>
-        /// <param name="seconds">The longest wait in real seconds for the menu and its MODS tab.</param>
+        /// <param name="seconds">The longest wait in real seconds for the menu and its RETUBED tab.</param>
         public IEnumerator OpenWristMenu(float seconds = 30f)
         {
             string why = "the wrist menu did not open in time";
@@ -588,7 +588,7 @@ namespace TubeKit
         /// <summary>Lets go of the wrist menu: the game's own wrist menu logic is back.</summary>
         public void CloseWristMenu() => SelfTestWrist.Release();
 
-        /// <summary>The text on the wrist menu's current tab, such as "MODS", or null when there is none.</summary>
+        /// <summary>The text on the wrist menu's current tab, such as "RETUBED", or null when there is none.</summary>
         /// <returns>The text, or null.</returns>
         public string WristTab()
         {
@@ -599,7 +599,7 @@ namespace TubeKit
         /// <summary>
         /// Presses a tab of the wrist menu by its text, any mod's tab included, as the player does. Records no check.
         /// </summary>
-        /// <param name="name">The tab's text, in any case, such as "MODS".</param>
+        /// <param name="name">The tab's text, in any case, such as "RETUBED".</param>
         /// <returns>True when pressed, false when the menu shows no such tab (one log line names the tabs).</returns>
         public bool PressWristTab(string name)
         {
@@ -611,7 +611,7 @@ namespace TubeKit
         }
 
         /// <summary>
-        /// Presses a control of the MODS page that is shown, by its text: a page's or a button's entry, "Back",
+        /// Presses a control of the RETUBED page that is shown, by its text: a page's or a button's entry, "Back",
         /// "Previous", or "Next". A dimmed control is not pressed. Records no check.
         /// </summary>
         /// <param name="text">The control's text.</param>
@@ -625,16 +625,16 @@ namespace TubeKit
             return why == null;
         }
 
-        /// <summary>The texts of the MODS list's entries on the screen shown now, in order. Empty when the list is not shown.</summary>
+        /// <summary>The texts of the RETUBED list's entries on the screen shown now, in order. Empty when the list is not shown.</summary>
         /// <returns>The texts.</returns>
         public IReadOnlyList<string> WristListShown()
         {
             try { return SelfTestWrist.ListShown(); }
-            catch (Exception e) { Log("reading the MODS list: " + e.GetType().Name + ": " + e.Message); return new string[0]; }
+            catch (Exception e) { Log("reading the RETUBED list: " + e.GetType().Name + ": " + e.Message); return new string[0]; }
         }
 
         /// <summary>
-        /// Opens one of the mods' settings pages on the wrist menu as the player does (the MODS tab, Next or Previous to
+        /// Opens one of the mods' settings pages on the wrist menu as the player does (the RETUBED tab, Next or Previous to
         /// its entry, the entry), holding the menu open first, and records the check "the settings page &lt;title&gt; is
         /// shown on the wrist".
         /// </summary>
@@ -711,7 +711,7 @@ namespace TubeKit
         }
 
         /// <summary>
-        /// Presses one of the mod's wrist buttons as the player does (the MODS tab, its list, Next or Previous to the
+        /// Presses one of the mod's wrist buttons as the player does (the RETUBED tab, its list, Next or Previous to the
         /// button) and records the check "the wrist button &lt;name&gt; did what it says": its code ran without an
         /// exception, or the settings page it opens is shown. <see cref="WristButtonPress.FromSelfTest"/> is true.
         /// </summary>
@@ -745,7 +745,7 @@ namespace TubeKit
 
         /// <summary>
         /// What TubeKit measured of the scene's wrist menus, as plain lines for the log: each manager and handler and which
-        /// is live, each tab with its state and place, the tab row (its layout, the step, the panel, where the MODS tab
+        /// is live, each tab with its state and place, the tab row (its layout, the step, the panel, where the RETUBED tab
         /// went or why not), and the Game page's groups with their buttons.
         /// </summary>
         /// <returns>The lines.</returns>

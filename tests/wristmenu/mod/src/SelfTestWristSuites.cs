@@ -146,19 +146,19 @@ namespace TubeKitWristTest
         internal static IEnumerator GameTabsUntouched(SelfTestRun run, WristMenuStateHandler h, string where, bool othersInRow)
         {
             var ours = Ours(h).FirstOrDefault();
-            if (!run.Check(where + ": the MODS tab is there", ours != null)) yield break;
+            if (!run.Check(where + ": the RETUBED tab is there", ours != null)) yield break;
             var with = GameTabState(h);
             ours.gameObject.SetActive(false);
             yield return null;
             var without = GameTabState(h);
             ours.gameObject.SetActive(true);
             yield return null;
-            run.Check(where + ": the game's tabs keep their rects and lines with the MODS tab", with.SequenceEqual(without) && with.Count == 3,
+            run.Check(where + ": the game's tabs keep their rects and lines with the RETUBED tab", with.SequenceEqual(without) && with.Count == 3,
                 $"with: {string.Join(", ", with)}; without: {string.Join(", ", without)}");
             var lines = GameTabs(h).Select(b => Label(b) + " " + Lines(TextOf(b))).ToList();
             if (othersInRow) run.Log(where + ": another mod's tab is in the game's row: " + string.Join(", ", lines));
             else run.Check(where + ": each game tab's text is on one line", GameTabs(h).All(b => Lines(TextOf(b)) == 1), string.Join(", ", lines));
-            run.Check(where + ": the MODS tab is beside the game's row, at its tabs' height, within the menu, on no other tab", BesideRow(h, out string detail), detail);
+            run.Check(where + ": the RETUBED tab is beside the game's row, at its tabs' height, within the menu, on no other tab", BesideRow(h, out string detail), detail);
         }
 
         /// <summary>the shown tabs of the game's tab row (another mod's among them) and each one's label</summary>
@@ -221,7 +221,7 @@ namespace TubeKitWristTest
                 $"now {string.Join("; ", now.Select(kv => kv.Key + ": " + kv.Value))}");
         }
 
-        /// <summary>waits up to 3 s until the live menu's MODS tab is shown (placed once the game's row is laid out)</summary>
+        /// <summary>waits up to 3 s until the live menu's RETUBED tab is shown (placed once the game's row is laid out)</summary>
         internal static IEnumerator Placed(SelfTestRun run)
         {
             float end = Time.realtimeSinceStartup + 3f;
@@ -231,10 +231,10 @@ namespace TubeKitWristTest
                 if (h != null && Ours(h).Any(b => b.gameObject.activeInHierarchy)) yield break;
                 yield return null;
             }
-            run.Log("the MODS tab is not shown after 3 s");
+            run.Log("the RETUBED tab is not shown after 3 s");
         }
 
-        /// <summary>the MODS tab's place and size in the space of the game's row's parent, shown, rounded to a tenth</summary>
+        /// <summary>the RETUBED tab's place and size in the space of the game's row's parent, shown, rounded to a tenth</summary>
         internal static string ModsPlace(WristMenuStateHandler h)
         {
             var ours = Ours(h).FirstOrDefault();
@@ -252,7 +252,7 @@ namespace TubeKitWristTest
         {
             var ours = Ours(h).FirstOrDefault();
             var row = GameRow(h);
-            if (ours == null || row == null) { detail = "no MODS tab or no game row"; return false; }
+            if (ours == null || row == null) { detail = "no RETUBED tab or no game row"; return false; }
             var space = (RectTransform)row.parent;
             var box = BoxIn((RectTransform)ours.transform, space);
             var rbox = BoxIn(row, space);
@@ -260,19 +260,19 @@ namespace TubeKitWristTest
             var game = GameTabs(h).Select(b => BoxIn((RectTransform)b.transform, space)).Where(b => b.height > 0.1f).ToList();
             bool level = game.Count > 0 && Mathf.Abs(box.yMin - game.Min(b => b.yMin)) < 0.5f && Mathf.Abs(box.height - game.Max(b => b.height)) < 0.5f;
             var hits = Tabs(h).Where(b => b != ours && b.gameObject.activeInHierarchy && Overlap(BoxIn((RectTransform)b.transform, space), box)).Select(Label).ToList();
-            detail = $"MODS {box}, game row {rbox}, menu x {menu.xMin:F1} to {menu.xMax:F1}, parent {ours.transform.parent.name}, on {string.Join(", ", hits)}";
+            detail = $"RETUBED {box}, game row {rbox}, menu x {menu.xMin:F1} to {menu.xMax:F1}, parent {ours.transform.parent.name}, on {string.Join(", ", hits)}";
             return ours.transform.parent != row && !Overlap(box, rbox) && level && box.xMin >= menu.xMin - 0.1f && box.xMax <= menu.xMax + 0.1f && hits.Count == 0;
         }
 
         /// <summary>
-        /// what the MODS page shows now is laid out: its shown elements (entries, rows, the controls) do not overlap, each
+        /// what the RETUBED page shows now is laid out: its shown elements (entries, rows, the controls) do not overlap, each
         /// text is drawn on one line inside its own rect (a locked button's two lines aside), and the counter's text is
         /// inside its slot, clear of the buttons beside it and of the rows
         /// </summary>
         internal static void CheckLayout(SelfTestRun run, WristMenuStateHandler h, string what)
         {
             var page = OurPage(h);
-            if (!run.Check(what + ": the MODS page is shown", page != null && page.gameObject.activeInHierarchy)) return;
+            if (!run.Check(what + ": the RETUBED page is shown", page != null && page.gameObject.activeInHierarchy)) return;
             var screen = page.transform.Find("TubeKit_Content").Cast<Transform>().FirstOrDefault(t => t.gameObject.activeSelf);
             if (!run.Check(what + ": a screen is shown", screen != null)) return;
             var space = (RectTransform)screen;
@@ -309,10 +309,10 @@ namespace TubeKitWristTest
                 $" (Previous {prevText?.fontSize:F1}), over {string.Join(", ", clear)}");
         }
 
-        /// <summary>every entry of the MODS list, screen by screen, as the player pages through it</summary>
+        /// <summary>every entry of the RETUBED list, screen by screen, as the player pages through it</summary>
         internal static IEnumerator AllEntries(SelfTestRun run, List<string> into)
         {
-            if (run.WristTab() != "MODS") { run.PressWristTab("MODS"); yield return Slide(); }
+            if (run.WristTab() != "RETUBED") { run.PressWristTab("RETUBED"); yield return Slide(); }
             if (run.WristListShown().Count == 0) { run.PressWristControl("Back"); yield return Frames(2); }
             while (run.PressWristControl("Previous")) yield return Frames(1);
             for (int guard = 0; guard < 10; guard++)
@@ -328,6 +328,8 @@ namespace TubeKitWristTest
     {
         static readonly string[] FirstScreen = { "TK Run", "TK Throw", "TK Page", WristTestMod.MainTitle, "Wrist Page 2" };
         static readonly string[] SecondScreen = { "Wrist Page 3", "Wrist Page 4", "Wrist Page 5", "Wrist Page 6", WristTestModTwo.Title };
+        // TubeKit's own page (the switch of mod items in the Hub and the Facility) is listed last, after every mod's
+        static readonly string[] ThirdScreen = { "TubeKit" };
 
         internal static IEnumerator Run(SelfTestRun run, WristTestMod m)
         {
@@ -341,33 +343,37 @@ namespace TubeKitWristTest
             run.Check("the second test mod is loaded", two != null);
             if (two == null) yield break;
 
-            run.Stage("the MODS tab in the Hub", 90);
+            run.Stage("the RETUBED tab in the Hub", 90);
             yield return run.OpenWristMenu();
             run.Log("measured in the Hub:\n" + run.WristMenuReport());
             var h = Wrist.Live();
             run.Check("the scene has a live wrist menu", h != null);
             if (h == null) yield break;
             var ours = Wrist.Ours(h);
-            run.Check("the wrist menu has one MODS tab, shown", ours.Count == 1 && ours[0].gameObject.activeInHierarchy, $"{ours.Count} tab(s)");
+            run.Check("the wrist menu has one RETUBED tab, shown", ours.Count == 1 && ours[0].gameObject.activeInHierarchy, $"{ours.Count} tab(s)");
             if (ours.Count != 1) yield break;
             int state = Wrist.StateOf(ours[0]);
             var others = Wrist.Tabs(h).Where(b => b != ours[0]).Select(Wrist.StateOf).Concat(Wrist.Pages(h).Where(p => p != Wrist.OurPage(h)).Select(p => (int)p.State)).ToList();
             run.Check("TubeKit's state value is its own: not 57, not a game value, not another tab's or page's", state != Wrist.Neighbor && state >= 4 && !others.Contains(state),
                 $"TubeKit {state}, others {string.Join(" ", others)}");
             run.Check("TubeKit's page is a plain page, not a copy of the Game page", Wrist.OurPage(h) != null && Wrist.OurPage(h).GetComponentInChildren<WristMenuScenePage>(true) == null);
-            run.Check("a press of the MODS tab shows the MODS page", run.PressWristTab("MODS") && run.WristTab() == "MODS");
-            yield return Wrist.ShowsOnly(run, h, state, "only the MODS page shows");
+            run.Check("a press of the RETUBED tab shows the RETUBED page", run.PressWristTab("RETUBED") && run.WristTab() == "RETUBED");
+            yield return Wrist.ShowsOnly(run, h, state, "only the RETUBED page shows");
             yield return Wrist.GameTabsUntouched(run, h, "Hub", false);
             Dictionary<string, string> plainLabels = null;
             Wrist.LabelsUntouched(run, "Hub", ref plainLabels);
             var hubPlace = Wrist.ModsPlace(h);
-            run.Log("the MODS tab in the Hub: " + hubPlace);
+            run.Log("the RETUBED tab in the Hub: " + hubPlace);
+            var ownLabel = ours[0].GetComponentInChildren<TMP_Text>(true);
+            if (ownLabel != null) ownLabel.ForceMeshUpdate();
+            run.Check("the RETUBED tab's label is on one line and not cut", ownLabel != null && ownLabel.text == "RETUBED" && ownLabel.textInfo.lineCount == 1 && !ownLabel.isTextOverflowing,
+                ownLabel == null ? "no label" : $"'{ownLabel.text}', {ownLabel.textInfo.lineCount} line(s), size {ownLabel.fontSize:F2} of {ownLabel.fontSizeMax:F2}, text {ownLabel.textBounds.size.x:F1} wide in {ownLabel.rectTransform.rect.width:F1}{(ownLabel.isTextOverflowing ? ", cut" : "")}");
             var list = run.WristListShown().ToList();
             run.Check("the list's first screen: the buttons that show here, then the pages", list.SequenceEqual(FirstScreen), string.Join(", ", list));
 
             run.Stage("pictures of the tabs and the list", 60);
             yield return run.OpenWristMenu();
-            run.PressWristTab("MODS");
+            run.PressWristTab("RETUBED");
             yield return Wrist.Slide();
             yield return run.WristMenuPicture("hub_tabs");
             foreach (var b in Wrist.Tabs(h).Where(b => b.gameObject.activeInHierarchy))
@@ -385,10 +391,11 @@ namespace TubeKitWristTest
 
             run.Stage("paging", 30);
             yield return run.OpenWristMenu();
-            if (run.WristTab() != "MODS") { run.PressWristTab("MODS"); yield return Wrist.Slide(); }
+            if (run.WristTab() != "RETUBED") { run.PressWristTab("RETUBED"); yield return Wrist.Slide(); }
             run.Check("Next shows the second screen", run.PressWristControl("Next") && run.WristListShown().SequenceEqual(SecondScreen), string.Join(", ", run.WristListShown()));
-            run.Check("there is no third screen", !run.PressWristControl("Next"));
-            run.Check("Previous shows the first screen again", run.PressWristControl("Previous") && run.WristListShown().SequenceEqual(FirstScreen));
+            run.Check("Next shows the third screen: TubeKit's own page, last", run.PressWristControl("Next") && run.WristListShown().SequenceEqual(ThirdScreen), string.Join(", ", run.WristListShown()));
+            run.Check("there is no fourth screen", !run.PressWristControl("Next"));
+            run.Check("Previous twice shows the first screen again", run.PressWristControl("Previous") && run.PressWristControl("Previous") && run.WristListShown().SequenceEqual(FirstScreen));
             var all = new List<string>();
             yield return Wrist.AllEntries(run, all);
             run.Check("a page that opted out is not listed", !all.Contains(WristTestMod.HiddenTitle) && m.Hidden.ShownOnWrist == 0 && !m.Hidden.OnWristMenu,
@@ -505,26 +512,26 @@ namespace TubeKitWristTest
             yield return Wrist.Placed(run);
             run.Log("measured in the Indoor Range:\n" + run.WristMenuReport());
             h = Wrist.Live();
-            run.Check("the range's wrist menu has one MODS tab", h != null && Wrist.Ours(h).Count == 1);
+            run.Check("the range's wrist menu has one RETUBED tab", h != null && Wrist.Ours(h).Count == 1);
             if (h != null)
             {
                 yield return Wrist.GameTabsUntouched(run, h, "Indoor Range", false);
                 yield return new WaitForSecondsRealtime(1.2f);   // the keeper looks twice a second
                 Wrist.LabelsUntouched(run, "Indoor Range", ref plainLabels);
                 string rangePlace = Wrist.ModsPlace(h);
-                run.Check("the MODS tab sits where it sat in the Hub, with the same tabs", rangePlace == hubPlace && hubPlace != null, $"Hub {hubPlace}, range {rangePlace}");
+                run.Check("the RETUBED tab sits where it sat in the Hub, with the same tabs", rangePlace == hubPlace && hubPlace != null, $"Hub {hubPlace}, range {rangePlace}");
             }
             yield return Wrist.Frames(2);
             run.Check("a sandbox-only button is listed in the range", m.SandboxButton.ShownIn >= 1, m.SandboxButton.Status.ToString());
             yield return run.PressWristButton(m.SandboxButton);
             if (h != null)
             {
-                run.PressWristTab("MODS");
+                run.PressWristTab("RETUBED");
                 yield return Wrist.Slide();
                 yield return run.WristMenuPicture("range_tabs");
                 var tab = Wrist.Ours(h).FirstOrDefault();
                 int px = tab != null ? run.PixelsIn(Wrist.TextOf(tab)) : -1;
-                run.Check("the MODS tab is drawn in the range", px >= Wrist.MinPixels, $"{px} pixels");
+                run.Check("the RETUBED tab is drawn in the range", px >= Wrist.MinPixels, $"{px} pixels");
             }
 
             run.Stage("back in the Hub", 200);
@@ -532,7 +539,7 @@ namespace TubeKitWristTest
             yield return run.OpenWristMenu();
             run.Log("measured in the Hub again:\n" + run.WristMenuReport());
             var handlers = UnityEngine.Object.FindObjectsByType<WristMenuStateHandler>(FindObjectsInactive.Include, FindObjectsSortMode.InstanceID);
-            run.Check("no wrist menu has a second MODS tab", handlers.All(x => Wrist.Ours(x).Count <= 1) && Wrist.Live() != null && Wrist.Ours(Wrist.Live()).Count == 1,
+            run.Check("no wrist menu has a second RETUBED tab", handlers.All(x => Wrist.Ours(x).Count <= 1) && Wrist.Live() != null && Wrist.Ours(Wrist.Live()).Count == 1,
                 string.Join(", ", handlers.Select(x => x.name + " " + Wrist.Ours(x).Count)));
 
             run.Stage("a mod turned off", 60);
@@ -596,7 +603,7 @@ namespace TubeKitWristTest
             var tabs = Wrist.Tabs(h);
             var ours = Wrist.Ours(h);
             var theirs = tabs.Where(b => b.name == "Neighbor_Tab").ToList();
-            run.Check(where + ": one MODS tab", ours.Count == 1, $"{ours.Count}");
+            run.Check(where + ": one RETUBED tab", ours.Count == 1, $"{ours.Count}");
             run.Check(where + (absent ? ": no neighbor tab" : ": one neighbor tab"), theirs.Count == (absent ? 0 : 1), $"{theirs.Count}");
             if (ours.Count != 1) yield break;
             int mine = Wrist.StateOf(ours[0]);
@@ -610,8 +617,8 @@ namespace TubeKitWristTest
                 run.PressWristTab(label);
                 yield return Wrist.ShowsOnly(run, h, Wrist.Neighbor, where + ": the neighbor's tab shows only its page");
             }
-            run.PressWristTab("MODS");
-            yield return Wrist.ShowsOnly(run, h, mine, where + ": the MODS tab shows only TubeKit's page");
+            run.PressWristTab("RETUBED");
+            yield return Wrist.ShowsOnly(run, h, mine, where + ": the RETUBED tab shows only TubeKit's page");
             foreach (var g in Wrist.Tabs(h).Where(b => Wrist.StateOf(b) < 3 && b.gameObject.activeInHierarchy).ToList())
             {
                 int s = Wrist.StateOf(g);
@@ -625,7 +632,7 @@ namespace TubeKitWristTest
                     var sp = (RectTransform)Wrist.GameRow(h).parent;
                     var mb = Wrist.BoxIn((RectTransform)modsTab.transform, sp);
                     var covered = gp.GetComponentsInChildren<TMP_Text>(false).Where(t => !string.IsNullOrEmpty(t.text) && Wrist.Overlap(Wrist.Drawn(t, sp), mb)).Select(t => t.text).ToList();
-                    run.Check($"{where}: the MODS tab covers no text of the page {Wrist.Label(g)}", covered.Count == 0, string.Join(", ", covered));
+                    run.Check($"{where}: the RETUBED tab covers no text of the page {Wrist.Label(g)}", covered.Count == 0, string.Join(", ", covered));
                 }
             }
 
@@ -671,7 +678,7 @@ namespace TubeKitWristTest
                 && !Wrist.Inside(Wrist.BoxIn((RectTransform)b.transform, space), Wrist.Grow(rbox, 0.1f))).ToList();
             run.Check(where + ": the game's tabs lie in their row", outside.Count == 0,
                 $"game row {rbox}; outside: {string.Join(", ", outside.Select(b => Wrist.Label(b) + " " + Wrist.BoxIn((RectTransform)b.transform, space)))}");
-            run.Check(where + ": the MODS tab is beside the game's row, within the menu, on no other tab", Wrist.BesideRow(h, out string beside), beside);
+            run.Check(where + ": the RETUBED tab is beside the game's row, within the menu, on no other tab", Wrist.BesideRow(h, out string beside), beside);
             foreach (var n in shown.Where(b => b.name == "Neighbor_Tab"))
                 run.Log($"{where}: the neighbor's tab at {Wrist.BoxIn((RectTransform)n.transform, space)}, {(Wrist.Inside(Wrist.BoxIn((RectTransform)n.transform, space), Wrist.Grow(rbox, 0.1f)) ? "in" : "not in")} the game's row {rbox}");
             yield return Wrist.GameTabsUntouched(run, h, where, theirs.Count > 0);
@@ -721,7 +728,7 @@ namespace TubeKitWristTest
 
             run.Stage(where + ": pictures", 60);
             yield return run.OpenWristMenu();
-            run.PressWristTab("MODS");
+            run.PressWristTab("RETUBED");
             yield return Wrist.Slide();
             yield return run.WristMenuPicture(where.Replace(" ", "_").ToLowerInvariant() + "_tabs");
             foreach (var kv in Wrist.RowLabels(h))

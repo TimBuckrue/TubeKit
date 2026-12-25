@@ -124,7 +124,7 @@ namespace TubeKit
         /// <summary>Pages and rows in the ConfiguR app.</summary>
         public static readonly Feature Settings = new Feature("Settings", FeatureState.NotImplemented, NotYet);
 
-        /// <summary>The MODS tab on the wrist menu: the mods' settings pages and buttons.</summary>
+        /// <summary>The RETUBED tab on the wrist menu: the mods' settings pages and buttons.</summary>
         public static readonly Feature WristMenu = new Feature("WristMenu", FeatureState.NotImplemented, NotYet);
 
         /// <summary>Items, folders, and icons in the VendO.</summary>

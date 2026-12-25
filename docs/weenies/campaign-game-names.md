@@ -17,7 +17,7 @@ writes from your game on your PC.
    ```
 
    The game starts on the desktop, without sound, reads its content, and closes. The last line names the folder it
-   wrote, in your user folder, such as `C:\Users\<you>\TubeKit\content\0.2.20_v200599`: RETUBED's version and the
+   wrote, in your user folder, such as `C:\Users\<you>\TubeKit\content\0.3.0_v200609`: RETUBED's version and the
    game build.
 
 3. Open `index.md` in that folder with Notepad, or with any program that shows Markdown.
@@ -48,7 +48,7 @@ The game's loadouts, such as `FLoadout_0_Scavenger`, and the seven Facility leve
 Give the checker the listing's folder with `--content`:
 
 ```powershell
-C:\RETUBED\app\python\python.exe C:\RETUBED\recompdata\mods\BepInEx\plugins\H3VR2-TubeKit\tools\tubekit.py campaigns C:\MyMod\campaigns.json --content $env:USERPROFILE\TubeKit\content\0.2.20_v200599
+C:\RETUBED\app\python\python.exe C:\RETUBED\recompdata\mods\BepInEx\plugins\H3VR2-TubeKit\tools\tubekit.py campaigns C:\MyMod\campaigns.json --content $env:USERPROFILE\TubeKit\content\0.3.0_v200609
 ```
 
 It warns about each name of a stage's `loot` and `enemies` blocks that your game does not have, and each `remove` or

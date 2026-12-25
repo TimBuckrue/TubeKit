@@ -7,7 +7,7 @@ The PC, RETUBED, and Unity you need, and what you never need.
 | You need | Why |
 | --- | --- |
 | A PC with Windows 10 or 11, 64-bit, that runs RETUBED | TubeKit and its tools run beside RETUBED. |
-| RETUBED 0.2.20 or newer, set up once, so the game starts from it | TubeKit 1.2.1 is made for the game build RETUBED 0.2.20 runs: v200599 ("Update 2 - Patch 3"). |
+| RETUBED 0.3.0 or newer, set up once, so the game starts from it | TubeKit 1.3.0 is made for the game build RETUBED 0.3.0 runs: v200609 ("Update 3 - Meatmas"). |
 | Mods turned on, on RETUBED's Mods page | Mods load only when they are on. [Turn mods on and install TubeKit](start-install-tubekit.md) does it. |
 | TubeKit, installed on RETUBED's Mods page | Its tools build, test, and install your mod. It also brings TubeKit for Unity. |
 

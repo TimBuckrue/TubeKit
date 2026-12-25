@@ -349,7 +349,7 @@ class KitPairSuites(unittest.TestCase):
         s = Project.at(os.path.join(ROOT, "tests", "saves", "mod"))
         h = Project.at(os.path.join(ROOT, "tests", "hub", "mod"))
         self.assertEqual(t.pair_suites(), ["templates-player", "templates-player-restart"])
-        self.assertEqual(s.pair_suites(), ["saves-missing", "hub-missing"])
+        self.assertEqual(s.pair_suites(), ["saves-missing", "hub-missing", "saves-switch", "saves-switch-restart"])
         self.assertEqual(h.pair_suites(), ["hub-upload", "hub-upload-restart", "hub-built", "hub-built-restart"])
         # still suites of the mod, so tubekit.py test (run_pair.py's steps) runs them by name
         for p in (t, s, h):

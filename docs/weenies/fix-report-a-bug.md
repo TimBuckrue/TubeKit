@@ -45,7 +45,7 @@ it, or leave the file out and copy the lines that matter.
 - What you did, step by step, so someone else can do it again.
 - What you expected, and what happened instead.
 - The versions: RETUBED, TubeKit, and the game build. TubeKit's first line in `LogOutput.log` has all three, such as
-  `TubeKit 1.2.1 for game build v200599: RETUBED 0.2.20, game build v200599, Unity 6000.3.3f1`.
+  `TubeKit 1.3.0 for game build v200609: RETUBED 0.3.0, game build v200609, Unity 6000.3.3f1`.
 - For a bug in Unity: the TubeKit window's Output, and a picture of the window when it helps.
 
 ## Next

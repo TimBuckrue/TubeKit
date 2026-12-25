@@ -204,9 +204,9 @@
       "id": "code-wrist-menu-mods-tab",
       "kind": "game",
       "pages": ["code-wrist-menu.md"],
-      "what": "The wrist menu's MODS tab in the Hub, listing the sample mod's page and its button.",
+      "what": "The wrist menu's RETUBED tab in the Hub, listing the sample mod's button, its page, and TubeKit's own page TubeKit last.",
       "setup": {"suite": "docs-wrist", "picture": "mods_tab"},
-      "callouts": ["the MODS tab", "the mod's settings page", "the mod's own button"],
+      "callouts": ["the RETUBED tab", "the mod's settings page", "the mod's own button"],
       "annotate": {"units": "frac", "marks": [{"box": [0.197, 0.052, 0.14, 0.081], "n": 1, "badge": "left"}, {"box": [0.357, 0.267, 0.437, 0.082], "n": 2, "badge": "right", "covers": "the frame of the wrist menu's row"}, {"box": [0.359, 0.172, 0.431, 0.075], "n": 3, "badge": "right", "covers": "the frame of the wrist menu's row and the edge of the row below"}]}
     },
     {
@@ -694,6 +694,18 @@
       "setup": {"auto": "modspage;select=bepinex:yourname.railkit;updates;exit", "picture": "mods_updates", "stage": {"updates": "on", "mods": "on", "install": ["{tubekit_zip}", "{railkit_github_zip}"], "auto_update": "off", "github": "yourname/RailKit 1.1.0"}},
       "callouts": ["the row's state 1.1.0 available", "Update", "the line below the list"],
       "annotate": {"units": "px", "marks": [{"box": [34.0, 119.0, 499.0, 24.0], "n": 1, "badge": "bottom"}, {"arrow": [[349, 205], [349, 244]], "n": 2}, {"arrow": [[424, 294], [356, 283]], "n": 3}]}
+    },
+    {
+      "id": "gun-hub-facility-switch",
+      "kind": "game",
+      "pages": ["gun-hub-facility.md"],
+      "what": "TubeKit's own page TubeKit on the wrist menu's RETUBED tab in the Hub, taken straight on as the docs-wrist suite takes its pictures: the switch Mod Items in Hub and Facility set On, the label row Sold in the Hub and on Facility chips under it, and the line Restart the game to apply, as a player sees it who turns the switch on in a session that runs with it off. The shot runs start with the switch on, so the suite makes the session's running state read off for the picture, and puts it and the switch back after it. The marks are placed again on the first capture.",
+      "setup": {"suite": "docs-wrist", "picture": "tubekit_switch"},
+      "callouts": [
+        "the switch Mod Items in Hub and Facility",
+        "the line Restart the game to apply"
+      ],
+      "annotate": {"units": "frac", "marks": [{"box": [0.354, 0.276, 0.442, 0.146], "n": 1, "badge": "right", "covers": "the frame of the wrist menu's field"}, {"box": [0.354, 0.548, 0.452, 0.078], "n": 2, "badge": "right", "covers": "the underline of the wrist menu's label row"}]}
     },
     {
       "id": "code-settings-page-rows",

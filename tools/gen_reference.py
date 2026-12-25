@@ -32,7 +32,7 @@ MODULES = [
      ["TubeMod", "TubeKitInfo", "ModOptions", "ModLog", "ModPaths", "Feature", "FeatureState", "TubeFeatures", "TubeGame"]),
     ("Settings", "settings.md", "Settings", "Pages and rows in the game's ConfiguR app, bound to BepInEx config entries.",
      ["ModSettings", "SettingsPage", "SettingsRow"]),
-    ("WristMenu", "wristmenu.md", "Wrist menu", "The MODS tab on the wrist menu: the mods' settings pages and buttons, mid-run.",
+    ("WristMenu", "wristmenu.md", "Wrist menu", "The RETUBED tab on the wrist menu: the mods' settings pages and buttons, mid-run.",
      ["ModWristMenu", "WristButtonDefinition", "WristButtonAction", "WristButton", "WristButtonPress", "WristButtonPlaces"]),
     ("Vendo", "vendo.md", "Vendo", "Items, folders, and pictures in the VendO.",
      ["ModVendo", "VendoItemDefinition", "VendoItem", "VendoSpawnRequest", "VendoFolderRef", "VendoIcon"]),

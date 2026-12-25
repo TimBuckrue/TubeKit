@@ -29,7 +29,7 @@ everything they carry. It has two loadouts: **Breacher**, your own, for 1,500 Mo
    {
      "format": "tubekit.campaigns",
      "version": 1,
-     "gameBuild": "v200599",
+     "gameBuild": "v200609",
      "campaigns": [
        {
          "id": "DeepShift",

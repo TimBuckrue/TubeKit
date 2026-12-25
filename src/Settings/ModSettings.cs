@@ -24,11 +24,19 @@ namespace TubeKit
         public int Order { get; set; }
 
         /// <summary>
-        /// True, the default: the page is also listed on the wrist menu's MODS tab, so the player can change it mid-run
+        /// True, the default: the page is also listed on the wrist menu's RETUBED tab, so the player can change it mid-run
         /// without a VendO. False keeps it on the VendO's ConfiguR app only, for a page that makes no sense away from a
         /// VendO.
         /// </summary>
         public bool OnWristMenu { get; set; } = true;
+
+        /// <summary>
+        /// True, the default: the page is a tab in the VendO's ConfiguR app. False keeps it on the wrist menu's RETUBED
+        /// tab only, so ConfiguR stays short. The page still shows in ConfiguR when the wrist cannot show it: when
+        /// <see cref="OnWristMenu"/> is false too, or <see cref="TubeFeatures.WristMenu"/> is unavailable (this game build's
+        /// wrist menu is not as TubeKit knows it, or the RETUBED tab has no free place).
+        /// </summary>
+        public bool OnConfiguR { get; set; } = true;
     }
 
     /// <summary>
@@ -112,7 +120,7 @@ namespace TubeKit
             {
                 foreach (var p in pages)
                     if (p.RequestedKey == key) return p;
-                page = new SettingsPage(mod, key, SettingsHub.Claim(mod, key, title), title, options.Order, options.OnWristMenu);
+                page = new SettingsPage(mod, key, SettingsHub.Claim(mod, key, title), title, options.Order, options.OnWristMenu, options.OnConfiguR);
                 pages.Add(page);
             }
             SettingsHub.PageAdded(page);

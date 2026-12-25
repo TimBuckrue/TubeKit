@@ -40,7 +40,7 @@ writing.
    need TubeKit:
 
    ```text
-   For game build v200599 (Update 2 - Patch 3), RETUBED 0.2.20, and TubeKit 1.0.0 or newer.
+   For game build v200609 (Update 3 - Meatmas), RETUBED 0.3.0, and TubeKit 1.0.0 or newer.
 
    Needs TubeKit: install it first, from https://github.com/TimBuckrue/TubeKit/releases
 
@@ -74,7 +74,7 @@ per mod that names your own GitHub release and pins your zip by its size and SHA
 
    - **An issue.** On RETUBED-Mods, open a new issue with the form **Submit a mod**, and fill it in: **Mod ID** is your
      GUID, `yourname.railkit`, **Kind** is **BepInEx plugin (.dll or .zip)**, **Download** is your zip's address on
-     your release page, and **Game builds tested** is `v200599`. A reviewer writes the entry for you.
+     your release page, and **Game builds tested** is `v200609`. A reviewer writes the entry for you.
    - **A pull request.** Add one file, `mods/yourname.railkit.json`, as the front page's example shows, and nothing
      else. Its checks run by themselves.
 

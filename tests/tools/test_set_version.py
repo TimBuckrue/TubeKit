@@ -90,7 +90,7 @@ class OnACopy(unittest.TestCase):
         self.assertIn('"tubekit": "1.0.0"', read(self.root, "template", "tubekit.json"))
         self.assertIn('VendoButtonsVersion = "' + self.minimums["VendoButtonsVersion"] + '"',
                       read(self.root, "unity", "com.retubed.tubekit", "Editor", "Export", "ItemExporter.cs"))
-        self.assertIn('BuiltForGameBuild = "v200599"', read(self.root, "src", "Core", "TubeKitInfo.cs"))
+        self.assertIn('BuiltForGameBuild = "v200609"', read(self.root, "src", "Core", "TubeKitInfo.cs"))
         # the features of the version under way move with it, those of a shipped version stay
         after = {name: v for _, _, name, v in set_version.feature_minimums(self.root)}
         self.assertEqual(set(after), set(self.minimums))
