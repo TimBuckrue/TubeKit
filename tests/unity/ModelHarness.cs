@@ -117,7 +117,9 @@ static class ModelHarness
         bool v9 = a.Materials.Any(m => m.Lit || m.VertexColors != 0f || m.Decal.HasValue || m.Particle != null)
                   || a.Items.Any(i => i.Magazine?.Stack != null && (i.Magazine.Stack.Lean.HasValue
                                       || (i.Magazine.Stack.TopAnyFit && (i.Magazine.Stack.TopPos != null || i.Magazine.Stack.TopRot != null) && !(i.Magazine.Fit ?? "").StartsWith("own:"))));
-        int least = v9 ? 9 : v8 ? 8 : v7 ? 7 : v6 ? 6 : v5 ? 5 : v4 ? 4 : a.Items.Any(i => i.HandShapes.Count > 0) ? 3 : v2 ? 2 : 1;
+        // format 10, a melee weapon
+        bool v10 = a.Items.Any(i => i.Kind == "melee" || i.Kind == "muzzleDevice");
+        int least = v10 ? 10 : v9 ? 9 : v8 ? 8 : v7 ? 7 : v6 ? 6 : v5 ? 5 : v4 ? 4 : a.Items.Any(i => i.HandShapes.Count > 0) ? 3 : v2 ? 2 : 1;
         int minReader = parts ? 8 : mountTypes ? 6 : a.Definitions.Count > 0 ? 2 : 1;
         o.Append(",\"versionRight\":").Append(b.Version == least && b.MinReader == minReader ? "true" : "false");
         var c = PackageReader.Read(PackageWriter.ToJson(b), null);

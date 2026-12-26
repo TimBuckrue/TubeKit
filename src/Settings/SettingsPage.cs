@@ -119,7 +119,7 @@ namespace TubeKit
     {
         readonly List<SettingsRow> rows = new List<SettingsRow>();
 
-        internal SettingsPage(TubeMod mod, string requestedKey, string key, string title, int order, bool onWristMenu = true, bool onConfiguR = true)
+        internal SettingsPage(TubeMod mod, string requestedKey, string key, string title, int order, bool onWristMenu = true, bool onConfiguR = false)
         {
             Mod = mod;
             RequestedKey = requestedKey;
@@ -165,9 +165,20 @@ namespace TubeKit
 
         /// <summary>
         /// True when the page asked to be a tab in ConfiguR (<see cref="SettingsPageOptions.OnConfiguR"/>). A page that
-        /// asked not to be still shows there while the wrist cannot show it.
+        /// did not ask still shows there while the wrist cannot show it, and when a VendO button opens it.
         /// </summary>
         public bool OnConfiguR { get; }
+
+        /// <summary>a VendO button opens the page (VendoButtonAction.OpenSettings): it is in ConfiguR whatever OnConfiguR says</summary>
+        internal bool VendoOpens { get; private set; }
+
+        /// <summary>a VendO button names the page: from then on it is in ConfiguR, in the apps open now too</summary>
+        internal void OpenedByVendo()
+        {
+            if (VendoOpens) return;
+            VendoOpens = true;
+            SettingsHub.ConfiguRWantedChanged();
+        }
 
         /// <summary>
         /// How many wrist menus show the page now (one per wrist menu that opened in this scene). Read it on the main
@@ -579,10 +590,30 @@ namespace TubeKit
         }
 
         /// <summary>
-        /// TubeKit's own pages only: when set, the row is drawn only while this returns true, read on every refresh. An
-        /// exception counts as shown. Not public: a mod's rows always show
+        /// When set, the row shows only while this returns true. It is read on every refresh, as
+        /// <see cref="EnabledWhen"/> is. A hidden row takes no room on the wrist: the rows under it move up. An exception
+        /// counts as shown and is logged once. In ConfiguR the row hides too, on a RETUBED whose ConfiguR lets TubeKit
+        /// hide a row. Elsewhere it shows.
         /// </summary>
-        internal Func<bool> ShownWhen;
+        /// <example>
+        /// A line shown only while a setting waits for a restart:
+        /// <code>
+        /// var note = page.Label("Restart the game to apply");
+        /// note.ShownWhen = () =&gt; Quality.Value != qualityAtStart;
+        /// </code>
+        /// </example>
+        public Func<bool> ShownWhen
+        {
+            get => shownWhen;
+            set
+            {
+                if (shownWhen == value) return;
+                shownWhen = value;
+                Page.Refresh();
+            }
+        }
+
+        Func<bool> shownWhen;
 
         /// <summary>in ConfiguR: ShownWhen says yes, or it is not set, or this game build cannot hide a row there</summary>
         internal bool IsShownNow() => !ConfiguRMenus.ShownWhenWorks || ShownWhenSays();
@@ -590,10 +621,15 @@ namespace TubeKit
         /// <summary>on the wrist, which hides rows itself: ShownWhen says yes, or it is not set</summary>
         internal bool ShownWhenSays()
         {
-            var when = ShownWhen;
+            var when = shownWhen;
             if (when == null) return true;
             try { return when(); }
-            catch (Exception) { return true; }
+            catch (Exception e)
+            {
+                Page.Mod.Log.WarningOnce("tubekit-settings-shownwhen:" + Page.Key + ":" + Label,
+                    $"The ShownWhen of the settings row \"{Label}\" failed ({e.GetType().Name}: {e.Message}). The row shows.");
+                return true;
+            }
         }
 
         /// <summary>Enabled, allowed in this place, and EnabledWhen says yes</summary>

@@ -61,7 +61,9 @@ namespace TubeKitDocsShots
             Mod = TubeMod.Register(this);
             Enabled = Config.Bind("General", "Enabled", true, "Turns the mod's feature on or off.");
             Speed = Config.Bind("General", "Speed", 1f, new ConfigDescription("How fast the feature runs.", new AcceptableValueRange<float>(0.5f, 2f)));
-            Page = Mod.Settings.AddPage("My Mod");
+            // on the wrist as the code pages make it, and in ConfiguR too for the pictures of code-settings-page.md, which
+            // adds OnConfiguR = true
+            Page = Mod.Settings.AddPage("My Mod", new SettingsPageOptions { OnConfiguR = DocsCode.Suite() == "docs-settings" });
             EnabledRow = Page.Toggle(Enabled, "Enabled");
             SpeedRow = Page.Slider(Speed, "Speed", new SliderOptions { Step = 0.1f, Format = v => UnityEngine.Mathf.RoundToInt(v * 100f) + " %" });
             Hello = Mod.WristMenu.AddButton(new WristButtonDefinition

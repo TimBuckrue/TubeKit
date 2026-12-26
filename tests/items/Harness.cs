@@ -120,6 +120,20 @@ static class Harness
             if (f.MuzzleMounts != null || f.MuzzleThreadLength.HasValue) parts.Add("muzzleMounts " + L(f.MuzzleMounts) + " " + O(f.MuzzleThreadLength));
             if (f.Hands != null) parts.Add("hands " + string.Join(",", PackageReader.HandControls.Where(f.Hands.ContainsKey).Select(k => k + "=" + f.Hands[k])));
         }
+        if (it.Melee != null)
+        {
+            var m = it.Melee;
+            parts.Add("melee " + m.Template + " " + m.HideTemplate + " " + (m.Colliders ?? "-") + " " + O(m.BluntDamage) + " " + (m.Grip ?? "-"));
+            foreach (var b in m.Blades)
+                parts.Add("blade " + b.Index + " " + (b.Node ?? "-") + " " + O(b.Length) + " " + O(b.Width) + " " + O(b.Sharpness) + " " + (b.Colliders ?? "-"));
+        }
+        if (it.MuzzleDevice != null)
+        {
+            var d = it.MuzzleDevice;
+            parts.Add("muzzleDevice " + d.Template + " " + d.HideTemplate + " " + (d.Colliders ?? "-") + " " + (d.Suppressed.HasValue ? B(d.Suppressed.Value) : "-") + " "
+                      + O(d.FlashSuppression) + " " + O(d.SmokeSuppression) + " " + O(d.InaccuracyMOA));
+            foreach (var kv in d.Points.OrderBy(k => k.Key, StringComparer.Ordinal)) parts.Add("dpoint " + kv.Key + " " + kv.Value);
+        }
     }
 
     /// <summary>format 6: a node's laser, sight, scope, or mount, as test_items.py's working_part writes it; null when it has none</summary>

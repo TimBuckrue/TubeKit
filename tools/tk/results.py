@@ -3,7 +3,7 @@
     {
       "format": 1, "kind": "tubekit-selftest", "request": "<GUID>:<suite>",
       "mod": {"guid", "name", "version", "suites": [...]}, "suite": "...",
-      "tubekit": "1.3.0", "retubed": "0.3.0", "game": "v200609", "unity": "6000.3.3f1",
+      "tubekit": "1.4.0", "retubed": "0.3.0", "game": "v200609", "unity": "6000.3.3f1",
       "started": "<UTC time>", "ended": "<UTC time>" or null,
       "seconds": real seconds since the self-test armed, "suite_seconds": real seconds since the suite started,
       "passed": N, "failed": M,

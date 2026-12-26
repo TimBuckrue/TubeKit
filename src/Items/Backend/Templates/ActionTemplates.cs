@@ -446,6 +446,8 @@ namespace TubeKit.Backend
                 if (target == null) c.Warn("noforegrip", "the template has no fore grip, so the foreGrip point is not used");
                 else target.SetPositionAndRotation(fore.position, fore.rotation);
             }
+            // foreGrip2 to foreGrip9: extra holds of the template's fore grip (ExtraForeGrips.cs)
+            ExtraForeGrips.Add(c, Node, fb.mainGrip != null ? fb.mainGrip.transform : null);
             var stockNode = Node("stock");
             if (stockNode != null)
             {

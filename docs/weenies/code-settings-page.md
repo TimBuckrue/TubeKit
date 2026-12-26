@@ -1,14 +1,17 @@
 <!-- kind: tutorial -->
-# A settings page
+# A page in ConfiguR too
 
-Toggles, choices, sliders, buttons, and labels in ConfiguR.
+Your page as a tab of the VendO's ConfiguR app, besides the wrist menu.
 
 ## What you will make
 
-My Mod's page in ConfiguR with one row of every kind: the switch **Enabled**, the slider **Speed**, the choice
-**Style**, the button **Reset Speed**, and a line of text. **Speed** dims while **Enabled** is off. Each row is bound
-to a setting in the mod's settings file, so a change in the game is saved at once, and the Mods page's settings show
-the same values.
+My Mod's page as a tab in ConfiguR, the VendO's settings app, as well as on the wrist menu, with one row of every
+kind: the switch **Enabled**, the slider **Speed**, the choice **Style**, the button **Reset Speed**, and a line of
+text. **Speed** dims while **Enabled** is off.
+
+Most pages belong on the wrist menu only, where the player reaches them anywhere, and ConfiguR stays short for
+everyone. Put a page in ConfiguR too only when it belongs at a VendO, such as settings a VendO button of yours opens.
+[Settings on the wrist menu](code-wrist-menu.md) is the main page for settings.
 
 ## What you need
 
@@ -18,25 +21,26 @@ the same values.
 
 ## Steps
 
-1. Open `src\MyMod.cs` with Notepad and find the lines in `Awake` that make the page in this picture.
+1. Open `src\MyMod.cs` with Notepad and find the lines in `Awake` that make the page. With the option
+   `OnConfiguR = true`, they make this tab in ConfiguR:
 
    ![ConfiguR on the tab My Mod, with the tab marked 1, the Enabled switch marked 2, and the Speed slider marked 3](img/code-settings-page-configur.jpg)
 
-   They make the tab (1 in the picture), the switch (2 in the picture), and the slider (3 in the picture):
+   The tab (1 in the picture), the switch (2 in the picture), and the slider (3 in the picture):
 
    ```csharp
    // compile: no
    Enabled = Config.Bind("General", "Enabled", true, "Turns the mod's feature on or off.");
    Speed = Config.Bind("General", "Speed", 1f, new ConfigDescription("How fast the feature runs.",
        new AcceptableValueRange<float>(0.5f, 2f)));
-   var page = Mod.Settings.AddPage(ModInfo.Name);
+   var page = Mod.Settings.AddPage(ModInfo.Name, new SettingsPageOptions { OnConfiguR = true });
    page.Toggle(Enabled, "Enabled");
    page.Slider(Speed, "Speed", new SliderOptions { Step = 0.1f, Format = v => Mathf.RoundToInt(v * 100f) + " %" });
    ```
 
    Each row has two parts. `Config.Bind` makes the setting: its section, its key, its starting value, and a
-   description. `Mod.Settings.AddPage` makes the page and its tab. `page.Toggle` and `page.Slider` put a row for a
-   setting on it, with the text the row shows.
+   description. `Mod.Settings.AddPage` makes the page, here with its tab in ConfiguR. `page.Toggle` and `page.Slider`
+   put a row for a setting on it, with the text the row shows. The rows are the same on the wrist menu.
 
 2. Select everything in `src\MyMod.cs` and replace it with this. Save.
 
@@ -72,8 +76,8 @@ the same values.
                    new AcceptableValueRange<float>(0.5f, 2f)));
                Style = Config.Bind("General", "Style", Look.Plain, "How the feature looks.");
 
-               // the page in the game's ConfiguR app, one row under the other
-               var page = Mod.Settings.AddPage(ModInfo.Name);
+               // the page on the wrist menu, and as a tab in the game's ConfiguR app too, one row under the other
+               var page = Mod.Settings.AddPage(ModInfo.Name, new SettingsPageOptions { OnConfiguR = true });
                page.Toggle(Enabled, "Enabled");
                var speed = page.Slider(Speed, "Speed", new SliderOptions { Step = 0.1f, Format = v => Mathf.RoundToInt(v * 100f) + " %" });
                page.Choice(Style, "Style");
@@ -128,18 +132,11 @@ the same values.
 
    The slider goes back to `100 %`.
 
-## The same page on the wrist
+## Without OnConfiguR
 
-The page is also on the wrist menu's **RETUBED** tab, with the same rows and values ([The wrist menu](code-wrist-menu.md)).
-To keep it out of ConfiguR, on the wrist only, give `AddPage` the option:
-
-```csharp
-// compile: no
-var page = Mod.Settings.AddPage(ModInfo.Name, new SettingsPageOptions { OnConfiguR = false });
-```
-
-ConfiguR then stays short. The page still shows in ConfiguR when the wrist menu cannot show it, for example on a game
-build whose wrist menu TubeKit does not know.
+Without the option the page is on the wrist menu only. It is a tab in ConfiguR anyway when a VendO button of yours
+opens it ([VendO buttons](code-vendo-buttons.md)), and when the wrist menu cannot show it, for example on a game build
+whose wrist menu TubeKit does not know. So no player loses the page.
 
 ## Check it worked
 
@@ -158,7 +155,8 @@ build whose wrist menu TubeKit does not know.
 
 ## Next
 
-- [The wrist menu](code-wrist-menu.md): the same page on the wrist, a row of your own there, and a button of your own.
+- [Settings on the wrist menu](code-wrist-menu.md): every row kind on the wrist, a row that hides, a row locked in
+  runs, and a button of your own.
 - [settings-page.md](../recipes/settings-page.md): a whole mod with every kind of row, choices from a list of words,
   sliders of whole numbers, and the options of each row.
 - [The settings reference](../reference/settings.md): every call and option.

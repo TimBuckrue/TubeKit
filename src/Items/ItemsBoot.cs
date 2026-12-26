@@ -31,7 +31,7 @@ namespace TubeKit.Backend
             {
                 TubeFeatures.Items.SetUnavailable("this game build has no " + missing + ", which TubeKit's items need");
                 KitLog.Warning("TubeKit's items are off: " + TubeFeatures.Items.Reason + ". Mods' items, attachments, and item packages are not built.");
-                foreach (var f in new[] { ItemFeatures.Rounds, ItemFeatures.Magazines, ItemFeatures.Firearms, ItemFeatures.Gloves, ItemFeatures.Hands, ItemFeatures.Skins }) f.SetUnavailable(TubeFeatures.Items.Reason);
+                foreach (var f in new[] { ItemFeatures.Rounds, ItemFeatures.Magazines, ItemFeatures.Firearms, ItemFeatures.Gloves, ItemFeatures.Melee, ItemFeatures.MuzzleDevices, ItemFeatures.Hands, ItemFeatures.Skins }) f.SetUnavailable(TubeFeatures.Items.Reason);
                 AttachmentParts.Off(TubeFeatures.Items.Reason);
                 return;
             }
@@ -82,7 +82,9 @@ namespace TubeKit.Backend
                 ItemFeatures.Magazines.SetUnavailable(why);
                 ItemFeatures.Firearms.SetUnavailable(why);
                 ItemFeatures.Gloves.SetUnavailable(why);
-                KitLog.Warning("TubeKit's rounds, magazines, guns, and gloves made from game items are off: " + why + ".");
+                ItemFeatures.Melee.SetUnavailable(why);
+                ItemFeatures.MuzzleDevices.SetUnavailable(why);
+                KitLog.Warning("TubeKit's rounds, magazines, guns, gloves, melee weapons, and muzzle devices made from game items are off: " + why + ".");
                 return;
             }
             try { TemplateGuards.Install(); }
@@ -92,7 +94,39 @@ namespace TubeKit.Backend
             ItemFeatures.Magazines.SetAvailable();
             ItemFeatures.Firearms.SetAvailable();
             BootGloves();
+            BootMelee();
+            BootMuzzleDevices();
             TemplateDefs.Hook();
+        }
+
+        /// <summary>melee weapons: their game members probed</summary>
+        static void BootMelee()
+        {
+            string missing;
+            try { missing = MeleeTemplates.Probe(); }
+            catch (Exception e) { missing = e.GetType().Name + ": " + e.Message; }
+            if (missing != null)
+            {
+                ItemFeatures.Melee.SetUnavailable("this game build has no " + missing + ", which TubeKit's melee weapons need");
+                KitLog.Warning("TubeKit's melee weapons are off: " + ItemFeatures.Melee.Reason + ". Mods' melee weapons are not built.");
+                return;
+            }
+            ItemFeatures.Melee.SetAvailable();
+        }
+
+        /// <summary>muzzle devices: their game members probed</summary>
+        static void BootMuzzleDevices()
+        {
+            string missing;
+            try { missing = MuzzleDeviceTemplates.Probe(); }
+            catch (Exception e) { missing = e.GetType().Name + ": " + e.Message; }
+            if (missing != null)
+            {
+                ItemFeatures.MuzzleDevices.SetUnavailable("this game build has no " + missing + ", which TubeKit's muzzle devices need");
+                KitLog.Warning("TubeKit's muzzle devices are off: " + ItemFeatures.MuzzleDevices.Reason + ". Mods' muzzle devices are not built.");
+                return;
+            }
+            ItemFeatures.MuzzleDevices.SetAvailable();
         }
 
         /// <summary>glove skins: their game members probed, then the hook that wears a mod glove again after a scene load</summary>

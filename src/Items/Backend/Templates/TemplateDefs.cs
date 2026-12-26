@@ -58,7 +58,7 @@ namespace TubeKit.Backend
 
         internal string Name => Data?.Name ?? Pi?.Id ?? "an item";
         internal string ContentId => Pi.ContentId;
-        internal string What => $"{Pi.Id} ({Kind switch { ItemKind.Round => "round", ItemKind.Magazine => "magazine", ItemKind.Gloves => "gloves", _ => "gun" }} on {Asked})";
+        internal string What => $"{Pi.Id} ({Kind switch { ItemKind.Round => "round", ItemKind.Magazine => "magazine", ItemKind.Gloves => "gloves", ItemKind.Melee => "melee weapon", ItemKind.MuzzleDevice => "muzzle device", _ => "gun" }} on {Asked})";
         internal bool Usable => Why == null && Def != null && InTables;
     }
 
@@ -102,7 +102,7 @@ namespace TubeKit.Backend
 
         internal static Feature FeatureOf(ItemKind kind) =>
             kind == ItemKind.Round ? ItemFeatures.Rounds : kind == ItemKind.Magazine ? ItemFeatures.Magazines
-            : kind == ItemKind.Gloves ? ItemFeatures.Gloves : ItemFeatures.Firearms;
+            : kind == ItemKind.Gloves ? ItemFeatures.Gloves : kind == ItemKind.Melee ? ItemFeatures.Melee : kind == ItemKind.MuzzleDevice ? ItemFeatures.MuzzleDevices : ItemFeatures.Firearms;
 
         /// <summary>null when the item can be built now, else why not</summary>
         internal static string Problem(TemplateItem t)
@@ -127,7 +127,7 @@ namespace TubeKit.Backend
             var t = new TemplateItem
             {
                 Mod = mod, Pi = pi, Data = d, Kind = pi.Kind,
-                Asked = d.Round?.Template ?? d.Magazine?.Template ?? d.Firearm?.Template ?? d.Gloves?.Template ?? "",
+                Asked = d.Round?.Template ?? d.Magazine?.Template ?? d.Firearm?.Template ?? d.Gloves?.Template ?? d.Melee?.Template ?? d.MuzzleDevice?.Template ?? "",
             };
             lock (gate) all.Add(t);
             RequestApply();
@@ -425,6 +425,8 @@ namespace TubeKit.Backend
                 case ItemKind.Round: RoundTemplates.Define(t, def); break;
                 case ItemKind.Magazine: MagazineTemplates.Define(t, def); break;
                 case ItemKind.Gloves: GloveTemplates.Define(t, def); break;
+                case ItemKind.Melee:
+                case ItemKind.MuzzleDevice: break;
                 default: FirearmTemplates.Define(t, def); break;
             }
             t.Def = def;
@@ -453,6 +455,10 @@ namespace TubeKit.Backend
                     return null;
                 case ItemKind.Gloves:
                     return GloveTemplates.NotAGlove(tpl, asked);
+                case ItemKind.Melee:
+                    return MeleeTemplates.NotMelee(tpl, asked);
+                case ItemKind.MuzzleDevice:
+                    return MuzzleDeviceTemplates.NotADevice(tpl, asked);
                 default:
                     if (!tpl.TryGetProperty<ItemFirearmDef>(out var fd) || fd == null) return asked + " is not a gun";
                     return null;
@@ -490,8 +496,8 @@ namespace TubeKit.Backend
                 sp.hideFlags = HideFlags.DontUnloadUnusedAsset;
             }
             ContentTables.SetField(sp, "_itemName", d.Vendo?.Name ?? d.Name ?? t.Pi.Id);
-            // a glove keeps its template's type
-            if (t.Kind != ItemKind.Gloves)
+            // a glove, a melee weapon, and a muzzle device keep their template's type
+            if (t.Kind != ItemKind.Gloves && t.Kind != ItemKind.Melee && t.Kind != ItemKind.MuzzleDevice)
                 ContentTables.SetField(sp, "_itemType", t.Kind == ItemKind.Round ? ItemSpawnerDef.ItemType.Round
                                                         : t.Kind == ItemKind.Magazine ? ItemSpawnerDef.ItemType.RoundContainer : ItemSpawnerDef.ItemType.Firearm);
             ContentTables.SetField(sp, "_description", d.Vendo?.Description ?? "");

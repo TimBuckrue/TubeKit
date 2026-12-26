@@ -56,7 +56,7 @@ namespace TubeKit.Unity.Editor
             if (TemplatePicks.Listed(Kind))
             {
                 bool listed = false;
-                foreach (var x in Ui.Try(() => ContentList.ItemsOfKind(Kind == "round" ? ContentList.Round : Kind == "magazine" ? ContentList.Magazine : ContentList.Firearm), null) ?? Array.Empty<string>())
+                foreach (var x in Ui.Try(() => ContentList.ItemsOfKind(Kind == "round" ? ContentList.Round : Kind == "magazine" ? ContentList.Magazine : Kind == "melee" ? ContentList.Melee : Kind == "muzzleDevice" ? ContentList.MuzzleDevice : ContentList.Firearm), null) ?? Array.Empty<string>())
                     if (x == id) { listed = true; break; }
                 if (!listed)
                 {
@@ -161,6 +161,51 @@ namespace TubeKit.Unity.Editor
                     SceneView.RepaintAll();
                 }
                 SheetRun.Button(() => SheetRun.ForItem(c), GUILayout.Width(110f));
+            }
+        }
+    }
+
+    [CustomEditor(typeof(TubeKitMuzzleDevice))]
+    [CanEditMultipleObjects]
+    internal sealed class TubeKitMuzzleDeviceEditor : TemplateKindEditor
+    {
+        protected override string Kind => "muzzleDevice";
+
+        protected override void Fields()
+        {
+            Template();
+            Opt("mass", "mass", " kg");
+            Field("colliders");
+            Opt("suppressed");
+            Opt("flashSuppression", "muzzleDevice.flashSuppression");
+            Opt("smokeSuppression", "muzzleDevice.smokeSuppression");
+            Opt("inaccuracy", "muzzleDevice.inaccuracyMOA", " MOA");
+            if (Single && Sheet?.MuzzleDevice != null)
+            {
+                var d = Sheet.MuzzleDevice;
+                PartGui.Help("It threads on where the root is. Its mounts: " + (d.Mounts.Count > 0 ? string.Join(", ", d.Mounts) : "none")
+                             + ". A TubeKit Point with Muzzle moves where the shot leaves, and a TubeKit Mount adds a rail of its own.");
+            }
+        }
+    }
+
+    [CustomEditor(typeof(TubeKitMelee))]
+    [CanEditMultipleObjects]
+    internal sealed class TubeKitMeleeEditor : TemplateKindEditor
+    {
+        protected override string Kind => "melee";
+
+        protected override void Fields()
+        {
+            Template();
+            Opt("mass", "mass", " kg");
+            Field("colliders");
+            Opt("bluntDamage", "melee.bluntDamage");
+            if (Single && Sheet?.Melee != null)
+            {
+                var m = Sheet.Melee;
+                PartGui.Help("The template has " + m.Blades.Count + " blade" + (m.Blades.Count == 1 ? "" : "s") + ". A child with a TubeKit Blade moves one: the starter's Blade sits on blade 0."
+                             + (m.GripOnRoot ? " Its grab point is its root: TubeKit Hand Shapes say how it is held." : ""));
             }
         }
     }
@@ -573,10 +618,21 @@ namespace TubeKit.Unity.Editor
                         PickField.Layout(railName, new GUIContent("Rail Name", railName.tooltip), TemplatePicks.Rails(sheet), null,
                                          "Choose one of the template's rails.", gun != null ? "No sheet of the template. Make Sheets on the gun reads it from your game." : "Rails are a gun's.");
                 }
+            if (!role.hasMultipleDifferentValues && role.intValue == (int)PointRole.ForeGrip)
+                using (new EditorGUI.IndentLevelScope())
+                {
+                    var hold = serializedObject.FindProperty("hold");
+                    EditorGUILayout.PropertyField(hold, new GUIContent("Hold", hold.tooltip));
+                }
             serializedObject.ApplyModifiedProperties();
             if (!single) return;
 
             if (root == null) { PartGui.RootOrMessage(p); return; }
+            if (p.role == PointRole.ForeGrip && p.hold > 1)
+            {
+                if (gun != null) PartGui.Help("An extra hold of the template's fore grip, here. The support hand takes the nearest hold.");
+                if (gun != null) return;
+            }
             if (p.role == PointRole.Well || p.role == PointRole.WellEntry)
             {
                 var path = TubeKitGizmos.WellPath(root.gameObject);

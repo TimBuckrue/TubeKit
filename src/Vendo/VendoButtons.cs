@@ -126,7 +126,12 @@ namespace TubeKit
 
         internal sealed class SettingsAction : VendoButtonAction
         {
-            internal SettingsAction(SettingsPage page) { Page = page; }
+            internal SettingsAction(SettingsPage page)
+            {
+                Page = page;
+                // the page must be in ConfiguR for the button to open it, whatever its OnConfiguR says
+                page?.OpenedByVendo();
+            }
             internal SettingsPage Page { get; }
             internal override string Describe() => "opens the settings page " + (Page != null ? Page.Title : "(none)");
         }

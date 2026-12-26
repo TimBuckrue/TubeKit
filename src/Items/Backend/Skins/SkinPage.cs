@@ -1,4 +1,5 @@
-// The Skins page: TubeKit's own page in ConfiguR, where the mods' pages are, made by the Settings module as any page.
+// The Skins page: TubeKit's own page on the wrist menu's RETUBED tab, beside the mods' pages, made by the Settings module
+// as any page, on the wrist only (the default).
 // One choice row for each game item that has at least one skin, labeled with the item's name as the VendO shows it,
 // with Default and each skin's name. A skin's name another skin of the item also has gets its mod's name after it. No
 // page while no game item has a skin. Rows are added as items get their first skin. A row reads and writes the item's

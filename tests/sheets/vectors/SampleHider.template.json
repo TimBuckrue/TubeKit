@@ -1,0 +1,30 @@
+{
+  "format": "tubekit.template",
+  "version": 1,
+  "id": "SampleHider",
+  "contentId": "extref://footlong.base/SampleHider",
+  "kind": "muzzleDevice",
+  "name": "Sample Flash Hider",
+  "objects": [
+    {"name": "SampleHider", "path": "", "drawn": true, "box": {"center": [0, 0, 0.024], "size": [0.022, 0.022, 0.047]}},
+    {"name": "_QDMount", "path": "_QDMount", "parent": ""},
+    {"name": "_Muzzle", "path": "_Muzzle", "parent": "", "pos": [0, 0, 0.025]},
+    {"name": "_MainGrab", "path": "_MainGrab", "parent": "", "pos": [0, 0, 0.04]}
+  ],
+  "points": {
+    "muzzle": {"path": "_Muzzle", "pos": [0, 0, 0.025], "rot": [0, 0, 0, 1], "bindable": true},
+    "rail:_QDMount": {"path": "_QDMount", "pos": [0, 0, 0], "rot": [0, 0, 0, 1], "bindable": true}
+  },
+  "values": {
+    "mass": 0.05,
+    "muzzleDevice.flashSuppression": 0.7,
+    "muzzleDevice.smokeSuppression": 0,
+    "muzzleDevice.inaccuracyMOA": 0
+  },
+  "muzzleDevice": {
+    "mountTypes": ["extref://footlong.base/MountType_SampleThread"],
+    "bore": 5.56,
+    "mounts": ["_QDMount"],
+    "suppressed": false
+  }
+}

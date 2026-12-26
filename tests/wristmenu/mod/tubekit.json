@@ -11,7 +11,7 @@
   "package": {"name": "TubeKit_Wrist_Test", "files": []},
   "bundles": [],
   "items": null,
-  "suites": ["wristmenu", "wrist-neighbors-first", "wrist-neighbors-last", "wrist-neighbors-late", "wrist-neighbors-long", "wrist-neighbors-absent"],
+  "suites": ["wristmenu", "wrist-world", "wrist-neighbors-first", "wrist-neighbors-last", "wrist-neighbors-late", "wrist-neighbors-long", "wrist-neighbors-absent"],
   "companions": ["..\\neighbor"],
   "suiteArgs": {
     "wrist-neighbors-first": ["-tubekit-wrist-neighbor", "first"],

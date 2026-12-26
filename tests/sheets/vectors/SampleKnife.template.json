@@ -1,0 +1,36 @@
+{
+  "format": "tubekit.template",
+  "version": 1,
+  "id": "SampleKnife",
+  "contentId": "extref://footlong.base/SampleKnife",
+  "kind": "melee",
+  "name": "Sample Knife",
+  "game": "v000000",
+  "objects": [
+    {"name": "SampleKnife", "path": ""},
+    {"name": "Mesh", "path": "Mesh", "parent": "", "drawn": true, "box": {"center": [0, 0, 0.05], "size": [0.02, 0.03, 0.24]}},
+    {"name": "colliders", "path": "colliders", "parent": ""},
+    {"name": "Cube", "path": "colliders/Cube", "parent": "colliders",
+     "colliders": [{"shape": "box", "center": [0, 0, -0.03], "size": [0.02, 0.025, 0.11]}]},
+    {"name": "Cube", "path": "colliders/Cube#2", "parent": "colliders",
+     "colliders": [{"shape": "box", "center": [0, 0, 0.1], "size": [0.003, 0.03, 0.14]}]},
+    {"name": "blade", "path": "blade", "parent": "", "pos": [0, 0, 0.03]},
+    {"name": "grabPt", "path": "grabPt", "parent": "", "pos": [0, 0, -0.03]}
+  ],
+  "points": {
+    "grip": {"path": "grabPt", "pos": [0, 0, -0.03], "rot": [0, 0, 0, 1], "bindable": true}
+  },
+  "values": {
+    "mass": 0.2,
+    "melee.bluntDamage": 1
+  },
+  "melee": {
+    "blades": [
+      {"index": 0, "path": "blade", "pos": [0, 0, 0.03], "rot": [0, 0, 0, 1], "length": 0.14, "width": 0.03, "sharpness": 1,
+       "point": true, "colliders": ["colliders/Cube#2"]}
+    ],
+    "grabPoints": ["grabPt"],
+    "gripOnRoot": false,
+    "blunts": [["colliders/Cube"]]
+  }
+}

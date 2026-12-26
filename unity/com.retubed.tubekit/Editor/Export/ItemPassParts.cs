@@ -66,7 +66,7 @@ namespace TubeKit.Unity.Editor
                     continue;
                 }
                 var part = parts[0];
-                if (template)
+                if (template && !(device != null && part is TubeKitMount))
                 {
                     Warn(Who(n.Go) + " has a " + PartTitle(part) + ", which is for a prop or an attachment, so it is left out of this " + KindLabel + ". Remove it.", part);
                     continue;

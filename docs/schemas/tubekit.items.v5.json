@@ -505,7 +505,7 @@
         "part": { "type": "string", "minLength": 1, "description": "The template's object name. Not with role." },
         "role": {
           "type": "string",
-          "description": "frame, slide, bolt, barrel, trigger, hammer, safety, selector, slideStop, magazineCatch, chargingHandle, dustCover, stock, recoilSpring, or extractor. Unknown roles are ignored with a warning.",
+          "description": "frame, slide, bolt, barrel, trigger, hammer, safety, selector, slideStop, magazineCatch, chargingHandle, dustCover, stock, recoilSpring, extractor, actionLock, or pump. Unknown roles are ignored with a warning.",
           "examples": [
             "frame",
             "slide",
@@ -527,7 +527,9 @@
             "ejector",
             "breechBlock",
             "cylinder",
-            "crane"
+            "crane",
+            "actionLock",
+            "pump"
           ]
         },
         "node": { "$ref": "#/$defs/nodeName" },

@@ -65,7 +65,7 @@ namespace TubeKitTemplatesTest
                       $"moved {m * 1000f:F0} mm, turned {d:F1} degrees (at least {minMeters * 1000f:F0} mm or {minDegrees:F0} degrees)");
         }
 
-        static void AddShot(Run r, ShotReport s)
+        internal static void AddShot(Run r, ShotReport s)
         {
             if (s == null) { r.Ok = false; return; }
             r.Shots += s.ShotsFired;
@@ -74,7 +74,7 @@ namespace TubeKitTemplatesTest
             if (s.Problem != null) r.Ok = false;
         }
 
-        static IEnumerator Spawn(SelfTestRun run, Place place, string label, string gunId, string kind, Action<GameObject> done)
+        internal static IEnumerator Spawn(SelfTestRun run, Place place, string label, string gunId, string kind, Action<GameObject> done)
         {
             run.Stage(label, 300f);
             GameObject gun = null;
@@ -175,7 +175,7 @@ namespace TubeKitTemplatesTest
         /// a single shot or a double: open, load every chamber, close, cock, fire each barrel, open again, and every case
         /// leaves (thrown out by the opening, or pulled out as a hand does with Unload)
         /// </summary>
-        static IEnumerator Breech(SelfTestRun run, Place place, string label, string gunId, string kind, string round, int barrels,
+        internal static IEnumerator Breech(SelfTestRun run, Place place, string label, string gunId, string kind, string round, int barrels,
                                   string node, float minMeters, float minDegrees, Action<Run> done)
         {
             var r = new Run();
@@ -274,7 +274,7 @@ namespace TubeKitTemplatesTest
         }
 
         /// <summary>the mod gun against the control: the same shots and cases, the velocity within 3 %</summary>
-        static void Compare(SelfTestRun run, string label, Run control, Run mod)
+        internal static void Compare(SelfTestRun run, string label, Run control, Run mod)
         {
             if (control == null || mod == null) { run.Check(label + ": compared with the control", false, "a report is missing"); return; }
             run.Check(label + ": fires and ejects as the control", mod.Shots == control.Shots && mod.Cases == control.Cases, $"{mod} (control: {control})");

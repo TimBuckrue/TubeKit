@@ -30,7 +30,7 @@ OUT = os.path.join(ROOT, "docs", "reference")
 MODULES = [
     ("Core", "core.md", "Core", "The mod's identity, log, folders, lifecycle events, features, and patch helpers.",
      ["TubeMod", "TubeKitInfo", "ModOptions", "ModLog", "ModPaths", "Feature", "FeatureState", "TubeFeatures", "TubeGame"]),
-    ("Settings", "settings.md", "Settings", "Pages and rows in the game's ConfiguR app, bound to BepInEx config entries.",
+    ("Settings", "settings.md", "Settings", "Settings pages and rows on the wrist menu and in the ConfiguR app, bound to BepInEx config entries.",
      ["ModSettings", "SettingsPage", "SettingsRow"]),
     ("WristMenu", "wristmenu.md", "Wrist menu", "The RETUBED tab on the wrist menu: the mods' settings pages and buttons, mid-run.",
      ["ModWristMenu", "WristButtonDefinition", "WristButtonAction", "WristButton", "WristButtonPress", "WristButtonPlaces"]),

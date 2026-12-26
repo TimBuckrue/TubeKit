@@ -1,0 +1,61 @@
+{
+  "format": "tubekit.items",
+  "version": 10,
+  "minReader": 1,
+  "producer": "written by hand",
+  "source": "TubeKit's test mod, format 10's melee weapons: a kitchen knife with a handle, a longer blade of its own on a node, the blade's colliders from that node, and its hold moved, a crowbar with both blades on nodes and its template's colliders, and brass knuckles whose grab point is their root. Unity's built-in shapes only",
+  "materials": [
+    { "id": "Orange", "color": [0.95, 0.45, 0.1], "roughness": 0.6 },
+    { "id": "Steel", "color": [0.6, 0.62, 0.65], "roughness": 0.3, "metal": 1 },
+    { "id": "Teal", "color": [0.1, 0.55, 0.55], "roughness": 0.5 }
+  ],
+  "items": [
+    {
+      "id": "TestKnife",
+      "kind": "melee",
+      "name": "Test knife",
+      "nodes": [
+        { "name": "Handle", "primitive": "cube", "materials": ["Orange"], "pos": [0, 0, -0.04], "scale": [0.022, 0.028, 0.11],
+          "colliders": [{ "shape": "box", "size": [1, 1, 1] }] },
+        { "name": "Blade", "pos": [0, 0, 0.02] },
+        { "name": "Edge", "parent": "Blade", "primitive": "cube", "materials": ["Steel"], "pos": [0, 0, 0.1], "scale": [0.003, 0.03, 0.2],
+          "colliders": [{ "shape": "box", "size": [1, 1, 1] }] },
+        { "name": "Grip", "pos": [0, 0, -0.045] }
+      ],
+      "melee": {
+        "template": "KitchenKnife",
+        "colliders": "nodes",
+        "bluntDamage": 0.8,
+        "blades": [ { "index": 0, "node": "Blade", "length": 0.2, "sharpness": 1.2, "colliders": "Edge" } ],
+        "points": { "grip": "Grip" }
+      },
+      "vendo": { "description": "A kitchen knife with a longer blade of its own. For TubeKit's tests." }
+    },
+    {
+      "id": "TestCrowbar",
+      "kind": "melee",
+      "name": "Test crowbar",
+      "nodes": [
+        { "name": "Body", "primitive": "cube", "materials": ["Steel"], "pos": [0, 0, 0], "scale": [0.02, 0.02, 0.6] },
+        { "name": "Top", "pos": [0, 0.01, 0.3] },
+        { "name": "Bottom", "pos": [0, -0.01, -0.3], "rot": [0, 1, 0, 0] }
+      ],
+      "melee": {
+        "template": "Crowbar",
+        "colliders": "template",
+        "blades": [ { "index": 0, "node": "Top", "length": 0.05 }, { "index": 1, "node": "Bottom" } ]
+      },
+      "vendo": { "description": "A crowbar whose two blades sit on nodes of its own. For TubeKit's tests." }
+    },
+    {
+      "id": "TestKnuckles",
+      "kind": "melee",
+      "name": "Test brass knuckles",
+      "nodes": [
+        { "name": "Ring", "primitive": "cube", "materials": ["Teal"], "pos": [0, 0, 0], "scale": [0.1, 0.03, 0.02] }
+      ],
+      "melee": { "template": "BrassKnuckles_Beat", "points": { "grip": "Ring" } },
+      "vendo": { "description": "Brass knuckles whose grab point is their root: points.grip is a warning. For TubeKit's tests." }
+    }
+  ]
+}

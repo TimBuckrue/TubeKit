@@ -11,8 +11,9 @@ part of the API is a property of it, such as `mod.Settings` or `mod.Levels`. The
 | --- | --- | --- | --- |
 | Register my mod, log, and find my files | `TubeMod.Register`, `mod.Log`, `mod.Paths` | [Core](../reference/core.md#tubemod) | [Your first code mod](code-first-mod.md) |
 | Know whether a TubeKit feature works on this game build | `TubeFeatures`, `Feature` | [Core](../reference/core.md#tubefeatures) | [After a game update](fix-after-game-update.md) |
-| Add a settings page to ConfiguR | `mod.Settings.AddPage` | [Settings](../reference/settings.md#modsettingsaddpage) | [A settings page](code-settings-page.md) |
-| Add a button to the wrist menu | `mod.WristMenu.AddButton` | [Wrist menu](../reference/wristmenu.md#modwristmenu) | [The wrist menu](code-wrist-menu.md) |
+| Add a settings page to the wrist menu | `mod.Settings.AddPage` | [Settings](../reference/settings.md#modsettingsaddpage) | [Settings on the wrist menu](code-wrist-menu.md) |
+| Put a settings page in ConfiguR too | `SettingsPageOptions.OnConfiguR` | [Settings](../reference/settings.md#settingspageoptionsonconfigur) | [A page in ConfiguR too](code-settings-page.md) |
+| Add a button to the wrist menu | `mod.WristMenu.AddButton` | [Wrist menu](../reference/wristmenu.md#modwristmenu) | [Settings on the wrist menu](code-wrist-menu.md) |
 | Put an item in the VendO | `mod.Vendo.Add`, `VendoItemDefinition` | [Vendo](../reference/vendo.md#modvendo) | [A VendO item in code](code-vendo-item.md) |
 | Make a VendO folder or a button on its main page | `mod.Vendo.AddFolder`, `mod.Vendo.AddButton` | [Vendo](../reference/vendo.md#modvendo) | [VendO folders](code-vendo-folders.md), [VendO buttons](code-vendo-buttons.md) |
 | Sell an item in the Hub and the Facility | `VendoItemDefinition.Hub`, `HubOptions` | [Vendo](../reference/vendo.md#huboptions) | [hub-item.md](../recipes/hub-item.md) |

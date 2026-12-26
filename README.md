@@ -38,6 +38,8 @@ A mod adds these, in the Unity editor with no code or in C#:
 - Props and rail attachments: lights, lasers, reflex sights, scopes, foregrips, mounts, and mount types of its own.
 - Guns, magazines, and rounds built on a game gun: self-loading guns, pump guns, bolt actions, break actions, rolling
   blocks, and revolvers. Cartridges of its own too.
+- Muzzle devices built on a game one: flash hiders, brakes, suppressors, and rail adapters.
+- Melee weapons built on a game one: knives, axes, crowbars, and brass knuckles.
 - Hand shapes on an item's grips, and sounds for one gun or in place of the game's.
 - Glove skins: a game glove in a look of the mod's own, worn on both hands.
 - Sandbox levels in the panel of the Hub, the game's home level, made in Unity or in code.
@@ -45,7 +47,7 @@ A mod adds these, in the Unity editor with no code or in C#:
   enemies.
 - Items sold in the Hub and found in the Facility, with prices, unlock levels, and chips.
 - Items, folders, pictures, and buttons in the VendO, the game's vending machine.
-- Pages in ConfiguR, the VendO's settings app, also on the wrist menu's RETUBED tab, and buttons there.
+- Settings pages on the wrist menu's RETUBED tab, buttons there, and a ConfiguR tab for a page that needs a VendO.
 - Asset bundles, shader bundles, and the game's own shaders.
 - Slow first-start work in the background, with progress and a cache.
 - Content converted from the first game, H3VR.

@@ -138,12 +138,12 @@ namespace TubeKitSavesTest
         static GameObject WristRow(SettingsRow row)
         {
             if (row == null) return null;
-            string name = "TubeKit_Row " + row.Label;
+            // TubeKit's own page names its rows TubeKit_Row, RETUBED's page RETUBED_Row
             foreach (var t in UnityEngine.Object.FindObjectsByType<RectTransform>(FindObjectsInactive.Exclude, FindObjectsSortMode.None))
             {
-                if (t == null || t.name != name) continue;
+                if (t == null || (t.name != "TubeKit_Row " + row.Label && t.name != "RETUBED_Row " + row.Label)) continue;
                 for (var up = t.parent; up != null; up = up.parent)
-                    if (up.name == "TubeKit_ModsPage") return t.gameObject;
+                    if (up.name == "TubeKit_ModsPage" || up.name == "RETUBED_WristPage") return t.gameObject;
             }
             return null;
         }

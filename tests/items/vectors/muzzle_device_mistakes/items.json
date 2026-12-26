@@ -1,0 +1,1265 @@
+{
+  "format": "tubekit.items",
+  "version": 10,
+  "producer": "make_vectors.py",
+  "source": "made up for TubeKit's tests",
+  "materials": [
+    {
+      "id": "Gray",
+      "base": "tex/gray.f45t",
+      "normal": "tex/flat_n.f45t",
+      "packed": "tex/orm.f45t",
+      "color": [
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "Dark",
+      "base": "tex/gray.f45t",
+      "color": [
+        0.3,
+        0.3,
+        0.32
+      ],
+      "roughness": 0.4,
+      "metal": 0.8
+    },
+    {
+      "id": "Glow",
+      "color": [
+        1,
+        0.93,
+        0.62,
+        1
+      ],
+      "blend": "additive"
+    },
+    {
+      "id": "Brass",
+      "color": [
+        0.78,
+        0.6,
+        0.3
+      ],
+      "roughness": 0.3,
+      "metal": 1.0
+    },
+    {
+      "id": "Copper",
+      "color": [
+        0.72,
+        0.45,
+        0.3
+      ],
+      "roughness": 0.35,
+      "metal": 1.0
+    },
+    {
+      "id": "Polymer",
+      "color": [
+        0.08,
+        0.08,
+        0.09
+      ],
+      "roughness": 0.7
+    },
+    {
+      "id": "Steel",
+      "color": [
+        0.3,
+        0.3,
+        0.32
+      ],
+      "roughness": 0.4,
+      "metal": 0.9
+    }
+  ],
+  "meshes": [
+    {
+      "id": 0,
+      "name": "Cube",
+      "off": 0,
+      "len": 648,
+      "v": 24,
+      "i": 36,
+      "flags": 5,
+      "sub": [
+        [
+          0,
+          36
+        ]
+      ],
+      "bounds": [
+        -0.05,
+        -0.05,
+        -0.05,
+        0.05,
+        0.05,
+        0.05
+      ]
+    },
+    {
+      "id": 1,
+      "name": "RailBlock",
+      "off": 656,
+      "len": 648,
+      "v": 24,
+      "i": 36,
+      "flags": 5,
+      "sub": [
+        [
+          0,
+          36
+        ]
+      ],
+      "bounds": [
+        -0.015,
+        0.0,
+        -0.05,
+        0.015,
+        0.03,
+        0.05
+      ]
+    },
+    {
+      "id": 2,
+      "name": "Case",
+      "off": 1312,
+      "len": 648,
+      "v": 24,
+      "i": 36,
+      "flags": 5,
+      "sub": [
+        [
+          0,
+          36
+        ]
+      ],
+      "bounds": [
+        -0.00495,
+        -0.00495,
+        -0.0095,
+        0.00495,
+        0.00495,
+        0.0095
+      ]
+    },
+    {
+      "id": 3,
+      "name": "Bullet",
+      "off": 1968,
+      "len": 648,
+      "v": 24,
+      "i": 36,
+      "flags": 5,
+      "sub": [
+        [
+          0,
+          36
+        ]
+      ],
+      "bounds": [
+        -0.0045,
+        -0.0045,
+        -0.00775,
+        0.0045,
+        0.0045,
+        0.00775
+      ]
+    },
+    {
+      "id": 4,
+      "name": "Frame",
+      "off": 2624,
+      "len": 648,
+      "v": 24,
+      "i": 36,
+      "flags": 5,
+      "sub": [
+        [
+          0,
+          36
+        ]
+      ],
+      "bounds": [
+        -0.015,
+        -0.06,
+        -0.09,
+        0.015,
+        0.06,
+        0.09
+      ]
+    },
+    {
+      "id": 5,
+      "name": "Slide",
+      "off": 3280,
+      "len": 648,
+      "v": 24,
+      "i": 36,
+      "flags": 5,
+      "sub": [
+        [
+          0,
+          36
+        ]
+      ],
+      "bounds": [
+        -0.013,
+        -0.015,
+        -0.093,
+        0.013,
+        0.015,
+        0.093
+      ]
+    },
+    {
+      "id": 6,
+      "name": "Barrel",
+      "off": 3936,
+      "len": 648,
+      "v": 24,
+      "i": 36,
+      "flags": 5,
+      "sub": [
+        [
+          0,
+          36
+        ]
+      ],
+      "bounds": [
+        -0.006,
+        -0.006,
+        -0.057,
+        0.006,
+        0.006,
+        0.057
+      ]
+    },
+    {
+      "id": 7,
+      "name": "MagBody",
+      "off": 4592,
+      "len": 648,
+      "v": 24,
+      "i": 36,
+      "flags": 5,
+      "sub": [
+        [
+          0,
+          36
+        ]
+      ],
+      "bounds": [
+        -0.011,
+        -0.08,
+        -0.017,
+        0.011,
+        0.08,
+        0.017
+      ]
+    },
+    {
+      "id": 8,
+      "name": "Follower",
+      "off": 5248,
+      "len": 648,
+      "v": 24,
+      "i": 36,
+      "flags": 5,
+      "sub": [
+        [
+          0,
+          36
+        ]
+      ],
+      "bounds": [
+        -0.01,
+        -0.003,
+        -0.015,
+        0.01,
+        0.003,
+        0.015
+      ]
+    },
+    {
+      "id": 9,
+      "name": "TwoParts",
+      "off": 5904,
+      "len": 648,
+      "v": 24,
+      "i": 36,
+      "flags": 5,
+      "sub": [
+        [
+          0,
+          18
+        ],
+        [
+          18,
+          18
+        ]
+      ],
+      "bounds": [
+        -0.00495,
+        -0.00495,
+        -0.0095,
+        0.00495,
+        0.00495,
+        0.0095
+      ]
+    }
+  ],
+  "sounds": [
+    {
+      "id": "click",
+      "file": "sfx/click.wav"
+    }
+  ],
+  "items": [
+    {
+      "id": "FineHider",
+      "kind": "muzzleDevice",
+      "name": "Test Hider",
+      "mass": 0.08,
+      "nodes": [
+        {
+          "name": "Body",
+          "mesh": 4,
+          "materials": [
+            "Steel"
+          ],
+          "scale": [
+            0.3,
+            0.2,
+            0.3
+          ],
+          "colliders": [
+            {
+              "shape": "box",
+              "size": [
+                0.025,
+                0.025,
+                0.06
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Muzzle",
+          "pos": [
+            0,
+            0,
+            0.06
+          ]
+        },
+        {
+          "name": "QD",
+          "pos": [
+            0,
+            0,
+            0.002
+          ]
+        },
+        {
+          "name": "TopRail",
+          "pos": [
+            0,
+            0.014,
+            0.03
+          ],
+          "mount": {
+            "length": 0.04
+          }
+        }
+      ],
+      "muzzleDevice": {
+        "template": "MuzzleDevice_A2FlashHider",
+        "hideTemplate": "all",
+        "colliders": "nodes",
+        "points": {
+          "muzzle": "Muzzle",
+          "rail:_QDMount": "QD"
+        },
+        "suppressed": false,
+        "flashSuppression": 0.8,
+        "smokeSuppression": 0.2,
+        "inaccuracyMOA": 0.5
+      },
+      "vendo": {
+        "name": "Test Hider",
+        "description": "A made-up flash hider for TubeKit's tests."
+      },
+      "hub": {
+        "price": {
+          "meat": 10
+        },
+        "unlockLevel": 1
+      }
+    },
+    {
+      "id": "NoDevice",
+      "kind": "muzzleDevice",
+      "name": "Test Hider",
+      "mass": 0.08,
+      "nodes": [
+        {
+          "name": "Body",
+          "mesh": 4,
+          "materials": [
+            "Steel"
+          ],
+          "scale": [
+            0.3,
+            0.2,
+            0.3
+          ],
+          "colliders": [
+            {
+              "shape": "box",
+              "size": [
+                0.025,
+                0.025,
+                0.06
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Muzzle",
+          "pos": [
+            0,
+            0,
+            0.06
+          ]
+        },
+        {
+          "name": "QD",
+          "pos": [
+            0,
+            0,
+            0.002
+          ]
+        },
+        {
+          "name": "TopRail",
+          "pos": [
+            0,
+            0.014,
+            0.03
+          ],
+          "mount": {
+            "length": 0.04
+          }
+        }
+      ],
+      "vendo": {
+        "name": "Test Hider",
+        "description": "A made-up flash hider for TubeKit's tests."
+      },
+      "hub": {
+        "price": {
+          "meat": 10
+        },
+        "unlockLevel": 1
+      }
+    },
+    {
+      "id": "NoTemplate",
+      "kind": "muzzleDevice",
+      "name": "Test Hider",
+      "mass": 0.08,
+      "nodes": [
+        {
+          "name": "Body",
+          "mesh": 4,
+          "materials": [
+            "Steel"
+          ],
+          "scale": [
+            0.3,
+            0.2,
+            0.3
+          ],
+          "colliders": [
+            {
+              "shape": "box",
+              "size": [
+                0.025,
+                0.025,
+                0.06
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Muzzle",
+          "pos": [
+            0,
+            0,
+            0.06
+          ]
+        },
+        {
+          "name": "QD",
+          "pos": [
+            0,
+            0,
+            0.002
+          ]
+        },
+        {
+          "name": "TopRail",
+          "pos": [
+            0,
+            0.014,
+            0.03
+          ],
+          "mount": {
+            "length": 0.04
+          }
+        }
+      ],
+      "muzzleDevice": {
+        "hideTemplate": "all",
+        "colliders": "nodes",
+        "points": {
+          "muzzle": "Muzzle",
+          "rail:_QDMount": "QD"
+        },
+        "suppressed": false,
+        "flashSuppression": 0.8,
+        "smokeSuppression": 0.2,
+        "inaccuracyMOA": 0.5
+      },
+      "vendo": {
+        "name": "Test Hider",
+        "description": "A made-up flash hider for TubeKit's tests."
+      },
+      "hub": {
+        "price": {
+          "meat": 10
+        },
+        "unlockLevel": 1
+      }
+    },
+    {
+      "id": "HideWord",
+      "kind": "muzzleDevice",
+      "name": "Test Hider",
+      "mass": 0.08,
+      "nodes": [
+        {
+          "name": "Body",
+          "mesh": 4,
+          "materials": [
+            "Steel"
+          ],
+          "scale": [
+            0.3,
+            0.2,
+            0.3
+          ],
+          "colliders": [
+            {
+              "shape": "box",
+              "size": [
+                0.025,
+                0.025,
+                0.06
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Muzzle",
+          "pos": [
+            0,
+            0,
+            0.06
+          ]
+        },
+        {
+          "name": "QD",
+          "pos": [
+            0,
+            0,
+            0.002
+          ]
+        },
+        {
+          "name": "TopRail",
+          "pos": [
+            0,
+            0.014,
+            0.03
+          ],
+          "mount": {
+            "length": 0.04
+          }
+        }
+      ],
+      "muzzleDevice": {
+        "template": "MuzzleDevice_A2FlashHider",
+        "hideTemplate": "bound",
+        "colliders": "nodes",
+        "points": {
+          "muzzle": "Muzzle",
+          "rail:_QDMount": "QD"
+        },
+        "suppressed": false,
+        "flashSuppression": 0.8,
+        "smokeSuppression": 0.2,
+        "inaccuracyMOA": 0.5
+      },
+      "vendo": {
+        "name": "Test Hider",
+        "description": "A made-up flash hider for TubeKit's tests."
+      },
+      "hub": {
+        "price": {
+          "meat": 10
+        },
+        "unlockLevel": 1
+      }
+    },
+    {
+      "id": "CollidersWord",
+      "kind": "muzzleDevice",
+      "name": "Test Hider",
+      "mass": 0.08,
+      "nodes": [
+        {
+          "name": "Body",
+          "mesh": 4,
+          "materials": [
+            "Steel"
+          ],
+          "scale": [
+            0.3,
+            0.2,
+            0.3
+          ],
+          "colliders": [
+            {
+              "shape": "box",
+              "size": [
+                0.025,
+                0.025,
+                0.06
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Muzzle",
+          "pos": [
+            0,
+            0,
+            0.06
+          ]
+        },
+        {
+          "name": "QD",
+          "pos": [
+            0,
+            0,
+            0.002
+          ]
+        },
+        {
+          "name": "TopRail",
+          "pos": [
+            0,
+            0.014,
+            0.03
+          ],
+          "mount": {
+            "length": 0.04
+          }
+        }
+      ],
+      "muzzleDevice": {
+        "template": "MuzzleDevice_A2FlashHider",
+        "hideTemplate": "all",
+        "colliders": "both",
+        "points": {
+          "muzzle": "Muzzle",
+          "rail:_QDMount": "QD"
+        },
+        "suppressed": false,
+        "flashSuppression": 0.8,
+        "smokeSuppression": 0.2,
+        "inaccuracyMOA": 0.5
+      },
+      "vendo": {
+        "name": "Test Hider",
+        "description": "A made-up flash hider for TubeKit's tests."
+      },
+      "hub": {
+        "price": {
+          "meat": 10
+        },
+        "unlockLevel": 1
+      }
+    },
+    {
+      "id": "SuppressedText",
+      "kind": "muzzleDevice",
+      "name": "Test Hider",
+      "mass": 0.08,
+      "nodes": [
+        {
+          "name": "Body",
+          "mesh": 4,
+          "materials": [
+            "Steel"
+          ],
+          "scale": [
+            0.3,
+            0.2,
+            0.3
+          ],
+          "colliders": [
+            {
+              "shape": "box",
+              "size": [
+                0.025,
+                0.025,
+                0.06
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Muzzle",
+          "pos": [
+            0,
+            0,
+            0.06
+          ]
+        },
+        {
+          "name": "QD",
+          "pos": [
+            0,
+            0,
+            0.002
+          ]
+        },
+        {
+          "name": "TopRail",
+          "pos": [
+            0,
+            0.014,
+            0.03
+          ],
+          "mount": {
+            "length": 0.04
+          }
+        }
+      ],
+      "muzzleDevice": {
+        "template": "MuzzleDevice_A2FlashHider",
+        "hideTemplate": "all",
+        "colliders": "nodes",
+        "points": {
+          "muzzle": "Muzzle",
+          "rail:_QDMount": "QD"
+        },
+        "suppressed": "yes",
+        "flashSuppression": 0.8,
+        "smokeSuppression": 0.2,
+        "inaccuracyMOA": 0.5
+      },
+      "vendo": {
+        "name": "Test Hider",
+        "description": "A made-up flash hider for TubeKit's tests."
+      },
+      "hub": {
+        "price": {
+          "meat": 10
+        },
+        "unlockLevel": 1
+      }
+    },
+    {
+      "id": "FlashAbove",
+      "kind": "muzzleDevice",
+      "name": "Test Hider",
+      "mass": 0.08,
+      "nodes": [
+        {
+          "name": "Body",
+          "mesh": 4,
+          "materials": [
+            "Steel"
+          ],
+          "scale": [
+            0.3,
+            0.2,
+            0.3
+          ],
+          "colliders": [
+            {
+              "shape": "box",
+              "size": [
+                0.025,
+                0.025,
+                0.06
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Muzzle",
+          "pos": [
+            0,
+            0,
+            0.06
+          ]
+        },
+        {
+          "name": "QD",
+          "pos": [
+            0,
+            0,
+            0.002
+          ]
+        },
+        {
+          "name": "TopRail",
+          "pos": [
+            0,
+            0.014,
+            0.03
+          ],
+          "mount": {
+            "length": 0.04
+          }
+        }
+      ],
+      "muzzleDevice": {
+        "template": "MuzzleDevice_A2FlashHider",
+        "hideTemplate": "all",
+        "colliders": "nodes",
+        "points": {
+          "muzzle": "Muzzle",
+          "rail:_QDMount": "QD"
+        },
+        "suppressed": false,
+        "flashSuppression": 1.5,
+        "smokeSuppression": 0.2,
+        "inaccuracyMOA": 0.5
+      },
+      "vendo": {
+        "name": "Test Hider",
+        "description": "A made-up flash hider for TubeKit's tests."
+      },
+      "hub": {
+        "price": {
+          "meat": 10
+        },
+        "unlockLevel": 1
+      }
+    },
+    {
+      "id": "SmokeBelow",
+      "kind": "muzzleDevice",
+      "name": "Test Hider",
+      "mass": 0.08,
+      "nodes": [
+        {
+          "name": "Body",
+          "mesh": 4,
+          "materials": [
+            "Steel"
+          ],
+          "scale": [
+            0.3,
+            0.2,
+            0.3
+          ],
+          "colliders": [
+            {
+              "shape": "box",
+              "size": [
+                0.025,
+                0.025,
+                0.06
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Muzzle",
+          "pos": [
+            0,
+            0,
+            0.06
+          ]
+        },
+        {
+          "name": "QD",
+          "pos": [
+            0,
+            0,
+            0.002
+          ]
+        },
+        {
+          "name": "TopRail",
+          "pos": [
+            0,
+            0.014,
+            0.03
+          ],
+          "mount": {
+            "length": 0.04
+          }
+        }
+      ],
+      "muzzleDevice": {
+        "template": "MuzzleDevice_A2FlashHider",
+        "hideTemplate": "all",
+        "colliders": "nodes",
+        "points": {
+          "muzzle": "Muzzle",
+          "rail:_QDMount": "QD"
+        },
+        "suppressed": false,
+        "flashSuppression": 0.8,
+        "smokeSuppression": -0.1,
+        "inaccuracyMOA": 0.5
+      },
+      "vendo": {
+        "name": "Test Hider",
+        "description": "A made-up flash hider for TubeKit's tests."
+      },
+      "hub": {
+        "price": {
+          "meat": 10
+        },
+        "unlockLevel": 1
+      }
+    },
+    {
+      "id": "InaccuracyBelow",
+      "kind": "muzzleDevice",
+      "name": "Test Hider",
+      "mass": 0.08,
+      "nodes": [
+        {
+          "name": "Body",
+          "mesh": 4,
+          "materials": [
+            "Steel"
+          ],
+          "scale": [
+            0.3,
+            0.2,
+            0.3
+          ],
+          "colliders": [
+            {
+              "shape": "box",
+              "size": [
+                0.025,
+                0.025,
+                0.06
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Muzzle",
+          "pos": [
+            0,
+            0,
+            0.06
+          ]
+        },
+        {
+          "name": "QD",
+          "pos": [
+            0,
+            0,
+            0.002
+          ]
+        },
+        {
+          "name": "TopRail",
+          "pos": [
+            0,
+            0.014,
+            0.03
+          ],
+          "mount": {
+            "length": 0.04
+          }
+        }
+      ],
+      "muzzleDevice": {
+        "template": "MuzzleDevice_A2FlashHider",
+        "hideTemplate": "all",
+        "colliders": "nodes",
+        "points": {
+          "muzzle": "Muzzle",
+          "rail:_QDMount": "QD"
+        },
+        "suppressed": false,
+        "flashSuppression": 0.8,
+        "smokeSuppression": 0.2,
+        "inaccuracyMOA": -1
+      },
+      "vendo": {
+        "name": "Test Hider",
+        "description": "A made-up flash hider for TubeKit's tests."
+      },
+      "hub": {
+        "price": {
+          "meat": 10
+        },
+        "unlockLevel": 1
+      }
+    },
+    {
+      "id": "PointsText",
+      "kind": "muzzleDevice",
+      "name": "Test Hider",
+      "mass": 0.08,
+      "nodes": [
+        {
+          "name": "Body",
+          "mesh": 4,
+          "materials": [
+            "Steel"
+          ],
+          "scale": [
+            0.3,
+            0.2,
+            0.3
+          ],
+          "colliders": [
+            {
+              "shape": "box",
+              "size": [
+                0.025,
+                0.025,
+                0.06
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Muzzle",
+          "pos": [
+            0,
+            0,
+            0.06
+          ]
+        },
+        {
+          "name": "QD",
+          "pos": [
+            0,
+            0,
+            0.002
+          ]
+        },
+        {
+          "name": "TopRail",
+          "pos": [
+            0,
+            0.014,
+            0.03
+          ],
+          "mount": {
+            "length": 0.04
+          }
+        }
+      ],
+      "muzzleDevice": {
+        "template": "MuzzleDevice_A2FlashHider",
+        "hideTemplate": "all",
+        "colliders": "nodes",
+        "points": "Muzzle",
+        "suppressed": false,
+        "flashSuppression": 0.8,
+        "smokeSuppression": 0.2,
+        "inaccuracyMOA": 0.5
+      },
+      "vendo": {
+        "name": "Test Hider",
+        "description": "A made-up flash hider for TubeKit's tests."
+      },
+      "hub": {
+        "price": {
+          "meat": 10
+        },
+        "unlockLevel": 1
+      }
+    },
+    {
+      "id": "MuzzleNode",
+      "kind": "muzzleDevice",
+      "name": "Test Hider",
+      "mass": 0.08,
+      "nodes": [
+        {
+          "name": "Body",
+          "mesh": 4,
+          "materials": [
+            "Steel"
+          ],
+          "scale": [
+            0.3,
+            0.2,
+            0.3
+          ],
+          "colliders": [
+            {
+              "shape": "box",
+              "size": [
+                0.025,
+                0.025,
+                0.06
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Muzzle",
+          "pos": [
+            0,
+            0,
+            0.06
+          ]
+        },
+        {
+          "name": "QD",
+          "pos": [
+            0,
+            0,
+            0.002
+          ]
+        },
+        {
+          "name": "TopRail",
+          "pos": [
+            0,
+            0.014,
+            0.03
+          ],
+          "mount": {
+            "length": 0.04
+          }
+        }
+      ],
+      "muzzleDevice": {
+        "template": "MuzzleDevice_A2FlashHider",
+        "hideTemplate": "all",
+        "colliders": "nodes",
+        "points": {
+          "muzzle": "Nowhere"
+        },
+        "suppressed": false,
+        "flashSuppression": 0.8,
+        "smokeSuppression": 0.2,
+        "inaccuracyMOA": 0.5
+      },
+      "vendo": {
+        "name": "Test Hider",
+        "description": "A made-up flash hider for TubeKit's tests."
+      },
+      "hub": {
+        "price": {
+          "meat": 10
+        },
+        "unlockLevel": 1
+      }
+    },
+    {
+      "id": "RailNumber",
+      "kind": "muzzleDevice",
+      "name": "Test Hider",
+      "mass": 0.08,
+      "nodes": [
+        {
+          "name": "Body",
+          "mesh": 4,
+          "materials": [
+            "Steel"
+          ],
+          "scale": [
+            0.3,
+            0.2,
+            0.3
+          ],
+          "colliders": [
+            {
+              "shape": "box",
+              "size": [
+                0.025,
+                0.025,
+                0.06
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Muzzle",
+          "pos": [
+            0,
+            0,
+            0.06
+          ]
+        },
+        {
+          "name": "QD",
+          "pos": [
+            0,
+            0,
+            0.002
+          ]
+        },
+        {
+          "name": "TopRail",
+          "pos": [
+            0,
+            0.014,
+            0.03
+          ],
+          "mount": {
+            "length": 0.04
+          }
+        }
+      ],
+      "muzzleDevice": {
+        "template": "MuzzleDevice_A2FlashHider",
+        "hideTemplate": "all",
+        "colliders": "nodes",
+        "points": {
+          "rail:_QDMount": 3
+        },
+        "suppressed": false,
+        "flashSuppression": 0.8,
+        "smokeSuppression": 0.2,
+        "inaccuracyMOA": 0.5
+      },
+      "vendo": {
+        "name": "Test Hider",
+        "description": "A made-up flash hider for TubeKit's tests."
+      },
+      "hub": {
+        "price": {
+          "meat": 10
+        },
+        "unlockLevel": 1
+      }
+    }
+  ]
+}

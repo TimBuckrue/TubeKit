@@ -62,7 +62,7 @@ namespace TubeKit.Unity
         public string id = "";
 
         /// <summary>The name players see on the Skins page.</summary>
-        [Tooltip("The name players see on the Skins page in ConfiguR.")]
+        [Tooltip("The name players see on the Skins page of the wrist menu.")]
         public string skinName = "";
 
         /// <summary>The game items it is for, by ID. Items that share a UV layout can share a skin.</summary>

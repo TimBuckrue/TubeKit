@@ -2,11 +2,11 @@
 
 # Settings
 
-Pages and rows in the game's ConfiguR app, bound to BepInEx config entries. Back to the [reference index](README.md).
+Settings pages and rows on the wrist menu and in the ConfiguR app, bound to BepInEx config entries. Back to the [reference index](README.md).
 
 | Type | What it is |
 | --- | --- |
-| [`ModSettings`](#modsettings) | A mod's pages in the game's ConfiguR app, the VendO's settings app. Reach it as `mod.Settings`. |
+| [`ModSettings`](#modsettings) | A mod's settings pages: on the wrist menu's RETUBED tab, and as tabs of the VendO's ConfiguR app for a page that asks ([`SettingsPageOptions.OnConfiguR`](#settingspageoptionsonconfigur)). Reach it as `mod.Settings`. |
 | [`SettingsPage`](#settingspage) | One page of a mod in ConfiguR. Make it with [`ModSettings.AddPage`](#modsettingsaddpage), then add rows in the order they should show. |
 | [`SettingsRow`](#settingsrow) | One row of a [`SettingsPage`](#settingspage). |
 | [`ChoiceStyle`](#choicestyle) | How a choice row shows its options. |
@@ -21,11 +21,11 @@ Pages and rows in the game's ConfiguR app, bound to BepInEx config entries. Back
 public sealed class ModSettings
 ```
 
-A mod's pages in the game's ConfiguR app, the VendO's settings app. Reach it as `mod.Settings`.
+A mod's settings pages: on the wrist menu's RETUBED tab, and as tabs of the VendO's ConfiguR app for a page that asks ([`SettingsPageOptions.OnConfiguR`](#settingspageoptionsonconfigur)). Reach it as `mod.Settings`.
 
 A row shows one entry of the mod's BepInEx config. The value lives in the config file, so the Mods page's Settings shows and edits it too, and a change on either side reaches the other: the page shows a value the mod sets in code, and BepInEx raises the entry's `SettingChanged` when the player changes the row.
 
-Add pages and rows at any time, best in `Awake` after binding the entries. TubeKit builds the page in every ConfiguR the game makes (the Hub's VendO, each level's VendO), and adds it to one that is already open. Call TubeKit on the main thread. A call from another thread takes effect at the next frame.
+Add pages and rows at any time, best in `Awake` after binding the entries. TubeKit builds the page in every wrist menu, and in every ConfiguR the game makes (the Hub's VendO, each level's VendO) for a page that is there, and adds it to one that is already open. Call TubeKit on the main thread. A call from another thread takes effect at the next frame.
 
 When this RETUBED has no page hook ([`TubeFeatures.Settings`](core.md#tubefeaturessettings) is unavailable), no page is shown, every call still returns a page or row, and the settings stay in the config file and on the Mods page.
 
@@ -189,7 +189,7 @@ page.Label("Changes apply at once.");
 | --- | --- |
 | [`Key`](#settingspagekey) | The page's key in ConfiguR. |
 | [`Mod`](#settingspagemod) | The mod the page belongs to. |
-| [`OnConfiguR`](#settingspageonconfigur) | True when the page asked to be a tab in ConfiguR ([`SettingsPageOptions.OnConfiguR`](#settingspageoptionsonconfigur)). A page that asked not to be still shows there while the wrist cannot show it. |
+| [`OnConfiguR`](#settingspageonconfigur) | True when the page asked to be a tab in ConfiguR ([`SettingsPageOptions.OnConfiguR`](#settingspageoptionsonconfigur)). A page that did not ask still shows there while the wrist cannot show it, and when a VendO button opens it. |
 | [`OnWristMenu`](#settingspageonwristmenu) | True when the page is also listed on the wrist menu's RETUBED tab ([`SettingsPageOptions.OnWristMenu`](#settingspageoptionsonwristmenu)). |
 | [`Order`](#settingspageorder) | The page's place among the mods' pages ([`SettingsPageOptions.Order`](#settingspageoptionsorder)). |
 | [`Rows`](#settingspagerows) | The rows, in the order they were added. |
@@ -235,7 +235,7 @@ Property.
 public bool OnConfiguR { get; }
 ```
 
-True when the page asked to be a tab in ConfiguR ([`SettingsPageOptions.OnConfiguR`](#settingspageoptionsonconfigur)). A page that asked not to be still shows there while the wrist cannot show it.
+True when the page asked to be a tab in ConfiguR ([`SettingsPageOptions.OnConfiguR`](#settingspageoptionsonconfigur)). A page that did not ask still shows there while the wrist cannot show it, and when a VendO button opens it.
 
 ### SettingsPage.OnWristMenu
 
@@ -508,6 +508,7 @@ One row of a [`SettingsPage`](#settingspage).
 | [`Kind`](#settingsrowkind) | The kind of row. |
 | [`Label`](#settingsrowlabel) | The row's text. |
 | [`Page`](#settingsrowpage) | The page the row is on. |
+| [`ShownWhen`](#settingsrowshownwhen) | When set, the row shows only while this returns true. It is read on every refresh, as [`SettingsRow.EnabledWhen`](#settingsrowenabledwhen) is. A hidden row takes no room on the wrist: the rows under it move up. An exception counts as shown and is logged once. In ConfiguR the row hides too, on a RETUBED whose ConfiguR lets TubeKit hide a row. Elsewhere it shows. |
 | [`Changed`](#settingsrowchanged) | Raised on the main thread after the player changed the row (or pressed the button), after the entry has the new value. Changes made in code raise the entry's own `SettingChanged`, not this. A handler that throws is logged in the mod's log. |
 
 ### SettingsRow.AllowedIn
@@ -595,6 +596,25 @@ public SettingsPage Page { get; }
 
 The page the row is on.
 
+### SettingsRow.ShownWhen
+
+Property.
+
+```csharp
+public Func<bool> ShownWhen { get; set; }
+```
+
+When set, the row shows only while this returns true. It is read on every refresh, as [`SettingsRow.EnabledWhen`](#settingsrowenabledwhen) is. A hidden row takes no room on the wrist: the rows under it move up. An exception counts as shown and is logged once. In ConfiguR the row hides too, on a RETUBED whose ConfiguR lets TubeKit hide a row. Elsewhere it shows.
+
+Example:
+
+A line shown only while a setting waits for a restart:
+
+```csharp
+var note = page.Label("Restart the game to apply");
+note.ShownWhen = () => Quality.Value != qualityAtStart;
+```
+
 ### SettingsRow.Changed
 
 Event.
@@ -632,8 +652,8 @@ Options for a settings page. All are optional.
 | --- | --- |
 | [`constructor`](#settingspageoptionsconstructor) |  |
 | [`Key`](#settingspageoptionskey) | The page's key in ConfiguR. Null means one made from the mod's GUID and the title. Letters, digits, and underscores: other characters become underscores. Keep it the same between releases. Keys that start with "recomp" are RETUBED's and are refused with one warning, and a made key is used. A key another mod's page has gets a number added, with one warning. |
-| [`OnConfiguR`](#settingspageoptionsonconfigur) | True, the default: the page is a tab in the VendO's ConfiguR app. False keeps it on the wrist menu's RETUBED tab only, so ConfiguR stays short. The page still shows in ConfiguR when the wrist cannot show it: when [`SettingsPageOptions.OnWristMenu`](#settingspageoptionsonwristmenu) is false too, or [`TubeFeatures.WristMenu`](core.md#tubefeatureswristmenu) is unavailable (this game build's wrist menu is not as TubeKit knows it, or the RETUBED tab has no free place). |
-| [`OnWristMenu`](#settingspageoptionsonwristmenu) | True, the default: the page is also listed on the wrist menu's RETUBED tab, so the player can change it mid-run without a VendO. False keeps it on the VendO's ConfiguR app only, for a page that makes no sense away from a VendO. |
+| [`OnConfiguR`](#settingspageoptionsonconfigur) | False, the default: the page is on the wrist menu's RETUBED tab only, so the VendO's ConfiguR app stays short. True also makes it a tab in ConfiguR, for a page that belongs at a VendO too. The page shows in ConfiguR anyway when the wrist cannot show it: when [`SettingsPageOptions.OnWristMenu`](#settingspageoptionsonwristmenu) is false, or [`TubeFeatures.WristMenu`](core.md#tubefeatureswristmenu) is unavailable (this game build's wrist menu is not as TubeKit knows it, or the RETUBED tab has no free place), and when a VendO button opens it ([`VendoButtonAction.OpenSettings`](vendo.md#vendobuttonactionopensettings)). |
+| [`OnWristMenu`](#settingspageoptionsonwristmenu) | True, the default: the page is on the wrist menu's RETUBED tab, so the player can change it mid-run without a VendO. False keeps it on the VendO's ConfiguR app only, for a page that makes no sense away from a VendO. |
 | [`Order`](#settingspageoptionsorder) | Where the page goes among the mods' pages: lower first, then in the order the pages were added. Every mod page comes after RETUBED's own pages. Default 0. |
 
 ### SettingsPageOptions.constructor
@@ -664,7 +684,7 @@ Property.
 public bool OnConfiguR { get; set; }
 ```
 
-True, the default: the page is a tab in the VendO's ConfiguR app. False keeps it on the wrist menu's RETUBED tab only, so ConfiguR stays short. The page still shows in ConfiguR when the wrist cannot show it: when [`SettingsPageOptions.OnWristMenu`](#settingspageoptionsonwristmenu) is false too, or [`TubeFeatures.WristMenu`](core.md#tubefeatureswristmenu) is unavailable (this game build's wrist menu is not as TubeKit knows it, or the RETUBED tab has no free place).
+False, the default: the page is on the wrist menu's RETUBED tab only, so the VendO's ConfiguR app stays short. True also makes it a tab in ConfiguR, for a page that belongs at a VendO too. The page shows in ConfiguR anyway when the wrist cannot show it: when [`SettingsPageOptions.OnWristMenu`](#settingspageoptionsonwristmenu) is false, or [`TubeFeatures.WristMenu`](core.md#tubefeatureswristmenu) is unavailable (this game build's wrist menu is not as TubeKit knows it, or the RETUBED tab has no free place), and when a VendO button opens it ([`VendoButtonAction.OpenSettings`](vendo.md#vendobuttonactionopensettings)).
 
 ### SettingsPageOptions.OnWristMenu
 
@@ -674,7 +694,7 @@ Property.
 public bool OnWristMenu { get; set; }
 ```
 
-True, the default: the page is also listed on the wrist menu's RETUBED tab, so the player can change it mid-run without a VendO. False keeps it on the VendO's ConfiguR app only, for a page that makes no sense away from a VendO.
+True, the default: the page is on the wrist menu's RETUBED tab, so the player can change it mid-run without a VendO. False keeps it on the VendO's ConfiguR app only, for a page that makes no sense away from a VendO.
 
 ### SettingsPageOptions.Order
 

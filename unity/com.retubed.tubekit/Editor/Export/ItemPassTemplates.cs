@@ -27,6 +27,14 @@ namespace TubeKit.Unity.Editor
         TubeKitFirearm gun;
         /// <summary>format 7: a glove skin</summary>
         TubeKitGloves gloves;
+        /// <summary>format 10: a melee weapon</summary>
+        TubeKitMelee melee;
+        /// <summary>format 10: the melee weapon's TubeKit Point with Grip, or null</summary>
+        Node meleeGrip;
+        /// <summary>format 10: a muzzle device</summary>
+        TubeKitMuzzleDevice device;
+        /// <summary>format 10: the muzzle device's points: muzzle or rail:&lt;name&gt; to its node and point</summary>
+        readonly List<KeyValuePair<string, KeyValuePair<Node, TubeKitPoint>>> devicePoints = new List<KeyValuePair<string, KeyValuePair<Node, TubeKitPoint>>>();
         /// <summary>The kind's component on the root, or null for a prop or an attachment.</summary>
         internal MonoBehaviour KindComponent;
         readonly List<KeyValuePair<Node, TubeKitPoint>> gunPoints = new List<KeyValuePair<Node, TubeKitPoint>>();
@@ -37,9 +45,9 @@ namespace TubeKit.Unity.Editor
         readonly Dictionary<string, TubeKitPoint> writtenRails = new Dictionary<string, TubeKitPoint>(StringComparer.Ordinal);
 
         /// <summary>The kind for messages: prop, attachment, round, magazine, or gun.</summary>
-        internal string KindLabel => round != null ? "round" : magazine != null ? "magazine" : gun != null ? "gun" : gloves != null ? "glove" : attachment ? "attachment" : "prop";
+        internal string KindLabel => round != null ? "round" : magazine != null ? "magazine" : gun != null ? "gun" : gloves != null ? "glove" : melee != null ? "melee weapon" : device != null ? "muzzle device" : attachment ? "attachment" : "prop";
 
-        OptionalFloat TemplateMass => round != null ? round.mass : magazine != null ? magazine.mass : gun != null ? gun.mass : gloves != null ? gloves.mass : default;
+        OptionalFloat TemplateMass => round != null ? round.mass : magazine != null ? magazine.mass : gun != null ? gun.mass : gloves != null ? gloves.mass : melee != null ? melee.mass : device != null ? device.mass : default;
 
         DefinitionSet Defs => shared.Definitions ?? new DefinitionSet(null, null);
 
@@ -54,11 +62,15 @@ namespace TubeKit.Unity.Editor
             var m = Root.GetComponent<TubeKitMagazine>();
             var g = Root.GetComponent<TubeKitFirearm>();
             var gl = Root.GetComponent<TubeKitGloves>();
+            var me = Root.GetComponent<TubeKitMelee>();
+            var dv = Root.GetComponent<TubeKitMuzzleDevice>();
             var present = new List<MonoBehaviour>();
             if (r != null) present.Add(r);
             if (m != null) present.Add(m);
             if (g != null) present.Add(g);
             if (gl != null) present.Add(gl);
+            if (me != null) present.Add(me);
+            if (dv != null) present.Add(dv);
             if (present.Count > 1)
             {
                 var names = new List<string>();
@@ -72,20 +84,22 @@ namespace TubeKit.Unity.Editor
             if (r != null) round = r;
             else if (m != null) magazine = m;
             else if (g != null) { gun = g; firearm = true; }
-            else gloves = gl;
+            else if (gl != null) gloves = gl;
+            else if (me != null) melee = me;
+            else device = dv;
             if (Item.kind == ItemKind.Attachment)
                 Warn("The item is a " + KindLabel + ", as it has a " + ComponentTitle(KindComponent) + ", so its Kind, Attachment, is not used. Set Kind to Prop.", Item);
-            return round != null ? "round" : magazine != null ? "magazine" : gloves != null ? PackageReader.GlovesKind : TemplateModel.FirearmKind;
+            return round != null ? "round" : magazine != null ? "magazine" : gloves != null ? PackageReader.GlovesKind : melee != null ? PackageReader.MeleeKind : device != null ? PackageReader.MuzzleDeviceKind : TemplateModel.FirearmKind;
         }
 
         static string ComponentTitle(Component c) =>
             c is TubeKitRound ? "TubeKit Round" : c is TubeKitMagazine ? "TubeKit Magazine" : c is TubeKitFirearm ? "TubeKit Firearm" : c is TubeKitGloves ? "TubeKit Gloves"
-            : c is TubeKitPart ? "TubeKit Part" : c.GetType().Name;
+            : c is TubeKitMelee ? "TubeKit Melee" : c is TubeKitBlade ? "TubeKit Blade" : c is TubeKitMuzzleDevice ? "TubeKit Muzzle Device" : c is TubeKitPart ? "TubeKit Part" : c.GetType().Name;
 
         /// <summary>A kind's component below the root: an error, it works only on the root.</summary>
         void KindOnChild(GameObject go)
         {
-            foreach (var c in new MonoBehaviour[] { go.GetComponent<TubeKitRound>(), go.GetComponent<TubeKitMagazine>(), go.GetComponent<TubeKitFirearm>(), go.GetComponent<TubeKitGloves>() })
+            foreach (var c in new MonoBehaviour[] { go.GetComponent<TubeKitRound>(), go.GetComponent<TubeKitMagazine>(), go.GetComponent<TubeKitFirearm>(), go.GetComponent<TubeKitGloves>(), go.GetComponent<TubeKitMelee>(), go.GetComponent<TubeKitMuzzleDevice>() })
                 if (c != null)
                     Error(Who(go) + " has a " + ComponentTitle(c) + ", which works only on the item's root. Move it to the root.", c);
             // format 8: a skin is a prefab of its own
@@ -100,6 +114,26 @@ namespace TubeKit.Unity.Editor
         /// </summary>
         bool TakeGunPoint(Node node, TubeKitPoint p)
         {
+            // a muzzle device's muzzle and the template's mounts
+            if (device != null && (p.role == PointRole.Muzzle || p.role == PointRole.Rail))
+            {
+                string key = p.role == PointRole.Muzzle ? "muzzle" : PackageReader.RailPoint + (p.railName ?? "").Trim();
+                if (p.role == PointRole.Rail && (p.ownRail || (p.railName ?? "").Trim().Length == 0))
+                {
+                    Error(Who(node.Go) + " has a TubeKit Point with Rail" + (p.ownRail ? " and Own Rail" : " and no Rail Name") + ". On a muzzle device a Rail point moves one of the template's mounts by its name: set Rail Name, or put a TubeKit Mount on the node for a rail of its own.", p);
+                    return true;
+                }
+                if (devicePoints.Exists(x => x.Key == key)) Error(Who(node.Go) + " is a second " + key + " point. Keep one.", p);
+                else devicePoints.Add(new KeyValuePair<string, KeyValuePair<Node, TubeKitPoint>>(key, new KeyValuePair<Node, TubeKitPoint>(node, p)));
+                return true;
+            }
+            // a melee weapon's grip
+            if (melee != null && p.role == PointRole.MainGrip)
+            {
+                if (meleeGrip != null) Error(Who(node.Go) + " has a TubeKit Point with Grip, and " + Who(meleeGrip.Go) + " has one already. Keep one.", p);
+                else meleeGrip = node;
+                return true;
+            }
             bool gunOnly = p.role == PointRole.Action || p.role == PointRole.MainGrip || p.role == PointRole.ForeGrip
                            || p.role == PointRole.Stock || p.role == PointRole.Rail || p.role == PointRole.Well || p.role == PointRole.WellEntry;
             if (firearm && (gunOnly || p.role == PointRole.Muzzle))
@@ -132,6 +166,15 @@ namespace TubeKit.Unity.Editor
             else if (magazine != null) DoMagazine();
             else if (gun != null) DoFirearm();
             else if (gloves != null) DoGloves();
+            else if (melee != null) DoMelee();
+            else if (device != null) DoMuzzleDevice();
+            if (melee == null)
+                foreach (var n in Nodes)
+                {
+                    var tb = n.Go.GetComponent<TubeKitBlade>();
+                    if (tb != null)
+                        Error(Who(n.Go) + " has a TubeKit Blade, which is only for a melee weapon. Add a TubeKit Melee to the root, or remove the blade.", tb);
+                }
         }
 
         // ------------------------------------------------------------------------------------------ shared
@@ -592,6 +635,15 @@ namespace TubeKit.Unity.Editor
                     }
                     name = PackageReader.RailPoint + rail;
                 }
+                else if (p.role == PointRole.ForeGrip && p.hold != 1)
+                {
+                    if (p.hold < 2 || p.hold > PackageReader.MostForeGrips)
+                    {
+                        Error(Who(n.Go) + "'s Fore Grip has Hold " + p.hold + ". Set it from 1 to " + PackageReader.MostForeGrips + ".", p);
+                        continue;
+                    }
+                    name = PackageReader.ForeGripPoint + p.hold;
+                }
                 else name = PointName(p.role);
                 if (byName.TryGetValue(name, out var first))
                 {
@@ -602,6 +654,14 @@ namespace TubeKit.Unity.Editor
                 pf.Points[name] = n.Name;
                 writtenPoints[name] = p;
             }
+            // an extra hold copies the template's fore grip, which the Hold 1 point names
+            if (!byName.ContainsKey(PackageReader.ForeGripPoint))
+                foreach (var kv in writtenPoints)
+                    if (PackageReader.ExtraForeGrip(kv.Key) > 0)
+                    {
+                        Error(Who(kv.Value.gameObject) + " is Fore Grip Hold " + kv.Value.hold + ", and the gun has no Fore Grip Hold 1, the template's fore grip it copies. Add one, or set this one to Hold 1.", kv.Value);
+                        break;
+                    }
 
             pf.SlideTravel = AtLeast0(g.slideTravel, "Slide Travel", " meters");
             pf.RecoilFactor = Above0(g.recoilFactor, "Recoil Factor", "");
@@ -668,7 +728,8 @@ namespace TubeKit.Unity.Editor
         }
 
         static string PointLabel(TubeKitPoint p) =>
-            p.role == PointRole.Rail ? "rail " + (p.railName ?? "").Trim() : Nice(p.role.ToString()).ToLowerInvariant();
+            p.role == PointRole.Rail ? "rail " + (p.railName ?? "").Trim()
+            : p.role == PointRole.ForeGrip && p.hold != 1 ? "fore grip hold " + p.hold : Nice(p.role.ToString()).ToLowerInvariant();
 
         // ------------------------------------------------------------------------------------------ package paths
         static readonly Regex PartPath = new Regex(@"^firearm\.parts\[(\d+)\]");

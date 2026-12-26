@@ -30,7 +30,7 @@ you write no code, and you need no Unity. The [next page](sound-one-gun.md) does
    ```
 
    The folder holds the files every mod needs, and `items\sounds.json` with the folder `items\sounds` beside it. The
-   template's code also adds a page with an **Enabled** switch to the game's ConfiguR app, as an example. It does not
+   template's code also adds a page with an **Enabled** switch to the wrist menu's RETUBED tab, as an example. It does not
    touch sounds: leave it.
 
 2. Put your WAV file in `C:\MySounds\items\sounds` as `click.wav`.

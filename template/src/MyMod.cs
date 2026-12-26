@@ -18,7 +18,7 @@ namespace MyMod
             // first: TubeKit knows the mod from here on (its log, its folders, its settings, its self-test)
             Mod = TubeMod.Register(this);
 
-            // a setting, saved in BepInEx\config\<GUID>.cfg, and a page for it in the game's ConfiguR app
+            // a setting, saved in BepInEx\config\<GUID>.cfg, and a page for it on the wrist menu's RETUBED tab
             Enabled = Config.Bind("General", "Enabled", true, "Turns the mod's feature on or off.");
             Mod.Settings.AddPage(ModInfo.Name).Toggle(Enabled, "Enabled");
             Enabled.SettingChanged += (sender, args) => Mod.Log.Info("Enabled is now " + Enabled.Value);

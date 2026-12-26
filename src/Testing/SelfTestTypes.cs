@@ -310,7 +310,7 @@ namespace TubeKit
             string why;
             UnpauseIfPaused();
             try { why = SelfTestGame.StartLevel(contentId); }
-            catch (Exception e) { why = "the game's scene loading is not as TubeKit knows it (" + e.GetType().Name + ": " + e.Message + ")"; }
+            catch (Exception e) { why = "the game's scene loading is not as TubeKit knows it (" + Err(e) + ")"; }
             if (why != null)
             {
                 Check(what, false, why);
@@ -391,7 +391,7 @@ namespace TubeKit
                 try { SelfTestGame.StartHubTransition(); }
                 catch (Exception e)
                 {
-                    Check(what, false, "the game's scene loading is not as TubeKit knows it (" + e.GetType().Name + ": " + e.Message + ")");
+                    Check(what, false, "the game's scene loading is not as TubeKit knows it (" + Err(e) + ")");
                     yield break;
                 }
             }
@@ -562,7 +562,7 @@ namespace TubeKit
             int n;
             string where;
             try { n = SelfTestWrist.Count(lastPixels, PictureWidth, PictureHeight, lastViewProj, area, colorRule, out where); }
-            catch (Exception e) { n = -1; where = e.GetType().Name + ": " + e.Message; }
+            catch (Exception e) { n = -1; where = Err(e); }
             Log($"pixels in {(area != null ? area.name : "nothing")}: {n} ({where})");
             return n;
         }
@@ -580,20 +580,42 @@ namespace TubeKit
         {
             string why = "the wrist menu did not open in time";
             yield return SelfTestRunner.Flatten(SelfTestWrist.Open(seconds, w => why = w, () => Ended),
-                                                e => why = "opening it failed (" + e.GetType().Name + ": " + e.Message + ")", () => Ended);
+                                                e => why = "opening it failed (" + Err(e) + ")", () => Ended);
             if (Ended) yield break;
             Check("the wrist menu is open", why == null, why ?? "held in front of the head camera");
         }
 
+        /// <summary>an exception for a log line or a check's detail: its type, its message, and where it was thrown</summary>
+        static string Err(Exception e)
+        {
+            while (e is System.Reflection.TargetInvocationException && e.InnerException != null) e = e.InnerException;
+            var frames = new List<string>();
+            foreach (var line in (e.StackTrace ?? "").Split('\n'))
+            {
+                var f = line.Trim();
+                if (f.Length == 0) continue;
+                if (f.StartsWith("at ", StringComparison.Ordinal)) f = f.Substring(3);
+                frames.Add(f);
+                if (frames.Count == 6) break;
+            }
+            return e.GetType().Name + ": " + e.Message + (frames.Count > 0 ? " (at " + string.Join(" < ", frames) + ")" : "");
+        }
+
         /// <summary>Lets go of the wrist menu: the game's own wrist menu logic is back.</summary>
         public void CloseWristMenu() => SelfTestWrist.Release();
+
+        /// <summary>
+        /// True when RETUBED draws the wrist menu's RETUBED tab and TubeKit's pages and buttons are on it (a RETUBED with
+        /// its own wrist page). False when TubeKit draws the tab itself. The wrist calls of this class work in both.
+        /// </summary>
+        public bool WristDrawnByRetubed => WristClient.Active;
 
         /// <summary>The text on the wrist menu's current tab, such as "RETUBED", or null when there is none.</summary>
         /// <returns>The text, or null.</returns>
         public string WristTab()
         {
             try { return SelfTestWrist.CurrentTab(); }
-            catch (Exception e) { Log("reading the wrist menu: " + e.GetType().Name + ": " + e.Message); return null; }
+            catch (Exception e) { Log("reading the wrist menu: " + Err(e)); return null; }
         }
 
         /// <summary>
@@ -605,7 +627,7 @@ namespace TubeKit
         {
             string why;
             try { why = SelfTestWrist.PressTab(name); }
-            catch (Exception e) { why = e.GetType().Name + ": " + e.Message; }
+            catch (Exception e) { why = Err(e); }
             if (why != null) Log("pressing a wrist tab: " + why);
             return why == null;
         }
@@ -620,7 +642,7 @@ namespace TubeKit
         {
             string why;
             try { why = SelfTestWrist.PressControl(text); }
-            catch (Exception e) { why = e.GetType().Name + ": " + e.Message; }
+            catch (Exception e) { why = Err(e); }
             if (why != null) Log("pressing a wrist control: " + why);
             return why == null;
         }
@@ -630,7 +652,7 @@ namespace TubeKit
         public IReadOnlyList<string> WristListShown()
         {
             try { return SelfTestWrist.ListShown(); }
-            catch (Exception e) { Log("reading the RETUBED list: " + e.GetType().Name + ": " + e.Message); return new string[0]; }
+            catch (Exception e) { Log("reading the RETUBED list: " + Err(e)); return new string[0]; }
         }
 
         /// <summary>
@@ -645,7 +667,7 @@ namespace TubeKit
             if (page == null) { Check("the settings page is shown on the wrist", false, "no page given"); yield break; }
             string why = "the page did not open in time";
             yield return SelfTestRunner.Flatten(SelfTestWrist.OpenPage(page, seconds, w => why = w, () => Ended),
-                                                e => why = "opening it failed (" + e.GetType().Name + ": " + e.Message + ")", () => Ended);
+                                                e => why = "opening it failed (" + Err(e) + ")", () => Ended);
             if (Ended) yield break;
             Check($"the settings page {page.Title} is shown on the wrist", why == null, why ?? $"{page.Rows.Count} rows, shown on {page.ShownOnWrist} wrist menu(s)");
         }
@@ -660,7 +682,7 @@ namespace TubeKit
         {
             string text, why;
             try { text = SelfTestWrist.Shown(row, out why); }
-            catch (Exception e) { text = null; why = e.GetType().Name + ": " + e.Message; }
+            catch (Exception e) { text = null; why = Err(e); }
             if (text == null) Log("reading a wrist row: " + why);
             return text;
         }
@@ -677,7 +699,7 @@ namespace TubeKit
         {
             string why;
             try { why = SelfTestWrist.Set(row, shown); }
-            catch (Exception e) { why = e.GetType().Name + ": " + e.Message; }
+            catch (Exception e) { why = Err(e); }
             if (why != null) Log("setting a wrist row: " + why);
             return why == null;
         }
@@ -692,7 +714,7 @@ namespace TubeKit
         {
             string why;
             try { why = SelfTestWrist.Press(row); }
-            catch (Exception e) { why = e.GetType().Name + ": " + e.Message; }
+            catch (Exception e) { why = Err(e); }
             if (why != null) Log("pressing a wrist row: " + why);
             return why == null;
         }
@@ -705,7 +727,7 @@ namespace TubeKit
             bool? dim;
             string why;
             try { dim = SelfTestWrist.Dimmed(row, out why); }
-            catch (Exception e) { dim = null; why = e.GetType().Name + ": " + e.Message; }
+            catch (Exception e) { dim = null; why = Err(e); }
             if (dim == null) Log("reading a wrist row: " + why);
             return dim == true;
         }
@@ -722,7 +744,7 @@ namespace TubeKit
             if (button == null) { Check("the wrist button did what it says", false, "no button given"); yield break; }
             string why = "the press did not finish in time";
             yield return SelfTestRunner.Flatten(SelfTestWrist.PressButton(button, seconds, w => why = w, () => Ended),
-                                                e => why = "pressing it failed (" + e.GetType().Name + ": " + e.Message + ")", () => Ended);
+                                                e => why = "pressing it failed (" + Err(e) + ")", () => Ended);
             if (Ended) yield break;
             Check($"the wrist button {button.Definition.Name} did what it says", why == null, why ?? $"{button.Presses} press(es)");
         }
@@ -751,8 +773,8 @@ namespace TubeKit
         /// <returns>The lines.</returns>
         public string WristMenuReport()
         {
-            try { return WristMenus.Report(); }
-            catch (Exception e) { return "the wrist menu could not be measured: " + e.GetType().Name + ": " + e.Message; }
+            try { return WristClient.Active ? WristClient.Report() : WristMenus.Report(); }
+            catch (Exception e) { return "the wrist menu could not be measured: " + Err(e); }
         }
 
         /// <summary>
@@ -764,7 +786,7 @@ namespace TubeKit
         public void SetPlaceForTest(SettingsPlaces? place)
         {
             try { SelfTestWrist.SetPlace(place.HasValue ? (int?)(int)place.Value : null); }
-            catch (Exception e) { Log("setting the place failed: " + e.GetType().Name + ": " + e.Message); }
+            catch (Exception e) { Log("setting the place failed: " + Err(e)); }
         }
 
         /// <summary>
@@ -789,7 +811,7 @@ namespace TubeKit
                 bool finished = false;
                 string error = null;
                 try { SelfTestGame.SpawnAsync(def, position, (g, err) => { got = g; error = err; finished = true; }); }
-                catch (Exception e) { error = e.GetType().Name + ": " + e.Message; finished = true; }
+                catch (Exception e) { error = Err(e); finished = true; }
                 float t0 = Time.realtimeSinceStartup;
                 while (!finished && !Ended && Time.realtimeSinceStartup - t0 < seconds) yield return null;
                 if (!finished) Log($"spawn {contentId}: not there after {seconds:F0} s");
@@ -802,7 +824,9 @@ namespace TubeKit
 
         /// <summary>
         /// Opens one of the mod's settings pages in the Hub's ConfiguR app, as the player does on the VendO, and records
-        /// the check "the settings page &lt;title&gt; is shown". Call it in the Hub.
+        /// the check "the settings page &lt;title&gt; is shown". Call it in the Hub. Only a page that is in ConfiguR
+        /// opens here (<see cref="SettingsPageOptions.OnConfiguR"/>). A page on the wrist only, the default, opens with
+        /// <see cref="OpenWristSettings"/>.
         /// </summary>
         /// <param name="page">The page, as <see cref="SettingsPage"/> returned it.</param>
         /// <param name="seconds">The longest wait in real seconds.</param>
@@ -821,10 +845,15 @@ namespace TubeKit
                 yield break;
             }
             string what = $"the settings page {page.Title} is shown";
+            if (!Backend.SettingsHub.InConfiguR(page))
+            {
+                Check(what, false, "the page is on the wrist only (OnConfiguR false): open it with OpenWristSettings");
+                yield break;
+            }
             string why = "the page did not open in time";
             bool finished = false;
             yield return SelfTestRunner.Flatten(SelfTestSettings.Open(page, seconds, w => { why = w; finished = true; }, () => Ended),
-                                                e => { why = "opening it failed (" + e.GetType().Name + ": " + e.Message + ")"; finished = true; },
+                                                e => { why = "opening it failed (" + Err(e) + ")"; finished = true; },
                                                 () => Ended);
             if (Ended) yield break;
             if (!finished) why = "opening it ended early";
@@ -843,7 +872,7 @@ namespace TubeKit
         {
             string text, why;
             try { text = SelfTestSettings.Shown(row, out why); }
-            catch (Exception e) { text = null; why = e.GetType().Name + ": " + e.Message; }
+            catch (Exception e) { text = null; why = Err(e); }
             if (text == null) Log("reading a settings row: " + why);
             return text;
         }
@@ -863,7 +892,7 @@ namespace TubeKit
         {
             string why;
             try { why = SelfTestSettings.Set(row, shown); }
-            catch (Exception e) { why = e.GetType().Name + ": " + e.Message; }
+            catch (Exception e) { why = Err(e); }
             if (why != null) Log("setting a settings row: " + why);
             return why == null;
         }
@@ -879,7 +908,7 @@ namespace TubeKit
         {
             string why;
             try { why = SelfTestSettings.Press(row); }
-            catch (Exception e) { why = e.GetType().Name + ": " + e.Message; }
+            catch (Exception e) { why = Err(e); }
             if (why != null) Log("pressing a settings row: " + why);
             return why == null;
         }
@@ -895,7 +924,7 @@ namespace TubeKit
             bool? dim;
             string why;
             try { dim = SelfTestSettings.Dimmed(row, out why); }
-            catch (Exception e) { dim = null; why = e.GetType().Name + ": " + e.Message; }
+            catch (Exception e) { dim = null; why = Err(e); }
             if (dim == null) Log("reading a settings row: " + why);
             return dim == true;
         }
@@ -907,7 +936,7 @@ namespace TubeKit
         {
             string text, why;
             try { text = SelfTestSettings.TabText(page, out why); }
-            catch (Exception e) { text = null; why = e.GetType().Name + ": " + e.Message; }
+            catch (Exception e) { text = null; why = Err(e); }
             if (text == null) Log("reading a settings tab: " + why);
             return text;
         }
@@ -921,7 +950,7 @@ namespace TubeKit
         public int SettingsRowCount(SettingsPage page)
         {
             try { return SelfTestSettings.RowCount(page); }
-            catch (Exception e) { Log("reading a settings page: " + e.GetType().Name + ": " + e.Message); return -1; }
+            catch (Exception e) { Log("reading a settings page: " + Err(e)); return -1; }
         }
 
         /// <summary>
@@ -951,7 +980,7 @@ namespace TubeKit
             string why = "the press did not finish in time", detail = null;
             bool finished = false;
             yield return SelfTestRunner.Flatten(SelfTestVendoButtons.Press(button, seconds, (w, d) => { why = w; detail = d; finished = true; }, () => Ended),
-                                                e => { why = "pressing it failed (" + e.GetType().Name + ": " + e.Message + ")"; finished = true; },
+                                                e => { why = "pressing it failed (" + Err(e) + ")"; finished = true; },
                                                 () => Ended);
             if (Ended) yield break;
             if (!finished) why = "pressing it ended early";
@@ -968,7 +997,7 @@ namespace TubeKit
         {
             string why;
             try { why = button == null ? "no button given" : SelfTestVendoButtons.Shown(button); }
-            catch (Exception e) { why = e.GetType().Name + ": " + e.Message; }
+            catch (Exception e) { why = Err(e); }
             if (why != null) Log($"the VendO button {button?.Definition.Name}: {why}");
             return why == null;
         }
@@ -981,14 +1010,14 @@ namespace TubeKit
         public string VendoCurrentApp()
         {
             try { return SelfTestVendoButtons.CurrentApp(); }
-            catch (Exception e) { Log("reading the VendO: " + e.GetType().Name + ": " + e.Message); return null; }
+            catch (Exception e) { Log("reading the VendO: " + Err(e)); return null; }
         }
 
         /// <summary>Runs the wrist menu's Clear Everything: every item no hand holds is removed.</summary>
         public void ClearEverything()
         {
             try { SelfTestGame.ClearUnequipped(); }
-            catch (Exception e) { Log("Clear Everything failed: " + e.GetType().Name + ": " + e.Message); }
+            catch (Exception e) { Log("Clear Everything failed: " + Err(e)); }
         }
     }
 

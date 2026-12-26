@@ -31,10 +31,10 @@ parts of yours can move as its parts, and what **Test in Game** does with it.
 
 | Kind | Game guns you can use | How a hand works it | Page |
 | --- | --- | --- | --- |
-| Self-loading | `G17Gen3`, `M1911A1`, `M4A1`, `AKM`, `SCARL`, `P90_USG`, `SterlingMk4`, and the game's other pistols, rifles, and submachine guns that load themselves | It loads the next round itself as it fires | [Your first pistol](gun-first-pistol.md), [A rifle](gun-rifle.md) |
+| Self-loading | `G17Gen3`, `M1911A1`, `M4A1`, `AKM`, `SCARL`, `P90_USG`, `SterlingMk4`, `AKMS`, `AKS74`, `AKS74U`, `CivFlattopAR15`, `SPAS12` (it pumps too, see [A SPAS-12](gun-spas12.md)), and the game's other pistols, rifles, and submachine guns that load themselves | It loads the next round itself as it fires | [Your first pistol](gun-first-pistol.md), [A rifle](gun-rifle.md) |
 | Pump | `Model37`, `Model37_Extended`, `Model37_Stakeout` | The fore-end back and forward between shots | [A pump shotgun](gun-pump.md) |
 | Bolt action | `M24A1`, `M24A2`, `Mosin9130` | The bolt up, back, forward, and down between shots | [A bolt-action rifle](gun-bolt-action.md) |
-| Break action | `ThrowbackSingleShotgun_12Gauge`, `CoachGun12g` (two barrels), `ContenderG2`, and the derringers that break open | The barrels broken open to load and to take the cases out | [A break-action shotgun](gun-break-action.md) |
+| Break action | `ThrowbackSingleShotgun_12Gauge`, `CoachGun12g`, `CoachGun12g_Full`, `CoachGun12g_SawedOff`, and `CortariShotgun_12Gauge` (two barrels each), `ContenderG2`, and the derringers that break open | The barrels broken open to load and to take the cases out | [A break-action shotgun](gun-break-action.md) |
 | Rolling block | `RollingBlockRifle8x50`, `RollingBlockCreedmoor`, `RollingBlock1867Pistol` | The hammer cocked, the block rolled back to load, and forward again | [A rolling-block rifle](gun-rolling-block.md) |
 | Revolver | `PythonRevolver`, `Model442Revolver` | The cylinder swung out to load and to push the cases out | [A revolver](gun-revolver.md) |
 

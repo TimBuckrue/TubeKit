@@ -3,7 +3,7 @@
   "version": 5,
   "minReader": 1,
   "producer": "written by hand",
-  "source": "Rail Kit by yourname, the example mod of TubeKit 4 Weenies, as a reader's project has it: Set Up Project's Box, Rail Cover, and Rail Light, the Crate of the first mod, the Pistol, Magazine, Round, and Rifle of the gun pages, with the shapes, sizes, and colors TubeKit for Unity's starters give them, and the gun pages' Shotgun, BoltRifle, BreakShotgun, BlockRifle, and Revolver, the starter's children replaced by the plain shapes those pages add (Unity's built-in shapes and plain materials only)",
+  "source": "Rail Kit by yourname, the example mod of TubeKit 4 Weenies, as a reader's project has it: Set Up Project's Box, Rail Cover, and Rail Light, the Crate of the first mod, the Pistol, Magazine, Round, and Rifle of the gun pages, with the shapes, sizes, and colors TubeKit for Unity's starters give them, and the gun pages' Shotgun, BoltRifle, BreakShotgun, BlockRifle, Revolver, and Spas, the starter's children replaced by the plain shapes those pages add (Unity's built-in shapes and plain materials only)",
   "materials": [
     { "id": "BoxBody", "color": [0.55, 0.42, 0.3], "metal": 0, "roughness": 0.7 },
     { "id": "CrateBody", "color": [0.55, 0.42, 0.3], "metal": 0, "roughness": 0.7 },
@@ -235,6 +235,22 @@
         "colliders": "template"
       },
       "vendo": { "name": "Revolver", "folders": ["item:PythonRevolver"], "description": "" }
+    },
+    {
+      "id": "Spas",
+      "kind": "firearm_from_template",
+      "name": "SPAS",
+      "nodes": [
+        { "name": "Pump", "primitive": "cube", "materials": ["PlainShape"], "pos": [0, 0.055, 0.476], "scale": [0.063, 0.077, 0.285] },
+        { "name": "Stock", "primitive": "cube", "materials": ["PlainShape"], "pos": [0, -0.002, -0.301], "scale": [0.042, 0.106, 0.037] }
+      ],
+      "firearm": {
+        "template": "SPAS12",
+        "parts": [ { "role": "pump", "node": "Pump" }, { "role": "stock", "node": "Stock" } ],
+        "hideTemplate": "bound",
+        "colliders": "template"
+      },
+      "vendo": { "name": "SPAS", "folders": ["item:SPAS12"], "description": "" }
     }
   ]
 }

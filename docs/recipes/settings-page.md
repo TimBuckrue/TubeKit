@@ -1,6 +1,6 @@
 # A settings page with a toggle, a choice, and a slider
 
-A page in the game's ConfiguR app. Each row is bound to an entry of the mod's BepInEx config, so the Mods page's
+A page on the wrist menu's RETUBED tab. Each row is bound to an entry of the mod's BepInEx config, so the Mods page's
 Settings editor shows the same values. The player's change is written to the entry at once and saved.
 
 ## The code
@@ -61,15 +61,15 @@ public class LampSettings : BaseUnityPlugin
         brightness.SettingChanged += (sender, args) => mod.Log.Debug("Brightness is now " + brightness.Value);
 
         if (!page.Status.IsAvailable)
-            mod.Log.Info("The Lamp page is not in the ConfiguR app: " + page.Status.Reason + " The settings are on the Mods page.");
+            mod.Log.Info("The Lamp page is not shown: " + page.Status.Reason + " The settings are on the Mods page.");
     }
 }
 ```
 
 ## What you see
 
-Open the VendO in the Hub, then its ConfiguR app. **Lamp** is a tab after RETUBED's own tabs, with a switch, two choice
-rows, two sliders with their read-outs, a button, and a line of text. The sliders dim while **Lamp** is off. A change
+Turn the inside of the wrist toward your face and press the wrist menu's **RETUBED** tab, then **Lamp**. It has a
+switch, two choice rows, two sliders with their read-outs, a button, and a line of text. The sliders dim while **Lamp** is off. A change
 on the Mods page shows in the row the next time the page is open, and a change in the game shows on the Mods page
 after the game is closed.
 
@@ -81,14 +81,18 @@ after the game is closed.
 - **Choice styles.** Up to four options show as labels, more as a stepped slider. `ChoiceStyle.Toggle` shows two
   options as a switch.
 - **Saving.** A slider saves the file 0.5 seconds after the last change of a drag, not on every step.
-- **Order.** Mod pages come after RETUBED's tabs, by `SettingsPageOptions.Order`, then in the order they were added.
+- **Order.** On TubeKit's own wrist tab and in ConfiguR, pages go by `SettingsPageOptions.Order`, then in the order
+  they were added, after RETUBED's tabs. On RETUBED 0.3.1 and newer, which draw their own wrist page, pages go in the
+  order of their titles.
 - **Key.** A page's key defaults to one made from the GUID and the title. Pass `SettingsPageOptions.Key` to keep it when
   you rename the page.
-- **The wrist menu.** The page is also on the wrist menu's RETUBED tab, so the player changes it mid-run without a VendO.
-  `SettingsPageOptions.OnWristMenu = false` keeps it off. `SettingsPageOptions.OnConfiguR = false` keeps it out of
-  ConfiguR instead, on the wrist only, while the wrist menu can show it. See [wrist-menu.md](wrist-menu.md).
+- **The wrist menu.** The page is on the wrist menu's RETUBED tab only, so the player changes it mid-run without a VendO
+  and ConfiguR stays short. `SettingsPageOptions.OnConfiguR = true` makes it a ConfiguR tab too, for a page that
+  belongs at a VendO. `SettingsPageOptions.OnWristMenu = false` keeps it off the wrist, in ConfiguR only. See
+  [wrist-menu.md](wrist-menu.md).
 - **Runs.** Rows work in Facility runs too. `row.AllowedIn = SettingsPlaces.Hub | SettingsPlaces.Sandbox` dims a row
-  there, on the VendO and on the wrist, where it says "Not during a run".
+  there, on the VendO and on the wrist, where it says "Not during a run". `row.ShownWhen` hides a row while it returns
+  false.
 - **Config upkeep.** `mod.Settings.MoveSection`, `RemoveOrphanedEntries`, `AdoptConfigFile`, and `RawValue` carry
   settings over when a mod renames its sections or its GUID.
 

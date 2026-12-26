@@ -138,6 +138,8 @@ namespace TubeKit.Unity.Editor
             TemplateKind(root, it, gos);
             // format 7: a glove's component, its maps the textures this import made
             Gloves(root, it, run);
+            Melee(root, it, gos);
+            MuzzleDevice(root, it, gos);
 
             // hand shapes: on their grab points, or a child of their own for a template's grab point (ItemPrefabHands.cs)
             HandShapes(root, it, issues);

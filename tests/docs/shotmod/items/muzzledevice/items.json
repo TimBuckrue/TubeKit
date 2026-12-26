@@ -1,0 +1,22 @@
+{
+  "format": "tubekit.items",
+  "version": 10,
+  "minReader": 1,
+  "producer": "written by hand",
+  "source": "Rail Kit 1.0.0 by yourname, its MuzzleDevice as the Muzzle Device starter makes it: a body of Unity's shapes on the game's MuzzleDevice_A2FlashHider, its root the end of the thread",
+  "materials": [
+    { "id": "MuzzleDevice_Steel", "color": [0.12, 0.12, 0.13], "roughness": 0.45, "metal": 1 }
+  ],
+  "items": [
+    {
+      "id": "MuzzleDevice",
+      "kind": "muzzleDevice",
+      "name": "Muzzle Device",
+      "nodes": [
+        { "name": "Body", "primitive": "cylinder", "materials": ["MuzzleDevice_Steel"], "pos": [0, 0, 0.0236], "rot": [0.7071068, 0, 0, 0.7071068], "scale": [0.022, 0.0236, 0.022] }
+      ],
+      "muzzleDevice": { "template": "MuzzleDevice_A2FlashHider" },
+      "vendo": { "name": "Muzzle Device", "folders": ["item:MuzzleDevice_A2FlashHider"], "description": "" }
+    }
+  ]
+}

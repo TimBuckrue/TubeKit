@@ -15,7 +15,7 @@
 //   recycle  HubMag with 10 of the game's 9x19 rounds and an empty one, and HubPistol, in the RecyclR's chute: it pays
 //            the game's rule on the price (worked out here) at the profile's efficiency, which is the starting 13.5 %
 // Props and attachments (HubCrate, HubRail, HubBox) go through the same stages, and the VendO pictures are checked:
-// SelfTestHubBuilt.cs.
+// SelfTestHubBuilt.cs. Gloves (HubGloves, HubPlainGloves) get their price and go through the RecyclR: SelfTestHubGloves.cs.
 // The VendO's mode, the profile's level and resources are put back at the end. Only in the runner's private save folder.
 // This file is left out of a release build.
 using System;
@@ -57,6 +57,7 @@ namespace TubeKitHubTest
             yield return null;
             yield return run.Guard("the price", Prices());
             yield return run.Guard("the price of props and attachments", HubBuilt.Prices(run));
+            yield return run.Guard("the price of gloves", HubGloves.Prices(run));
             var spawner = Hub.RangeSpawner();
             if (!run.Check("the range has a VendO with an item spawner", spawner != null, spawner == null ? "no VendO with an item spawner in the range" : spawner.VendOS.name)) yield break;
             var v = spawner.VendOS;
@@ -70,6 +71,7 @@ namespace TubeKitHubTest
             yield return run.Guard("the level-up panel", Panel());
             yield return run.Guard("the RecyclR", Recycle(spawner));
             yield return run.Guard("the RecyclR with props and attachments", HubBuilt.Recycle(run, spawner));
+            yield return run.Guard("the RecyclR with gloves", HubGloves.Recycle(run, spawner));
             yield return run.Guard("the VendO pictures", HubBuilt.Pictures(run, spawner));
             Hub.Mode(v, mode.sandbox, mode.hub);
             Hub.SetLevel(1);

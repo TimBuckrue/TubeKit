@@ -19,6 +19,8 @@ namespace TubeKit.Unity.Editor
                 case "round": return "round";
                 case "magazine": return "magazine";
                 case TemplateModel.FirearmKind: return "firearm";
+                case PackageReader.MeleeKind: return "melee";
+                case PackageReader.MuzzleDeviceKind: return "attachment";
                 default: return "misc";
             }
         }
@@ -158,6 +160,11 @@ namespace TubeKit.Unity.Editor
                         pt.role = PointRole.Rail;
                         pt.railName = kv.Key.Substring(PackageReader.RailPoint.Length);
                     }
+                    else if (PackageReader.ExtraForeGrip(kv.Key) > 0)
+                    {
+                        pt.role = PointRole.ForeGrip;
+                        pt.hold = PackageReader.ExtraForeGrip(kv.Key);
+                    }
                     else pt.role = PointRoleOf(kv.Key);
                 }
                 // format 4: each rail of the gun's own a Rail point with Own Rail on its node
@@ -172,6 +179,55 @@ namespace TubeKit.Unity.Editor
                     pt.railLength = r.Length;
                     pt.mountType = r.Type == PackageReader.Picatinny ? "" : r.Type;
                 }
+            }
+        }
+
+        /// <summary>format 10: TubeKit Melee on the root of a melee weapon, a TubeKit Blade on each blade's node, and its grip a TubeKit Point</summary>
+        static void Melee(GameObject root, PkgItem it, Dictionary<string, GameObject> nodes)
+        {
+            var pm = it.Melee;
+            if (pm == null) return;
+            GameObject Node(string name) => name != null && nodes.TryGetValue(name, out var go) ? go : null;
+            var c = root.AddComponent<TubeKitMelee>();
+            c.template = pm.Template ?? "";
+            c.colliders = Colliders(pm.Colliders);
+            Set(ref c.bluntDamage, pm.BluntDamage);
+            if (it.HasMass) c.mass = new OptionalFloat(it.Mass);
+            foreach (var b in pm.Blades)
+            {
+                // a blade the package left on the template's frame has no node: the import cannot put it anywhere
+                var go = Node(b.Node);
+                if (go == null || go.GetComponent<TubeKitBlade>() != null) continue;
+                var tb = go.AddComponent<TubeKitBlade>();
+                tb.blade = b.Index;
+                Set(ref tb.length, b.Length);
+                Set(ref tb.width, b.Width);
+                Set(ref tb.sharpness, b.Sharpness);
+                tb.collidersFromThisNode = b.Colliders != null && b.Colliders == b.Node;
+            }
+            var grip = Node(pm.Grip);
+            if (grip != null) grip.AddComponent<TubeKitPoint>().role = PointRole.MainGrip;
+        }
+
+        /// <summary>format 10: TubeKit Muzzle Device on the root, and its muzzle and the template's mounts TubeKit Points</summary>
+        static void MuzzleDevice(GameObject root, PkgItem it, Dictionary<string, GameObject> nodes)
+        {
+            var pm = it.MuzzleDevice;
+            if (pm == null) return;
+            var c = root.AddComponent<TubeKitMuzzleDevice>();
+            c.template = pm.Template ?? "";
+            c.colliders = Colliders(pm.Colliders);
+            if (it.HasMass) c.mass = new OptionalFloat(it.Mass);
+            if (pm.Suppressed.HasValue) c.suppressed = new OptionalBool(pm.Suppressed.Value);
+            Set(ref c.flashSuppression, pm.FlashSuppression);
+            Set(ref c.smokeSuppression, pm.SmokeSuppression);
+            Set(ref c.inaccuracy, pm.InaccuracyMOA);
+            foreach (var kv in pm.Points)
+            {
+                if (kv.Value == null || !nodes.TryGetValue(kv.Value, out var go)) continue;
+                var p = go.AddComponent<TubeKitPoint>();
+                if (kv.Key == "muzzle") p.role = PointRole.Muzzle;
+                else { p.role = PointRole.Rail; p.railName = kv.Key.Substring(PackageReader.RailPoint.Length); }
             }
         }
 

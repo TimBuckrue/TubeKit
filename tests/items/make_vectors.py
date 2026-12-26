@@ -276,7 +276,7 @@ def make_vectors():
     # a newer format: unknown kinds skipped, unknown fields ignored (the caliber no item uses: 2 warnings)
     newer = doc([cube_item("Box1", vendo=False),
                  {"id": "Thing", "kind": "hologram_v10", "name": "Thing"}],
-                mats, meshes, version=10, minReader=2, definitions=[{"kind": "caliber", "id": "x", "name": "X", "template": "RoundType_9x19mmParabellum",
+                mats, meshes, version=11, minReader=2, definitions=[{"kind": "caliber", "id": "x", "name": "X", "template": "RoundType_9x19mmParabellum",
                                                                     "futureDefinitionField": True}], futureField={"a": 1})
     newer["items"][0]["futureItemField"] = [1, 2, 3]
     vector("ok_newer_version", newer, ok(["Box1"], {"Thing": "kind"}, warnings=2), files)
@@ -307,7 +307,7 @@ def make_vectors():
     del nov["version"]
     vector("err_version_missing", nov, err("version"), files)
     vector("err_version_fraction", dict(base, version=1.5), err("version"), files)
-    vector("err_min_reader", dict(base, version=10, minReader=10), err("minReader"), files)
+    vector("err_min_reader", dict(base, version=11, minReader=11), err("minReader"), files)
     vector("err_items_not_list", dict(base, items={"a": 1}), err("items"), files)
     noitems = dict(base)
     del noitems["items"]
@@ -456,6 +456,7 @@ def make_vectors():
     make_template_vectors()
     make_hand_vectors()
     make_step_rail_vectors()
+    make_fore_grip_vectors()
     make_hub_vectors()
     make_part_vectors()
     make_glove_vectors()
@@ -464,6 +465,162 @@ def make_vectors():
     make_hands_vectors()
     make_motion_vectors()
     make_top_lean_vectors()
+    make_melee_vectors()
+    make_muzzle_device_vectors()
+
+
+# ---------------------------------------------------------------------------------------------- format 10: muzzle devices
+def device_item(iid="TestHider"):
+    """every field of a muzzle device: a body of its own, the muzzle and a rail moved, a rail of its own, and the
+    suppression values"""
+    return {"id": iid, "kind": "muzzleDevice", "name": "Test Hider", "mass": 0.08,
+            "nodes": [{"name": "Body", "mesh": 4, "materials": ["Steel"], "scale": [0.3, 0.2, 0.3],
+                       "colliders": [{"shape": "box", "size": [0.025, 0.025, 0.06]}]},
+                      {"name": "Muzzle", "pos": [0, 0, 0.06]},
+                      {"name": "QD", "pos": [0, 0, 0.002]},
+                      {"name": "TopRail", "pos": [0, 0.014, 0.03], "mount": {"length": 0.04}}],
+            "muzzleDevice": {"template": "MuzzleDevice_A2FlashHider", "hideTemplate": "all", "colliders": "nodes",
+                             "points": {"muzzle": "Muzzle", "rail:_QDMount": "QD"},
+                             "suppressed": False, "flashSuppression": 0.8, "smokeSuppression": 0.2, "inaccuracyMOA": 0.5},
+            "vendo": {"name": "Test Hider", "description": "A made-up flash hider for TubeKit's tests."},
+            "hub": {"price": {"meat": 10}, "unlockLevel": 1}}
+
+
+def make_muzzle_device_vectors():
+    files, meshes, mats = template_files()
+
+    def v10(name, items, expected, version=10):
+        vector(name, doc(items, mats, meshes, version=version), expected, files)
+
+    least = {"id": "PlainCan", "kind": "muzzleDevice", "name": "Plain Can", "nodes": [{"name": "Tube", "mesh": 4, "materials": ["Steel"]}],
+             "muzzleDevice": {"template": "Suppressor_Magma45"}}
+    v10("ok_muzzle_device", [device_item(), least], ok(["TestHider", "PlainCan"]))
+    # in a package of version 9: skipped, the other kinds read
+    v10("muzzle_device_in_version_9", [least, cube_item()], ok(["TestCube"], {"PlainCan": "kind"}), version=9)
+    # each ignored with a warning, the item read: a field a muzzle device does not use, an unknown point, and a laser
+    loud = device_item("LoudHider")
+    loud["drag"] = 0.1
+    loud["muzzleDevice"]["points"]["tip"] = "Muzzle"
+    loud["nodes"].append({"name": "Beam", "laser": {}})
+    v10("muzzle_device_warnings", [loud], ok(["LoudHider"], warnings=3))
+
+    def md(**c):
+        def f(iid):
+            it = device_item(iid)
+            for k, val in c.items():
+                if val is _REMOVE:
+                    it["muzzleDevice"].pop(k)
+                else:
+                    it["muzzleDevice"][k] = val
+            return it
+        return f
+    cases = [
+        ("NoDevice", lambda iid: {k: v for k, v in device_item(iid).items() if k != "muzzleDevice"}, "muzzleDevice"),
+        ("NoTemplate", md(template=_REMOVE), "muzzleDevice.template"),
+        ("HideWord", md(hideTemplate="bound"), "muzzleDevice.hideTemplate"),
+        ("CollidersWord", md(colliders="both"), "muzzleDevice.colliders"),
+        ("SuppressedText", md(suppressed="yes"), "muzzleDevice.suppressed"),
+        ("FlashAbove", md(flashSuppression=1.5), "muzzleDevice.flashSuppression"),
+        ("SmokeBelow", md(smokeSuppression=-0.1), "muzzleDevice.smokeSuppression"),
+        ("InaccuracyBelow", md(inaccuracyMOA=-1), "muzzleDevice.inaccuracyMOA"),
+        ("PointsText", md(points="Muzzle"), "muzzleDevice.points"),
+        ("MuzzleNode", md(points={"muzzle": "Nowhere"}), "muzzleDevice.points.muzzle"),
+        ("RailNumber", md(points={"rail:_QDMount": 3}), "muzzleDevice.points.rail:_QDMount"),
+    ]
+    items, skipped = [device_item("FineHider")], {}
+    for key, make, path in cases:
+        items.append(make(key))
+        skipped[key] = path
+    v10("muzzle_device_mistakes", items, ok(["FineHider"], skipped))
+
+
+# ---------------------------------------------------------------------------------------------- format 10: melee
+MELEE_TEMPLATE = "KitchenKnife"
+
+
+def melee_item(iid="TestKnife"):
+    """every field of a melee weapon: a handle and a blade of its own with colliders, the blade's frame, size, and
+    colliders, the blunt damage, the grip, the VendO, and the Hub"""
+    return {"id": iid, "kind": "melee", "name": "Test Knife", "mass": 0.25,
+            "nodes": [{"name": "Handle", "mesh": 4, "materials": ["Polymer"], "scale": [0.6, 0.3, 0.6],
+                       "colliders": [{"shape": "box", "size": [0.02, 0.025, 0.11]}]},
+                      {"name": "Blade", "pos": [0, 0, 0.06]},
+                      {"name": "Edge", "parent": "Blade", "mesh": 5, "materials": ["Steel"], "pos": [0, 0, 0.07],
+                       "colliders": [{"shape": "box", "size": [0.003, 0.03, 0.14]}]},
+                      {"name": "Grip", "pos": [0, 0, -0.02]}],
+            "melee": {"template": MELEE_TEMPLATE, "hideTemplate": "all", "colliders": "nodes", "bluntDamage": 0.5,
+                      "blades": [{"index": 0, "node": "Blade", "length": 0.14, "width": 0.03, "sharpness": 1.2, "colliders": "Edge"}],
+                      "points": {"grip": "Grip"}},
+            "vendo": {"name": "Test Knife", "description": "A made-up knife for TubeKit's tests."},
+            "hub": {"price": {"meat": 15}, "unlockLevel": 1}}
+
+
+def make_melee_vectors():
+    files, meshes, mats = template_files()
+
+    def v10(name, items, expected, version=10):
+        vector(name, doc(items, mats, meshes, version=version), expected, files)
+
+    least = {"id": "PlainClub", "kind": "melee", "name": "Plain Club", "nodes": [{"name": "Body", "mesh": 4, "materials": ["Polymer"]}],
+             "melee": {"template": "Crowbar"}}
+    # the template's colliders: a blade binding with no colliders node, and two blades
+    two = {"id": "TwoBlades", "kind": "melee", "name": "Two Blades", "nodes": [{"name": "Top"}, {"name": "Bottom"}],
+           "melee": {"template": "Crowbar", "colliders": "template", "blades": [{"index": 1, "node": "Bottom"}, {"index": 0, "node": "Top", "length": 0.05}]}}
+    v10("ok_melee", [melee_item(), least, two], ok(["TestKnife", "PlainClub", "TwoBlades"]))
+    # in a package of version 9: skipped, the other kinds read
+    v10("melee_in_version_9", [least, cube_item()], ok(["TestCube"], {"PlainClub": "kind"}), version=9)
+    # each ignored with a warning, the item read: fields a melee weapon does not use, an unknown point, and a blade's
+    # colliders while the item keeps its template's
+    loud = melee_item("LoudKnife")
+    loud.update({"drag": 0.1, "grab": None})
+    loud["melee"]["colliders"] = "template"
+    loud["melee"]["points"]["tip"] = "Edge"
+    v10("melee_warnings", [loud], ok(["LoudKnife"], warnings=3))
+
+    def mm(**c):
+        def f(iid):
+            it = melee_item(iid)
+            for k, val in c.items():
+                if val is _REMOVE:
+                    it["melee"].pop(k)
+                else:
+                    it["melee"][k] = val
+            return it
+        return f
+
+    def bl(**c):
+        def f(iid):
+            it = melee_item(iid)
+            for k, val in c.items():
+                if val is _REMOVE:
+                    it["melee"]["blades"][0].pop(k)
+                else:
+                    it["melee"]["blades"][0][k] = val
+            return it
+        return f
+    cases = [
+        ("NoMelee", lambda iid: {k: v for k, v in melee_item(iid).items() if k != "melee"}, "melee"),
+        ("NoTemplate", mm(template=_REMOVE), "melee.template"),
+        ("HideWord", mm(hideTemplate="bound"), "melee.hideTemplate"),
+        ("CollidersWord", mm(colliders="both"), "melee.colliders"),
+        ("BluntBelow", mm(bluntDamage=-1), "melee.bluntDamage"),
+        ("GripNode", mm(points={"grip": "Nowhere"}), "melee.points.grip"),
+        ("BladesText", mm(blades="all"), "melee.blades"),
+        ("NoIndex", bl(index=_REMOVE), "melee.blades[0].index"),
+        ("IndexBelow", bl(index=-1), "melee.blades[0].index"),
+        ("TwiceIndex", mm(blades=[{"index": 0, "colliders": "Edge"}, {"index": 0, "colliders": "Handle"}]), "melee.blades[1].index"),
+        ("BladeNode", bl(node="Nowhere"), "melee.blades[0].node"),
+        ("LengthZero", bl(length=0), "melee.blades[0].length"),
+        ("WidthText", bl(width="wide"), "melee.blades[0].width"),
+        ("SharpBelow", bl(sharpness=-0.5), "melee.blades[0].sharpness"),
+        ("NoBladeColliders", bl(colliders=_REMOVE), "melee.blades[0].colliders"),
+        ("BladeCollidersEmpty", bl(colliders="Grip"), "melee.blades[0].colliders"),
+    ]
+    items, skipped = [melee_item("FineKnife")], {}
+    for key, make, path in cases:
+        items.append(make(key))
+        skipped[key] = path
+    v10("melee_mistakes", items, ok(["FineKnife"], skipped))
 
 
 # ---------------------------------------------------------------------------------------------- format 2: template items
@@ -596,6 +753,8 @@ def make_template_vectors():
                               manual("TestBlockGun", "RollingBlockRifle8x50", ["breechBlock", "ejector", "hammer"]),
                               manual("TestWheelGun", "PythonRevolver", ["cylinder", "crane", "latch", "ejector", "trigger"], pivots=["cylinder"])],
        ok(["TestBoltGun", "TestBreakGun", "TestBlockGun", "TestWheelGun"], warnings=1))
+    # a pump that slides apart from the bolt and an action lock lever, by role (the SPAS-12's)
+    v2("ok_firearm_lock_and_pump", [manual("TestSpasGun", "SPAS12", ["pump", "actionLock", "stock", "safety"])], ok(["TestSpasGun"]))
     rnd = round_item("OwnHot9")
     rnd["round"].update(caliber="own:Test9", velocity=380.5)
     del rnd["round"]["velocityScale"]
@@ -969,6 +1128,24 @@ def railed_pistol(iid="RailedPistol"):
     it["firearm"]["rails"] = [{"name": "Rail_Own", "node": "UnderRail", "length": 0.04, "type": RAIL},
                               {"node": "TopRail", "length": 0}]
     return it
+
+
+def make_fore_grip_vectors():
+    """TubeKit 1.4.0: extra fore grips, foreGrip2 to foreGrip9, read with foreGrip and ignored with a warning without it.
+    A name past 9 is an unknown point"""
+    files, meshes, mats = template_files()
+    two = firearm_item("TwoGripPistol")
+    two["nodes"] += [{"name": "Grip2", "pos": [0, -0.03, 0.08]}, {"name": "Grip3", "pos": [0, -0.03, 0.12]}]
+    two["firearm"]["points"].update({"foreGrip": "Grip2", "foreGrip2": "Grip2", "foreGrip3": "Grip3", "foreGrip10": "Grip3"})
+    vector("ok_extra_fore_grips", doc([two], mats, meshes, version=10), ok(["TwoGripPistol"], warnings=1), files)
+    lone = firearm_item("LoneGripPistol")
+    lone["nodes"].append({"name": "Grip2", "pos": [0, -0.03, 0.08]})
+    lone["firearm"]["points"].pop("foreGrip", None)
+    lone["firearm"]["points"]["foreGrip2"] = "Grip2"
+    vector("extra_fore_grip_alone", doc([lone], mats, meshes, version=10), ok(["LoneGripPistol"], warnings=1), files)
+    bad = firearm_item("BadGripPistol")
+    bad["firearm"]["points"].update({"foreGrip": bad["nodes"][0]["name"], "foreGrip2": "Nowhere"})
+    vector("err_extra_fore_grip_node", doc([bad], mats, meshes, version=10), ok([], {"BadGripPistol": "firearm.points.foreGrip2"}), files)
 
 
 def make_step_rail_vectors():
@@ -1740,7 +1917,7 @@ def make_hands_vectors():
         return it
     # every control and every choice, in another order than the reader's, a null that keeps the template's, and an
     # empty object that changes nothing
-    every = gun("EveryControl", {"hammer": "none", "magazineRelease": "right", "slideRelease": "left", "slideLock": "both",
+    every = gun("EveryControl", {"hammer": "none", "magazineRelease": "right", "slideRelease": "left", "slideLock": "both", "carrierRelease": "left",
                                  "safety": "right", "selector": "left", "actionLock": "both", "cylinderRelease": "left",
                                  "ejector": None})
     righty = gun("RightRelease", {"magazineRelease": "right"})

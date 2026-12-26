@@ -47,6 +47,8 @@ The rest of TubeKit's documentation, for when you need every detail, is in
 | [A mount on an item](item-mount-on-item.md) <!-- page: item-mount-on-item.md --> | A riser that carries a rail of its own for other attachments. |
 | [A mount type of your own](item-mount-type.md) <!-- page: item-mount-type.md --> | A rail only your own attachments fit, such as a dovetail. |
 | [A glove skin](item-glove-skin.md) <!-- page: item-glove-skin.md --> | Gloves of your own look on a game glove, worn on both hands. |
+| [A knife](item-knife.md) <!-- page: item-knife.md --> | A knife of your own look that cuts, stabs, and throws as the game's kitchen knife does. |
+| [A muzzle device of your own](gun-muzzle-device-own.md) <!-- page: gun-muzzle-device-own.md --> | A flash hider of your own look that threads on and works as the game's A2 flash hider does. |
 | [A gun skin](item-gun-skin.md) <!-- page: item-gun-skin.md --> | Your own paint on one of the game's guns, on every copy of it. |
 | [Use a game part in your item](item-game-part.md) <!-- page: item-game-part.md --> | A part of one of the game's items, such as a slide, drawn by an item of your own. |
 | [Put a game item beside your model](item-reference.md) <!-- page: item-reference.md --> | One of the game's items drawn in the Scene view beside your model, to compare, never in your mod. |
@@ -72,6 +74,7 @@ The rest of TubeKit's documentation, for when you need every detail, is in
 | [A break-action shotgun](gun-break-action.md) <!-- page: gun-break-action.md --> | A shotgun loaded with its barrel broken open. |
 | [A rolling-block rifle](gun-rolling-block.md) <!-- page: gun-rolling-block.md --> | A rifle loaded with its block rolled back. |
 | [A revolver](gun-revolver.md) <!-- page: gun-revolver.md --> | A revolver on the game's Python, loaded with its cylinder swung out. |
+| [A SPAS-12](gun-spas12.md) <!-- page: gun-spas12.md --> | A shotgun on the game's SPAS-12, which loads itself as it fires, with a pump of your own look and a folding stock. |
 | [A magazine](gun-magazine.md) <!-- page: gun-magazine.md --> | A magazine with its own look, capacity, and rounds you see. |
 | [A round](gun-round.md) <!-- page: gun-round.md --> | A cartridge with its own look, speed, and damage. |
 | [A cartridge of your own](gun-own-cartridge.md) <!-- page: gun-own-cartridge.md --> | A caliber and a magazine fit that only your round, magazine, and gun use. |
@@ -123,10 +126,10 @@ The rest of TubeKit's documentation, for when you need every detail, is in
 
 | Page | What it does |
 | --- | --- |
-| [Your first code mod](code-first-mod.md) <!-- page: code-first-mod.md --> | A switch on a page of the game's ConfiguR app, from an empty folder to the game. |
+| [Your first code mod](code-first-mod.md) <!-- page: code-first-mod.md --> | A switch on the wrist menu's RETUBED tab, from an empty folder to the game. |
 | [The code project, file by file](code-project.md) <!-- page: code-project.md --> | tubekit.json, the .cmd files, and the plugin file. |
-| [A settings page](code-settings-page.md) <!-- page: code-settings-page.md --> | Toggles, choices, sliders, buttons, and labels in ConfiguR. |
-| [The wrist menu](code-wrist-menu.md) <!-- page: code-wrist-menu.md --> | Your settings on the wrist menu's RETUBED tab, a row of your own there, and a button of your own. |
+| [Settings on the wrist menu](code-wrist-menu.md) <!-- page: code-wrist-menu.md --> | Every row kind on the wrist menu's RETUBED tab, a row that hides, a row locked in runs, and a button of your own. |
+| [A page in ConfiguR too](code-settings-page.md) <!-- page: code-settings-page.md --> | Your page as a tab of the VendO's ConfiguR app, besides the wrist menu. |
 | [A VendO item in code](code-vendo-item.md) <!-- page: code-vendo-item.md --> | An item the VendO lists and spawns, with a picture. |
 | [VendO folders](code-vendo-folders.md) <!-- page: code-vendo-folders.md --> | A folder of your own in the VendO. |
 | [VendO buttons](code-vendo-buttons.md) <!-- page: code-vendo-buttons.md --> | Buttons on the VendO's main page, in code or in Unity. |
@@ -212,6 +215,8 @@ The rest of TubeKit's documentation, for when you need every detail, is in
 | make a rail only my attachments fit | [A mount type of your own](item-mount-type.md) <!-- find: item-mount-type.md --> |
 | give my item a texture or make it glow | [Materials and textures](item-materials.md) <!-- find: item-materials.md --> |
 | make gloves of my own look | [A glove skin](item-glove-skin.md) <!-- find: item-glove-skin.md --> |
+| make a knife, an axe, or brass knuckles | [A knife](item-knife.md) <!-- find: item-knife.md --> |
+| make a flash hider, a brake, or a suppressor | [A muzzle device of your own](gun-muzzle-device-own.md) <!-- find: gun-muzzle-device-own.md --> |
 | paint one of the game's guns | [A gun skin](item-gun-skin.md) <!-- find: item-gun-skin.md --> |
 | compare my model with a game item | [Put a game item beside your model](item-reference.md) <!-- find: item-reference.md --> |
 | put a slide or a magazine of the game on my item | [Use a game part in your item](item-game-part.md) <!-- find: item-game-part.md --> |
@@ -236,8 +241,8 @@ The rest of TubeKit's documentation, for when you need every detail, is in
 | sell my gun in the Hub | [Sell it in the Hub and the Facility](gun-hub-facility.md) <!-- find: gun-hub-facility.md --> |
 | sell a prop or an attachment in the Hub | [Sell a prop or an attachment in the Hub](item-hub-facility.md) <!-- find: item-hub-facility.md --> |
 | fix what the Problems list says | [Checks and how to fix them](item-checks.md) <!-- find: item-checks.md --> |
-| add a settings page to my mod | [A settings page](code-settings-page.md) <!-- find: code-settings-page.md --> |
-| add a button to the wrist menu | [The wrist menu](code-wrist-menu.md) <!-- find: code-wrist-menu.md --> |
+| add settings to my mod | [Settings on the wrist menu](code-wrist-menu.md) <!-- find: code-wrist-menu.md --> |
+| put my settings page in ConfiguR too | [A page in ConfiguR too](code-settings-page.md) <!-- find: code-settings-page.md --> |
 | use TubeKit for Unity in a Unity project I already have | [A Unity project you already have](start-unity-project.md#a-unity-project-you-already-have) <!-- find: start-unity-project.md --> |
 | make a level, with no code | [Your first level](level-first.md) <!-- find: level-first.md --> |
 | make a level in code | [A sandbox level](code-sandbox-level.md) <!-- find: code-sandbox-level.md --> |

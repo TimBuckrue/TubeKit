@@ -159,7 +159,7 @@ namespace TubeKitTemplatesTest
         }
 
         /// <summary>the attachment brought to the rail as a hand brings it, its attach point on the rail's point, and put on</summary>
-        static string PutOn(Attachment att, AttachmentMount mount)
+        internal static string PutOn(Attachment att, AttachmentMount mount)
         {
             if (att.AttachPoints == null || att.AttachPoints.Length == 0) return att.name + " has no attach point";
             // the attachment's point on the mount's own point (a rail of the gun's own has it at the mount's origin)

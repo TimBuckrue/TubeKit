@@ -110,6 +110,10 @@ def _arm(r):
     if k == "firearm":
         more = ", ".join(x for x in (r.get("class"), r.get("action")) if isinstance(x, str) and x)
         return ["gun", _ids(r.get("fits")), _ids(r.get("calibers")), more, _template(r)]
+    if k == "melee":
+        return ["melee", "", "", "", _template(r)]
+    if k == "muzzleDevice":
+        return ["muzzle device", "", "", "", _template(r)]
     return ["", "", "", "", ""]
 
 

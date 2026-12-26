@@ -76,6 +76,8 @@ namespace TubeKit.Backend
                 case ItemKind.Magazine: return MagazineTemplates.Check(t, go);
                 case ItemKind.FirearmFromTemplate: return FirearmTemplates.Check(t, go);
                 case ItemKind.Gloves: return GloveTemplates.Check(t, go);
+                case ItemKind.Melee: return MeleeTemplates.Check(t, go);
+                case ItemKind.MuzzleDevice: return MuzzleDeviceTemplates.Check(t, go);
                 default: return "a " + t.Kind + " is not made by the copy procedure";
             }
         }
@@ -211,7 +213,8 @@ namespace TubeKit.Backend
                 Repoint(copy, t);
 
                 // a glove's pickup takes its nodes' colliders when a node has one
-                string colliders = t.Kind == ItemKind.Magazine ? t.Data.Magazine.Colliders : t.Kind == ItemKind.FirearmFromTemplate ? t.Data.Firearm.Colliders : null;
+                string colliders = t.Kind == ItemKind.Magazine ? t.Data.Magazine.Colliders : t.Kind == ItemKind.FirearmFromTemplate ? t.Data.Firearm.Colliders
+                                 : t.Kind == ItemKind.Melee ? t.Data.Melee.Colliders : t.Kind == ItemKind.MuzzleDevice ? t.Data.MuzzleDevice.Colliders : null;
                 bool anyCollider = System.Linq.Enumerable.Any(spec.Nodes, n => n.Colliders != null && n.Colliders.Count > 0);
                 c.UseNodeColliders = !inert && (colliders == "nodes" || (colliders == null && anyCollider));
                 BuildNodes(c);
@@ -219,6 +222,8 @@ namespace TubeKit.Backend
                 nodesOf.Add(copy, c.Nodes);
                 if (t.Kind == ItemKind.Magazine) MagazineTemplates.Edit(c);
                 else if (t.Kind == ItemKind.Gloves) GloveTemplates.Edit(c);
+                else if (t.Kind == ItemKind.Melee) MeleeTemplates.Edit(c);
+                else if (t.Kind == ItemKind.MuzzleDevice) MuzzleDeviceTemplates.Edit(c);
                 else FirearmTemplates.Edit(c);
                 if (c.UseNodeColliders) SwapColliders(c);
                 ScaleMass(c);

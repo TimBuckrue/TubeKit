@@ -145,6 +145,6 @@ you keep the mod in Git.
 
 ## Next
 
-- [A settings page](code-settings-page.md): the page in ConfiguR, row by row.
+- [Settings on the wrist menu](code-wrist-menu.md): the page on the wrist menu, row by row.
 - [A self-test in code](test-self-test.md): what `test.cmd` runs.
 - [TubeKit's tools](../../tools/README.md): every command and option, and the refusals of `package`.

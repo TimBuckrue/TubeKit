@@ -121,7 +121,7 @@ namespace TubeKit
         /// <summary>Knowing which scene is loaded and when the player leaves it.</summary>
         public static readonly Feature Scenes = new Feature("Scenes", FeatureState.Waiting, "TubeKit has not started yet");
 
-        /// <summary>Pages and rows in the ConfiguR app.</summary>
+        /// <summary>Settings pages and rows on the wrist menu and in the ConfiguR app.</summary>
         public static readonly Feature Settings = new Feature("Settings", FeatureState.NotImplemented, NotYet);
 
         /// <summary>The RETUBED tab on the wrist menu: the mods' settings pages and buttons.</summary>

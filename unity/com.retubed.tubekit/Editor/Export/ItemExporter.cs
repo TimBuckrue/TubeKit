@@ -51,7 +51,7 @@ namespace TubeKit.Unity.Editor
     internal static class ItemExporter
     {
         /// <summary>items.json "producer".</summary>
-        internal const string Producer = "TubeKit for Unity 1.3.0";
+        internal const string Producer = "TubeKit for Unity 1.4.0";
         /// <summary>The oldest TubeKit that reads rounds, magazines, guns, and definitions.</summary>
         internal const string TemplateKindsVersion = "1.0.0";
         /// <summary>The oldest TubeKit that reads hand shapes: package format 3.</summary>
@@ -80,6 +80,14 @@ namespace TubeKit.Unity.Editor
         internal const string MaterialsVersion = "1.2.0";
         /// <summary>A magazine's lean past 20 degrees: TubeKit 1.2.0 skipped such a magazine.</summary>
         internal const string WideLeanVersion = "1.2.1";
+        /// <summary>The oldest TubeKit that reads package format 10's muzzle devices.</summary>
+        internal const string MuzzleDeviceVersion = "1.4.0";
+        /// <summary>The oldest TubeKit that reads package format 10's melee weapons.</summary>
+        internal const string MeleeVersion = "1.4.0";
+        /// <summary>The oldest TubeKit that knows the part roles Action Lock and Pump and the hand of a Carrier Release.</summary>
+        internal const string LockAndPumpVersion = "1.4.0";
+        /// <summary>The oldest TubeKit that adds extra fore grips, firearm.points.foreGrip2 to foreGrip9.</summary>
+        internal const string ForeGripsVersion = "1.4.0";
         /// <summary>The oldest TubeKit that sells props and attachments in the Hub and the Facility (format 5's hub part on them).</summary>
         internal const string HubPartsVersion = "1.0.0";
         /// <summary>The part roles of those kinds, which older TubeKits do not know.</summary>
@@ -252,9 +260,21 @@ namespace TubeKit.Unity.Editor
                 bool soldPart = SellsPropOrAttachment(doc);
                 string glove = FirstGlove(doc);
                 string gamePart = FirstGamePart(doc);
+                string lockOrPump = FirstLockOrPump(doc);
+                string extraGrips = FirstExtraForeGrips(doc);
                 if (profile != null)
                 {
-                    if (gamePart != null && OlderThan(profile.tubeKitVersion, GamePartsVersion))
+                    var firstMelee = doc.Items.Find(i => i.Kind == PackageReader.MeleeKind);
+                    var firstDevice = doc.Items.Find(i => i.Kind == PackageReader.MuzzleDeviceKind);
+                    if (firstDevice != null && OlderThan(profile.tubeKitVersion, MuzzleDeviceVersion))
+                        VersionWarning(r.Issues, profile, MuzzleDeviceVersion, MuzzleDeviceVersionText(firstDevice.Id));
+                    else if (firstMelee != null && OlderThan(profile.tubeKitVersion, MeleeVersion))
+                        VersionWarning(r.Issues, profile, MeleeVersion, MeleeVersionText(firstMelee.Id));
+                    else if (extraGrips != null && OlderThan(profile.tubeKitVersion, ForeGripsVersion))
+                        VersionWarning(r.Issues, profile, ForeGripsVersion, ForeGripsText(extraGrips));
+                    else if (lockOrPump != null && OlderThan(profile.tubeKitVersion, LockAndPumpVersion))
+                        VersionWarning(r.Issues, profile, LockAndPumpVersion, LockAndPumpText(lockOrPump));
+                    else if (gamePart != null && OlderThan(profile.tubeKitVersion, GamePartsVersion))
                         VersionWarning(r.Issues, profile, GamePartsVersion, "The item " + gamePart + " draws a game part, which needs TubeKit " + GamePartsVersion
                                        + " or newer. Set TubeKit Version to " + GamePartsVersion + ", or an older TubeKit refuses the whole package.");
                     else if (FirstMuzzle(doc) != null && OlderThan(profile.tubeKitVersion, MuzzleVersion))
@@ -418,6 +438,43 @@ namespace TubeKit.Unity.Editor
             foreach (var it in doc.Items) if (TemplateModel.NeedsHands(it)) return it.Id;
             return null;
         }
+
+        /// <summary>The first gun with a part bound as Action Lock or Pump, or a hand for its Carrier Release, or null.</summary>
+        internal static string FirstLockOrPump(PkgDoc doc)
+        {
+            foreach (var it in doc.Items)
+            {
+                var f = it.Firearm;
+                if (f == null) continue;
+                if (f.Hands != null && f.Hands.ContainsKey("carrierRelease")) return it.Id;
+                foreach (var part in f.Parts) if (part.Role == "actionLock" || part.Role == "pump") return it.Id;
+            }
+            return null;
+        }
+
+        internal static string MuzzleDeviceVersionText(string id) =>
+            "The muzzle device " + id + " needs TubeKit " + MuzzleDeviceVersion + " or newer. Set TubeKit Version to " + MuzzleDeviceVersion + ", or an older TubeKit skips it.";
+
+        /// <summary>the first gun with an extra fore grip, or null</summary>
+        static string FirstExtraForeGrips(PkgDoc doc)
+        {
+            foreach (var it in doc.Items)
+                if (it.Firearm != null)
+                    foreach (var k in it.Firearm.Points.Keys)
+                        if (PackageReader.ExtraForeGrip(k) > 0) return it.Id;
+            return null;
+        }
+
+        internal static string ForeGripsText(string id) =>
+            "The gun " + id + " has more than one Fore Grip point, which needs TubeKit " + ForeGripsVersion + " or newer. Set TubeKit Version to "
+            + ForeGripsVersion + ", or an older TubeKit uses only Hold 1.";
+
+        internal static string MeleeVersionText(string id) =>
+            "The melee weapon " + id + " needs TubeKit " + MeleeVersion + " or newer. Set TubeKit Version to " + MeleeVersion + ", or an older TubeKit skips it.";
+
+        internal static string LockAndPumpText(string id) =>
+            "The gun " + id + " binds an Action Lock or a Pump part, or says which hand works its Carrier Release, which needs TubeKit " + LockAndPumpVersion
+            + " or newer. Set TubeKit Version to " + LockAndPumpVersion + ", or an older TubeKit draws those parts fixed to the frame and lets the carrier release work as the template's does.";
 
         /// <summary>The first gun with a part of its own motion, or null.</summary>
         internal static string FirstMotion(PkgDoc doc)

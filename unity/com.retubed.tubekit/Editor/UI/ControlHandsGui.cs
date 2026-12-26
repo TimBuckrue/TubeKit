@@ -19,6 +19,7 @@ namespace TubeKit.Unity.Editor
                 case "magazineRelease": return "Magazine Release";
                 case "slideRelease": return "Slide Release";
                 case "slideLock": return "Slide Lock";
+                case "carrierRelease": return "Carrier Release";
                 case "safety": return "Safety";
                 case "selector": return "Selector";
                 case "actionLock": return "Action Lock";
@@ -77,6 +78,7 @@ namespace TubeKit.Unity.Editor
                 case "magazineRelease": return h.magazineRelease;
                 case "slideRelease": return h.slideRelease;
                 case "slideLock": return h.slideLock;
+                case "carrierRelease": return h.carrierRelease;
                 case "safety": return h.safety;
                 case "selector": return h.selector;
                 case "actionLock": return h.actionLock;
@@ -95,6 +97,7 @@ namespace TubeKit.Unity.Editor
                 case "magazineRelease": h.magazineRelease = v; break;
                 case "slideRelease": h.slideRelease = v; break;
                 case "slideLock": h.slideLock = v; break;
+                case "carrierRelease": h.carrierRelease = v; break;
                 case "safety": h.safety = v; break;
                 case "selector": h.selector = v; break;
                 case "actionLock": h.actionLock = v; break;

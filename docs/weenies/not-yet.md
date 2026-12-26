@@ -9,7 +9,7 @@ These pages teach only what has worked in the game and is released. Everything e
 | What | Meanwhile |
 | --- | --- |
 | Guns on the game's falling block, trapdoor rifle, air guns, and derringer with a sliding barrel | Make the gun on a template of another kind. See [How guns are made: templates](gun-templates.md). |
-| Muzzle devices and suppressors of your own | Your gun takes the game's muzzle devices, of the mount types you check: [Muzzle devices and thread protectors](gun-muzzle-devices.md). Make a look of your own as a rail attachment, without the working part. |
+| A muzzle device with a thread of its own, or one that changes a gun's velocity, recoil, or choke | Make it on a game muzzle device: [A muzzle device of your own](gun-muzzle-device-own.md). It threads on and changes the shot as its template does. |
 | Stocks and bipods of your own | Make the look as a rail attachment. It goes on a rail, without the working part. |
 | Gloves with a mesh of their own, and a texture for each hand | Paint one texture on a game glove's mesh: [A glove skin](item-glove-skin.md). Both hands share it. |
 | Clothes and other wearables of your own | Nothing yet. Gloves are the one wearable a mod can make. |

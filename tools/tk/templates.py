@@ -16,7 +16,8 @@ RUN_FILE = "templates.json"
 FILE = RUN_FILE                 # the runner waits for this file, as for the content listing's
 RUN_FORMAT = 1
 ID_RX = re.compile(r"^[A-Za-z0-9_.:/\-]+$")
-TEMPLATE_KINDS = {"round": "round", "magazine": "magazine", "firearm_from_template": "firearm"}
+TEMPLATE_KINDS = {"round": "round", "magazine": "magazine", "firearm_from_template": "firearm", "melee": "melee",
+                  "muzzleDevice": "muzzleDevice"}
 
 # a package field -> (unit, what it is)
 UNITS = {
@@ -36,9 +37,14 @@ UNITS = {
     "round.projectile.mass": ("kg", "the projectile's mass"),
     "round.projectile.diameter": ("m", "the projectile's diameter"),
     "round.projectile.length": ("m", "the projectile's length"),
+    "melee.bluntDamage": ("factor", "the blunt damage multiplier"),
+    "muzzleDevice.flashSuppression": ("0 to 1", "how much of the flash it takes away"),
+    "muzzleDevice.smokeSuppression": ("0 to 1", "how much of the smoke it takes away"),
+    "muzzleDevice.inaccuracyMOA": ("MOA", "the inaccuracy it adds"),
 }
 POINT_FIELDS = {"muzzle": "firearm.points.muzzle", "action": "firearm.points.action (the chamber)",
-                "mainGrip": "firearm.points.mainGrip", "foreGrip": "firearm.points.foreGrip", "stock": "firearm.points.stock"}
+                "mainGrip": "firearm.points.mainGrip", "foreGrip": "firearm.points.foreGrip", "stock": "firearm.points.stock",
+                "grip": "melee.points.grip"}
 
 
 SHEET_SUFFIX = ".template.json"
@@ -228,7 +234,7 @@ def page(s, sm):
     e = sm.euler
     head = (f"From your own game: RETUBED {s['retubed'] or '?'}, game build {s['game'] or '?'}, TubeKit "
             f"{s['tubekit'] or '?'}, written {s['written'] or '?'}. This sheet is for your use on your PC. Do not publish it.")
-    kind = {"firearm": "gun", "magazine": "magazine", "round": "round"}[s["kind"]]
+    kind = {"firearm": "gun", "magazine": "magazine", "round": "round", "melee": "melee weapon", "muzzleDevice": "muzzle device"}[s["kind"]]
     lines = [MD_MARKER + " a sheet of your own game. Do not publish it. -->",
              f"# {_cell(s['id'])}: {_cell(s['name']) or 'no name'} ({kind})", "", head, "",
              f"Content ID `{_cell(s['contentId'])}`. Meters, kilograms, and degrees. Places are in the template's root frame "
@@ -253,7 +259,10 @@ def page(s, sm):
     if s["points"] or s["kind"] == "magazine":
         lines += ["", "## Points", "", "| Point | Object | Position | Rotation | Package field |", "| --- | --- | --- | --- | --- |"]
         for k, p in s["points"].items():
-            field = (POINT_FIELDS.get(k) or (f'firearm.points["{k}"]' if k.startswith("rail:") else "")) if p["bindable"] else "read only"
+            if s["kind"] == "muzzleDevice":
+                field = (f'muzzleDevice.points["{k}"]' if k.startswith("rail:") else "muzzleDevice.points." + k) if p["bindable"] else "read only"
+            else:
+                field = (POINT_FIELDS.get(k) or (f'firearm.points["{k}"]' if k.startswith("rail:") else "")) if p["bindable"] else "read only"
             lines.append(f"| {_cell(k)} | {'`' + _cell(p['path']) + '`' if p['path'] is not None else ''} | {_v(p['pos'])} | "
                          f"{_deg(p['rot'], e)} | {_cell(field)} |")
         m = s["magazine"]
@@ -304,6 +313,28 @@ def page(s, sm):
                   f"- Recoil multiplier (`round.recoilScale` multiplies it): {_num(r['recoilMultiplier']) or 'none'}",
                   f"- Damage and drag multipliers (`round.projectile.damageScale` and `.dragScale` multiply them): "
                   f"{_num(r['damageMultiplier']) or 'none'} and {_num(r['dragMultiplier']) or 'none'}"]
+    me = s.get("melee")
+    if me is not None:
+        lines += ["", "## The melee weapon", "",
+                  f"- Grab points: {', '.join('`' + _cell(x) + '`' for x in me['grabPoints']) or 'none'}"
+                  + (" (on its root: hand shapes say how it is held, and `melee.points.grip` does not apply)" if me["gripOnRoot"] else ""),
+                  f"- Blunt parts' colliders: {'; '.join(', '.join('`' + _cell(x) + '`' for x in bl) or 'none' for bl in me['blunts']) or 'none'}"]
+        if me["blades"]:
+            lines += ["", "### The blades", "", "Bind a node to a blade with `melee.blades`: its `index`, and the node that is the blade's frame. "
+                      "The cut runs from the frame's origin.", "",
+                      "| Index | Object | Position | Rotation | Length | Width | Sharpness | Point | Colliders |",
+                      "| --- | --- | --- | --- | --- | --- | --- | --- | --- |"]
+            for bl in me["blades"]:
+                lines.append(f"| {bl['index']} | {'`' + _cell(bl['path']) + '`' if bl['path'] else ''} | {_v(bl['pos'])} | {_deg(bl['rot'], e)} | "
+                             f"{_num(bl['length']) or ''} | {_num(bl['width']) or ''} | {_num(bl['sharpness']) or ''} | {'yes' if bl['point'] else ''} | "
+                             f"{', '.join('`' + _cell(x) + '`' for x in bl['colliders'])} |")
+    dv = s.get("muzzleDevice")
+    if dv is not None:
+        lines += ["", "## The muzzle device", "", f"- Fits the mount types: {_ids(dv['mountTypes'])}",
+                  f"- Bore: {_num(dv['bore']) + ' mm' if dv['bore'] is not None else 'not read'}",
+                  f"- Its mounts: {', '.join('`' + _cell(x) + '`' for x in dv['mounts']) or 'none'}",
+                  f"- A suppressor: {'yes' if dv['suppressed'] else 'no'}",
+                  "", "It threads on where its root is: build your model on this layout."]
     if s["problems"]:
         lines += ["", "## Problems", "", "What TubeKit could not read on this template:", ""]
         lines += [f"- {_cell(p)}" for p in s["problems"]]

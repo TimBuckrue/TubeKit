@@ -19,7 +19,7 @@ presses **Spawn**. Hands, physics, and bullets treat it as one of the game's ite
 
 ## Steps
 
-1. Make a new file `MyVendoItem.cs` in `C:\MyMod\src`, as [The wrist menu](code-wrist-menu.md) made one: right-click
+1. Make a new file `MyVendoItem.cs` in `C:\MyMod\src`, as [Settings on the wrist menu](code-wrist-menu.md) made one: right-click
    `src`, **New > Text Document**, and the name with `.cs` at its end. Put this in it, and save.
 
    ```csharp

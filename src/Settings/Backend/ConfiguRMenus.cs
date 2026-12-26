@@ -136,7 +136,7 @@ namespace TubeKit.Backend
 
         public bool Alive(MonoBehaviour menu) => menu != null;
 
-        public bool Wanted(SettingsPage page) => page.Mod.Status.State != FeatureState.Off && SettingsRules.InConfiguR(page.OnConfiguR, page.OnWristMenu, TubeFeatures.WristMenu.IsAvailable);
+        public bool Wanted(SettingsPage page) => page.Mod.Status.State != FeatureState.Off && SettingsHub.InConfiguR(page);
 
         public IList<SettingsRow> RowsOf(SettingsPage page) => page.RowList;
 

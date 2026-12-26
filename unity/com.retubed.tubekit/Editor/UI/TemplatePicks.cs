@@ -14,9 +14,9 @@ namespace TubeKit.Unity.Editor
         internal const string ClassNotListed = "class not in the content list";
 
         /// <summary>The listing's word for a sheet kind: round, magazine, or firearm.</summary>
-        static string ListingKind(string kind) => kind == "round" ? ContentList.Round : kind == "magazine" ? ContentList.Magazine : ContentList.Firearm;
+        static string ListingKind(string kind) => kind == "round" ? ContentList.Round : kind == "magazine" ? ContentList.Magazine : kind == "melee" ? ContentList.Melee : kind == "muzzleDevice" ? ContentList.MuzzleDevice : ContentList.Firearm;
 
-        internal static string KindWord(string kind) => kind == "firearm" ? "gun" : kind;
+        internal static string KindWord(string kind) => kind == "firearm" ? "gun" : kind == "melee" ? "melee item" : kind == "muzzleDevice" ? "muzzle device" : kind;
 
         /// <summary>The game items a template of the kind may be, from the content listing. Empty without one.</summary>
         internal static List<PickRow> Templates(string kind)

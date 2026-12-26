@@ -42,10 +42,12 @@ namespace TubeKit.Backend
             if (def.HasProperty<ItemFirearmDef>()) return ItemKind.FirearmFromTemplate;
             if (def.HasProperty<ItemRoundContainerDef>()) return ItemKind.Magazine;
             if (def.HasProperty<ItemRoundDef>()) return ItemKind.Round;
+            if (def.HasProperty<ItemMeleeWeaponDef>()) return ItemKind.Melee;
+            if (def.HasProperty<ItemMuzzleDeviceDef>()) return ItemKind.MuzzleDevice;
             return null;
         }
 
-        internal static string KindName(ItemKind k) => k == ItemKind.Round ? "round" : k == ItemKind.Magazine ? "magazine" : "firearm";
+        internal static string KindName(ItemKind k) => k == ItemKind.Round ? "round" : k == ItemKind.Magazine ? "magazine" : k == ItemKind.Melee ? "melee" : k == ItemKind.MuzzleDevice ? "muzzleDevice" : "firearm";
 
         /// <summary>
         /// null when a loaded template prefab passes the run time's own check of its kind, else why not: a magazine's and
@@ -71,6 +73,8 @@ namespace TubeKit.Backend
             {
                 case ItemKind.Round: Try(f, "the round's values", () => RoundPart(f, def, root, paths)); break;
                 case ItemKind.Magazine: Try(f, "the magazine's values", () => MagazinePart(f, def, root, paths)); break;
+                case ItemKind.Melee: Try(f, "the melee weapon's values", () => MeleePart(f, root, paths)); break;
+                case ItemKind.MuzzleDevice: Try(f, "the muzzle device's values", () => MuzzleDevicePart(f, def, root, paths)); break;
                 default: FirearmPart(f, def, root, paths); break;
             }
             if (kind != ItemKind.Round) Try(f, "the sounds", () => TemplateSheetSounds.Read(f, root, paths));
@@ -315,6 +319,83 @@ namespace TubeKit.Backend
 
         // ------------------------------------------------------------------------------------------------ a magazine
         internal const int StackRounds = 6;
+
+        /// <summary>a muzzle device: its muzzle and mounts as points, its thread's mount types and bore, and its suppression values</summary>
+        [MethodImpl(MethodImplOptions.NoInlining)]
+        static void MuzzleDevicePart(TemplateSheetFile f, ItemDef def, GameObject root, Dictionary<Transform, string> paths)
+        {
+            var ms = f.MuzzleDevice = new SheetMuzzleDevice();
+            var rt = root.transform;
+            var dev = root.GetComponent<MuzzleDevice>();
+            var att = root.GetComponent<Attachment>();
+            if (def.TryGetProperty<ItemMuzzleDeviceDef>(out var md) && md != null) ms.Bore = TemplateFields.Get(md, "_boreDiameter", float.NaN);
+            if (att != null && att.AttachPoints != null)
+                foreach (var ap in att.AttachPoints)
+                    foreach (var mt in ap.CompatibleMounts ?? new ExternalReference<MountTypeDef>[0])
+                        if (!string.IsNullOrEmpty(mt.RefId) && !ms.MountTypes.Contains(mt.RefId)) ms.MountTypes.Add(mt.RefId);
+            var muzzle = dev != null ? TemplateFields.Get<Transform>(dev, "muzzleTransform", null) : null;
+            if (muzzle != null) f.Point("muzzle", PointAt(muzzle, rt, paths, true));
+            foreach (var am in root.GetComponentsInChildren<AttachmentMount>(true))
+            {
+                f.Point(PackageReader.RailPoint + am.name, PointAt(am.transform, rt, paths, true));
+                ms.Mounts.Add(am.name);
+            }
+            var props = dev != null ? TemplateFields.Get<object>(dev, "muzzleProperties", null) : null;
+            if (props != null)
+            {
+                ms.Suppressed = TemplateFields.Get(props, "isSuppressed", false);
+                f.Value("muzzleDevice.flashSuppression", TemplateFields.Get(props, "flashSuppression", float.NaN));
+                f.Value("muzzleDevice.smokeSuppression", TemplateFields.Get(props, "smokeSuppression", float.NaN));
+                f.Value("muzzleDevice.inaccuracyMOA", TemplateFields.Get(props, "inaccuracyMOA", float.NaN));
+            }
+        }
+
+        /// <summary>a melee weapon: its blades as MeleeTemplates indexes them, its grab points and the grip point, and its blunt parts</summary>
+        [MethodImpl(MethodImplOptions.NoInlining)]
+        static void MeleePart(TemplateSheetFile f, GameObject root, Dictionary<Transform, string> paths)
+        {
+            var ms = f.Melee = new SheetMelee();
+            var rt = root.transform;
+            var mw = root.GetComponent<MeleeWeapon>();
+            if (mw == null) return;
+            f.Value("melee.bluntDamage", TemplateFields.Get(mw, "bluntDamageMultiplier", float.NaN));
+            var blades = MeleeTemplates.Blades(root);
+            for (int k = 0; k < blades.Count; k++)
+            {
+                var b = blades[k];
+                if (b == null) continue;
+                var sb = new SheetBlade
+                {
+                    Index = k,
+                    At = PointAt(b.transform, rt, paths, true),
+                    Length = TemplateFields.Get(b, "length", float.NaN),
+                    Width = TemplateFields.Get(b, "width", float.NaN),
+                    Sharpness = TemplateFields.Get(b, "sharpness", float.NaN),
+                    Point = TemplateFields.Get(b, "hasPoint", false),
+                };
+                foreach (var c in TemplateFields.Get<Collider[]>(b, "colliders", null) ?? new Collider[0])
+                {
+                    string p = c != null ? PathOf(paths, c.transform) : null;
+                    if (p != null && !sb.Colliders.Contains(p)) sb.Colliders.Add(p);
+                }
+                ms.Blades.Add(sb);
+            }
+            var gps = MeleeTemplates.GrabPoints(root);
+            foreach (var g in gps) { string p = PathOf(paths, g.transform); if (p != null) ms.GrabPoints.Add(p); }
+            ms.GripOnRoot = MeleeTemplates.GripOnRoot(root);
+            if (gps.Count > 0) f.Point("grip", PointAt(gps[0].transform, rt, paths, true));
+            if (TemplateFields.Get<object>(mw, "blunts", null) is System.Collections.IList blunts)
+                foreach (var bl in blunts)
+                {
+                    var list = new List<string>();
+                    foreach (var c in TemplateFields.Get<Collider[]>(bl, "colliders", null) ?? new Collider[0])
+                    {
+                        string p = c != null ? PathOf(paths, c.transform) : null;
+                        if (p != null && !list.Contains(p)) list.Add(p);
+                    }
+                    ms.Blunts.Add(list);
+                }
+        }
 
         [MethodImpl(MethodImplOptions.NoInlining)]
         static void MagazinePart(TemplateSheetFile f, ItemDef def, GameObject root, Dictionary<Transform, string> paths)

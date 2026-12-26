@@ -46,7 +46,7 @@ items and builds the mod. Your plugin loads the items.
                var listed = mod.Vendo.AddPackage(pack);
                mod.Log.Info(ModInfo.Name + ": " + listed.Count + " items in the VendO.");
 
-               // your own code from here, such as a page in ConfiguR
+               // your own code from here, such as a settings page on the wrist menu
                var lights = Config.Bind("General", "Lights", true, "Rail lights start switched on.");
                mod.Settings.AddPage(ModInfo.Name).Toggle(lights, "Lights");
 

@@ -1,0 +1,8 @@
+{
+  "package": "ok",
+  "items": [],
+  "skipped": {
+    "BadGripPistol": "firearm.points.foreGrip2"
+  },
+  "warnings": 0
+}

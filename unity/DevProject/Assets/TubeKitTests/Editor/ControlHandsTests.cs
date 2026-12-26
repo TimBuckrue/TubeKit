@@ -1,6 +1,7 @@
 // Format 8's hands in TubeKit for Unity: TubeKit Firearm's Hands exported as firearm.hands, the package's version, the
 // inspector's rows and the template's own from the sample sheets (tests\sheets\vectors), the check of a control the
-// template does not have with its fix, the TubeKit Version warning, and the import's round trip. Made-up items only.
+// template does not have with its fix, the TubeKit Version warnings (the hands, and the Carrier Release with the parts
+// Action Lock and Pump), and the import's round trip. Made-up items only.
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -134,6 +135,36 @@ namespace TubeKit.Unity.DevTests
         }
 
         [TkTest]
+        static void LockAndPumpNeedTheirTubeKit()
+        {
+            WithSheets(Ctx.Disk("no_sheets"), () =>
+            {
+                string folder = Ctx.Assets("LockPumpMod");
+                // the carrier release's hand, and a part bound as the pump: each asks for the TubeKit that knows it
+                var carrier = Pistol("OldTkCarrier");
+                carrier.GetComponent<TubeKitFirearm>().hands.carrierRelease = ControlHand.Left;
+                var pump = Pistol("OldTkPump");
+                var fore = Items.Prim(pump, PrimitiveType.Cube, "Fore", Mats.Plain("P_OldTkPump", Color.gray), new Vector3(0f, -0.02f, 0.2f), null, new Vector3(0.03f, 0.03f, 0.1f));
+                fore.AddComponent<TubeKitPart>().role = PartRole.Pump;
+                foreach (var (src, what) in new[] { (carrier, "the carrier release's hand"), (pump, "a Pump part") })
+                {
+                    var gun = Items.SavePrefab(src, folder);
+                    var profile = ScriptableObject.CreateInstance<TubeKitModProfile>();
+                    profile.tubeKitVersion = "1.2.1";
+                    profile.items.Add(gun);
+                    AssetDatabase.CreateAsset(profile, folder + "/Profile_" + src.name + ".asset");
+                    AssetDatabase.SaveAssets();
+                    var r = Exp.Build(new ExportOptions { Profile = profile }, gun);
+                    var w = Issues.Expect(r.Issues, IssueLevel.Warning, what + " on an older TubeKit", ItemExporter.LockAndPumpText(src.name));
+                    T.Equal("Set TubeKit Version to " + ItemExporter.LockAndPumpVersion, w?.FixLabel, what + ": the fix's button");
+                    w?.Fix();
+                    T.Equal(ItemExporter.LockAndPumpVersion, profile.tubeKitVersion, what + ": the fix sets the version");
+                }
+                T.Equal("Carrier Release", ControlHandsGui.Label("carrierRelease"), "the inspector's row");
+            });
+        }
+
+        [TkTest]
         static void ImportRoundTrips()
         {
             WithSheets(Ctx.Disk("no_sheets"), () =>
@@ -144,6 +175,10 @@ namespace TubeKit.Unity.DevTests
                 ha.slideRelease = ControlHand.Right;
                 ha.selector = ControlHand.None;
                 ha.cylinderRelease = ControlHand.Both;
+                ha.carrierRelease = ControlHand.None;
+                ha.actionLock = ControlHand.Right;
+                var lever = Items.Prim(a, PrimitiveType.Cube, "Lever", Mats.Plain("L_HandsRtLeft", Color.gray), new Vector3(0.015f, -0.03f, 0.05f), null, new Vector3(0.004f, 0.01f, 0.02f));
+                lever.AddComponent<TubeKitPart>().role = PartRole.ActionLock;
                 var b = Pistol("HandsRtNone");
                 string folder = Ctx.Disk("hands_roundtrip");
                 var e = ItemExporter.Export(new[] { a, b }, folder, new ExportOptions { Source = "TubeKit tests: hands" });

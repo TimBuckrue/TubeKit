@@ -481,6 +481,7 @@
           "magazineRelease": "right",
           "slideRelease": "left",
           "slideLock": "both",
+          "carrierRelease": "left",
           "safety": "right",
           "selector": "left",
           "actionLock": "both",

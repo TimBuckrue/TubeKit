@@ -24,7 +24,7 @@ namespace TubeKit.Backend
             // a page kept out of ConfiguR comes back to it when the wrist menu goes away (ConfiguRMenus.Wanted)
             TubeFeatures.WristMenu.Changed += f =>
             {
-                if (!f.IsAvailable) Host.Post(() => Safe.Run(null, "adding the wrist-only settings pages to ConfiguR", () => SettingsHub.Book?.BuildWanted()));
+                if (!f.IsAvailable) SettingsHub.ConfiguRWantedChanged();
             };
             TubeFeatures.Settings.SetAvailable();
         }

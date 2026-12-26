@@ -58,6 +58,8 @@ namespace TubeKitDocsShots
             DocsSkins.Register(this);
             // Rail Kit's threaded pistol, read for docs-muzzle only (SelfTestDocsMuzzle.cs)
             DocsMuzzle.Register(this);
+            DocsMelee.Register(this);
+            DocsMuzzleDevice.Register(this);
             // Rail Kit's level of moving parts, read for docs-motion only (SelfTestDocsMotion.cs)
             DocsMotion.Register(this);
             // Rail Kit's course, for docs-course only (SelfTestDocsCourse.cs)

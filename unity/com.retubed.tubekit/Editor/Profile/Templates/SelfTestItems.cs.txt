@@ -252,6 +252,16 @@ namespace {{NAMESPACE}}
                 else run.Log($"{id}: no picture was taken, so its brightness is not checked.");
 //?gameparts                 // the parts of game items its nodes draw (SelfTestGameParts.cs)
 //?gameparts                 yield return GamePartsOf(id, go, built);
+                // a melee weapon: its blades, each the package names among them
+                if (item.Kind == ItemKind.Melee)
+                {
+                    var blades = run.Arms.Blades(go);
+                    run.Check(id + ": is a melee weapon with its blades", blades != null && (item.Melee == null || item.Melee.Blades.All(k => k < blades.Count)),
+                              blades == null ? "not a melee weapon (see the log)" : $"{blades.Count} blade(s)" + (item.Melee != null && item.Melee.Blades.Count > 0 ? ", the package names " + string.Join(", ", item.Melee.Blades) : ""));
+                }
+                // a muzzle device: on a game gun whose VendO lists it, through the game's own attaching
+                if (item.Kind == ItemKind.MuzzleDevice)
+                    yield return OnMuzzle(id, item.ContentId, go);
                 if (built == null) yield break;
                 var spec = built.Spec;
 
@@ -266,6 +276,34 @@ namespace {{NAMESPACE}}
                     run.Check($"{id}: the light on {nd.Name} shines", l != null && l.isActiveAndEnabled && l.intensity > 0f,
                               l == null ? "no light" : $"enabled {l.isActiveAndEnabled}, intensity {l.intensity}");
                 }
+            }
+
+            static readonly string[] DeviceGuns = { "M4A1", "G17Gen3", "M1911A1", "AKM", "SCARL" };
+
+            /// <summary>The muzzle device on the first of a few game guns whose VendO lists it, screwed home as a hand does.</summary>
+            IEnumerator OnMuzzle(string id, string contentId, GameObject dev)
+            {
+                string gunId = null;
+                foreach (var g in DeviceGuns)
+                {
+                    var listed = run.Arms.MuzzleDevicesFor(g);
+                    if (listed != null && listed.Contains(contentId)) { gunId = g; break; }
+                }
+                if (gunId == null)
+                {
+                    run.Log($"{id}: none of {string.Join(", ", DeviceGuns)} lists it, so it is not put on a gun here.");
+                    yield break;
+                }
+                GameObject g2 = null;
+                yield return run.Spawn(gunId, front - right * 1.5f + Vector3.up * 0.4f, x => g2 = x, 60f);
+                if (g2 == null) { run.Check($"{id}: a game {gunId} spawned", false, "the log says why"); yield break; }
+                run.Arms.Steady(g2);
+                yield return run.WaitGame(0.3f);
+                bool on = false;
+                yield return run.Arms.AttachToMuzzle(g2, dev, ok => on = ok);
+                run.Check($"{id}: goes on a game {gunId}'s muzzle, which the VendO lists it with", on, on ? "on and screwed home" : "the log says why");
+                UnityEngine.Object.Destroy(g2);
+                yield return run.WaitGame(0.3f);
             }
 
             IEnumerator OnRail(string id, GameObject go, BuiltItem built, ItemSpec spec)

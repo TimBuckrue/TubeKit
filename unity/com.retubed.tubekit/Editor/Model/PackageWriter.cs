@@ -151,6 +151,8 @@ namespace TubeKit.Unity.Editor
             if (it.Magazine != null) o.Add("magazine", Magazine(it.Magazine));
             if (it.Firearm != null) o.Add("firearm", Firearm(it.Firearm));
             if (it.Gloves != null) o.Add("gloves", Gloves(it.Gloves));
+            if (it.Melee != null) o.Add("melee", Melee(it.Melee));
+            if (it.MuzzleDevice != null) o.Add("muzzleDevice", MuzzleDevice(it.MuzzleDevice));
             if (it.HandShapes.Count > 0)
             {
                 var hl = new JsonOut.Arr();
@@ -501,6 +503,59 @@ namespace TubeKit.Unity.Editor
             var o = new JsonOut.Obj();
             o.Add("template", JsonOut.Text(g.Template));
             o.Add("material", m);
+            return o;
+        }
+
+        /// <summary>format 10: a melee weapon's template, its blades, and its values. One left out is the template's</summary>
+        static JsonOut.Node Melee(PkgMelee m)
+        {
+            var o = new JsonOut.Obj();
+            o.Add("template", JsonOut.Text(m.Template));
+            if (m.HideTemplate != null) o.Add("hideTemplate", JsonOut.Text(m.HideTemplate));
+            if (m.Colliders != null) o.Add("colliders", JsonOut.Text(m.Colliders));
+            Opt(o, "bluntDamage", m.BluntDamage);
+            if (m.Blades.Count > 0)
+            {
+                var list = new JsonOut.Arr();
+                foreach (var b in m.Blades)
+                {
+                    var bo = new JsonOut.Obj();
+                    bo.Add("index", JsonOut.Int(b.Index));
+                    if (b.Node != null) bo.Add("node", JsonOut.Text(b.Node));
+                    Opt(bo, "length", b.Length);
+                    Opt(bo, "width", b.Width);
+                    Opt(bo, "sharpness", b.Sharpness);
+                    if (b.Colliders != null) bo.Add("colliders", JsonOut.Text(b.Colliders));
+                    list.Add(bo);
+                }
+                o.Add("blades", list);
+            }
+            if (m.Grip != null)
+            {
+                var pts = new JsonOut.Obj();
+                pts.Add("grip", JsonOut.Text(m.Grip));
+                o.Add("points", pts);
+            }
+            return o;
+        }
+
+        /// <summary>format 10: a muzzle device's template, its points, and its values. One left out is the template's</summary>
+        static JsonOut.Node MuzzleDevice(PkgMuzzleDevice m)
+        {
+            var o = new JsonOut.Obj();
+            o.Add("template", JsonOut.Text(m.Template));
+            if (m.HideTemplate != null) o.Add("hideTemplate", JsonOut.Text(m.HideTemplate));
+            if (m.Colliders != null) o.Add("colliders", JsonOut.Text(m.Colliders));
+            if (m.Points.Count > 0)
+            {
+                var pts = new JsonOut.Obj();
+                foreach (var kv in m.Points) pts.Add(kv.Key, JsonOut.Text(kv.Value));
+                o.Add("points", pts);
+            }
+            if (m.Suppressed.HasValue) o.Add("suppressed", JsonOut.Bool(m.Suppressed.Value));
+            Opt(o, "flashSuppression", m.FlashSuppression);
+            Opt(o, "smokeSuppression", m.SmokeSuppression);
+            Opt(o, "inaccuracyMOA", m.InaccuracyMOA);
             return o;
         }
 

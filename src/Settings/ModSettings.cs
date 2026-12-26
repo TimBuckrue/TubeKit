@@ -24,23 +24,24 @@ namespace TubeKit
         public int Order { get; set; }
 
         /// <summary>
-        /// True, the default: the page is also listed on the wrist menu's RETUBED tab, so the player can change it mid-run
-        /// without a VendO. False keeps it on the VendO's ConfiguR app only, for a page that makes no sense away from a
-        /// VendO.
+        /// True, the default: the page is on the wrist menu's RETUBED tab, so the player can change it mid-run without a
+        /// VendO. False keeps it on the VendO's ConfiguR app only, for a page that makes no sense away from a VendO.
         /// </summary>
         public bool OnWristMenu { get; set; } = true;
 
         /// <summary>
-        /// True, the default: the page is a tab in the VendO's ConfiguR app. False keeps it on the wrist menu's RETUBED
-        /// tab only, so ConfiguR stays short. The page still shows in ConfiguR when the wrist cannot show it: when
-        /// <see cref="OnWristMenu"/> is false too, or <see cref="TubeFeatures.WristMenu"/> is unavailable (this game build's
-        /// wrist menu is not as TubeKit knows it, or the RETUBED tab has no free place).
+        /// False, the default: the page is on the wrist menu's RETUBED tab only, so the VendO's ConfiguR app stays short.
+        /// True also makes it a tab in ConfiguR, for a page that belongs at a VendO too. The page shows in ConfiguR anyway
+        /// when the wrist cannot show it: when <see cref="OnWristMenu"/> is false, or <see cref="TubeFeatures.WristMenu"/>
+        /// is unavailable (this game build's wrist menu is not as TubeKit knows it, or the RETUBED tab has no free place),
+        /// and when a VendO button opens it (<see cref="VendoButtonAction.OpenSettings"/>).
         /// </summary>
-        public bool OnConfiguR { get; set; } = true;
+        public bool OnConfiguR { get; set; }
     }
 
     /// <summary>
-    /// A mod's pages in the game's ConfiguR app, the VendO's settings app. Reach it as <c>mod.Settings</c>.
+    /// A mod's settings pages: on the wrist menu's RETUBED tab, and as tabs of the VendO's ConfiguR app for a page that
+    /// asks (<see cref="SettingsPageOptions.OnConfiguR"/>). Reach it as <c>mod.Settings</c>.
     /// </summary>
     /// <remarks>
     /// <para>
@@ -50,7 +51,8 @@ namespace TubeKit
     /// </para>
     /// <para>
     /// Add pages and rows at any time, best in <c>Awake</c> after binding the entries. TubeKit builds the page in every
-    /// ConfiguR the game makes (the Hub's VendO, each level's VendO), and adds it to one that is already open. Call
+    /// wrist menu, and in every ConfiguR the game makes (the Hub's VendO, each level's VendO) for a page that is there, and
+    /// adds it to one that is already open. Call
     /// TubeKit on the main thread. A call from another thread takes effect at the next frame.
     /// </para>
     /// <para>

@@ -195,7 +195,7 @@ namespace TubeKit.Unity.Editor
         /// <summary>A round's, a magazine's, a gun's, or a glove's physics: the template's, but for the mass on the kind's component.</summary>
         void TemplatePhysics(Component tpl)
         {
-            string title = tpl is TubeKitRound ? "TubeKit Round" : tpl is TubeKitMagazine ? "TubeKit Magazine" : tpl is TubeKitGloves ? "TubeKit Gloves" : "TubeKit Firearm";
+            string title = tpl is TubeKitRound ? "TubeKit Round" : tpl is TubeKitMagazine ? "TubeKit Magazine" : tpl is TubeKitGloves ? "TubeKit Gloves" : tpl is TubeKitMelee ? "TubeKit Melee" : tpl is TubeKitMuzzleDevice ? "TubeKit Muzzle Device" : "TubeKit Firearm";
             PartGui.Help("The mass is on " + title + ". Drag, gravity, and grabbing are the template's.");
             ContentIdField.Layout(defaultSurface, new GUIContent("Default Surface", defaultSurface.tooltip), IdKind.Surface);
         }

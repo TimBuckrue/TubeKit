@@ -98,7 +98,7 @@ namespace TubeKit.Backend
             {
                 var kind = KindOf(it.Kind);
                 var pi = new PackageItem(it.Id, kind, it.Name) { ContentId = it.ContentId ?? mod.ContentId("Item", it.Id) };
-                pi.TemplateId = it.Round?.Template ?? it.Magazine?.Template ?? it.Firearm?.Template ?? it.Gloves?.Template;
+                pi.TemplateId = it.Round?.Template ?? it.Magazine?.Template ?? it.Firearm?.Template ?? it.Gloves?.Template ?? it.Melee?.Template ?? it.MuzzleDevice?.Template;
                 pi.Package = st;
                 pi.Data = it;
                 pkg.ItemList.Add(pi);
@@ -174,6 +174,8 @@ namespace TubeKit.Backend
                 case "magazine": return ItemKind.Magazine;
                 case "firearm_from_template": return ItemKind.FirearmFromTemplate;
                 case "gloves": return ItemKind.Gloves;
+                case "melee": return ItemKind.Melee;
+                case "muzzleDevice": return ItemKind.MuzzleDevice;
                 default: return ItemKind.Prop;
             }
         }

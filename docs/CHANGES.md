@@ -3,6 +3,42 @@
 What each version of TubeKit added, changed, and fixed. The newest comes first. Each version names its game build and the oldest RETUBED
 it runs on.
 
+## 1.4.0 (2026-12-26)
+
+Made for game build v200609 (Update 3 - Meatmas) and RETUBED 0.3.0. TubeKit's pages sit on RETUBED's own wrist tab
+with RETUBED 0.3.1 or newer.
+
+New:
+
+- On RETUBED 0.3.1 and newer, which draw the wrist menu's **RETUBED** tab themselves, TubeKit puts every mod's
+  settings pages and wrist buttons on RETUBED's tab and draws no tab of its own. On RETUBED 0.3.0 TubeKit draws its
+  own tab as before. Mods need no change.
+- `SettingsRow.ShownWhen`: a row shown only while it returns true. A hidden row takes no room on the wrist.
+- Muzzle devices of your own, made on a game muzzle device. A flash hider, brake, suppressor, or rail adapter threads
+  on where its template does, with your model, its muzzle where you put it, the suppression you set, and rails of its
+  own. Item package format 10, kind `muzzleDevice`.
+- Melee weapons made on a game melee item. A knife, axe, crowbar, or brass knuckles cuts, stabs, and throws as its
+  template does, with its blades where you put them. Item package format 10, kind `melee`.
+- TubeKit for Unity: TubeKit Muzzle Device and the Muzzle Device starter, which works as it comes. TubeKit Melee,
+  TubeKit Blade, and the Knife starter.
+- Templates of v200609: the SPAS-12's action lock, pump, and carrier release (Hands: Carrier Release and Action Lock,
+  part roles Action Lock and Pump). A folding stock's Stock role is the part that folds.
+- Gloves in the Hub can have a price of their own.
+- More than one fore grip on a gun: a TubeKit Point of Role Fore Grip with Hold 2 to 9 adds an extra hold of the
+  template's fore grip at its place, `firearm.points.foreGrip2` to `foreGrip9`. The support hand takes the nearest hold.
+  An older TubeKit ignores the extra points with a warning.
+- New guide pages: **A knife**, **A muzzle device of your own**, and **A SPAS-12**.
+
+Changed:
+
+- A settings page is on the wrist menu only by default (`SettingsPageOptions.OnConfiguR` false), so the VendO's
+  ConfiguR stays short. Set it true for a page that belongs at a VendO too. A page still shows in ConfiguR when the
+  wrist menu cannot show it, and when a VendO button opens it. Released mods follow the new default.
+- The **Skins** page is on the wrist menu, beside the mods' pages, and no longer in ConfiguR.
+- A mod that puts more than one page in ConfiguR gets one note in its log.
+- The guide starts settings on the wrist menu: **Settings on the wrist menu** shows every row kind, a row that hides,
+  a row locked in runs, and a button. **A page in ConfiguR too** is the exception.
+
 ## 1.3.0 (2026-12-25)
 
 Made for game build v200609 (Update 3 - Meatmas) and RETUBED 0.3.0.

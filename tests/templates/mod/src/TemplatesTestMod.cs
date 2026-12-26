@@ -12,6 +12,13 @@
 //                  actions, a rolling block, and a revolver
 //   items\preview\ two magazines with stacks of their own, curved and turned per round, for the preview checks
 //   items\topround\ format 9: a magazine with its top round moved on the template's fit, and one with a leaned stack
+//   items\newguns\ the guns of game build v200609 as templates: a SPAS-12 with its pump, action lock lever, stock,
+//                  and safety bound by role and its carrier release and action lock limited to one hand, an AKS-74U, a
+//                  flattop AR-15, a Cortari, and a sawed-off coach gun
+//   items\melee\  format 10: a kitchen knife with a longer blade of its own, a crowbar with both blades on nodes, and
+//                  brass knuckles
+//   items\muzzledevice\ format 10: a flash hider with its muzzle moved and a rail of its own, a suppressor with its
+//                  values set, and a rail adapter with its rail moved
 // Everything it checks lives in the self-test suites (SelfTest*.cs), which the release build leaves out: in a release
 // build this plugin only lists the items.
 using System.IO;
@@ -26,7 +33,7 @@ namespace TubeKitTemplatesTest
     {
         internal static TemplatesTestMod I;
         internal TubeMod Mod;
-        internal ItemPackage Package, Own, Pivot, Well, Format4, Actions, Preview, TopRound;
+        internal ItemPackage Package, Own, Pivot, Well, Format4, Actions, Preview, TopRound, NewGuns, Melee, MuzzleDevices, ForeGrips;
 
         void Awake()
         {
@@ -48,6 +55,14 @@ namespace TubeKitTemplatesTest
             Mod.Vendo.AddPackage(Preview);
             TopRound = Mod.Items.LoadPackage(Path.Combine(Path.GetDirectoryName(Info.Location), "items", "topround"));
             Mod.Vendo.AddPackage(TopRound);
+            NewGuns = Mod.Items.LoadPackage(Path.Combine(Path.GetDirectoryName(Info.Location), "items", "newguns"));
+            Mod.Vendo.AddPackage(NewGuns);
+            Melee = Mod.Items.LoadPackage(Path.Combine(Path.GetDirectoryName(Info.Location), "items", "melee"));
+            Mod.Vendo.AddPackage(Melee);
+            MuzzleDevices = Mod.Items.LoadPackage(Path.Combine(Path.GetDirectoryName(Info.Location), "items", "muzzledevice"));
+            Mod.Vendo.AddPackage(MuzzleDevices);
+            ForeGrips = Mod.Items.LoadPackage(Path.Combine(Path.GetDirectoryName(Info.Location), "items", "foregrips"));
+            Mod.Vendo.AddPackage(ForeGrips);
             AddSuites();
         }
 

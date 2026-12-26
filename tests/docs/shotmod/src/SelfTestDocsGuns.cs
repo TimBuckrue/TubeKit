@@ -12,6 +12,7 @@
 //   break_open       the BreakShotgun (ThrowbackSingleShotgun_12Gauge) broken open (gun-break-action.md)
 //   block_open       the BlockRifle (RollingBlockRifle8x50) with its block rolled open (gun-rolling-block.md)
 //   revolver_open    the Revolver (PythonRevolver) with its cylinder out and loaded, from its left side (gun-revolver.md)
+//   spas_fired       the Spas (SPAS12) after three shots from its tube, from its right side (gun-spas12.md)
 // Before each picture the suite checks what it shows: the shots fired, the magazine seated, the action open, the plain
 // box bound to the moving part moved with it. After each "open" picture the gun is loaded, closed, and fired once, so a
 // gun that opens and does not fire fails its run. The game's guns are spawned in the game, never copied. Left out of a
@@ -71,6 +72,8 @@ namespace TubeKitDocsShots
             yield return run.Guard("the BlockRifle", Breech(run, "BlockRifle", "BreechBlock", "block_open", 1, 0.005f, 10f, true));
             run.Stage("the Revolver", 300f);
             yield return run.Guard("the Revolver", Revolver(run));
+            run.Stage("the Spas", 300f);
+            yield return run.Guard("the Spas", Spas(run));
             run.ClearEverything();
         }
 
@@ -191,6 +194,35 @@ namespace TubeKitDocsShots
             if (run.Check("the Rifle fires more than one shot in a short held pull", a != null && a.ShotsFired > 1, a?.ToString() ?? "the selector does not take automatic"))
                 yield return Docs.Frame(run, "rifle_fired", new[] { gun }, gun.transform.right - gun.transform.forward * 0.2f, Side());
             Remove(gun, m);
+            yield return run.WaitGame(0.3f);
+        }
+
+        /// <summary>the SPAS-12: four shells into its tube, the action worked once, three shots that load the next by themselves</summary>
+        static IEnumerator Spas(SelfTestRun run)
+        {
+            const string label = "the Spas";
+            string gunId = Docs.Id("Spas");
+            string round = run.Arms.RoundFor(gunId, RailKitPlugin.I.Package);
+            GameObject gun = null;
+            yield return Spawn(run, gunId, spot, g => gun = g);
+            if (!run.Check(label + " spawned, with a shell it takes", gun != null && round != null, $"round {Docs.Tail(round)}")) { Remove(gun); yield break; }
+            run.Check(label + " is a self-loading gun", run.Arms.ActionKind(gun) == "selfLoading", run.Arms.ActionKind(gun) ?? "none");
+            int loaded = 0;
+            yield return run.Arms.LoadRounds(gun, round, 4, n => loaded = n);
+            // the safety off before the action is worked, as SelfTestArms.Cycle asks for the SPAS-12. Its action lock keeps
+            // the safety on until the hammer is cocked, so the safety is read after
+            yield return run.Arms.Selector(gun, SelfTestFireMode.Semi);
+            ActionReport c = null;
+            yield return run.Arms.Cycle(gun, x => c = x);
+            bool semi = false;
+            yield return run.Arms.Selector(gun, SelfTestFireMode.Semi, ok => semi = ok);
+            if (!run.Check(label + ": shells in its tube, one chambered, the safety off", loaded >= 3 && run.Arms.IsChambered(gun) && semi,
+                           $"{loaded} of 4 in, {c}, safety off {semi}")) { Remove(gun); yield break; }
+            ShotReport r = null;
+            yield return run.Arms.Fire(gun, 3, x => r = x);
+            if (run.Check(label + " fires three shots, loading each next shell itself", r != null && r.ShotsFired == 3, r?.ToString() ?? "no report"))
+                yield return Docs.Frame(run, "spas_fired", new[] { gun }, gun.transform.right - gun.transform.forward * 0.3f, Side());
+            Remove(gun);
             yield return run.WaitGame(0.3f);
         }
 

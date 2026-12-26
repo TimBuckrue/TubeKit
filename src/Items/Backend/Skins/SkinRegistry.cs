@@ -10,7 +10,7 @@
 //            by the item's content ID: "Default" (the game's look), "<mod GUID>/<skin ID>", or empty. Empty, or a skin
 //            that is gone or left out, means the first usable skin, ordered by mod GUID then skin ID. An entry is bound
 //            only for an item that has a skin, so a player without a skin mod finds no new line in the file
-//  change    a change of the entry (the Skins page in ConfiguR, SkinPage) is applied at once to every copy of the item in
+//  change    a change of the entry (the Skins page on the wrist menu, SkinPage) is applied at once to every copy of the item in
 //            the level (SkinApply.Rechoose)
 // A player without a skin mod: no entry, no patch (SkinApply installs it with the first skinned item), no page.
 //

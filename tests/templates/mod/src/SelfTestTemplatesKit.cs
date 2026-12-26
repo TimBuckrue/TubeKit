@@ -43,6 +43,10 @@ namespace TubeKitTemplatesTest
             Mod.SelfTest.Suite("templates-break", ActionSuites.Break, new SelfTestOptions { TimeLimitSeconds = 1200f, FrameRate = 90 });
             Mod.SelfTest.Suite("templates-rollingblock", ActionSuites.Rolling, new SelfTestOptions { TimeLimitSeconds = 900f, FrameRate = 90 });
             Mod.SelfTest.Suite("templates-revolver", ActionSuites.Revolver, new SelfTestOptions { TimeLimitSeconds = 900f, FrameRate = 90 });
+            Mod.SelfTest.Suite("templates-newguns", NewGunsSuite.Run, new SelfTestOptions { TimeLimitSeconds = 1800f, FrameRate = 90 });
+            Mod.SelfTest.Suite("templates-melee", MeleeSuite.Run, new SelfTestOptions { TimeLimitSeconds = 900f, FrameRate = 90 });
+            Mod.SelfTest.Suite("templates-muzzledevice", MuzzleDeviceSuite.Run, new SelfTestOptions { TimeLimitSeconds = 1500f, FrameRate = 90 });
+            Mod.SelfTest.Suite("templates-foregrips", ForeGripSuite.Run, new SelfTestOptions { TimeLimitSeconds = 600f, FrameRate = 90 });
             DesktopHands.InstallFor(ModInfo.Guid, "templates-player", "templates-player-restart");
         }
     }
@@ -75,7 +79,7 @@ namespace TubeKitTemplatesTest
         internal static TemplatesTestMod Plugin => TemplatesTestMod.I;
         internal static TubeMod Mod => TemplatesTestMod.I.Mod;
 
-        internal static PackageItem Item(string id) => Plugin.Package.Item(id) ?? Plugin.Own.Item(id) ?? Plugin.Pivot?.Item(id) ?? Plugin.Well?.Item(id) ?? Plugin.Format4?.Item(id) ?? Plugin.Actions?.Item(id) ?? Plugin.Preview?.Item(id) ?? Plugin.TopRound?.Item(id);
+        internal static PackageItem Item(string id) => Plugin.Package.Item(id) ?? Plugin.Own.Item(id) ?? Plugin.Pivot?.Item(id) ?? Plugin.Well?.Item(id) ?? Plugin.Format4?.Item(id) ?? Plugin.Actions?.Item(id) ?? Plugin.Preview?.Item(id) ?? Plugin.TopRound?.Item(id) ?? Plugin.NewGuns?.Item(id) ?? Plugin.Melee?.Item(id) ?? Plugin.MuzzleDevices?.Item(id) ?? Plugin.ForeGrips?.Item(id);
 
         /// <summary>the content ID of a package item, or of a game item by its name</summary>
         internal static string Id(string id)

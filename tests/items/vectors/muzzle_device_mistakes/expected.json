@@ -1,0 +1,20 @@
+{
+  "package": "ok",
+  "items": [
+    "FineHider"
+  ],
+  "skipped": {
+    "NoDevice": "muzzleDevice",
+    "NoTemplate": "muzzleDevice.template",
+    "HideWord": "muzzleDevice.hideTemplate",
+    "CollidersWord": "muzzleDevice.colliders",
+    "SuppressedText": "muzzleDevice.suppressed",
+    "FlashAbove": "muzzleDevice.flashSuppression",
+    "SmokeBelow": "muzzleDevice.smokeSuppression",
+    "InaccuracyBelow": "muzzleDevice.inaccuracyMOA",
+    "PointsText": "muzzleDevice.points",
+    "MuzzleNode": "muzzleDevice.points.muzzle",
+    "RailNumber": "muzzleDevice.points.rail:_QDMount"
+  },
+  "warnings": 0
+}

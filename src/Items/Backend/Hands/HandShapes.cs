@@ -158,6 +158,14 @@ namespace TubeKit.Backend
                     string path = PathOf(gp.transform, root.transform);
                     var mine = new List<PkgHandShape>();
                     foreach (var s in shapes) if (s.GrabPoint == gp.name || s.GrabPoint == path) mine.Add(s);
+                    // an extra fore grip (ExtraForeGrips) takes the template's fore grip's shapes, unless shaped by its own name
+                    var extra = mine.Count == 0 ? gp.GetComponent<ExtraForeGrip>() : null;
+                    if (extra != null)
+                    {
+                        string firstPath = PathOf(gp.transform.parent, root.transform);
+                        firstPath = firstPath == RootName ? extra.Of : firstPath + "/" + extra.Of;
+                        foreach (var s in shapes) if (s.GrabPoint == extra.Of || s.GrabPoint == firstPath) mine.Add(s);
+                    }
                     if (mine.Count > 0) Shape(job, gp, path, mine);
                 }
                 job.Unused();

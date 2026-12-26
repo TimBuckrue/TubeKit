@@ -449,6 +449,8 @@ namespace TubeKit.Backend
         internal abstract class Driver
         {
             internal string Problem;
+            /// <summary>what a driver that waits on the game's own state waited for, and where it ended, for one log line when it is done</summary>
+            internal string Note;
             internal abstract bool Step();
             internal virtual void End() { }
         }
@@ -475,6 +477,18 @@ namespace TubeKit.Backend
                     foreach (var hd in gun.GetComponentsInChildren<CyclicBoltHandle>(true))
                         if (hd != null && hd.Bolt == bolt) { handle = hd; break; }
                     if (bolt == null || handle == null) { why = gun.name + " has no handle that works its bolt"; return null; }
+                    // the SPAS-12 (v200609): in its semi-automatic mode its pump is locked forward and its bolt handle is
+                    // off, so the bolt is worked in its pump mode, and the gun goes back to semi-automatic once it is closed.
+                    // Its action lock (the Quick-Safety) holds a closed bolt at its fire position: a falling hammer puts it
+                    // to safe, the rising carrier to fire
+                    var pump = SpasPump.Of(gun);
+                    if (pump != null)
+                    {
+                        // the hand draws the pump back, the bolt handle on the pump's own object
+                        var ph = pump.Handle;
+                        if (ph != null && ph.Bolt == bolt) handle = ph;
+                        return new SpasDriver(pump, new HandleDriver(bolt, handle, open), bolt, open);
+                    }
                     return new HandleDriver(bolt, handle, open);
                 }
             }
@@ -662,7 +676,131 @@ namespace TubeKit.Backend
             }
         }
 
+        /// <summary>
+        /// the SPAS-12's pump (SPASPumpHandle, game build v200609 and newer, read by name): its position, 0 forward in the
+        /// semi-automatic mode, 1 and more in the pump mode, where the pump moves with the bolt and the bolt handle is on.
+        /// The mode is set through the pump's own saved state, as a save brings it back, since the button that unlocks it
+        /// needs a hand holding the pump
+        /// </summary>
+        internal sealed class SpasPump
+        {
+            static readonly Type type = AccessTools.TypeByName("Footlong.SPASPumpHandle");
+            static readonly Type saved = type != null ? type.GetNestedType("SavedState", BindingFlags.Public | BindingFlags.NonPublic) : null;
+            readonly Component pump;
+
+            SpasPump(Component pump) { this.pump = pump; }
+
+            internal static SpasPump Of(GameObject gun)
+            {
+                if (type == null || saved == null) return null;
+                var c = gun.GetComponentInChildren(type, true);
+                return c != null ? new SpasPump(c) : null;
+            }
+
+            internal float Position => TemplateFields.Get(pump, "_posNrm", 0f);
+            internal CyclicBoltHandle Handle => pump.GetComponent<CyclicBoltHandle>();
+            internal bool PumpMode => Position >= 0.5f;
+
+            internal void Set(float pos)
+            {
+                var s = (Footlong.Serialization.SavedStateBase)Activator.CreateInstance(saved, true);
+                saved.GetField("PosNrm", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic).SetValue(s, pos);
+                ((Footlong.Serialization.ISavableState)pump).RestoreState(null, s);
+            }
+        }
+
+        /// <summary>the guns the drivers put in the SPAS-12's pump mode, to put back in semi-automatic when closed</summary>
+        static readonly HashSet<object> pumpModeByDriver = new HashSet<object>(RefComparer.Instance);
+
+        /// <summary>
+        /// the SPAS-12's action: the pump mode first, when the gun is in its semi-automatic mode, then the bolt handle as on
+        /// any pump gun. Closing puts back the semi-automatic mode that opening left, once the bolt is home
+        /// </summary>
+        sealed class SpasDriver : Driver
+        {
+            readonly SpasPump pump;
+            readonly HandleDriver inner;
+            readonly CyclicBolt bolt;
+            readonly bool open;
+            float t0 = -1f;
+            int phase;
+
+            internal SpasDriver(SpasPump pump, HandleDriver inner, CyclicBolt bolt, bool open)
+            {
+                this.pump = pump;
+                this.inner = inner;
+                this.bolt = bolt;
+                this.open = open;
+            }
+
+            internal override bool Step()
+            {
+                if (t0 < 0f) t0 = Time.time;
+                if (phase == 0)
+                {
+                    if (open && !pump.PumpMode)
+                    {
+                        if (bolt.PosNrm > 0.01f) { Problem = $"the SPAS-12 is in its semi-automatic mode with its bolt open (at {bolt.PosNrm:F2}): its pump cannot unlock"; return true; }
+                        pump.Set(1f);
+                        pumpModeByDriver.Add(bolt);
+                    }
+                    phase = 1;
+                    return false;
+                }
+                if (phase == 1)
+                {
+                    // the pump's own update turns the bolt handle on a frame later
+                    if (open && !pump.PumpMode)
+                    {
+                        if (Time.time - t0 > 1f) { Problem = $"the SPAS-12's pump did not stay in its pump mode (at {pump.Position:F2})"; return true; }
+                        return false;
+                    }
+                    phase = 2;
+                }
+                if (phase == 2)
+                {
+                    bool done = inner.Step();
+                    if (!done) return false;
+                    Problem = inner.Problem;
+                    if (Problem != null) Problem += ". Take the SPAS-12's safety off with Selector before working its action. The SPAS-12 then: " + State();
+                    if (Problem != null || open || !pumpModeByDriver.Remove(bolt)) return true;
+                    pump.Set(0f);
+                    phase = 3;
+                    return false;
+                }
+                if (pump.PumpMode) { Problem = $"the SPAS-12's pump did not go back to its semi-automatic mode (at {pump.Position:F2})"; return true; }
+                return true;
+            }
+
+            internal override void End() => inner.End();
+
+            /// <summary>what holds a SPAS-12's bolt, for the problem's sentence: its pump, hammer, selectors, and carrier</summary>
+            string State()
+            {
+                var parts = new List<string> { $"pump at {pump.Position:F2}" };
+                try
+                {
+                    var slf = bolt.firearm as SelfLoadingFirearm;
+                    var fcg = slf != null ? slf.FireControlGroup : null;
+                    if (fcg != null)
+                    {
+                        parts.Add($"hammer at {fcg.Hammer.PosNrm:F2}");
+                        var sels = fcg.Selectors;
+                        for (int i = 0; sels != null && i < sels.Length; i++)
+                            parts.Add($"selector {i} at {sels[i].PosNrm:F2} ({sels[i].CurPosition.Type})");
+                    }
+                    foreach (var l in bolt.firearm.GetComponentsInChildren<MagazineCarrierLifter>(true))
+                        parts.Add($"carrier at {TemplateFields.Get(l, "animPosNrm", float.NaN):F2}, highest {TemplateFields.Get(l, "highestAnimPosNrm", float.NaN):F2}");
+                    foreach (var h in bolt.firearm.GetComponentsInChildren<CyclicBoltHandle>(true))
+                        parts.Add($"bolt handle {h.name} {(h.enabled ? "on" : "off")}");
+                }
+                catch (Exception e) { parts.Add(e.GetType().Name); }
+                return string.Join(", ", parts.ToArray());
+            }
+        }
+
         static readonly FieldInfo recentlyBroken = typeof(BreakActionHingePhysical).GetField("_recentlyBroken", BindingFlags.Instance | BindingFlags.NonPublic);
+        static readonly FieldInfo openThresholdField = typeof(BreakActionHingePhysical).GetField("_fullyOpenThresholdNrm", BindingFlags.Instance | BindingFlags.NonPublic);
         static readonly FieldInfo maxAngleField = typeof(BreakActionHingePhysical).GetField("_maxAngle", BindingFlags.Instance | BindingFlags.NonPublic);
 
         sealed class BreakDriver : Driver
@@ -698,8 +836,11 @@ namespace TubeKit.Backend
                 }
                 if (!open)
                 {
-                    if (hinge.Locked && Time.time - t0 > 0.1f) return true;
-                    if (Time.time - t0 > 1f) { Problem = $"the barrels did not close and latch (at {hinge.HingePosNrm:F2} of the way)"; return true; }
+                    // closed once the game has read the hinge latched for 0.1 s of game time
+                    if (!hinge.Locked) closedSince = -1f;
+                    else if (closedSince < 0f) closedSince = Time.time;
+                    if (closedSince >= 0f && Time.time - closedSince >= 0.1f) return true;
+                    if (Time.time - t0 > 2f) { Problem = $"the barrels did not close and latch in 2 s of game time (at {hinge.HingePosNrm:F2} of the way)"; return true; }
                     return false;
                 }
                 // 1. the top lever pressed (Testing.Arms.Latch) until the game unlatches the hinge. A gun whose lever the
@@ -720,30 +861,44 @@ namespace TubeKit.Backend
                     if (hinge.Locked) { Problem = "the top lever was pressed for 0.6 s, and the barrels stayed latched"; return true; }
                     return false;
                 }
-                if (unlatched < 0f) { unlatched = Time.time; progress = hinge.HingePosNrm; progressAt = Time.time; }
+                if (unlatched < 0f) { unlatched = Time.time; last = hinge.HingePosNrm; movedAt = Time.time; }
+                if (firstUnlatched < 0f) firstUnlatched = Time.time;
                 if (Time.time - unlatched > 0.2f) ArmsState.Latches.Remove(hinge);
                 // 2. the barrels tipped down and held all the way down (ArmsHingeHold), as a hand tips them and holds them
                 // while it loads, from the moment they are unlatched. The holder sets the angle after the game's physics
-                // each physics step and each frame: set once a frame, a busy PC's several physics steps a frame let the
-                // hinge's spring and the barrels' weight swing them back part of the way, short of what the game reads as
-                // fully open. The game's ejector throws the shells out as they pass its place (0.8). Done when the game
-                // has read them unlatched, fully open, and past that place for 0.2 s of game time. Each wait is in game
-                // time, as the game's own motion is, and ends on the game's own reading, or at its limit with what it read
+                // each physics step and each frame. The game's ejector throws the shells out as they pass its place (0.8).
+                // The wait is on the hinge's own state, not on a time: done when the game has read the barrels unlatched,
+                // past its open threshold, and past the ejector's place for 0.2 s of game time (dips shorter than 0.1 s
+                // while they tremble at their stop do not count). While the barrels still
+                // swing the wait goes on; barrels that stopped short (still for 0.5 s) or latched again are pushed again,
+                // twice at most; the whole wait is capped at 6 s of game time from the first unlatching
                 float now = hinge.HingePosNrm;
                 if (now > peak) peak = now;
+                if (Mathf.Abs(now - last) > 0.003f) movedAt = Time.time;
+                last = now;
                 Hold();
+                // open for the hold time, read on the game's own reading. Barrels at their stop tremble, and the game's
+                // reading of a frame may dip below its threshold as the hinge's spring bounces them off the stop: a dip
+                // shorter than 0.1 s of game time does not restart the hold. Barrels that fall short for longer do
                 bool isOpen = !hinge.Locked && hinge.IsFullyOpen && peak >= OpenAt;
-                if (!isOpen) still = Time.time;
-                if (isOpen && Time.time - still >= 0.2f)
+                if (isOpen)
+                {
+                    if (openSince < 0f) openSince = Time.time;
+                    openAt = Time.time;
+                    longestOpen = Mathf.Max(longestOpen, Time.time - openSince);
+                }
+                else if (Time.time - openAt > 0.1f) openSince = -1f;
+                if (isOpen && openSince >= 0f && Time.time - openSince >= 0.2f)
                 {
                     ArmsState.Latches.Remove(hinge);
+                    Note = $"the barrels are open: waited {Time.time - firstUnlatched:F1} s of game time for the hinge to pass the game's open threshold ({OpenThreshold():F2}) "
+                           + $"and the ejector's place ({OpenAt:F2}); it ended at {now:F2} of the way, the hinge at {Angle():F1} of its {MaxAngle():F1} degrees"
+                           + (pushes.Count > 0 ? ", " + string.Join(", ", pushes.ToArray()) : "");
                     return true;
                 }
-                // a push that stopped short: the barrels latched again, or have not moved on for a second. The hand
-                // presses the lever and pushes again, twice at most, as a hand does that felt them stop
-                if (now > progress + 0.02f) { progress = now; progressAt = Time.time; }
-                bool stuck = hinge.Locked || (!hinge.IsFullyOpen && Time.time - progressAt > 1f);
-                if (stuck && retries < 2)
+                bool swinging = Time.time - movedAt < 0.5f;
+                bool stuck = hinge.Locked || (!hinge.IsFullyOpen && !swinging && Time.time - unlatched > 0.5f);
+                if (stuck && retries < 2 && Time.time - firstUnlatched < Cap - 1f)
                 {
                     retries++;
                     var hold = gun.GetComponent<ArmsHingeHold>();
@@ -751,17 +906,17 @@ namespace TubeKit.Backend
                     ArmsState.Latches.Add(hinge);
                     t0 = Time.time;
                     unlatched = -1f;
-                    pushes.Add($"pushed again at {now:F2} of the way ({(hinge.Locked ? "latched again" : "stopped")})");
+                    pushes.Add($"pushed again at {now:F2} of the way ({(hinge.Locked ? "latched again" : "stopped short")})");
                     return false;
                 }
-                if (Time.time - unlatched > 3f || (stuck && retries >= 2 && Time.time - unlatched > 1f))
+                if (Time.time - firstUnlatched > Cap || (stuck && retries >= 2 && Time.time - unlatched > 1f))
                 {
                     ArmsState.Latches.Remove(hinge);
                     var body = hinge.BarrelGameObject != null ? hinge.BarrelGameObject.GetComponent<Rigidbody>() : null;
-                    Problem = $"the barrels did not come to rest open, held open for {Time.time - unlatched:F1} s of game time: at {now:F2} of the way (the furthest {peak:F2}, "
-                              + $"the hinge at {Angle():F1} of its {MaxAngle():F1} degrees), {(hinge.Locked ? "latched" : "unlatched")}, the game reads them "
-                              + $"{(hinge.IsFullyOpen ? "fully open" : "not fully open")}, the furthest {(peak >= OpenAt ? "past" : "short of")} the ejector's place {OpenAt:F2}, "
-                              + $"the barrels' body {(body == null ? "none" : body.isKinematic ? "kinematic" : "moving")}"
+                    Problem = $"the barrels did not come to rest open: waited {Time.time - firstUnlatched:F1} s of game time for the hinge to pass the game's open threshold "
+                              + $"({OpenThreshold():F2}) and the ejector's place ({OpenAt:F2}), and it ended at {now:F2} of the way (the furthest {peak:F2}, "
+                              + $"the hinge at {Angle():F1} of its {MaxAngle():F1} degrees), {(swinging ? "still swinging" : "still")}, read open for at most {longestOpen:F2} s at a time, {(hinge.Locked ? "latched" : "unlatched")}, the game reads them "
+                              + $"{(hinge.IsFullyOpen ? "fully open" : "not fully open")}, the barrels' body {(body == null ? "none" : body.isKinematic ? "kinematic" : "moving")}"
                               + (pushes.Count > 0 ? ", " + string.Join(", ", pushes.ToArray()) : "");
                     return true;
                 }
@@ -782,10 +937,14 @@ namespace TubeKit.Backend
                 try { return hinge.GetHingeAngle(); } catch (Exception) { return float.NaN; }
             }
 
-            float progress = -1f, progressAt = -1f;
+            float last, movedAt = -1f, firstUnlatched = -1f, closedSince = -1f;
             int retries;
+            const float Cap = 6f;
+
+            /// <summary>the game's own open threshold of the hinge (BreakActionHingePhysical._fullyOpenThresholdNrm)</summary>
+            float OpenThreshold() => openThresholdField != null ? (float)openThresholdField.GetValue(hinge) : float.NaN;
             readonly List<string> pushes = new List<string>();
-            float peak, still;
+            float peak, openSince = -1f, openAt = -1f, longestOpen;
 
             float MaxAngle() => maxAngleField != null ? (float)maxAngleField.GetValue(hinge) : 30f;
 
@@ -865,7 +1024,7 @@ namespace TubeKit.Backend
         {
             readonly Footlong.Revolver rev;
             readonly bool open;
-            float t0 = -1f;
+            float t0 = -1f, thereSince = -1f;
 
             internal CraneDriver(Footlong.Revolver rev, bool open)
             {
@@ -885,8 +1044,11 @@ namespace TubeKit.Backend
                     hold.Target = open ? 1f : 0f;
                     return false;
                 }
+                // there once the game has read the crane open (or the cylinder locked) for 0.15 s of game time
                 bool there = open ? rev.IsActionOpen() : cyl.IsLocked();
-                if (there && Time.time - t0 > 0.15f)
+                if (!there) thereSince = -1f;
+                else if (thereSince < 0f) thereSince = Time.time;
+                if (thereSince >= 0f && Time.time - thereSince >= 0.15f)
                 {
                     if (!open) { var hold = rev.GetComponent<ArmsCraneHold>(); if (hold != null) UnityEngine.Object.Destroy(hold); }
                     return true;

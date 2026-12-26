@@ -23,7 +23,7 @@ namespace TubeKit.Backend
         internal static SettingsBook<MonoBehaviour, SettingsPage, SettingsRow> Book;
 
         /// <summary>the wrist menus (WristMenus): null until the wrist menu module started</summary>
-        internal static SettingsBook<MonoBehaviour, SettingsPage, SettingsRow> WristBook;
+        internal static SettingsBook<object, SettingsPage, SettingsRow> WristBook;  // TubeKit's own wrist menus (Handler) or RETUBED's (WristClient)
 
         /// <summary>true while TubeKit itself sets widgets: the widgets' change events are then not the player's</summary>
         internal static bool Refreshing;
@@ -64,7 +64,17 @@ namespace TubeKit.Backend
 
         internal static void PageAdded(SettingsPage page)
         {
-            lock (gate) all.Add(page);
+            int inConfiguR = 0;
+            lock (gate)
+            {
+                all.Add(page);
+                foreach (var p in all)
+                    if (p.Mod == page.Mod && (p.OnConfiguR || !p.OnWristMenu)) inConfiguR++;
+            }
+            // a soft note, never a limit: the owner's aim is a short ConfiguR, one tab a mod at most
+            if (inConfiguR > 1)
+                page.Mod.Log.InfoOnce("tubekit-settings-configur-pages",
+                    $"{page.Mod.Name} puts {inConfiguR} pages in ConfiguR. Settings belong on the wrist menu: keep one ConfiguR page at most, for what needs a VendO.");
             if (!TubeFeatures.Settings.IsAvailable)
                 page.Mod.Log.WarningOnce("tubekit-settings-unavailable",
                     $"The settings page \"{page.Title}\" is not shown in the ConfiguR app: {TubeFeatures.Settings.Reason}. Its settings are on the Mods page.");
@@ -92,6 +102,13 @@ namespace TubeKit.Backend
                 OnMain(() => WristBook?.HidePage(page));
             }
         }
+
+        /// <summary>the page is in ConfiguR now: it asks to be, a VendO button opens it, or the wrist cannot show it</summary>
+        internal static bool InConfiguR(SettingsPage page) =>
+            SettingsRules.InConfiguR(page.OnConfiguR || page.VendoOpens, page.OnWristMenu, TubeFeatures.WristMenu.IsAvailable);
+
+        /// <summary>a page's place in ConfiguR may have changed: every ConfiguR app open now builds the pages it now wants</summary>
+        internal static void ConfiguRWantedChanged() => OnMain(() => Book?.BuildWanted());
 
         internal static int ShownIn(SettingsPage page) => Book != null && TubeGame.IsMainThread ? Book.ShownIn(page) : 0;
 

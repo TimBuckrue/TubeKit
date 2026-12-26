@@ -124,6 +124,14 @@ def digest(s):
         out.append(f"round {t(r['caliber'])} {t(r['projectile'])} {lst(r['live'])} {lst(r['spent'])} {box(r['liveBox'])} "
                    f"{box(r['spentBox'])} {d(r['pressurePSI'])} {d(r['recoilMultiplier'])} {d(r['damageMultiplier'])} "
                    f"{d(r['dragMultiplier'])}")
+    me = s.get("melee")
+    if me is not None:
+        out.append(f"melee {lst(me['grabPoints'])} {b(me['gripOnRoot'])} " + " ".join(lst(x) for x in me["blunts"]))
+        out += [f"blade {x['index']} {t(x['path'])} {v(x['pos'])} {v(x['rot'])} {d(x['length'])} {d(x['width'])} {d(x['sharpness'])} "
+                f"{b(x['point'])} {lst(x['colliders'])}" for x in me["blades"]]
+    md = s.get("muzzleDevice")
+    if md is not None:
+        out.append(f"muzzleDevice {lst(md['mountTypes'])} {d(md['bore'])} {lst(md['mounts'])} {b(md['suppressed'])}")
     out += [f"sound {x['path']}|{x['component']}|{x['field']}|{x['kind']}|{x['profile']} "
             + " ".join(f"{k}={e}" for k, e in x["events"].items()) for x in s["sounds"]]
     out += ["problem " + p for p in s["problems"]]
@@ -198,6 +206,21 @@ BROKEN = [
     ("value_text", "SamplePistol", _set(["values", "mass"], "0.7"), "values.mass"),
     ("no_section", "SamplePistol", _drop(["firearm"]), "firearm"),
     ("section_list", "SampleRound", _set(["round"], []), "round"),
+    ("device_types", "SampleHider", _set(["muzzleDevice", "mountTypes"], "x"), "muzzleDevice.mountTypes"),
+    ("device_bore", "SampleHider", _set(["muzzleDevice", "bore"], "5.56"), "muzzleDevice.bore"),
+    ("device_suppressed", "SampleHider", _set(["muzzleDevice", "suppressed"], 0), "muzzleDevice.suppressed"),
+    ("melee_blades", "SampleKnife", _set(["melee", "blades"], {}), "melee.blades"),
+    ("melee_blade", "SampleKnife", _set(["melee", "blades", 0], 3), "melee.blades[0]"),
+    ("melee_index", "SampleKnife", _set(["melee", "blades", 0, "index"], -1), "melee.blades[0].index"),
+    ("melee_path", "SampleKnife", _set(["melee", "blades", 0, "path"], "Nope"), "melee.blades[0].path"),
+    ("melee_rot", "SampleKnife", _set(["melee", "blades", 0, "rot"], [0, 0, 0, 2]), "melee.blades[0].rot"),
+    ("melee_length", "SampleKnife", _set(["melee", "blades", 0, "length"], "long"), "melee.blades[0].length"),
+    ("melee_point", "SampleKnife", _set(["melee", "blades", 0, "point"], 1), "melee.blades[0].point"),
+    ("melee_colliders", "SampleKnife", _set(["melee", "blades", 0, "colliders"], ["Nope"]), "melee.blades[0].colliders"),
+    ("melee_grabs", "SampleKnife", _set(["melee", "grabPoints"], "grabPt"), "melee.grabPoints"),
+    ("melee_root", "SampleKnife", _set(["melee", "gripOnRoot"], "no"), "melee.gripOnRoot"),
+    ("melee_blunts", "SampleKnife", _set(["melee", "blunts"], {}), "melee.blunts"),
+    ("melee_blunt", "SampleKnife", _set(["melee", "blunts", 0], ["Nope"]), "melee.blunts[0]"),
     ("fire_modes", "SamplePistol", _set(["firearm", "fireModes"], ["Safe", 1]), "firearm.fireModes"),
     ("gun_class", "SamplePistol", _set(["firearm", "class"], 1), "firearm.class"),
     ("gun_kind", "SampleBoltRifle", _set(["firearm", "kind"], 2), "firearm.kind"),
@@ -316,17 +339,21 @@ class PythonReader(unittest.TestCase):
     def test_vectors(self):
         files = vector_files()
         self.assertEqual([os.path.basename(f) for f in files],
-                         ["SampleBoltRifle.template.json", "SampleMagazine.template.json", "SamplePistol.template.json",
-                          "SampleRound.template.json"])
-        for p in files:
+                         ["SampleBoltRifle.template.json", "SampleHider.template.json", "SampleKnife.template.json", "SampleMagazine.template.json",
+                          "SamplePistol.template.json", "SampleRound.template.json"])
+        files = {os.path.basename(f)[:-len(sheet.SUFFIX)]: f for f in files}
+        knife = sheet.read_file(files["SampleKnife"])["sheet"]
+        self.assertEqual((knife["kind"], [b["path"] for b in knife["melee"]["blades"]], knife["melee"]["blunts"]), ("melee", ["blade"], [["colliders/Cube"]]))
+        self.assertEqual(knife["points"]["grip"]["path"], "grabPt")
+        for p in files.values():
             with self.subTest(os.path.basename(p)):
                 r = sheet.read_file(p)
                 self.assertIsNone(r["error"], r["error"])
-        bolt = sheet.read_file(files[0])["sheet"]
+        bolt = sheet.read_file(files["SampleBoltRifle"])["sheet"]
         self.assertEqual((bolt["firearm"]["class"], bolt["firearm"]["kind"]), ("BoltActionFirearm", "boltAction"))
         self.assertEqual(bolt["roles"]["boltHandle"], "Bolt/Handle")
         self.assertIn(bolt["firearm"]["kind"], sheet.GUN_KINDS)
-        gun = sheet.read_file(files[2])["sheet"]
+        gun = sheet.read_file(files["SamplePistol"])["sheet"]
         self.assertEqual(sheet.role_of(gun, "Slide"), ["slide"])
         self.assertEqual(sheet.role_of(gun, ""), ["frame"])
         self.assertEqual([k for k, p in gun["points"].items() if p["bindable"]], ["muzzle", "action", "mainGrip", "rail:_TopRail"])
@@ -350,14 +377,14 @@ class PythonReader(unittest.TestCase):
         # which hand may work each control the template has, and none in a sheet of TubeKit 1.1 or older
         self.assertEqual(gun["firearm"]["hands"], {"magazineRelease": "both", "slideRelease": "both", "slideLock": "both", "safety": "right"})
         self.assertIsNone(bolt["firearm"]["hands"])
-        mag = sheet.read_file(files[1])["sheet"]
+        mag = sheet.read_file(files["SampleMagazine"])["sheet"]
         self.assertEqual(mag["sounds"][0]["events"]["magazineSeatLoaded"], "event:/Example/Magazine/Seat")
         self.assertIsNone(mag["values"]["magazine.stack.curveRadius"])
         col = mag["magazine"]["column"]
         self.assertEqual((col["dummies"], col["blendRounds"], col["followerParent"]), (1, 1, None))
         self.assertEqual(col["followerPose"], {"pos": [0.0, 0.0, 0.0], "rot": [0.0, 0.0, 0.0, 1.0]})
         self.assertEqual(mag["problems"], ["a made-up note: the line separator \u2028 and a tab\t stay text"])
-        rnd = sheet.read_file(files[3])["sheet"]
+        rnd = sheet.read_file(files["SampleRound"])["sheet"]
         # every default of an object
         self.assertEqual(rnd["objects"][0], {"name": "SampleRound", "path": "", "parent": None, "pos": [0, 0, 0],
                                              "rot": [0, 0, 0, 1], "scale": [1, 1, 1], "active": True, "drawn": False,
@@ -485,7 +512,8 @@ class CSharp(unittest.TestCase):
         out = os.path.join(self.work, "written")
         res = self.run_tool("write", out)[0]
         self.assertEqual([os.path.basename(f) for f in res["files"]],
-                         ["WrittenGun.template.json", "WrittenMag.template.json", "WrittenRound.template.json"])
+                         ["WrittenGun.template.json", "WrittenMag.template.json", "WrittenRound.template.json", "WrittenKnife.template.json",
+                          "WrittenHider.template.json"])
         self.assertEqual(res["stems"], ["G17Gen3", "M4A1", "a_b_c", "_", "_"])
         self.assertFalse(res["tmpLeft"])
         self.same(res["files"])
@@ -523,9 +551,19 @@ class CSharp(unittest.TestCase):
         self.assertEqual(col["followerPose"]["rot"], [0.043619, 0, 0, 0.999048])
         rnd = sheet.read_file(res["files"][2])["sheet"]
         self.assertEqual((rnd["tubekit"], rnd["game"], rnd["round"]["pressurePSI"], rnd["round"]["spentBox"]), (None, None, 21664.62, None))
+        knife = sheet.read_file(res["files"][3])["sheet"]
+        blade = knife["melee"]["blades"][0]
+        self.assertEqual((blade["index"], blade["path"], blade["length"], blade["width"], blade["point"], blade["colliders"]),
+                         (0, "blade", 0.14, None, True, ["Edge"]))
+        self.assertEqual((knife["melee"]["grabPoints"], knife["melee"]["gripOnRoot"], knife["melee"]["blunts"]), (["grabPt"], False, [["Handle"], []]))
+        self.assertEqual(knife["values"], {"mass": 0.2, "melee.bluntDamage": 1})
+        hider = sheet.read_file(res["files"][4])["sheet"]
+        self.assertEqual((hider["muzzleDevice"]["mountTypes"], hider["muzzleDevice"]["bore"], hider["muzzleDevice"]["mounts"], hider["muzzleDevice"]["suppressed"]),
+                         (["extref://footlong.base/MountType_SampleThread"], None, ["_QDMount"], True))
+        self.assertEqual(hider["points"]["muzzle"]["path"], "_Muzzle")
         from tk import templates as T
         run = T.read_run(os.path.join(out, T.RUN_FILE))
-        self.assertEqual([s["id"] for s in run["sheets"]], ["WrittenGun", "WrittenMag", "WrittenRound"])
+        self.assertEqual([s["id"] for s in run["sheets"]], ["WrittenGun", "WrittenMag", "WrittenRound", "WrittenKnife", "WrittenHider"])
         self.assertEqual(run["problems"], ["Nope: the game has no item Nope. Name a game item's ID as the template"])
 
 

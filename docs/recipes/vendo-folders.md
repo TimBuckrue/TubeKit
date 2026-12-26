@@ -88,7 +88,7 @@ public class TargetPack : BaseUnityPlugin
 ## What you see
 
 In a sandbox level's VendO, the game's target props have a **Target Pack** folder with two plates. Turn **Rename Tools
-and Toys** on in the ConfiguR app, and the VendO shows that folder as **Toolbox**. Turn it off, and the game's name
+and Toys** on, on the wrist menu's RETUBED tab, and the VendO shows that folder as **Toolbox**. Turn it off, and the game's name
 comes back.
 
 ## Notes

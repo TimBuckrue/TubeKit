@@ -7,7 +7,7 @@ namespace TubeKit.Unity
     /// <summary>
     /// A part of the template gun. Every value but Object Name is a role: TubeKit finds the object the template's own
     /// data names for it. Each kind of action has its own roles: Slide, Bolt, Barrel, Selector, Slide Stop, Charging
-    /// Handle, Dust Cover, Recoil Spring, and Extractor are a self-loading gun's, Bolt Handle a bolt action's, Barrel,
+    /// Handle, Dust Cover, Recoil Spring, Extractor, Action Lock, and Pump are a self-loading gun's, Bolt Handle a bolt action's, Barrel,
     /// Latch, and Ejector a break action's, Breech Block and Ejector a rolling block's, and Cylinder, Crane, Latch, and
     /// Ejector a revolver's. Frame, Trigger, Hammer, Safety, Magazine Catch, and Stock are any gun's that has them.
     /// </summary>
@@ -40,6 +40,10 @@ namespace TubeKit.Unity
         Cylinder = 19,
         [Tooltip("A revolver's crane: it swings the cylinder out.")]
         Crane = 20,
+        [Tooltip("A self-loading or pump gun's action lock lever, such as the SPAS-12's.")]
+        ActionLock = 21,
+        [Tooltip("A pump that slides apart from the bolt, such as the SPAS-12's.")]
+        Pump = 22,
         [Tooltip("The template's object of the name below.")]
         ObjectName = 100,
     }

@@ -229,7 +229,8 @@ The numbers are those of your game.
   binding whose node is not where the template's part is, such as a trigger of a layout of your own: the template's
   part is moved to the node's origin and turns there. The slide, the bolt, and the barrel do not take it.
 - **Points.** `action` moves the chamber, and the slide, the barrel, and the well with it. `mainGrip`, `foreGrip`,
-  `stock`, and `rail:<name>` move those points of the template.
+  `stock`, and `rail:<name>` move those points of the template. `foreGrip2` to `foreGrip9` (TubeKit 1.4.0) add extra
+  holds of the template's fore grip, each at its node.
 - **A mod's code may build them** with `mod.Items.Build(packageItem, position, rotation)`, as the suite does. It returns
   null, with a line in the log that names the template and what is wrong, when one cannot be built.
 - **Features.** `ItemFeatures.Rounds`, `Magazines`, and `Firearms` say whether this game build lets TubeKit make each

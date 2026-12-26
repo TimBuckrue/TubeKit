@@ -22,12 +22,18 @@ import re
 import sys
 
 FORMAT_NAME = "tubekit.items"
-READER_VERSION = 9
+READER_VERSION = 10
 MESH_FILE = "meshes.bin"
 NOT_SUPPORTED = "This kind is not supported by this TubeKit version."
-KINDS = ["prop", "attachment", "round", "magazine", "firearm_from_template", "gloves"]
+KINDS = ["prop", "attachment", "round", "magazine", "firearm_from_template", "gloves", "melee", "muzzleDevice"]
 # format 2's kinds made from a game item of the same kind, and format 7's glove
-TEMPLATE_KINDS = ["round", "magazine", "firearm_from_template", "gloves"]
+TEMPLATE_KINDS = ["round", "magazine", "firearm_from_template", "gloves", "melee", "muzzleDevice"]
+# format 10: a melee weapon, made from a game melee item
+MELEE_KIND = "melee"
+MELEE_VERSION = 10
+MELEE_HIDES = ["all", "none"]
+# format 10: a muzzle device, made from a game muzzle device
+MUZZLE_DEVICE_KIND = "muzzleDevice"
 GLOVES_KIND = "gloves"
 GLOVES_VERSION = 7
 GLOVE_MATERIAL_FIELDS = ["base", "normal", "packed", "color", "normalScale"]
@@ -46,7 +52,7 @@ COVER_STATES = ["hide", "show"]
 MAX_THREAD_LENGTH = 0.1
 # format 8: a gun's hands, which hand may work each of its controls
 CONTROL_HANDS_VERSION = 8
-HAND_CONTROLS = ["magazineRelease", "slideRelease", "slideLock", "safety", "selector", "actionLock", "cylinderRelease", "ejector", "hammer"]
+HAND_CONTROLS = ["magazineRelease", "slideRelease", "slideLock", "carrierRelease", "safety", "selector", "actionLock", "cylinderRelease", "ejector", "hammer"]
 HAND_CHOICES = ["both", "left", "right", "none"]
 # format 8: a bound part's own motion, the roles that take one, and each one's positions in this order
 PART_MOTION_VERSION = 8
@@ -60,8 +66,18 @@ RESERVED_KINDS = []
 DEFINITION_KINDS = ["caliber", "magazineFit", "mountType"]
 PART_ROLES = ["frame", "slide", "bolt", "barrel", "trigger", "hammer", "safety", "selector", "slideStop", "magazineCatch",
               "chargingHandle", "dustCover", "stock", "recoilSpring", "extractor",
-              "boltHandle", "latch", "ejector", "breechBlock", "cylinder", "crane"]
+              "boltHandle", "latch", "ejector", "breechBlock", "cylinder", "crane", "actionLock", "pump"]
 POINT_NAMES = ["muzzle", "action", "well", "mainGrip", "foreGrip", "stock"]
+FORE_GRIP_POINT = "foreGrip"
+MOST_FORE_GRIPS = 9
+
+
+def extra_fore_grip(point):
+    """the hold an extra fore grip point names (2 to 9), else 0: foreGrip2 is 2 (TubeKit 1.4.0)"""
+    if not isinstance(point, str) or len(point) != len(FORE_GRIP_POINT) + 1 or not point.startswith(FORE_GRIP_POINT):
+        return 0
+    n = ord(point[-1]) - ord("0")
+    return n if 2 <= n <= MOST_FORE_GRIPS else 0
 RAIL_POINT = "rail:"
 WELL_ENTRY_POINT = "wellEntry"
 ACTION_ROLES = ["slide", "bolt", "barrel", "breechBlock", "cylinder", "crane"]
@@ -500,6 +516,10 @@ def _item(doc, v, index, file_size):
     gloves = kv == GLOVES_KIND
     if gloves and doc["version"] < GLOVES_VERSION:
         raise Mistake("kind", 'the kind gloves needs "version": %d or more.' % GLOVES_VERSION)
+    if kv == MELEE_KIND and doc["version"] < MELEE_VERSION:
+        raise Mistake("kind", 'the kind melee needs "version": %d or more.' % MELEE_VERSION)
+    if kv == MUZZLE_DEVICE_KIND and doc["version"] < MELEE_VERSION:
+        raise Mistake("kind", 'the kind muzzleDevice needs "version": %d or more.' % MELEE_VERSION)
     if template and doc["version"] < 2:
         raise Mistake("kind", 'the kind ' + kv + ' needs "version": 2 or more.')
     it["contentId"] = _opt_content_id(v, "contentId", "contentId")
@@ -508,7 +528,7 @@ def _item(doc, v, index, file_size):
     it["mass"] = _opt_num(v, "mass", "mass", 0.0, None, 1.0, True)
     it["recoilMass"] = None
     it["drag"], it["angularDrag"], it["gravity"], it["kinematic"] = 0.0, 0.05, True, False
-    it["round"] = it["magazine"] = it["firearm"] = it["gloves"] = None
+    it["round"] = it["magazine"] = it["firearm"] = it["gloves"] = it["melee"] = it["muzzleDevice"] = None
     if template:
         # the template supplies these: each one given is ignored with a warning
         for key in TEMPLATE_IGNORED:
@@ -637,7 +657,7 @@ def _item(doc, v, index, file_size):
             doc["warnings"].append(it["id"] + ": attachment: a prop has no attachment part, so it was ignored.")
 
     # lasers, sights, scopes, and mounts on nodes (format 6), after grabbing, which a laser and a ring need
-    _parts(doc, it, names, template)
+    _parts(doc, it, names, template and kv != MUZZLE_DEVICE_KIND, kv == MUZZLE_DEVICE_KIND)
 
     # the kind's own object
     if kv == "round":
@@ -648,6 +668,10 @@ def _item(doc, v, index, file_size):
         it["firearm"] = _firearm(doc, v, it, names)
     elif gloves:
         it["gloves"] = _gloves(doc, v, it, file_size)
+    elif kv == MELEE_KIND:
+        it["melee"] = _melee(doc, v, it, names)
+    elif kv == MUZZLE_DEVICE_KIND:
+        it["muzzleDevice"] = _muzzle_device(doc, v, it, names)
 
     # hand shapes (format 3)
     it["handShapes"] = []
@@ -919,14 +943,127 @@ def _prefixed(s, prefix):
 
 
 def _default_vendo_type(kind):
-    return {"attachment": "attachment", "round": "round", "magazine": "magazine", "firearm_from_template": "firearm"}.get(kind, "misc")
+    return {"attachment": "attachment", "round": "round", "magazine": "magazine", "firearm_from_template": "firearm",
+            "melee": "melee", "muzzleDevice": "attachment"}.get(kind, "misc")
 
 
 def _unused(kind):
     """the warning's text for a field a template kind does not use"""
     if kind == GLOVES_KIND:
         return "a glove does not use it, so it was ignored."
+    if kind == MELEE_KIND:
+        return "a melee weapon does not use it, so it was ignored."
+    if kind == MUZZLE_DEVICE_KIND:
+        return "a muzzle device does not use it, so it was ignored."
     return "format 2 does not use it on a " + kind + ", so it was ignored."
+
+
+# ---------------------------------------------------------------------------------------------- format 10: melee
+def _melee(doc, v, it, names):
+    """a melee weapon: the template, the template's blades by index with their frames, sizes, and colliders, the blunt
+    damage, and the grip. A value left out is the template's (None)"""
+    mv = v.get("melee")
+    if mv is None:
+        raise Mistake("melee", "is required for a melee weapon.")
+    _obj(mv, "melee")
+    m = {"template": _req_text(mv, "template", "melee.template")}
+    draws = any(_draws(n) for n in it["nodes"])
+    m["hideTemplate"] = _opt_enum(mv, "hideTemplate", "melee.hideTemplate", MELEE_HIDES, "all" if draws else "none")
+    m["colliders"] = _opt_enum(mv, "colliders", "melee.colliders", COLLIDER_SOURCES, None)
+    node_colliders = m["colliders"] == "nodes" or (m["colliders"] is None and any(n["colliders"] for n in it["nodes"]))
+    m["bluntDamage"] = _opt_num_n(mv, "bluntDamage", "melee.bluntDamage", 0.0, None, False)
+    m["grip"] = None
+    pv = mv.get("points")
+    if pv is not None:
+        _obj(pv, "melee.points")
+        for key, val in pv.items():
+            q = "melee.points." + key
+            if key != "grip":
+                doc["warnings"].append(it["id"] + ": " + q + ": the point " + key + " is unknown, so it was ignored.")
+                continue
+            if val is None:
+                continue
+            if not isinstance(val, str):
+                raise Mistake(q, "must be a node's name.")
+            if val not in names:
+                raise Mistake(q, "no node of the item is named " + val + ".")
+            m["grip"] = val
+    m["blades"] = []
+    seen = set()
+    for k, e in enumerate(_opt_list(mv, "blades", "melee.blades")):
+        q = "melee.blades[%d]" % k
+        _obj(e, q)
+        b = {"index": _req_int(e, "index", q + ".index", 0, INT_MAX)}
+        if b["index"] in seen:
+            raise Mistake(q + ".index", "another blade already has the index %d." % b["index"])
+        seen.add(b["index"])
+        b["node"] = _opt_text(e, "node", q + ".node")
+        if b["node"] is not None and b["node"] not in names:
+            raise Mistake(q + ".node", "no node of the item is named " + b["node"] + ".")
+        b["length"] = _opt_num_n(e, "length", q + ".length", 0.0, None, True)
+        b["width"] = _opt_num_n(e, "width", q + ".width", 0.0, None, True)
+        b["sharpness"] = _opt_num_n(e, "sharpness", q + ".sharpness", 0.0, None, False)
+        b["colliders"] = _opt_text(e, "colliders", q + ".colliders")
+        if b["colliders"] is not None:
+            cn = _find(it["nodes"], "name", b["colliders"])
+            if cn is None:
+                raise Mistake(q + ".colliders", "no node of the item is named " + b["colliders"] + ".")
+            if not node_colliders:
+                doc["warnings"].append(it["id"] + ": " + q + ".colliders: the item takes its template's colliders, so it was ignored.")
+                b["colliders"] = None
+            elif not _has_colliders(it["nodes"], cn):
+                raise Mistake(q + ".colliders", "the node " + b["colliders"] + " and the nodes under it have no colliders.")
+        elif node_colliders:
+            raise Mistake(q + ".colliders", "is required while the item takes its colliders from its nodes: name the node with the blade's colliders.")
+        m["blades"].append(b)
+    return m
+
+
+def _muzzle_device(doc, v, it, names):
+    """a muzzle device: the template, its muzzle and rails moved to nodes, and its suppression values. A value left out
+    is the template's (None)"""
+    mv = v.get("muzzleDevice")
+    if mv is None:
+        raise Mistake("muzzleDevice", "is required for a muzzle device.")
+    _obj(mv, "muzzleDevice")
+    m = {"template": _req_text(mv, "template", "muzzleDevice.template")}
+    draws = any(_draws(n) for n in it["nodes"])
+    m["hideTemplate"] = _opt_enum(mv, "hideTemplate", "muzzleDevice.hideTemplate", MELEE_HIDES, "all" if draws else "none")
+    m["colliders"] = _opt_enum(mv, "colliders", "muzzleDevice.colliders", COLLIDER_SOURCES, None)
+    m["suppressed"] = _opt_bool_n(mv, "suppressed", "muzzleDevice.suppressed")
+    m["flashSuppression"] = _opt_num_n(mv, "flashSuppression", "muzzleDevice.flashSuppression", 0.0, 1.0, False)
+    m["smokeSuppression"] = _opt_num_n(mv, "smokeSuppression", "muzzleDevice.smokeSuppression", 0.0, 1.0, False)
+    m["inaccuracyMOA"] = _opt_num_n(mv, "inaccuracyMOA", "muzzleDevice.inaccuracyMOA", 0.0, None, False)
+    m["points"] = {}
+    pv = mv.get("points")
+    if pv is not None:
+        _obj(pv, "muzzleDevice.points")
+        for key, val in pv.items():
+            q = "muzzleDevice.points." + key
+            if key != "muzzle" and not _prefixed(key, RAIL_POINT):
+                doc["warnings"].append(it["id"] + ": " + q + ": the point " + key + " is unknown, so it was ignored.")
+                continue
+            if val is None:
+                continue
+            if not isinstance(val, str):
+                raise Mistake(q, "must be a node's name.")
+            if val not in names:
+                raise Mistake(q, "no node of the item is named " + val + ".")
+            m["points"][key] = val
+    return m
+
+
+def _has_colliders(nodes, node):
+    """true when the node or a node under it has a collider"""
+    for n in nodes:
+        if not n["colliders"]:
+            continue
+        cur = n
+        while cur is not None:
+            if cur is node:
+                return True
+            cur = _find(nodes, "name", cur["parent"]) if cur["parent"] is not None else None
+    return False
 
 
 # ---------------------------------------------------------------------------------------------- format 7: gloves
@@ -1300,7 +1437,7 @@ def _firearm(doc, v, it, names):
         for key, val in pv.items():
             q = "firearm.points." + key
             entry = key == WELL_ENTRY_POINT
-            if key not in POINT_NAMES and not _prefixed(key, RAIL_POINT) and not entry:
+            if key not in POINT_NAMES and not _prefixed(key, RAIL_POINT) and not entry and not extra_fore_grip(key):
                 doc["warnings"].append(it["id"] + ": " + q + ": the point " + key + " is unknown, so it was ignored.")
                 continue
             if val is None:
@@ -1313,6 +1450,12 @@ def _firearm(doc, v, it, names):
             if val not in names:
                 raise Mistake(q, "no node of the item is named " + val + ".")
             f["points"][key] = val
+    # an extra hold copies the template's fore grip: without a foreGrip point there is no first to copy
+    if FORE_GRIP_POINT not in f["points"]:
+        for key in list(f["points"]):
+            if extra_fore_grip(key):
+                doc["warnings"].append(it["id"] + ": firearm.points." + key + ": an extra fore grip needs firearm.points.foreGrip, so it was ignored.")
+                del f["points"][key]
     f["rails"] = _rails(doc, fv, it, names)
     f["muzzleMounts"], f["muzzleThreadLength"] = _muzzle_mounts(doc, fv, it)
     f["hands"] = _hands(doc, fv, it)
@@ -1643,7 +1786,7 @@ def _draws(n):
     return n["mesh"] is not None or n["primitive"] is not None
 
 
-def _parts(doc, it, names, template):
+def _parts(doc, it, names, template, mounts_only=False):
     """the working parts' rules, which need the whole item: one part per node, one sight per item, a lens that draws,
     nodes that exist, a laser on an item with a grab point, a ring on an item a hand can take, and mount types the
     package declares. A template kind, or a package below version 6, has them ignored with a warning"""
@@ -1655,6 +1798,11 @@ def _parts(doc, it, names, template):
         if template:
             doc["warnings"].append(it["id"] + ": " + p + "." + _first_part(node) +
                                    ": lasers, sights, scopes, and mounts are for props and attachments, so it was ignored.")
+            for f in PART_FIELDS:
+                node[f] = None
+            continue
+        if mounts_only and node["mount"] is None:
+            doc["warnings"].append(it["id"] + ": " + p + "." + _first_part(node) + ": a muzzle device takes only a mount of its own, so it was ignored.")
             for f in PART_FIELDS:
                 node[f] = None
             continue

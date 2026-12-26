@@ -19,7 +19,7 @@ Items built at run time with the game's own components, item packages, materials
 | [`HandSide`](#handside) | Which hand may use a grab point. |
 | [`ItemButton`](#itembutton) | The buttons a held item can read. |
 | [`ItemCollider`](#itemcollider) | One collider of an item, in the space of the item or of the node it is on. |
-| [`ItemFeatures`](#itemfeatures) | The Items module's features for the kinds made from a game item as a template, rounds, magazines, guns, and gloves, for skins on the game's items, and for hand shapes. Each is available when this game build has everything it needs, and unavailable with the reason otherwise. A package item of an unavailable kind is not built and not listed, with one line in the mod's log. |
+| [`ItemFeatures`](#itemfeatures) | The Items module's features for the kinds made from a game item as a template, rounds, magazines, guns, gloves, melee weapons, and muzzle devices, for skins on the game's items, and for hand shapes. Each is available when this game build has everything it needs, and unavailable with the reason otherwise. A package item of an unavailable kind is not built and not listed, with one line in the mod's log. |
 | [`ItemKind`](#itemkind) | What an item of an item package is. More kinds come in later format versions. |
 | [`ItemLaser`](#itemlaser) | A laser on a node of an item, the game's own: its beam leaves the node's origin along the node's z axis, a dot sits where it meets the world, and the hand that holds the item by its first grab point switches it with the game's laser button (B or Y), as the game's lasers. The beam's look, its dot, its reach, what it stops on, and its switch sounds are copied from a game laser. In pockets, quick belt slots, and storage grids it does what the game's lasers do. The item needs a grab point: without one the laser is left out with a warning. |
 | [`ItemLight`](#itemlight) | A light on a node of an item: the game's own lights (Unity's, in the game's pipeline). |
@@ -42,8 +42,10 @@ Items built at run time with the game's own components, item packages, materials
 | [`PackageHandShape`](#packagehandshape) | One hand shape of a package item, as its package gives it (docs\ITEM_PACKAGE.md, "Hand shapes"): how the hands hold one grab point, in its main shape or in one of its states. Read only. |
 | [`PackageItem`](#packageitem) | One item of an item package, as read from its file. |
 | [`PackageMagazine`](#packagemagazine) | A magazine's values as its package gives them (docs\ITEM_PACKAGE.md, "A magazine"). A value the package leaves out is null or empty: the template's holds. Read only. |
+| [`PackageMelee`](#packagemelee) | A melee weapon as its package gives it (docs\ITEM_PACKAGE.md, "A melee weapon"). A value the package leaves out is null: the template's holds. Read only. |
+| [`PackageMuzzleDevice`](#packagemuzzledevice) | A muzzle device as its package gives it (docs\ITEM_PACKAGE.md, "A muzzle device"). A value the package leaves out is null: the template's holds. Read only. |
 | [`PackageRound`](#packageround) | A round's values as its package gives them (docs\ITEM_PACKAGE.md, "A round"). A value the package leaves out is null: the template's holds. Read only. |
-| [`PackageSkin`](#packageskin) | A skin on the game's own items as its package gives it (docs\ITEM_PACKAGE.md, "Skins"). Every copy of each item it names draws with it, unless the player chose another on the Skins page in ConfiguR. |
+| [`PackageSkin`](#packageskin) | A skin on the game's own items as its package gives it (docs\ITEM_PACKAGE.md, "Skins"). Every copy of each item it names draws with it, unless the player chose another on the Skins page of the wrist menu. |
 | [`SoundOptions`](#soundoptions) | How a sound plays. All are optional. |
 
 ## ModItems
@@ -1433,7 +1435,7 @@ The game surface bullets meet, by its ID, such as "ArmorSteel500_9_5mm" or "Wood
 public static class ItemFeatures
 ```
 
-The Items module's features for the kinds made from a game item as a template, rounds, magazines, guns, and gloves, for skins on the game's items, and for hand shapes. Each is available when this game build has everything it needs, and unavailable with the reason otherwise. A package item of an unavailable kind is not built and not listed, with one line in the mod's log.
+The Items module's features for the kinds made from a game item as a template, rounds, magazines, guns, gloves, melee weapons, and muzzle devices, for skins on the game's items, and for hand shapes. Each is available when this game build has everything it needs, and unavailable with the reason otherwise. A package item of an unavailable kind is not built and not listed, with one line in the mod's log.
 
 | Member | What it does |
 | --- | --- |
@@ -1443,7 +1445,9 @@ The Items module's features for the kinds made from a game item as a template, r
 | [`Hands`](#itemfeatureshands) | Hand shapes on items' grab points, from an item package's `handShapes`, and blend settings of each built item's own. Unavailable when this game build moved a member they need: items are then built with the game's hands, and a copy of an item shares its grab points' blend settings with the game item it copies. |
 | [`Lasers`](#itemfeatureslasers) | Lasers on items ([`ItemNode.Laser`](#itemnodelaser)), the game's own. Unavailable when this game build moved a member they need: items are then built without their lasers, with one line in the mod's log. |
 | [`Magazines`](#itemfeaturesmagazines) | Magazines made from a game magazine: [`ItemKind.Magazine`](#itemkind). |
+| [`Melee`](#itemfeaturesmelee) | Melee weapons made from a game melee item: [`ItemKind.Melee`](#itemkind). Unavailable when this game build moved a member they need: the package's melee weapons are then not built or listed, with one line in the log. |
 | [`MountTypes`](#itemfeaturesmounttypes) | Mount types of a mod's own ([`ModItems.AddMountType`](#moditemsaddmounttype), an item package's `mountType` definitions), and mounts on items ([`ItemNode.Mount`](#itemnodemount)). Unavailable when this game build moved a member they need: an `own:<id>` mount then fits nothing, with one line in the mod's log. |
+| [`MuzzleDevices`](#itemfeaturesmuzzledevices) | Muzzle devices made from a game muzzle device: [`ItemKind.MuzzleDevice`](#itemkind). Unavailable when this game build moved a member they need: the package's muzzle devices are then not built or listed, with one line in the log. |
 | [`Rounds`](#itemfeaturesrounds) | Rounds made from a game round: [`ItemKind.Round`](#itemkind). |
 | [`Scopes`](#itemfeaturesscopes) | Magnified scopes on items ([`ItemNode.Scope`](#itemnodescope)) with their zoom rings, the game's own. Unavailable when this game build moved a member they need: the lenses then draw the mod's own materials and no picture. |
 | [`Sights`](#itemfeaturessights) | Reflex and holographic sights on items ([`ItemNode.ReflexSight`](#itemnodereflexsight)), the game's own. Unavailable when this game build moved a member they need: the lens then draws the mod's own material and no reticle. |
@@ -1509,6 +1513,16 @@ public static readonly Feature Magazines;
 
 Magazines made from a game magazine: [`ItemKind.Magazine`](#itemkind).
 
+### ItemFeatures.Melee
+
+Field.
+
+```csharp
+public static readonly Feature Melee;
+```
+
+Melee weapons made from a game melee item: [`ItemKind.Melee`](#itemkind). Unavailable when this game build moved a member they need: the package's melee weapons are then not built or listed, with one line in the log.
+
 ### ItemFeatures.MountTypes
 
 Field.
@@ -1518,6 +1532,16 @@ public static readonly Feature MountTypes;
 ```
 
 Mount types of a mod's own ([`ModItems.AddMountType`](#moditemsaddmounttype), an item package's `mountType` definitions), and mounts on items ([`ItemNode.Mount`](#itemnodemount)). Unavailable when this game build moved a member they need: an `own:<id>` mount then fits nothing, with one line in the mod's log.
+
+### ItemFeatures.MuzzleDevices
+
+Field.
+
+```csharp
+public static readonly Feature MuzzleDevices;
+```
+
+Muzzle devices made from a game muzzle device: [`ItemKind.MuzzleDevice`](#itemkind). Unavailable when this game build moved a member they need: the package's muzzle devices are then not built or listed, with one line in the log.
 
 ### ItemFeatures.Rounds
 
@@ -1575,6 +1599,8 @@ What an item of an item package is. More kinds come in later format versions.
 | `Round = 3` | A round made from a game round, its template: a new load of the template's caliber, or of a caliber of the package's own, drawn with the package's model. Needs [`ItemFeatures.Rounds`](#itemfeaturesrounds). |
 | `Magazine = 4` | A magazine made from a game magazine, its template: the template's fit (or one of the package's own), another look, capacity, and stack. Needs [`ItemFeatures.Magazines`](#itemfeaturesmagazines). |
 | `Gloves = 5` | A glove skin made from a game glove, its template: the game's hand mesh drawn with the package's own maps on both hands, worn from the wrist menu's glove slots. Item package format 7. Needs [`ItemFeatures.Gloves`](#itemfeaturesgloves). |
+| `Melee = 6` | A melee weapon made from a game melee item, its template: a knife, a club, a tool, or brass knuckles that keeps the template's swing, cut, stab, throw, and sounds, drawn with the package's model, its blades where the package puts them. Item package format 10. Needs [`ItemFeatures.Melee`](#itemfeaturesmelee). |
+| `MuzzleDevice = 7` | A muzzle device made from a game muzzle device, its template: a flash hider, a brake, a suppressor, or a rail adapter that threads on and suppresses as the template does, drawn with the package's model, its muzzle and rails where the package puts them, with rails of its own. Item package format 10. Needs [`ItemFeatures.MuzzleDevices`](#itemfeaturesmuzzledevices). |
 
 ## ItemLaser
 
@@ -3112,6 +3138,8 @@ One item of an item package, as read from its file.
 | [`Id`](#packageitemid) | The item's ID in the package. |
 | [`Kind`](#packageitemkind) | What it is. |
 | [`Magazine`](#packageitemmagazine) | What the package says of a magazine, as it was read. Null for an item of another kind. |
+| [`Melee`](#packageitemmelee) | What the package says of a melee weapon, as it was read. Null for an item of another kind. |
+| [`MuzzleDevice`](#packageitemmuzzledevice) | What the package says of a muzzle device, as it was read. Null for an item of another kind. |
 | [`Name`](#packageitemname) | Its name, for the VendO. |
 | [`Round`](#packageitemround) | What the package says of a round, as it was read. Null for an item of another kind. |
 | [`TemplateId`](#packageitemtemplateid) | The game item this item is made from, as the package names it (such as "G17Gen3"), for a round, a magazine, a gun made from a template, or a glove. Null for a prop or an attachment. |
@@ -3187,6 +3215,26 @@ public PackageMagazine Magazine { get; }
 ```
 
 What the package says of a magazine, as it was read. Null for an item of another kind.
+
+### PackageItem.Melee
+
+Property.
+
+```csharp
+public PackageMelee Melee { get; }
+```
+
+What the package says of a melee weapon, as it was read. Null for an item of another kind.
+
+### PackageItem.MuzzleDevice
+
+Property.
+
+```csharp
+public PackageMuzzleDevice MuzzleDevice { get; }
+```
+
+What the package says of a muzzle device, as it was read. Null for an item of another kind.
 
 ### PackageItem.Name
 
@@ -3284,6 +3332,116 @@ public string Fit { get; }
 
 The magazine fit as written: `template` (also when left out), or `own:<id>` for one of the package's definitions.
 
+## PackageMelee
+
+```csharp
+public sealed class PackageMelee
+```
+
+A melee weapon as its package gives it (docs\ITEM_PACKAGE.md, "A melee weapon"). A value the package leaves out is null: the template's holds. Read only.
+
+| Member | What it does |
+| --- | --- |
+| [`Blades`](#packagemeleeblades) | The indexes of the template's blades the package changes, in its order. |
+| [`BluntDamage`](#packagemeleebluntdamage) | The blunt damage multiplier, or null. |
+| [`Template`](#packagemeleetemplate) | The game melee item it is made from, as the package names it, such as "KitchenKnife". |
+
+### PackageMelee.Blades
+
+Property.
+
+```csharp
+public IList<int> Blades { get; }
+```
+
+The indexes of the template's blades the package changes, in its order.
+
+### PackageMelee.BluntDamage
+
+Property.
+
+```csharp
+public float? BluntDamage { get; }
+```
+
+The blunt damage multiplier, or null.
+
+### PackageMelee.Template
+
+Property.
+
+```csharp
+public string Template { get; }
+```
+
+The game melee item it is made from, as the package names it, such as "KitchenKnife".
+
+## PackageMuzzleDevice
+
+```csharp
+public sealed class PackageMuzzleDevice
+```
+
+A muzzle device as its package gives it (docs\ITEM_PACKAGE.md, "A muzzle device"). A value the package leaves out is null: the template's holds. Read only.
+
+| Member | What it does |
+| --- | --- |
+| [`FlashSuppression`](#packagemuzzledeviceflashsuppression) | How much of the flash it takes away, from 0 to 1, or null. |
+| [`InaccuracyMOA`](#packagemuzzledeviceinaccuracymoa) | The inaccuracy it adds, in MOA, or null. |
+| [`SmokeSuppression`](#packagemuzzledevicesmokesuppression) | How much of the smoke it takes away, from 0 to 1, or null. |
+| [`Suppressed`](#packagemuzzledevicesuppressed) | Whether it is a suppressor, or null. |
+| [`Template`](#packagemuzzledevicetemplate) | The game muzzle device it is made from, as the package names it, such as "MuzzleDevice_A2FlashHider". |
+
+### PackageMuzzleDevice.FlashSuppression
+
+Property.
+
+```csharp
+public float? FlashSuppression { get; }
+```
+
+How much of the flash it takes away, from 0 to 1, or null.
+
+### PackageMuzzleDevice.InaccuracyMOA
+
+Property.
+
+```csharp
+public float? InaccuracyMOA { get; }
+```
+
+The inaccuracy it adds, in MOA, or null.
+
+### PackageMuzzleDevice.SmokeSuppression
+
+Property.
+
+```csharp
+public float? SmokeSuppression { get; }
+```
+
+How much of the smoke it takes away, from 0 to 1, or null.
+
+### PackageMuzzleDevice.Suppressed
+
+Property.
+
+```csharp
+public bool? Suppressed { get; }
+```
+
+Whether it is a suppressor, or null.
+
+### PackageMuzzleDevice.Template
+
+Property.
+
+```csharp
+public string Template { get; }
+```
+
+The game muzzle device it is made from, as the package names it, such as "MuzzleDevice_A2FlashHider".
+
 ## PackageRound
 
 ```csharp
@@ -3345,7 +3503,7 @@ The factor on the template's velocity, or null.
 public sealed class PackageSkin
 ```
 
-A skin on the game's own items as its package gives it (docs\ITEM_PACKAGE.md, "Skins"). Every copy of each item it names draws with it, unless the player chose another on the Skins page in ConfiguR.
+A skin on the game's own items as its package gives it (docs\ITEM_PACKAGE.md, "Skins"). Every copy of each item it names draws with it, unless the player chose another on the Skins page of the wrist menu.
 
 | Member | What it does |
 | --- | --- |

@@ -9,6 +9,7 @@ Add a component with **Add Component** in the Inspector, under **TubeKit**. Most
 | Component | Add Component | What it is |
 | --- | --- | --- |
 | [TubeKit Attach Point](#tubekit-attach-point) | **Add Component > TubeKit > TubeKit Attach Point** | The point of an attachment that sits on a mount: y out of the mount, z along it. |
+| [TubeKit Blade](#tubekit-blade) | **Add Component > TubeKit > TubeKit Blade** | Puts one of the template's blades on this node: the blade cuts and stabs from the node's origin along its blue (z) axis. The starter places it on the template's blade, so a model of about the template's size needs nothing changed here. Every value left off keeps the template's. |
 | [TubeKit Course](#tubekit-course) | **Add Component > TubeKit > TubeKit Course** | Makes the level a dynamic shooting course, listed in the course picker of the game's Dynamic Shooting scene. |
 | [TubeKit Course Area](#tubekit-course-area) | **Add Component > TubeKit > TubeKit Course Area** | An area of a shooting course the player shoots from: the Box Collider beside it is its shape. |
 | [TubeKit Firearm](#tubekit-firearm) | **Add Component > TubeKit > TubeKit Firearm** | Makes the item a gun on a game gun: a self-loading gun, a pump gun, a bolt action, a break action, a rolling block, or a revolver. Put it on the root beside TubeKit Item. The root is the template's root: build the model in the template's frame, so the grip, the well, and the chamber line up. Every value left off keeps the template's. |
@@ -20,10 +21,12 @@ Add a component with **Add Component** in the Inspector, under **TubeKit**. Most
 | [TubeKit Laser](#tubekit-laser) | **Add Component > TubeKit > TubeKit Laser** | A laser, the game's own copied from a game item: its beam leaves this node's origin along its +z. The hand on a grab point of the item switches it with the game's laser button, so the item needs a grab point. |
 | [TubeKit Level](#tubekit-level) | **Add Component > TubeKit > TubeKit Level** | A sandbox level made as a scene: the level's name, picture, sky, light, fog, and sound. |
 | [TubeKit Magazine](#tubekit-magazine) | **Add Component > TubeKit > TubeKit Magazine** | Makes the item a magazine: another look, capacity, and stack on the fit of a game magazine. Put it on the root beside TubeKit Item. The root is the point that meets the well. Every value left off keeps the template's. |
+| [TubeKit Melee](#tubekit-melee) | **Add Component > TubeKit > TubeKit Melee** | Makes the item a melee weapon on a game melee item: a knife, a club, a tool, or brass knuckles that swings, cuts, stabs, and is thrown as the template does, drawn with the item's children. Put it on the root beside TubeKit Item. A node with a TubeKit Blade moves one of the template's blades, and a TubeKit Point with Grip moves the hold. Every value left off keeps the template's. |
 | [TubeKit Motion](#tubekit-motion) | **Add Component > TubeKit > TubeKit Motion** | How a level part's animation plays: when it starts, how it plays, and how fast. |
 | [TubeKit Mount](#tubekit-mount) | **Add Component > TubeKit > TubeKit Mount** | A mount attachments go on, such as a rail on a prop or a second rail on an attachment. The rail's middle is this node's origin, it runs along +z, and attachments sit on its +y side. |
 | [TubeKit Mount Cover](#tubekit-mount-cover) | **Add Component > TubeKit > TubeKit Mount Cover** | Draws this object and everything under it or not by whether something is on a mount of the gun: a thread protector that is gone while a muzzle device is on, or a part that shows only then. Put it on a child of a gun's item. Its colliders stay. |
 | [TubeKit Mount Sensor](#tubekit-mount-sensor) | **Add Component > TubeKit > TubeKit Mount Sensor** | The trigger of an attachment that finds a mount. Its box colliders are the trigger. |
+| [TubeKit Muzzle Device](#tubekit-muzzle-device) | **Add Component > TubeKit > TubeKit Muzzle Device** | Makes the item a muzzle device on a game muzzle device: a flash hider, a brake, a suppressor, or a rail adapter that threads on and suppresses as the template does, drawn with the item's children. Put it on the root beside TubeKit Item. The root is the end of the thread: build the model on the template's layout. A TubeKit Point with Muzzle moves where the shot leaves, one with Rail moves one of the template's mounts, and a TubeKit Mount adds a rail of its own. Every value left off keeps the template's. |
 | [TubeKit On Signal](#tubekit-on-signal) | **Add Component > TubeKit > TubeKit On Signal** | Does one thing to this level part when a signal arrives. |
 | [TubeKit Part](#tubekit-part) | **Add Component > TubeKit > TubeKit Part** | Draws this node as a part of the template gun. The node is moved under the part, keeps where it was put in the gun's frame, and from then on moves with the part, its children with it. Nodes without one are fixed to the frame. |
 | [TubeKit Player Start](#tubekit-player-start) | **Add Component > TubeKit > TubeKit Player Start** | Where the player stands when the level loads: on the floor below this point, facing its blue arrow. |
@@ -46,6 +49,18 @@ Add a component with **Add Component** in the Inspector, under **TubeKit**. Most
 The point of an attachment that sits on a mount: y out of the mount, z along it.
 
 It has no fields: its place and turn are what it sets.
+
+## TubeKit Blade
+
+Puts one of the template's blades on this node: the blade cuts and stabs from the node's origin along its blue (z) axis. The starter places it on the template's blade, so a model of about the template's size needs nothing changed here. Every value left off keeps the template's.
+
+| Field | What it is |
+| --- | --- |
+| **Blade** | The template's blade, as its sheet numbers it. Most templates have one blade, 0. |
+| **Length** | Meters along the node's z axis the blade cuts. Off: the template's. |
+| **Width** | Meters. Off: the template's. |
+| **Sharpness** | How easily it cuts, 0 or more. Off: the template's. |
+| **Colliders From This Node** | On: the blade cuts with the colliders of this node and its children. Needed when the item takes its colliders from its nodes. |
 
 ## TubeKit Course
 
@@ -93,9 +108,10 @@ Makes the item a gun on a game gun: a self-loading gun, a pump gun, a bolt actio
 | **Hands > Magazine Release** | The magazine release. |
 | **Hands > Slide Release** | Dropping the slide or bolt from its catch. |
 | **Hands > Slide Lock** | Locking the slide or bolt back on its catch. |
+| **Hands > Carrier Release** | Letting a pump gun's round carrier down from where it is held up, such as the SPAS-12's. |
 | **Hands > Safety** | A selector with a safe position and one way to fire, such as a thumb safety. |
 | **Hands > Selector** | Any other fire selector. |
-| **Hands > Action Lock** | An action lock worked by a button. |
+| **Hands > Action Lock** | An action lock worked by a button, such as the SPAS-12's. |
 | **Hands > Cylinder Release** | A revolver's cylinder release. |
 | **Hands > Ejector** | A revolver's ejector worked by a button. |
 | **Hands > Hammer** | A revolver's hammer cocked by a button. |
@@ -296,6 +312,17 @@ Makes the item a magazine: another look, capacity, and stack on the fit of a gam
 | **Calibers** | The calibers it takes: template, `own:<ID>`, or a game caliber's ID. Empty: the template's. |
 | **In Loot** | The magazine may turn up as loot. |
 
+## TubeKit Melee
+
+Makes the item a melee weapon on a game melee item: a knife, a club, a tool, or brass knuckles that swings, cuts, stabs, and is thrown as the template does, drawn with the item's children. Put it on the root beside TubeKit Item. A node with a TubeKit Blade moves one of the template's blades, and a TubeKit Point with Grip moves the hold. Every value left off keeps the template's.
+
+| Field | What it is |
+| --- | --- |
+| **Template** | The game melee item it is made from, such as KitchenKnife. Not an enemy's weapon or a bayonet. |
+| **Colliders** | Auto: the nodes' colliders when a node has one, else the template's. With the nodes' colliders, each TubeKit Blade needs Colliders From This Node. |
+| **Blunt Damage** | How hard a blunt hit is, times the template's damage rule. Off: the template's. |
+| **Mass** | The mass in kilograms. Off: the template's. |
+
 ## TubeKit Motion
 
 How a level part's animation plays: when it starts, how it plays, and how fast.
@@ -330,6 +357,20 @@ Draws this object and everything under it or not by whether something is on a mo
 The trigger of an attachment that finds a mount. Its box colliders are the trigger.
 
 It has no fields: its place and turn are what it sets.
+
+## TubeKit Muzzle Device
+
+Makes the item a muzzle device on a game muzzle device: a flash hider, a brake, a suppressor, or a rail adapter that threads on and suppresses as the template does, drawn with the item's children. Put it on the root beside TubeKit Item. The root is the end of the thread: build the model on the template's layout. A TubeKit Point with Muzzle moves where the shot leaves, one with Rail moves one of the template's mounts, and a TubeKit Mount adds a rail of its own. Every value left off keeps the template's.
+
+| Field | What it is |
+| --- | --- |
+| **Template** | The game muzzle device it is made from, such as MuzzleDevice_A2FlashHider. Not the thread protector. |
+| **Colliders** | Auto: the nodes' colliders when a node has one, else the template's. |
+| **Mass** | The mass in kilograms. Off: the template's. |
+| **Suppressed** | On and checked: a suppressor. Off: the template's. |
+| **Flash Suppression** | From 0 to 1. Off: the template's. |
+| **Smoke Suppression** | From 0 to 1. Off: the template's. |
+| **Inaccuracy** | MOA, 0 or more. Off: the template's. |
 
 ## TubeKit On Signal
 
@@ -371,6 +412,7 @@ A named point: its GameObject's position and axes are the point. A gun's point m
 | **Own Rail** | For Rail: on, a rail of the gun's own here, which the template does not have: its middle at this point, along z, attachments on its +y side. Off: the template's mount of Rail Name moves here. |
 | **Rail Length** | For Own Rail: meters along z, centered on the point. 0 is one place. |
 | **Mount Type** | For Own Rail: the mount type, a full content ID, or `own:<ID>` for one of the profile's Mount Types. Empty: the Picatinny rail. |
+| **Hold** | For Fore Grip: 1 is the template's fore grip. 2 to 9 are extra holds of its kind, each the support hand can take. |
 
 ## TubeKit Reference
 
@@ -452,7 +494,7 @@ A skin on the game's own items: every copy of each item it names draws with it, 
 | Field | What it is |
 | --- | --- |
 | **ID** | Unique among the mod's skins. Letters, digits, and underscores. |
-| **Name** | The name players see on the Skins page in ConfiguR. |
+| **Name** | The name players see on the Skins page of the wrist menu. |
 | **Items** | The game items it is for, such as G17Gen3. Items that share a UV layout can share a skin. |
 | **Materials** | One of the item's materials by the game's name, and what the skin changes on it. A list: each line has the fields below. |
 | **Materials > Material** | The game's name of the material. Read the item to fill the list. |

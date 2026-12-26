@@ -166,6 +166,8 @@ namespace TubeKit.Unity.Editor
             if (c == null) c = item.GetComponent<TubeKitMagazine>();
             if (c == null) c = item.GetComponent<TubeKitFirearm>();
             if (c == null) c = item.GetComponent<TubeKitGloves>();
+            if (c == null) c = item.GetComponent<TubeKitMelee>();
+            if (c == null) c = item.GetComponent<TubeKitMuzzleDevice>();
             return c;
         }
 
@@ -390,6 +392,19 @@ namespace TubeKit.Unity.Editor
                                        && TemplatePicks.IsMuzzleMount(sheet, kv.Key.Substring(TubeKit.Backend.PackageReader.RailPoint.Length));
                     labels.Add(new Label { World = world, Text = muzzleMount ? kv.Key + " (muzzle mount)" : kv.Key, Color = color });
                 }
+                // a melee weapon's blades: each an arrow of its length along its frame's z axis, where the cut runs
+                if (sheet.Melee != null)
+                    foreach (var b in sheet.Melee.Blades)
+                    {
+                        var m = rootM * Matrix4x4.TRS(SheetMath.V(b.Pos), SheetMath.Q(b.Rot), Vector3.one);
+                        var from = m.MultiplyPoint3x4(Vector3.zero);
+                        float len = b.Length.HasValue && b.Length.Value > 0 ? (float)b.Length.Value : 0.1f;
+                        var to = m.MultiplyPoint3x4(Vector3.forward * len);
+                        Handles.color = PointColor;
+                        Handles.DrawLine(from, to, 2f);
+                        Handles.DrawWireDisc(to, m.MultiplyVector(Vector3.forward), Mathf.Clamp(len * 0.08f, 0.002f, 0.01f));
+                        labels.Add(new Label { World = from, Text = "blade " + b.Index, Color = PointColor });
+                    }
                 if (sheet.Magazine != null && sheet.Magazine.TopRound != null && kind is TubeKitMagazine mag)
                 {
                     var m = rootM * SheetMath.Place(sheet.Magazine.TopRound);

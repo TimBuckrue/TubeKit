@@ -17,7 +17,10 @@
 //     headset's pace, 90 frames a second at most (HeadsetPace): such a hammer fires only when one frame carries it the
 //     last of its fall, which a desktop's thousand frames a second can miss. A slower PC is left as it is, as its longer
 //     frames fire as a headset's do, so this is not SelfTestOptions.FrameRate, whose check fails on a slow PC
-//   - every self-loading gun: a magazine it takes and a round that magazine holds (Arms.MagazineFor and RoundFor, the package's own
+//   - a self-loading gun with a tube of its own and no magazine (such as the SPAS-12): four loose rounds in
+//     (Arms.LoadRounds), the action worked once to chamber one (Arms.Cycle), the safety off, and three pulls that must
+//     fire three shots, eject three cases, and leave the gun where it was. Picture: <id>_fired after the shots
+//   - every other self-loading gun: a magazine it takes and a round that magazine holds (Arms.MagazineFor and RoundFor, the package's own
 //     first, else the game's). The magazine is filled, seated, and a round chambered (Arms.Fill, Insert, Chamber,
 //     Selector). Three pulls (Arms.Fire) must fire three shots, eject three cases, and leave the gun where it was. A gun
 //     with an automatic mode (Arms.HasMode) then fires one short held pull (Arms.FireAutomatic), which must fire more
@@ -118,6 +121,13 @@ namespace {{NAMESPACE}}
                 }
                 // MagazineFor and RoundFor say why in the log when they find nothing
                 string mag = run.Arms.MagazineFor(gun, owner.Package);
+                if (mag == null)
+                {
+                    // a self-loading gun with a tube of its own and no magazine, such as the SPAS-12: loose rounds
+                    bool tube = false;
+                    yield return Tube(item, ok => tube = ok);
+                    if (tube) yield break;
+                }
                 string round = mag != null ? run.Arms.RoundFor(gun, owner.Package) : null;
                 if (!run.Check(id + ": a magazine it takes and a round that magazine holds", mag != null && round != null,
                                $"magazine {Name(mag)}, round {Name(round)} (the log says why when one is none)")) yield break;
@@ -156,6 +166,61 @@ namespace {{NAMESPACE}}
                 // after the shots, from its right side, where the cases come out
                 yield return Picture(id + "_fired", rig.Gun, right - fwd * 0.3f + Vector3.up * 0.3f);
                 yield return Unload(rig);
+            }
+
+            /// <summary>
+            /// A self-loading gun loaded through a tube of its own: four loose rounds in, the action worked once to
+            /// chamber one, three pulls. done gets false, with no check made, when no round goes in, so the gun is
+            /// checked for a magazine instead.
+            /// </summary>
+            IEnumerator Tube(PackageItem item, System.Action<bool> done)
+            {
+                string id = item.Id, gun = item.ContentId;
+                string round = run.Arms.RoundFor(gun, owner.Package);
+                if (round == null) { done(false); yield break; }
+                GameObject g = null;
+                yield return run.Spawn(gun, range, x => g = x, 60f);
+                if (g == null) { done(false); yield break; }
+                Put(g, range, Quaternion.LookRotation(fwd, Vector3.up));
+                run.Arms.Steady(g);
+                yield return run.WaitGame(0.3f);
+                int held = 0;
+                yield return run.Arms.LoadRounds(g, round, 4, n => held = n);
+                if (held == 0)
+                {
+                    Object.Destroy(g);
+                    yield return run.WaitGame(0.3f);
+                    done(false);
+                    yield break;
+                }
+                done(true);
+                run.Check(id + ": loose rounds go into its tube", held >= 3, $"{held} of 4 went in");
+                if (OwnCaliber(item))
+                    run.Check(id + ": fires a round of the package's own, for its own caliber", Own(round), $"round {Name(round)}");
+                // the safety off first, as a hand takes it off before it works the action. A safety the gun keeps on until
+                // it is cocked (the SPAS-12's action lock, the Quick-Safety, which a falling hammer puts to safe) is read
+                // after the action is worked
+                yield return run.Arms.Selector(g, SelfTestFireMode.Semi);
+                ActionReport c = null;
+                yield return run.Arms.Cycle(g, x => c = x);
+                bool semi = false;
+                yield return run.Arms.Selector(g, SelfTestFireMode.Semi, ok => semi = ok);
+                if (!run.Check(id + ": working the action chambers a round, and the safety goes off", c != null && c.Problem == null && run.Arms.IsChambered(g) && semi,
+                               $"{c}, safety off {semi}"))
+                {
+                    Object.Destroy(g);
+                    yield break;
+                }
+                ShotReport r = null;
+                yield return run.Arms.Fire(g, 3, x => r = x);
+                run.Log($"{id}: three pulls: {r}");
+                run.Check(id + ": three pulls fire three shots out of the muzzle", r.ShotsFired == 3 && r.MuzzleVelocities.Count >= 3 && r.Problem == null, r.ToString());
+                run.Check(id + ": three cases come out", r.CasesEjected == 3, r.ToString());
+                run.Check(id + ": it stays where it was while firing (5 mm at most)", r.MaxDriftMeters <= 0.005f,
+                          $"drift at most {r.MaxDriftMeters * 1000f:F1} mm");
+                yield return Picture(id + "_fired", g, right - fwd * 0.3f + Vector3.up * 0.3f);
+                Object.Destroy(g);
+                yield return run.WaitGame(0.3f);
             }
 
             /// <summary>

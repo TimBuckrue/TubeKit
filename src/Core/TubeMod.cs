@@ -165,7 +165,7 @@ namespace TubeKit
         /// </summary>
         public Feature Status { get; }
 
-        /// <summary>Pages and rows in the game's ConfiguR app.</summary>
+        /// <summary>Settings pages and rows on the wrist menu's RETUBED tab, and in the game's ConfiguR app for a page that asks.</summary>
         public ModSettings Settings { get; }
 
         /// <summary>Buttons on the wrist menu's RETUBED tab, beside the mod's settings pages there.</summary>

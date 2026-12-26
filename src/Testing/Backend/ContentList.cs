@@ -276,7 +276,7 @@ namespace TubeKit.Backend
             try
             {
                 var kind = TemplateSheetRead.KindOf(item);
-                if (kind == null) return;
+                if (kind == null || kind.Value == ItemKind.Melee || kind.Value == ItemKind.MuzzleDevice) return;
                 string asked = VendoMath.Tail(id);
                 string why = TemplateDefs.NotATemplate(item, kind.Value, asked);
                 if (why != null) arms.SetTemplate(id, false, why);
@@ -386,6 +386,13 @@ namespace TubeKit.Backend
                     return;
                 }
                 string why = TemplateSheetRead.PrefabProblem(c.Kind, c.Asked, handle);
+                if (c.Kind == ItemKind.Melee || c.Kind == ItemKind.MuzzleDevice)
+                {
+                    if (why == null) return;
+                    file.Field("items", c.Id, "template", false);
+                    file.Field("items", c.Id, "templateWhy", why);
+                    return;
+                }
                 arms.SetTemplate(c.Id, why == null, why);
             }
             catch (Exception e) { arms.Problem($"{c.Id}: its prefab could not be checked ({e.GetType().Name}: {e.Message})"); }
@@ -478,6 +485,22 @@ namespace TubeKit.Backend
                     if (why != null) file.Field("items", id, "templateWhy", why);
                     // its worn gloves, read in the prefab pass: the shader a skin needs
                     else checks.Add(new Check { Id = id, Asked = VendoMath.Tail(id), Def = item, Kind = ItemKind.Gloves, DefinitionOk = true });
+                }
+                // a melee item: whether it can be a template, by its definition, then by its prefab (a MeleeWeapon, no Attachment)
+                if (item.HasProperty<ItemMeleeWeaponDef>() && file.Field("items", id, "kind", "melee"))
+                {
+                    string why = MeleeTemplates.NotMelee(item, VendoMath.Tail(id));
+                    file.Field("items", id, "template", why == null);
+                    if (why != null) file.Field("items", id, "templateWhy", why);
+                    else checks.Add(new Check { Id = id, Asked = VendoMath.Tail(id), Def = item, Kind = ItemKind.Melee, DefinitionOk = true });
+                }
+                // a muzzle device: whether it can be a template, by its definition, then by its prefab (a MuzzleDevice and an Attachment)
+                if (item.HasProperty<ItemMuzzleDeviceDef>() && file.Field("items", id, "kind", "muzzleDevice"))
+                {
+                    string why = MuzzleDeviceTemplates.NotADevice(item, VendoMath.Tail(id));
+                    file.Field("items", id, "template", why == null);
+                    if (why != null) file.Field("items", id, "templateWhy", why);
+                    else checks.Add(new Check { Id = id, Asked = VendoMath.Tail(id), Def = item, Kind = ItemKind.MuzzleDevice, DefinitionOk = true });
                 }
             }
 

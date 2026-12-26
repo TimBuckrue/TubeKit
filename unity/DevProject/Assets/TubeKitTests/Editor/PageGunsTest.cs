@@ -4,8 +4,8 @@
 //
 // GunsInGame, guns_in_game.txt: one scratch mod, TubeKit Guns In Game in Assets/_TkGunsInGame, with the Pistol, Magazine,
 // and Round starters as they come (gun-first-pistol.md, gun-magazine.md, gun-round.md before their own steps) and the
-// guns of PageGuns.cs: the Rifle, Shotgun, BoltRifle, BreakShotgun, BlockRifle, and Revolver. Its test must print the
-// PASS lines under "Check it worked" of eight gun pages. gun-round.md is left out: its round has a Velocity Scale of its
+// guns of PageGuns.cs: the Rifle, Shotgun, BoltRifle, BreakShotgun, BlockRifle, Revolver, Spas, Knife, and MuzzleDevice.
+// Its test must print the PASS lines under "Check it worked" of nine gun pages, the knife's, and the muzzle device's. gun-round.md is left out: its round has a Velocity Scale of its
 // own, which the starter has not.
 //
 // UnityModsInGame, unity_mods_in_game.txt: two scratch mods in Assets/_TkUnityModsInGame:
@@ -32,7 +32,7 @@ namespace TubeKit.Unity.DevTests
         internal static readonly string[] Pages =
         {
             "gun-first-pistol.md", "gun-magazine.md", "gun-rifle.md", "gun-pump.md", "gun-bolt-action.md", "gun-break-action.md",
-            "gun-rolling-block.md", "gun-revolver.md",
+            "gun-rolling-block.md", "gun-revolver.md", "gun-spas12.md", "item-knife.md", "gun-muzzle-device-own.md",
         };
 
         /// <summary>Batch.GunsInGame: 0 when every check passed, the checks were clean, and every page line was printed</summary>
@@ -50,7 +50,7 @@ namespace TubeKit.Unity.DevTests
                 foreach (var g in PageGuns.All)
                     Starters.AddToProfile(p, Made(PageGuns.Make(items, g, out string why), g.Id, why));
                 run.Say("made " + Folder + ": " + string.Join(", ", p.items.Select(g => g.GetComponent<TubeKitItem>().id)));
-                if (p.items.Count != 9) run.Fail($"the scratch mod holds 9 items: it holds {p.items.Count}");
+                if (p.items.Count != 12) run.Fail($"the scratch mod holds 12 items: it holds {p.items.Count}");
                 run.Test(p, "Guns", Pages.Select(pg => (pg, "## Check it worked")).ToArray());
             }
             catch (Exception e) { run.Fail(e.ToString()); }

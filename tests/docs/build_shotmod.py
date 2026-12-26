@@ -44,7 +44,7 @@ def check_package(folder, want=None):
     out += [f"skipped {k}: {why}" for k, why in doc["skipped"]]
     out += [f"warning: {w}" for w in doc["warnings"]]
     want = want or ["Box", "Crate", "RailCover", "RailLight", "Pistol", "Magazine", "Round",
-                    "Rifle", "Shotgun", "BoltRifle", "BreakShotgun", "BlockRifle", "Revolver"]
+                    "Rifle", "Shotgun", "BoltRifle", "BreakShotgun", "BlockRifle", "Revolver", "Spas"]
     if doc["items"] != want:
         out.append(f"items {doc['items']}, expected {want}")
     parts = os.path.join(folder, "parts")

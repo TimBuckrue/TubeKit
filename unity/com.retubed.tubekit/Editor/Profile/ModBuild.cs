@@ -531,6 +531,10 @@ namespace TubeKit.Unity.Editor
         internal const string Round = "round", Magazine = "magazine", Firearm = "firearm";
         /// <summary>format 7: the kind field of a game glove (its template field says whether a glove skin can be made from it).</summary>
         internal const string Gloves = "gloves";
+        /// <summary>format 10: the kind field of a game melee item (its template field says whether a melee weapon can be made from it).</summary>
+        internal const string Melee = "melee";
+        /// <summary>format 10: the kind field of a game muzzle device.</summary>
+        internal const string MuzzleDevice = "muzzleDevice";
 
         static readonly IReadOnlyList<string> None = new string[0];
         static Dictionary<string, List<string>> ids;

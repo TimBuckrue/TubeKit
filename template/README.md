@@ -15,7 +15,7 @@ compiler and the Python that build the mod.
    - `retubed`: your RETUBED folder, such as `C:\RETUBED`.
 2. Write your code in `src`. `src\MyMod.cs` is the plugin, with a settings page that has one toggle.
 3. Close the game, then run `build.cmd`. It builds the mod and installs it into RETUBED.
-4. Start the game from RETUBED. Your page is in the ConfiguR app.
+4. Start the game from RETUBED. Your page is on the wrist menu's RETUBED tab.
 
 ## Testing on the desktop
 

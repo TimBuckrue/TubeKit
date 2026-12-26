@@ -8,9 +8,12 @@
 //   BlockRifle    on RollingBlockRifle8x50: cubes BreechBlock (breech block) and Hammer (hammer) (gun-rolling-block.md)
 //   Revolver      the Pistol starter on PythonRevolver, its children deleted: a cylinder Cylinder (cylinder), cubes
 //                 Hammer (hammer) and Trigger (trigger) (gun-revolver.md)
-// The five have Hide Template Bound, Colliders Template, and Folders item:<template>, with the positions and sizes the
+//   Spas          the Rifle starter on SPAS12, its children deleted: cubes Pump (pump) and Stock (stock) (gun-spas12.md)
+//   Knife         the Knife starter as it comes, on KitchenKnife (item-knife.md)
+//   MuzzleDevice  the Muzzle Device starter as it comes, on MuzzleDevice_A2FlashHider (gun-muzzle-device-own.md)
+// The six have Hide Template Bound, Colliders Template, and Folders item:<template>, with the positions and sizes the
 // pages give: each shape on the box of the template's part it is bound to, as the template sheets of game build
-// v200599 draw it.
+// v200599 draw it, and the Spas's as those of v200609 do.
 using System;
 using System.Collections.Generic;
 using TubeKit.Unity.Editor;
@@ -45,7 +48,7 @@ namespace TubeKit.Unity.DevTests
         static Shape S(string name, PrimitiveType shape, PartRole role, Vector3 pos, Vector3 scale, Vector3 euler = default) =>
             new Shape { Name = name, Primitive = shape, Role = role, Pos = pos, Scale = scale, Euler = euler };
 
-        /// <summary>the Rifle, then the five guns that do not load themselves, in the pages' order</summary>
+        /// <summary>the Rifle, the five guns that do not load themselves, in the pages' order, then the Spas, the Knife, and the MuzzleDevice</summary>
         internal static readonly Gun[] All =
         {
             new Gun { Starter = StarterKind.Rifle, File = "Rifle", Id = "Rifle", Name = "Rifle", Page = "gun-rifle.md" },
@@ -88,6 +91,17 @@ namespace TubeKit.Unity.DevTests
                     S("Trigger", PrimitiveType.Cube, PartRole.Trigger, new Vector3(0f, -0.052f, -0.014f), new Vector3(0.006f, 0.035f, 0.026f)),
                 },
             },
+            new Gun
+            {
+                Starter = StarterKind.Rifle, File = "Spas", Id = "Spas", Name = "SPAS", Template = "SPAS12", Page = "gun-spas12.md",
+                Shapes = new[]
+                {
+                    S("Pump", PrimitiveType.Cube, PartRole.Pump, new Vector3(0f, 0.055f, 0.476f), new Vector3(0.063f, 0.077f, 0.285f)),
+                    S("Stock", PrimitiveType.Cube, PartRole.Stock, new Vector3(0f, -0.002f, -0.301f), new Vector3(0.042f, 0.106f, 0.037f)),
+                },
+            },
+            new Gun { Starter = StarterKind.Knife, File = "Knife", Id = "Knife", Name = "Knife", Page = "item-knife.md" },
+            new Gun { Starter = StarterKind.MuzzleDevice, File = "MuzzleDevice", Id = "MuzzleDevice", Name = "Muzzle Device", Page = "gun-muzzle-device-own.md" },
         };
 
         /// <summary>

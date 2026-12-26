@@ -1,6 +1,7 @@
 // items.json, formats 1 to 8, as plain data after the checks (docs\ITEM_PACKAGE.md). Unity-free:
 // the offline test compiles it on .NET. Arrays of floats stand for vectors: 3 for a position or scale, 4 for a
 // quaternion (x, y, z, w) or a color (r, g, b, a), 6 for bounds.
+using System;
 using System.Collections.Generic;
 
 namespace TubeKit.Backend
@@ -105,6 +106,10 @@ namespace TubeKit.Backend
         internal PkgFirearm Firearm;
         /// <summary>format 7: set for a glove, else null</summary>
         internal PkgGloves Gloves;
+        /// <summary>format 10: set for a melee weapon, else null</summary>
+        internal PkgMelee Melee;
+        /// <summary>format 10: set for a muzzle device, else null</summary>
+        internal PkgMuzzleDevice MuzzleDevice;
         /// <summary>format 3: the hand shapes of the item's grab points, in file order</summary>
         internal readonly List<PkgHandShape> HandShapes = new List<PkgHandShape>();
     }
@@ -167,6 +172,45 @@ namespace TubeKit.Backend
         internal float[] Color;
         /// <summary>null: the template's</summary>
         internal float? NormalScale;
+    }
+
+    /// <summary>format 10: a melee weapon made from a game melee item. A null value is the template's</summary>
+    internal sealed class PkgMelee
+    {
+        internal string Template;
+        /// <summary>all or none</summary>
+        internal string HideTemplate;
+        /// <summary>template or nodes, or null: nodes when a node has a collider</summary>
+        internal string Colliders;
+        internal readonly List<PkgBlade> Blades = new List<PkgBlade>();
+        internal float? BluntDamage;
+        /// <summary>the node the template's grab points move to together, or null</summary>
+        internal string Grip;
+    }
+
+    /// <summary>format 10: a muzzle device made from a game muzzle device. A null value is the template's</summary>
+    internal sealed class PkgMuzzleDevice
+    {
+        internal string Template;
+        /// <summary>all or none</summary>
+        internal string HideTemplate;
+        /// <summary>template or nodes, or null: nodes when a node has a collider</summary>
+        internal string Colliders;
+        /// <summary>muzzle, or rail:&lt;name&gt; (the device's mount of that object name), to a node</summary>
+        internal readonly Dictionary<string, string> Points = new Dictionary<string, string>(StringComparer.Ordinal);
+        internal bool? Suppressed;
+        internal float? FlashSuppression, SmokeSuppression, InaccuracyMOA;
+    }
+
+    /// <summary>format 10: one of the template's blades, by its index in MeleeWeapon.blades</summary>
+    internal sealed class PkgBlade
+    {
+        internal int Index;
+        /// <summary>the node whose pose is the blade's frame, or null: the template's</summary>
+        internal string Node;
+        internal float? Length, Width, Sharpness;
+        /// <summary>the node whose colliders are the blade's (colliders nodes only), or null</summary>
+        internal string Colliders;
     }
 
     /// <summary>format 8: a skin on the game's own items, by item ID. Every copy of each item it names draws with it</summary>

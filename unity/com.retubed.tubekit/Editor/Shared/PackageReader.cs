@@ -19,13 +19,20 @@ namespace TubeKit.Backend
     {
         internal const string FormatName = "tubekit.items";
         /// <summary>the newest format this reader knows</summary>
-        internal const int ReaderVersion = 9;
+        internal const int ReaderVersion = 10;
         internal const string MeshFile = "meshes.bin";
         internal const string NotSupported = "This kind is not supported by this TubeKit version.";
 
-        internal static readonly string[] Kinds = { "prop", "attachment", "round", "magazine", "firearm_from_template", "gloves" };
-        /// <summary>format 2: items made from a game item of the same kind (format 7 adds gloves)</summary>
-        internal static readonly string[] TemplateKinds = { "round", "magazine", "firearm_from_template", "gloves" };
+        internal static readonly string[] Kinds = { "prop", "attachment", "round", "magazine", "firearm_from_template", "gloves", "melee", "muzzleDevice" };
+        /// <summary>format 2: items made from a game item of the same kind (format 7 adds gloves, format 10 melee weapons and muzzle devices)</summary>
+        internal static readonly string[] TemplateKinds = { "round", "magazine", "firearm_from_template", "gloves", "melee", "muzzleDevice" };
+        /// <summary>format 10: a muzzle device, made from a game muzzle device</summary>
+        internal const string MuzzleDeviceKind = "muzzleDevice";
+        /// <summary>format 10: a melee weapon, made from a game melee item</summary>
+        internal const string MeleeKind = "melee";
+        /// <summary>format 10: the version a package with a melee weapon needs</summary>
+        internal const int MeleeVersion = 10;
+        internal static readonly string[] MeleeHides = { "all", "none" };
         /// <summary>format 7: a glove skin, made from a game glove</summary>
         internal const string GlovesKind = "gloves";
         /// <summary>format 7: the version a package with a glove needs</summary>
@@ -58,7 +65,7 @@ namespace TubeKit.Backend
         /// <summary>format 8: the version a gun's hands (which hand may work each control) need</summary>
         internal const int ControlHandsVersion = 8;
         /// <summary>format 8: the controls of firearm.hands, in this order</summary>
-        internal static readonly string[] HandControls = { "magazineRelease", "slideRelease", "slideLock", "safety", "selector", "actionLock", "cylinderRelease", "ejector", "hammer" };
+        internal static readonly string[] HandControls = { "magazineRelease", "slideRelease", "slideLock", "carrierRelease", "safety", "selector", "actionLock", "cylinderRelease", "ejector", "hammer" };
         /// <summary>format 8: which hand may work a control: either, the left only, the right only, or none</summary>
         internal static readonly string[] HandChoices = { "both", "left", "right", "none" };
         /// <summary>format 8: the version a bound part's own motion needs</summary>
@@ -96,12 +103,24 @@ namespace TubeKit.Backend
             "frame", "slide", "bolt", "barrel", "trigger", "hammer", "safety", "selector", "slideStop", "magazineCatch",
             "chargingHandle", "dustCover", "stock", "recoilSpring", "extractor",
             "boltHandle", "latch", "ejector", "breechBlock", "cylinder", "crane",
+            "actionLock", "pump",
         };
         /// <summary>a gun's points, and rail:&lt;name&gt;</summary>
         internal static readonly string[] PointNames = { "muzzle", "action", "well", "mainGrip", "foreGrip", "stock" };
         internal const string RailPoint = "rail:";
         /// <summary>format 4: where a magazine's root starts into the well; the path runs from it to the well point</summary>
         internal const string WellEntryPoint = "wellEntry";
+        /// <summary>the fore grip points: foreGrip, the template's own, then foreGrip2 to foreGrip9, extra holds of its kind (TubeKit 1.4.0)</summary>
+        internal const string ForeGripPoint = "foreGrip";
+        internal const int MostForeGrips = 9;
+
+        /// <summary>the hold an extra fore grip point names (2 to 9), else 0: foreGrip2 is 2</summary>
+        internal static int ExtraForeGrip(string point)
+        {
+            if (point == null || point.Length != ForeGripPoint.Length + 1 || !point.StartsWith(ForeGripPoint, StringComparison.Ordinal)) return 0;
+            int n = point[point.Length - 1] - '0';
+            return n >= 2 && n <= MostForeGrips ? n : 0;
+        }
         /// <summary>the roles the action point places: pivot does not apply to them</summary>
         internal static readonly string[] ActionRoles = { "slide", "bolt", "barrel", "breechBlock", "cylinder", "crane" };
         internal static readonly string[] MagazineHides = { "body", "all", "none" };
@@ -527,6 +546,8 @@ namespace TubeKit.Backend
             bool template = Array.IndexOf(TemplateKinds, it.Kind) >= 0;
             bool gloves = it.Kind == GlovesKind;
             if (gloves && doc.Version < GlovesVersion) throw new Mistake("kind", "the kind gloves needs \"version\": " + GlovesVersion + " or more.");
+            if (it.Kind == MeleeKind && doc.Version < MeleeVersion) throw new Mistake("kind", "the kind melee needs \"version\": " + MeleeVersion + " or more.");
+            if (it.Kind == MuzzleDeviceKind && doc.Version < MeleeVersion) throw new Mistake("kind", "the kind muzzleDevice needs \"version\": " + MeleeVersion + " or more.");
             if (template && doc.Version < 2) throw new Mistake("kind", "the kind " + it.Kind + " needs \"version\": 2 or more.");
             it.ContentId = OptContentId(v, "contentId", "contentId");
             it.Name = ReqText(v, "name", "name");
@@ -687,14 +708,17 @@ namespace TubeKit.Backend
                     doc.Warnings.Add(it.Id + ": attachment: a prop has no attachment part, so it was ignored.");
             }
 
-            // lasers, sights, scopes, and mounts on nodes (format 6), after grabbing, which a laser and a ring need
-            Parts(doc, it, names, template);
+            // lasers, sights, scopes, and mounts on nodes (format 6), after grabbing, which a laser and a ring need. A muzzle
+            // device keeps a node's mount: a rail of its own
+            Parts(doc, it, names, template && it.Kind != MuzzleDeviceKind, it.Kind == MuzzleDeviceKind);
 
             // the kind's own object
             if (it.Kind == "round") it.Round = Round(doc, v, it);
             else if (it.Kind == "magazine") it.Magazine = Magazine(doc, v, it, names);
             else if (it.Kind == "firearm_from_template") it.Firearm = Firearm(doc, v, it, names);
             else if (gloves) it.Gloves = Gloves(doc, v, it, fileSize);
+            else if (it.Kind == MeleeKind) it.Melee = Melee(doc, v, it, names);
+            else if (it.Kind == MuzzleDeviceKind) it.MuzzleDevice = MuzzleDevice(doc, v, it, names);
 
             // hand shapes (format 3)
             var hv = v.Get("handShapes");
@@ -870,18 +894,131 @@ namespace TubeKit.Backend
                 case "round": return "round";
                 case "magazine": return "magazine";
                 case "firearm_from_template": return "firearm";
+                case "melee": return "melee";
+                case "muzzleDevice": return "attachment";
                 default: return "misc";
             }
         }
 
         /// <summary>the warning's text for a field a template kind does not use</summary>
-        static string Unused(string kind) => kind == GlovesKind ? "a glove does not use it, so it was ignored." : "format 2 does not use it on a " + kind + ", so it was ignored.";
+        static string Unused(string kind) => kind == GlovesKind ? "a glove does not use it, so it was ignored."
+                                           : kind == MeleeKind ? "a melee weapon does not use it, so it was ignored."
+                                           : kind == MuzzleDeviceKind ? "a muzzle device does not use it, so it was ignored."
+                                           : "format 2 does not use it on a " + kind + ", so it was ignored.";
 
         // ------------------------------------------------------------------------------------------ format 7: gloves
         /// <summary>
         /// a glove skin: the template, a game glove by its ID, and the material's maps and values that replace the
         /// template's. A value left out is the template's. A map's file that is missing skips the item
         /// </summary>
+        // ------------------------------------------------------------------------------------------ format 10: melee
+        static PkgMelee Melee(PkgDoc doc, JValue v, PkgItem it, HashSet<string> names)
+        {
+            var mv = v.Get("melee");
+            if (mv == null || mv.IsNull) throw new Mistake("melee", "is required for a melee weapon.");
+            Obj(mv, "melee");
+            var m = new PkgMelee { Template = ReqText(mv, "template", "melee.template") };
+            bool draws = it.Nodes.Exists(Draws);
+            m.HideTemplate = OptEnum(mv, "hideTemplate", "melee.hideTemplate", MeleeHides, draws ? "all" : "none");
+            m.Colliders = OptEnum(mv, "colliders", "melee.colliders", ColliderSources, null);
+            bool nodeColliders = m.Colliders == "nodes" || (m.Colliders == null && it.Nodes.Exists(n => n.Colliders.Count > 0));
+            m.BluntDamage = OptNumN(mv, "bluntDamage", "melee.bluntDamage", 0f, float.MaxValue, false);
+            var pv = mv.Get("points");
+            if (pv != null && !pv.IsNull)
+            {
+                Obj(pv, "melee.points");
+                foreach (var kv in pv.Fields)
+                {
+                    string q = "melee.points." + kv.Key;
+                    if (kv.Key != "grip")
+                    {
+                        doc.Warnings.Add(it.Id + ": " + q + ": the point " + kv.Key + " is unknown, so it was ignored.");
+                        continue;
+                    }
+                    if (kv.Value.IsNull) continue;
+                    if (kv.Value.Kind != JKind.String) throw new Mistake(q, "must be a node's name.");
+                    if (!names.Contains(kv.Value.String)) throw new Mistake(q, "no node of the item is named " + kv.Value.String + ".");
+                    m.Grip = kv.Value.String;
+                }
+            }
+            var bl = OptList(mv, "blades", "melee.blades");
+            var seen = new HashSet<int>();
+            for (int k = 0; k < bl.Count; k++)
+            {
+                string q = "melee.blades[" + k + "]";
+                Obj(bl[k], q);
+                var b = new PkgBlade { Index = ReqInt(bl[k], "index", q + ".index", 0, int.MaxValue) };
+                if (!seen.Add(b.Index)) throw new Mistake(q + ".index", "another blade already has the index " + b.Index + ".");
+                b.Node = OptText(bl[k], "node", q + ".node");
+                if (b.Node != null && !names.Contains(b.Node)) throw new Mistake(q + ".node", "no node of the item is named " + b.Node + ".");
+                b.Length = OptNumN(bl[k], "length", q + ".length", 0f, float.MaxValue, true);
+                b.Width = OptNumN(bl[k], "width", q + ".width", 0f, float.MaxValue, true);
+                b.Sharpness = OptNumN(bl[k], "sharpness", q + ".sharpness", 0f, float.MaxValue, false);
+                b.Colliders = OptText(bl[k], "colliders", q + ".colliders");
+                if (b.Colliders != null)
+                {
+                    var cn = Find(it.Nodes, b.Colliders);
+                    if (cn == null) throw new Mistake(q + ".colliders", "no node of the item is named " + b.Colliders + ".");
+                    if (!nodeColliders)
+                    {
+                        doc.Warnings.Add(it.Id + ": " + q + ".colliders: the item takes its template's colliders, so it was ignored.");
+                        b.Colliders = null;
+                    }
+                    else if (!HasColliders(it.Nodes, cn)) throw new Mistake(q + ".colliders", "the node " + b.Colliders + " and the nodes under it have no colliders.");
+                }
+                else if (nodeColliders) throw new Mistake(q + ".colliders", "is required while the item takes its colliders from its nodes: name the node with the blade's colliders.");
+                m.Blades.Add(b);
+            }
+            return m;
+        }
+
+        /// <summary>true when the node or a node under it has a collider</summary>
+        static bool HasColliders(List<PkgNode> nodes, PkgNode node)
+        {
+            foreach (var n in nodes)
+            {
+                if (n.Colliders.Count == 0) continue;
+                for (var cur = n; cur != null; cur = cur.Parent != null ? Find(nodes, cur.Parent) : null)
+                    if (cur == node) return true;
+            }
+            return false;
+        }
+
+        // ------------------------------------------------------------------------------------------ format 10: muzzle devices
+        static PkgMuzzleDevice MuzzleDevice(PkgDoc doc, JValue v, PkgItem it, HashSet<string> names)
+        {
+            var mv = v.Get("muzzleDevice");
+            if (mv == null || mv.IsNull) throw new Mistake("muzzleDevice", "is required for a muzzle device.");
+            Obj(mv, "muzzleDevice");
+            var m = new PkgMuzzleDevice { Template = ReqText(mv, "template", "muzzleDevice.template") };
+            bool draws = it.Nodes.Exists(Draws);
+            m.HideTemplate = OptEnum(mv, "hideTemplate", "muzzleDevice.hideTemplate", MeleeHides, draws ? "all" : "none");
+            m.Colliders = OptEnum(mv, "colliders", "muzzleDevice.colliders", ColliderSources, null);
+            m.Suppressed = OptBoolN(mv, "suppressed", "muzzleDevice.suppressed");
+            m.FlashSuppression = OptNumN(mv, "flashSuppression", "muzzleDevice.flashSuppression", 0f, 1f, false);
+            m.SmokeSuppression = OptNumN(mv, "smokeSuppression", "muzzleDevice.smokeSuppression", 0f, 1f, false);
+            m.InaccuracyMOA = OptNumN(mv, "inaccuracyMOA", "muzzleDevice.inaccuracyMOA", 0f, float.MaxValue, false);
+            var pv = mv.Get("points");
+            if (pv != null && !pv.IsNull)
+            {
+                Obj(pv, "muzzleDevice.points");
+                foreach (var kv in pv.Fields)
+                {
+                    string q = "muzzleDevice.points." + kv.Key;
+                    if (kv.Key != "muzzle" && !Prefixed(kv.Key, RailPoint))
+                    {
+                        doc.Warnings.Add(it.Id + ": " + q + ": the point " + kv.Key + " is unknown, so it was ignored.");
+                        continue;
+                    }
+                    if (kv.Value.IsNull) continue;
+                    if (kv.Value.Kind != JKind.String) throw new Mistake(q, "must be a node's name.");
+                    if (!names.Contains(kv.Value.String)) throw new Mistake(q, "no node of the item is named " + kv.Value.String + ".");
+                    m.Points[kv.Key] = kv.Value.String;
+                }
+            }
+            return m;
+        }
+
         static PkgGloves Gloves(PkgDoc doc, JValue v, PkgItem it, Func<string, long> fileSize)
         {
             var gv = v.Get("gloves");
@@ -1193,7 +1330,7 @@ namespace TubeKit.Backend
                 {
                     string q = "firearm.points." + kv.Key;
                     bool entry = kv.Key == WellEntryPoint;
-                    if (Array.IndexOf(PointNames, kv.Key) < 0 && !Prefixed(kv.Key, RailPoint) && !entry)
+                    if (Array.IndexOf(PointNames, kv.Key) < 0 && !Prefixed(kv.Key, RailPoint) && !entry && ExtraForeGrip(kv.Key) == 0)
                     {
                         doc.Warnings.Add(it.Id + ": " + q + ": the point " + kv.Key + " is unknown, so it was ignored.");
                         continue;
@@ -1209,6 +1346,14 @@ namespace TubeKit.Backend
                     f.Points[kv.Key] = kv.Value.String;
                 }
             }
+            // an extra hold copies the template's fore grip: without a foreGrip point there is no first to copy
+            if (!f.Points.ContainsKey(ForeGripPoint))
+                foreach (var key in new List<string>(f.Points.Keys))
+                    if (ExtraForeGrip(key) > 0)
+                    {
+                        doc.Warnings.Add(it.Id + ": firearm.points." + key + ": an extra fore grip needs firearm.points.foreGrip, so it was ignored.");
+                        f.Points.Remove(key);
+                    }
             Rails(doc, fv, it, f, names);
             MuzzleMounts(doc, fv, it, f);
             Hands(doc, fv, it, f);
@@ -1656,7 +1801,7 @@ namespace TubeKit.Backend
         /// nodes that exist, a laser on an item with a grab point, a ring on an item a hand can take, and mount types the
         /// package declares. A template kind, or a package below version 6, has them ignored with a warning
         /// </summary>
-        static void Parts(PkgDoc doc, PkgItem it, HashSet<string> names, bool template)
+        static void Parts(PkgDoc doc, PkgItem it, HashSet<string> names, bool template, bool mountsOnly = false)
         {
             int sights = 0;
             for (int n = 0; n < it.Nodes.Count; n++)
@@ -1667,6 +1812,12 @@ namespace TubeKit.Backend
                 if (template)
                 {
                     doc.Warnings.Add(it.Id + ": " + p + "." + FirstPart(node) + ": lasers, sights, scopes, and mounts are for props and attachments, so it was ignored.");
+                    ClearParts(node);
+                    continue;
+                }
+                if (mountsOnly && node.Mount == null)
+                {
+                    doc.Warnings.Add(it.Id + ": " + p + "." + FirstPart(node) + ": a muzzle device takes only a mount of its own, so it was ignored.");
                     ClearParts(node);
                     continue;
                 }

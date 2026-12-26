@@ -5,6 +5,9 @@
 //
 // Suites (tubekit.json lists them; test-kit stages the neighbor test mod of ..\neighbor with them):
 //   wristmenu                the RETUBED tab, its pages, its buttons, the lock, the opt-out, paging, a throwing row
+//   wrist-world              which wrist page the running RETUBED has (TubeKit's own tab, or RETUBED's with TubeKit as
+//                            its client), one tab only, the list's order, and every row kind, a row that hides, a dimmed
+//                            row, the lock, and the buttons, worked through the tab that is there
 //   wrist-neighbors-<v>      TubeKit's tab beside another mod's tab and Game page button, for each variant v of the
 //                            neighbor (first, last, late, long, absent), in the Hub, the Indoor Range, and the Hub again
 //
@@ -31,7 +34,10 @@ namespace TubeKitWristTest
 
         internal static WristTestMod I;
         internal TubeMod Mod;
-        internal SettingsPage Main, Hidden;
+        internal SettingsPage Main, Hidden, World;
+        public const string WorldTitle = "World Test", ExtraText = "Shown while Show Extra is on";
+        internal ConfigEntry<bool> ShowExtra, Dim;
+        internal SettingsRow ShowExtraRow, ExtraRow, DimRow;
         internal readonly SettingsPage[] More = new SettingsPage[5];
         internal ConfigEntry<bool> Flag, RunLock, Broken;
         internal ConfigEntry<string> Quality;
@@ -54,7 +60,8 @@ namespace TubeKitWristTest
             Broken = Config.Bind("Wrist", "Broken", false, "A row whose code throws.");
             Config.SettingChanged += (s, a) => { if (a.ChangedSetting == Flag) FlagEntryChanged++; };
 
-            Main = Mod.Settings.AddPage(MainTitle);
+            // in both places (the "A page in ConfiguR too" case): the suite compares the VendO's rows with the wrist's
+            Main = Mod.Settings.AddPage(MainTitle, new SettingsPageOptions { OnConfiguR = true });
             FlagRow = Main.Toggle(Flag, "Flag");
             FlagRow.Changed += _ => FlagChanged++;
             QualityRow = Main.Choice(Quality, "Quality");
@@ -73,6 +80,15 @@ namespace TubeKitWristTest
                 More[i] = Mod.Settings.AddPage("Wrist Page " + (i + 2));
                 More[i].Label("Page " + (i + 2) + " of the wrist test.");
             }
+            // the wrist-world suite's page: a row that hides, a row dimmed by EnabledWhen (no reason shown)
+            ShowExtra = Config.Bind("World", "ShowExtra", false, "Shows the extra line.");
+            Dim = Config.Bind("World", "Dim", false, "A toggle dimmed by its EnabledWhen.");
+            World = Mod.Settings.AddPage(WorldTitle, new SettingsPageOptions { Order = 2 });
+            ShowExtraRow = World.Toggle(ShowExtra, "Show Extra");
+            ExtraRow = World.Label(ExtraText);
+            ExtraRow.ShownWhen = () => ShowExtra.Value;
+            DimRow = World.Toggle(Dim, "Dimmed Row");
+            DimRow.EnabledWhen = () => false;
             Hidden = Mod.Settings.AddPage(HiddenTitle, new SettingsPageOptions { OnWristMenu = false });
             Hidden.Toggle(Broken, "Not on the wrist");
 
@@ -93,6 +109,7 @@ namespace TubeKitWristTest
             SandboxButton = Mod.WristMenu.AddButton(new WristButtonDefinition { Id = "Sandbox", Name = "TK Sandbox", Order = 3, Press = WristButtonAction.Run(_ => { }) });
 
             Mod.SelfTest.Suite("wristmenu", run => WristSuite.Run(run, this), new SelfTestOptions { TimeLimitSeconds = 1200f });
+            Mod.SelfTest.Suite("wrist-world", run => WorldSuite.Run(run, this), new SelfTestOptions { TimeLimitSeconds = 1200f });
             foreach (var v in new[] { "first", "last", "late", "long", "absent" })
             {
                 string variant = v;
@@ -102,7 +119,7 @@ namespace TubeKitWristTest
 
         internal void PutBack()
         {
-            foreach (var e in new ConfigEntryBase[] { Flag, Quality, Volume, Count, RunLock, Broken }) e.BoxedValue = e.DefaultValue;
+            foreach (var e in new ConfigEntryBase[] { Flag, Quality, Volume, Count, RunLock, Broken, ShowExtra, Dim }) e.BoxedValue = e.DefaultValue;
         }
     }
 

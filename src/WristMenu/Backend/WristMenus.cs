@@ -38,7 +38,7 @@ using State = Footlong.WristMenuStateHandler.WristMenuState;
 
 namespace TubeKit.Backend
 {
-    internal sealed class WristMenus : IMenuOps<MonoBehaviour, SettingsPage, SettingsRow>
+    internal sealed class WristMenus : IMenuOps<object, SettingsPage, SettingsRow>
     {
         internal const string HarmonyId = TubeKitInfo.Guid + "/wrist-menu";
         const BindingFlags Inst = BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance;
@@ -165,7 +165,7 @@ namespace TubeKit.Backend
         /// </summary>
         internal static void LatePass(bool includeOff)
         {
-            if (!TubeFeatures.WristMenu.IsAvailable) return;
+            if (!TubeFeatures.WristMenu.IsAvailable || WristClient.Active) return;
             Safe.Run(null, "adding the RETUBED tab to the wrist menus already up", () =>
             {
                 foreach (var h in UnityEngine.Object.FindObjectsByType<Handler>(includeOff ? FindObjectsInactive.Include : FindObjectsInactive.Exclude, FindObjectsSortMode.None))
@@ -756,6 +756,8 @@ namespace TubeKit.Backend
 
         internal static void RequestRefresh()
         {
+            // RETUBED draws the page: the buttons go to its menus (WristClient)
+            if (WristClient.Active) { WristClient.RequestUpdate(); return; }
             if (refreshPosted) return;
             refreshPosted = true;
             Host.Post(() =>
@@ -884,13 +886,13 @@ namespace TubeKit.Backend
 
         // ------------------------------------------------------------------------------------------------ IMenuOps
 
-        public bool Alive(MonoBehaviour menu) => menu != null && ScreenOf(menu) != null;
+        public bool Alive(object menu) => menu is MonoBehaviour b && b != null && ScreenOf(b) != null;
 
         public bool Wanted(SettingsPage page) => page.OnWristMenu && page.Mod.Status.State != FeatureState.Off;
 
         public IList<SettingsRow> RowsOf(SettingsPage page) => page.RowList;
 
-        public object AddTab(MonoBehaviour menu, SettingsPage page) => AddView((Handler)menu, page);
+        public object AddTab(object menu, SettingsPage page) => AddView((Handler)menu, page);
 
         [MethodImpl(MethodImplOptions.NoInlining)]
         static object AddView(Handler h, SettingsPage page)
@@ -915,7 +917,7 @@ namespace TubeKit.Backend
             return v.Entry;
         }
 
-        public object AddRow(MonoBehaviour menu, SettingsPage page, SettingsRow row)
+        public object AddRow(object menu, SettingsPage page, SettingsRow row)
         {
             bool was = SettingsHub.Refreshing;
             SettingsHub.Refreshing = true;
@@ -986,9 +988,9 @@ namespace TubeKit.Backend
             return w;
         }
 
-        public void Hide(MonoBehaviour menu, SettingsPage page, object tab, IList<object> widgets)
+        public void Hide(object menu, SettingsPage page, object tab, IList<object> widgets)
         {
-            var s = ScreenOf(menu);
+            var s = ScreenOf(menu as MonoBehaviour);
             if (s == null || !s.Views.TryGetValue(page, out var v)) return;
             v.Hidden = true;
             if (v.Entry != null) v.Entry.gameObject.SetActive(false);
@@ -997,7 +999,7 @@ namespace TubeKit.Backend
             Relayout(s);
         }
 
-        public void Refresh(MonoBehaviour menu, SettingsRow row, object widget)
+        public void Refresh(object menu, SettingsRow row, object widget)
         {
             if (!(widget is TubeKitWristRow w) || w == null) return;
             w.Refresh();
@@ -1005,14 +1007,14 @@ namespace TubeKit.Backend
             if (row.ShownWhen != null && row.ShownWhenSays() != w.ShownNow)
             {
                 w.ShownNow = !w.ShownNow;
-                var s = ScreenOf(menu);
+                var s = ScreenOf(menu as MonoBehaviour);
                 if (s != null && s.Current != null && s.Current.Rows.Contains(w)) ShowRows(s, s.Current);
             }
         }
 
-        public void Settle(MonoBehaviour menu, bool late)
+        public void Settle(object menu, bool late)
         {
-            var s = ScreenOf(menu);
+            var s = ScreenOf(menu as MonoBehaviour);
             if (s != null) Relayout(s);
         }
 

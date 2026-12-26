@@ -1,8 +1,8 @@
 namespace TubeKit
 {
     /// <summary>
-    /// The Items module's features for the kinds made from a game item as a template, rounds, magazines, guns, and
-    /// gloves, for skins on the game's items, and for hand shapes. Each is available when this game build has everything it needs, and unavailable with the reason
+    /// The Items module's features for the kinds made from a game item as a template, rounds, magazines, guns, gloves,
+    /// melee weapons, and muzzle devices, for skins on the game's items, and for hand shapes. Each is available when this game build has everything it needs, and unavailable with the reason
     /// otherwise. A package item of an unavailable kind is not built and not listed, with one line in the mod's log.
     /// </summary>
     public static class ItemFeatures
@@ -22,6 +22,18 @@ namespace TubeKit
         /// gloves are as they are.
         /// </summary>
         public static readonly Feature Gloves = new Feature("Items.Gloves", FeatureState.NotImplemented, TubeFeatures.NotYet);
+
+        /// <summary>
+        /// Melee weapons made from a game melee item: <see cref="ItemKind.Melee"/>. Unavailable when this game build moved a
+        /// member they need: the package's melee weapons are then not built or listed, with one line in the log.
+        /// </summary>
+        public static readonly Feature Melee = new Feature("Items.Melee", FeatureState.NotImplemented, TubeFeatures.NotYet);
+
+        /// <summary>
+        /// Muzzle devices made from a game muzzle device: <see cref="ItemKind.MuzzleDevice"/>. Unavailable when this game
+        /// build moved a member they need: the package's muzzle devices are then not built or listed, with one line in the log.
+        /// </summary>
+        public static readonly Feature MuzzleDevices = new Feature("Items.MuzzleDevices", FeatureState.NotImplemented, TubeFeatures.NotYet);
 
         /// <summary>
         /// Skins on the game's own items, from an item package's <c>skins</c> (format 8): every copy of a game item a skin

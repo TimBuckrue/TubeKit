@@ -8,8 +8,8 @@
 //   skins-overlay   Test Paint's overlay on G17Gen3's base map, read back: the game's pixels where the overlay is clear,
 //                   the overlay's colors where it is solid, the game's alpha everywhere, at the game texture's size, with
 //                   mip maps, of the same color space
-//   skins-page      the Skins page in ConfiguR and on the wrist menu: its tab, one row per item, each row's choices,
-//                   and a choice made on the row reaching the items and TubeKit's config
+//   skins-page      the Skins page on the wrist menu only: one row per item, each row's choices, and a choice made on
+//                   the row reaching the items and TubeKit's config
 //   skins-mistakes  the package items\mistakes: the skin with a missing file skipped, the item that is not in the game,
 //                   the material the item does not have, the material on another shader, and the map on a material with
 //                   no base map each left out with its reason, and Modern1911 drawn with the skin that is right
@@ -107,9 +107,10 @@ namespace TubeKitSkinsTest
             var row = page?.Rows.FirstOrDefault(r => r.Label == Sk.ItemName(g17));
             run.Check("the Skins page has a row for G17Gen3", row != null, page == null ? "no page" : string.Join(", ", page.Rows.Select(r => r.Label)));
             if (row == null) yield break;
-            yield return run.OpenSettings(page);
             run.Stage("Default puts the game's look back", 120f);
-            run.Check("the row is set to Default", run.SetSetting(row, "Default"));
+            bool set = false;
+            yield return Choose(run, page, row, "Default", x => set = x);
+            run.Check("the row is set to Default", set);
             yield return run.WaitGame(0.5f);
             run.Check("Default: the first G17Gen3 draws the game's own materials", DrawsGame(a, out d), d);
             run.Check("Default: the second G17Gen3 too", DrawsGame(b, out d), d);
@@ -118,13 +119,15 @@ namespace TubeKitSkinsTest
 
             run.Stage("Test Paint, then Test Grid again", 180f);
             int overlays = Sk.Counter("Overlays"), freed = Sk.Counter("Freed");
-            run.Check("the row is set to Test Paint", run.SetSetting(row, "Test Paint"));
+            yield return Choose(run, page, row, "Test Paint", x => set = x);
+            run.Check("the row is set to Test Paint", set);
             yield return run.WaitGame(0.5f);
             run.Check("Test Paint: both G17Gen3s draw its copy", DrawsCopy(a, "G17Gen3", Sk.Paint, out d) && CopyIds(a).SetEquals(CopyIds(b)), d);
             run.Check("Test Paint: one overlay made for the one base map", Sk.Counter("Overlays") == overlays + 1, $"{overlays} -> {Sk.Counter("Overlays")}");
             run.Check("Test Paint: the striker is the game's again (Test Paint does not name it)", Sk.Named(a, "FootlongStandard_Metal_Black").All(m => Sk.OriginalOf(m) == null), Sk.Describe(Sk.Named(a, "FootlongStandard_Metal_Black")));
             yield return Sk.Picture(run, "g17_paint", at, fwd);
-            run.Check("the row is set to Test Grid", run.SetSetting(row, "Test Grid"));
+            yield return Choose(run, page, row, "Test Grid", x => set = x);
+            run.Check("the row is set to Test Grid", set);
             yield return run.WaitGame(0.5f);
             run.Check("Test Grid again: both G17Gen3s draw its copy", DrawsCopy(a, "G17Gen3", Sk.Grid, out d) && DrawsCopy(b, "G17Gen3", Sk.Grid, out _), d);
             run.Check("what no item draws with any more was freed (Test Paint's copy and its overlay)", Sk.Counter("Freed") >= freed + 2, $"{freed} -> {Sk.Counter("Freed")}");
@@ -227,6 +230,16 @@ namespace TubeKitSkinsTest
             run.Check("the overlay: " + what, ok >= n * 0.9f, $"{ok} of {n} points; {string.Join("; ", bad)}");
         }
 
+        /// <summary>a choice on the Skins page as the player makes it on the wrist, and the menu closed again (the pictures)</summary>
+        static IEnumerator Choose(SelfTestRun run, SettingsPage page, SettingsRow row, string shown, Action<bool> done)
+        {
+            yield return run.OpenWristSettings(page);
+            bool ok = run.SetWristSetting(row, shown);
+            run.CloseWristMenu();
+            yield return run.WaitGame(0.2f);
+            done(ok);
+        }
+
         // ---------------------------------------------------------------------------------------------- skins-page
         public static IEnumerator PageSuite(SelfTestRun run)
         {
@@ -241,27 +254,26 @@ namespace TubeKitSkinsTest
             var names = items.Select(Sk.ItemName).ToList();
             run.Check("one row for each of the four items that have a skin, named as the VendO names them, in name order",
                       page.Rows.Select(r => r.Label).SequenceEqual(names.OrderBy(x => x, StringComparer.OrdinalIgnoreCase)), string.Join(", ", page.Rows.Select(r => r.Label)));
-            yield return run.OpenSettings(page);
-            run.Check("the tab reads Skins", run.SettingsTabText(page) == "Skins", run.SettingsTabText(page) ?? "not shown");
-            run.Check("every row is built", run.SettingsRowCount(page) == page.Rows.Count, run.SettingsRowCount(page) + " of " + page.Rows.Count);
+            run.Check("the page is on the wrist only", page.OnWristMenu && !page.OnConfiguR, $"on the wrist {page.OnWristMenu}, on ConfiguR {page.OnConfiguR}");
+            yield return run.OpenWristSettings(page);
+            run.Check("it is on the wrist menu, not in a ConfiguR app", page.ShownOnWrist >= 1 && page.ShownIn == 0, $"on {page.ShownOnWrist} wrist menu(s), in {page.ShownIn} ConfiguR app(s)");
             var expect = new Dictionary<string, string> { { Sk.G17, "Test Grid" }, { Sk.M24A1, "Test Receiver" }, { Sk.M24A2, "Test Receiver" }, { Sk.M1911, "Test Frame Tint" } };
             foreach (var kv in expect)
             {
                 var row = page.Rows.FirstOrDefault(r => r.Label == Sk.ItemName(Sk.Item(kv.Key)));
-                run.Check(kv.Key + "'s row shows its first skin, " + kv.Value, row != null && run.SettingShown(row) == kv.Value, row != null ? run.SettingShown(row) ?? "not shown" : "no row");
+                run.Check(kv.Key + "'s row shows its first skin, " + kv.Value, row != null && run.WristSettingShown(row) == kv.Value, row != null ? run.WristSettingShown(row) ?? "not shown" : "no row");
             }
             var g17row = page.Rows.FirstOrDefault(r => r.Label == Sk.ItemName(Sk.Item(Sk.G17)));
             if (g17row == null) yield break;
             foreach (var (shown, stored) in new[] { ("Default", "Default"), ("Test Paint", SkinsTestMod.Mod.Guid + "/" + Sk.Paint), ("Test Grid", SkinsTestMod.Mod.Guid + "/" + Sk.Grid) })
             {
-                run.Check("G17Gen3's row is set to " + shown, run.SetSetting(g17row, shown));
+                run.Check("G17Gen3's row is set to " + shown, run.SetWristSetting(g17row, shown));
                 yield return run.WaitGame(0.3f);
                 var si = Sk.Item(Sk.G17);
-                run.Check("it shows " + shown + ", and TubeKit's config holds " + stored, run.SettingShown(g17row) == shown && Sk.Choice(si)?.Value == stored,
-                          $"shown {run.SettingShown(g17row)}, stored {Sk.Choice(si)?.Value}, chosen {Sk.ChosenId(si) ?? "Default"}");
+                run.Check("it shows " + shown + ", and TubeKit's config holds " + stored, run.WristSettingShown(g17row) == shown && Sk.Choice(si)?.Value == stored,
+                          $"shown {run.WristSettingShown(g17row)}, stored {Sk.Choice(si)?.Value}, chosen {Sk.ChosenId(si) ?? "Default"}");
             }
             yield return run.WaitGame(0.5f);
-            run.CloseWristMenu();
             yield return run.OpenWristSettings(page);
             yield return run.WristMenuPicture("skins_page_on_the_wrist");
             run.CloseWristMenu();

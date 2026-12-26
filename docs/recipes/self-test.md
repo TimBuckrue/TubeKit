@@ -106,8 +106,7 @@ public partial class Crates
 
 ## Testing a settings page
 
-The run can open a settings page in the Hub's ConfiguR app and work its rows through their widgets, as the player
-does. A whole mod with one switch and its suite, in one file to keep it short. In a real mod, the suite goes in a
+The run can open a settings page on the wrist menu and work its rows through their fields, as the player does. A whole mod with one switch and its suite, in one file to keep it short. In a real mod, the suite goes in a
 `SelfTest*.cs` file of its own, as above.
 
 ```csharp
@@ -137,14 +136,13 @@ public class LampSwitch : BaseUnityPlugin
     IEnumerator Settings(SelfTestRun run)
     {
         run.Stage("the settings page", 90);
-        yield return run.OpenSettings(page);   // records "the settings page Lamp Switch is shown"
-        run.Check("the tab says Lamp Switch", run.SettingsTabText(page) == "Lamp Switch", run.SettingsTabText(page));
-        run.Check("the page has one row", run.SettingsRowCount(page) == 1, run.SettingsRowCount(page) + " rows");
+        yield return run.OpenWristSettings(page);   // records "the settings page Lamp Switch is shown on the wrist"
         bool before = lamp.Value;
-        run.Check("the switch shows the setting", run.SettingShown(row) == (before ? "On" : "Off"), run.SettingShown(row));
-        run.Check("a press flips the setting", run.PressSetting(row) && lamp.Value != before, "now " + lamp.Value);
-        run.Check("Off can be chosen by its text", run.SetSetting(row, "Off") && !lamp.Value);
-        run.Check("the switch is not dimmed", !run.SettingDimmed(row));
+        run.Check("the switch shows the setting", run.WristSettingShown(row) == (before ? "On" : "Off"), run.WristSettingShown(row));
+        run.Check("a press flips the setting", run.PressWristSetting(row) && lamp.Value != before, "now " + lamp.Value);
+        run.Check("Off can be chosen by its text", run.SetWristSetting(row, "Off") && !lamp.Value);
+        run.Check("the switch is not dimmed", !run.WristSettingDimmed(row));
+        run.CloseWristMenu();
         lamp.Value = before;
     }
 }
@@ -229,9 +227,9 @@ self-test yourname.crates:main: 6 passed, 0 failed
   `PressWristButton` work it as the player does. `run.WristMenuPicture(name)` draws it, and `run.PixelsIn(text)` counts
   what is drawn inside a UI element, so a check sees that it is really drawn. `run.SetPlaceForTest` checks the rules of a
   Facility run in another level. The players' build has no hold.
-- **Two VendOs in the Hub.** The Hub has a main VendO and an onboarding one. A test that takes the first settings app it
-  finds may get the wrong one. Use `run.OpenSettings` and the setting calls above, and check a page through its own
-  handle (`page.Status`, `page.ShownIn`).
+- **A page in ConfiguR.** A page with `SettingsPageOptions.OnConfiguR = true` is also a ConfiguR tab:
+  `run.OpenSettings(page)`, `SettingShown`, `PressSetting`, `SetSetting`, and `SettingDimmed` work it there. The Hub
+  has a main VendO and an onboarding one, so never take the first settings app found: these calls find the right one.
 
 See [reference/testing.md](../reference/testing.md), and `tools\README.md` in TubeKit's folder for every option of
 the runner and the results file's fields.

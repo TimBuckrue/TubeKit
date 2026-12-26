@@ -222,6 +222,10 @@ namespace TubeKitVendoTest
 
             yield return run.PressVendoButton(SettingsButton);
             run.Check("the ConfiguR app shows the page after the press", run.VendoCurrentApp() == "ConfiguR", run.VendoCurrentApp() ?? "none");
+            // the page asks for the wrist only (the default), but a VendO button opens it, so it is in ConfiguR
+            run.Check("a page a VendO button opens is in ConfiguR, whatever its OnConfiguR says",
+                      !ButtonPage.OnConfiguR && ButtonPage.ShownIn >= 1 && run.SettingsTabText(ButtonPage) == ButtonPage.Title,
+                      $"OnConfiguR {ButtonPage.OnConfiguR}, shown in {ButtonPage.ShownIn}, tab '{run.SettingsTabText(ButtonPage)}'");
 
             // a press whose code throws: one error line, the VendO stays, and the next press works
             var thrower = LauncherOf(ThrowButton, v);

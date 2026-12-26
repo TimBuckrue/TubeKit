@@ -1,0 +1,49 @@
+{
+  "format": "tubekit.items",
+  "version": 8,
+  "minReader": 1,
+  "producer": "written by hand",
+  "source": "TubeKit's test mod, extra fore grips (TubeKit 1.4.0): an M4A1 and an M24A1 each with the template's fore grip at its own place and a second hold 10 cm ahead of it, an M4A1 with the one fore grip point as before, and a Glock whose second hold is left out (a pistol's support hold). Each has a small badge, and the rest is the template's",
+  "materials": [ { "id": "Teal", "color": [0.1, 0.6, 0.6], "roughness": 0.6 } ],
+  "items": [
+    {
+      "id": "TestGripsRifle", "kind": "firearm_from_template", "name": "Test two grip rifle",
+      "nodes": [
+        { "name": "Badge", "primitive": "cube", "materials": ["Teal"], "pos": [0.03, 0, 0.1], "scale": [0.004, 0.02, 0.04] },
+        { "name": "Fore", "pos": [0, 0, 0.1015] },
+        { "name": "Fore2", "pos": [0, 0, 0.2015] }
+      ],
+      "firearm": { "template": "M4A1", "hideTemplate": "bound", "colliders": "template", "points": { "foreGrip": "Fore", "foreGrip2": "Fore2" } },
+      "vendo": { "description": "An M4A1 with a second fore grip ahead of the first. For TubeKit's tests." }
+    },
+    {
+      "id": "TestOneGripRifle", "kind": "firearm_from_template", "name": "Test one grip rifle",
+      "nodes": [
+        { "name": "Badge", "primitive": "cube", "materials": ["Teal"], "pos": [0.03, 0, 0.1], "scale": [0.004, 0.02, 0.04] },
+        { "name": "Fore", "pos": [0, 0, 0.1015] }
+      ],
+      "firearm": { "template": "M4A1", "hideTemplate": "bound", "colliders": "template", "points": { "foreGrip": "Fore" } },
+      "vendo": { "description": "An M4A1 with its one fore grip point, as before. For TubeKit's tests." }
+    },
+    {
+      "id": "TestGripsBolt", "kind": "firearm_from_template", "name": "Test two grip bolt rifle",
+      "nodes": [
+        { "name": "Badge", "primitive": "cube", "materials": ["Teal"], "pos": [0.03, 0, 0.1], "scale": [0.004, 0.02, 0.04] },
+        { "name": "Fore", "pos": [0, -0.026993, 0.165589], "rot": [-0.004363, 0, 0, 0.999991] },
+        { "name": "Fore2", "pos": [0, -0.026993, 0.265589], "rot": [-0.004363, 0, 0, 0.999991] }
+      ],
+      "firearm": { "template": "M24A1", "hideTemplate": "bound", "colliders": "template", "points": { "foreGrip": "Fore", "foreGrip2": "Fore2" } },
+      "vendo": { "description": "An M24A1 with a second fore grip ahead of the first. For TubeKit's tests." }
+    },
+    {
+      "id": "TestGripsPistol", "kind": "firearm_from_template", "name": "Test two grip pistol",
+      "nodes": [
+        { "name": "Badge", "primitive": "cube", "materials": ["Teal"], "pos": [0.015, 0, 0.05], "scale": [0.004, 0.02, 0.04] },
+        { "name": "Fore", "pos": [0, -0.0586, 0.0365], "rot": [0.207912, 0, 0, 0.978148] },
+        { "name": "Fore2", "pos": [0, -0.0586, 0.0865], "rot": [0.207912, 0, 0, 0.978148] }
+      ],
+      "firearm": { "template": "G17Gen3", "hideTemplate": "bound", "colliders": "template", "points": { "foreGrip": "Fore", "foreGrip2": "Fore2" } },
+      "vendo": { "description": "A Glock whose second fore grip is left out: a pistol's support hold goes with its main grip. For TubeKit's tests." }
+    }
+  ]
+}

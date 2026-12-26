@@ -303,7 +303,9 @@ TubeKit.ItemFeatures | field public static readonly TubeKit.Feature Gloves
 TubeKit.ItemFeatures | field public static readonly TubeKit.Feature Hands
 TubeKit.ItemFeatures | field public static readonly TubeKit.Feature Lasers
 TubeKit.ItemFeatures | field public static readonly TubeKit.Feature Magazines
+TubeKit.ItemFeatures | field public static readonly TubeKit.Feature Melee
 TubeKit.ItemFeatures | field public static readonly TubeKit.Feature MountTypes
+TubeKit.ItemFeatures | field public static readonly TubeKit.Feature MuzzleDevices
 TubeKit.ItemFeatures | field public static readonly TubeKit.Feature Rounds
 TubeKit.ItemFeatures | field public static readonly TubeKit.Feature Scopes
 TubeKit.ItemFeatures | field public static readonly TubeKit.Feature Sights
@@ -314,6 +316,8 @@ TubeKit.ItemKind | value Attachment = 1
 TubeKit.ItemKind | value FirearmFromTemplate = 2
 TubeKit.ItemKind | value Gloves = 5
 TubeKit.ItemKind | value Magazine = 4
+TubeKit.ItemKind | value Melee = 6
+TubeKit.ItemKind | value MuzzleDevice = 7
 TubeKit.ItemKind | value Prop = 0
 TubeKit.ItemKind | value Round = 3
 TubeKit.ItemLaser | ctor ItemLaser()
@@ -722,6 +726,8 @@ TubeKit.PackageItem | property TubeKit.ItemKind Kind { get }
 TubeKit.PackageItem | property TubeKit.PackageFirearm Firearm { get }
 TubeKit.PackageItem | property TubeKit.PackageGloves Gloves { get }
 TubeKit.PackageItem | property TubeKit.PackageMagazine Magazine { get }
+TubeKit.PackageItem | property TubeKit.PackageMelee Melee { get }
+TubeKit.PackageItem | property TubeKit.PackageMuzzleDevice MuzzleDevice { get }
 TubeKit.PackageItem | property TubeKit.PackageRound Round { get }
 TubeKit.PackageItem | property TubeKit.VendoItemDefinition Vendo { get }
 TubeKit.PackageItem | property string ContentId { get }
@@ -733,6 +739,16 @@ TubeKit.PackageMagazine | property System.Collections.Generic.IReadOnlyList<stri
 TubeKit.PackageMagazine | property int? Capacity { get }
 TubeKit.PackageMagazine | property string Fit { get }
 TubeKit.PackageMagazine | sealed class
+TubeKit.PackageMelee | property System.Collections.Generic.IList<int> Blades { get }
+TubeKit.PackageMelee | property float? BluntDamage { get }
+TubeKit.PackageMelee | property string Template { get }
+TubeKit.PackageMelee | sealed class
+TubeKit.PackageMuzzleDevice | property bool? Suppressed { get }
+TubeKit.PackageMuzzleDevice | property float? FlashSuppression { get }
+TubeKit.PackageMuzzleDevice | property float? InaccuracyMOA { get }
+TubeKit.PackageMuzzleDevice | property float? SmokeSuppression { get }
+TubeKit.PackageMuzzleDevice | property string Template { get }
+TubeKit.PackageMuzzleDevice | sealed class
 TubeKit.PackageRound | property float? Velocity { get }
 TubeKit.PackageRound | property float? VelocityScale { get }
 TubeKit.PackageRound | property int? Projectiles { get }
@@ -770,6 +786,7 @@ TubeKit.SceneInfo | property string ContentId { get }
 TubeKit.SceneInfo | property string Name { get }
 TubeKit.SceneInfo | sealed class
 TubeKit.SelfTestArms | method System.Collections.Generic.IList<UnityEngine.Bounds> DrawnRounds(UnityEngine.GameObject holder)
+TubeKit.SelfTestArms | method System.Collections.Generic.IList<UnityEngine.Pose> Blades(UnityEngine.GameObject item)
 TubeKit.SelfTestArms | method System.Collections.Generic.IList<string> MuzzleDevicesFor(string gunId)
 TubeKit.SelfTestArms | method System.Collections.IEnumerator AttachToMuzzle(UnityEngine.GameObject gun, UnityEngine.GameObject device, System.Action<bool> done = null, float seconds = 5)
 TubeKit.SelfTestArms | method System.Collections.IEnumerator Chamber(UnityEngine.GameObject gun, System.Action<bool> done = null, float seconds = 5)
@@ -864,6 +881,7 @@ TubeKit.SelfTestRun | method void Stage(string name, float limitSeconds = 60)
 TubeKit.SelfTestRun | property TubeKit.SelfTestArms Arms { get }
 TubeKit.SelfTestRun | property TubeKit.SelfTestHands Hands { get }
 TubeKit.SelfTestRun | property TubeKit.TubeMod Mod { get }
+TubeKit.SelfTestRun | property bool WristDrawnByRetubed { get }
 TubeKit.SelfTestRun | property float LastPictureBrightness { get }
 TubeKit.SelfTestRun | property int Failed { get }
 TubeKit.SelfTestRun | property int Passed { get }
@@ -905,6 +923,7 @@ TubeKit.SettingsPlaces | value Sandbox = 2
 TubeKit.SettingsRow | event System.Action<TubeKit.SettingsRow> Changed
 TubeKit.SettingsRow | property BepInEx.Configuration.ConfigEntryBase Entry { get }
 TubeKit.SettingsRow | property System.Func<bool> EnabledWhen { get; set }
+TubeKit.SettingsRow | property System.Func<bool> ShownWhen { get; set }
 TubeKit.SettingsRow | property TubeKit.SettingsPage Page { get }
 TubeKit.SettingsRow | property TubeKit.SettingsPlaces AllowedIn { get; set }
 TubeKit.SettingsRow | property TubeKit.SettingsRowKind Kind { get }
@@ -1042,7 +1061,7 @@ TubeKit.TextureImportOptions | ctor TextureImportOptions()
 TubeKit.TextureImportOptions | property bool FollowTextureQuality { get; set }
 TubeKit.TextureImportOptions | property bool Readable { get; set }
 TubeKit.TextureImportOptions | sealed class
-TubeKit.TubeFeatures | field public const string NotYet = "not implemented yet in TubeKit 1.3.0"
+TubeKit.TubeFeatures | field public const string NotYet = "not implemented yet in TubeKit 1.4.0"
 TubeKit.TubeFeatures | field public static readonly TubeKit.Feature Bundles
 TubeKit.TubeFeatures | field public static readonly TubeKit.Feature Campaigns
 TubeKit.TubeFeatures | field public static readonly TubeKit.Feature Content
@@ -1078,7 +1097,7 @@ TubeKit.TubeKitInfo | field public const string BuiltForGameBuild = "v200609"
 TubeKit.TubeKitInfo | field public const string Guid = "retubed.tubekit"
 TubeKit.TubeKitInfo | field public const string MinRetubed = "0.3.0"
 TubeKit.TubeKitInfo | field public const string Name = "TubeKit"
-TubeKit.TubeKitInfo | field public const string Version = "1.3.0"
+TubeKit.TubeKitInfo | field public const string Version = "1.4.0"
 TubeKit.TubeKitInfo | static class
 TubeKit.TubeKitPlugin | ctor TubeKitPlugin()
 TubeKit.TubeKitPlugin | sealed class : BepInEx.BaseUnityPlugin

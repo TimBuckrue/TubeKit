@@ -654,6 +654,25 @@ namespace TubeKit
         }
 
         /// <summary>
+        /// A melee weapon's blades: each one's frame in the item's own frame (the cut runs from its origin along its +z), in
+        /// the order of its template sheet's blades and of an item package's <c>melee.blades[].index</c>.
+        /// </summary>
+        /// <param name="item">The melee weapon.</param>
+        /// <returns>One pose a blade, empty for brass knuckles. Null when the object is not a melee weapon or outside a self-test run (one log line says why).</returns>
+        public IList<Pose> Blades(GameObject item)
+        {
+            if (NotHere("Blades") != null) return null;
+            if (item == null) { Say("Blades", "no item was given."); return null; }
+            try
+            {
+                var list = MeleeTemplates.BladePoses(item);
+                if (list == null) Say("Blades", item.name + " is not a melee weapon.");
+                return list;
+            }
+            catch (Exception e) { Say("Blades", Broken(e) + "."); return null; }
+        }
+
+        /// <summary>
         /// The live rounds in the gun: in its chambers (a revolver's cylinder), its internal magazine, and its seated
         /// magazine. Spent cases do not count.
         /// </summary>
@@ -790,6 +809,7 @@ namespace TubeKit
                                                        : $"the game ran only {Time.time - g0:F1} s of game time in {Time.realtimeSinceStartup - r0:F0} s, and the action was still moving";
             if (gun == null) d.Problem = "the gun was destroyed during the call";
             if (d.Problem != null) Say(call, d.Problem + ".");
+            else if (d.Note != null) Say(call, d.Note + ".");
             Give(call, done, d.Problem == null);
         }
 
@@ -852,7 +872,10 @@ namespace TubeKit
         /// Works the action once, as a hand does between shots: <see cref="OpenAction"/>, then <see cref="CloseAction"/>.
         /// A bolt action and a pump gun throw the case out and feed the next round. A break action, a rolling block, and a
         /// revolver open and close again: what their opening throws out is counted, and a round goes in only with
-        /// <see cref="LoadRounds"/> between the two.
+        /// <see cref="LoadRounds"/> between the two. The SPAS-12, whose pump is locked in its semi-automatic mode, is worked
+        /// in its pump mode and put back in semi-automatic. Take its safety off with <see cref="Selector"/> before the call,
+        /// as a hand does: with the safety on, its bolt stays a tenth of the way back. Its action lock keeps the safety on
+        /// until the hammer is cocked, so read the safety after the call.
         /// </summary>
         /// <param name="gun">The gun.</param>
         /// <param name="done">Gets the report, never null.</param>

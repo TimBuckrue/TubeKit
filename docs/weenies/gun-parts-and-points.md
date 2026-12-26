@@ -55,7 +55,7 @@ Each kind of action has its own roles. Its sheet says which of them a template h
 
 | Kind | Roles |
 | --- | --- |
-| Self-loading, pump | **Frame**, **Slide** (a pump's fore-end and carrier), **Bolt**, **Barrel**, **Trigger**, **Hammer**, **Safety**, **Selector**, **Slide Stop**, **Magazine Catch**, **Charging Handle**, **Dust Cover**, **Stock**, **Recoil Spring**, **Extractor** |
+| Self-loading, pump | **Frame**, **Slide** (a pump's fore-end and carrier), **Bolt**, **Barrel**, **Trigger**, **Hammer**, **Safety**, **Selector**, **Slide Stop**, **Magazine Catch**, **Charging Handle**, **Dust Cover**, **Stock** (the part that folds, on a folding stock), **Recoil Spring**, **Extractor**, **Action Lock** (the action lock's lever), **Pump** (a pump that slides apart from the bolt, such as the SPAS-12's) |
 | Bolt action | **Frame**, **Bolt** (it slides), **Bolt Handle** (when it turns apart from the bolt), **Trigger**, **Hammer** (the cocking piece), **Safety**, **Magazine Catch**, **Stock** |
 | Break action | **Frame**, **Barrel** (the barrels on their hinge), **Latch** (the top lever), **Ejector**, **Trigger**, **Hammer** (the first hammer), **Safety**, **Stock** |
 | Rolling block | **Frame**, **Breech Block**, **Ejector**, **Trigger**, **Hammer**, **Safety**, **Stock** |
@@ -160,7 +160,7 @@ down. A change to the magazine's prefab shows once you save it.
 
 A real gun may have a control only one hand reaches, such as a safety on the left side that only a right thumb works.
 **Hands** on TubeKit Firearm sets that for each control the template has: the **Magazine Release**, **Slide Release**,
-**Slide Lock**, **Safety**, **Selector**, **Action Lock**, and a revolver's **Cylinder Release**, **Ejector**, and
+**Slide Lock**, **Carrier Release**, **Safety**, **Selector**, **Action Lock**, and a revolver's **Cylinder Release**, **Ejector**, and
 **Hammer**. Each row is one of these:
 
 - **Right hand only**: the control works while the right hand holds the gun. Held in the left hand, its button does

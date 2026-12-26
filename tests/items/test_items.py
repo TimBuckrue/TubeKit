@@ -199,6 +199,18 @@ def digest_template(it, parts):
             parts.append("muzzleMounts %s %s" % (lst(f["muzzleMounts"]), opt(f["muzzleThreadLength"])))
         if f["hands"] is not None:
             parts.append("hands " + ",".join(k + "=" + f["hands"][k] for k in itempkg.HAND_CONTROLS if k in f["hands"]))
+    m = it.get("melee")
+    if m is not None:
+        parts.append("melee %s %s %s %s %s" % (m["template"], m["hideTemplate"], m["colliders"] or "-", opt(m["bluntDamage"]), m["grip"] or "-"))
+        for bl in m["blades"]:
+            parts.append("blade %d %s %s %s %s %s" % (bl["index"], bl["node"] or "-", opt(bl["length"]), opt(bl["width"]), opt(bl["sharpness"]), bl["colliders"] or "-"))
+    md = it.get("muzzleDevice")
+    if md is not None:
+        parts.append("muzzleDevice %s %s %s %s %s %s %s" % (md["template"], md["hideTemplate"], md["colliders"] or "-",
+                                                         "-" if md["suppressed"] is None else b(md["suppressed"]), opt(md["flashSuppression"]),
+                                                         opt(md["smokeSuppression"]), opt(md["inaccuracyMOA"])))
+        for k in sorted(md["points"]):
+            parts.append("dpoint %s %s" % (k, md["points"][k]))
 
 
 def digest_definitions(doc):
@@ -598,16 +610,49 @@ class PythonValidator(unittest.TestCase):
             for k in ("$id", "title", "description"):
                 s.pop(k)
         self.assertEqual(s9, s8c)
+        # format 10's schema is format 9's with the kind melee, nothing else
+        s10 = json.loads(json.dumps(self.schema(10)))
+        c10 = json.loads(json.dumps(s10))
+        c10["$defs"]["firearm"]["properties"]["points"]["properties"].pop(itempkg.WELL_ENTRY_POINT)
+        self.check_format2_choices(c10, itempkg.DEFINITION_KINDS, gloves=True, melee=True, muzzle=True)
+        dev = s10["$defs"].pop("muzzleDevice")
+        self.assertEqual(dev["required"], ["template"])
+        self.assertEqual(list(dev["properties"]), ["template", "hideTemplate", "colliders", "points", "suppressed", "flashSuppression", "smokeSuppression", "inaccuracyMOA"])
+        self.assertEqual(s10["$defs"]["item"]["allOf"].pop()["then"]["required"], ["nodes", "muzzleDevice"])
+        mel = s10["$defs"].pop("melee")
+        self.assertEqual(mel["required"], ["template"])
+        self.assertEqual(mel["properties"]["hideTemplate"]["anyOf"][0]["enum"], itempkg.MELEE_HIDES)
+        self.assertEqual([x for x in mel["properties"]["colliders"]["enum"] if x], itempkg.COLLIDER_SOURCES)
+        self.assertEqual(list(mel["properties"]["points"]["properties"]), ["grip"])
+        blade = s10["$defs"].pop("blade")
+        self.assertEqual((blade["required"], list(blade["properties"])), (["index"], ["index", "node", "length", "width", "sharpness", "colliders"]))
+        cond = s10["$defs"]["item"]["allOf"].pop()
+        self.assertEqual(cond["then"]["required"], ["nodes", "melee"])
+        kd = s10["$defs"]["item"]["properties"]["kind"].pop("description")
+        self.assertIn("melee", kd)
+        self.assertIn("muzzleDevice", kd)
+        s9c = json.loads(json.dumps(self.schema(9)))
+        s9c["$defs"]["item"]["properties"]["kind"].pop("description")
+        # TubeKit 1.4.0's extra fore grips are named points of version 10's points, told in its description
+        self.assertIn("foreGrip2", s10["$defs"]["firearm"]["properties"]["points"].pop("description"))
+        s9c["$defs"]["firearm"]["properties"]["points"].pop("description")
+        for s in (s9c, s10):
+            for k in ("$id", "title", "description"):
+                s.pop(k)
+        self.assertEqual(s10, s9c)
 
-    def check_format2_choices(self, s, definition_kinds=("caliber", "magazineFit"), gloves=False):
-        """format 2's kinds made from a template share one condition. Format 7's glove has its own (its nodes are optional)"""
+    def check_format2_choices(self, s, definition_kinds=("caliber", "magazineFit"), gloves=False, melee=False, muzzle=False):
+        """format 2's kinds made from a template share one condition. Format 7's glove has its own (its nodes are optional),
+        and so has format 10's melee weapon"""
         d = s["$defs"]
         self.check_format1_choices(s)
         conds = d["item"]["allOf"]
-        format2 = [k for k in itempkg.TEMPLATE_KINDS if k != itempkg.GLOVES_KIND]
+        format2 = [k for k in itempkg.TEMPLATE_KINDS if k not in (itempkg.GLOVES_KIND, itempkg.MELEE_KIND, itempkg.MUZZLE_DEVICE_KIND)]
         self.assertEqual(conds[0]["if"]["properties"]["kind"]["enum"], [k for k in itempkg.KINDS if k not in itempkg.TEMPLATE_KINDS])
         self.assertEqual(conds[1]["if"]["properties"]["kind"]["enum"], format2)
-        self.assertEqual([c["if"]["properties"]["kind"]["const"] for c in conds[2:]], itempkg.TEMPLATE_KINDS if gloves else format2)
+        self.assertEqual([c["if"]["properties"]["kind"]["const"] for c in conds[2:]],
+                         format2 + ([itempkg.GLOVES_KIND] if gloves else []) + ([itempkg.MELEE_KIND] if melee else [])
+                         + ([itempkg.MUZZLE_DEVICE_KIND] if muzzle else []))
         self.assertEqual(d["definition"]["properties"]["kind"]["enum"], list(definition_kinds))
         self.assertEqual(d["part"]["properties"]["role"]["examples"], itempkg.PART_ROLES)
         self.assertEqual(list(d["firearm"]["properties"]["points"]["properties"]), itempkg.POINT_NAMES)

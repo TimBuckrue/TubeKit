@@ -37,6 +37,21 @@ namespace TubeKit
         /// both hands, worn from the wrist menu's glove slots. Item package format 7. Needs <see cref="ItemFeatures.Gloves"/>.
         /// </summary>
         Gloves,
+
+        /// <summary>
+        /// A melee weapon made from a game melee item, its template: a knife, a club, a tool, or brass knuckles that keeps
+        /// the template's swing, cut, stab, throw, and sounds, drawn with the package's model, its blades where the package
+        /// puts them. Item package format 10. Needs <see cref="ItemFeatures.Melee"/>.
+        /// </summary>
+        Melee,
+
+        /// <summary>
+        /// A muzzle device made from a game muzzle device, its template: a flash hider, a brake, a suppressor, or a rail
+        /// adapter that threads on and suppresses as the template does, drawn with the package's model, its muzzle and
+        /// rails where the package puts them, with rails of its own. Item package format 10. Needs
+        /// <see cref="ItemFeatures.MuzzleDevices"/>.
+        /// </summary>
+        MuzzleDevice,
     }
 
     /// <summary>How a material blends with what is behind it.</summary>
@@ -168,10 +183,18 @@ namespace TubeKit
         /// <summary>What the package says of a glove, as it was read. Null for an item of another kind.</summary>
         public PackageGloves Gloves => Data != null && Data.Gloves != null ? gloves ?? (gloves = new PackageGloves(Data.Gloves)) : null;
 
+        /// <summary>What the package says of a melee weapon, as it was read. Null for an item of another kind.</summary>
+        public PackageMelee Melee => Data != null && Data.Melee != null ? melee ?? (melee = new PackageMelee(Data.Melee)) : null;
+
+        /// <summary>What the package says of a muzzle device, as it was read. Null for an item of another kind.</summary>
+        public PackageMuzzleDevice MuzzleDevice => Data != null && Data.MuzzleDevice != null ? device ?? (device = new PackageMuzzleDevice(Data.MuzzleDevice)) : null;
+
         PackageRound round;
         PackageMagazine magazine;
         PackageFirearm firearm;
         PackageGloves gloves;
+        PackageMelee melee;
+        PackageMuzzleDevice device;
 
         internal PackageState Package;
         internal PkgItem Data;
@@ -320,8 +343,62 @@ namespace TubeKit
     }
 
     /// <summary>
+    /// A melee weapon as its package gives it (docs\ITEM_PACKAGE.md, "A melee weapon"). A value the package leaves out is
+    /// null: the template's holds. Read only.
+    /// </summary>
+    public sealed class PackageMelee
+    {
+        internal PackageMelee(PkgMelee m)
+        {
+            Template = m.Template;
+            BluntDamage = m.BluntDamage;
+            Blades = m.Blades.ConvertAll(b => b.Index).AsReadOnly();
+        }
+
+        /// <summary>The game melee item it is made from, as the package names it, such as "KitchenKnife".</summary>
+        public string Template { get; }
+
+        /// <summary>The blunt damage multiplier, or null.</summary>
+        public float? BluntDamage { get; }
+
+        /// <summary>The indexes of the template's blades the package changes, in its order.</summary>
+        public IList<int> Blades { get; }
+    }
+
+    /// <summary>
+    /// A muzzle device as its package gives it (docs\ITEM_PACKAGE.md, "A muzzle device"). A value the package leaves out
+    /// is null: the template's holds. Read only.
+    /// </summary>
+    public sealed class PackageMuzzleDevice
+    {
+        internal PackageMuzzleDevice(PkgMuzzleDevice m)
+        {
+            Template = m.Template;
+            Suppressed = m.Suppressed;
+            FlashSuppression = m.FlashSuppression;
+            SmokeSuppression = m.SmokeSuppression;
+            InaccuracyMOA = m.InaccuracyMOA;
+        }
+
+        /// <summary>The game muzzle device it is made from, as the package names it, such as "MuzzleDevice_A2FlashHider".</summary>
+        public string Template { get; }
+
+        /// <summary>Whether it is a suppressor, or null.</summary>
+        public bool? Suppressed { get; }
+
+        /// <summary>How much of the flash it takes away, from 0 to 1, or null.</summary>
+        public float? FlashSuppression { get; }
+
+        /// <summary>How much of the smoke it takes away, from 0 to 1, or null.</summary>
+        public float? SmokeSuppression { get; }
+
+        /// <summary>The inaccuracy it adds, in MOA, or null.</summary>
+        public float? InaccuracyMOA { get; }
+    }
+
+    /// <summary>
     /// A skin on the game's own items as its package gives it (docs\ITEM_PACKAGE.md, "Skins"). Every copy of each item it
-    /// names draws with it, unless the player chose another on the Skins page in ConfiguR.
+    /// names draws with it, unless the player chose another on the Skins page of the wrist menu.
     /// </summary>
     public sealed class PackageSkin
     {

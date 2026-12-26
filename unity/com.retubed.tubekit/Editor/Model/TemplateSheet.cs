@@ -134,6 +134,41 @@ namespace TubeKit.Unity.Editor
         internal double? PressurePsi, RecoilMultiplier, DamageMultiplier, DragMultiplier;
     }
 
+    /// <summary>A muzzle device's thread, mounts, and suppression (format 10).</summary>
+    internal sealed class TemplateSheetMuzzleDevice
+    {
+        internal readonly List<string> MountTypes = new List<string>(), Mounts = new List<string>();
+        internal double? Bore;
+        internal bool Suppressed;
+    }
+
+    /// <summary>A melee weapon's blades, grab points, and blunt parts (format 10).</summary>
+    internal sealed class TemplateSheetMelee
+    {
+        internal readonly List<TemplateSheetBlade> Blades = new List<TemplateSheetBlade>();
+        internal readonly List<string> GrabPoints = new List<string>();
+        internal bool GripOnRoot;
+        internal readonly List<List<string>> Blunts = new List<List<string>>();
+
+        /// <summary>The blade of an index, or null.</summary>
+        internal TemplateSheetBlade Blade(int index)
+        {
+            foreach (var b in Blades) if (b.Index == index) return b;
+            return null;
+        }
+    }
+
+    /// <summary>One of a melee weapon's blades: its object, its frame in the root's frame, its sizes, and its colliders.</summary>
+    internal sealed class TemplateSheetBlade
+    {
+        internal int Index;
+        internal string Path;
+        internal float[] Pos, Rot;
+        internal double? Length, Width, Sharpness;
+        internal bool Point;
+        internal readonly List<string> Colliders = new List<string>();
+    }
+
     /// <summary>A sound set of the game's that a gun or magazine template names, and its sounds by field.</summary>
     internal sealed class TemplateSheetSound
     {
@@ -159,6 +194,8 @@ namespace TubeKit.Unity.Editor
         internal TemplateSheetFirearm Firearm;
         internal TemplateSheetMagazine Magazine;
         internal TemplateSheetRound Round;
+        internal TemplateSheetMelee Melee;
+        internal TemplateSheetMuzzleDevice MuzzleDevice;
         /// <summary>A gun's or magazine's sound sets. Empty in a sheet of an older TubeKit.</summary>
         internal readonly List<TemplateSheetSound> Sounds = new List<TemplateSheetSound>();
         internal readonly List<string> Problems = new List<string>();
@@ -207,7 +244,7 @@ namespace TubeKit.Unity.Editor
             internal Fail(string path, string what) : base(path + ": " + what + ".") { Path = path; }
         }
 
-        static readonly string[] Kinds = { "firearm", "magazine", "round" };
+        static readonly string[] Kinds = { "firearm", "magazine", "round", "melee", "muzzleDevice" };
         /// <summary>Which hand may work a control, as the item package's firearm.hands names it.</summary>
         static readonly string[] HandChoices = { "both", "left", "right", "none" };
         static readonly string[] Shapes = { "box", "sphere", "capsule", "mesh" };
@@ -371,7 +408,7 @@ namespace TubeKit.Unity.Editor
                 if (k == "id") s.Id = v.String; else s.ContentId = v.String;
             }
             var kind = top.Get("kind");
-            if (kind == null || kind.Kind != JKind.String || Array.IndexOf(Kinds, kind.String) < 0) throw new Fail("kind", "must be firearm, magazine, or round");
+            if (kind == null || kind.Kind != JKind.String || Array.IndexOf(Kinds, kind.String) < 0) throw new Fail("kind", "must be firearm, magazine, round, melee, or muzzleDevice");
             s.Kind = kind.String;
             var name = top.Get("name");
             if (!Missing(name) && name.Kind != JKind.String) throw new Fail("name", "must be text");
@@ -418,6 +455,12 @@ namespace TubeKit.Unity.Editor
             {
                 case "firearm": s.Firearm = Firearm(sec, paths); break;
                 case "magazine": s.Magazine = Magazine(sec, paths); break;
+                case "melee": s.Melee = Melee(sec, paths); break;
+                case "muzzleDevice":
+                    s.MuzzleDevice = new TemplateSheetMuzzleDevice { Bore = NumOrNull(sec, "bore", "muzzleDevice.bore"), Suppressed = Bool(sec, "suppressed", "muzzleDevice.suppressed", false) };
+                    Texts(sec, "mountTypes", "muzzleDevice.mountTypes", s.MuzzleDevice.MountTypes);
+                    Texts(sec, "mounts", "muzzleDevice.mounts", s.MuzzleDevice.Mounts);
+                    break;
                 default: s.Round = Round(sec, paths); break;
             }
             Sounds(top, paths, s.Sounds);
@@ -714,6 +757,59 @@ namespace TubeKit.Unity.Editor
             c.Dummies = Count(v, "dummies", p + ".dummies", 0);
             c.DummyStart = Count(v, "dummyStart", p + ".dummyStart", 0);
             return c;
+        }
+
+        static TemplateSheetMelee Melee(JValue s, HashSet<string> paths)
+        {
+            var m = new TemplateSheetMelee();
+            var bl = s.Get("blades");
+            if (!Missing(bl))
+            {
+                if (bl.Kind != JKind.Array) throw new Fail("melee.blades", "must be a list of blades");
+                for (int i = 0; i < bl.Items.Count; i++)
+                {
+                    string p = "melee.blades[" + i + "]";
+                    var b = bl.Items[i];
+                    if (b.Kind != JKind.Object) throw new Fail(p, "must be an object");
+                    var n = b.Get("index");
+                    if (!IsWhole(n) || n.Number < 0) throw new Fail(p + ".index", "must be a whole number, 0 or more");
+                    var sb = new TemplateSheetBlade
+                    {
+                        Index = (int)n.Number,
+                        Path = PathOrNull(b, "path", p + ".path", paths),
+                        Pos = Vec(b, "pos", p + ".pos", 3, null),
+                        Rot = Rot(b, "rot", p + ".rot"),
+                        Length = NumOrNull(b, "length", p + ".length"),
+                        Width = NumOrNull(b, "width", p + ".width"),
+                        Sharpness = NumOrNull(b, "sharpness", p + ".sharpness"),
+                        Point = Bool(b, "point", p + ".point", false),
+                    };
+                    PathList(b, "colliders", p + ".colliders", paths, sb.Colliders);
+                    m.Blades.Add(sb);
+                }
+            }
+            PathList(s, "grabPoints", "melee.grabPoints", paths, m.GrabPoints);
+            m.GripOnRoot = Bool(s, "gripOnRoot", "melee.gripOnRoot", false);
+            var bu = s.Get("blunts");
+            if (!Missing(bu))
+            {
+                if (bu.Kind != JKind.Array) throw new Fail("melee.blunts", "must be a list of lists of object paths");
+                for (int i = 0; i < bu.Items.Count; i++)
+                {
+                    var list = new List<string>();
+                    PathListOf(bu.Items[i], "melee.blunts[" + i + "]", paths, list);
+                    m.Blunts.Add(list);
+                }
+            }
+            return m;
+        }
+
+        static void PathListOf(JValue v, string path, HashSet<string> paths, List<string> into)
+        {
+            if (Missing(v)) return;
+            if (v.Kind != JKind.Array) throw new Fail(path, "must be a list of object paths");
+            foreach (var x in v.Items) if (x.Kind != JKind.String || !paths.Contains(x.String)) throw new Fail(path, "must be a list of object paths");
+            foreach (var x in v.Items) into.Add(x.String);
         }
 
         static TemplateSheetRound Round(JValue s, HashSet<string> paths)

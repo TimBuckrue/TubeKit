@@ -68,7 +68,7 @@ Different:
 | An enum editor for new calibers and magazine types | The profile's **Definitions**: a caliber or a magazine fit of the mod's own, copied from one of the game's. Items name it as `own:<ID>`. |
 | `FVRFireArm` and its subclass, `ClosedBoltWeapon` or `Handgun` | A **TubeKit Firearm** on the root, with a game gun as its **Template**. The game gun's action, fire control, and feed run as they are. |
 | The gun's moving parts, its slide and bolt transforms, and their points | A **TubeKit Part** on each part of yours that moves, with the **Role** of the template's part it moves with |
-| `MuzzlePos`, the round's spawn point, the grip transforms | A **TubeKit Point** with Role Muzzle, Action, Main Grip, Fore Grip, Stock, or Rail |
+| `MuzzlePos`, the round's spawn point, the grip transforms | A **TubeKit Point** with Role Muzzle, Action, Main Grip, Fore Grip, Stock, or Rail. More than one foregrip: a Fore Grip point each, Hold 1 for the first and 2 and on for the others |
 | `FVRFireArmMagazine` | A **TubeKit Magazine** with a game magazine as its **Template**: your look, **Capacity**, and stack, on its fit |
 | `FVRFireArmRound` | A **TubeKit Round** with a game round as its **Template**: your look and its numbers, such as **Velocity Scale** |
 | `FVRFireArmMagazineReloadTrigger`, the chamber, the ejection | No counterpart needed. The template's well, chamber, and ejection work as they are. |
@@ -192,7 +192,8 @@ ports and when.
 
 - Lever actions, falling blocks, and trapdoor rifles.
 - Sounds of your own on a gun's events.
-- Muzzle devices and suppressors of your own, stocks, and bipods.
+- Stocks and bipods. A muzzle device or suppressor of your own is made on a game muzzle device: see
+  [Muzzle devices](UNITY.md#muzzle-devices).
 - Mount types of your own.
 - Maps and Take and Hold content.
 - Code compiled inside Unity, and script libraries. Your own code is C# built by TubeKit's tools, see

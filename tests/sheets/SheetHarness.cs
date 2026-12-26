@@ -87,6 +87,18 @@ static class SheetHarness
             var r = s.Round;
             d.Add($"round {T(r.Caliber)} {T(r.Projectile)} {L(r.Live)} {L(r.Spent)} {Box(r.LiveBox)} {Box(r.SpentBox)} {D(r.PressurePsi)} {D(r.RecoilMultiplier)} {D(r.DamageMultiplier)} {D(r.DragMultiplier)}");
         }
+        if (s.Melee != null)
+        {
+            var m = s.Melee;
+            d.Add($"melee {L(m.GrabPoints)} {B(m.GripOnRoot)} " + string.Join(" ", m.Blunts.Select(L)));
+            foreach (var x in m.Blades)
+                d.Add($"blade {x.Index} {T(x.Path)} {V(x.Pos)} {V(x.Rot)} {D(x.Length)} {D(x.Width)} {D(x.Sharpness)} {B(x.Point)} {L(x.Colliders)}");
+        }
+        if (s.MuzzleDevice != null)
+        {
+            var md = s.MuzzleDevice;
+            d.Add($"muzzleDevice {L(md.MountTypes)} {D(md.Bore)} {L(md.Mounts)} {B(md.Suppressed)}");
+        }
         foreach (var x in s.Sounds)
             d.Add($"sound {x.Path}|{x.Component}|{x.Field}|{x.Kind}|{x.Profile} " + string.Join(" ", x.Events.Select(kv => kv.Key + "=" + kv.Value)));
         foreach (var p in s.Problems) d.Add("problem " + p);
@@ -196,11 +208,41 @@ static class SheetHarness
         round.Round.Live.Add("Live");
         files.Add(Put(folder, round));
 
+        var knife = new TemplateSheetFile(null, null, null, null)
+        { Id = "WrittenKnife", ContentId = "extref://footlong.base/WrittenKnife", Kind = "melee", Name = "Knife", Written = "2026-12-25T00:00:00Z" };
+        knife.Objects.Add(new SheetObject { Name = "WrittenKnife", Path = "", Parent = null });
+        foreach (var name in new[] { "Handle", "Edge", "blade", "grabPt" })
+            knife.Objects.Add(new SheetObject { Name = name, Path = name, Parent = "" });
+        knife.Value("mass", 0.2);
+        knife.Value("melee.bluntDamage", 1);
+        knife.Melee = new SheetMelee { GripOnRoot = false };
+        var sb = new SheetBlade { Index = 0, At = new SheetPoint { Path = "blade", Pos = new[] { 0f, 0f, 0.03f } }, Length = 0.14, Point = true };
+        sb.Colliders.Add("Edge");
+        knife.Melee.Blades.Add(sb);
+        knife.Melee.GrabPoints.Add("grabPt");
+        knife.Melee.Blunts.Add(new List<string> { "Handle" });
+        knife.Melee.Blunts.Add(new List<string>());
+        files.Add(Put(folder, knife));
+
+        var hider = new TemplateSheetFile(null, null, null, null)
+        { Id = "WrittenHider", ContentId = "extref://footlong.base/WrittenHider", Kind = "muzzleDevice", Name = "Hider", Written = "2026-12-25T00:00:00Z" };
+        hider.Objects.Add(new SheetObject { Name = "WrittenHider", Path = "", Parent = null });
+        hider.Objects.Add(new SheetObject { Name = "_Muzzle", Path = "_Muzzle", Parent = "" });
+        hider.Objects.Add(new SheetObject { Name = "_QDMount", Path = "_QDMount", Parent = "" });
+        hider.Point("muzzle", new SheetPoint { Path = "_Muzzle", Pos = new[] { 0f, 0f, 0.025f }, Bindable = true });
+        hider.Value("muzzleDevice.flashSuppression", 0.7);
+        hider.MuzzleDevice = new SheetMuzzleDevice { Suppressed = true };
+        hider.MuzzleDevice.MountTypes.Add("extref://footlong.base/MountType_SampleThread");
+        hider.MuzzleDevice.Mounts.Add("_QDMount");
+        files.Add(Put(folder, hider));
+
         var run = new TemplateSheetRun("1.0.0", "0.2.15", "v000000", "6000.3.3f1");
-        run.Asked.AddRange(new[] { "WrittenGun", "WrittenMag", "WrittenRound", "Nope" });
+        run.Asked.AddRange(new[] { "WrittenGun", "WrittenMag", "WrittenRound", "WrittenKnife", "WrittenHider", "Nope" });
         run.Sheet("WrittenGun", "firearm", "WrittenGun.template.json");
         run.Sheet("WrittenMag", "magazine", "WrittenMag.template.json");
         run.Sheet("WrittenRound", "round", "WrittenRound.template.json");
+        run.Sheet("WrittenKnife", "melee", "WrittenKnife.template.json");
+        run.Sheet("WrittenHider", "muzzleDevice", "WrittenHider.template.json");
         run.Problem("Nope", "the game has no item Nope. Name a game item's ID as the template");
         run.Write(Path.Combine(folder, TemplateSheetRun.FileName));
 

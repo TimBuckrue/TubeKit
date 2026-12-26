@@ -1,11 +1,11 @@
 <!-- kind: tutorial -->
 # Your first code mod
 
-A switch on a page of the game's ConfiguR app, from an empty folder to the game.
+A switch on the wrist menu's RETUBED tab, from an empty folder to the game.
 
 ## What you will make
 
-A mod, **My Mod** by `yourname`, written in C#. It adds a page to ConfiguR, the VendO's settings app, with a switch
+A mod, **My Mod** by `yourname`, written in C#. It adds a page to the wrist menu's **RETUBED** tab, with a switch
 and a slider. You make the project with TubeKit's tools, build it with one double-click, see the page in the game,
 change it, and test it on the desktop without a headset. Every code page after this one adds to this mod.
 
@@ -92,22 +92,22 @@ change it, and test it on the desktop without a headset. Every code page after t
 
 7. In RETUBED, press **Play**, put on your headset, and wait for the Hub.
 
-8. In the Hub, open the sandbox panel and pick **Indoor Range**.
+8. Turn the inside of your wrist toward your face, as for the game's own wrist menu.
 
-   The Indoor Range loads. Every VendO's ConfiguR has the mods' pages. The Indoor Range's VendO is one you can always
-   use.
+   The wrist menu opens, with the game's tabs and one more, **RETUBED**.
 
-9. Go to the VendO and press **CONFIGUR** on its first page.
+9. Press **RETUBED**.
 
-   ConfiguR opens, with a list of tabs on the left: the game's tabs, then RETUBED's, such as **RETUBED Graphics**.
+   Its list shows every mod's page, five to a screen, with **Previous** and **Next** when there are more.
 
-10. Scroll the list of tabs to its end and press **My Mod**, the last tab.
+10. Press **My Mod**.
 
-    The page shows one row, **Enabled**, with **Off** and **On**, and **On** chosen.
+    The page shows one row, **Enabled**, at **On**. **Back** returns to the list.
 
-11. Press **Off**.
+11. Press the primary button of the hand that has the menu, so the menu stays in place, and drag **Enabled** to
+    **Off**.
 
-    **Off** is chosen. The setting is saved at once, in `C:\RETUBED\recompdata\mods\BepInEx\config\yourname.mymod.cfg`.
+    **Enabled** shows **Off**. The setting is saved at once, in `C:\RETUBED\recompdata\mods\BepInEx\config\yourname.mymod.cfg`.
 
 12. Close the game. Open `C:\RETUBED\recompdata\mods\BepInEx\LogOutput.log` with Notepad and search for `My Mod`.
 
@@ -145,7 +145,7 @@ change it, and test it on the desktop without a headset. Every code page after t
                 // first: TubeKit knows the mod from here on (its log, its folders, its settings, its self-test)
                 Mod = TubeMod.Register(this);
 
-                // two settings, saved in BepInEx\config\<GUID>.cfg, and a page for them in the game's ConfiguR app
+                // two settings, saved in BepInEx\config\<GUID>.cfg, and a page for them on the wrist menu's RETUBED tab
                 Enabled = Config.Bind("General", "Enabled", true, "Turns the mod's feature on or off.");
                 Speed = Config.Bind("General", "Speed", 1f, new ConfigDescription("How fast the feature runs.",
                     new AcceptableValueRange<float>(0.5f, 2f)));
@@ -167,14 +167,14 @@ change it, and test it on the desktop without a headset. Every code page after t
     What is new: a second setting, `Speed`, from 0.5 to 2, and a slider for it on the same page, in steps of 0.1,
     shown as a percent. `var page` keeps the page, so both rows go on it.
 
-14. Close the game and double-click `build.cmd` again. Then press **Play**, go to the Indoor Range's VendO, and open
-    **My Mod** in ConfiguR again.
+14. Close the game and double-click `build.cmd` again. Then press **Play**, turn your wrist, and open **RETUBED**,
+    then **My Mod** again.
 
-    ![ConfiguR on the tab My Mod, with the tab marked 1, the Enabled switch marked 2, and the Speed slider marked 3](img/code-settings-page-configur.jpg)
+    ![The wrist menu's RETUBED tab showing My Mod's page: Enabled at On and Speed at 100 percent, with Back under them](img/code-wrist-menu-page.jpg)
 
-    The tab **My Mod** (1 in the picture) shows two rows: **Enabled** (2 in the picture) and **Speed** (3 in the
-    picture), with the slider at `100 %`. On your PC **Enabled** shows **Off**, as you left it in step 11: a setting
-    keeps its value from one start to the next. The picture was taken with it on.
+    The page shows two rows, **Enabled** and **Speed**, with **Speed** at `100 %`. On your PC **Enabled** shows
+    **Off**, as you left it in step 11: a setting keeps its value from one start to the next. The picture was taken
+    with it on.
 
 ### Test it without a headset
 
@@ -192,7 +192,7 @@ change it, and test it on the desktop without a headset. Every code page after t
 
 ## Check it worked
 
-- ConfiguR has the tab **My Mod** after RETUBED's tabs, with **Enabled** and **Speed**.
+- The wrist menu's **RETUBED** tab lists **My Mod**, with **Enabled** and **Speed** on its page.
 - `LogOutput.log` has the line `My Mod 1.0.0 is ready.` with the value of **Enabled**.
 - `test.cmd` ends with `PASS`.
 
@@ -204,11 +204,13 @@ change it, and test it on the desktop without a headset. Every code page after t
 | `build.cmd` says `TubeKit's tools were not found.` | Install TubeKit on RETUBED's Mods page, as [Turn mods on and install TubeKit](start-install-tubekit.md) shows. |
 | `build.cmd` says `The game from C:\RETUBED is running` | Close the game, then double-click `build.cmd` again. |
 | An error such as `src\MyMod.cs(24,17): error CS1002: ; expected` | The file has a typing mistake at that line and column. Copy the file from step 13 again, all of it. |
-| ConfiguR has no tab **My Mod** | Look in `LogOutput.log` for `My Mod`. A line `Could not load [My Mod 1.0.0] because it has missing dependencies` means TubeKit is not installed, or is older than `tubekit` in `tubekit.json`. |
+| The **RETUBED** tab has no **My Mod** | Look in `LogOutput.log` for `My Mod`. A line `Could not load [My Mod 1.0.0] because it has missing dependencies` means TubeKit is not installed, or is older than `tubekit` in `tubekit.json`. |
 
 ## Next
 
 - [The code project, file by file](code-project.md): what each file of `C:\MyMod` is for.
-- [A settings page](code-settings-page.md): every kind of row ConfiguR can show.
+- [Settings on the wrist menu](code-wrist-menu.md): every kind of row, a row that hides, a row locked in runs, and a
+  button of your own.
+- [A page in ConfiguR too](code-settings-page.md): the same page as a tab of the VendO's ConfiguR app.
 - [A self-test in code](test-self-test.md): checks of your own, run on the desktop.
 - [The recipes](../recipes/README.md): one task each, as a complete mod file, for every detail.

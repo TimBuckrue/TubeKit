@@ -1,0 +1,47 @@
+{
+  "format": "tubekit.items",
+  "version": 10,
+  "minReader": 1,
+  "producer": "written by hand",
+  "source": "TubeKit's test mod, format 10's muzzle devices: a longer A2 flash hider with its muzzle moved and a rail of its own, a suppressor with its values set, and a rail adapter whose top rail is moved up. Unity's built-in shapes only",
+  "materials": [
+    { "id": "Steel", "color": [0.2, 0.2, 0.22], "roughness": 0.4, "metal": 1 },
+    { "id": "Orange", "color": [0.95, 0.45, 0.1], "roughness": 0.6 }
+  ],
+  "items": [
+    {
+      "id": "TestHider",
+      "kind": "muzzleDevice",
+      "name": "Test flash hider",
+      "nodes": [
+        { "name": "Body", "primitive": "cylinder", "materials": ["Steel"], "pos": [0, 0, 0.03], "rot": [0.7071068, 0, 0, 0.7071068], "scale": [0.022, 0.03, 0.022] },
+        { "name": "Muzzle", "pos": [0, 0, 0.06] },
+        { "name": "TopRail", "pos": [0, 0.012, 0.03], "mount": { "length": 0.03 } }
+      ],
+      "muzzleDevice": { "template": "MuzzleDevice_A2FlashHider", "points": { "muzzle": "Muzzle" }, "flashSuppression": 0.9 },
+      "vendo": { "description": "A longer A2 flash hider with a short rail on top. For TubeKit's tests." }
+    },
+    {
+      "id": "TestCan",
+      "kind": "muzzleDevice",
+      "name": "Test suppressor",
+      "nodes": [
+        { "name": "Tube", "primitive": "cylinder", "materials": ["Orange"], "pos": [0, 0, 0.108], "rot": [0.7071068, 0, 0, 0.7071068], "scale": [0.025, 0.108, 0.025] }
+      ],
+      "muzzleDevice": { "template": "Suppressor_Magma45", "suppressed": true, "smokeSuppression": 0.5, "inaccuracyMOA": 0.3 },
+      "vendo": { "description": "The Magma 45 with its values set. For TubeKit's tests." }
+    },
+    {
+      "id": "TestAdapter",
+      "kind": "muzzleDevice",
+      "name": "Test rail adapter",
+      "nodes": [
+        { "name": "Body", "primitive": "cube", "materials": ["Steel"], "pos": [0, 0.004, 0.055], "scale": [0.03, 0.038, 0.11] },
+        { "name": "Top", "pos": [0, 0.03, 0.0583] },
+        { "name": "Side", "pos": [0.016, 0.004, 0.055], "rot": [0, 0, -0.7071068, 0.7071068], "mount": { "length": 0.04 } }
+      ],
+      "muzzleDevice": { "template": "MuzzleDevice_RailAdapter_TopNormal", "points": { "rail:_RailTop": "Top" } },
+      "vendo": { "description": "The top rail adapter with its rail moved up and a rail of its own on the side. For TubeKit's tests." }
+    }
+  ]
+}

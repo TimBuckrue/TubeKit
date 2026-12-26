@@ -7,7 +7,7 @@ Every public type and member of TubeKit, with its signature and doc comment. One
 | Module | What it covers |
 | --- | --- |
 | [Core](core.md) | The mod's identity, log, folders, lifecycle events, features, and patch helpers. |
-| [Settings](settings.md) | Pages and rows in the game's ConfiguR app, bound to BepInEx config entries. |
+| [Settings](settings.md) | Settings pages and rows on the wrist menu and in the ConfiguR app, bound to BepInEx config entries. |
 | [Wrist menu](wristmenu.md) | The RETUBED tab on the wrist menu: the mods' settings pages and buttons, mid-run. |
 | [Vendo](vendo.md) | Items, folders, and pictures in the VendO. |
 | [Levels](levels.md) | Sandbox levels in the Hub's panel, built at run time on a game scene. |
@@ -62,7 +62,7 @@ Every public type and member of TubeKit, with its signature and doc comment. One
 | [`ImportFormats.TextureHeader`](import.md#importformatstextureheader) | Import | A texture file's header. |
 | [`ItemButton`](items.md#itembutton) | Items | The buttons a held item can read. |
 | [`ItemCollider`](items.md#itemcollider) | Items | One collider of an item, in the space of the item or of the node it is on. |
-| [`ItemFeatures`](items.md#itemfeatures) | Items | The Items module's features for the kinds made from a game item as a template, rounds, magazines, guns, and gloves, for skins on the game's items, and for hand shapes. Each is available when this game build has everything it needs, and unavailable with the reason otherwise. A package item of an unavailable kind is not built and not listed, with one line in the mod's log. |
+| [`ItemFeatures`](items.md#itemfeatures) | Items | The Items module's features for the kinds made from a game item as a template, rounds, magazines, guns, gloves, melee weapons, and muzzle devices, for skins on the game's items, and for hand shapes. Each is available when this game build has everything it needs, and unavailable with the reason otherwise. A package item of an unavailable kind is not built and not listed, with one line in the mod's log. |
 | [`ItemKind`](items.md#itemkind) | Items | What an item of an item package is. More kinds come in later format versions. |
 | [`ItemLaser`](items.md#itemlaser) | Items | A laser on a node of an item, the game's own: its beam leaves the node's origin along the node's z axis, a dot sits where it meets the world, and the hand that holds the item by its first grab point switches it with the game's laser button (B or Y), as the game's lasers. The beam's look, its dot, its reach, what it stops on, and its switch sounds are copied from a game laser. In pockets, quick belt slots, and storage grids it does what the game's lasers do. The item needs a grab point: without one the laser is left out with a warning. |
 | [`ItemLight`](items.md#itemlight) | Items | A light on a node of an item: the game's own lights (Unity's, in the game's pipeline). |
@@ -102,7 +102,7 @@ Every public type and member of TubeKit, with its signature and doc comment. One
 | [`ModOptions`](core.md#modoptions) | Core | Choices a mod makes once, when it registers with [`TubeMod.Register`](core.md#tubemodregister). All are optional. |
 | [`ModPaths`](core.md#modpaths) | Core | A mod's folders. None is created until the mod asks with [`ModPaths.EnsureCacheFolder`](core.md#modpathsensurecachefolder) or [`ModPaths.EnsureDataFolder`](core.md#modpathsensuredatafolder). |
 | [`ModSelfTest`](testing.md#modselftest) | Testing | A mod's desktop self-test: suites of checks that run in the game without a headset, started from the command line or by TubeKit's test runner. Reach it as `mod.SelfTest`. |
-| [`ModSettings`](settings.md#modsettings) | Settings | A mod's pages in the game's ConfiguR app, the VendO's settings app. Reach it as `mod.Settings`. |
+| [`ModSettings`](settings.md#modsettings) | Settings | A mod's settings pages: on the wrist menu's RETUBED tab, and as tabs of the VendO's ConfiguR app for a page that asks ([`SettingsPageOptions.OnConfiguR`](settings.md#settingspageoptionsonconfigur)). Reach it as `mod.Settings`. |
 | [`ModSounds`](sounds.md#modsounds) | Sounds | The game's sounds replaced by sound files of the mod's own. Reach it as `mod.Sounds`. |
 | [`ModTasks`](tasks.md#modtasks) | Tasks | Long work in the background with progress the player can follow: first-start conversions, anything slow. Reach it as `mod.Tasks`. |
 | [`ModVendo`](vendo.md#modvendo) | Vendo | A mod's items and folders in the VendO, the game's item spawner, and its buttons on the VendO's main page. Reach it as `mod.Vendo`. |
@@ -114,8 +114,10 @@ Every public type and member of TubeKit, with its signature and doc comment. One
 | [`PackageHandShape`](items.md#packagehandshape) | Items | One hand shape of a package item, as its package gives it (docs\ITEM_PACKAGE.md, "Hand shapes"): how the hands hold one grab point, in its main shape or in one of its states. Read only. |
 | [`PackageItem`](items.md#packageitem) | Items | One item of an item package, as read from its file. |
 | [`PackageMagazine`](items.md#packagemagazine) | Items | A magazine's values as its package gives them (docs\ITEM_PACKAGE.md, "A magazine"). A value the package leaves out is null or empty: the template's holds. Read only. |
+| [`PackageMelee`](items.md#packagemelee) | Items | A melee weapon as its package gives it (docs\ITEM_PACKAGE.md, "A melee weapon"). A value the package leaves out is null: the template's holds. Read only. |
+| [`PackageMuzzleDevice`](items.md#packagemuzzledevice) | Items | A muzzle device as its package gives it (docs\ITEM_PACKAGE.md, "A muzzle device"). A value the package leaves out is null: the template's holds. Read only. |
 | [`PackageRound`](items.md#packageround) | Items | A round's values as its package gives them (docs\ITEM_PACKAGE.md, "A round"). A value the package leaves out is null: the template's holds. Read only. |
-| [`PackageSkin`](items.md#packageskin) | Items | A skin on the game's own items as its package gives it (docs\ITEM_PACKAGE.md, "Skins"). Every copy of each item it names draws with it, unless the player chose another on the Skins page in ConfiguR. |
+| [`PackageSkin`](items.md#packageskin) | Items | A skin on the game's own items as its package gives it (docs\ITEM_PACKAGE.md, "Skins"). Every copy of each item it names draws with it, unless the player chose another on the Skins page of the wrist menu. |
 | [`PreparingTile`](levels.md#preparingtile) | Levels | The placeholder tile in the Hub's sandbox panel while a mod prepares its levels. |
 | [`PythonRun`](tasks.md#pythonrun) | Tasks | A Python script run on RETUBED's own Python, isolated from any Python the player has. TubeKit's `tubekit_py` package is on its path. |
 | [`ResourcePrice`](vendo.md#resourceprice) | Vendo | A price in the game's three resources. Each is 0 to 30,000. Null is the template's, or 0 for a prop or an attachment. |

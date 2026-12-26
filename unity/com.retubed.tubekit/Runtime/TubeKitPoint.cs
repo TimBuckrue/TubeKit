@@ -19,9 +19,9 @@ namespace TubeKit.Unity
         Ejection = 2,
         [Tooltip("A gun's chamber. The slide or bolt, the barrel, and the magazine well move with it.")]
         Action = 3,
-        [Tooltip("A gun's main grab point.")]
+        [Tooltip("A gun's main grab point, or a melee weapon's grip: its grab points move together to this node.")]
         MainGrip = 4,
-        [Tooltip("A gun's fore grab point.")]
+        [Tooltip("A gun's fore grab point. Hold 1 moves the template's fore grip, Hold 2 and on add holds of its kind.")]
         ForeGrip = 5,
         [Tooltip("A gun's stock point.")]
         Stock = 6,
@@ -54,5 +54,8 @@ namespace TubeKit.Unity
 
         [Tooltip("For Own Rail: the mount type, a full content ID, or own:<ID> for one of the profile's Mount Types. Empty: the Picatinny rail.")]
         public string mountType = "";
+
+        [Tooltip("For Fore Grip: 1 is the template's fore grip. 2 to 9 are extra holds of its kind, each the support hand can take.")]
+        [Range(1, 9)] public int hold = 1;
     }
 }

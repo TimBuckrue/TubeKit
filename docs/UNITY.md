@@ -217,7 +217,9 @@ the scene to look at. Edits made on that copy are not in the mod until they are 
 **GameObject > TubeKit > Pistol**, **Rifle**, **Magazine**, and **Round** (also under **TubeKit > Create**) start the
 kinds made from a template, always of Unity's shapes, whatever is selected. See
 [Rounds, magazines, and guns](#rounds-magazines-and-guns). **GameObject > TubeKit > Gloves** starts a glove skin: see
-[Gloves](#gloves). **GameObject > TubeKit > Skin** starts a skin on a game item: see [Skins](#skins). **GameObject >
+[Gloves](#gloves). **GameObject > TubeKit > Knife** starts a melee weapon: see [Melee weapons](#melee-weapons).
+**GameObject > TubeKit > Muzzle Device** starts a muzzle device: see [Muzzle devices](#muzzle-devices).
+**GameObject > TubeKit > Skin** starts a skin on a game item: see [Skins](#skins). **GameObject >
 TubeKit > Game Part** adds a part of a game item under the selected object of an item: see [Game parts](#game-parts).
 
 ### TubeKit Item
@@ -269,6 +271,14 @@ Muzzle, Magazine, or Ejection is kept in the package and used for nothing.
 ### TubeKit Gloves
 
 See [Gloves](#gloves).
+
+### TubeKit Melee and TubeKit Blade
+
+See [Melee weapons](#melee-weapons).
+
+### TubeKit Muzzle Device
+
+See [Muzzle devices](#muzzle-devices).
 
 ### TubeKit Game Part
 
@@ -371,7 +381,7 @@ Without a mount sensor, the game puts a trigger box at the bottom of the collide
 
 | Field | What it is |
 | --- | --- |
-| Kind | Other, Laser Light, Optic, Grip, or Muzzle. The game sorts attachments by it. |
+| Kind | Other, Laser Light, Optic, Grip, or Muzzle. The game sorts attachments by it. Muzzle does not make the item a muzzle device. |
 | Mounts | The mount types it fits, as content IDs, such as `extref://footlong.base/1913Rail`, or `own:<ID>` for one of the profile's Mount Types. Empty means the Picatinny rail. The search button lists the profile's mount types first, then the game's. |
 | Auto Rail Footprint | On: the length it takes on the rail is its drawn length. Off: **Rail From** and **Rail To** set it, in meters along the attach point's z axis. The Scene view draws them as a red line on the rail. |
 | Allow Direct Grab | Its grab points stay usable while it is mounted. |
@@ -706,10 +716,10 @@ one of these kinds of action, and the template's sheet says which (its `kind`):
 
 | Kind | Game guns | How a hand works it |
 | --- | --- | --- |
-| Self-loading | `G17Gen3`, `M1911A1`, `M4A1`, `AKM`, `SCARL`, `P90_USG`, `SterlingMk4`, and the other `SelfLoadingFirearm`s | It loads itself from its magazine as it fires |
+| Self-loading | `G17Gen3`, `M1911A1`, `M4A1`, `AKM`, `SCARL`, `P90_USG`, `SterlingMk4`, `AKMS`, `AKS74`, `AKS74U`, `CivFlattopAR15`, `SPAS12`, and the other `SelfLoadingFirearm`s | It loads itself from its magazine as it fires |
 | Pump | `Model37`, `Model37_Extended`, `Model37_Stakeout` | The fore-end back and forward between shots. Shells go into its tube |
 | Bolt action | `M24A1` (its own magazine), `M24A2` (a magazine of its own fit), `Mosin9130` (stripper clips) | The bolt up, back, forward, and down between shots |
-| Break action | `ThrowbackSingleShotgun_12Gauge`, `CoachGun12g` (two barrels), `ContenderG2`, the derringers | The barrels broken open to load and to take the cases out |
+| Break action | `ThrowbackSingleShotgun_12Gauge`, `CoachGun12g`, `CoachGun12g_Full`, `CoachGun12g_SawedOff`, and `CortariShotgun_12Gauge` (two barrels each), `ContenderG2`, the derringers | The barrels broken open to load and to take the cases out |
 | Rolling block | `RollingBlockRifle8x50`, `RollingBlockCreedmoor`, `RollingBlock1867Pistol` | The hammer cocked, the block rolled back to load, and forward again |
 | Revolver | `PythonRevolver`, `Model442Revolver` | The cylinder swung out to load and to push the cases out |
 
@@ -749,7 +759,7 @@ The roles of each kind:
 
 | Kind | Roles |
 | --- | --- |
-| Self-loading, pump | Frame, Slide (a pump's fore-end and carrier), Bolt, Barrel, Trigger, Hammer, Safety, Selector, Slide Stop, Magazine Catch, Charging Handle, Dust Cover, Stock, Recoil Spring, Extractor |
+| Self-loading, pump | Frame, Slide (a pump's fore-end and carrier), Bolt, Barrel, Trigger, Hammer, Safety, Selector, Slide Stop, Magazine Catch, Charging Handle, Dust Cover, Stock (the part that folds, on a folding stock), Recoil Spring, Extractor, Action Lock (the action lock's lever), Pump (a pump that slides apart from the bolt, such as the SPAS-12's) |
 | Bolt action | Frame, Bolt (it slides), Bolt Handle (when it turns apart from the bolt), Trigger, Hammer (the cocking piece), Safety, Magazine Catch, Stock |
 | Break action | Frame, Barrel (the barrels on their hinge), Latch (the top lever), Ejector, Trigger, Hammer (the first hammer), Safety, Stock |
 | Rolling block | Frame, Breech Block, Ejector, Trigger, Hammer, Safety, Stock |
@@ -765,7 +775,7 @@ Object Name.
 | --- | --- |
 | Muzzle | The muzzle and its mount, +z along the bore. The mount keeps its place against the muzzle as the template has it, so a flash hider or a suppressor ends at the point as on the game's gun. On a gun that hides all of the template's model, a mount the template has ahead of its muzzle sits at the point, and a mount on the template's moving barrel stands still unless a part of yours is the Barrel. |
 | Action | The chamber. The slide or bolt, the barrel, and the well move with it by the same offset, so the template's magazines still feed. On a bolt action the bolt, its magazine, and its clip guide move with it. On a break action the chambers move in the barrels. On a rolling block the block and its ejector move with it. On a revolver it is the chamber in line with the barrel, and the cylinder with its crane and its speedloader place moves with it. |
-| Main Grip, Fore Grip | The template's grab point of that meaning. |
+| Main Grip, Fore Grip | The template's grab point of that meaning. A Fore Grip point's **Hold** is 1 for the template's fore grip. Hold 2 to 9 add extra holds of its kind, each at its point: the support hand takes the nearest, and the gun aims between the hands as with the first. Controls on the template's fore grip stay on Hold 1. Extra holds need Hold 1 and TubeKit 1.4.0, and a pistol's support hold takes none. The hand shapes of the template's fore grip shape them too. |
 | Stock | The template's stock point. |
 | Rail | The template's attachment mount named in **Rail Name**. With **Own Rail** on, a rail of the gun's own instead, which the template does not have. |
 | Well | The magazine well: where the magazine's root sits when it is in, turned as this point. Only on a gun that takes a magazine, such as `M24A2`. |
@@ -848,7 +858,9 @@ newer: the check warns, with **Set TubeKit Version to 1.1.0**, and the starter o
 **GameObject > TubeKit > Gloves** (also under **TubeKit > Create**) makes one on `Gloves_Tactical_1`, with a base map of
 colored squares saved beside the prefab for you to paint over. TubeKit Gloves goes on the root beside TubeKit Item and
 makes the item a glove. TubeKit Item keeps **ID**, **Display Name**, **Content ID**, and the VendO and Hub groups. The
-VendO lists a glove in the game's Gloves folder unless you name another.
+VendO lists a glove in the game's Gloves folder unless you name another. In the Hub group, a price left off is the
+template glove's: the game's gloves have one from game build v200609, and none before it, where a price left off is 0.
+The RecyclR takes a glove at its price.
 
 | Field | What it is |
 | --- | --- |
@@ -928,11 +940,72 @@ material by its name with its shader, and each base map as a picture. [ITEM_SHEE
   it.
 - Read an item again after a game update.
 
+## Melee weapons
+
+A melee weapon is made from a game melee item, its **template**: a knife, an axe, a hammer, a crowbar, a pipe wrench, a
+nightstick, or brass knuckles. It is held, cuts, stabs, and flies as the template does. You make its look. The enemies'
+weapons and the bayonets cannot be templates.
+
+**GameObject > TubeKit > Knife** (also under **TubeKit > Create**) makes a knife on `KitchenKnife` that works as it
+comes: a handle and a blade of shapes, every value the template's. TubeKit Melee goes on the root beside TubeKit Item.
+
+| Field | What it is |
+| --- | --- |
+| Template | The game melee item, with a search button that lists the game's melee items that can be a template. |
+| Mass | On: kilograms. Off: the template's. |
+| Colliders | Auto: the nodes' colliders when a node has one, else the template's. Nodes or Template to choose. |
+| Blunt Damage | On: how hard a blunt hit is, times the template's rule. Off: the template's. |
+
+**TubeKit Blade** on a child puts one of the template's blades there: the blade cuts from the child's origin along its
+blue (z) axis. The Knife starter's **Blade** already sits on the kitchen knife's blade, so a model of about its size
+goes under **Blade** with nothing changed.
+
+| Field | What it is |
+| --- | --- |
+| Blade | The template's blade, from 0, as its sheet numbers it. Most templates have one, a crowbar two. |
+| Length, Width, Sharpness | On: the blade's own. Off: the template's. A longer blade needs Length on to cut its whole edge. |
+| Colliders From This Node | On: the blade cuts with the colliders of this child and those under it. Needed when the item takes its colliders from its nodes. |
+
+A **TubeKit Point** with **Main Grip** on a child moves the template's grab points there together, as one. Brass
+knuckles have their grab point on their root, so a Main Grip does nothing on them: TubeKit Hand Shapes say how they are
+held. With the template's sheet, the Scene view draws each of its blades as an arrow of its length, and the checks say
+when a Blade names a blade the template does not have.
+
+A mod with a melee weapon needs the TubeKit that reads item package format 10. The checks ask for it.
+
+## Muzzle devices
+
+A muzzle device is made from a game muzzle device, its **template**: a flash hider, a brake, a suppressor, or a rail
+adapter. It threads on, comes off, and changes the shot as the template does, so it goes on every gun whose muzzle
+takes the template, and the VendO lists it there. You make its look. The thread protector cannot be a template.
+
+**GameObject > TubeKit > Muzzle Device** (also under **TubeKit > Create**) makes a flash hider on
+`MuzzleDevice_A2FlashHider` that works as it comes: a body of shapes, every value the template's. The root is the end
+of the thread, and the body runs forward along z. TubeKit Muzzle Device goes on the root beside TubeKit Item.
+
+| Field | What it is |
+| --- | --- |
+| Template | The game muzzle device, with a search button that lists the game's muzzle devices that can be a template. |
+| Mass | On: kilograms. Off: the template's. |
+| Colliders | Auto: the nodes' colliders when a node has one, else the template's. Nodes or Template to choose. |
+| Suppressed | On: whether it is a suppressor. Off: the template's. |
+| Flash Suppression, Smoke Suppression | On: how much of the flash or the smoke it takes away, from 0 to 1. Off: the template's. |
+| Inaccuracy | On: the inaccuracy it adds, in MOA. Off: the template's. |
+
+A **TubeKit Point** with **Muzzle** on a child moves where the shot and the flash leave: put it at your model's front
+end. One with **Rail** and a **Rail Name** moves one of the template's mounts there, such as a rail adapter's
+`_RailTop` or a flash hider's `_QDMount`, where its suppressor goes. A **TubeKit Mount** on a child adds a rail of the
+device's own, where attachments go and stay while it is on a gun. With the template's sheet, the inspector lists the
+template's mounts, and the checks say when a Rail Name is not one of them. A template that draws another mesh on
+another gun draws your model on all of them.
+
+A mod with a muzzle device needs the TubeKit that reads item package format 10. The checks ask for it.
+
 ## Skins
 
 A skin changes how one of the game's own items looks. It is not an item: every copy of each item it names draws with
 it, the one from the VendO, the one found in the Facility, and the one a save brings back. The player chooses between
-the skins of an item, or **Default**, on the **Skins** page in ConfiguR. Skins need TubeKit 1.2.0 or newer: the check
+the skins of an item, or **Default**, on the **Skins** page of the wrist menu's **RETUBED** tab. Skins need TubeKit 1.2.0 or newer: the check
 warns, with **Set TubeKit Version to 1.2.0**, and the starter raises it.
 
 **GameObject > TubeKit > Skin** (also under **TubeKit > Create**) makes a prefab of its own with TubeKit Skin for
@@ -1061,9 +1134,10 @@ the template has.
 | Magazine Release | The magazine release. |
 | Slide Release | Dropping the slide or bolt from its catch. |
 | Slide Lock | Locking the slide or bolt back on its catch. |
+| Carrier Release | Letting a pump gun's round carrier down from where it is held up, such as the SPAS-12's. |
 | Safety | A selector with a safe position and one way to fire, such as the M1911A1's thumb safety. |
 | Selector | Any other fire selector, such as the M4A1's. |
-| Action Lock | An action lock worked by a button. |
+| Action Lock | An action lock worked by a button, such as the SPAS-12's. |
 | Cylinder Release | A revolver's cylinder release. |
 | Ejector | A revolver's ejector worked by a button. |
 | Hammer | A revolver's hammer cocked by a button. |
@@ -1821,6 +1895,9 @@ the player:
 - **A gun** gets a magazine it takes and a round that magazine holds: the mod's own first, else the game's. Filled,
   seated, and chambered, three pulls must fire three shots out of the muzzle, eject three cases, and leave the gun where
   it was. A gun with an automatic mode then fires one short held pull, which must fire more than one shot.
+- **A self-loading gun with a tube** and no magazine, such as one on the `SPAS12`, gets four loose rounds in its tube,
+  its action worked once to chamber one, and three pulls that must fire three shots, eject three cases, and leave the
+  gun where it was.
 - **A gun that does not load itself** (a pump gun, a bolt action, a break action, a rolling block, or a revolver) is
   worked as a hand works it. It gets a round it chambers, and a box magazine when it takes one. Loose rounds go in with
   its action open, the action is closed, a break action's or a rolling block's hammer is cocked by the test (a bolt or a

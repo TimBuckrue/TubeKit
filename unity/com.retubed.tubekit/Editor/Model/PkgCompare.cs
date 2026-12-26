@@ -211,6 +211,8 @@ namespace TubeKit.Unity.Editor
                 if (Both(p + ".magazine", x.Magazine, y.Magazine)) Magazine(p + ".magazine", x.Magazine, y.Magazine);
                 if (Both(p + ".firearm", x.Firearm, y.Firearm)) Firearm(p + ".firearm", x.Firearm, y.Firearm);
                 if (Both(p + ".gloves", x.Gloves, y.Gloves)) Gloves(p + ".gloves", x.Gloves, y.Gloves);
+                if (Both(p + ".melee", x.Melee, y.Melee)) Melee(p + ".melee", x.Melee, y.Melee);
+                if (Both(p + ".muzzleDevice", x.MuzzleDevice, y.MuzzleDevice)) MuzzleDevice(p + ".muzzleDevice", x.MuzzleDevice, y.MuzzleDevice);
                 Each(p + ".handShapes", x.HandShapes, y.HandShapes, HandShape);
             }
 
@@ -288,6 +290,46 @@ namespace TubeKit.Unity.Editor
                 Text(p + ".material.packed", x.Packed, y.Packed);
                 Vec(p + ".material.color", x.Color, y.Color);
                 NumOpt(p + ".material.normalScale", x.NormalScale, y.NormalScale);
+            }
+
+            /// <summary>format 10: a melee weapon's template, values, grip, and blades</summary>
+            void Melee(string p, PkgMelee x, PkgMelee y)
+            {
+                Text(p + ".template", x.Template, y.Template);
+                Text(p + ".hideTemplate", x.HideTemplate, y.HideTemplate);
+                Text(p + ".colliders", x.Colliders, y.Colliders);
+                NumOpt(p + ".bluntDamage", x.BluntDamage, y.BluntDamage);
+                Text(p + ".points.grip", x.Grip, y.Grip);
+                Each(p + ".blades", x.Blades, y.Blades, (q, a, b) =>
+                {
+                    IntOpt(q + ".index", a.Index, b.Index);
+                    Text(q + ".node", a.Node, b.Node);
+                    NumOpt(q + ".length", a.Length, b.Length);
+                    NumOpt(q + ".width", a.Width, b.Width);
+                    NumOpt(q + ".sharpness", a.Sharpness, b.Sharpness);
+                    Text(q + ".colliders", a.Colliders, b.Colliders);
+                });
+            }
+
+            /// <summary>format 10: a muzzle device's template, values, and points by name</summary>
+            void MuzzleDevice(string p, PkgMuzzleDevice x, PkgMuzzleDevice y)
+            {
+                Text(p + ".template", x.Template, y.Template);
+                Text(p + ".hideTemplate", x.HideTemplate, y.HideTemplate);
+                Text(p + ".colliders", x.Colliders, y.Colliders);
+                BoolOpt(p + ".suppressed", x.Suppressed, y.Suppressed);
+                NumOpt(p + ".flashSuppression", x.FlashSuppression, y.FlashSuppression);
+                NumOpt(p + ".smokeSuppression", x.SmokeSuppression, y.SmokeSuppression);
+                NumOpt(p + ".inaccuracyMOA", x.InaccuracyMOA, y.InaccuracyMOA);
+                var keys = new SortedSet<string>(StringComparer.Ordinal);
+                foreach (var k in x.Points.Keys) keys.Add(k);
+                foreach (var k in y.Points.Keys) keys.Add(k);
+                foreach (var k in keys)
+                {
+                    x.Points.TryGetValue(k, out var a);
+                    y.Points.TryGetValue(k, out var b);
+                    Text(p + ".points." + k, a, b);
+                }
             }
 
             void Round(string p, PkgRound x, PkgRound y)

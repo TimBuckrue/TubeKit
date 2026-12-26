@@ -213,10 +213,21 @@ namespace TubeKit.Backend
         [MethodImpl(MethodImplOptions.NoInlining)]
         internal static string PressControl(string text)
         {
-            var s = Live(out var why);
-            if (s == null) return why;
-            if (!s.Page.gameObject.activeInHierarchy) return "the RETUBED page is not shown";
-            foreach (var b in s.Page.GetComponentsInChildren<ReactiveButton>(false))
+            Component pageObject;
+            if (WristClient.Active)
+            {
+                var hs = HostLive(out var hwhy);
+                if (hs == null) return hwhy;
+                pageObject = SelfTestWristHost.Page(hs);
+            }
+            else
+            {
+                var s = Live(out var why);
+                if (s == null) return why;
+                pageObject = s.Page;
+            }
+            if (pageObject == null || !pageObject.gameObject.activeInHierarchy) return "the RETUBED page is not shown";
+            foreach (var b in pageObject.GetComponentsInChildren<ReactiveButton>(false))
             {
                 if (!string.Equals(Label(b), text, StringComparison.OrdinalIgnoreCase)) continue;
                 if (SelfTestSettings.LooksDimmed(b)) return $"the control {text} is dimmed";
@@ -230,6 +241,11 @@ namespace TubeKit.Backend
         internal static List<string> ListShown()
         {
             var list = new List<string>();
+            if (WristClient.Active)
+            {
+                var hs = HostLive(out _);
+                return hs == null ? list : SelfTestWristHost.ListShown(hs, Label);
+            }
             var s = Live(out _);
             if (s == null || !s.List.activeInHierarchy) return list;
             foreach (Transform t in s.List.transform)
@@ -279,7 +295,7 @@ namespace TubeKit.Backend
             {
                 if (stop()) yield break;
                 why = Holding ? null : Hold();
-                if (why == null && Live(out why) != null) break;
+                if (why == null && TabReady(out why)) break;
                 if (Time.realtimeSinceStartup > end) { done(why); yield break; }
                 yield return null;
             }
@@ -288,12 +304,41 @@ namespace TubeKit.Backend
             done(null);
         }
 
+        /// <summary>
+        /// the live menu has its RETUBED tab and the tab is shown. Its page is built when the menu starts, but the tab is
+        /// placed only once the game's tab row is laid out, which needs the menu open: RETUBED's tab waits for its keeper
+        /// to place it, a moment after the hold opens the menu. A tab left out (no room) is no tab, said at once
+        /// </summary>
+        static bool TabReady(out string why)
+        {
+            if (WristClient.Active)
+            {
+                var hs = HostLive(out why);
+                if (hs == null) return false;
+                var tab = SelfTestWristHost.Tab(hs);
+                if (tab != null && tab.activeInHierarchy) return true;
+                why = "RETUBED's tab is not placed beside the game's tabs yet";
+                return false;
+            }
+            var s = Live(out why);
+            if (s == null) return false;
+            if (s.TabLeftOut != null) { why = "TubeKit left its RETUBED tab out: " + s.TabLeftOut; return true; }
+            if (s.Tab != null && s.Tab.activeInHierarchy) return true;
+            why = "TubeKit's RETUBED tab is not placed beside the game's tabs yet";
+            return false;
+        }
+
         /// <summary>opens a settings page on the wrist as the player does: the RETUBED tab, paging, the page's entry</summary>
         internal static IEnumerator OpenPage(SettingsPage page, float seconds, Action<string> done, Func<bool> stop)
         {
             string fail = null;
             yield return Open(seconds, w => fail = w, stop);
             if (fail != null) { done(fail); yield break; }
+            if (WristClient.Active)
+            {
+                yield return HostOpenPage(page, done);
+                yield break;
+            }
             var s = Live(out fail);
             if (s == null) { done(fail); yield break; }
             yield return ToList(s, w => fail = w);
@@ -314,6 +359,11 @@ namespace TubeKit.Backend
             string fail = null;
             yield return Open(seconds, w => fail = w, stop);
             if (fail != null) { done(fail); yield break; }
+            if (WristClient.Active)
+            {
+                yield return HostPressButton(b, done);
+                yield break;
+            }
             var s = Live(out fail);
             if (s == null) { done(fail); yield break; }
             yield return ToList(s, w => fail = w);
@@ -360,6 +410,14 @@ namespace TubeKit.Backend
 
         internal static string Shown(SettingsRow row, out string why)
         {
+            if (WristClient.Active)
+            {
+                var c = HostRowOf(row, out why);
+                if (c == null) return null;
+                var ht = SelfTestWristHost.ShownText(c);
+                if (ht == null) why = $"the field of the row \"{row.Label}\" shows no text";
+                return ht;
+            }
             var w = RowOf(row, out why);
             if (w == null) return null;
             var t = w.Shown();
@@ -369,29 +427,157 @@ namespace TubeKit.Backend
 
         internal static bool? Dimmed(SettingsRow row, out string why)
         {
+            if (WristClient.Active)
+            {
+                var c = HostRowOf(row, out why);
+                return c == null ? (bool?)null : SelfTestSettings.LooksDimmed(c);
+            }
             var w = RowOf(row, out why);
             return w == null ? (bool?)null : SelfTestSettings.LooksDimmed(w);
         }
 
         internal static string Set(SettingsRow row, string shown)
         {
-            var w = RowOf(row, out var why);
-            if (w == null) return why;
-            if (SelfTestSettings.LooksDimmed(w)) return $"the row \"{row.Label}\" is dimmed";
+            Component c;
+            string why;
+            if (WristClient.Active) c = HostRowOf(row, out why);
+            else c = RowOf(row, out why);
+            if (c == null) return why;
+            if (SelfTestSettings.LooksDimmed(c)) return $"the row \"{row.Label}\" is dimmed";
             var options = SelfTestSettings.Options(row);
             int index = options.IndexOf(shown);
             if (index < 0) return $"the row \"{row.Label}\" has no value shown as \"{shown}\" ({string.Join(", ", options.ToArray())})";
-            return w.SetIndex(index);
+            return WristClient.Active ? SelfTestWristHost.SetIndex(c, index) : ((TubeKitWristRow)c).SetIndex(index);
         }
 
         internal static string Press(SettingsRow row)
         {
+            if (WristClient.Active)
+            {
+                var c = HostRowOf(row, out var hwhy);
+                if (c == null) return hwhy;
+                if (SelfTestSettings.LooksDimmed(c)) return $"the row \"{row.Label}\" is dimmed";
+                string kind = SelfTestWristHost.KindOf(c);
+                if (kind == "Button") return SelfTestWristHost.SetIndex(c, 0);
+                if (kind == "Toggle") return SelfTestWristHost.SetIndex(c, SelfTestWristHost.FieldIndex(c) == 1 ? 0 : 1);
+                return $"the row \"{row.Label}\" takes no press";
+            }
             var w = RowOf(row, out var why);
             if (w == null) return why;
             if (SelfTestSettings.LooksDimmed(w)) return $"the row \"{row.Label}\" is dimmed";
             if (w.Kind == WristField.Button) return w.SetIndex(0);
             if (row.Look == RowLook.Toggle) return w.SetIndex(w.FieldIndex() == 1 ? 0 : 1);
             return $"the row \"{row.Label}\" takes no press";
+        }
+
+        // ---- RETUBED's own wrist page (TubeKit is its client)
+
+        /// <summary>RETUBED's screen of the live menu, or null with why</summary>
+        static object HostLive(out string why)
+        {
+            why = SelfTestWristHost.Probe();
+            if (why != null) return null;
+            var h = WristMenus.LiveHandler();
+            if (h == null) { why = "this scene has no wrist menu"; return null; }
+            var s = SelfTestWristHost.ScreenOf(h);
+            if (s == null) why = "the live wrist menu has no RETUBED tab of RETUBED's (it did not start yet)";
+            return s;
+        }
+
+        /// <summary>RETUBED's tab shown and its list (Back from a page)</summary>
+        static IEnumerator HostToList(object s, Action<string> fail)
+        {
+            var h = WristMenus.LiveHandler();
+            if (h != null && (int)h.CurrentState != SelfTestWristHost.State(s))
+            {
+                string why = PressTab(WristMenuRules.TabText);
+                if (why != null) { fail(why); yield break; }
+                yield return new WaitForSecondsRealtime(0.4f);
+            }
+            if (SelfTestWristHost.Current(s) != null)
+            {
+                string why = PressControl(WristMenuRules.Back);
+                if (why != null) { fail(why); yield break; }
+                yield return null;
+            }
+        }
+
+        /// <summary>pages RETUBED's list to an entry, as the player does</summary>
+        static IEnumerator HostPageTo(object s, Func<int> index, Action<string> fail)
+        {
+            for (int guard = 0; guard < 50; guard++)
+            {
+                int i = index();
+                if (i < 0) { fail("RETUBED's list has no such entry"); yield break; }
+                int want = WristMenuRules.ScreenOf(i), now = SelfTestWristHost.ListScreen(s);
+                if (want == now) yield break;
+                string why = PressControl(want > now ? WristMenuRules.Next : WristMenuRules.Previous);
+                if (why != null) { fail(why); yield break; }
+                yield return null;
+            }
+            fail("paging did not reach the entry");
+        }
+
+        static IEnumerator HostOpenPage(SettingsPage page, Action<string> done)
+        {
+            string fail = null;
+            var s = HostLive(out fail);
+            if (s == null) { done(fail); yield break; }
+            yield return HostToList(s, w => fail = w);
+            if (fail != null) { done(fail); yield break; }
+            if (SelfTestWristHost.IndexOfPage(s, page) < 0) { done($"RETUBED's list has no entry for the page {page.Title}"); yield break; }
+            yield return HostPageTo(s, () => SelfTestWristHost.IndexOfPage(s, page), w => fail = w);
+            if (fail != null) { done(fail); yield break; }
+            fail = PressControl(page.Title);
+            if (fail != null) { done(fail); yield break; }
+            yield return null;
+            yield return null;
+            string key = SelfTestWristHost.CurrentKey(s);
+            done(key == WristClient.KeyPrefix + page.Key ? null : $"RETUBED's page shows {SelfTestWristHost.CurrentTitle(s) ?? "its list"}, not {page.Title}");
+        }
+
+        static IEnumerator HostPressButton(WristButton b, Action<string> done)
+        {
+            string fail = null;
+            var s = HostLive(out fail);
+            if (s == null) { done(fail); yield break; }
+            yield return HostToList(s, w => fail = w);
+            if (fail != null) { done(fail); yield break; }
+            var hb = WristClient.Buttons?.On(SelfTestWristHost.Menu(s), b);
+            if (hb == null || SelfTestWristHost.IndexOfButton(s, hb) < 0) { done($"RETUBED's list does not show the button here ({b.Status})"); yield break; }
+            yield return HostPageTo(s, () => SelfTestWristHost.IndexOfButton(s, hb), w => fail = w);
+            if (fail != null) { done(fail); yield break; }
+            int before = b.Presses;
+            WristButtonHub.PressFromSelfTest = true;
+            try { fail = PressControl(b.Definition.Name); }
+            finally { WristButtonHub.PressFromSelfTest = false; }
+            if (fail != null) { done(fail); yield break; }
+            yield return null;
+            var press = WristButtonHub.LastPress(b);
+            done(b.Presses != before + 1 || press == null ? "the press did not reach the button" : press.Outcome);
+        }
+
+        /// <summary>RETUBED's field of TubeKit's row on the page shown, paged to it, or null with why</summary>
+        static Component HostRowOf(SettingsRow row, out string why)
+        {
+            why = null;
+            if (row == null) { why = "no row"; return null; }
+            var s = HostLive(out why);
+            if (s == null) return null;
+            var c = SelfTestWristHost.RowOf(s, row, out why);
+            if (c == null) return null;
+            if (!SelfTestWristHost.ShownNow(c)) { why = $"the row \"{row.Label}\" is hidden for now"; return null; }
+            var rows = SelfTestWristHost.Get(SelfTestWristHost.Current(s), "Rows") as IList;
+            for (int guard = 0; guard < 50 && !c.gameObject.activeInHierarchy; guard++)
+            {
+                int i = rows.IndexOf(c), firstOn = -1;
+                for (int k = 0; k < rows.Count; k++)
+                    if (rows[k] is Component x && x != null && x.gameObject.activeSelf) { firstOn = k; break; }
+                string err = PressControl(i > firstOn ? WristMenuRules.Next : WristMenuRules.Previous);
+                if (err != null) { why = err; return null; }
+            }
+            if (!c.gameObject.activeInHierarchy) { why = $"the row \"{row.Label}\" is not shown"; return null; }
+            return c;
         }
 
         // ---- pictures

@@ -17,7 +17,8 @@ Four things to know first:
   suppressor goes on the thread itself.
 - Until you change a box, the gun takes the template's: the G17 has the narrow thread, so your pistol takes what goes
   on it. A template with no muzzle mount, such as a revolver, gets one at your **Muzzle** point when you check a type.
-- Muzzle devices of your own are not possible yet. The devices are the game's.
+- A muzzle device of your own look goes on these threads too: see
+  [A muzzle device of your own](gun-muzzle-device-own.md).
 - A mod that chooses its muzzle mounts or has a mount cover needs TubeKit 1.2.0 or newer. TubeKit sets the mod's
   **TubeKit Version** for you.
 
@@ -95,4 +96,4 @@ with the suppressor's sound and flash. Take the suppressor off and the protector
 
 - [Parts and points](gun-parts-and-points.md): where the **Muzzle** point puts the mount.
 - [The full reference](../UNITY.md#muzzle-mounts-and-mount-covers): every field of **Muzzle Mounts** and **TubeKit Mount Cover**.
-- [Not yet](not-yet.md): what TubeKit cannot do with muzzle devices yet.
+- [A muzzle device of your own](gun-muzzle-device-own.md): a flash hider, a brake, or a suppressor of your own look.

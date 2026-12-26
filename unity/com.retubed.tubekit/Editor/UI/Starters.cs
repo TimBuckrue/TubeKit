@@ -15,7 +15,7 @@ using Object = UnityEngine.Object;
 
 namespace TubeKit.Unity.Editor
 {
-    internal enum StarterKind { Prop = 0, RailAttachment = 1, RailLight = 2, Pistol = 3, Rifle = 4, Magazine = 5, Round = 6, Gloves = 7, RailLaser = 20, ReflexSight = 21, Scope = 22 }
+    internal enum StarterKind { Prop = 0, RailAttachment = 1, RailLight = 2, Pistol = 3, Rifle = 4, Magazine = 5, Round = 6, Gloves = 7, Knife = 8, MuzzleDevice = 9, RailLaser = 20, ReflexSight = 21, Scope = 22 }
 
     internal static partial class Starters
     {
@@ -44,6 +44,18 @@ namespace TubeKit.Unity.Editor
 
         [MenuItem("GameObject/TubeKit/Gloves", false, 34)]
         static void GlovesMenu(MenuCommand c) { FromMenu(StarterKind.Gloves, c); }
+
+        [MenuItem("GameObject/TubeKit/Knife", false, 35)]
+        static void KnifeMenu(MenuCommand c) { FromMenu(StarterKind.Knife, c); }
+
+        [MenuItem("GameObject/TubeKit/Muzzle Device", false, 36)]
+        static void DeviceMenu(MenuCommand c) { FromMenu(StarterKind.MuzzleDevice, c); }
+
+        [MenuItem("TubeKit/Create/Muzzle Device", false, 106)]
+        static void DeviceMenu2() { FromMenu(StarterKind.MuzzleDevice, null); }
+
+        [MenuItem("TubeKit/Create/Knife", false, 105)]
+        static void KnifeMenu2() { FromMenu(StarterKind.Knife, null); }
 
         [MenuItem("TubeKit/Create/Gloves", false, 104)]
         static void GlovesMenu2() { FromMenu(StarterKind.Gloves, null); }
@@ -78,6 +90,7 @@ namespace TubeKit.Unity.Editor
                 case StarterKind.RailLight: return "Rail Light";
                 case StarterKind.RailLaser: return "Rail Laser";
                 case StarterKind.ReflexSight: return "Reflex Sight";
+                case StarterKind.MuzzleDevice: return "Muzzle Device";
                 default: return kind.ToString();
             }
         }
@@ -87,6 +100,12 @@ namespace TubeKit.Unity.Editor
 
         /// <summary>The game glove the Gloves starter is made from.</summary>
         internal const string GloveTemplate = "Gloves_Tactical_1";
+
+        /// <summary>The game melee item the Knife starter is made from.</summary>
+        internal const string KnifeTemplate = "KitchenKnife";
+
+        /// <summary>The game muzzle device the Muzzle Device starter is made from.</summary>
+        internal const string DeviceTemplate = "MuzzleDevice_A2FlashHider";
 
         /// <summary>The game item each template starter is made from.</summary>
         internal static string TemplateOf(StarterKind kind)
@@ -98,6 +117,8 @@ namespace TubeKit.Unity.Editor
                 case StarterKind.Magazine: return "GPistol_9mm_17rd_Magazine";
                 case StarterKind.Round: return "Round_9x19mm_FMJ_115gr";
                 case StarterKind.Gloves: return GloveTemplate;
+                case StarterKind.Knife: return KnifeTemplate;
+                case StarterKind.MuzzleDevice: return DeviceTemplate;
                 default: return null;
             }
         }
@@ -171,6 +192,9 @@ namespace TubeKit.Unity.Editor
                 profile.tubeKitVersion = ItemExporter.TemplateKindsVersion;
             if (asset.GetComponent<TubeKitGloves>() != null && ItemExporter.OlderThan(profile.tubeKitVersion, ItemExporter.GlovesVersion))
                 profile.tubeKitVersion = ItemExporter.GlovesVersion;
+            // format 10: a melee weapon needs the TubeKit that reads it
+            if (asset.GetComponent<TubeKitMelee>() != null && ItemExporter.OlderThan(profile.tubeKitVersion, ItemExporter.MeleeVersion))
+                profile.tubeKitVersion = ItemExporter.MeleeVersion;
             // format 8: a skin, or a game part on a node, needs the TubeKit that reads them
             if (asset.GetComponent<TubeKitSkin>() != null && ItemExporter.OlderThan(profile.tubeKitVersion, ItemExporter.SkinsVersion))
                 profile.tubeKitVersion = ItemExporter.SkinsVersion;
@@ -403,6 +427,31 @@ namespace TubeKit.Unity.Editor
                     var gl = root.AddComponent<TubeKitGloves>();
                     gl.template = TemplateOf(kind);
                     gl.baseMap = GridTexture(folder, baseName + " Base");
+                    break;
+                }
+                case StarterKind.Knife:
+                {
+                    // on the kitchen knife's own lines: the handle on its handle's collider, and the Blade node on its blade, so
+                    // the cut runs where the shape is. The blade's shape is a child, so a model of its own goes under Blade
+                    var handleMat = Mat(folder, baseName + " Handle", new Color(0.18f, 0.12f, 0.08f), 0f, 0.7f, Color.black);
+                    var steel = Mat(folder, baseName + " Steel", new Color(0.7f, 0.72f, 0.75f), 1f, 0.3f, Color.black);
+                    root.AddComponent<TubeKitMelee>().template = TemplateOf(kind);
+                    Shape(root, "Handle", PrimitiveType.Cube, handleMat, new Vector3(0f, -0.0012f, -0.0122f), Quaternion.identity, new Vector3(0.019f, 0.028f, 0.122f), true);
+                    var blade = Point(root, "Blade", new Vector3(0f, -0.0213f, 0.05f));
+                    blade.transform.localRotation = new Quaternion(-0.0275f, -0.0275f, -0.7066f, 0.7066f);
+                    var tb = blade.AddComponent<TubeKitBlade>();
+                    tb.blade = 0;
+                    tb.collidersFromThisNode = true;
+                    var shape = Shape(blade, "BladeShape", PrimitiveType.Cube, steel, Vector3.zero, Quaternion.identity, new Vector3(0.01f, 0.046f, 0.207f), true);
+                    shape.transform.SetPositionAndRotation(root.transform.TransformPoint(new Vector3(0f, -0.0089f, 0.1508f)), root.transform.rotation);
+                    break;
+                }
+                case StarterKind.MuzzleDevice:
+                {
+                    // on the A2 flash hider's own lines: the root is the end of its thread, and the body runs to its front
+                    var steel = Mat(folder, baseName + " Steel", new Color(0.12f, 0.12f, 0.13f), 1f, 0.45f, Color.black);
+                    root.AddComponent<TubeKitMuzzleDevice>().template = TemplateOf(kind);
+                    Shape(root, "Body", PrimitiveType.Cylinder, steel, new Vector3(0f, 0f, 0.0236f), Quaternion.Euler(90f, 0f, 0f), new Vector3(0.022f, 0.0236f, 0.022f), false);
                     break;
                 }
                 case StarterKind.Magazine:

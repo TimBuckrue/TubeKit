@@ -60,7 +60,7 @@ public class MyMod : BaseUnityPlugin
 | [`Paths`](#tubemodpaths) | The mod's folders. |
 | [`Plugin`](#tubemodplugin) | The mod's plugin. |
 | [`SelfTest`](#tubemodselftest) | The desktop self-test. |
-| [`Settings`](#tubemodsettings) | Pages and rows in the game's ConfiguR app. |
+| [`Settings`](#tubemodsettings) | Settings pages and rows on the wrist menu's RETUBED tab, and in the game's ConfiguR app for a page that asks. |
 | [`Sounds`](#tubemodsounds) | The game's sounds replaced by the mod's own sound files, everywhere or only on some items. |
 | [`Status`](#tubemodstatus) | The mod as a whole: [`FeatureState.Available`](#featurestate-1), or [`FeatureState.Off`](#featurestate-1) after [`TubeMod.Disable`](#tubemoddisable). |
 | [`Tasks`](#tubemodtasks) | Background work with progress, caches, and RETUBED's Python. |
@@ -236,7 +236,7 @@ Property.
 public ModSettings Settings { get; }
 ```
 
-Pages and rows in the game's ConfiguR app.
+Settings pages and rows on the wrist menu's RETUBED tab, and in the game's ConfiguR app for a page that asks.
 
 ### TubeMod.Sounds
 
@@ -519,7 +519,7 @@ TubeKit's display name on the Mods page and in the log.
 Field.
 
 ```csharp
-public const string Version = "1.3.0";
+public const string Version = "1.4.0";
 ```
 
 This TubeKit's version, in semantic version form.
@@ -1038,7 +1038,7 @@ TubeKit's own features, one per module. Each says whether the module works on th
 | [`NotYet`](#tubefeaturesnotyet) | The reason a module of this build has before it is written. |
 | [`Scenes`](#tubefeaturesscenes) | Knowing which scene is loaded and when the player leaves it. |
 | [`SelfTest`](#tubefeaturesselftest) | The desktop self-test. |
-| [`Settings`](#tubefeaturessettings) | Pages and rows in the ConfiguR app. |
+| [`Settings`](#tubefeaturessettings) | Settings pages and rows on the wrist menu and in the ConfiguR app. |
 | [`Sounds`](#tubefeaturessounds) | The game's sounds replaced by mods' own sound files, and the sound names switch. |
 | [`Tasks`](#tubefeaturestasks) | Background work, caches, and RETUBED's Python. |
 | [`Vendo`](#tubefeaturesvendo) | Items, folders, and icons in the VendO. |
@@ -1135,7 +1135,7 @@ Sandbox levels in the Hub's panel.
 Field.
 
 ```csharp
-public const string NotYet = "not implemented yet in TubeKit 1.3.0";
+public const string NotYet = "not implemented yet in TubeKit 1.4.0";
 ```
 
 The reason a module of this build has before it is written.
@@ -1168,7 +1168,7 @@ Field.
 public static readonly Feature Settings;
 ```
 
-Pages and rows in the ConfiguR app.
+Settings pages and rows on the wrist menu and in the ConfiguR app.
 
 ### TubeFeatures.Sounds
 

@@ -8,12 +8,17 @@
 // only when the setting includes that hand. A hand that may not work it never starts the control's reach or press, so
 // its hand pose states stay at rest on that hand too. The controls and where each keeps its setting:
 //   magazineRelease   every MagazineRelease, private handedness
-//   slideRelease      every BoltCatchInteraction, private disengageHandedness (dropping the slide or bolt)
-//   slideLock         every BoltCatchInteraction, private engageHandedness (holding the slide or bolt open)
+//   slideRelease      every BoltCatchInteraction of type BoltCatch, private disengageHandedness (dropping the slide or
+//                     bolt)
+//   slideLock         every BoltCatchInteraction of type BoltCatch, private engageHandedness (holding it open)
+//   carrierRelease    every BoltCatchInteraction of type RoundCarrierHoldOpen (v200609, the SPAS-12's), private
+//                     disengageHandedness: letting the round carrier down. Its engageHandedness stays the template's
 //   safety, selector  every FCGSelectorInteraction, private _handedness: safety for one whose selector (its
 //                     _selectorIndex into FireControlGroup.selectors.selectors) has Safe and one firing position, as
 //                     FirearmTemplates.Role picks the safety part, selector for the others
-//   actionLock        every ActionLockInteraction, private handedness
+//   actionLock        every ActionLockInteraction, private handedness, and every FCGSelectorInteraction of a selector an
+//                     action lock owns (FirearmTemplates.LockSelectors, the SPAS-12's), private _handedness
+// The AK's selector lever (FCGLeverSelectorInteraction) is worked by grabbing it, by any hand, so it has no setting.
 //   cylinderRelease   a revolver's cylinder: each of releaseLatchGrabPoints, private handedness
 //   ejector           a revolver's cylinder: each of ejectorGrabPoints, private handedness
 //   hammer            a revolver: each of singleActionHammerGrabPoints, private handedness
@@ -24,8 +29,8 @@
 // the asked hands are among those the control's parts allow together, each part keeps only the asked hands of its own.
 // Otherwise every part gets the asked hands. None takes every part's hands away.
 //
-// Game side (v200599): MagazineRelease, BoltCatchInteraction, FCGSelectorInteraction (_selectorIndex),
-// ActionLockInteraction, Revolver (Cylinder, singleActionHammerGrabPoints), Revolver.RevolverCylinder
+// Game side (v200609): MagazineRelease, BoltCatchInteraction (_type), FCGSelectorInteraction (_selectorIndex),
+// SPASActionLock (_selectorIndex), ActionLockInteraction, Revolver (Cylinder, singleActionHammerGrabPoints), Revolver.RevolverCylinder
 // (releaseLatchGrabPoints, ejectorGrabPoints), their grab point entries' handedness, Player.Handedness,
 // SelfLoadingFirearm.FireControlGroup.
 using System;
@@ -55,6 +60,7 @@ namespace TubeKit.Backend
                 case "magazineRelease": return "magazine release";
                 case "slideRelease": return "slide release";
                 case "slideLock": return "slide lock";
+                case "carrierRelease": return "carrier release";
                 case "safety": return "safety";
                 case "selector": return "fire selector";
                 case "actionLock": return "action lock";
@@ -103,14 +109,21 @@ namespace TubeKit.Backend
             foreach (var r in root.GetComponentsInChildren<MagazineRelease>(true)) Add("magazineRelease", r, "handedness");
             foreach (var b in root.GetComponentsInChildren<BoltCatchInteraction>(true))
             {
+                if (TemplateFields.Get<object>(b, "_type", null)?.ToString() == "RoundCarrierHoldOpen")
+                {
+                    Add("carrierRelease", b, "disengageHandedness");
+                    continue;
+                }
                 Add("slideRelease", b, "disengageHandedness");
                 Add("slideLock", b, "engageHandedness");
             }
             var slf = root.GetComponent<SelfLoadingFirearm>();
             var sels = slf != null ? TemplateFields.Get<IList>(TemplateFields.Get<object>(slf.FireControlGroup, "selectors", null), "selectors", null) : null;
+            var locks = FirearmTemplates.LockSelectors(root);
             foreach (var s in root.GetComponentsInChildren<FCGSelectorInteraction>(true))
             {
                 int i = TemplateFields.Get(s, "_selectorIndex", -1);
+                if (locks.Contains(i)) { Add("actionLock", s, "_handedness"); continue; }
                 Add(sels != null && i >= 0 && i < sels.Count && IsSafety(sels[i]) ? "safety" : "selector", s, "_handedness");
             }
             foreach (var a in root.GetComponentsInChildren<ActionLockInteraction>(true)) Add("actionLock", a, "handedness");

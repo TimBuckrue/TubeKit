@@ -101,14 +101,14 @@ A field not marked required has the default shown. `null` is the same as a missi
 | `minReader` | A whole number, 1 or more. Default 1. A reader refuses a sheet whose `minReader` is above its own version. |
 | `id` | Required. The template's item ID, as a package's `template` field names it. |
 | `contentId` | Required. Its full content ID. |
-| `kind` | Required. `firearm`, `magazine`, or `round`. |
+| `kind` | Required. `firearm`, `magazine`, `round`, `melee`, or `muzzleDevice`. |
 | `name` | The name the game shows. Default empty. |
 | `tubekit`, `retubed`, `game`, `unity`, `written` | Text or null: the TubeKit, RETUBED, game build, and Unity the sheet was read with, and when (UTC). |
 | `objects` | Required. Every object of the template, the root first. |
 | `roles` | An object from a role to an object's `path`. Default empty. |
 | `points` | An object from a point's name to a point. Default empty. |
 | `values` | An object from a package field to its present value in the template, or null when the template has none. Default empty. |
-| `firearm`, `magazine`, `round` | The kind's own object, required for that kind. |
+| `firearm`, `magazine`, `round`, `melee`, `muzzleDevice` | The kind's own object, required for that kind. |
 | `sounds` | A gun's or magazine's sound sets, each a sound. Default empty, as in a sheet of TubeKit 1.1.1 or older. |
 | `problems` | A list of text: what TubeKit could not read on this template. Default empty. |
 
@@ -147,7 +147,7 @@ Fields a reader does not know are ignored, and so are the objects of the other k
 
 `roles` names the object each role of `firearm.parts[].role` finds: `frame`, `slide`, `bolt`, `barrel`, `trigger`,
 `hammer`, `safety`, `selector`, `slideStop`, `magazineCatch`, `chargingHandle`, `dustCover`, `stock`, `recoilSpring`,
-`extractor`, `boltHandle`, `latch`, `ejector`, `breechBlock`, `cylinder`, and `crane`. Each kind of action has its own
+`extractor`, `boltHandle`, `latch`, `ejector`, `breechBlock`, `cylinder`, `crane`, `actionLock`, and `pump`. Each kind of action has its own
 (see [ITEM_PACKAGE.md](ITEM_PACKAGE.md#a-gun-on-a-template)). A role the template does not have is left out. One object
 may have two roles.
 
@@ -267,6 +267,31 @@ with no sheet.
 | `pressurePSI` | The peak pressure that `round.pressureScale` multiplies, or null. |
 | `recoilMultiplier` | The number that `round.recoilScale` multiplies, or null. |
 | `damageMultiplier`, `dragMultiplier` | The projectile's numbers that `round.projectile.damageScale` and `.dragScale` multiply, or null. |
+
+### `melee`
+
+A melee weapon's sheet also has the point `grip` (its first grab point, unless its grab point is its root) and the value
+`melee.bluntDamage`.
+
+| Field | Rule |
+| --- | --- |
+| `blades` | Its blades, each with `index` (a package's `melee.blades[].index`), `path` (its object, or null), `pos` and `rot` (its frame in the root's frame: the cut runs from its origin along its +z), `length`, `width`, and `sharpness` (numbers or null), `point` (true when it stabs), and `colliders` (the paths of the colliders it cuts with). |
+| `grabPoints` | The paths of its grab points, the root's left out. |
+| `gripOnRoot` | True when its only grab point is its root, as on brass knuckles. |
+| `blunts` | For each blunt part, the paths of the colliders it hits with. |
+
+### `muzzleDevice`
+
+A muzzle device's sheet also has the point `muzzle` (where the shot and the flash leave), a point `rail:<name>` for each
+of its mounts, and the values `muzzleDevice.flashSuppression`, `muzzleDevice.smokeSuppression`, and
+`muzzleDevice.inaccuracyMOA`. It threads on where its root is.
+
+| Field | Rule |
+| --- | --- |
+| `mountTypes` | The mount types its thread fits, as full content IDs. |
+| `bore` | Its bore in millimeters, or null. |
+| `mounts` | Its mounts' object names, each also a point `rail:<name>`. |
+| `suppressed` | True when it is a suppressor. |
 
 ### A sound
 

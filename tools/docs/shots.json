@@ -194,7 +194,7 @@
     {
       "id": "code-settings-page-configur",
       "kind": "game",
-      "pages": ["code-settings-page.md", "code-first-mod.md"],
+      "pages": ["code-settings-page.md"],
       "what": "The VendO's ConfiguR app on the sample code mod's page: a toggle and a slider.",
       "setup": {"suite": "docs-settings", "picture": "configur_page"},
       "callouts": ["the mod's tab", "the toggle", "the slider"],
@@ -516,6 +516,60 @@
       "annotate": {"units": "pt", "crop": [0, 0, 520, 600], "marks": [{"box": [18.7, 547.3, 497.3, 18.7], "n": 1, "badge": "bottom"}, {"box": [214.7, 80.7, 300, 17.3], "n": 2, "badge": "left"}]}
     },
     {
+      "id": "item-knife-inspector",
+      "kind": "unity",
+      "pages": ["item-knife.md"],
+      "what": "The TubeKit Melee inspector of the Rail Kit knife (the Knife starter on KitchenKnife, as it comes): Template, Mass, Colliders, and Blunt Damage, every value off, and the line on the template's blades. Needs the sheet of KitchenKnife (game build v200609).",
+      "setup": {"open": "properties", "target": "item:Knife:TubeKitMelee", "size": [520, 840], "sheets": ["KitchenKnife"]},
+      "callouts": ["Template"],
+      "annotate": {}
+    },
+    {
+      "id": "item-knife-scene",
+      "kind": "unity",
+      "pages": ["item-knife.md"],
+      "what": "The Scene view on the Rail Kit knife's prefab with the KitchenKnife sheet drawn behind it, framed on the sheet: the template's blade 0 as an arrow along the knife's blade shape. Needs the sheet of KitchenKnife.",
+      "setup": {"open": "scene", "target": "item:Knife", "view": [12, -90], "sheets": ["KitchenKnife"], "frame": "sheet", "tools": "hidden", "zoom": 0.8},
+      "callouts": ["the template's blade, as an arrow"],
+      "annotate": {}
+    },
+    {
+      "id": "item-knife-in-game",
+      "kind": "game",
+      "pages": ["item-knife.md"],
+      "what": "The Rail Kit knife (the Knife starter on KitchenKnife: a handle and a blade of shapes) held level 1.2 m above the floor of the Indoor Range, from its side, framed by Docs.Frame. The suite docs-melee reads Rail Kit's items\\melee and checks the knife is a melee weapon with its blade first.",
+      "setup": {"suite": "docs-melee", "picture": "melee_knife"},
+      "callouts": [],
+      "annotate": {}
+    },
+    {
+      "id": "gun-muzzle-device-own-inspector",
+      "kind": "unity",
+      "pages": ["gun-muzzle-device-own.md"],
+      "what": "The TubeKit Muzzle Device inspector of the Rail Kit flash hider (the Muzzle Device starter on MuzzleDevice_A2FlashHider, as it comes): Template, Mass, Colliders, Suppressed, Flash Suppression, Smoke Suppression, and Inaccuracy, every value off, and the line on the template's mounts. Needs the sheet of MuzzleDevice_A2FlashHider (game build v200609).",
+      "setup": {"open": "properties", "target": "item:MuzzleDevice:TubeKitMuzzleDevice", "size": [520, 840], "sheets": ["MuzzleDevice_A2FlashHider"]},
+      "callouts": ["Template", "the line on the template's mounts"],
+      "annotate": {}
+    },
+    {
+      "id": "gun-muzzle-device-own-scene",
+      "kind": "unity",
+      "pages": ["gun-muzzle-device-own.md"],
+      "what": "The Scene view on the Rail Kit flash hider's prefab with the MuzzleDevice_A2FlashHider sheet drawn behind it, framed on the sheet from the side: the body along z from the root, the end of the thread. Needs the sheet of MuzzleDevice_A2FlashHider.",
+      "setup": {"open": "scene", "target": "item:MuzzleDevice", "view": [12, -90], "sheets": ["MuzzleDevice_A2FlashHider"], "frame": "sheet", "tools": "hidden", "zoom": 0.8},
+      "callouts": ["the root, the end of the thread"],
+      "annotate": {}
+    },
+    {
+      "id": "gun-muzzle-device-own-in-game",
+      "kind": "game",
+      "pages": ["gun-muzzle-device-own.md"],
+      "what": "The Rail Kit flash hider (the Muzzle Device starter on MuzzleDevice_A2FlashHider: a body of shapes) on the game's M4A1, put on through the game's own attaching, held level 1.2 m above the floor of the Indoor Range, from its side, framed by Docs.Frame. The suite docs-muzzledevice reads Rail Kit's items\\muzzledevice and checks the flash hider goes on first.",
+      "setup": {"suite": "docs-muzzledevice", "picture": "muzzle_device_own"},
+      "callouts": [],
+      "annotate": {}
+    },
+    {
       "id": "item-glove-skin-in-game",
       "kind": "game",
       "pages": ["item-glove-skin.md"],
@@ -599,7 +653,7 @@
     {
       "id": "code-wrist-menu-page",
       "kind": "game",
-      "pages": ["code-wrist-menu.md"],
+      "pages": ["code-wrist-menu.md", "code-first-mod.md"],
       "what": "My Mod's settings page on the wrist menu in the Hub: Enabled and Speed.",
       "setup": {"suite": "docs-wrist", "picture": "mods_page"},
       "callouts": [],
@@ -1461,6 +1515,33 @@
       "annotate": {}
     },
     {
+      "id": "gun-spas12-parts",
+      "kind": "unity",
+      "pages": ["gun-spas12.md"],
+      "what": "The end of the TubeKit Firearm inspector of the fixture's Spas (the SPAS-12), scrolled down with Transform and TubeKit Item folded: Parts and Points listing Pump: pump and Stock: stock, each with the template's part in brackets. Needs the sheet of SPAS12 (game build v200609).",
+      "setup": {"open": "properties", "target": "item:Spas:TubeKitFirearm", "size": [520, 840], "sheets": ["SPAS12"], "scroll": "bottom", "collapse": ["Transform", "TubeKitItem"]},
+      "callouts": ["Parts and Points"],
+      "annotate": {}
+    },
+    {
+      "id": "gun-spas12-scene",
+      "kind": "unity",
+      "pages": ["gun-spas12.md"],
+      "what": "The Scene view on the fixture's Spas with the SPAS12 sheet drawn behind it, framed on the whole template (setup.frame sheet): the pump's and the stock's boxes green, every other part of the template orange (Hide Template Bound draws them). Needs the sheet of SPAS12.",
+      "setup": {"open": "scene", "target": "item:Spas", "view": [8, -90], "sheets": ["SPAS12"], "frame": "sheet", "tools": "hidden", "zoom": 0.75},
+      "callouts": ["the pump's and the stock's green boxes", "the SPAS-12's parts it still draws, orange"],
+      "annotate": {}
+    },
+    {
+      "id": "gun-spas12-fired",
+      "kind": "game",
+      "pages": ["gun-spas12.md"],
+      "what": "The Rail Kit SPAS (SPAS12, its pump and stock plain boxes bound as the pump and the stock) held level in the Indoor Range after three shots from its tube, from its right side. The suite checks the three shots before the picture.",
+      "setup": {"suite": "docs-guns", "picture": "spas_fired"},
+      "callouts": [],
+      "annotate": {}
+    },
+    {
       "id": "gun-bolt-action-open",
       "kind": "game",
       "pages": ["gun-bolt-action.md"],
@@ -1841,6 +1922,10 @@
       "setup": {"suite": "docs-showcase-course", "picture": "course"},
       "callouts": [],
       "annotate": {}
-    }
+    },
+    {"id": "code-wrist-menu-rows", "kind": "game", "pages": ["code-wrist-menu.md"], "what": "My Mod's page on the wrist menu in the Hub as code-wrist-menu.md step 5 makes it, its first screen: Enabled (On), Speed (100 %), and Style (Plain), with Back, Previous, the counter 1/2, and Next under them. The docs-wrist suite adds the page's other rows at run time with the same calls as the page's code.", "setup": {"suite": "docs-wrist", "picture": "wrist_rows"}, "callouts": [], "annotate": {}},
+    {"id": "code-wrist-menu-tip", "kind": "game", "pages": ["code-wrist-menu.md"], "what": "The same page's second screen with Show Tips at On: the line Pin the menu to drag a slider shows under it, the rows below moved down. The suite pages to Show Tips, waits, presses it, and pictures that screen.", "setup": {"suite": "docs-wrist", "picture": "wrist_tip"}, "callouts": [], "annotate": {}},
+    {"id": "code-wrist-menu-locked", "kind": "game", "pages": ["code-wrist-menu.md"], "what": "The page's second screen in a Facility run (the suite sets the self-test's place to Facility): God Mode dimmed, with Not during a run in place of its value, and the line Changes apply at once.", "setup": {"suite": "docs-wrist", "picture": "wrist_locked"}, "callouts": [], "annotate": {}},
+    {"id": "code-wrist-menu-retubed", "kind": "game", "pages": ["code-wrist-menu.md"], "what": "The wrist menu's RETUBED tab drawn by a RETUBED with its own wrist page (TubeKit its client), its list's first screen: RETUBED's sections (Graphics, Spectator, Spectator Effects, Desktop), then Say Hello. The suite presses Previous until the first screen shows. Taken on a game copy whose RETUBED has the wrist handshake. The suite skips the picture where TubeKit draws the tab.", "setup": {"suite": "docs-wrist", "picture": "retubed_list"}, "callouts": [], "annotate": {}}
   ]
 }

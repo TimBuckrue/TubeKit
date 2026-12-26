@@ -11,7 +11,7 @@
     "minReader": { "type": ["integer", "null"], "minimum": 1 },
     "id": { "type": "string", "minLength": 1 },
     "contentId": { "type": "string", "minLength": 1 },
-    "kind": { "enum": ["firearm", "magazine", "round"] },
+    "kind": { "enum": ["firearm", "magazine", "round", "melee", "muzzleDevice"] },
     "name": { "type": ["string", "null"] },
     "tubekit": { "type": ["string", "null"] },
     "retubed": { "type": ["string", "null"] },
@@ -24,7 +24,7 @@
       "propertyNames": {
         "examples": ["frame", "slide", "bolt", "barrel", "trigger", "hammer", "safety", "selector", "slideStop", "magazineCatch",
                      "chargingHandle", "dustCover", "stock", "recoilSpring", "extractor", "boltHandle", "latch", "ejector",
-                     "breechBlock", "cylinder", "crane"]
+                     "breechBlock", "cylinder", "crane", "actionLock", "pump"]
       },
       "additionalProperties": { "type": "string" }
     },
@@ -39,13 +39,16 @@
         "examples": ["mass", "firearm.slideTravel", "firearm.recoilFactor", "firearm.inaccuracyMOA", "magazine.capacity",
                      "magazine.visibleRounds", "magazine.stack.spacing", "magazine.stack.straight", "magazine.stack.curveRadius",
                      "round.projectiles", "round.velocity", "round.spread", "round.inaccuracy", "round.projectile.mass",
-                     "round.projectile.diameter", "round.projectile.length"]
+                     "round.projectile.diameter", "round.projectile.length", "melee.bluntDamage",
+                     "muzzleDevice.flashSuppression", "muzzleDevice.smokeSuppression", "muzzleDevice.inaccuracyMOA"]
       },
       "additionalProperties": { "type": ["number", "null"] }
     },
     "firearm": { "$ref": "#/$defs/firearm" },
     "magazine": { "$ref": "#/$defs/magazine" },
     "round": { "$ref": "#/$defs/round" },
+    "melee": { "$ref": "#/$defs/melee" },
+    "muzzleDevice": { "$ref": "#/$defs/muzzleDevice" },
     "sounds": {
       "type": ["array", "null"],
       "items": {
@@ -66,7 +69,9 @@
   "allOf": [
     { "if": { "properties": { "kind": { "const": "firearm" } } }, "then": { "required": ["firearm"] } },
     { "if": { "properties": { "kind": { "const": "magazine" } } }, "then": { "required": ["magazine"] } },
-    { "if": { "properties": { "kind": { "const": "round" } } }, "then": { "required": ["round"] } }
+    { "if": { "properties": { "kind": { "const": "round" } } }, "then": { "required": ["round"] } },
+    { "if": { "properties": { "kind": { "const": "melee" } } }, "then": { "required": ["melee"] } },
+    { "if": { "properties": { "kind": { "const": "muzzleDevice" } } }, "then": { "required": ["muzzleDevice"] } }
   ],
   "$defs": {
     "vec3": { "type": "array", "items": { "type": "number" }, "minItems": 3, "maxItems": 3 },
@@ -151,7 +156,7 @@
         "hands": {
           "type": "object",
           "additionalProperties": { "enum": ["both", "left", "right", "none"] },
-          "description": "Each control the template has (magazineRelease, slideRelease, slideLock, safety, selector, actionLock, cylinderRelease, ejector, hammer) to the hand that may work it. Missing in a sheet of TubeKit 1.1 or older."
+          "description": "Each control the template has (magazineRelease, slideRelease, slideLock, carrierRelease, safety, selector, actionLock, cylinderRelease, ejector, hammer) to the hand that may work it. Missing in a sheet of TubeKit 1.1 or older."
         }
       }
     },
@@ -237,6 +242,43 @@
         "recoilMultiplier": { "type": ["number", "null"] },
         "damageMultiplier": { "type": ["number", "null"] },
         "dragMultiplier": { "type": ["number", "null"] }
+      }
+    },
+    "melee": {
+      "type": "object",
+      "description": "Format 10's melee weapon: its blades in the order of MeleeWeapon.blades (a package's melee.blades index), its grab points, whether its grab point is its root, and each blunt part's colliders.",
+      "properties": {
+        "blades": {
+          "type": ["array", "null"],
+          "items": {
+            "type": "object",
+            "required": ["index"],
+            "properties": {
+              "index": { "type": "integer", "minimum": 0 },
+              "path": { "type": ["string", "null"] },
+              "pos": { "$ref": "#/$defs/vec3" },
+              "rot": { "$ref": "#/$defs/quat" },
+              "length": { "type": ["number", "null"] },
+              "width": { "type": ["number", "null"] },
+              "sharpness": { "type": ["number", "null"] },
+              "point": { "type": "boolean" },
+              "colliders": { "$ref": "#/$defs/texts" }
+            }
+          }
+        },
+        "grabPoints": { "$ref": "#/$defs/texts" },
+        "gripOnRoot": { "type": "boolean" },
+        "blunts": { "type": ["array", "null"], "items": { "$ref": "#/$defs/texts" } }
+      }
+    },
+    "muzzleDevice": {
+      "type": "object",
+      "description": "Format 10's muzzle device: the mount types its thread fits, its bore in millimeters, its mounts' object names (the points rail:<name>), and whether it suppresses. Its muzzle is the point muzzle.",
+      "properties": {
+        "mountTypes": { "$ref": "#/$defs/texts" },
+        "bore": { "type": ["number", "null"] },
+        "mounts": { "$ref": "#/$defs/texts" },
+        "suppressed": { "type": "boolean" }
       }
     }
   }

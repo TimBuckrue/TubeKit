@@ -1,8 +1,8 @@
 # Settings and buttons on the wrist menu
 
 Every mod's settings pages are on the wrist menu's RETUBED tab with no work of its own, so the player changes them mid-run
-without finding a VendO. This recipe keeps its main page on the wrist only, locks one setting during Facility runs,
-keeps one page off the wrist, and adds two buttons of the mod's own to the tab.
+without finding a VendO. This recipe locks one setting during Facility runs, hides a row while a switch is off, keeps
+one page off the wrist, and adds two buttons of the mod's own to the tab.
 
 ## The code
 
@@ -25,10 +25,13 @@ public class Drills : BaseUnityPlugin
         var par = Config.Bind("Drills", "Par", 3f, new ConfigDescription("The par time, in seconds.", new AcceptableValueRange<float>(1f, 10f)));
         var ammo = Config.Bind("Drills", "Free Ammo", false, "Refills the magazine after each drill.");
 
-        // The page is on the wrist menu's RETUBED tab only, so the VendO's ConfiguR app stays short.
-        var page = mod.Settings.AddPage("Drills", new SettingsPageOptions { OnConfiguR = false });
+        // The page is on the wrist menu's RETUBED tab only, the default, so the VendO's ConfiguR app stays short.
+        var page = mod.Settings.AddPage("Drills");
         page.Toggle(timer, "Shot Timer");
         page.Slider(par, "Par", new SliderOptions { Step = 0.5f, Format = v => v.ToString("0.0") + " s" });
+        // Shown only while the timer is off: a hidden row takes no room.
+        var note = page.Label("Turn on Shot Timer for a par");
+        note.ShownWhen = () => !timer.Value;
         // Locked during Facility runs: dimmed there, with "Not during a run" on the wrist.
         var free = page.Toggle(ammo, "Free Ammo");
         free.AllowedIn = SettingsPlaces.Hub | SettingsPlaces.Sandbox;
@@ -64,7 +67,8 @@ Turn the inside of the wrist toward your face. The wrist menu has a **RETUBED** 
 the mods' buttons, then every mod's settings pages, five a screen with **Previous** and **Next**. In a sandbox level
 the list starts with **Start Drill** and **Drill Settings**, then **Drills**, and ends with **TubeKit**, TubeKit's own
 page. A press of **Drills** shows its rows with
-the wrist's own fields, and **Back** returns to the list. In a Facility run, **Free Ammo** is dimmed and says **Not
+the wrist's own fields, and **Back** returns to the list. The line under **Par** shows only while **Shot Timer** is
+off. In a Facility run, **Free Ammo** is dimmed and says **Not
 during a run**. **Drills** is not in the VendO's ConfiguR app, and **Drill Setup** is on the VendO only.
 
 ## Notes
@@ -72,9 +76,12 @@ during a run**. **Drills** is not in the VendO's ConfiguR app, and **Drill Setup
 - **No work needed.** Every settings page shows on the wrist unless `SettingsPageOptions.OnWristMenu` is false. A
   change there is written to the entry, saved, and raises `SettingChanged` and the row's `Changed`, as on the VendO, so
   both show the same value.
-- **Off ConfiguR.** `SettingsPageOptions.OnConfiguR = false` keeps a page on the wrist only. It still shows in ConfiguR
-  while the wrist cannot show it: when `OnWristMenu` is false too, or `TubeFeatures.WristMenu` is unavailable. So no
-  player loses the page.
+- **ConfiguR.** A page is on the wrist only by default. `SettingsPageOptions.OnConfiguR = true` makes it a ConfiguR tab
+  too. A page also shows in ConfiguR while the wrist cannot show it (`OnWristMenu` false, or `TubeFeatures.WristMenu`
+  unavailable) and when a VendO button opens it. So no player loses a page.
+- **RETUBED's own wrist page.** RETUBED 0.3.1 and newer draw the RETUBED tab themselves. TubeKit then puts the mod's
+  pages and buttons on it and draws no tab. The code is the same. The list then starts with RETUBED's sections, and
+  pages go in the order of their titles.
 - **Pin the menu to drag.** The wrist menu closes when the wrist turns away. Press the menu hand's Primary button to
   pin it in place, then drag a slider. A toggle or a choice is a short slider of its options.
 - **Runs.** Settings show in Facility runs too, since the ConfiguR app on any Facility VendO already allows them.

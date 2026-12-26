@@ -75,7 +75,7 @@ namespace TubeKitTests.Settings
                 Config.SettingChanged += (s, a) => { if (a.ChangedSetting == e) Count1("entry " + key); };
             }
 
-            Page = Mod.Settings.AddPage(Title, new SettingsPageOptions { Order = 1 });
+            Page = Mod.Settings.AddPage(Title, new SettingsPageOptions { Order = 1, OnConfiguR = true });
             ToggleRow = Page.Toggle(Toggle, "Toggle");
             PickRow = Page.Choice(Pick, "Pick");
             LongRow = Page.Choice(Long, "Long", LongOptions, LongShown);
@@ -94,9 +94,9 @@ namespace TubeKitTests.Settings
                 string label = r.Label;
                 r.Changed += _ => Count1("row " + label);
             }
-            Shared = Mod.Settings.AddPage("Shared", new SettingsPageOptions { Key = SharedKey });
+            Shared = Mod.Settings.AddPage("Shared", new SettingsPageOptions { Key = SharedKey, OnConfiguR = true });
             Shared.Label("The first mod's shared page.");
-            WristOnly = Mod.Settings.AddPage("Wrist Only", new SettingsPageOptions { OnConfiguR = false });
+            WristOnly = Mod.Settings.AddPage("Wrist Only");   // the default: on the wrist only
             WristOnly.Label("A page kept out of ConfiguR.");
 
             Mod.SelfTest.Suite("settings", run => SettingsSuite.Run(run, this), new SelfTestOptions { TimeLimitSeconds = 1200f });
@@ -119,9 +119,9 @@ namespace TubeKitTests.Settings
             Mod = TubeMod.Register(this);
             Toggle = Config.Bind("Test", "Toggle", false, "The second mod's toggle.");
             // the same title as the first mod's page: the made keys differ by the GUID
-            Page = Mod.Settings.AddPage(SettingsTestMod.Title, new SettingsPageOptions { Order = -1 });
+            Page = Mod.Settings.AddPage(SettingsTestMod.Title, new SettingsPageOptions { Order = -1, OnConfiguR = true });
             Page.Toggle(Toggle, "Toggle");
-            Shared = Mod.Settings.AddPage("Shared", new SettingsPageOptions { Key = SettingsTestMod.SharedKey });
+            Shared = Mod.Settings.AddPage("Shared", new SettingsPageOptions { Key = SettingsTestMod.SharedKey, OnConfiguR = true });
             Shared.Label("The second mod's shared page.");
         }
     }
@@ -396,7 +396,7 @@ namespace TubeKitTests.Settings
             run.Check("EnabledWhen is read again when an entry of the page changes", off && !Dimmed(cond), $"dimmed with Toggle off {off}, with Toggle on {Dimmed(cond)}");
 
             run.Stage("late pages and rows", 30);
-            var late = m.Mod.Settings.AddPage("TubeKit Late", new SettingsPageOptions { Order = 2 });
+            var late = m.Mod.Settings.AddPage("TubeKit Late", new SettingsPageOptions { Order = 2, OnConfiguR = true });
             late.Button("Late Button", () => { });
             var lateRow = m.Page.Label("A row added late.");
             yield return Frames(2);

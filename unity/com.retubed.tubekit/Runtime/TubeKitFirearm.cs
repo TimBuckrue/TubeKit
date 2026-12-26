@@ -54,13 +54,16 @@ namespace TubeKit.Unity
         [Tooltip("Locking the slide or bolt back on its catch.")]
         public ControlHand slideLock;
 
+        [Tooltip("Letting a pump gun's round carrier down from where it is held up, such as the SPAS-12's.")]
+        public ControlHand carrierRelease;
+
         [Tooltip("A selector with a safe position and one way to fire, such as a thumb safety.")]
         public ControlHand safety;
 
         [Tooltip("Any other fire selector.")]
         public ControlHand selector;
 
-        [Tooltip("An action lock worked by a button.")]
+        [Tooltip("An action lock worked by a button, such as the SPAS-12's.")]
         public ControlHand actionLock;
 
         [Tooltip("A revolver's cylinder release.")]

@@ -108,13 +108,14 @@ The waits record a failed check when they run out of time ("the Hub came up with
 | [`OutputFolder`](#selftestrunoutputfolder) | Where pictures and results go. |
 | [`Passed`](#selftestrunpassed) | Checks passed so far. |
 | [`Suite`](#selftestrunsuite) | The suite's name. |
+| [`WristDrawnByRetubed`](#selftestrunwristdrawnbyretubed) | True when RETUBED draws the wrist menu's RETUBED tab and TubeKit's pages and buttons are on it (a RETUBED with its own wrist page). False when TubeKit draws the tab itself. The wrist calls of this class work in both. |
 | [`Check`](#selftestruncheck) | Records one check. |
 | [`ClearEverything`](#selftestruncleareverything) | Runs the wrist menu's Clear Everything: every item no hand holds is removed. |
 | [`CloseWristMenu`](#selftestrunclosewristmenu) | Lets go of the wrist menu: the game's own wrist menu logic is back. |
 | [`Guard`](#selftestrunguard) | Runs a part of the suite so that an exception in it, or in a coroutine it yields, is one failed check ("name ran to the end"), and the suite goes on. A finally block in the part runs however the part ends: at its end, on an exception, and when the run ends early, such as on a stage's time limit. |
 | [`LoadLevel`](#selftestrunloadlevel) | Loads a level by its content ID, the game's or a mod's, as the sandbox panel does, and waits until it settled. Records the check "level <ID> loaded", passed or failed. |
 | [`Log`](#selftestrunlog) | A line in the mod's log and in the results text. |
-| [`OpenSettings`](#selftestrunopensettings) | Opens one of the mod's settings pages in the Hub's ConfiguR app, as the player does on the VendO, and records the check "the settings page <title> is shown". Call it in the Hub. |
+| [`OpenSettings`](#selftestrunopensettings) | Opens one of the mod's settings pages in the Hub's ConfiguR app, as the player does on the VendO, and records the check "the settings page <title> is shown". Call it in the Hub. Only a page that is in ConfiguR opens here ([`SettingsPageOptions.OnConfiguR`](settings.md#settingspageoptionsonconfigur)). A page on the wrist only, the default, opens with [`SelfTestRun.OpenWristSettings`](#selftestrunopenwristsettings). |
 | [`OpenWristMenu`](#selftestrunopenwristmenu) | Holds the scene's wrist menu open on the desktop, at full scale 0.45 m in front of the head camera and facing it, and records the check "the wrist menu is open". The hold skips the game's own wrist menu logic for that menu until the next [`SelfTestRun.Stage`](#selftestrunstage), [`SelfTestRun.CloseWristMenu`](#selftestrunclosewristmenu), or the suite's end. The players' build has no hold: the check then fails with the reason. |
 | [`OpenWristSettings`](#selftestrunopenwristsettings) | Opens one of the mods' settings pages on the wrist menu as the player does (the RETUBED tab, Next or Previous to its entry, the entry), holding the menu open first, and records the check "the settings page <title> is shown on the wrist". |
 | [`Picture`](#selftestrunpicture) | Draws a picture from a point toward another and saves it as `<suite>_<name>.png` in the output folder: 1600 x 900, with the head camera's layers, background color, and post-processing, so a level's sky is the level's own. Its mean brightness is in [`SelfTestRun.LastPictureBrightness`](#selftestrunlastpicturebrightness). |
@@ -237,6 +238,16 @@ public string Suite { get; }
 
 The suite's name.
 
+### SelfTestRun.WristDrawnByRetubed
+
+Property.
+
+```csharp
+public bool WristDrawnByRetubed { get; }
+```
+
+True when RETUBED draws the wrist menu's RETUBED tab and TubeKit's pages and buttons are on it (a RETUBED with its own wrist page). False when TubeKit draws the tab itself. The wrist calls of this class work in both.
+
 ### SelfTestRun.Check
 
 Method.
@@ -329,7 +340,7 @@ Method.
 public IEnumerator OpenSettings(SettingsPage page, float seconds = 60);
 ```
 
-Opens one of the mod's settings pages in the Hub's ConfiguR app, as the player does on the VendO, and records the check "the settings page <title> is shown". Call it in the Hub.
+Opens one of the mod's settings pages in the Hub's ConfiguR app, as the player does on the VendO, and records the check "the settings page <title> is shown". Call it in the Hub. Only a page that is in ConfiguR opens here ([`SettingsPageOptions.OnConfiguR`](settings.md#settingspageoptionsonconfigur)). A page on the wrist only, the default, opens with [`SelfTestRun.OpenWristSettings`](#selftestrunopenwristsettings).
 
 Parameters:
 
@@ -1143,12 +1154,13 @@ run.Check("five shots", shots.ShotsFired == 5, shots.ToString());
 | [`ActionPosition`](#selftestarmsactionposition) | How far the gun's action is open, from 0 (closed) to 1 (all the way open): a bolt action's bolt (turned up is the first tenth), a self-loading or pump gun's bolt, a break action's barrels, a rolling block's block, or a revolver's crane. For a check's detail, as a measure of what [`SelfTestArms.OpenAction`](#selftestarmsopenaction) and [`SelfTestArms.CloseAction`](#selftestarmscloseaction) did. |
 | [`AttachToMuzzle`](#selftestarmsattachtomuzzle) | Puts a muzzle device, such as a suppressor, on the gun's muzzle through the game's own attaching, and screws a threaded one all the way on, as a hand does. It first checks what a hand meets: that the gun's muzzle mount is on, that its triggers reach the muzzle, where a hand holds the device (the mount itself may sit behind the muzzle, as the M4A1's does), and that the mount takes the device. |
 | [`BaseVelocity`](#selftestarmsbasevelocity) | A round's base muzzle velocity in meters a second, as its item definition says, before a gun's barrel changes it. A mod's round says its own: the package's velocity, or the template's times its velocity scale. |
+| [`Blades`](#selftestarmsblades) | A melee weapon's blades: each one's frame in the item's own frame (the cut runs from its origin along its +z), in the order of its template sheet's blades and of an item package's `melee.blades[].index`. |
 | [`Capacity`](#selftestarmscapacity) | The rounds a magazine holds, as its item definition says. A mod's magazine says its package's capacity. |
 | [`Carry`](#selftestarmscarry) | Holds an item still at a place, and moves an item that is already held there. Call it each physics frame with the next place to carry an item as a hand does, such as a magazine up to a gun's well. |
 | [`Chamber`](#selftestarmschamber) | Chambers the top round of the gun's magazine and cocks the hammer, as racking the slide does. A gun whose chamber is loaded already is left as it is. |
 | [`CloseAction`](#selftestarmscloseaction) | Closes the gun's action as a hand does and waits until it is closed and locked: a bolt pushed forward (it feeds the next round) and turned down, a pump's fore-end or a charging handle let forward, the barrels shut and latched, the block rolled forward, or the cylinder pushed in. A hand on a handle lets go. |
 | [`Cock`](#selftestarmscock) | Cocks the gun's hammer, as a thumb draws it back: a rolling block's or a break action's. A gun whose hammer is cocked already is left as it is. A revolver's hammer stays back only under a thumb on it, which a test on the desktop does not have: for a revolver the call says so and gives false. Fire a revolver double action. |
-| [`Cycle`](#selftestarmscycle) | Works the action once, as a hand does between shots: [`SelfTestArms.OpenAction`](#selftestarmsopenaction), then [`SelfTestArms.CloseAction`](#selftestarmscloseaction). A bolt action and a pump gun throw the case out and feed the next round. A break action, a rolling block, and a revolver open and close again: what their opening throws out is counted, and a round goes in only with [`SelfTestArms.LoadRounds`](#selftestarmsloadrounds) between the two. |
+| [`Cycle`](#selftestarmscycle) | Works the action once, as a hand does between shots: [`SelfTestArms.OpenAction`](#selftestarmsopenaction), then [`SelfTestArms.CloseAction`](#selftestarmscloseaction). A bolt action and a pump gun throw the case out and feed the next round. A break action, a rolling block, and a revolver open and close again: what their opening throws out is counted, and a round goes in only with [`SelfTestArms.LoadRounds`](#selftestarmsloadrounds) between the two. The SPAS-12, whose pump is locked in its semi-automatic mode, is worked in its pump mode and put back in semi-automatic. Take its safety off with [`SelfTestArms.Selector`](#selftestarmsselector) before the call, as a hand does: with the safety on, its bolt stays a tenth of the way back. Its action lock keeps the safety on until the hammer is cocked, so read the safety after the call. |
 | [`DrawnRounds`](#selftestarmsdrawnrounds) | The rounds the game draws in a magazine or a gun now (a magazine's stack, a chambered round, a round on a pump's carrier), each as the box around what is drawn of it in the round's own frame: the origin at its case head and +z toward the bullet, as a round's model is built. A round drawn as its template's round is drawn has the template's box. Compare a mod round's with its template round's, loaded the same way, to see that it sits where the game puts a round of its caliber. |
 | [`Feed`](#selftestarmsfeed) | Measures how the gun takes the top round of its seated magazine, before [`SelfTestArms.Chamber`](#selftestarmschamber): where the slide or bolt picks the round up as it goes forward, and whether the closed slide takes a round by itself while a hand moves the gun. Call it with a magazine seated by [`SelfTestArms.Insert`](#selftestarmsinsert), the chamber empty, and the slide closed. |
 | [`Fill`](#selftestarmsfill) | Fills a magazine with rounds of one item, in place of what it held. |
@@ -1249,6 +1261,22 @@ Parameters:
 
 Returns: The velocity, or 0 when it is not known (one log line says why).
 
+### SelfTestArms.Blades
+
+Method.
+
+```csharp
+public IList<Pose> Blades(GameObject item);
+```
+
+A melee weapon's blades: each one's frame in the item's own frame (the cut runs from its origin along its +z), in the order of its template sheet's blades and of an item package's `melee.blades[].index`.
+
+Parameters:
+
+- `item`: The melee weapon.
+
+Returns: One pose a blade, empty for brass knuckles. Null when the object is not a melee weapon or outside a self-test run (one log line says why).
+
 ### SelfTestArms.Capacity
 
 Method.
@@ -1341,7 +1369,7 @@ Method.
 public IEnumerator Cycle(GameObject gun, Action<ActionReport> done, float seconds = 10);
 ```
 
-Works the action once, as a hand does between shots: [`SelfTestArms.OpenAction`](#selftestarmsopenaction), then [`SelfTestArms.CloseAction`](#selftestarmscloseaction). A bolt action and a pump gun throw the case out and feed the next round. A break action, a rolling block, and a revolver open and close again: what their opening throws out is counted, and a round goes in only with [`SelfTestArms.LoadRounds`](#selftestarmsloadrounds) between the two.
+Works the action once, as a hand does between shots: [`SelfTestArms.OpenAction`](#selftestarmsopenaction), then [`SelfTestArms.CloseAction`](#selftestarmscloseaction). A bolt action and a pump gun throw the case out and feed the next round. A break action, a rolling block, and a revolver open and close again: what their opening throws out is counted, and a round goes in only with [`SelfTestArms.LoadRounds`](#selftestarmsloadrounds) between the two. The SPAS-12, whose pump is locked in its semi-automatic mode, is worked in its pump mode and put back in semi-automatic. Take its safety off with [`SelfTestArms.Selector`](#selftestarmsselector) before the call, as a hand does: with the safety on, its bolt stays a tenth of the way back. Its action lock keeps the safety on until the hammer is cocked, so read the safety after the call.
 
 Parameters:
 

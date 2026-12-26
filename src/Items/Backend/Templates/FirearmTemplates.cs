@@ -15,11 +15,18 @@
 //                  firing positions, else the first                     (M4A1Lower_Selector)
 //   safety         the selector whose positions are Safe and one firing position, else
 //                  FireControlGroup.trigger.triggerSafetyTransforms[0].transform (G17Gen3_Trigger/G17Gen3_TriggerSafety)
+//                  Neither takes a selector an action lock owns (SPASActionLock._selectorIndex): it locks the action,
+//                  it is not the gun's safety or fire selector
+//   actionLock     the action lock's selector's selectorTransforms[0].transform, else an ActionLock's first animation
+//                  entry's transform (_animation on v200609, animTransform before it)
+//   pump           SPASPumpHandle._pumpHandleTransform: a pump that slides apart from the bolt (the SPAS-12's). A pump
+//                  gun's fore-end that carries the bolt is its slide
 //   slideStop      BoltCatches[0].animationTransforms[0].transform     (G17Gen3_SlideCatch, M4A1Lower_BoltCatch)
 //   magazineCatch  GetMagazineWell(0)._magCatch.animationTransforms[0].transform (G17Gen3_MagazineCatch, M4A1Lower_MagRelease)
 //   chargingHandle a CyclicBoltHandle's boltHandleTransform.transform that is not the slide (_ChargingHandle)
 //   dustCover      DustCover.transforms[0].transform                    (_DustCover/M4A1Upper_DustCover)
-//   stock          the FirearmStock's own transform                    (_Stock)
+//   stock          the FirearmStock's own transform                    (_Stock), or FoldingStock._stockTransform when the
+//                  stock's transform is not under it, so a model bound to the stock folds with it
 //   recoilSpring   the SelfLoadingFirearmAnimatedSpring's transform    (G17Gen3_RecoilSpring)
 //   extractor      GetCyclicBolt(0).breeches.singleBreech.extractorTransforms[0].transform
 //                                                                       (G17Gen3_Slide/.../G17Gen3_Extractor)
@@ -89,6 +96,77 @@ namespace TubeKit.Backend
             return null;
         }
 
+        /// <summary>a game type of a newer build by its name, or null on a build without it</summary>
+        static Type GameType(string name)
+        {
+            try { return typeof(FirearmBase).Assembly.GetType("Footlong." + name, false); }
+            catch (Exception) { return null; }
+        }
+
+        static readonly Type ActionLockType = GameType("SPASActionLock"), PumpHandleType = GameType("SPASPumpHandle");
+
+        /// <summary>the components of a type under root, none when the build has no such type</summary>
+        internal static Component[] Components(GameObject root, Type type) =>
+            type == null || root == null ? new Component[0] : root.GetComponentsInChildren(type, true);
+
+        /// <summary>
+        /// the selectors an action lock owns (a SPASActionLock's _selectorIndex, into FireControlGroup.selectors.selectors):
+        /// the lock's own Safe and Fire, never the gun's safety or fire selector
+        /// </summary>
+        internal static HashSet<int> LockSelectors(GameObject root)
+        {
+            var set = new HashSet<int>();
+            foreach (var c in Components(root, ActionLockType))
+            {
+                int i = TemplateFields.Get(c, "_selectorIndex", -1);
+                if (i >= 0) set.Add(i);
+            }
+            return set;
+        }
+
+        /// <summary>
+        /// the selector a role takes, leaving out an action lock's: selector, the one with two or more firing positions,
+        /// else the first. safety, the one whose positions are Safe and one firing position. Only selectors that draw a
+        /// part count. Null when there is none
+        /// </summary>
+        internal static object SelectorFor(GameObject root, object fcg, string role)
+        {
+            object any = null, two = null, safety = null;
+            var locks = LockSelectors(root);
+            if (F(F(fcg, "selectors"), "selectors") is IList sels)
+                for (int i = 0; i < sels.Count; i++)
+                {
+                    var s = sels[i];
+                    if (s == null || locks.Contains(i) || First(F(s, "selectorTransforms")) == null) continue;
+                    if (any == null) any = s;
+                    int fire = 0;
+                    bool safe = false;
+                    if (F(s, "selectorPositions") is IList ps)
+                        foreach (var p in ps)
+                        {
+                            var ty = F(p, "type")?.ToString();
+                            if (ty == "Safe") safe = true; else if (ty != null) fire++;
+                        }
+                    if (fire >= 2 && two == null) two = s;
+                    if (safe && fire == 1 && safety == null) safety = s;
+                }
+            return role == "selector" ? two ?? any : safety;
+        }
+
+        /// <summary>
+        /// the stock's object, or the part a FoldingStock folds when the stock's object is not under it, so a model bound
+        /// to the stock folds with it
+        /// </summary>
+        static Transform FoldingPart(GameObject root, Transform stock)
+        {
+            foreach (var fs in root.GetComponentsInChildren<FoldingStock>(true))
+            {
+                var moving = F(fs, "_stockTransform") as Transform;
+                if (moving != null && !stock.IsChildOf(moving)) return moving;
+            }
+            return stock;
+        }
+
         /// <summary>the template's object for a role, from the template's own data, or null</summary>
         [MethodImpl(MethodImplOptions.NoInlining)]
         internal static Transform Role(GameObject root, string role)
@@ -108,27 +186,27 @@ namespace TubeKit.Backend
                 case "selector":
                 case "safety":
                 {
-                    Transform any = null, two = null, safety = null;
-                    if (F(F(fcg, "selectors"), "selectors") is IList sels)
-                        foreach (var s in sels)
-                        {
-                            var tr = First(F(s, "selectorTransforms"));
-                            if (tr == null) continue;
-                            if (any == null) any = tr;
-                            int fire = 0;
-                            bool safe = false;
-                            if (F(s, "selectorPositions") is IList ps)
-                                foreach (var p in ps)
-                                {
-                                    var ty = F(p, "type")?.ToString();
-                                    if (ty == "Safe") safe = true; else if (ty != null) fire++;
-                                }
-                            if (fire >= 2 && two == null) two = tr;
-                            if (safe && fire == 1 && safety == null) safety = tr;
-                        }
-                    if (role == "selector") return two ?? any;
-                    return safety ?? First(F(F(fcg, "trigger"), "triggerSafetyTransforms"));
+                    var s = SelectorFor(root, fcg, role);
+                    if (s != null) return First(F(s, "selectorTransforms"));
+                    return role == "safety" ? First(F(F(fcg, "trigger"), "triggerSafetyTransforms")) : null;
                 }
+                case "actionLock":
+                {
+                    // the selector an action lock owns (the SPAS-12's), else the lever of an ActionLock
+                    var sels = F(F(fcg, "selectors"), "selectors") as IList;
+                    foreach (int i in LockSelectors(root))
+                        if (sels != null && i < sels.Count) { var tr = First(F(sels[i], "selectorTransforms")); if (tr != null) return tr; }
+                    foreach (var a in root.GetComponentsInChildren<ActionLock>(true))
+                    {
+                        // v200609 keeps a list of entries, older builds one
+                        var tr = First(F(a, "_animation")) ?? TransformOf(F(a, "animTransform"));
+                        if (tr != null) return tr;
+                    }
+                    return null;
+                }
+                case "pump":
+                    foreach (var p in Components(root, PumpHandleType)) { var tr = F(p, "_pumpHandleTransform") as Transform; if (tr != null) return tr; }
+                    return null;
                 case "slideStop":
                     foreach (var bc in slf.BoltCatches ?? new BoltCatch[0]) { var tr = First(F(bc, "animationTransforms")); if (tr != null) return tr; }
                     return null;
@@ -150,7 +228,7 @@ namespace TubeKit.Backend
                     foreach (var d in root.GetComponentsInChildren<DustCover>(true)) { var tr = First(F(d, "transforms")); if (tr != null) return tr; }
                     return null;
                 case "stock":
-                    foreach (var s in root.GetComponentsInChildren<FirearmStock>(true)) return s.transform;
+                    foreach (var s in root.GetComponentsInChildren<FirearmStock>(true)) return FoldingPart(root, s.transform);
                     return null;
                 case "recoilSpring":
                     foreach (var s in root.GetComponentsInChildren<SelfLoadingFirearmAnimatedSpring>(true)) return s.transform;
@@ -362,6 +440,8 @@ namespace TubeKit.Backend
                 if (target == null) c.Warn("noforegrip", "the template has no fore grip, so the foreGrip point is not used");
                 else target.SetPositionAndRotation(fore.position, fore.rotation);
             }
+            // foreGrip2 to foreGrip9: extra holds of the template's fore grip (ExtraForeGrips.cs)
+            ExtraForeGrips.Add(c, Node, slf.mainGrip != null ? slf.mainGrip.transform : null);
             var stockNode = Node("stock");
             if (stockNode != null)
             {

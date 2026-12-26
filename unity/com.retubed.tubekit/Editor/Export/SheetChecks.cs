@@ -173,11 +173,11 @@ namespace TubeKit.Unity.Editor
         }
 
         /// <summary>The kind word of a sheet for a kind's component.</summary>
-        internal static string KindOf(Component c) => c is TubeKitRound ? "round" : c is TubeKitMagazine ? "magazine" : c is TubeKitFirearm ? "firearm" : null;
+        internal static string KindOf(Component c) => c is TubeKitRound ? "round" : c is TubeKitMagazine ? "magazine" : c is TubeKitFirearm ? "firearm" : c is TubeKitMelee ? "melee" : c is TubeKitMuzzleDevice ? "muzzleDevice" : null;
 
         /// <summary>The template a kind's component names.</summary>
         internal static string TemplateOf(Component c) =>
-            c is TubeKitRound r ? r.template : c is TubeKitMagazine m ? m.template : c is TubeKitFirearm f ? f.template : c is TubeKitGloves g ? g.template : null;
+            c is TubeKitRound r ? r.template : c is TubeKitMagazine m ? m.template : c is TubeKitFirearm f ? f.template : c is TubeKitGloves g ? g.template : c is TubeKitMelee me ? me.template : c is TubeKitMuzzleDevice md ? md.template : null;
     }
 
     /// <summary>A sheet's numbers as Unity's types, and what a sheet says about a binding.</summary>
@@ -288,6 +288,8 @@ namespace TubeKit.Unity.Editor
                 if (gun != null) SheetFirearm(sheet);
                 else if (magazine != null) SheetMagazine(sheet);
                 else if (round != null) SheetRound(sheet);
+                else if (melee != null) SheetMelee(sheet);
+                else if (device != null) SheetMuzzleDevice(sheet);
             }
             catch (Exception e)
             {
@@ -340,6 +342,13 @@ namespace TubeKit.Unity.Editor
             {
                 var p = kv.Value;
                 if (p == null || sheet.Point(kv.Key) != null || kv.Key == PackageReader.WellEntryPoint) continue;
+                // an extra hold is the template's fore grip copied: it needs the template to have one
+                if (PackageReader.ExtraForeGrip(kv.Key) > 0)
+                {
+                    if (sheet.Point(PackageReader.ForeGripPoint) == null)
+                        Warn(Who(p.gameObject) + " is Fore Grip Hold " + p.hold + ", and the template " + sheet.Id + " has no fore grip to copy, so it adds no hold.", p);
+                    continue;
+                }
                 if (p.role == PointRole.Rail)
                     Warn(Who(p.gameObject) + " is the rail " + (p.railName ?? "").Trim() + ", which the template " + sheet.Id
                          + " does not have, so it moves nothing. Choose one of the template's rails, or turn on Own Rail for a rail of the gun's own.", p);

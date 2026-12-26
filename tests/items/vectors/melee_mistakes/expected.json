@@ -1,0 +1,25 @@
+{
+  "package": "ok",
+  "items": [
+    "FineKnife"
+  ],
+  "skipped": {
+    "NoMelee": "melee",
+    "NoTemplate": "melee.template",
+    "HideWord": "melee.hideTemplate",
+    "CollidersWord": "melee.colliders",
+    "BluntBelow": "melee.bluntDamage",
+    "GripNode": "melee.points.grip",
+    "BladesText": "melee.blades",
+    "NoIndex": "melee.blades[0].index",
+    "IndexBelow": "melee.blades[0].index",
+    "TwiceIndex": "melee.blades[1].index",
+    "BladeNode": "melee.blades[0].node",
+    "LengthZero": "melee.blades[0].length",
+    "WidthText": "melee.blades[0].width",
+    "SharpBelow": "melee.blades[0].sharpness",
+    "NoBladeColliders": "melee.blades[0].colliders",
+    "BladeCollidersEmpty": "melee.blades[0].colliders"
+  },
+  "warnings": 0
+}

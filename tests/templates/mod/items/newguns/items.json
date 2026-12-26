@@ -1,0 +1,113 @@
+{
+  "format": "tubekit.items",
+  "version": 8,
+  "minReader": 1,
+  "producer": "written by hand",
+  "source": "TubeKit's test mod, the guns of game build v200609 as templates: a SPAS-12 whose pump, action lock lever, stock, and safety are drawn by boxes bound by role, its carrier release worked by the left hand only and its action lock by the right hand only, an AKS-74U whose folding stock and selector lever are boxes, a flattop AR-15 whose stock and selector are boxes, and a Cortari and a sawed-off coach gun whose barrels are boxes. The rest is the template's",
+  "materials": [
+    { "id": "Orange", "color": [0.95, 0.45, 0.1], "roughness": 0.6 },
+    { "id": "Red", "color": [0.85, 0.12, 0.1], "roughness": 0.5 },
+    { "id": "Yellow", "color": [0.95, 0.85, 0.15], "roughness": 0.5 },
+    { "id": "Blue", "color": [0.15, 0.35, 0.9], "roughness": 0.5 },
+    { "id": "Teal", "color": [0.1, 0.55, 0.55], "roughness": 0.5 }
+  ],
+  "items": [
+    {
+      "id": "TestSpas",
+      "kind": "firearm_from_template",
+      "name": "Test SPAS-12",
+      "nodes": [
+        { "name": "Badge", "primitive": "cube", "materials": ["Teal"], "pos": [0.03, 0.06, 0.3], "scale": [0.004, 0.02, 0.04] },
+        { "name": "PumpBox", "primitive": "cube", "materials": ["Orange"], "pos": [0, 0.055, 0.47], "scale": [0.064, 0.078, 0.285] },
+        { "name": "LockBox", "primitive": "cube", "materials": ["Red"], "pos": [-0.009, 0.045, 0.094], "scale": [0.004, 0.045, 0.03] },
+        { "name": "StockBox", "primitive": "cube", "materials": ["Blue"], "pos": [0, -0.002, -0.3], "scale": [0.042, 0.106, 0.037] },
+        { "name": "SafetyBox", "primitive": "cube", "materials": ["Yellow"], "pos": [0.002, 0.041, 0.116], "scale": [0.02, 0.011, 0.011] }
+      ],
+      "firearm": {
+        "template": "SPAS12",
+        "parts": [
+          { "role": "pump", "node": "PumpBox" },
+          { "role": "actionLock", "node": "LockBox" },
+          { "role": "stock", "node": "StockBox" },
+          { "role": "safety", "node": "SafetyBox" }
+        ],
+        "hideTemplate": "bound",
+        "colliders": "template",
+        "hands": { "carrierRelease": "left", "actionLock": "right" }
+      },
+      "vendo": { "description": "A SPAS-12 whose pump, action lock lever, stock, and safety are boxes, its carrier released by the left hand only and its action locked by the right hand only. For TubeKit's tests." }
+    },
+    {
+      "id": "TestAksu",
+      "kind": "firearm_from_template",
+      "name": "Test AKS-74U",
+      "nodes": [
+        { "name": "Badge", "primitive": "cube", "materials": ["Teal"], "pos": [0.03, 0, 0.1], "scale": [0.004, 0.02, 0.04] },
+        { "name": "StockBox", "primitive": "cube", "materials": ["Blue"], "pos": [0, -0.05, -0.37], "scale": [0.038, 0.107, 0.253] },
+        { "name": "SelectorBox", "primitive": "cube", "materials": ["Yellow"], "pos": [0.018, 0.0, 0.0], "scale": [0.004, 0.02, 0.06] }
+      ],
+      "firearm": {
+        "template": "AKS74U",
+        "parts": [
+          { "role": "stock", "node": "StockBox" },
+          { "role": "selector", "node": "SelectorBox" }
+        ],
+        "hideTemplate": "bound",
+        "colliders": "template"
+      },
+      "vendo": { "description": "An AKS-74U whose folding stock and selector lever are boxes. For TubeKit's tests." }
+    },
+    {
+      "id": "TestFlattop",
+      "kind": "firearm_from_template",
+      "name": "Test flattop AR-15",
+      "nodes": [
+        { "name": "Badge", "primitive": "cube", "materials": ["Teal"], "pos": [0.03, 0, 0.1], "scale": [0.004, 0.02, 0.04] },
+        { "name": "StockBox", "primitive": "cube", "materials": ["Blue"], "pos": [0, -0.02, -0.33], "scale": [0.04, 0.08, 0.16] },
+        { "name": "SelectorBox", "primitive": "cube", "materials": ["Yellow"], "pos": [0, -0.034, -0.147], "scale": [0.03, 0.006, 0.006] }
+      ],
+      "firearm": {
+        "template": "CivFlattopAR15",
+        "parts": [
+          { "role": "stock", "node": "StockBox" },
+          { "role": "selector", "node": "SelectorBox" }
+        ],
+        "hideTemplate": "bound",
+        "colliders": "template"
+      },
+      "vendo": { "description": "A flattop AR-15 whose stock and selector are boxes. For TubeKit's tests." }
+    },
+    {
+      "id": "TestCortari",
+      "kind": "firearm_from_template",
+      "name": "Test Cortari shotgun",
+      "nodes": [
+        { "name": "Badge", "primitive": "cube", "materials": ["Teal"], "pos": [0.03, 0, 0], "scale": [0.004, 0.02, 0.04] },
+        { "name": "BarrelsBox", "primitive": "cube", "materials": ["Orange"], "pos": [0, 0.02, 0.25], "scale": [0.05, 0.025, 0.4] }
+      ],
+      "firearm": {
+        "template": "CortariShotgun_12Gauge",
+        "parts": [ { "role": "barrel", "node": "BarrelsBox" } ],
+        "hideTemplate": "bound",
+        "colliders": "template"
+      },
+      "vendo": { "description": "A break action on the Cortari shotgun, its barrels drawn by a box. For TubeKit's tests." }
+    },
+    {
+      "id": "TestSawedOff",
+      "kind": "firearm_from_template",
+      "name": "Test sawed-off coach gun",
+      "nodes": [
+        { "name": "Badge", "primitive": "cube", "materials": ["Teal"], "pos": [0.03, 0, 0], "scale": [0.004, 0.02, 0.04] },
+        { "name": "BarrelsBox", "primitive": "cube", "materials": ["Orange"], "pos": [0, 0.02, 0.15], "scale": [0.05, 0.025, 0.25] }
+      ],
+      "firearm": {
+        "template": "CoachGun12g_SawedOff",
+        "parts": [ { "role": "barrel", "node": "BarrelsBox" } ],
+        "hideTemplate": "bound",
+        "colliders": "template"
+      },
+      "vendo": { "description": "A break action on the sawed-off coach gun, its two barrels drawn by a box. For TubeKit's tests." }
+    }
+  ]
+}

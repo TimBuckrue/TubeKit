@@ -88,32 +88,6 @@ namespace TubeKit.Backend
             Add(list, F(sel, "selectorTransforms"), Selector, names.ToArray(), sel);
         }
 
-        /// <summary>
-        /// the selector of a self-loading gun a role takes, as FirearmTemplates.Role finds it: selector, the one with two or
-        /// more firing positions, else the first. safety, the one whose positions are Safe and one firing position
-        /// </summary>
-        static object SelectorFor(object fcg, string role)
-        {
-            object any = null, two = null, safety = null;
-            if (F(F(fcg, "selectors"), "selectors") is IList sels)
-                foreach (var s in sels)
-                {
-                    if (!(F(s, "selectorTransforms") is IList trs) || trs.Count == 0 || TransformOf(trs[0]) == null) continue;
-                    if (any == null) any = s;
-                    int fire = 0;
-                    bool safe = false;
-                    if (F(s, "selectorPositions") is IList ps)
-                        foreach (var p in ps)
-                        {
-                            var ty = F(p, "type")?.ToString();
-                            if (ty == "Safe") safe = true; else if (ty != null) fire++;
-                        }
-                    if (fire >= 2 && two == null) two = s;
-                    if (safe && fire == 1 && safety == null) safety = s;
-                }
-            return role == "selector" ? two ?? any : safety;
-        }
-
         static readonly string[] TriggerEnds = { "rest", "pulled" }, HammerEnds = { "down", "back" }, SafetyEnds = { "safe", "fire" },
                                  CatchEnds = { "down", "up" }, MagCatchEnds = { "rest", "pressed" };
 
@@ -134,10 +108,10 @@ namespace TubeKit.Backend
                 {
                     case "trigger": Add(list, F(F(fcg, "trigger"), "transforms"), Travel, TriggerEnds); break;
                     case "hammer": Add(list, F(F(fcg, "hammer"), "transforms"), Travel, HammerEnds); break;
-                    case "selector": { var s = SelectorFor(fcg, role); if (s != null) AddSelector(list, s, role); break; }
+                    case "selector": { var s = FirearmTemplates.SelectorFor(root, fcg, role); if (s != null) AddSelector(list, s, role); break; }
                     case "safety":
                     {
-                        var s = SelectorFor(fcg, role);
+                        var s = FirearmTemplates.SelectorFor(root, fcg, role);
                         if (s != null) AddSelector(list, s, role);
                         else Add(list, F(F(fcg, "trigger"), "triggerSafetyTransforms"), Travel, SafetyEnds);
                         break;

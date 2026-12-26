@@ -106,6 +106,34 @@ namespace TubeKit.Backend
         internal SheetPoint FollowerRest, FollowerParent, FollowerPose;   // no Path
     }
 
+    /// <summary>format 10: a muzzle device's thread (mount types and bore), its mounts' names, and whether it suppresses</summary>
+    internal sealed class SheetMuzzleDevice
+    {
+        internal readonly List<string> MountTypes = new List<string>(), Mounts = new List<string>();
+        internal double Bore = double.NaN;
+        internal bool Suppressed;
+    }
+
+    /// <summary>format 10: a melee weapon's blades, grab points, and blunt parts</summary>
+    internal sealed class SheetMelee
+    {
+        internal readonly List<SheetBlade> Blades = new List<SheetBlade>();
+        internal readonly List<string> GrabPoints = new List<string>();
+        internal bool GripOnRoot;
+        /// <summary>the colliders' paths of each blunt part (MeleeWeapon.blunts), in order</summary>
+        internal readonly List<List<string>> Blunts = new List<List<string>>();
+    }
+
+    /// <summary>one of a melee weapon's blades (MeleeWeapon.blades[Index]): its object, frame in the root's frame, sizes, and colliders</summary>
+    internal sealed class SheetBlade
+    {
+        internal int Index;
+        internal SheetPoint At;                        // Path is the blade's object
+        internal double Length = double.NaN, Width = double.NaN, Sharpness = double.NaN;
+        internal bool Point;
+        internal readonly List<string> Colliders = new List<string>();
+    }
+
     internal sealed class SheetRound
     {
         internal string Caliber, Projectile;
@@ -133,7 +161,7 @@ namespace TubeKit.Backend
         /// <summary>the roles of firearm.parts, in the order a sheet lists them</summary>
         internal static readonly string[] RoleNames = { "frame", "slide", "bolt", "barrel", "trigger", "hammer", "safety", "selector",
                                                         "slideStop", "magazineCatch", "chargingHandle", "dustCover", "stock", "recoilSpring", "extractor",
-                                                        "boltHandle", "latch", "ejector", "breechBlock", "cylinder", "crane" };
+                                                        "boltHandle", "latch", "ejector", "breechBlock", "cylinder", "crane", "actionLock", "pump" };
 
         internal string Id, ContentId, Kind, Name;
         readonly string tubekit, retubed, game, unity;
@@ -145,6 +173,8 @@ namespace TubeKit.Backend
         internal SheetFirearm Firearm;
         internal SheetMagazine Magazine;
         internal SheetRound Round;
+        internal SheetMelee Melee;
+        internal SheetMuzzleDevice MuzzleDevice;
         /// <summary>a firearm's or magazine's sound sets and their sounds (TemplateSheetSounds)</summary>
         internal readonly List<SheetSound> Sounds = new List<SheetSound>();
         internal readonly List<string> Problems = new List<string>();
@@ -377,6 +407,43 @@ namespace TubeKit.Backend
                 w.Key("recoilMultiplier").Num(r.RecoilMultiplier);
                 w.Key("damageMultiplier").Num(r.DamageMultiplier);
                 w.Key("dragMultiplier").Num(r.DragMultiplier);
+                w.Close('}');
+            }
+            if (Melee != null)
+            {
+                var m = Melee;
+                w.Key("melee").Open('{');
+                w.Key("blades").Open('[');
+                foreach (var b in m.Blades)
+                {
+                    w.Item().Inline('{');
+                    w.Key("index").Int(b.Index);
+                    w.Key("path").Str(b.At.Path);
+                    w.Key("pos").Vec(b.At.Pos);
+                    w.Key("rot").Vec(b.At.Rot);
+                    w.Key("length").Num(b.Length);
+                    w.Key("width").Num(b.Width);
+                    w.Key("sharpness").Num(b.Sharpness);
+                    w.Key("point").Bool(b.Point);
+                    w.Key("colliders").Strs(b.Colliders);
+                    w.Close('}');
+                }
+                w.Close(']');
+                w.Key("grabPoints").Strs(m.GrabPoints);
+                w.Key("gripOnRoot").Bool(m.GripOnRoot);
+                w.Key("blunts").Open('[');
+                foreach (var bl in m.Blunts) { w.Item(); w.Strs(bl); }
+                w.Close(']');
+                w.Close('}');
+            }
+            if (MuzzleDevice != null)
+            {
+                var d = MuzzleDevice;
+                w.Key("muzzleDevice").Open('{');
+                w.Key("mountTypes").Strs(d.MountTypes);
+                w.Key("bore").Num(d.Bore);
+                w.Key("mounts").Strs(d.Mounts);
+                w.Key("suppressed").Bool(d.Suppressed);
                 w.Close('}');
             }
             if (Kind != "round")

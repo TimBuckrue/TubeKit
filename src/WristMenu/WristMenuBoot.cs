@@ -1,5 +1,6 @@
-// The wrist menu module's start, called once from Kit.Start: it checks every game member the module needs, patches the
-// wrist menu's start once for every mod, gives the Settings module its second book (the wrist menus), and sets
+// The wrist menu module's start, called once from Kit.Start: on a RETUBED with its own wrist page TubeKit becomes its
+// client and stops here (WristClient). Else it checks every game member the module needs, patches the wrist menu's start
+// once for every mod, gives the Settings module its second book (the wrist menus), and sets
 // TubeFeatures.WristMenu. A missing member turns the module unavailable with one sentence that names it, and the VendO's
 // ConfiguR app keeps every settings page. Owner: the wrist menu module.
 using System;
@@ -12,6 +13,23 @@ namespace TubeKit.Backend
         internal static void Boot()
         {
             var f = TubeFeatures.WristMenu;
+            // a RETUBED that draws its own wrist page: TubeKit is its client and draws no tab (WristClient.cs)
+            bool client = false;
+            try { client = WristClient.Start(); }
+            catch (Exception e) { KitLog.Warning("TubeKit could not look for RETUBED's wrist page, so it draws its own tab: " + e.GetType().Name + ": " + e.Message); }
+            if (client)
+            {
+                // the game members TubeKit reads of the wrist menu (the live menu, its tabs) are found as without a host:
+                // the self-test's hold and its reads use them
+                string unread = null;
+                try { unread = WristMenus.Probe(); }
+                catch (Exception e) { unread = e.GetType().Name + ": " + e.Message; }
+                if (unread != null) KitLog.Detail("wrist menu: the self-test cannot read the game's wrist menu: " + unread);
+                f.SetAvailable();
+                Lifecycle.SceneLoaded += _ => SettingsHub.RefreshNow(null);
+                WristButtonHub.UpdateAll();
+                return;
+            }
             string missing;
             try { missing = WristMenus.Probe(); }
             catch (Exception e) { missing = e.GetType().Name + ": " + e.Message; }
@@ -34,7 +52,7 @@ namespace TubeKit.Backend
                 WristButtonHub.UpdateAll();
                 return;
             }
-            var book = new SettingsBook<UnityEngine.MonoBehaviour, SettingsPage, SettingsRow>(WristMenus.Instance, SettingsHub.Compare);
+            var book = new SettingsBook<object, SettingsPage, SettingsRow>(WristMenus.Instance, SettingsHub.Compare);
             foreach (var p in SettingsHub.AllPages()) book.AddPage(p);
             SettingsHub.WristBook = book;
             f.SetAvailable();

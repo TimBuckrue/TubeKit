@@ -20,14 +20,14 @@ import sys
 FORMAT_NAME = "tubekit.template"
 READER_VERSION = 1
 SUFFIX = ".template.json"
-KINDS = ["firearm", "magazine", "round"]
+KINDS = ["firearm", "magazine", "round", "melee", "muzzleDevice"]
 SHAPES = ["box", "sphere", "capsule", "mesh"]
 # how firearm.motions moves an object
 MOTION_TYPES = ["rotation", "linear", "scale"]
 # the roles of firearm.parts and the points of firearm.points, as the item package format names them
 ROLES = ["frame", "slide", "bolt", "barrel", "trigger", "hammer", "safety", "selector", "slideStop", "magazineCatch",
          "chargingHandle", "dustCover", "stock", "recoilSpring", "extractor",
-         "boltHandle", "latch", "ejector", "breechBlock", "cylinder", "crane"]
+         "boltHandle", "latch", "ejector", "breechBlock", "cylinder", "crane", "actionLock", "pump"]
 # TubeKit's kinds of a gun's action that a gun can be built on (firearm.kind)
 GUN_KINDS = ["selfLoading", "pump", "boltAction", "breakAction", "rollingBlock", "revolver"]
 POINTS = ["muzzle", "action", "mainGrip", "foreGrip", "stock"]
@@ -434,6 +434,45 @@ def _round(s, paths):
     return out
 
 
+def _melee(s, paths):
+    """a melee weapon: its blades by index with their objects, frames, sizes, and colliders, its grab points, whether
+    its grab point is its root, and its blunt parts' colliders"""
+    blades = s.get("blades")
+    if blades is None:
+        blades = []
+    if not isinstance(blades, list):
+        _fail("melee.blades", "must be a list of blades")
+    out = {"blades": []}
+    for i, b in enumerate(blades):
+        p = f"melee.blades[{i}]"
+        if not isinstance(b, dict):
+            _fail(p, "must be an object")
+        n = b.get("index")
+        if not _is_whole(n) or n < 0:
+            _fail(p + ".index", "must be a whole number, 0 or more")
+        out["blades"].append({"index": int(n), "path": _path_or_null(b, "path", p + ".path", paths),
+                              "pos": _vec(b, "pos", p + ".pos", 3, None), "rot": _rot(b, "rot", p + ".rot"),
+                              "length": _num_or_null(b, "length", p + ".length"), "width": _num_or_null(b, "width", p + ".width"),
+                              "sharpness": _num_or_null(b, "sharpness", p + ".sharpness"), "point": _bool(b, "point", p + ".point", False),
+                              "colliders": _paths(b, "colliders", p + ".colliders", paths)})
+    out["grabPoints"] = _paths(s, "grabPoints", "melee.grabPoints", paths)
+    out["gripOnRoot"] = _bool(s, "gripOnRoot", "melee.gripOnRoot", False)
+    blunts = s.get("blunts")
+    if blunts is None:
+        blunts = []
+    if not isinstance(blunts, list):
+        _fail("melee.blunts", "must be a list of lists of object paths")
+    out["blunts"] = [_paths({"x": x}, "x", f"melee.blunts[{i}]", paths) for i, x in enumerate(blunts)]
+    return out
+
+
+def _muzzle_device(s, paths):
+    """a muzzle device: the mount types its thread fits, its bore in millimeters, its mounts' object names, and whether
+    it suppresses"""
+    return {"mountTypes": _texts(s, "mountTypes", "muzzleDevice.mountTypes"), "bore": _num_or_null(s, "bore", "muzzleDevice.bore"),
+            "mounts": _texts(s, "mounts", "muzzleDevice.mounts"), "suppressed": _bool(s, "suppressed", "muzzleDevice.suppressed", False)}
+
+
 def _sounds(top, paths):
     """a gun's or magazine's sound sets: each where its object names it, its class and name, and its sounds by field"""
     v = top.get("sounds")
@@ -488,7 +527,7 @@ def _check(top):
         s[k] = v
     kind = top.get("kind")
     if kind not in KINDS:
-        _fail("kind", "must be firearm, magazine, or round")
+        _fail("kind", "must be firearm, magazine, round, melee, or muzzleDevice")
     s["kind"] = kind
     name = top.get("name")
     if name is not None and not isinstance(name, str):
@@ -521,7 +560,7 @@ def _check(top):
     sec = top.get(kind)
     if not isinstance(sec, dict):
         _fail(kind, f"must be an object for a {kind} sheet")
-    s[kind] = {"firearm": _firearm, "magazine": _magazine, "round": _round}[kind](sec, paths)
+    s[kind] = {"firearm": _firearm, "magazine": _magazine, "round": _round, "melee": _melee, "muzzleDevice": _muzzle_device}[kind](sec, paths)
     s["sounds"] = _sounds(top, paths)
     s["problems"] = _texts(top, "problems", "problems")
     return s

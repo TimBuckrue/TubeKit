@@ -1,4 +1,4 @@
-# The item package format, version 9
+# The item package format, version 10
 
 An item package is a folder that describes items as data: `items.json`, and the converted meshes, textures, sounds,
 and pictures it names. TubeKit's converter writes one from a first-game mod. A mod ships it beside its DLL, or makes it
@@ -44,8 +44,14 @@ draw order. `particle` makes a material for a level's particle system. See [A ma
 magazine's `stack.top` move the top round on the template's fit too, and adds `stack.lean`, which leans the stack's
 line. See [The top round](#the-top-round). Everything else of formats 1 to 8 is unchanged.
 
+Format 10 adds the kind `melee`: a knife, a club, a tool, or brass knuckles made from a game melee item, with its blades
+where the package puts them. See [A melee weapon](#a-melee-weapon). It adds the kind `muzzleDevice`: a flash hider, a
+brake, a suppressor, or a rail adapter made from a game muzzle device. See [A muzzle device](#a-muzzle-device).
+Everything of formats 1 to 9 is unchanged.
+
 This page is for converter authors and mod authors who write or check a package. The JSON schema is
-[schemas/tubekit.items.v9.json](schemas/tubekit.items.v9.json). Format 8's is
+[schemas/tubekit.items.v10.json](schemas/tubekit.items.v10.json). Format 9's is
+[schemas/tubekit.items.v9.json](schemas/tubekit.items.v9.json), format 8's is
 [schemas/tubekit.items.v8.json](schemas/tubekit.items.v8.json), format 7's is
 [schemas/tubekit.items.v7.json](schemas/tubekit.items.v7.json), format 6's is
 [schemas/tubekit.items.v6.json](schemas/tubekit.items.v6.json), format 5's is
@@ -225,6 +231,10 @@ nothing of format 2, so it keeps `"version": 1`. The kinds made from a template 
 - A `stack.lean` past 20 degrees either way keeps `"version": 9`: TubeKit 1.2.0 reads the same field with a limit of
   20, and skips such a magazine with `magazine.stack.lean: must be from -20 to 20.` A mod with one sets its TubeKit
   Version to 1.2.1 or later, so TubeKit 1.2.0 does not load the mod at all.
+- A package with a melee weapon or a muzzle device sets `"version": 10` and keeps its `minReader`. A reader of format 9 skips each melee
+  weapon with "Kind 'melee' is unknown. This kind is not supported by this TubeKit version." and reads the other items
+  as before. A melee weapon in a package of version 9 or less is skipped with `kind: the kind melee needs "version": 10
+  or more.` A muzzle device is skipped the same way. The export asks for the TubeKit that reads format 10.
 - TubeKit 1.0.0 reads formats 1 to 6. TubeKit 1.1.0 and 1.1.1 read formats 1 to 7. TubeKit 1.2.0 reads formats 1 to
   9. No TubeKit was released that reads format 8 and not 9.
 
@@ -527,7 +537,7 @@ item starts.
 
 | Field | Rule |
 | --- | --- |
-| `kind` | `laserlight`, `optic`, `grip`, `muzzle`, or `other`. Default `other`. |
+| `kind` | `laserlight`, `optic`, `grip`, `muzzle`, or `other`. Default `other`. The game sorts attachments by it. `muzzle` does not make the item a muzzle device: it does not thread onto a muzzle, and a shot does not leave from it. |
 | `mounts` | A list of mount type IDs, at least one: a full content ID such as `"extref://footlong.base/1913Rail"`, or `own:<id>` for a mount type of the mod. Default the Picatinny rail. |
 | `railFootprint` | `[from, to]` along the rail, from at most to, or null for the drawn length. |
 | `allowDirectGrab` | True or false. Its grab points stay usable while mounted. Default true. |
@@ -739,10 +749,10 @@ The template is a gun of one of these kinds of action. A template sheet says its
 
 | Kind | The game's class | Game guns |
 | --- | --- | --- |
-| `selfLoading` | `SelfLoadingFirearm` | A handgun with a slide, a closed-bolt rifle or submachine gun, or a blowback gun, such as `G17Gen3` and `M4A1` |
+| `selfLoading` | `SelfLoadingFirearm` | A handgun with a slide, a closed-bolt rifle or submachine gun, or a blowback gun, such as `G17Gen3`, `M4A1`, `AKS74U`, and `CivFlattopAR15`. The `SPAS12` too: its pump is a mode of its own |
 | `pump` | `SelfLoadingFirearm` worked by its fore-end | `Model37`, `Model37_Extended`, `Model37_Stakeout` |
 | `boltAction` | `BoltActionFirearm` | `M24A1`, `M24A2`, `Mosin9130` |
-| `breakAction` | `BreachLoadingFirearm`, a break action or a derringer | `ThrowbackSingleShotgun_12Gauge`, `CoachGun12g`, `ContenderG2`, the derringers |
+| `breakAction` | `BreachLoadingFirearm`, a break action or a derringer | `ThrowbackSingleShotgun_12Gauge`, `CoachGun12g`, `CoachGun12g_Full`, `CoachGun12g_SawedOff`, `CortariShotgun_12Gauge`, `ContenderG2`, the derringers |
 | `rollingBlock` | `BreachLoadingFirearm`, a rolling block | `RollingBlockRifle8x50`, `RollingBlockCreedmoor`, `RollingBlock1867Pistol` |
 | `revolver` | `Revolver` | `PythonRevolver`, `Model442Revolver` |
 
@@ -768,6 +778,7 @@ kinds with a warning.
 | `firearm.points.well` | The magazine well: the node's place and direction become the well's, so a magazine goes in along the model's own well. Use it for a model whose well is not where the template's is. Without it the well moves with `action` and keeps the template's direction. A template with no well, such as a revolver, ignores it with a warning. |
 | `firearm.points.wellEntry` | Format 4. Where the magazine's root is as it starts into the well: a magazine slides from it to the well, turned as the well all the way, so the line between the two is the well's path and their distance its length. The well's triggers, which catch a magazine at the mouth, turn and move with the path. For a template whose well puts a magazine in along a path, as the game's self-loading guns do. Without it the path is the template's. In a package of version 3 or less it is ignored with a warning. |
 | `firearm.points.mainGrip`, `.foreGrip`, `.stock` | The template's grab point or stock point of that meaning. |
+| `firearm.points.foreGrip2` to `.foreGrip9` | TubeKit 1.4.0. Each an extra hold of the template's fore grip at its node: the support hand takes the nearest hold, and the gun aims between the hands as with the first. Controls on the template's fore grip, such as a magazine release, stay on the first. Used only with `foreGrip`, else ignored with a warning. Not on a pistol's support hold, which goes with its main grip one to one: there it is left out with a warning. A hand shape of the template's fore grip shapes each extra hold too, unless a hand shape names the extra hold, such as `_HandguardGrab_foreGrip2`. An older TubeKit ignores these points with a warning. |
 | `firearm.points["rail:<name>"]` | The template's attachment mount of that object name. |
 | `firearm.rails` | Format 4. A list of rails of the gun's own, which the template does not have. See [Rails of a gun's own](#rails-of-a-guns-own). Default empty. |
 | `firearm.slideTravel` | Meters, 0 or more: the drawn travel of the slide or carrier. The simulated travel stays the template's. A `selfLoading` or `pump` template only: another kind ignores it with a warning. |
@@ -785,7 +796,7 @@ The roles of each kind:
 
 | Kind | Roles |
 | --- | --- |
-| `selfLoading`, `pump` | `frame`, `slide` (a pump's fore-end and carrier), `bolt`, `barrel`, `trigger`, `hammer`, `safety`, `selector`, `slideStop`, `magazineCatch`, `chargingHandle`, `dustCover`, `stock`, `recoilSpring`, `extractor` |
+| `selfLoading`, `pump` | `frame`, `slide` (a pump's fore-end and carrier), `bolt`, `barrel`, `trigger`, `hammer`, `safety`, `selector`, `slideStop`, `magazineCatch`, `chargingHandle`, `dustCover`, `stock` (the part that folds, on a folding stock), `recoilSpring`, `extractor`, `actionLock` (the action lock's lever), `pump` (a pump that slides apart from the bolt, such as the SPAS-12's) |
 | `boltAction` | `frame`, `bolt` (the part that slides), `boltHandle` (the handle, when it turns apart from the bolt), `trigger`, `hammer` (the cocking piece), `safety`, `magazineCatch`, `stock` |
 | `breakAction` | `frame`, `barrel` (the barrels on their hinge), `latch` (the top lever), `ejector`, `trigger`, `hammer` (the first), `safety`, `stock` |
 | `rollingBlock` | `frame`, `breechBlock`, `ejector`, `trigger`, `hammer`, `safety`, `stock` |
@@ -969,9 +980,10 @@ the button does nothing for that control, and the hand shows no pose for it.
 | `magazineRelease` | The magazine release. |
 | `slideRelease` | Dropping the slide or bolt from its catch. |
 | `slideLock` | Locking the slide or bolt back on its catch. |
+| `carrierRelease` | Letting a pump gun's round carrier down from where it is held up, such as the SPAS-12's. |
 | `safety` | A selector with a safe position and one way to fire, such as the M1911A1's thumb safety. |
 | `selector` | Any other fire selector, such as the M4A1's. |
-| `actionLock` | An action lock worked by a button. |
+| `actionLock` | An action lock worked by a button, such as the SPAS-12's. |
 | `cylinderRelease` | A revolver's cylinder release. |
 | `ejector` | A revolver's ejector worked by a button. |
 | `hammer` | A revolver's hammer cocked by a button. |
@@ -1359,6 +1371,138 @@ A map of the wrong kind is drawn as it is, with one warning that says what to fi
 tex/grid_gloves.f45t is a linear map, such as a normal or packed map, and the base map is a color map. Export it as a
 color texture.`
 
+## A melee weapon
+
+A melee weapon is made from a game melee item, its **template**: a knife, an axe, a hammer, a crowbar, a pipe wrench, a
+nightstick, or brass knuckles. The copy keeps the template's swing, cut, stab, throw, hold, and sounds. The package
+brings the look, where each blade cuts, and a few numbers.
+
+- **The template** is a game item with a `MeleeWeapon` on its root. The enemies' weapons (`SosigMelee_*`) and the
+  bayonets, which are attachments as well, cannot be templates. The game content list marks the melee items it can.
+- **Its blades.** A template has its blades in an order, which its template sheet lists by `index`. A blade cuts and
+  stabs from its frame: its origin, along its own axes, for its length. A blade the package leaves out keeps the
+  template's frame and numbers, so a model of the template's size needs no binding at all.
+- **Its colliders.** With the template's colliders the item is as solid as the template, and its blades cut with the
+  template's colliders, so the model keeps about the template's shape. With the colliders from its nodes, each blade
+  names the node whose colliders it cuts with, with those of the nodes under it, and the blunt parts take every other
+  node collider.
+- **Its hold.** The template's grab points stay where they are, or move together with `points.grip`. Brass knuckles
+  have their grab point on their root: hand shapes say how they are held.
+- The definition's handedness, type, and damage type are the template's.
+
+| Field | Rule |
+| --- | --- |
+| `melee.template` | Required. The game melee item, by ID. |
+| `melee.hideTemplate` | `all` (the template's renderers are hidden) or `none`. Default `all` when a node draws, else `none`. |
+| `melee.colliders` | `template` or `nodes`. Default `nodes` when a node has a collider, else `template`. |
+| `melee.blades` | A list, each one of the template's blades. |
+| `melee.blades[].index` | Required. The template's blade, as its sheet numbers it, from 0. A blade the template does not have is ignored with a warning. |
+| `melee.blades[].node` | The node whose place and turn are the blade's frame. Null for the template's. |
+| `melee.blades[].length`, `melee.blades[].width` | Meters, above 0. Null for the template's. |
+| `melee.blades[].sharpness` | 0 or more. Null for the template's. |
+| `melee.blades[].colliders` | The node whose colliders, and those of the nodes under it, the blade cuts with. Required with `colliders` `nodes`, ignored with a warning otherwise. |
+| `melee.bluntDamage` | The blunt damage multiplier, 0 or more. Null for the template's. |
+| `melee.points.grip` | A node: the template's grab points move together so the first one sits there. Null for the template's. |
+
+A knife with a longer blade of its own:
+
+```json
+{
+  "id": "Bowie",
+  "kind": "melee",
+  "name": "Bowie Knife",
+  "nodes": [
+    { "name": "Handle", "mesh": 0, "materials": ["Wood"], "colliders": [{ "shape": "box", "size": [0.025, 0.03, 0.12] }] },
+    { "name": "Blade", "pos": [0, 0, 0.04] },
+    { "name": "Steel", "parent": "Blade", "mesh": 1, "materials": ["Steel"], "colliders": [{ "shape": "box", "center": [0, 0, 0.1], "size": [0.004, 0.035, 0.2] }] }
+  ],
+  "melee": {
+    "template": "KitchenKnife",
+    "blades": [{ "index": 0, "node": "Blade", "length": 0.2, "colliders": "Steel" }]
+  },
+  "vendo": { "description": "A long knife." }
+}
+```
+
+### Mistakes in a melee weapon
+
+A mistake skips the item, such as `melee.template: is required.`, `melee.blades[0].colliders: is required while the
+item takes its colliders from its nodes: name the node with the blade's colliders.`, or
+`melee.blades[1].index: another blade already has the index 0.`
+
+When the game's content is up, the template is checked, and a melee weapon that cannot be made is unavailable, with one
+line in the mod's log, `<id> (melee weapon on <template>) is unavailable: <why>.`, where the reason is one of:
+
+- `the game has no item <template>. Name a game item's ID as the template`
+- `<template> is an enemy's weapon, which a player cannot hold. Choose a melee item from the VendO, such as KitchenKnife`
+- `the template <template> has no MeleeWeapon on its root, so it is not a melee item`
+- `the template <template> is also an attachment (a bayonet), which this TubeKit version does not make`
+
+## A muzzle device
+
+A muzzle device is made from a game muzzle device, its **template**: a flash hider, a brake, a suppressor, or one of
+the rail adapters. The copy keeps the template's thread, how it screws on and comes off, its suppression, and its
+mounts. The package brings the look, where the shot leaves, a few numbers, and rails of its own.
+
+- **The template** is a game item with a muzzle device definition. The thread protector cannot be one: a gun's
+  [mount cover](#mount-covers) does that. The game content list marks the muzzle devices it can.
+- **It threads on where the template does.** Its root is the end of the thread: build the model on the template's
+  layout, as its sheet draws it. Its thread's mount types and its bore are the template's, so it goes on every gun
+  whose muzzle takes the template, game guns and guns of mods alike, and the VendO lists it with them. A gun's
+  thread protector hides while it is on.
+- **Its muzzle** is where the shot and the flash leave while it is on a gun. `points.muzzle` moves it.
+- **Its mounts.** The template's own, such as a rail adapter's rail or a flash hider's mount for a suppressor, move
+  with `points["rail:<name>"]`. A node's `mount` adds a rail of the device's own, where attachments go. A mount of a
+  muzzle thread type is left out with a warning: a device makes no thread of its own.
+- **One look on every gun.** A template that draws another mesh on another gun draws the package's model on all of
+  them.
+
+| Field | Rule |
+| --- | --- |
+| `muzzleDevice.template` | Required. The game muzzle device, by ID. |
+| `muzzleDevice.hideTemplate` | `all` (the template's renderers are hidden) or `none`. Default `all` when a node draws, else `none`. |
+| `muzzleDevice.colliders` | `template` or `nodes`. Default `nodes` when a node has a collider, else `template`. |
+| `muzzleDevice.points.muzzle` | A node: where the shot and the flash leave. Null for the template's. |
+| `muzzleDevice.points["rail:<name>"]` | A node: the template's mount of that object name moves there. |
+| `muzzleDevice.suppressed` | True or false: whether it is a suppressor. Null for the template's. |
+| `muzzleDevice.flashSuppression`, `muzzleDevice.smokeSuppression` | From 0 to 1: how much of the flash and of the smoke it takes away. Null for the template's. |
+| `muzzleDevice.inaccuracyMOA` | 0 or more: the inaccuracy it adds. Null for the template's. |
+
+The other numbers of a muzzle device, its velocity, gas, recoil, and choke, are the template's.
+
+A longer flash hider with a short rail on top:
+
+```json
+{
+  "id": "LongHider",
+  "kind": "muzzleDevice",
+  "name": "Long Flash Hider",
+  "nodes": [
+    { "name": "Body", "mesh": 0, "materials": ["Steel"] },
+    { "name": "Muzzle", "pos": [0, 0, 0.06] },
+    { "name": "TopRail", "pos": [0, 0.013, 0.03], "mount": { "length": 0.03 } }
+  ],
+  "muzzleDevice": {
+    "template": "MuzzleDevice_A2FlashHider",
+    "points": { "muzzle": "Muzzle" },
+    "flashSuppression": 0.9
+  },
+  "vendo": { "description": "A longer flash hider with a rail." }
+}
+```
+
+### Mistakes in a muzzle device
+
+A mistake skips the item, such as `muzzleDevice.template: is required.`, `muzzleDevice.flashSuppression: must be from
+0 to 1.`, or `muzzleDevice.points.muzzle: no node of the item is named Tip.`
+
+When the game's content is up, the template is checked, and a muzzle device that cannot be made is unavailable, with
+one line in the mod's log, `<id> (muzzle device on <template>) is unavailable: <why>.`, where the reason is one of:
+
+- `the game has no item <template>. Name a game item's ID as the template`
+- `<template> is not a muzzle device. Choose a game muzzle device, such as MuzzleDevice_A2FlashHider`
+- `<template> is a thread protector, which a gun's mount cover makes. Choose a flash hider, a brake, a suppressor, or a rail adapter`
+
 ## Skins
 
 A skin changes how a game item looks. It is not an item of its own: every copy of each item it names draws with it,
@@ -1377,7 +1521,7 @@ and everything it does stay the game's. The package brings the look.
 - **Enemies' guns are other items.** An enemy's gun is an item of its own, such as `SosigGun_M9`, so a skin for a
   player's gun does not show on it.
 - **The player chooses.** With one skin for an item installed, the item has it. With several, the player picks one,
-  or `Default`, the game's own look, on the `Skins` page in ConfiguR. The choice is kept in TubeKit's own settings,
+  or `Default`, the game's own look, on the `Skins` page of the wrist menu's RETUBED tab. The choice is kept in TubeKit's own settings,
   `BepInEx\config\retubed.tubekit.cfg`, not in a save.
 - **Nothing is saved.** The game's saves never name a skin. With the mod gone, the item is the game's again.
 - **What it costs.** A skin that replaces maps adds only its own textures. An overlay makes one new base map for each
@@ -1507,7 +1651,9 @@ An item without a `hub` part is in the sandbox VendOs only, free there as every 
 the Hub's VendO and in the VendOs of Facility runs, at its price, from its unlock level, and on a chip in the Facility
 levels it names. In the sandbox it stays free.
 
-Every kind can be sold: rounds, magazines, and guns made from a game item, and props and attachments. A prop or an
+Every kind can be sold: rounds, magazines, guns, and gloves made from a game item, and props and attachments. A glove's
+price left out is its template's: the game's gloves have one from game build v200609, and none before it, so there each
+resource left out is 0. A prop or an
 attachment has no template to take a price from, so its `hub` part needs `price` with at least one of `meat`,
 `mustard`, and `metal`, and each one it leaves out is 0. The item needs its `vendo` part, since the VendO lists it
 from there.

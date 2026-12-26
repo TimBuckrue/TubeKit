@@ -126,7 +126,7 @@ Every word these pages use that you may not know, in one plain sentence each.
 | Self-loading gun | A gun that loads the next round itself as it fires, such as a pistol with a slide or the M4A1. |
 | Self-test | A test of your mod that runs in the game on the desktop, without a headset. **Test in Game** runs one. |
 | Signal | A name a TubeKit Trigger sends and a TubeKit On Signal listens for, such as `door open`. |
-| Skin | A mod's look for one of the game's own items, on every copy of it. The player picks one on ConfiguR's **Skins** page. See [A gun skin](item-gun-skin.md). |
+| Skin | A mod's look for one of the game's own items, on every copy of it. The player picks one on the **Skins** page of the wrist menu's **RETUBED** tab. See [A gun skin](item-gun-skin.md). |
 | Slide | The part of a pistol that runs back and forward as it fires. A pump gun's fore-end and carrier have the same role. |
 | Sosig | One of the game's enemies. A Sosig profile is one kind, such as a Greydog. |
 | Sound name | The game's name for one of its sounds, starting with `event:/`. The game's sound system calls a sound an event. |

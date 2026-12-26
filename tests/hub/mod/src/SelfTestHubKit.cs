@@ -111,7 +111,7 @@ namespace TubeKitHubTest
         internal static string Id(string id)
         {
             if (id.StartsWith("extref://", StringComparison.Ordinal)) return id;
-            var it = HubTestMod.I.Package?.Item(id);
+            var it = HubTestMod.I.Package?.Item(id) ?? HubTestMod.I.Gloves?.Item(id);
             return it != null ? it.ContentId : Base + id;
         }
 

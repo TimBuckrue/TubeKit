@@ -1,0 +1,30 @@
+{
+  "format": "tubekit.items",
+  "version": 10,
+  "minReader": 1,
+  "producer": "written by hand",
+  "source": "Rail Kit 1.0.0 by yourname, its Knife as the Knife starter makes it: a handle and a blade of Unity's shapes on the game's KitchenKnife, the blade on the template's blade",
+  "materials": [
+    { "id": "Knife_Handle", "color": [0.18, 0.12, 0.08], "roughness": 0.7, "metal": 0 },
+    { "id": "Knife_Steel", "color": [0.7, 0.72, 0.75], "roughness": 0.3, "metal": 1 }
+  ],
+  "items": [
+    {
+      "id": "Knife",
+      "kind": "melee",
+      "name": "Knife",
+      "nodes": [
+        { "name": "Handle", "primitive": "cube", "materials": ["Knife_Handle"], "pos": [0, -0.0012, -0.0122], "scale": [0.019, 0.028, 0.122],
+          "colliders": [{ "shape": "box", "size": [1, 1, 1] }] },
+        { "name": "Blade", "pos": [0, -0.0213, 0.05], "rot": [-0.0275, -0.0275, -0.7066, 0.7066] },
+        { "name": "BladeShape", "parent": "Blade", "primitive": "cube", "materials": ["Knife_Steel"], "pos": [-0.0045, 0, 0.1015],
+          "rot": [0.0275, 0.0275, 0.7066, 0.7066], "scale": [0.01, 0.046, 0.207], "colliders": [{ "shape": "box", "size": [1, 1, 1] }] }
+      ],
+      "melee": {
+        "template": "KitchenKnife",
+        "blades": [ { "index": 0, "node": "Blade", "colliders": "Blade" } ]
+      },
+      "vendo": { "name": "Knife", "folders": ["item:KitchenKnife"], "description": "" }
+    }
+  ]
+}

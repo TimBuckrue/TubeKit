@@ -7,7 +7,7 @@ Checks of your own that run in the game on the desktop.
 
 A suite of checks for My Mod that the game runs by itself: `test.cmd` starts the game in a window, without a headset,
 with its own saves and only TubeKit and your mod, runs your checks, and says PASS or FAIL. You add a check that opens
-My Mod's page in ConfiguR as a player does and reads what its slider shows. Run it after every change and after every
+My Mod's page on the wrist menu as a player does and reads what its slider shows. Run it after every change and after every
 game update.
 
 ## What you need
@@ -62,19 +62,19 @@ game update.
                run.Check("the settings page is there", run.Mod.Settings.Pages.Count == 1,
                          run.Mod.Settings.Pages.Count + " page(s)");
 
-               // as a player does: the page opened on a VendO, its switch pressed
-               run.Stage("the page in ConfiguR", 120);
-               yield return run.OpenSettings(page);
-               run.Check("the tab says My Mod", run.SettingsTabText(page) == "My Mod", run.SettingsTabText(page));
+               // as a player does: the page opened on the wrist menu, its switch pressed
+               run.Stage("the page on the wrist", 120);
+               yield return run.OpenWristSettings(page);
+               run.Check("the wrist menu shows the RETUBED tab", run.WristTab() == "RETUBED", run.WristTab());
                SettingsRow enabled = page.Rows[0];
                bool was = (bool)enabled.Entry.BoxedValue;
-               run.Check("a press of the switch changes the setting", run.PressSetting(enabled) && (bool)enabled.Entry.BoxedValue != was,
+               run.Check("a press of the switch changes the setting", run.PressWristSetting(enabled) && (bool)enabled.Entry.BoxedValue != was,
                          was + " became " + enabled.Entry.BoxedValue);
-               run.PressSetting(enabled);   // back as it was
+               run.PressWristSetting(enabled);   // back as it was
 
                // the second row, the slider, as the player sees it
                if (!run.Check("the page has a second row", page.Rows.Count > 1, page.Rows.Count + " row(s)")) yield break;
-               run.Check("the slider shows 100 %", run.SettingShown(page.Rows[1]) == "100 %", run.SettingShown(page.Rows[1]));
+               run.Check("the slider shows 100 %", run.WristSettingShown(page.Rows[1]) == "100 %", run.WristSettingShown(page.Rows[1]));
            }
        }
    }
@@ -82,11 +82,11 @@ game update.
 
    What is new:
 
-   - `run.OpenSettings(page)` opens the page in ConfiguR on a VendO as the player does, and records a check that it is
-     shown.
-   - `run.SettingShown(row)` reads what the row shows on the screen: **On** or **Off** for a switch, the text above a
+   - `run.OpenWristSettings(page)` holds the wrist menu open in front of the desktop's camera, opens the page as the
+     player does, and records a check that it is shown.
+   - `run.WristSettingShown(row)` reads what the row shows on the screen: **On** or **Off** for a switch, the value of a
      slider. It reads the screen, not the setting, so it also catches a page that does not show the right value.
-   - `run.PressSetting(row)` presses a switch's other side, as a player's hand would. `row.Entry` is the setting the
+   - `run.PressWristSetting(row)` presses a switch's other side, as a player's hand would. `row.Entry` is the setting the
      row shows, so the check reads its value after the press.
    - `if (!run.Check(...)) yield break;` stops the suite when the checks after it cannot work.
 
@@ -113,9 +113,9 @@ game update.
    `yourname.mymod.main.selftest.txt` has lines such as these:
 
    ```text
-   stage: the page in ConfiguR (limit 120 s)
-   check 02 PASS the settings page My Mod is shown: 2 rows, shown in 1 ConfiguR app(s)
-   check 03 PASS the tab says My Mod: My Mod
+   stage: the page on the wrist (limit 120 s)
+   check 02 PASS the settings page My Mod is shown on the wrist: 2 rows, shown on 1 wrist menu(s)
+   check 03 PASS the wrist menu shows the RETUBED tab: RETUBED
    check 04 PASS a press of the switch changes the setting: True became False
    ```
 

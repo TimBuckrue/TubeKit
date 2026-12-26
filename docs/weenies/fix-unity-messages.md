@@ -242,6 +242,7 @@ In **Problems**, with the item's ID before each line. See [Parts and points](gun
 | --- | --- |
 | `The template ... has no ..., so Hands: ... is not used. Set it to As the template.` | Press **Set ... to As the template**, or set the row under **Hands** to **As the template**. |
 | `The gun ... says which hand works its controls, which needs TubeKit 1.2.0 or newer. ...` | Press **Set TubeKit Version to 1.2.0**. |
+| `The gun ... binds an Action Lock or a Pump part, or says which hand works its Carrier Release, which needs TubeKit ...` | Press the **Set TubeKit Version** button on that line. |
 | `...: the ... takes no own motion, so Own Motion is not written. Turn Own Motion off.` | Press **Turn Own Motion off**. Own Motion works on a Trigger, Hammer, Safety, Selector, Slide Stop, or Magazine Catch. |
 | `...: Own Motion's ... must be from -360 to 360 degrees.`, or `-0.5 to 0.5 meters` | Fix the value. **Rotation** takes degrees and **Linear** takes meters. |
 | `The gun ... has a part with its own motion, which needs TubeKit 1.2.0 or newer. ...` | Press **Set TubeKit Version to 1.2.0**. |

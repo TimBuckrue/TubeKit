@@ -96,7 +96,7 @@ static class HubGreetingPatch
 
 ## What you see
 
-Each time the Hub loads, the log has `The Hub is loaded: <scene>`. With **Greet** off in the ConfiguR app, it has none.
+Each time the Hub loads, the log has `The Hub is loaded: <scene>`. With **Greet** off on the wrist menu's RETUBED tab, it has none.
 
 After a game update that renamed the class, the log has one warning at start, such as
 `Hub greeting is off: this game build is not as the mod knows it (MissingMemberException: Footlong.HubMusicController

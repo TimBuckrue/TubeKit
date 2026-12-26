@@ -23,7 +23,7 @@ Five things to know before you paint:
   skin for `G17Gen3` changes the Glock 17 only. Add the others to **Items** to skin them too.
 - Enemies' guns are other items. A skin of the player's Glock 17 does not show on an enemy's gun.
 - The player chooses. With several skins of one gun installed, the player picks one, or **Default**, on the **Skins**
-  page in ConfiguR.
+  page of the wrist menu's **RETUBED** tab.
 
 ## What you need
 
@@ -96,8 +96,8 @@ PASS G17Gen3: spawns through the VendO's spawning
 PASS G17Gen3: its material G17Gen3 draws the skin Red Stripe
 ```
 
-The picture `items_G17Gen3_RedStripe` shows the gun with your stripe. In the game, every Glock 17 has it. ConfiguR's
-**Skins** page has a row **Glock 17** with **Default** and **Red Stripe**: **Default** puts the game's look back on
+The picture `items_G17Gen3_RedStripe` shows the gun with your stripe. In the game, every Glock 17 has it. The
+**Skins** page of the wrist menu's **RETUBED** tab has a row **Glock 17** with **Default** and **Red Stripe**: **Default** puts the game's look back on
 every Glock 17 at once.
 
 ## If it did not work
@@ -109,7 +109,7 @@ every Glock 17 at once.
 | `G17Gen3 has no material ... Its materials: ...` | The line names a material the gun does not have. Remove the line, or read the item again after a game update. |
 | `The material ... of G17Gen3 has no base map, so a skin can only tint it. Keep only the Tint and the Normal Strength.` | Press **Keep only the Tint**. That material takes a color, never a texture. |
 | The stripe lands in the wrong place | Paint on the layout of the texture you chose for that material: each texture has a picture of its own. |
-| The gun keeps the game's look in the game | Open ConfiguR's **Skins** page and choose **Red Stripe** for the Glock 17. |
+| The gun keeps the game's look in the game | Open the **Skins** page on the wrist menu's **RETUBED** tab and choose **Red Stripe** for the Glock 17. |
 
 [Unity says something is wrong](fix-unity-messages.md) has the other messages.
 

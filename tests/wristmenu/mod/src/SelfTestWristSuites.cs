@@ -328,8 +328,9 @@ namespace TubeKitWristTest
     {
         static readonly string[] FirstScreen = { "TK Run", "TK Throw", "TK Page", WristTestMod.MainTitle, "Wrist Page 2" };
         static readonly string[] SecondScreen = { "Wrist Page 3", "Wrist Page 4", "Wrist Page 5", "Wrist Page 6", WristTestModTwo.Title };
-        // TubeKit's own page (the switch of mod items in the Hub and the Facility) is listed last, after every mod's
-        static readonly string[] ThirdScreen = { "TubeKit" };
+        // the wrist-world suite's page (Order 2), then TubeKit's own page (the switch of mod items in the Hub and the
+        // Facility), listed last, after every mod's
+        static readonly string[] ThirdScreen = { WristTestMod.WorldTitle, "TubeKit" };
 
         internal static IEnumerator Run(SelfTestRun run, WristTestMod m)
         {
@@ -337,6 +338,12 @@ namespace TubeKitWristTest
             run.Stage("wait for the Hub", 900);
             yield return run.WaitForHub();
             yield return run.WaitSettled();
+            if (run.WristDrawnByRetubed)
+            {
+                // every check here is of TubeKit's own tab: on RETUBED's page the wrist-world suite checks the rest
+                run.Check("this RETUBED draws its own wrist page, so TubeKit draws no tab (wrist-world checks that page)", true, run.WristMenuReport());
+                yield break;
+            }
 
             run.Stage("the module", 30);
             run.Check("the WristMenu feature is available", TubeFeatures.WristMenu.IsAvailable, TubeFeatures.WristMenu.ToString());
@@ -393,7 +400,7 @@ namespace TubeKitWristTest
             yield return run.OpenWristMenu();
             if (run.WristTab() != "RETUBED") { run.PressWristTab("RETUBED"); yield return Wrist.Slide(); }
             run.Check("Next shows the second screen", run.PressWristControl("Next") && run.WristListShown().SequenceEqual(SecondScreen), string.Join(", ", run.WristListShown()));
-            run.Check("Next shows the third screen: TubeKit's own page, last", run.PressWristControl("Next") && run.WristListShown().SequenceEqual(ThirdScreen), string.Join(", ", run.WristListShown()));
+            run.Check("Next shows the third screen: the world page, then TubeKit's own page, last", run.PressWristControl("Next") && run.WristListShown().SequenceEqual(ThirdScreen), string.Join(", ", run.WristListShown()));
             run.Check("there is no fourth screen", !run.PressWristControl("Next"));
             run.Check("Previous twice shows the first screen again", run.PressWristControl("Previous") && run.PressWristControl("Previous") && run.WristListShown().SequenceEqual(FirstScreen));
             var all = new List<string>();
@@ -456,6 +463,9 @@ namespace TubeKitWristTest
 
             run.Stage("the VendO shows the same values", 150);
             yield return run.OpenSettings(m.Main);
+            // the world page has the default: on the wrist only, so in no ConfiguR app while one is open
+            run.Check("a page on the wrist only is in no ConfiguR app", !m.World.OnConfiguR && m.World.ShownIn == 0 && m.World.ShownOnWrist >= 1 && m.Main.ShownIn >= 1,
+                      $"world page in {m.World.ShownIn} ConfiguR app(s), on {m.World.ShownOnWrist} wrist menu(s), the test page in {m.Main.ShownIn}");
             yield return run.OpenWristSettings(m.Main);
             foreach (var r in new[] { m.FlagRow, m.QualityRow, m.VolumeRow, m.CountRow })
             {
@@ -568,6 +578,11 @@ namespace TubeKitWristTest
 
         internal static IEnumerator Run(SelfTestRun run, WristTestMod m, string variant)
         {
+            if (run.WristDrawnByRetubed)
+            {
+                run.Check("this RETUBED draws its own wrist page, so TubeKit draws no tab beside another mod's (wrist-world checks that page)", true);
+                yield break;
+            }
             bool absent = variant == "absent";
             run.Stage("wait for the Hub", 900);
             yield return run.WaitForHub();

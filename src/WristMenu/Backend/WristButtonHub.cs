@@ -67,6 +67,7 @@ namespace TubeKit.Backend
         internal static int ShownIn(WristButton b)
         {
             if (!Host.IsMainThread || !TubeFeatures.WristMenu.IsAvailable) return 0;
+            if (WristClient.Active) return WristClient.ShownIn(b);
             int n = 0;
             foreach (var s in WristMenus.Screens)
                 if (s.Shown.Contains(b) && s.TabLeftOut == null) n++;
@@ -102,8 +103,8 @@ namespace TubeKit.Backend
             b.Status.SetAvailable();
         }
 
-        /// <summary>a press of a button's entry on a wrist menu</summary>
-        internal static void Press(WristMenus.Screen s, WristButton b)
+        /// <summary>a press of a button's entry on a wrist menu (on RETUBED's wrist page s is null and hostMenu its menu)</summary>
+        internal static void Press(WristMenus.Screen s, WristButton b, object hostMenu = null)
         {
             if (b == null) return;
             b.Presses++;
@@ -118,6 +119,7 @@ namespace TubeKit.Backend
                     break;
                 case WristButtonAction.SettingsAction st:
                     if (st.Page == null) press.Outcome = "it names no settings page";
+                    else if (WristClient.Active) press.Outcome = WristClient.ShowPage(hostMenu, st.Page);
                     else if (s == null || !s.Views.TryGetValue(st.Page, out var v) || v.Hidden || v.Rows.Count == 0)
                         press.Outcome = $"the wrist menu does not show the settings page {st.Page.Title}";
                     else WristMenus.Show(s, v);
