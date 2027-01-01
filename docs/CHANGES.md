@@ -3,6 +3,14 @@
 What each version of TubeKit added, changed, and fixed. The newest comes first. Each version names its game build and the oldest RETUBED
 it runs on.
 
+## 1.4.1 (2027-01-01)
+
+Made for game build v200609 (Update 3 - Meatmas) and RETUBED 0.3.0.
+
+Fixed:
+
+- Fixed issue with materials on H3VR imported guns.
+
 ## 1.4.0 (2026-12-26)
 
 Made for game build v200609 (Update 3 - Meatmas) and RETUBED 0.3.0. TubeKit's pages sit on RETUBED's own wrist tab

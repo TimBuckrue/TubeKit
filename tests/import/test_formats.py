@@ -155,6 +155,8 @@ class PackedMapTest(unittest.TestCase):
         src = Image.new("RGBA", (4, 4), (10, 20, 30, 40))          # R, G, B, A of the source map
         self.assertEqual(M.convert_packed(src, "alloy_spec").getpixel((0, 0)), (20, 40, 10))
         self.assertEqual(M.convert_packed(src, "alloy_spec+nometal").getpixel((0, 0)), (20, 40, 0))
+        # Alloy's sliders: occlusion at half strength, roughness times 0.5, metal times 0.2
+        self.assertEqual(M.convert_packed(src, "alloy_spec+x500_500_200").getpixel((0, 0)), (138, 20, 2))
         self.assertEqual(M.convert_packed(src, "nm_bark").getpixel((0, 0)), (20, 215, 10))
         self.assertEqual(M.convert_packed(src, "nm_leaves").getpixel((0, 0)), (20, 215, 0))
         self.assertEqual(M.convert_packed(src, "std_metallic").getpixel((0, 0)), (255, 215, 10))

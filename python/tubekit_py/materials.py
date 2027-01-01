@@ -9,13 +9,16 @@ shaders) mapped onto the game's "Shader Graphs/Footlong Standard". One rule set 
 Footlong Standard's packed map ("_PbrMap") holds occlusion in red, roughness in green, and metal in blue (ORM).
 
 What the rules carry, each learned on the original mod's levels (its notes, revisions 1.1, 1.2, 2.5, and 3.7):
-- Alloy's packed map (_SpecTex: R metal, G occlusion, B specularity, A roughness) is re-packed to ORM.
+- Alloy's packed map (_SpecTex: R metal, G occlusion, B specularity, A roughness) is re-packed to ORM. For an item
+  the material's sliders (_Occlusion, _Roughness, _Metal) are multiplied in, as Alloy does: many mods keep a white
+  roughness channel and set the roughness with the slider alone.
 - Normal maps: the first game's DXT5 normal maps keep y in RGB and x in alpha, the layout the game's own use. They are
   kept as they are.
 - An opaque material whose color map is DXT5 gets a copy with alpha 1: its alpha held smoothness or masks.
 - Metal: the game's shader takes a metal's whole color from reflections, which converted content does not get. Dark,
   mostly metal surfaces drew black. Such a material keeps its color and roughness with metal off (painted steel). This
-  applies to a mostly-metal packed map and to a metal value above 0.5.
+  applies to a mostly-metal packed map and to a metal value above 0.5, in scenery only. An item keeps its metal
+  (keep_metal): it is lit like the game's own guns, and without its metal a gun's steel and brass draw as flat paint.
 - Roughness without a map stays within 0.05 and 0.95: a roughness of 1 drew black.
 - Alloy's second occlusion map is on UV1, which the shader cannot sample beside a tiled color map: its mean darkens
   the color instead.
@@ -85,7 +88,7 @@ class Reader:
         return 0.0 if img is None else ImageStat.Stat(img.convert("RGBA")).mean[ch] / 255.0
 
 
-def classify(level, mat_obj, store, bake_hook=None, extended=False):
+def classify(level, mat_obj, store, bake_hook=None, extended=False, keep_metal=False):
     """the scenery record of a material. store: a TextureStore. bake_hook(record, mat_obj, fields, tex, floats,
     colors) is called for Alloy's blend shaders (terrain), which a mod bakes itself. extended adds Unity Standard's
     metallic map (items use it, the original mod's levels never did)."""
@@ -133,11 +136,18 @@ def classify(level, mat_obj, store, bake_hook=None, extended=False):
         rough = fl.get("_Roughness", 0.7)
         metal = fl.get("_Metal", fl.get("_Metallic", 0.0))
         if spec and rd.obj(mat_obj, spec) is not None:
-            e["pbr"] = rd.add(mat_obj, spec, True, "alloy_spec")
+            mode = "alloy_spec"
+            if keep_metal:
+                # Alloy multiplies its map by the material's sliders. An item's record has no multiplier beside a
+                # map, so they go into the converted map: occlusion strength, roughness, and metal, in thousandths
+                mul = [int(round(1000 * min(1.0, max(0.0, fl.get(k, 1.0))))) for k in ("_Occlusion", "_Roughness", "_Metal")]
+                if mul != [1000, 1000, 1000]:
+                    mode += "+x%d_%d_%d" % tuple(mul)
+            e["pbr"] = rd.add(mat_obj, spec, True, mode)
             e["orm"] = [1.0, 1.0, 1.0]
             lum = rd.albedo_luminance(mat_obj, tex.get("_MainTex"), e["color"])
             sp_mean = rd.channel_mean(mat_obj, spec, 0)
-            if sp_mean > 0.5:
+            if sp_mean > 0.5 and not keep_metal:
                 e["orm"] = [1.0, 1.0, 0.0]
                 e["notes"] = "metal (albedo %.2f, metal %.2f): metal off so it is not black in URP" % (lum, sp_mean)
         else:
@@ -205,7 +215,7 @@ def classify(level, mat_obj, store, bake_hook=None, extended=False):
         if extended and shader == "Standard" and mg and rd.obj(mat_obj, mg) is not None and fl.get("_SmoothnessTextureChannel", 0) == 0:
             e["pbr"] = rd.add(mat_obj, mg, True, "std_metallic")
             e["orm"] = [1.0, 1.0, 1.0]
-            if rd.channel_mean(mat_obj, mg, 0) > 0.5:
+            if rd.channel_mean(mat_obj, mg, 0) > 0.5 and not keep_metal:
                 e["orm"] = [1.0, 1.0, 0.0]
                 e["notes"] = "metal map mostly metal: metal off so it is not black in URP"
         if extended and shader == "Standard (Specular setup)":
@@ -231,7 +241,7 @@ def classify(level, mat_obj, store, bake_hook=None, extended=False):
             ent = store.get(e["base"])
             if ent.get("obj") is not None and int(ent["obj"].read().m_TextureFormat) in (T.DXT5, T.DXT5C):
                 e["base"] = rd.add(mat_obj, tex.get("_MainTex"), False, "opaque_alpha")
-    if e["pbr"] < 0 and e["orm"][2] > 0.5:
+    if e["pbr"] < 0 and e["orm"][2] > 0.5 and not keep_metal:
         e["notes"] = "metal %.2f: metal off so it is not black in URP" % e["orm"][2]
         e["orm"][2] = 0.0
     e["kind"] = "cutout" if cutout else "opaque"
@@ -273,14 +283,10 @@ def item_material(level, mat_obj, store, mat_id=None):
     shader = level.shader_name(mat_obj)
     if is_effect(shader):
         return effect_material(level, mat_obj, store, mat_id)
-    e = classify(level, mat_obj, store, extended=True)
+    e = classify(level, mat_obj, store, extended=True, keep_metal=True)
     if e.get("kind") == "bake":
         return None, [f"material {e['name']} uses the blend shader {shader}, which a level bakes, not an item"]
     packed = e["pbr"]
-    if packed >= 0 and e["orm"][2] == 0.0 and (store.get(packed) or {}).get("convert") in ("alloy_spec", "nm_bark", "std_metallic"):
-        # the metal rule with a map: the record has no multiplier, so the map's metal channel is cleared
-        ent = store.get(packed)
-        packed = store.add(ent["obj"], True, ent["convert"] + "+nometal")
     if packed >= 0:
         rough, metal = 0.6, 0.0       # not used: the map gives both
     else:
@@ -318,7 +324,7 @@ def item_material(level, mat_obj, store, mat_id=None):
 # ---------------------------------------------------------------- texture conversions
 def convert_packed(img, mode):
     """a packed map (RGBA PIL image, Unity's row order) to ORM (R occlusion, G roughness, B metal). A mode ending in
-    "+nometal" clears the metal channel."""
+    "+nometal" clears the metal channel, one ending in "+x<occlusion>_<roughness>_<metal>" applies Alloy's sliders."""
     base, _, flag = mode.partition("+")
     r, g, b, a = img.convert("RGBA").split()
     zero = Image.new("L", img.size, 0)
@@ -335,6 +341,11 @@ def convert_packed(img, mode):
         raise ValueError("unknown packed map conversion " + mode)
     if flag == "nometal":
         m = zero
+    elif flag.startswith("x"):        # Alloy's sliders: occlusion strength, roughness, metal, in thousandths
+        so, sr, sm = (int(v) / 1000.0 for v in flag[1:].split("_"))
+        o = o.point(lambda v: int(round(255 - so * (255 - v))))
+        ro = ro.point(lambda v: int(round(v * sr)))
+        m = m.point(lambda v: int(round(v * sm)))
     return Image.merge("RGB", (o, ro, m))
 
 
