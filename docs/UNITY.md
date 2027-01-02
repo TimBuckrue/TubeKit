@@ -1626,7 +1626,7 @@ scene**.
 | No collider of the level below the start, from 3 m above it to 20 m below | Error | **Add a floor under the start** |
 | The start more than 0.5 m above the floor | Warning | |
 | No TubeKit VendO Place: the VendO stands where the game puts it | Warning | **Add a VendO place** |
-| More than one VendO place, or a tilted one | Error, Warning | |
+| A tilted VendO place | Warning | |
 | A material on a shader the export does not know | Error | |
 | A Wheel Collider, or a Terrain Collider without a Terrain | Error | |
 | A skinned mesh: drawn in its scene pose, it does not move | Note | |

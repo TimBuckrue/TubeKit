@@ -2,7 +2,7 @@
  "format": "tubekit.items",
  "version": 2,
  "minReader": 2,
- "producer": "tubekit_py 1.4.1",
+ "producer": "tubekit_py 1.5.0",
  "source": "OldPistol",
  "definitions": [
   {

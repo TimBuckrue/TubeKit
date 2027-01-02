@@ -3,6 +3,15 @@
 What each version of TubeKit added, changed, and fixed. The newest comes first. Each version names its game build and the oldest RETUBED
 it runs on.
 
+## 1.5.0 (2027-01-01)
+
+Made for game build v200609 (Update 3 - Meatmas) and RETUBED 0.3.0. TubeKit's pages sit on RETUBED's own wrist tab
+with RETUBED 0.3.1 or newer.
+
+New:
+
+- Levels can have more than one VendO.
+
 ## 1.4.1 (2027-01-01)
 
 Made for game build v200609 (Update 3 - Meatmas) and RETUBED 0.3.0.

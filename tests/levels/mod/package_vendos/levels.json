@@ -1,0 +1,100 @@
+{
+ "format": "tubekit.levels",
+ "version": 2,
+ "producer": "make_package_vendos",
+ "levels": [
+  {
+   "id": "VendoYard",
+   "name": "Test VendO Yard",
+   "description": "Three VendOs for TubeKit's probe.",
+   "spawn": {
+    "pos": [
+     0,
+     0,
+     4.6
+    ]
+   },
+   "vendo": {
+    "pos": [
+     -4.0,
+     0.0,
+     3.0
+    ],
+    "rot": [
+     0.0,
+     0.7071068,
+     0.0,
+     0.7071068
+    ]
+   },
+   "sky": {
+    "color": [
+     0.45,
+     0.62,
+     0.85
+    ]
+   },
+   "spawns": [
+    {
+     "kind": "item",
+     "id": "extref://footlong.base/VendO",
+     "pos": [
+      0.0,
+      0.0,
+      6.0
+     ],
+     "rot": [
+      0.0,
+      1.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "item",
+     "id": "extref://footlong.base/VendO",
+     "pos": [
+      4.0,
+      0.0,
+      3.0
+     ],
+     "rot": [
+      0.0,
+      -0.7071068,
+      0.0,
+      0.7071068
+     ]
+    }
+   ],
+   "nodes": [
+    {
+     "name": "Floor",
+     "primitive": "cube",
+     "materials": [
+      "Ground"
+     ],
+     "pos": [
+      0,
+      -0.5,
+      0
+     ],
+     "scale": [
+      40,
+      1,
+      40
+     ],
+     "colliders": [
+      {
+       "shape": "box",
+       "size": [
+        1,
+        1,
+        1
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

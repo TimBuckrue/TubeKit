@@ -1,0 +1,29 @@
+{
+ "format": "tubekit.items",
+ "version": 1,
+ "producer": "make_package_vendos",
+ "source": "TubeKit's level test",
+ "materials": [
+  {
+   "id": "Ground",
+   "color": [
+    0.42,
+    0.45,
+    0.38
+   ],
+   "roughness": 0.95
+  }
+ ],
+ "items": [
+  {
+   "id": "Empty",
+   "kind": "prop",
+   "name": "Empty",
+   "nodes": [
+    {
+     "name": "Root"
+    }
+   ]
+  }
+ ]
+}

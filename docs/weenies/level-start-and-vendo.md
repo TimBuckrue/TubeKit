@@ -17,7 +17,7 @@ learn the rules of both markers and the checks that keep the player from falling
 | Marker | What it sets | Its rules |
 | --- | --- | --- |
 | **TubeKit Player Start** | Where the player stands when the level loads, facing its blue arrow, and where the game's reset puts them | One per level. Only its turn about the vertical counts. TubeKit puts the player on the floor below it |
-| **TubeKit VendO Place** | Where the VendO stands, its screen and tray facing the blue arrow | One per level, upright. Without one, the VendO stands where the game puts it, which may be outside your level |
+| **TubeKit VendO Place** | Where a VendO stands, its screen and tray facing the blue arrow | Upright. Each one gets a VendO. Without one, the VendO stands where the game puts it, which may be outside your level |
 
 The Scene view draws the Player Start as a green figure 1.8 m tall and the VendO Place as an orange box the size of
 the VendO, each with a blue arrow on the side they face. Turn the arrow of the VendO Place toward where the player
@@ -60,6 +60,12 @@ comes from.
 
    The first names the part the player stands on. The second fails when no part of the level is under the VendO, and
    says to add a TubeKit VendO Place.
+
+## More than one VendO
+
+Add another **TubeKit VendO Place** for each further VendO: right-click in the Hierarchy and choose
+**TubeKit > VendO Place**, then move and turn it as the first. Each place gets a working VendO of its own. A course has
+no VendO, so its VendO Places do nothing.
 
 ## Check it worked
 

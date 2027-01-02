@@ -178,6 +178,52 @@ namespace TubeKit.Unity.DevTests
             finally { Done(); }
         }
 
+        /// <summary>
+        /// the first TubeKit VendO Place is the level's own VendO, and each further one is the game's VendO item placed
+        /// there: no error, the level's vendo is the first place, and the others are item spawns that start with the level
+        /// </summary>
+        [TkTest]
+        static void MoreVendoPlacesAreVendosOfTheirOwn()
+        {
+            Listing();
+            try
+            {
+                var scene = Starter("SpawnVendos", out var level);
+                TubeKitVendoPlace first = null;
+                foreach (var root in scene.GetRootGameObjects())
+                    if (first == null) first = root.GetComponentInChildren<TubeKitVendoPlace>(false);
+                T.Need(first != null, "the starter's VendO place");
+                var l0 = ExportAndRead(scene, "vendos0", null, out string json0);
+                T.Equal(0, SpawnsFeature.Of(l0).Count, "one place: no spawn");
+                T.False(json0.Contains("\"spawns\""), "one place writes no spawns");
+                foreach (var at in new[] { new Vector3(5f, 0f, 6f), new Vector3(-5f, 0f, 6f) })
+                {
+                    var go = new GameObject("VendO Place " + at.x);
+                    SceneManager.MoveGameObjectToScene(go, scene);
+                    go.transform.SetPositionAndRotation(at, Quaternion.Euler(0f, 180f, 0f));
+                    go.AddComponent<TubeKitVendoPlace>();
+                }
+                var issues = Check(level);
+                Issues.NoErrors(issues, "three VendO places");
+                T.True(Issues.Find(issues, IssueLevel.Warning, "VendO") == null, "no warning about them: " + Issues.Text(issues));
+                var l = ExportAndRead(scene, "vendos", null, out string json);
+                var fp = first.transform.position;
+                T.Near(new[] { fp.x, fp.y, fp.z }, l.VendoPos, 1e-4f, "the level's own VendO stands at the first place");
+                var spawns = SpawnsFeature.Of(l);
+                T.Need(spawns.Count == 2, "two further VendOs: " + spawns.Count);
+                foreach (var sp in spawns)
+                {
+                    T.Equal(SpawnsFeature.VendoItem, sp.Parts.Get<ItemSpawn>().Id, "the game's VendO item");
+                    T.False(sp.Parts.Get<ItemSpawn>().Own, "a game item");
+                    T.False(sp.WaitsForSignal, "it starts with the level");
+                    T.Near(new[] { 0f, 1f, 0f, 0f }, new[] { Mathf.Abs(sp.Rot[0]), Mathf.Abs(sp.Rot[1]), Mathf.Abs(sp.Rot[2]), Mathf.Abs(sp.Rot[3]) }, 1e-4f, "its turn");
+                }
+                T.True(spawns.Exists(sp => Mathf.Abs(sp.Pos[0] - 5f) < 1e-4f) && spawns.Exists(sp => Mathf.Abs(sp.Pos[0] + 5f) < 1e-4f), "each at its place");
+                T.True(json.Contains("\"minReader\": 1,"), "minReader stays 1");
+            }
+            finally { Done(); }
+        }
+
         /// <summary>no item, a name without extref://, an ID the listing lacks, and an enemy named as an item</summary>
         [TkTest]
         static void ItemIdChecks()

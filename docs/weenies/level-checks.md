@@ -47,7 +47,6 @@ Find a message with your browser's search: search for its words without the name
 | `The level has no TubeKit Player Start. Add one where the player stands when the level loads.` | Error | Press **Add a player start**, then move it. |
 | `The level has ... TubeKit Player Starts. Keep one.` | Error | Delete the others. |
 | `The level has no TubeKit VendO Place, so the VendO stands where the game puts it, which may be outside the level. Add one.` | Warning | Press **Add a VendO place**, then move it. |
-| `The level has ... TubeKit VendO Places. The level has one VendO. Keep one.` | Error | Delete the others. |
 | `The TubeKit VendO Place is tilted. The VendO stands upright, so it is tilted too. Turn it about the vertical only.` | Warning | Set its **Rotation** X and Z to `0`. |
 | `Nothing below the TubeKit Player Start holds the player: no collider of the level is under it, from 3 m above it to 20 m below. Put a floor with a collider under it.` | Error | Move it over a floor with a collider, or press **Add a floor under the start**. |
 | `The TubeKit Player Start is ... m above the floor. The player is put on the floor below it. Move it down to the floor.` | Warning | Move it down onto the floor. |

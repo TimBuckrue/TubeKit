@@ -302,12 +302,14 @@ namespace TubeKit.Unity.Editor
             }
             else
             {
-                if (places.Count > 1) Error("The level has " + places.Count + " TubeKit VendO Places. The level has one VendO. Keep one.", places[1]);
+                // the first place is the level's own VendO, moved there. Each further place gets a VendO of its own: the
+                // spawns feature places the game's VendO item on it (SpawnsFeature.Export)
                 var t = places[0].transform;
                 Lvl.VendoPos = V3(t.position);
                 Lvl.VendoRot = Rot(t.rotation);
-                if (Vector3.Angle(t.up, Vector3.up) > 1f)
-                    Warn("The TubeKit VendO Place is tilted. The VendO stands upright, so it is tilted too. Turn it about the vertical only.", t);
+                foreach (var place in places)
+                    if (Vector3.Angle(place.transform.up, Vector3.up) > 1f)
+                        Warn("The TubeKit VendO Place is tilted. The VendO stands upright, so it is tilted too. Turn it about the vertical only.", place.transform);
             }
         }
 

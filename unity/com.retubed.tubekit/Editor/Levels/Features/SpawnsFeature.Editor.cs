@@ -45,6 +45,7 @@ namespace TubeKit.Backend
             var part = new SpawnsPart();
             e.Lvl.Parts.Set(part);
             var spawns = e.Find<TubeKitSpawn>();
+            ExportMoreVendos(e, part);
             if (spawns.Count == 0) return;
             if (spawns.Count > MostSpawns)
                 e.Error("The level has " + spawns.Count + " TubeKit Spawns. A level has at most " + MostSpawns + ". Remove some.", spawns[MostSpawns]);
@@ -86,6 +87,36 @@ namespace TubeKit.Backend
                 mine.Add(new KeyValuePair<TubeKitSpawn, LvlSpawn>(spawn, s));
             }
             foreach (var kv in byKind) kv.Key.ExportAll(se, kv.Value);
+        }
+
+        /// <summary>the game's VendO, as an item the game places</summary>
+        internal const string VendoItem = "extref://footlong.base/VendO";
+
+        /// <summary>
+        /// a VendO for each TubeKit VendO Place after the first: the first is the level's own VendO, which the level
+        /// moves (LevelPass), and each further one is the game's VendO item placed there when the level loads. A
+        /// course has no VendO, so it gets none
+        /// </summary>
+        static void ExportMoreVendos(LevelExport e, SpawnsPart part)
+        {
+            if (CourseFeature.IsCourseScene(e.Scene)) return;
+            var places = e.Find<TubeKitVendoPlace>();
+            var item = SpawnKinds.Of("item");
+            if (item == null) return;
+            for (int i = 1; i < places.Count; i++)
+            {
+                var t = places[i].transform;
+                var s = new LvlSpawn
+                {
+                    Index = part.List.Count,
+                    Kind = item,
+                    Pos = new[] { t.position.x, t.position.y, t.position.z },
+                    Rot = Rot(t.rotation),
+                    Starts = StartsOnLoad,
+                };
+                s.Parts.Set(new ItemSpawn { Id = VendoItem });
+                part.List.Add(s);
+            }
         }
 
         static float[] Rot(Quaternion q)
